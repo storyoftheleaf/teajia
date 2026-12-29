@@ -5,6 +5,231 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huang-jin-gui:offspring",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "offspring",
+    "label": "Parent of newer oolong bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Bred descendants",
+    "text": "Huang Dan has had a second life in breeding. Crosses of it with Tie Guan Yin gave Jin Guan Yin, Huang Guan Yin and Jin Mu Dan, all approved as national varieties. In Jin Guan Yin and Jin Mu Dan, Tie Guan Yin was the mother and Huang Dan the father. DNA markers also bear out its place as a parent of Huang Mei Gui and Chun Gui. Its own parents are not known.",
+    "sourceIds": [
+      "kong-jinguanyin-2025",
+      "wang-2021-huangdan-genome",
+      "wang-snp-pedigree-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bred descendants",
+        "text": "Huang Dan has had a second life in breeding. Crosses of it with Tie Guan Yin gave Jin Guan Yin, Huang Guan Yin and Jin Mu Dan, all approved as national varieties. In Jin Guan Yin and Jin Mu Dan, Tie Guan Yin was the mother and Huang Dan the father. DNA markers also bear out its place as a parent of Huang Mei Gui and Chun Gui. Its own parents are not known.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three studies opened and in agreement on the crosses",
+        "evidenceIds": [
+          "EVIDENCE-DCD9DA3677A7688FAD1E437C",
+          "EVIDENCE-952E1284D74F9AB5A23C463B",
+          "EVIDENCE-0B0AA027FEF6B730355469A9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-jin-gui:relatives",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "relatives",
+    "label": "Beside Tie Guan Yin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Lookalikes and name confusion",
+    "text": "Huang Jin Gui is rolled into balls like Tie Guan Yin and is one of the teas offered in its place, but it is a little easier than the others to pick out, because its colour leans clearly yellow. The word gui in its name means osmanthus here. It is not Rou Gui, the cinnamon named bush of Wuyi.",
+    "sourceIds": [
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lookalikes and name confusion",
+        "text": "Huang Jin Gui is rolled into balls like Tie Guan Yin and is one of the teas offered in its place, but it is a little easier than the others to pick out, because its colour leans clearly yellow. The word gui in its name means osmanthus here. It is not Rou Gui, the cinnamon named bush of Wuyi.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Yellow colour quoted from the 2022 study; name point is plain fact",
+        "evidenceIds": [
+          "EVIDENCE-B8F1E3D5E51B719757E6356B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-pian:definition",
+    "pageId": "huang-pian",
+    "sectionKey": "definition",
+    "label": "What huang pian is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [
+      {
+        "original": "黄片",
+        "pinyin": "huang pian",
+        "gloss": "yellow piece"
+      },
+      {
+        "original": "老黄片",
+        "pinyin": "lao huang pian",
+        "gloss": "old yellow piece"
+      }
+    ],
+    "rev": 1,
+    "scope": "The meaning of the term and its two uses.",
+    "text": "Huang pian means yellow piece. It is the name for the bigger, older leaves set apart from the rest of a tea when the rough leaf is sorted. The word covers two things: leaf that stayed on the tree until it was mature, and leaf that came out too yellow in the making. Both are judged against the tea in hand, so what one region sorts out, another picks on purpose, as Hunan does for its dark tea. It is most familiar from pu'er, where the sorted leaf is also pressed and sold as a tea of its own.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The meaning of the term and its two uses.",
+        "text": "Huang pian means yellow piece. It is the name for the bigger, older leaves set apart from the rest of a tea when the rough leaf is sorted. The word covers two things: leaf that stayed on the tree until it was mature, and leaf that came out too yellow in the making. Both are judged against the tea in hand, so what one region sorts out, another picks on purpose, as Hunan does for its dark tea. It is most familiar from pu'er, where the sorted leaf is also pressed and sold as a tea of its own.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut passage read in full; pu'er use agreed by several trade places",
+        "evidenceIds": [
+          "EVIDENCE-F8457298E7351B2414C55674"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-pian:leaf-age-why",
+    "pageId": "huang-pian",
+    "sectionKey": "leaf-age-why",
+    "label": "What changes as a leaf grows old",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chemistry of fresh leaf by position on the shoot; not a test of finished huang pian.",
+    "text": "A leaf's chemistry shifts with its place on the shoot. A 2016 study compared tea leaves from young to mature and found that nitrogen fell steadily, mainly because caffeine and amino acids dropped away. Soluble sugar fell as well, while starch built up. Less caffeine, which is bitter, fits the mild cup people describe in yellow leaf. The sweetness they also describe is harder to explain, because the mature leaf in that study had less free sugar than the young, not more. It may simply be easier to taste when there is less bitterness in the way. The study measured fresh leaf, not finished huang pian.",
+    "sourceIds": [
+      "li-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chemistry of fresh leaf by position on the shoot; not a test of finished huang pian.",
+        "text": "A leaf's chemistry shifts with its place on the shoot. A 2016 study compared tea leaves from young to mature and found that nitrogen fell steadily, mainly because caffeine and amino acids dropped away. Soluble sugar fell as well, while starch built up. Less caffeine, which is bitter, fits the mild cup people describe in yellow leaf. The sweetness they also describe is harder to explain, because the mature leaf in that study had less free sugar than the young, not more. It may simply be easier to taste when there is less bitterness in the way. The study measured fresh leaf, not finished huang pian.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: PubMed abstract read; inference is marked as such and the limit is stated",
+        "evidenceIds": [
+          "EVIDENCE-D86E295CA6D00BD206A13E71"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-pian:notice",
+    "pageId": "huang-pian",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "In huang pian people often notice a mild, sweet cup with little bitterness and a lighter body than the same tea made from young shoots.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions, not a promise for any lot.",
+        "text": "In huang pian people often notice a mild, sweet cup with little bitterness and a lighter body than the same tea made from young shoots.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four independent trade and drinker places agree on sweet, mild, low bitterness; endurance claim cut",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-pian:sorting",
+    "pageId": "huang-pian",
+    "sectionKey": "sorting",
+    "label": "Where it comes from",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [
+      {
+        "original": "毛茶",
+        "pinyin": "maocha",
+        "gloss": "rough, unpressed leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sorting, household use and blending.",
+    "text": "A grown leaf is stretched thin, less juicy than a shoot and more brittle once dry, and it tends to turn yellow in the making. Pickers are usually paid by weight, so more of these leaves reach the basket than were asked for, and sorters take them out afterwards. Farmers often keep them for the household pot. They are not always left out: one ripe brick from Mengku blended them with smaller grades for depth and balance.",
+    "sourceIds": [
+      "global-tea-hut-2015-05-p21",
+      "global-tea-hut-2019-04-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sorting, household use and blending.",
+        "text": "A grown leaf is stretched thin, less juicy than a shoot and more brittle once dry, and it tends to turn yellow in the making. Pickers are usually paid by weight, so more of these leaves reach the basket than were asked for, and sorters take them out afterwards. Farmers often keep them for the household pot. They are not always left out: one ripe brick from Mengku blended them with smaller grades for depth and balance.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut passages read; flat flake wording trimmed to what they say",
+        "evidenceIds": [
+          "EVIDENCE-AAAA68A0C54C60EFB4B3BEE5",
+          "EVIDENCE-CDE37D0FEFB9CD5799A71046",
+          "EVIDENCE-E6B64C57E60A675705B1A59B",
+          "EVIDENCE-0151483237036C5A56DB86A7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huang-zhi-xiang:definition",
     "pageId": "huang-zhi-xiang",
     "sectionKey": "definition",
@@ -748,227 +973,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-62474D28376E14940697A89C",
           "EVIDENCE-80811BF53FEB9C038A881BA0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huoshan-huangya:cousin",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "cousin",
-    "label": "Not the large leaf yellow",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄大茶",
-        "pinyin": "huang da cha",
-        "gloss": "large yellow tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Huangya against Huangdacha",
-    "text": "The same county name sits on a very different tea, Huoshan Huangdacha, the large yellow made from older leaves and stems. A 2024 study set 12 yellow teas side by side, both Huoshan teas among them. The large yellow stood apart from all the others and had the lowest total polyphenols, while the bud teas and the small leaf teas could not be cleanly told from each other.",
-    "sourceIds": [
-      "zhai-twelve-yellow-teas-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Huangya against Huangdacha",
-        "text": "The same county name sits on a very different tea, Huoshan Huangdacha, the large yellow made from older leaves and stems. A 2024 study set 12 yellow teas side by side, both Huoshan teas among them. The large yellow stood apart from all the others and had the lowest total polyphenols, while the bud teas and the small leaf teas could not be cleanly told from each other.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract and results opened; wording softened from far lower to lowest",
-        "evidenceIds": [
-          "EVIDENCE-339C58612D3C33A62E2EE778"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huoshan-huangya:definition",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "definition",
-    "label": "Huoshan's yellow sprout",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雀舌",
-        "pinyin": "que she",
-        "gloss": "sparrow's tongue"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity, picking and shape",
-    "text": "Huoshan Huangya is a yellow tea from Huoshan county in western Anhui, its name meaning the yellow sprouts of Huo Mountain. It is picked in early April as one bud with a leaf or two barely open. The finished tea is tight and slim, likened to a sparrow's tongue, golden and showing white down.",
-    "sourceIds": [
-      "wiki-huoshan-zh",
-      "wikipedia-huoshan-huangya-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Identity, picking and shape",
-        "text": "Huoshan Huangya is a yellow tea from Huoshan county in western Anhui, its name meaning the yellow sprouts of Huo Mountain. It is picked in early April as one bud with a leaf or two barely open. The finished tea is tight and slim, likened to a sparrow's tongue, golden and showing white down.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both encyclopedia entries opened and agree on place, picking and shape",
-        "evidenceIds": [
-          "EVIDENCE-FCAF9F9A34D6F41D2ED8DBA7",
-          "EVIDENCE-1A40F97CB055663040F5841B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huoshan-huangya:history",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "history",
-    "label": "An old name, a later tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Early records of the name",
-    "text": "Li Zhao, writing in the Tang, lists the yellow buds of Huoshan among the noted tribute teas, and a Ming book of plants praises them again. Those are records of a name. Yellow in an old tea name may describe pale shoots, and neither mention tells us that the leaf was smothered to yellow it, the step that makes the tea a yellow tea today.",
-    "sourceIds": [
-      "wiki-huoshan-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Early records of the name",
-        "text": "Li Zhao, writing in the Tang, lists the yellow buds of Huoshan among the noted tribute teas, and a Ming book of plants praises them again. Those are records of a name. Yellow in an old tea name may describe pale shoots, and neither mention tells us that the leaf was smothered to yellow it, the step that makes the tea a yellow tea today.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tang and Ming mentions opened; caution matches the yellow page",
-        "evidenceIds": [
-          "EVIDENCE-2FFBD8DCF02D9242093C0D81"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huoshan-huangya:notice",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common sensory notes",
-    "text": "People often notice a chestnut smell, a mellow, sweet and nutty taste, and a liquor between green and yellow.",
-    "sourceIds": [
-      "wiki-huoshan-zh",
-      "wikipedia-huoshan-huangya-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common sensory notes",
-        "text": "People often notice a chestnut smell, a mellow, sweet and nutty taste, and a liquor between green and yellow.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both entries opened; chestnut also on yellow page",
-        "evidenceIds": [
-          "EVIDENCE-B1625F5E4C58E24DA3DCB29C",
-          "EVIDENCE-0545B72291CF772B1889E88B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huoshan-huangya:yellowing-why",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "yellowing-why",
-    "label": "Warmer, damper, shorter",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One processing optimisation of Huoshan Huangya as reported in a 2025 paper",
-    "text": "How a maker sets the yellowing shows in the cup. In one trial on Huoshan Huangya, reported in a 2025 paper on another yellow tea, the leaf was yellowed warmer, damper and for less time: 34 degrees Celsius where it had been 20, 67 percent humidity where it had been 55, and 16 hours where it had been 48. Yellowness rose by 40.5 percent and sweetness by 43.2 percent. Several aroma compounds also sat at suitable levels, among them dimethyl sulfide, which can smell of cooked corn, and the floral geraniol and linalool. All three settings moved together, so the trial does not show which one did the most.",
-    "sourceIds": [
-      "pingyang-yellowing-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One processing optimisation of Huoshan Huangya as reported in a 2025 paper",
-        "text": "How a maker sets the yellowing shows in the cup. In one trial on Huoshan Huangya, reported in a 2025 paper on another yellow tea, the leaf was yellowed warmer, damper and for less time: 34 degrees Celsius where it had been 20, 67 percent humidity where it had been 55, and 16 hours where it had been 48. Yellowness rose by 40.5 percent and sweetness by 43.2 percent. Several aroma compounds also sat at suitable levels, among them dimethyl sulfide, which can smell of cooked corn, and the floral geraniol and linalool. All three settings moved together, so the trial does not show which one did the most.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Figures quoted exactly; secondary report said so in the text",
-        "evidenceIds": [
-          "EVIDENCE-F9B8F0B30FBA4605B30601F5"
         ]
       }
     ],

@@ -21516,7 +21516,7 @@
           "gloss": "Ruan Fu, Qing writer on Pu'er tea"
         }
       ],
-      "status": "approved",
+      "status": "withdrawn",
       "current_rev": 1,
       "revisions": [
         {
@@ -21531,7 +21531,10 @@
           ]
         }
       ],
-      "withdrawn": null
+      "withdrawn": {
+        "at": "2026-12-29",
+        "reason": "Told in full by the story Adrian approved on 2026-12-29."
+      }
     },
     {
       "claim_id": "gedeng-and-mangzhi:the-tea",
@@ -21546,7 +21549,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -21555,6 +21558,18 @@
           "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through, and Gedeng is one of the places known for them. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan. Today neither Gedeng nor Mangzhi has a character people agree on as they do for Yiwu or Yibang.",
           "approved_at": "2026-12-24",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf quote checked; Qing description of Gedeng added from an opened source",
+          "evidence_ids": [
+            "EVIDENCE-C582B6290267D2312B178C76",
+            "EVIDENCE-B3A5CC06696F13DAC18109CC"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Trees and reputation of both mountains",
+          "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan.",
+          "approved_at": "2026-12-29",
+          "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
           "evidence_ids": [
             "EVIDENCE-C582B6290267D2312B178C76",
             "EVIDENCE-B3A5CC06696F13DAC18109CC"
@@ -24305,7 +24320,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -24318,6 +24333,17 @@
             "EVIDENCE-01270B6FA3FF6B6E1833178A",
             "EVIDENCE-7D4EC4BBB1F89DE76CFF467B",
             "EVIDENCE-2DE39B5A6634E485BF18C7D4"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The Jino people and tea",
+          "text": "Until about 2013 most growers here sold their leaf fresh and left the making to others, which is part of why Youle stayed quiet while its neighbours became known.",
+          "approved_at": "2026-12-29",
+          "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+          "evidence_ids": [
+            "EVIDENCE-7D4EC4BBB1F89DE76CFF467B"
           ]
         }
       ],
@@ -24342,7 +24368,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -24354,6 +24380,18 @@
           "evidence_ids": [
             "EVIDENCE-A8FD7122811327628B68341A",
             "EVIDENCE-625906A4FE1E6FB638F65957"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Political and farming history",
+          "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
+          "approved_at": "2026-12-29",
+          "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+          "evidence_ids": [
+            "EVIDENCE-A8FD7122811327628B68341A",
+            "EVIDENCE-91AC366A2205C9728CE0FB7B"
           ]
         }
       ],
@@ -24412,7 +24450,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -24421,6 +24459,18 @@
           "text": "Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. Manzhuan is called the strongest of the six as well, so the title is shared.",
           "approved_at": "2026-12-24",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quotes checked; list order no longer called a ranking",
+          "evidence_ids": [
+            "EVIDENCE-6D165B22D6F30634B58C259F",
+            "EVIDENCE-F6640B18F7CC3E4504FCBB2B"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "General reputation, not any lot",
+          "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
+          "approved_at": "2026-12-29",
+          "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
           "evidence_ids": [
             "EVIDENCE-6D165B22D6F30634B58C259F",
             "EVIDENCE-F6640B18F7CC3E4504FCBB2B"
@@ -25608,7 +25658,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -25617,6 +25667,18 @@
           "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then. Qing writers named Yibang and Manzhuan together as the mountains with the good taste. Several fires and other disasters later broke the trade and scattered the people.",
           "approved_at": "2026-12-24",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All dates checked in two opened articles",
+          "evidence_ids": [
+            "EVIDENCE-3A01A0E6187F2BF64E9551E1",
+            "EVIDENCE-0146BBBC54FAC0CB028B188E"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Qing trade and decline",
+          "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then.",
+          "approved_at": "2026-12-29",
+          "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
           "evidence_ids": [
             "EVIDENCE-3A01A0E6187F2BF64E9551E1",
             "EVIDENCE-0146BBBC54FAC0CB028B188E"
@@ -25673,7 +25735,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -25682,6 +25744,19 @@
           "text": "Manzhuan is known as one of the strong teas of the six mountains: a very dark leaf and a powerful liquor, with bitterness folded into a sweet, smooth body that opens slowly. The reputation is old. A Qing book of medicines already called its tea bitter and potent. Youle, across the county line in Jinghong, is called the strongest of the six just as often.",
           "approved_at": "2026-12-24",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf description corrected to the source; both strength claims cited",
+          "evidence_ids": [
+            "EVIDENCE-A826FEE065C970DE50209750",
+            "EVIDENCE-6D165B22D6F30634B58C259F",
+            "EVIDENCE-5BF4DE3987EE7259F3D2CD4F"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "General reputation, not any lot",
+          "text": "A Qing book of medicines already called Manzhuan tea bitter and potent. People still name it the strongest of the six. Youle, across the county line in Jinghong, is called the strongest just as often.",
+          "approved_at": "2026-12-29",
+          "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
           "evidence_ids": [
             "EVIDENCE-A826FEE065C970DE50209750",
             "EVIDENCE-6D165B22D6F30634B58C259F",
@@ -32717,26 +32792,11 @@
         {
           "original": "猫耳朵",
           "pinyin": "māo ěrduo",
-          "gloss": "cat's ear, a very small leaf form"
-        },
-        {
-          "original": "小叶种",
-          "pinyin": "xiǎoyè zhǒng",
-          "gloss": "small leaf kind"
-        },
-        {
-          "original": "柳叶形",
-          "pinyin": "liǔyè xíng",
-          "gloss": "willow leaf form"
-        },
-        {
-          "original": "麻栗树",
-          "pinyin": "Málìshù",
-          "gloss": "Malishu village"
+          "gloss": "cat’s ear"
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -32748,6 +32808,19 @@
           "evidence_ids": [
             "EVIDENCE-3ECBF594E51F92C49D6A8AF1",
             "EVIDENCE-11FAB2C29A3C0C4A10B59B96"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "The kinds of tea tree on Yibang",
+          "text": "Most old tea in southern Yunnan has big leaves. Yibang is known for small ones. The smallest are round and tiny, and people call them cat's ear. The tea is fragrant and light, and it stays in the mouth for a long time.\n\nOld trees of cat’s ear grow around the village of Malishu. A willow leaf form and large leaf trees grow on the same mountain. All of them were raised from seed and have crossed freely for centuries, so one garden can hold several shapes of leaf.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-3ECBF594E51F92C49D6A8AF1",
+            "EVIDENCE-11FAB2C29A3C0C4A10B59B96",
+            "EVIDENCE-E6220B3A93F62F736BA00C83"
           ]
         }
       ],
@@ -32772,7 +32845,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -32781,6 +32854,18 @@
           "text": "In the early and middle Qing, Yibang was the seat from which the Six Great Tea Mountains were run, and most of the tea they sent to the court was its own. In 1735 Cao Dangzhai was put in charge, and his family looked after the mountains for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. War, disease and closed trade routes then emptied it. By the early twentieth century fewer than a thousand people lived on Yibang Street.",
           "approved_at": "2026-12-24",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Dates and names checked in two opened articles; disputed peak population left out",
+          "evidence_ids": [
+            "EVIDENCE-8172B423EEC4271F4097973D",
+            "EVIDENCE-471042E1C4617A0BDF665E5B"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Qing rise and later decline of Yibang",
+          "text": "In 1735 Cao Dangzhai was put in charge of the Six Great Tea Mountains, with his seat at Yibang, and his family looked after them for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. War, disease and closed trade routes then emptied it.",
+          "approved_at": "2026-12-29",
+          "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
           "evidence_ids": [
             "EVIDENCE-8172B423EEC4271F4097973D",
             "EVIDENCE-471042E1C4617A0BDF665E5B"
@@ -39172,7 +39257,7 @@
       },
       "attribution": null,
       "terms": [],
-      "status": "approved",
+      "status": "withdrawn",
       "current_rev": 1,
       "revisions": [
         {
@@ -39188,7 +39273,10 @@
           ]
         }
       ],
-      "withdrawn": null
+      "withdrawn": {
+        "at": "2026-12-29",
+        "reason": "Told in full by the story Adrian approved on 2026-12-29."
+      }
     },
     {
       "claim_id": "wangong-and-bohetang:found-again-history",
@@ -39203,7 +39291,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -39212,6 +39300,17 @@
           "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
+          "evidence_ids": [
+            "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Modern harvest at Wangong",
+          "text": "Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+          "approved_at": "2026-12-29",
+          "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
           "evidence_ids": [
             "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6"
           ]
@@ -39232,7 +39331,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -39244,6 +39343,17 @@
           "evidence_ids": [
             "EVIDENCE-1203ADE27D94F9BFD945422E",
             "EVIDENCE-80D9EC2180F2D3BB2E386C83"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Growing conditions and reported character",
+          "text": "The trees are too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard.",
+          "approved_at": "2026-12-29",
+          "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+          "evidence_ids": [
+            "EVIDENCE-1203ADE27D94F9BFD945422E"
           ]
         }
       ],
@@ -58426,6 +58536,399 @@
           "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
           "evidence_ids": [
             "EVIDENCE-FECA06249D223249EC624001"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yi-bang-village-yunnan:story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yibang"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Yibang was the town that ran the tea mountains, and most of the emperor's pu'er was its own. In the good years about 90,000 people lived on the mountain. By the start of the twentieth century, fewer than a thousand were left on its main street.\n\nWhat those years were like is written on three stones. A local family, the Xus, gathered them from the ruins of the old government office and guild hall and kept them against a wall in their yard.\n\nThe first is from 1738. Officials and soldiers had been forcing growers to sell cheap, and the stone forbids it. The land is thin and grows no rice, it says. The people are poor, and tea is all they have to live on.\n\nThe second is from 1848. Sickness had come through two years running, and two out of every three pickers were dead. The tribute tea could not be sent on time, so every load sold was charged a little silver to help pay for it.\n\nThe third is from 1888. Fever, wild animals and bandits killed many of the hired men who carried the tea, and families and bosses argued over the money. The stone settles it: a dead man's wages stop on the day the news reaches his family.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-8172B423EEC4271F4097973D",
+            "EVIDENCE-962A58276401D653E70E2B92",
+            "EVIDENCE-32AA5B71AC0ACE7F0B218FE8",
+            "EVIDENCE-D5C852F2EA7F534F927BEC7A",
+            "EVIDENCE-C0952FAE373D7BD51EE13413",
+            "EVIDENCE-BF644FF9969ED2790B5AAE6D"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "wangong-and-bohetang:leaf",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "wangong"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "The old trees here are scattered through deep forest, under much taller trees, so they get little sun and grow slowly. The tea is thick and sweet, very fragrant, and it tastes wild.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-042CEF5ED8BA6A3C6D9BD3AE",
+            "EVIDENCE-A769A8FFC5DA1017F9745B86"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "wangong-and-bohetang:story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "wangong"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "曼撒",
+          "pinyin": "mànsā",
+          "gloss": "Mansa"
+        },
+        {
+          "original": "弯弓",
+          "pinyin": "wāngōng",
+          "gloss": "Wangong"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-4B793B68403427DAA377F67F",
+            "EVIDENCE-C5C481CF66B3903930A68928",
+            "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6",
+            "EVIDENCE-1E7BD0662C240ACF65A732B6",
+            "EVIDENCE-A48CB6418FE17ED757A4E147"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gedeng-and-mangzhi:gedeng-leaf",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "gedeng and mangzhi"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Guides disagree about Gedeng. Some say its leaf is mostly large, others mostly small and medium. The dry tea is black and glossy, and the liquor is golden and smooth, with a bitterness that has sweetness inside it.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-B3A5CC06696F13DAC18109CC",
+            "EVIDENCE-F3CF3D6A21C78CF9617E2340",
+            "EVIDENCE-706CECAE8B4B03A293FDDC5C"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gedeng-and-mangzhi:gedeng-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "gedeng and mangzhi"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶王树",
+          "pinyin": "chá wáng shù",
+          "gloss": "king tea tree"
+        },
+        {
+          "original": "孔明山",
+          "pinyin": "kǒngmíng shān",
+          "gloss": "Kongming Mountain"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The king tree, told as local memory; its death and the pit seen through search only",
+          "text": "Gedeng is the smallest of the six mountains, and it had the most famous tree. The old records of the region say it stood taller than every tea tree around it, and that nobody picked until wine had been poured for it.\n\nPeople said Zhuge Liang had left it there. He was the great strategist of the Three Kingdoms, who marched south about 1,800 years ago, and tea growers here still honour him as the father of tea. The tree faced a mountain that carries his other name, Kongming.\n\nIn the Qing, they say, thousands of people came to the long grassy slope beside the tree. They bowed towards Kongming Mountain, poured wine, sang and danced. Whatever you sang from that ridge, the mountain sang back.\n\nThe tree died about a hundred years ago. What is left is the hole where it stood. People call it the king tree pit, and villagers still come and make offerings to it.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-E8DF160BEC4E7BB3854434A7",
+            "EVIDENCE-BFE63352FE3CA7D2E910EFCC",
+            "EVIDENCE-C07497BAABB2B1D9F4F75EEB",
+            "EVIDENCE-5D656209165EBE4A58F4BFEB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gedeng-and-mangzhi:mangzhi-leaf",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "gedeng and mangzhi"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Mangzhi leaf and taste, from Chinese guides seen through search only",
+          "text": "Chinese guides to the mountain describe small and medium leaf for the most part, with some large leaf mixed in. The tea is soft and flowery. The bitterness is short, and sweetness comes quickly after it.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gedeng-and-mangzhi:mangzhi-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "gedeng and mangzhi"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "麻布朋",
+          "pinyin": "má bùpéng",
+          "gloss": "Ma Bupeng"
+        },
+        {
+          "original": "刀正彦",
+          "pinyin": "dāo zhèngyàn",
+          "gloss": "Dao Zhengyan"
+        },
+        {
+          "original": "鄂尔泰",
+          "pinyin": "è’ěrtài",
+          "gloss": "Ortai"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The killing of 1728 and what followed; the affair is one telling",
+          "text": "In 1728 a tea merchant from Jiangxi was buying on Mangzhi. He insulted the wife of a local man named Ma Bupeng, and Ma killed him. Some tell it as an affair.\n\nIt could have ended there. But Ortai, the governor-general, wanted these mountains under the emperor's own officials, and a powerful Dai lord named Dao Zhengyan stood in the way. Ortai blamed the killing on him and sent in soldiers.\n\nMa ran. The soldiers chased him as far as Yibang, and the Dai and Hani people there rose up against them. They were beaten and scattered across the Mekong. Ma and Dao were both caught, taken to Kunming and executed as rebels.\n\nThe next year, 1729, the government set up Pu'er prefecture, and put a fort with five hundred soldiers on the mountain of Youle. The tea takes its name from the town of Pu'er, and from then on the town had the tea mountains under it.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-23ED52F14FB8D482956F7D4D",
+            "EVIDENCE-625906A4FE1E6FB638F65957",
+            "EVIDENCE-253AD0DF100A89C066200E96",
+            "EVIDENCE-5E302E656BCCE1F01035E6C8"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "manzhuan:leaf",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "manzhuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "This is one of the two strong ones, with Youle. The dry leaf is very dark. The liquor is powerful, and the bitterness sits inside something sweet and smooth and takes its time to show itself.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-5BF4DE3987EE7259F3D2CD4F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "manzhuan:story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "manzhuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "Qing writers put Manzhuan beside Yibang as the best tasting of the six. Yet much of its tea was sold under someone else's name.\n\nIt had plenty of tea gardens and very few tea companies. So by the late Qing, the famous houses in Yiwu were buying Manzhuan leaf and pressing it under their own names. There is a saying about it: half of a Yiwu cake is Manzhuan tea.\n\nThree families did well here, the Fengs, the Weis and the Quans. The foundation stones of the Feng house ran more than forty metres. Then came the fires, and then the war, and the trade fell away. Today only about twenty households live in Manzhuang, the old main village, and nearly all of them are still Feng, Wei or Quan.\n\nGrowers remember when tea made a poor present. Relatives who lived far away wanted cured pork. Now they ask for the tea.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-BEC69826187AA4DDA04BF7F3",
+            "EVIDENCE-0D5FB690FA68D38C2F626D60",
+            "EVIDENCE-344567D5ABEA6B335B804324",
+            "EVIDENCE-0326F764FC60C9D3E3E2AAFF",
+            "EVIDENCE-0D58C53EA4BEA1B9D7462B3B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jinuo-mountain:leaf",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "jinuo"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The leaf and the story, legends told as legends.",
+          "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-6D165B22D6F30634B58C259F",
+            "EVIDENCE-2DE39B5A6634E485BF18C7D4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jinuo-mountain:story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "jinuo"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "攸乐",
+          "pinyin": "yōulè",
+          "gloss": "Youle"
+        },
+        {
+          "original": "操腰",
+          "pinyin": "cāoyāo",
+          "gloss": "Caoyao"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
+          "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
+          "approved_at": "2026-12-29",
+          "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+          "evidence_ids": [
+            "EVIDENCE-01270B6FA3FF6B6E1833178A",
+            "EVIDENCE-A8FD7122811327628B68341A",
+            "EVIDENCE-625906A4FE1E6FB638F65957",
+            "EVIDENCE-F27E242C161462AE3AF22B4C",
+            "EVIDENCE-66AF31F99A215A0BBD1EDF51"
           ]
         }
       ],

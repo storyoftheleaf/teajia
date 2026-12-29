@@ -3,6 +3,139 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jin-jun-mei:definition",
+    "pageId": "jin-jun-mei",
+    "sectionKey": "definition",
+    "label": "What Jin Jun Mei is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian"
+      ],
+      "name_any": [
+        "jinjunmei",
+        "jun",
+        "junmei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金骏眉",
+        "pinyin": "jin jun mei",
+        "gloss": "golden steed eyebrow"
+      },
+      {
+        "original": "芽头",
+        "pinyin": "ya tou",
+        "gloss": "single buds"
+      }
+    ],
+    "rev": 1,
+    "scope": "The type and its home",
+    "text": "Jin Jun Mei is a red tea made of buds alone, first made in Tongmu in the Wuyi mountains of Fujian, the home of Zhengshan Xiaozhong. The name is usually rendered golden steed eyebrow, and the eyebrow is the small curved shape, which Chinese tea names often borrow. The dry leaf is fine, twisted and mixed black and gold. It is made the Lapsang way without pine smoke, so its sweetness comes from the leaf and the oxidation.",
+    "sourceIds": [
+      "wiki-jinjunmei-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jin-jun-mei:history",
+    "pageId": "jin-jun-mei",
+    "sectionKey": "history",
+    "label": "One yuan more for a kilo",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian"
+      ],
+      "name_any": [
+        "jinjunmei",
+        "jun",
+        "junmei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "江元勋",
+        "pinyin": "Jiang Yuanxun",
+        "gloss": "Tongmu tea maker"
+      },
+      {
+        "original": "梁骏德",
+        "pinyin": "Liang Junde",
+        "gloss": "tea maker credited with the first batches"
+      }
+    ],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "In 1997 Jiang Yuanxun ran the village tea factory in Tongmu. He asked the export company to pay one yuan more for a kilo of tea, 23 instead of 22. They refused, and he resigned. The next year he opened his own factory, and found out how hard red tea was to sell. People were letting their fresh leaf go to be made into rock tea, the oolong of the Wuyi cliffs. He tried that too, and in 2001 he had 25 tons of it unsold in his warehouse and no money for wages.\n\nHe still had the red tea his family had made for generations. In 2005 guests from Beijing suggested making it from buds alone. He and his team worked it out that year, with the maker Liang Junde credited for the first batches, and they left out the pine smoke. It sold at prices red tea had not seen at home, and bud red teas were soon made in many other provinces.",
+    "sourceIds": [
+      "sanlian-tongmu-red-2014",
+      "wiki-jinjunmei-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jin-jun-mei:name-ruling",
+    "pageId": "jin-jun-mei",
+    "sectionKey": "name-ruling",
+    "label": "When a brand became a kind of tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian"
+      ],
+      "name_any": [
+        "jinjunmei",
+        "jun",
+        "junmei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "通用名称",
+        "pinyin": "tongyong mingcheng",
+        "gloss": "generic name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chinese trademark history",
+    "text": "Two Tongmu companies applied to register the name as a trademark in 2007, and others in the village argued that it belonged to all of them. The trademark office refused in 2009 on the ground that it was the name of a kind of red tea, and in December 2013 the Beijing High People's Court ruled it a generic name that cannot be registered. So the words on a packet describe a style. They do not show that the tea came from Tongmu or from buds picked there.",
+    "sourceIds": [
+      "wiki-jinjunmei-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jin-mu-dan:aroma",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit over the roast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-mu-dan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "Every rock tea is roasted, but Jin Mu Dan's own scent comes through. When one tea master made rock tea from 16 bushes for a 2023 study, it was one of six that scored high for both flowers and fruit. Older Wuyi bushes in the same test, such as Tie Luo Han and Bei Dou, leaned to roast instead.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jin-mu-dan:definition",
     "pageId": "jin-mu-dan",
     "sectionKey": "definition",
@@ -725,7 +858,7 @@ export const PART: readonly PublicClaim[] = [
     "claimId": "jinuo-mountain:history-history",
     "pageId": "jinuo-mountain",
     "sectionKey": "history-history",
-    "label": "A fort, then rubber",
+    "label": "Rubber, and a new name",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -741,12 +874,11 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "Simao"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "Political and farming history",
-    "text": "In 1729 the Qing court put an official on Youle with a brick wall and 500 soldiers. Rebellion and malaria drove the office back to Simao within about seven years. In the Republic, a quarrel with merchants over tea brought in troops, and the people fled. Rubber came with the state farms of the 1960s and took over many slopes. Then in 1979 the Jino were recognised as one of China's peoples and the mountain took their name, which left buyers unsure where Youle had gone.",
+    "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p41",
-      "jino-people-zhwiki"
+      "global-tea-hut-2021-06-p41"
     ],
     "reviewState": "approved"
   },
@@ -754,7 +886,7 @@ export const PART: readonly PublicClaim[] = [
     "claimId": "jinuo-mountain:known-for",
     "pageId": "jinuo-mountain",
     "sectionKey": "known-for",
-    "label": "What Youle is known for",
+    "label": "First on the list",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -764,9 +896,9 @@ export const PART: readonly PublicClaim[] = [
       ]
     },
     "terms": [],
-    "rev": 1,
+    "rev": 2,
     "scope": "General reputation, not any lot",
-    "text": "Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. Manzhuan is called the strongest of the six as well, so the title is shared.",
+    "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
     "sourceIds": [
       "global-tea-hut-2021-06-p35",
       "global-tea-hut-2021-06-p41"
@@ -807,155 +939,25 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
-    "claimId": "jinuo-mountain:orchids-why",
+    "claimId": "jinuo-mountain:leaf",
     "pageId": "jinuo-mountain",
-    "sectionKey": "orchids-why",
-    "label": "Why orchids grow on old tea trees",
+    "sectionKey": "leaf",
+    "label": "Strong tea from smaller leaves",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
         "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "附生植物",
-        "pinyin": "fùshēng zhíwù",
-        "gloss": "epiphytes"
-      },
-      {
-        "original": "兰科",
-        "pinyin": "lánkē",
-        "gloss": "the orchid family"
-      }
-    ],
-    "rev": 1,
-    "scope": "A survey of three old tea gardens, Jinuo among them",
-    "text": "Look up in an old garden on Jinuo and the tea trees are not alone. A survey published in 2024 searched three old tea gardens, on Jinuo Mountain, Jingmai Mountain and at Lao Banzhang, and counted 88 kinds of orchid across them. All but three were epiphytes, plants that perch on bark and take nothing from the tree. The gardens were more than a roof for them. Bees, flies and ants there pollinated the flowers, and seedlings of 26 kinds were found coming up. The authors put this down to gardens that kept their shade trees for hundreds of years, and argue that such places are worth protecting for the orchids alone. A clipped terrace in full sun gives an orchid little to hold on to.",
-    "sourceIds": [
-      "wu-tea-garden-orchids-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinuo-mountain:people",
-    "pageId": "jinuo-mountain",
-    "sectionKey": "people",
-    "label": "The Jino and their tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "基诺族",
-        "pinyin": "Jīnuò zú",
-        "gloss": "the Jino people"
-      },
-      {
-        "original": "凉拌茶",
-        "pinyin": "liángbàn chá",
-        "gloss": "fresh tea leaf salad"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Jino people and tea",
-    "text": "The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p39",
-      "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinuo-mountain:where-it-is",
-    "pageId": "jinuo-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Youle, now Jinuo",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "基诺山",
-        "pinyin": "Jīnuò shān",
-        "gloss": "Jinuo Mountain"
-      },
-      {
-        "original": "攸乐山",
-        "pinyin": "Yōulè shān",
-        "gloss": "Youle Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The mountain and its two names",
-    "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:guapian-ground",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "guapian-ground",
-    "label": "Core ground of Guapian",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六安瓜片",
-        "pinyin": "Lu'an Guapian",
-        "gloss": "Lu'an melon seed slices"
-      }
-    ],
-    "rev": 1,
-    "scope": "Place of Jinzhai in Guapian production.",
-    "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
-    "sourceIds": [
-      "guapian-germplasm-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:local-bushes-why",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "local-bushes-why",
-    "label": "Why the local bushes matter",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
-    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
     "sourceIds": [
-      "guapian-germplasm-2025"
+      "global-tea-hut-2021-06-p39",
+      "global-tea-hut-2021-06-p41"
     ],
     "reviewState": "approved"
   }

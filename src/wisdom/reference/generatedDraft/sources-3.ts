@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2021-07-p45",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Banpen",
+    "author": "Luo Yingyin",
+    "publishedDate": "2021-07",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2021-12-p20",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -878,6 +887,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.ipucha.com/mingjia/mingjialuncha/14633.html"
   },
   {
+    "sourceId": "ma-zhefeng-yibang-2022",
+    "publisher": "Sina",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Notes from Yibang tea mountain",
+    "author": "Ma Zhefeng",
+    "publishedDate": "2022-04-02",
+    "url": "https://k.sina.cn/article_2123370462_7e900fde00101h68t.html"
+  },
+  {
     "sourceId": "marshaln-young-puer-2013",
     "publisher": "A Tea Addict's Journal",
     "publisherRoleLabel": "Community",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "MarshalN",
     "publishedDate": "2013-09-18",
     "url": "https://marshaln.com/2013/09/really-young-puerh-is-not-really-puerh/"
-  },
-  {
-    "sourceId": "mei-2017",
-    "publisher": "Food Chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Formation and emission of linalool in tea leaves infested by tea green leafhopper",
-    "author": "Mei Xin",
-    "publishedDate": "2017-12",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/28764007/"
-  },
-  {
-    "sourceId": "meng-forest-tea-arthropods-2021",
-    "publisher": "Ecosphere",
-    "publisherRoleLabel": "Original research",
-    "title": "Effects of different tea plantation management systems on arthropod assemblages and network structure",
-    "author": "Yuanyuan Meng and colleagues",
-    "publishedDate": "2021-07",
-    "url": "https://doaj.org/article/40e91919b41141eabc7725c220272d9a"
   }
 ];

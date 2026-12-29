@@ -3,6 +3,270 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "white-needle-golden-lotus:aroma-why",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "aroma-why",
+    "label": "What a wet pile does to scent",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "荷香",
+        "pinyin": "he xiang",
+        "gloss": "lotus scent"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma chemistry of ripe pu-er and the lotus word",
+    "text": "Two forces work in a ripe pu'er pile: heat with moisture, and living microbes. A 2024 study by Li and colleagues separated them by fermenting one pile sterile and letting the other go naturally. Heat and moisture alone built plum like and sweet notes. Microbes brought the aged, stale smell, and when the authors added gallic acid, a compound found in tea leaf, they could show that microbes were the main makers of methoxybenzenes, the compounds behind much of that smell. The study did not look for lotus, so the scent in the name stays a drinker's word and not a measured one.",
+    "sourceIds": [
+      "li-pile-aroma-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:definition",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "definition",
+    "label": "What the name means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "白针金莲",
+        "pinyin": "bai zhen jin lian",
+        "gloss": "white needle, golden lotus"
+      },
+      {
+        "original": "熟茶",
+        "pinyin": "shu cha",
+        "gloss": "ripe tea"
+      },
+      {
+        "original": "荷香",
+        "pinyin": "he xiang",
+        "gloss": "lotus scent"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the name and what it is",
+    "text": "White Needle Golden Lotus, bai zhen jin lian, is a name for a ripe pu'er of small, bud rich leaf, tied to the Menghai Tea Factory. The needles are the thin, tight buds, and the lotus points to a scent drinkers look for in the cup. Ripe means the leaf was wet piled and fermented before it was sold. The name belongs to one family of recipes, not to a leaf grade or a kind of plant, and no lotus goes into the tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:lotus",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "lotus",
+    "label": "An older lotus",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "芽茶",
+        "pinyin": "ya cha",
+        "gloss": "bud tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The lotus comparison in a book of 1775",
+    "text": "The lotus comparison is far older than ripe tea. A Qing book of 1775, retold by the writer Yang Kai, says that bud tea from the Puerh area, picked before Grain Rain and left unpressed, had a flavour as sweet as lotus flowers and a colour as green as lotus leaves. That was fresh, green leaf. The later name borrows the flower for a dark, fermented tea, so the old line is a cousin of the name and not proof of where the recipe came from.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:notice",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of teas under this name",
+    "text": "People often look for a lotus leaf or lotus flower scent, a soft and sweet cup, a deep red liquor and small, golden tipped leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:raw-question",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "raw-question",
+    "label": "Why some old ripe tea is called raw",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why old ripe tea can be taken for raw",
+    "text": "Early ripe tea was often fermented only part of the way, and such tea has been sold as raw to people who did not know the difference. Age blurs the line further, since old leaf of both kinds darkens. White Needle Golden Lotus is a ripe tea's name, so a raw label beside it is a contradiction to settle from the leaf and not from the wording.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:two-names",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "two-names",
+    "label": "Two orders of the same words",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "金针白莲",
+        "pinyin": "jin zhen bai lian",
+        "gloss": "golden needle, white lotus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Relation of the two names",
+    "text": "The Menghai cake sold today is called Golden Needle White Lotus, jin zhen bai lian, with the two colours swapped. White Needle Golden Lotus is commonly given as the earlier name, attached to loose ripe tea of the 1980s. Collectors dispute whether the later cake continues that tea or only borrows its name, and other factories have pressed cakes under both.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "white:ageing",
+    "pageId": "white",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing white tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [
+      {
+        "original": "老白茶",
+        "pinyin": "lǎo bái chá",
+        "gloss": "old white tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "Well-made, dry white tea is kept to age, and the trade speaks of new white tea and old white tea, lao bai cha. Over the years it changes rather than going stale: the fresh hay and floral notes give way to honey, dried fruit, jujube, herbs and wood, the liquor turns deeper and redder, and the body rounder and thicker. There is no agreed number of years at which white tea counts as aged. Keep it dry, sealed and away from light, damp and strong smells.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "white:brewing",
+    "pageId": "white",
+    "sectionKey": "brewing",
+    "label": "Brewing white tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "The more delicate the leaf, the cooler the water. Weigh about 5 grams for 100 ml, roughly a third of a gaiwan, because white tea is light and bulky and a spoon will mislead you. Silver Needle takes water around 85 to 90°C and a first steep of 20 to 30 seconds, since the downy buds give up their flavour slowly. White Peony takes water a little hotter, up to about 95°C, and Shou Mei water at or just off the boil. Add 5 to 10 seconds each round, for five to eight infusions. Aged white tea and cakes take boiling water and a quick rinse, which wakes the leaf; keep the first pours short and lengthen them as the pressed leaf opens.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "white:common-impressions",
+    "pageId": "white",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "In young white tea: a sweet, light cup, often floral, with hay and a honeyed finish. Silver Needle is the softest, with hay and gentle flowers; White Peony is fuller; Gong Mei and Shou Mei are stronger and rounder, with dried fruit and herbs.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "white:definition",
+    "pageId": "white",
+    "sectionKey": "definition",
+    "label": "What white tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [
+      {
+        "original": "白茶",
+        "pinyin": "bái chá",
+        "gloss": "white tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "White tea is the tea made with the fewest steps: the leaf is only withered and dried. It is never heated to stop its change, never rolled and never bruised, so the leaf keeps its natural shape and the white down on its buds stays, which gives the tea its name. It oxidises only lightly and slowly as it withers, by the leaf’s own enzymes; the Chinese trade calls it slightly fermented. White tea is made mainly in Fujian, and other regions, Yunnan among them, now make it too.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "white:fuding-and-zhenghe",
+    "pageId": "white",
+    "sectionKey": "fuding-and-zhenghe",
+    "label": "Fuding and Zhenghe",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [
+      {
+        "original": "福鼎大白",
+        "pinyin": "fúdǐng dàbái",
+        "gloss": "Fuding Da Bai"
+      },
+      {
+        "original": "政和大白",
+        "pinyin": "zhènghé dàbái",
+        "gloss": "Zhenghe Da Bai"
+      }
+    ],
+    "rev": 2,
+    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
+    "text": "The two main homes of white tea are Fuding and Zhenghe, both in Fujian, and each grows its own cultivar: Fuding Da Bai, which wakes early and has plump, downy buds, and Zhenghe Da Bai, a bush with larger leaves that buds later. Fuding is the home of Silver Needle and of the best-known white tea; Zhenghe, further inland, is described as making a fuller tea. Jianyang is a white tea county too, known mostly for Gong Mei and Shou Mei.",
+    "sourceIds": [
+      "wikipedia-fuding-dabai-2026",
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "white:grades",
     "pageId": "white",
     "sectionKey": "grades",
@@ -685,279 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A population has no parents to name, but it does have a family shape. A 2022 study compared 137 tea plants from Wuyi and nearby by their DNA. The old seed-grown bushes of the mountain fell into two groups. One, which includes plants from Xingcun, on the rock tea side, had mixed with teas from elsewhere in Fujian. The other, from Tongmu Guan and the neighbouring counties, stood more on its own. Both were distinct from the wild tea sampled in Fujian.",
     "sourceIds": [
       "liu-2022-wuyi-snp"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-cai-cha:seed-why",
-    "pageId": "wuyi-cai-cha",
-    "sectionKey": "seed-why",
-    "label": "Why every seedling differs",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Self-incompatibility and seed variation",
-    "text": "A tea flower largely refuses its own pollen, a trait called self-incompatibility, so a seed almost always has two different parents. Each parent is itself mixed, with many genes that come in two unlike copies. The seeds of one bush therefore repeat neither the bush nor each other. A garden grown from seed is a crowd of siblings and cousins, each a little different in leaf and scent. That is also why it is good ground for finding something new: a fresh character can turn up in any seedling, and only a cutting will copy it unchanged.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "japan-ssr-parentage-2021",
-      "tea-self-incompatibility-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-cai-cha:uses",
-    "pageId": "wuyi-cai-cha",
-    "sectionKey": "uses",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
-    },
-    "terms": [
-      {
-        "original": "桐木",
-        "pinyin": "Tóngmù",
-        "gloss": "Tongmu village"
-      },
-      {
-        "original": "正山小种",
-        "pinyin": "Zhèngshān Xiǎozhǒng",
-        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Red tea and rock oolong",
-    "text": "In Tongmu, high in the Wuyi nature reserve, Cai Cha is the leaf of Lapsang Souchong. A 2026 study of aged Lapsang took all its leaf from one Tongmu garden of Wuyi Cai Cha. Lower down among the cliffs it goes into rock oolong, and in the later twentieth century it and Shui Xian were the main materials there. Most rock gardens are now planted with chosen clones such as Rou Gui and Shui Xian.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p55",
-      "lapsang-longan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-mountains:nature",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "nature",
-    "label": "Why tea grows well here",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [
-      {
-        "original": "岩",
-        "pinyin": "yán",
-        "gloss": "rock; cliff"
-      }
-    ],
-    "rev": 1,
-    "scope": "The physical setting of Wuyi (rock, climate, fog) as the commonly given reason for its tea; not a claim about any single tea.",
-    "text": "Wuyi is steep, wet and misty. The mountains hold in warm air from the sea, so rain is heavy and fog is common through the year. In the eastern part, red sandstone peaks rise out of the Nine-Bend River gorge as cliffs with flat tops. The west is mostly volcanic rock and granite. Tea bushes grow in the thin, stony soil of the ravines, on ledges and between rocks, where the ground drains fast and mist settles on the slopes. This is the reason people give for the mineral, stony character they look for in Wuyi tea, and for the slow growth of the bushes.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-mountains:on-a-label",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "on-a-label",
-    "label": "Wuyi on a label",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "What the word Wuyi on a tea's origin does and does not tell a buyer.",
-    "text": "Wuyi is a famous name, and it is used on a wide range of tea. As a protected name, Wuyi rock tea is oolong grown anywhere in Wuyishan City from suitable cultivars and made by the Wuyi method. The scenic area is a much smaller core inside that. Tea from other parts of Fujian can still be sold with a Wuyi style name, and the name Da Hong Pao in particular is used loosely. A label that says only Wuyi or Wuyi Mountains, without naming a zone or a pit, does not say how close to the core the tea grew. Ask for the zone and the cultivar when you want to know.",
-    "sourceIds": [
-      "rougui-origin-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-mountains:two-teas",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "two-teas",
-    "label": "Two kinds of tea, two parts of the mountain",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [
-      {
-        "original": "桐木",
-        "pinyin": "Tóngmù",
-        "gloss": "Tongmu village, source of Lapsang Souchong"
-      },
-      {
-        "original": "正山小种",
-        "pinyin": "zhèngshān xiǎozhǒng",
-        "gloss": "Lapsang Souchong"
-      }
-    ],
-    "rev": 1,
-    "scope": "That Wuyi covers both rock oolong and Lapsang from the northern edge, from different ground.",
-    "text": "Wuyi is known for two very different teas, and they come from different ground. Rock oolong, such as Da Hong Pao, Rougui and Shui Xian, comes from the rocky valleys and cliffs lower down. Lapsang Souchong, the original smoked black tea, comes from the high northern edge of the range around Tongmu village, close to the Jiangxi border, in forested country that is also protected. Tongmu is widely called the birthplace of Chinese black tea. Both are sold as Wuyi tea, so a Wuyi label does not tell you which kind you have. The pages on rock tea and Lapsang cover each.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-mountains:where-it-is",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "where-it-is",
-    "label": "Where the Wuyi Mountains are",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [
-      {
-        "original": "武夷山",
-        "pinyin": "Wǔyíshān",
-        "gloss": "Wuyi Mountains; also the city of Wuyishan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and protected status of the Wuyi Mountains as a tea place.",
-    "text": "The Wuyi Mountains run along the border of northern Fujian and Jiangxi in south-east China. The tea town is Wuyishan City, in Fujian. The range is a UNESCO World Heritage site, listed in 1999, and much of it is protected forest and nature reserve. Tea grows in several different parts of it, from the river valleys to the high northern edge, and the parts make different teas.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-mountains:zones",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "zones",
-    "label": "The core, the edge and the river banks",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正岩",
-        "pinyin": "zhèngyán",
-        "gloss": "true rock; the core zone"
-      },
-      {
-        "original": "半岩",
-        "pinyin": "bànyán",
-        "gloss": "half rock; the ring around the core"
-      },
-      {
-        "original": "洲茶",
-        "pinyin": "zhōuchá",
-        "gloss": "river-bank or islet tea"
-      },
-      {
-        "original": "外山茶",
-        "pinyin": "wàishānchá",
-        "gloss": "outer-mountain tea"
-      },
-      {
-        "original": "三坑两涧",
-        "pinyin": "sān kēng liǎng jiàn",
-        "gloss": "three pits and two streams; the best-known core sites"
-      }
-    ],
-    "rev": 1,
-    "scope": "The trade's zone naming for rock tea within Wuyi; describes a classification habit, not the quality of any one lot.",
-    "text": "The trade sorts Wuyi tea by how stony the ground is and how close it is to the scenic core. Zheng yan, true rock, is the core of about 70 square kilometres, with steep rocky ground. Its best-known part is the three pits and two streams, among them Niulan Keng and Huiyuan Keng. Ban yan, half rock, is the ring around the core, with less rock in the soil. Zhou cha is tea from the flat, sandy ground along the river. Wai shan, outer mountain, is tea from farther away still. Most buyers and growers say the stony character fades with distance from the core, though the zones are a trade habit and not a guarantee of any one cup. The shop's page on Wuyi rock tea covers how these teas are made and judged.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:on-a-label",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "on-a-label",
-    "label": "Reading it on a label",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "label reading",
-    "text": "Three Cranes or Wuzhou Tea Factory on a basket names the maker. It does not give an age, a garden or a grade. It also does not stand for every tea sold as Wuzhou Liu Bao, since several other brands come from the same city.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:piling-history",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "piling-history",
-    "label": "Building a better heap",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [
-      {
-        "original": "堆闷",
-        "pinyin": "dui men",
-        "gloss": "piling steamed leaf to ferment"
-      }
-    ],
-    "rev": 1,
-    "scope": "hot heaping in refining, 1950s",
-    "text": "In its early days the factory steamed the rough leaf and heaped it about a metre high to ferment. From 1956 it built the heap to about one and a half metres, adding steamed leaf layer by layer, walling it with boards of China fir and laying a wet straw mat over the top. After about a day the tea was ready for its second steaming.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p41"
     ],
     "reviewState": "approved"
   }

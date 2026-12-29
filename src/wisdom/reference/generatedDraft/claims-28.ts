@@ -5,6 +5,229 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jingmai:common-impressions",
+    "pageId": "jingmai",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "jingmai",
+    "text": "Sellers and drinkers most often name a strong flower or fruit fragrance and a sweetness that comes early and lasts. Some find the bitterness light and the astringency stronger. Spring tea is said to carry more fragrance than summer or autumn tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "jingmai",
+        "text": "Sellers and drinkers most often name a strong flower or fruit fragrance and a sweetness that comes early and lasts. Some find the bitterness light and the astringency stronger. Spring tea is said to carry more fragrance than summer or autumn tea.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:companions",
+    "pageId": "jingmai",
+    "sectionKey": "companions",
+    "label": "Plants that live on the tea trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "附生植物",
+        "pinyin": "fùshēng zhíwù",
+        "gloss": "epiphytes"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two botanical surveys; the orchid count covers three mountains",
+    "text": "The old tea trees carry gardens of their own. A survey of 343 trees at Jingmai found epiphytes, plants that perch on bark, on 27% of them, 19 species in all. The wider the canopy and the thicker the base of the trunk, the more it carried. A later search of three old tea gardens, at Jingmai, Jinuo and Lao Banzhang, counted 88 kinds of orchid across them.",
+    "sourceIds": [
+      "wang-jingmai-epiphytes-2017",
+      "wu-tea-garden-orchids-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two botanical surveys; the orchid count covers three mountains",
+        "text": "The old tea trees carry gardens of their own. A survey of 343 trees at Jingmai found epiphytes, plants that perch on bark, on 27% of them, 19 species in all. The wider the canopy and the thicker the base of the trunk, the more it carried. A later search of three old tea gardens, at Jingmai, Jinuo and Lao Banzhang, counted 88 kinds of orchid across them.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both abstracts opened and numbers checked",
+        "evidenceIds": [
+          "EVIDENCE-6678874FC42017268E392F41",
+          "EVIDENCE-EC6EDA29431BD1CF3F59E509"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:forest-tea",
+    "pageId": "jingmai",
+    "sectionKey": "forest-tea",
+    "label": "Forest tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "jingmai",
+    "text": "The tea grows under the shade of the forest, with little pruning, and the trees are tall. The trade values Jingmai for this forest setting and for its old trees. It is sold as Pu’er, both raw and ripe, under the mountain’s name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "jingmai",
+        "text": "The tea grows under the shade of the forest, with little pruning, and the trees are tall. The trade values Jingmai for this forest setting and for its old trees. It is sold as Pu’er, both raw and ripe, under the mountain’s name.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:history",
+    "pageId": "jingmai",
+    "sectionKey": "history",
+    "label": "Who grew it and since when",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "jingmai",
+        "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years. An oral story names an ancestor of the Bulang as the first to tend the wild tea, but it is a story, not a record.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:keeping",
+    "pageId": "jingmai",
+    "sectionKey": "keeping",
+    "label": "How the forest gardens are tended",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Interview study of Jingmai growers, 2021 to 2022",
+    "text": "A study that interviewed 93 local people in 2021 and 2022 describes light work. Nearly all of the growers weed, about half prune, mostly side branches, and a third do some pest control, chiefly by taking off diseased branches. None use fertiliser or pesticide in the old gardens. The trees stand 1.5 to 7 metres apart in the shade, and a belt of old forest about 40 metres wide is left between the gardens and the villages.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Interview study of Jingmai growers, 2021 to 2022",
+        "text": "A study that interviewed 93 local people in 2021 and 2022 describes light work. Nearly all of the growers weed, about half prune, mostly side branches, and a third do some pest control, chiefly by taking off diseased branches. None use fertiliser or pesticide in the old gardens. The trees stand 1.5 to 7 metres apart in the shade, and a belt of old forest about 40 metres wide is left between the gardens and the villages.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All numbers checked in the opened study",
+        "evidenceIds": [
+          "EVIDENCE-1A70A7CA66137265BFD595F4",
+          "EVIDENCE-626955AD91A20C0BF33025F5",
+          "EVIDENCE-A4D8F8C85CA8E67D7B701BF6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:leaf",
+    "pageId": "jingmai",
+    "sectionKey": "leaf",
+    "label": "Big, dark and rough to look at",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old leaf is big, dark and rough to look at. In the early 2000s buyers preferred the neater leaf of the terraces.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The old leaf is big, dark and rough to look at. In the early 2000s buyers preferred the neater leaf of the terraces.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-162236B0BE55E1174DED2D88"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jingmai:listing",
     "pageId": "jingmai",
     "sectionKey": "listing",
@@ -286,7 +509,7 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "jinuo-mountain:history-history",
     "pageId": "jinuo-mountain",
     "sectionKey": "history-history",
-    "label": "A fort, then rubber",
+    "label": "Rubber, and a new name",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -302,12 +525,11 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "Simao"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "Political and farming history",
-    "text": "In 1729 the Qing court put an official on Youle with a brick wall and 500 soldiers. Rebellion and malaria drove the office back to Simao within about seven years. In the Republic, a quarrel with merchants over tea brought in troops, and the people fled. Rubber came with the state farms of the 1960s and took over many slopes. Then in 1979 the Jino were recognised as one of China's peoples and the mountain took their name, which left buyers unsure where Youle had gone.",
+    "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p41",
-      "jino-people-zhwiki"
+      "global-tea-hut-2021-06-p41"
     ],
     "reviewState": "approved",
     "previousRevisions": [
@@ -322,6 +544,18 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-A8FD7122811327628B68341A",
           "EVIDENCE-625906A4FE1E6FB638F65957"
         ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Political and farming history",
+        "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+        "evidenceIds": [
+          "EVIDENCE-A8FD7122811327628B68341A",
+          "EVIDENCE-91AC366A2205C9728CE0FB7B"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -330,7 +564,7 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "jinuo-mountain:known-for",
     "pageId": "jinuo-mountain",
     "sectionKey": "known-for",
-    "label": "What Youle is known for",
+    "label": "First on the list",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -340,9 +574,9 @@ export const PART: readonly DraftClaim[] = [
       ]
     },
     "terms": [],
-    "rev": 1,
+    "rev": 2,
     "scope": "General reputation, not any lot",
-    "text": "Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. Manzhuan is called the strongest of the six as well, so the title is shared.",
+    "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
     "sourceIds": [
       "global-tea-hut-2021-06-p35",
       "global-tea-hut-2021-06-p41"
@@ -356,6 +590,18 @@ export const PART: readonly DraftClaim[] = [
         "text": "Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. Manzhuan is called the strongest of the six as well, so the title is shared.",
         "approvedAt": "2026-12-24",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quotes checked; list order no longer called a ranking",
+        "evidenceIds": [
+          "EVIDENCE-6D165B22D6F30634B58C259F",
+          "EVIDENCE-F6640B18F7CC3E4504FCBB2B"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "General reputation, not any lot",
+        "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
         "evidenceIds": [
           "EVIDENCE-6D165B22D6F30634B58C259F",
           "EVIDENCE-F6640B18F7CC3E4504FCBB2B"
@@ -406,6 +652,44 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes and villages checked in the opened article",
         "evidenceIds": [
           "EVIDENCE-E0D5B0741F0D5BA2C7CD5762"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinuo-mountain:leaf",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "leaf",
+    "label": "Strong tea from smaller leaves",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p39",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "evidenceIds": [
+          "EVIDENCE-6D165B22D6F30634B58C259F",
+          "EVIDENCE-2DE39B5A6634E485BF18C7D4"
         ]
       }
     ],
@@ -463,7 +747,7 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "jinuo-mountain:people",
     "pageId": "jinuo-mountain",
     "sectionKey": "people",
-    "label": "The Jino and their tea",
+    "label": "Why the name stayed quiet",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -484,12 +768,10 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "fresh tea leaf salad"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "The Jino people and tea",
-    "text": "The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known.",
+    "text": "Until about 2013 most growers here sold their leaf fresh and left the making to others, which is part of why Youle stayed quiet while its neighbours became known.",
     "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p39",
       "global-tea-hut-2021-06-p41"
     ],
     "reviewState": "approved",
@@ -505,6 +787,71 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-01270B6FA3FF6B6E1833178A",
           "EVIDENCE-7D4EC4BBB1F89DE76CFF467B",
           "EVIDENCE-2DE39B5A6634E485BF18C7D4"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The Jino people and tea",
+        "text": "Until about 2013 most growers here sold their leaf fresh and left the making to others, which is part of why Youle stayed quiet while its neighbours became known.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+        "evidenceIds": [
+          "EVIDENCE-7D4EC4BBB1F89DE76CFF467B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinuo-mountain:story",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "story",
+    "label": "The people who were left behind",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "攸乐",
+        "pinyin": "yōulè",
+        "gloss": "Youle"
+      },
+      {
+        "original": "操腰",
+        "pinyin": "cāoyāo",
+        "gloss": "Caoyao"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
+    "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p41",
+      "jino-people-zhwiki",
+      "sina-jino-mountain"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
+        "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "evidenceIds": [
+          "EVIDENCE-01270B6FA3FF6B6E1833178A",
+          "EVIDENCE-A8FD7122811327628B68341A",
+          "EVIDENCE-625906A4FE1E6FB638F65957",
+          "EVIDENCE-F27E242C161462AE3AF22B4C",
+          "EVIDENCE-66AF31F99A215A0BBD1EDF51"
         ]
       }
     ],
@@ -599,348 +946,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-033575E16C44B371CCCE2E03",
           "EVIDENCE-0C4C7493E66F54771B288604"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:local-bushes-why",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "local-bushes-why",
-    "label": "Why the local bushes matter",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
-    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
-    "sourceIds": [
-      "guapian-germplasm-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
-        "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; count corrected, 15 of the 217 plants are from Yunnan",
-        "evidenceIds": [
-          "EVIDENCE-BA35EF702D21599780B2AB7E",
-          "EVIDENCE-0847AF00654521AD50854E60",
-          "EVIDENCE-66F6B30D66BDA03793AFDFC1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:where-it-is",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "where-it-is",
-    "label": "The Dabie mountains corner of Anhui",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大别山",
-        "pinyin": "Dabie Shan",
-        "gloss": "the Dabie mountains"
-      },
-      {
-        "original": "天堂寨",
-        "pinyin": "Tiantangzhai",
-        "gloss": "the main peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "Position and terrain.",
-    "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
-    "sourceIds": [
-      "wiki-jinzhai-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Position and terrain.",
-        "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Position, peak and reservoir read in the county article",
-        "evidenceIds": [
-          "EVIDENCE-D8738DC6867D7BEA56404CBC",
-          "EVIDENCE-76C600757B2678BA4593635D",
-          "EVIDENCE-5D45DDC7B64BE99E7C4C1600"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ju-duo-zai:definition",
-    "pageId": "ju-duo-zai",
-    "sectionKey": "definition",
-    "label": "What Ju Duo Zai is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ju-duo-zai"
-    },
-    "terms": [
-      {
-        "original": "锯朵仔",
-        "pinyin": "ju duo zai",
-        "gloss": "little saw leaf"
-      },
-      {
-        "original": "杏仁香",
-        "pinyin": "xing ren xiang",
-        "gloss": "almond fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, leaf trait and scent family.",
-    "text": "Ju Duo Zai, roughly the little saw, is a Phoenix Mountain bush grown for Dancong. It is named for its leaf, whose edge is cut with teeth sharp enough to call a saw blade to mind. It belongs to the scent family of almond, and its tea is often written with both names, the bush first and the fragrance after: Ju Duo Zai Xing Ren Xiang.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, leaf trait and scent family.",
-        "text": "Ju Duo Zai, roughly the little saw, is a Phoenix Mountain bush grown for Dancong. It is named for its leaf, whose edge is cut with teeth sharp enough to call a saw blade to mind. It belongs to the scent family of almond, and its tea is often written with both names, the bush first and the fragrance after: Ju Duo Zai Xing Ren Xiang.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three independent places and the live almond page agree",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ju-duo-zai:dna-why",
-    "pageId": "ju-duo-zai",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ju-duo-zai"
-    },
-    "terms": [
-      {
-        "original": "乌叶",
-        "pinyin": "wu ye",
-        "gloss": "black leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study.",
-    "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One sample in one chloroplast study.",
-        "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 opened; same finding as live almond page",
-        "evidenceIds": [
-          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
-          "EVIDENCE-0D43687924C613D68073A2F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ju-duo-zai:naming",
-    "pageId": "ju-duo-zai",
-    "sectionKey": "naming",
-    "label": "Named by the leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ju-duo-zai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dancong naming by leaf appearance; Ju Duo Zai is an example by its own name.",
-    "text": "Phoenix growers name their bushes in several ways: for a flower the scent recalls, for something the tree resembles, for the look of the finished tea, and for the leaf. One local count found around twenty-five names of the leaf kind among more than eighty, persimmon leaf, pomelo leaf and bamboo leaf among them. A leaf name is a practical one in a garden, since a picker can check it by eye. Scent only shows itself once the tea is made.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dancong naming by leaf appearance; Ju Duo Zai is an example by its own name.",
-        "text": "Phoenix growers name their bushes in several ways: for a flower the scent recalls, for something the tree resembles, for the look of the finished tea, and for the leaf. One local count found around twenty-five names of the leaf kind among more than eighty, persimmon leaf, pomelo leaf and bamboo leaf among them. A leaf name is a practical one in a garden, since a picker can check it by eye. Scent only shows itself once the tea is made.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p27 opened, counts read there",
-        "evidenceIds": [
-          "EVIDENCE-AA96104C7F2DAA7AF43D4DA4",
-          "EVIDENCE-1B89AA98B606F4E89B8A58A8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "junshan-island-hunan:river-goddesses-history",
-    "pageId": "junshan-island-hunan",
-    "sectionKey": "river-goddesses-history",
-    "label": "Named for two river goddesses",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "junshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "湘妃",
-        "pinyin": "Xiang Fei",
-        "gloss": "consorts of the Xiang river"
-      }
-    ],
-    "rev": 1,
-    "scope": "Old names and legend.",
-    "text": "The island was anciently Mount Xiang, and also Mount Dongting. Its present name comes from the legend of the Xiang river goddesses, Ehuang and Nuying, who followed their husband the sage king Shun south and were kept back by storms on the lake. When news came that he had died, their tears mottled the bamboo, and they died of grief. A tomb to them stands on the island.",
-    "sourceIds": [
-      "wiki-junshan-island-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Old names and legend.",
-        "text": "The island was anciently Mount Xiang, and also Mount Dongting. Its present name comes from the legend of the Xiang river goddesses, Ehuang and Nuying, who followed their husband the sage king Shun south and were kept back by storms on the lake. When news came that he had died, their tears mottled the bamboo, and they died of grief. A tomb to them stands on the island.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legend read in the island article and called one",
-        "evidenceIds": [
-          "EVIDENCE-0662559BB5A23D1097BE6D24",
-          "EVIDENCE-675689130EADB73BC49D4B5B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "junshan-island-hunan:where-it-is",
-    "pageId": "junshan-island-hunan",
-    "sectionKey": "where-it-is",
-    "label": "An island in Dongting Lake",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "junshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "君山银针",
-        "pinyin": "jun shan yin zhen",
-        "gloss": "Junshan Silver Needle"
-      }
-    ],
-    "rev": 1,
-    "scope": "Position and size.",
-    "text": "Junshan is a small island, under 1 square kilometre, in Dongting Lake at Yueyang in Hunan. It is described as an oval with 72 small peaks, and it was once a Daoist retreat. It is the home of Junshan Yinzhen, the yellow bud tea, and the smallness of the ground is the first thing to know about the name.",
-    "sourceIds": [
-      "wiki-junshan-island-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Position and size.",
-        "text": "Junshan is a small island, under 1 square kilometre, in Dongting Lake at Yueyang in Hunan. It is described as an oval with 72 small peaks, and it was once a Daoist retreat. It is the home of Junshan Yinzhen, the yellow bud tea, and the smallness of the ground is the first thing to know about the name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Island facts opened; the tea agrees with the live Junshan Yinzhen page",
-        "evidenceIds": [
-          "EVIDENCE-498EDDCB2CAA45FED7F55504",
-          "EVIDENCE-B8729AA2C5AC2D2901CDFBD2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "junshan-yinzhen:definition",
-    "pageId": "junshan-yinzhen",
-    "sectionKey": "definition",
-    "label": "Buds from one island",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "junshan",
-        "yinzhen"
-      ],
-      "origin_includes": [
-        "hunan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "君山",
-        "pinyin": "Junshan",
-        "gloss": "the island in Dongting Lake"
-      },
-      {
-        "original": "银针",
-        "pinyin": "yinzhen",
-        "gloss": "silver needle"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity and name",
-    "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds.",
-    "sourceIds": [
-      "wiki-junshan-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Identity and name",
-        "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Opened entry says each part; agrees with the live yellow page",
-        "evidenceIds": [
-          "EVIDENCE-52AC5F971BD0E90050E29DAC"
         ]
       }
     ],

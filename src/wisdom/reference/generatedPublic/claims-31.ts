@@ -3,6 +3,229 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "qi-men-zhong:definition",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "definition",
+    "label": "What the Qimen bush is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "祁门种",
+        "pinyin": "Qimen zhong",
+        "gloss": "Qimen variety"
+      },
+      {
+        "original": "槠叶种",
+        "pinyin": "zhu ye zhong",
+        "gloss": "zhu-leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "name and kind of plant",
+    "text": "Qimen Zhong, the Qimen variety, is the local tea bush of Qimen county in southern Anhui, the plant behind Keemun red tea. It is a population and not a clone. The bushes were raised from seed, so they share a home and a general character while each one differs a little. The type most often named within it is Zhuye Zhong, after a leaf likened to that of the zhu, an evergreen tree of the oak family, and the two names are often used for one another.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:notice",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "red tea from Qimen leaf, not one lot",
+    "text": "In red tea from the Qimen bush people often notice fine, dark strips of leaf, a smell of honey or orchids, sometimes a faint smokiness, and a sweet, delicate cup.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:origin-history",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "origin-history",
+    "label": "Older than the red tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "安茶",
+        "pinyin": "An cha",
+        "gloss": "the basket tea of Qimen, also sold as Liu An"
+      }
+    ],
+    "rev": 1,
+    "scope": "what the bushes made before and after 1875",
+    "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21",
+      "global-tea-hut-2017-06-p37"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:parentage",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "parentage",
+    "label": "What the DNA says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "genetic study of Huangshan landraces",
+    "text": "A population grown from seed has many parents, so there is no single cross to name. A 2025 study took 287 local tea plants from six districts and counties around Huangshan, Qimen among them. It found plenty of difference from plant to plant and little distance between one county and the next, which the authors put down to how close together they lie. The same paper warns that these old seed gardens have been shrinking as farmers replant with clones.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:plant",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "plant",
+    "label": "The leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "leaf form and seed propagation",
+    "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:relatives",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "relatives",
+    "label": "Not the only Keemun bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "other material and names used for Keemun",
+    "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3",
+      "keemun-process-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:uses",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "uses",
+    "label": "One leaf, three teas",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "六安茶",
+        "pinyin": "Liu An cha",
+        "gloss": "basket-aged dark tea of Luxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "teas made from Qimen leaf",
+    "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-zi-bing:definition",
+    "pageId": "qi-zi-bing",
+    "sectionKey": "definition",
+    "label": "Seven cakes, one name",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "qi-zi-bing"
+    },
+    "terms": [
+      {
+        "original": "七子饼",
+        "pinyin": "qi zi bing",
+        "gloss": "seven son cake"
+      },
+      {
+        "original": "圆茶",
+        "pinyin": "yuan cha",
+        "gloss": "round tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The cake and its name, any pu'er",
+    "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
+    "sourceIds": [
+      "wikipedia-puer",
+      "wikipedia-zh-puer",
+      "wikipedia-zh-qizi-bing"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-zi-bing:history",
+    "pageId": "qi-zi-bing",
+    "sectionKey": "history",
+    "label": "From round tea to seven sons",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "qi-zi-bing"
+    },
+    "terms": [
+      {
+        "original": "雍正",
+        "pinyin": "Yongzheng",
+        "gloss": "emperor who reigned 1722 to 1735"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and bundle history; dates as told",
+    "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
+    "sourceIds": [
+      "global-tea-hut-2020-05-p5",
+      "wikipedia-zh-qizi-bing"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "qi-zi-bing:papers",
     "pageId": "qi-zi-bing",
     "sectionKey": "papers",
@@ -740,228 +963,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The leaf is mature: one study describes a bud with five leaves. It is fixed at high heat, rolled and dried in the sun, which gives a rough raw tea. That is wetted and heaped in a large pile, turned three times, and then left to rest for some months. Only after this is it steamed, pressed into bricks and dried.",
     "sourceIds": [
       "feng-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-zhuan:pile-why",
-    "pageId": "qing-zhuan",
-    "sectionKey": "pile-why",
-    "label": "What happens in the pile",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_any": [
-        "qingzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "two studies from one Hubei research group",
-    "text": "A 2023 study sampled a factory pile in Chibi ten times, every other day, and read the DNA of what was living in it. The community shifted from one led by bacteria to one rich in fungi. As the heap warmed, heat loving moulds of the Talaromyces and Rasamsonia kinds appeared, and they grew strongly in the last stage, while Aspergillus was present from start to end. The authors name these moulds, together with Penicillium, as key makers of the tea's character. An earlier study followed the leaf itself through every step of making and found that the pile changes its chemistry more than any other stage.",
-    "sourceIds": [
-      "feng-2020",
-      "feng-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "que-she:definition",
-    "pageId": "que-she",
-    "sectionKey": "definition",
-    "label": "What Que She is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "que-she"
-    },
-    "terms": [
-      {
-        "original": "雀舌",
-        "pinyin": "que she",
-        "gloss": "sparrow's tongue"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and kind of plant.",
-    "text": "Que She, Sparrow's Tongue, is a Wuyi bush for rock oolong, named for its small, narrow, pointed leaves. The same words are better known from green and yellow tea, where they describe a slim young bud of that shape. In Wuyi they name a plant, and the finished tea is a dark twisted oolong like its neighbours.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "que-she:leaf-why",
-    "pageId": "que-she",
-    "sectionKey": "leaf-why",
-    "label": "Small leaf, rich in theanine",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "que-she"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fresh leaf in one 2018 study.",
-    "text": "A 2018 study measured fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. Que She was one of three that stood out for amino acids, beside Bai Ji Guan and Shui Jin Gui. It had 11.63 mg of theanine per gram, where Da Hong Pao had 2.61 and Bei Dou 0.8, and more glutamine than any other. Those are compounds tied to a brothy, savoury taste. It was also one of five bushes with almost none of the methylated catechin that Ban Tian Yao carries in quantity. So a child of Da Hong Pao, if that is what it is, can have a very different leaf from its parent.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "que-she:parentage",
-    "pageId": "que-she",
-    "sectionKey": "parentage",
-    "label": "A child of the Red Robe",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "que-she"
-    },
-    "terms": [
-      {
-        "original": "九龙窠",
-        "pinyin": "jiu long ke",
-        "gloss": "the ravine of the Da Hong Pao mother bushes"
-      }
-    ],
-    "rev": 1,
-    "scope": "Reported origin; not confirmed by DNA.",
-    "text": "By most accounts Que She was chosen in the early 1980s from seedlings of the first Da Hong Pao mother bush at Jiulongke. A tea seedling is a new plant with two parents, so this would make it a child of Da Hong Pao and not a copy, and no account names the father. Others call it a small leaved sport found among the bushes and carried on by cuttings. No DNA study has settled it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "red-oolong:common-impressions",
-    "pageId": "red-oolong",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "red",
-        "oolong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "People often notice ripe fruit and honey, a full, round, sweet cup, and a clear orange-red liquor.",
-    "sourceIds": [
-      "business-weekly-red-oolong",
-      "moa-red-oolong-2012"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "red-oolong:definition",
-    "pageId": "red-oolong",
-    "sectionKey": "definition",
-    "label": "What red oolong is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "red",
-        "oolong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "紅烏龍",
-        "pinyin": "hóng wūlóng",
-        "gloss": "red oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Red oolong is a tea from Taitung, on Taiwan’s southeast side, rolled into round, glossy, nearly black balls. It is withered hard, oxidised more than any other oolong, then roasted, and the liquor is orange-red.",
-    "sourceIds": [
-      "moa-red-oolong-2012"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "red-oolong:history",
-    "pageId": "red-oolong",
-    "sectionKey": "history",
-    "label": "A tea made to save a district",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "red",
-        "oolong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿野",
-        "pinyin": "lùyě",
-        "gloss": "Luye"
-      },
-      {
-        "original": "吳聲舜",
-        "pinyin": "wú shēngshùn",
-        "gloss": "Wu Shengshun"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Luye is a tea district in Taitung. In the 1980s its early spring and late winter tea was sought after, and at the height there were fifty or sixty factories. Then drinkers turned to high mountain tea, and tea came in from abroad. In time only a dozen or so factories were left, and gardens went wild.\n\nIn 2008 Wu Shengshun and his team at the government tea station in Taitung offered the farmers something new. It combined the making of oolong with the making of red tea. Many tea makers did not want it. The liquor was red, and nobody knew who would buy that. A few tried it all the same, there was a competition that same year, and the gardens began to grow again.",
-    "sourceIds": [
-      "business-weekly-red-oolong",
-      "moa-red-oolong-2012"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "red-oolong:patent",
-    "pageId": "red-oolong",
-    "sectionKey": "patent",
-    "label": "A claim from across the water",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "red",
-        "oolong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Twelve years after it was invented, farmers in Luye found that someone in China had applied for a patent on how to make it. Taiwan’s agriculture ministry prepared an objection.",
-    "sourceIds": [
-      "pts-red-oolong-2021"
     ],
     "reviewState": "approved"
   }

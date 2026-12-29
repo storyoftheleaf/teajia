@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2015-04-p9",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Looking Into The Dragon's Well",
+    "author": "Wu De",
+    "publishedDate": "2015-04",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2015-05-p21",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -891,15 +900,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
     "title": "Hekai",
-    "author": "Luo Yingyin",
-    "publishedDate": "2021-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-07-p45",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Banpen",
     "author": "Luo Yingyin",
     "publishedDate": "2021-07",
     "url": "https://globalteahut.org"

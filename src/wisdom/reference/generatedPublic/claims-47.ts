@@ -3,6 +3,250 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "zhao-an-county-fujian:turning-why",
+    "pageId": "zhao-an-county-fujian",
+    "sectionKey": "turning-why",
+    "label": "What harder turning does",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhaoan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "做青",
+        "pinyin": "zuo qing",
+        "gloss": "turning and resting the leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Light against heavy turning of Zhao'an Baxian oolong.",
+    "text": "Oolong's scent is made largely in the turning, when leaves are tossed, bruised and left to rest. A 2026 study made Zhao'an Baxian two ways, turned lightly and turned hard. Harder turning cut the catechins and flavonol glycosides that taste bitter and drying, raised amino acids that taste savoury, and built more of the floral and fruity volatiles, among them ocimene, geraniol and jasmone. The authors read this as the leaf answering a long stretch of wounding and stress with its own enzymes.",
+    "sourceIds": [
+      "zhaoan-baxian-turning-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhao-an-county-fujian:where-it-is",
+    "pageId": "zhao-an-county-fujian",
+    "sectionKey": "where-it-is",
+    "label": "The southern tip of Fujian",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhaoan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Position and terrain.",
+    "text": "Zhao'an is the southernmost county of Fujian, in Zhangzhou, against the Guangdong border, with Pinghe to the north and the sea of the Taiwan Strait to the south. It is mountain and coast together: the high point is 1,152 metres, valleys run down to a broken shoreline, and forest covers much of the land.",
+    "sourceIds": [
+      "wiki-zhaoan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhejiang:known-for",
+    "pageId": "zhejiang",
+    "sectionKey": "known-for",
+    "label": "A green tea province",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhejiang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The best known teas of the province",
+    "text": "Zhejiang is known above all for green tea. Its most famous name is Longjing, the flat, pan-fired leaf from the hills around West Lake in Hangzhou. Anji, in the north west, grows a bush whose first spring leaves come up almost white and turn green as the weather warms, so its tea is called Anji white although it is made as a green tea.",
+    "sourceIds": [
+      "wikipedia-en-anji-bai-cha-2026",
+      "wikipedia-longjing-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhejiang:lu-yu-history",
+    "pageId": "zhejiang",
+    "sectionKey": "lu-yu-history",
+    "label": "Where the first book of tea was finished",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhejiang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "紫笋",
+        "pinyin": "zisun",
+        "gloss": "purple bamboo shoot"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tang dynasty tea in the north of the province",
+    "text": "Lu Yu finished the Classic of Tea in Huzhou, in the north of the province, in the 700s. Nearby Changxing grew the Zisun tea of Guzhu, sent to the Tang court, and its garden is counted as the earliest imperial tea garden. Zisun means purple bamboo shoot, after buds with a purple cast whose leaves hold close around them.",
+    "sourceIds": [
+      "wikipedia-zh-zhejiang-2026",
+      "zisun-zhwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhejiang:where-it-is",
+    "pageId": "zhejiang",
+    "sectionKey": "where-it-is",
+    "label": "Hills behind a long coast",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhejiang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The province and its land",
+    "text": "Zhejiang is a province on China's east coast, just south of the mouth of the Yangtze, with Hangzhou as its capital. Plains lie in the north, but hills cover about 70 percent of the land and rise towards the south and west. Winters are short and cold, spring comes in March with rain, and the first tea is picked soon after.",
+    "sourceIds": [
+      "wikipedia-en-zhejiang-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe-da-bai:definition",
+    "pageId": "zhenghe-da-bai",
+    "sectionKey": "definition",
+    "label": "What Zhenghe Da Bai is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhenghe-da-bai"
+    },
+    "terms": [
+      {
+        "original": "政和大白茶",
+        "pinyin": "Zhenghe Da Bai Cha",
+        "gloss": "Zhenghe big white tea"
+      },
+      {
+        "original": "铁山镇",
+        "pinyin": "Tieshan zhen",
+        "gloss": "Tieshan town"
+      }
+    ],
+    "rev": 1,
+    "scope": "name, plant type, home",
+    "text": "Zhenghe Da Bai, the big white of Zhenghe, is a cultivar from Tieshan in Zhenghe, a mountain county in northern Fujian. It is a small tree with large leaves that buds late, and it is spread only from its own wood, by cuttings and layers, so the bushes are copies of one another. It was approved as a national cultivar in 1985. The leaf suits white tea, Silver Needle and White Peony among them, and it is also made into red and green.",
+    "sourceIds": [
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe-da-bai:notice",
+    "pageId": "zhenghe-da-bai",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhenghe-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "white tea from this cultivar, not one lot",
+    "text": "In white tea from Zhenghe Da Bai people often notice a deeper coloured liquor and a smell that leans to herbs, wood and age more than to flowers and fruit.",
+    "sourceIds": [
+      "fujian-white-cultivars-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe-da-bai:origin-history",
+    "pageId": "zhenghe-da-bai",
+    "sectionKey": "origin-history",
+    "label": "Where it came from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhenghe-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "early history in Zhenghe",
+    "text": "Tieshan is agreed on as the home of the bush. The date is not. One reference has Zhenghe already replanting its gardens with the big white between 1851 and 1874, while the usual local telling puts the discovery of the first plant later, around 1880. Who found it is told in more than one way. From northern and eastern Fujian it was carried after 1960 into Guangdong, Zhejiang, Jiangxi, Anhui, Hunan and Sichuan.",
+    "sourceIds": [
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe-da-bai:plant",
+    "pageId": "zhenghe-da-bai",
+    "sectionKey": "plant",
+    "label": "How it stands in the garden",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhenghe-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "habit, leaf, hardiness",
+    "text": "It grows tall for a tea bush, with branches that stand up instead of spreading. The leaves are oval, deep green, glossy and downy, and the yield is high. It takes cold and drought well and is weak against leafhoppers and red spider mites. Its spring comes after that of the Fuding bushes.",
+    "sourceIds": [
+      "tea-shoot-angle-2021",
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe-da-bai:relatives",
+    "pageId": "zhenghe-da-bai",
+    "sectionKey": "relatives",
+    "label": "Not to be confused with",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhenghe-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福安大白茶",
+        "pinyin": "Fu'an Da Bai Cha",
+        "gloss": "Fu'an big white tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "neighbouring big white cultivars",
+    "text": "Several Fujian bushes are called big white. The name describes the pale down on the buds and does not make them one family. Fuding Da Bai has smaller leaves and buds early. Fuding Da Hao is early too, but like Zhenghe Da Bai it has three sets of chromosomes. Fu'an Da Bai is a fourth white tea bush, and its white tea comes out dark in the cup as Zhenghe's does. A label that says only big white leaves the bush unnamed.",
+    "sourceIds": [
+      "fddh-genome-2026",
+      "fujian-white-cultivars-2026",
+      "wikipedia-fuding-dabai-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "zhenghe-da-bai:triploid-why",
     "pageId": "zhenghe-da-bai",
     "sectionKey": "triploid-why",
@@ -703,250 +947,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "In a 2022 study of 30 Dancong kinds, Zhu Ye paired most closely with Po Tou, the bush known for a night flower scent, and not with the orchid teas it is usually sold beside. The study read the chloroplast, whose DNA passes down from the seed parent alone. All the genomes were very alike, and the authors say that nuclear DNA is needed to settle how the bushes are related, so this is a hint about the mother's side only.",
     "sourceIds": [
       "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhuangyuan-hong:definition",
-    "pageId": "zhuangyuan-hong",
-    "sectionKey": "definition",
-    "label": "What Zhuangyuan Hong is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhuangyuan-hong"
-    },
-    "terms": [
-      {
-        "original": "状元红",
-        "pinyin": "zhuang yuan hong",
-        "gloss": "top scholar red"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wuyi named bush, its name and its namesakes",
-    "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-12-p20",
-      "wikipedia-zh-zhuangyuanhong"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhuangyuan-hong:name-why",
-    "pageId": "zhuangyuan-hong",
-    "sectionKey": "name-why",
-    "label": "Why one bush can have a name of its own",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhuangyuan-hong"
-    },
-    "terms": [
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Wuyi named bushes arise",
-    "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhudong:in-oriental-beauty",
-    "pageId": "zhudong",
-    "sectionKey": "in-oriental-beauty",
-    "label": "Zhudong and Oriental Beauty",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白毫烏龍",
-        "pinyin": "bai hao wu long",
-        "gloss": "white tip oolong"
-      },
-      {
-        "original": "北埔",
-        "pinyin": "bei pu",
-        "gloss": "Beipu"
-      },
-      {
-        "original": "峨眉",
-        "pinyin": "e mei",
-        "gloss": "Emei"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oriental Beauty in Zhudong",
-    "text": "Zhudong is one of the Hsinchu townships that grow bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, and it is named with Beipu and Emei among the larger producers. Those two neighbours carry most of the fame. Zhudong on a label tells where the leaf grew; the insect, the summer and the maker decide the rest.",
-    "sourceIds": [
-      "wikipedia-zh-taiwan-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhudong:where-it-is",
-    "pageId": "zhudong",
-    "sectionKey": "where-it-is",
-    "label": "Where Zhudong is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "樹杞林",
-        "pinyin": "shu qi lin",
-        "gloss": "old name of Zhudong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhudong Township geography and past",
-    "text": "Zhudong is a township in central Hsinchu County, on the south bank of the Touqian River, next to Beipu. Most of it is low ground and terraced hills under 300 metres, falling from the mountain edge in the southeast to the river plain. Its old name, Shuqilin, means the grove of a forest shrub, and it first made its living from camphor, later from timber and industry.",
-    "sourceIds": [
-      "wikipedia-zh-zhudong"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zi-juan:colour-why",
-    "pageId": "zi-juan",
-    "sectionKey": "colour-why",
-    "label": "Why it is purple",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetics and chemistry of the purple colour",
-    "text": "The colour is anthocyanin, the pigment family of blueberries. Ordinary tea has the machinery to make it and mostly leaves it idle. A 2016 study traced Zi Juan’s purple to a single switch, a gene called CsAN1 that turns on the late steps of the pigment pathway. The stretch of DNA that controls the gene carries fewer methyl tags, the chemical marks that keep a gene quiet. Cool air and long hours of light stripped off more of them and deepened the colour, while at 28°C the new leaves showed only a slight blush. The two main pigments were cyanidin and delphinidin, each tied to the sugar galactose. As a leaf matures the tags build up again, and by the time it is full grown the purple has almost gone.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zi-juan:definition",
-    "pageId": "zi-juan",
-    "sectionKey": "definition",
-    "label": "What Zi Juan is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "紫娟",
-        "pinyin": "zi juan",
-        "gloss": "purple beauty"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, type and registration",
-    "text": "Zi Juan, purple beauty, is a tea plant bred at the Yunnan tea research institute, and the first purple tea to be registered as a cultivar. It belongs to the large-leaf Assam variety, but its buds, young leaves and stems come up deep purple. The name is that of the plant and not of a way of making, so Zi Juan can be made into more than one kind of tea.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zijuan-metabolites-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zi-juan:made-into",
-    "pageId": "zi-juan",
-    "sectionKey": "made-into",
-    "label": "In the leaf and the cup",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "云抗",
-        "pinyin": "Yunkang",
-        "gloss": "a green-leaved Yunnan cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Uses, look and measured difference",
-    "text": "Zi Juan is made as green tea and pressed into pu’er cakes. The dry leaf is a glossy purple black that is easy to pick out, and the liquor can pour a pale purple. A 2021 study made green tea from it beside Yunkang, a green-leaved Yunnan plant from the same garden, picked and worked at the same time. Anthocyanins were the clearest difference between the two and were far higher in Zi Juan. The total of ordinary catechins was almost the same.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zijuan-metabolites-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zi-juan:notice",
-    "pageId": "zi-juan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Commonly repeated impressions of Zi Juan teas",
-    "text": "In teas made from Zi Juan, a dark purple-black leaf, a purplish or dusky liquor, and a bitterness and astringency that show early.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zi-juan:origin",
-    "pageId": "zi-juan",
-    "sectionKey": "origin",
-    "label": "One plant among 600,000",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "南糯山",
-        "pinyin": "Nannuo shan",
-        "gloss": "Nannuo Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Discovery and selection",
-    "text": "Researchers had noticed purple shoots among the tea on Nannuo Mountain and let them be. Then, as the story is usually told, in 1985 they came upon a single tree in a large-leaf plantation of 600,000 whose buds, leaves and stems were purple all over, and from the next year they began to raise more from it. Some writers suggest it was a cross with a purple bush from Wuyi. The genetic papers describe something simpler: a mutant that arose on a Yunnan large-leaf plant and was selected from it.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3"
     ],
     "reviewState": "approved"
   }

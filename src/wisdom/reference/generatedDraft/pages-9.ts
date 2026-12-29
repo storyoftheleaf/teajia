@@ -393,9 +393,25 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2021-06-p35",
       "global-tea-hut-2021-06-p41",
       "global-tea-hut-2021-06-p9",
+      "netease-manzhuan-2021",
       "unpruned-tea-trees-yunnan-2022"
     ],
     "sections": [
+      {
+        "key": "leaf",
+        "label": "One of the two strong ones",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p35"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "The tea inside other people’s cakes",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p35",
+          "netease-manzhuan-2021"
+        ]
+      },
       {
         "key": "where-it-is",
         "label": "Where Manzhuan is",
@@ -422,7 +438,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "known-for",
-        "label": "What Manzhuan is known for",
+        "label": "An old reputation",
         "sourceIds": [
           "global-tea-hut-2018-12-p19",
           "global-tea-hut-2021-06-p35",
@@ -891,86 +907,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "lushan-altitude-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "menghai-county",
-    "slug": "menghai-county",
-    "kind": "tea_area",
-    "label": "Menghai County",
-    "visibility": "public",
-    "nativeName": "勐海县",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "menghai-factory-zhwiki",
-      "menghai-factory-zhwiki-wetpile",
-      "teadb-menghai-county",
-      "wodui-menghai-enwiki"
-    ],
-    "sections": [
-      {
-        "key": "why-people-value-it",
-        "label": "Why people value Menghai",
-        "sourceIds": []
-      },
-      {
-        "key": "scope",
-        "label": "Western Xishuangbanna",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "common-character",
-        "label": "A forceful reputation",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Why the name is so well known",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "mengsong-naka",
-        "label": "Mengsong and Naka",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "ripe-origins",
-        "label": "Where ripe pu’er began",
-        "sourceIds": []
-      },
-      {
-        "key": "ripe-origins-history",
-        "label": "A factory before a name",
-        "sourceIds": [
-          "menghai-factory-zhwiki",
-          "menghai-factory-zhwiki-wetpile",
-          "wodui-menghai-enwiki"
-        ]
-      },
-      {
-        "key": "peoples",
-        "label": "Who tends the mountains",
-        "sourceIds": []
-      },
-      {
-        "key": "county-and-factory",
-        "label": "Menghai the place, Menghai Tea Factory the maker",
-        "sourceIds": []
-      },
-      {
-        "key": "old-gardens",
-        "label": "Old trees, left to grow",
-        "sourceIds": []
       }
     ]
   }

@@ -5,6 +5,86 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "menghai-county",
+    "slug": "menghai-county",
+    "kind": "tea_area",
+    "label": "Menghai County",
+    "visibility": "public",
+    "nativeName": "勐海县",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "menghai-factory-zhwiki",
+      "menghai-factory-zhwiki-wetpile",
+      "teadb-menghai-county",
+      "wodui-menghai-enwiki"
+    ],
+    "sections": [
+      {
+        "key": "why-people-value-it",
+        "label": "Why people value Menghai",
+        "sourceIds": []
+      },
+      {
+        "key": "scope",
+        "label": "Western Xishuangbanna",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "common-character",
+        "label": "A forceful reputation",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Why the name is so well known",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "mengsong-naka",
+        "label": "Mengsong and Naka",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "ripe-origins",
+        "label": "Where ripe pu’er began",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-origins-history",
+        "label": "A factory before a name",
+        "sourceIds": [
+          "menghai-factory-zhwiki",
+          "menghai-factory-zhwiki-wetpile",
+          "wodui-menghai-enwiki"
+        ]
+      },
+      {
+        "key": "peoples",
+        "label": "Who tends the mountains",
+        "sourceIds": []
+      },
+      {
+        "key": "county-and-factory",
+        "label": "Menghai the place, Menghai Tea Factory the maker",
+        "sourceIds": []
+      },
+      {
+        "key": "old-gardens",
+        "label": "Old trees, left to grow",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "menghai-tea-factory",
     "slug": "menghai-tea-factory",
     "kind": "producer",
@@ -857,104 +937,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Where the Nanqiao name comes from",
         "sourceIds": [
           "ctma-nanqiao-company"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nantou",
-    "slug": "nantou",
-    "kind": "major_region",
-    "label": "Nantou",
-    "visibility": "public",
-    "nativeName": "南投",
-    "parentId": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Nantou is",
-        "sourceIds": []
-      },
-      {
-        "key": "why-people-value-it",
-        "label": "Why people value Nantou tea",
-        "sourceIds": []
-      },
-      {
-        "key": "altitude-bands",
-        "label": "Low, middle and high Nantou",
-        "sourceIds": []
-      },
-      {
-        "key": "lugu-dong-ding",
-        "label": "Lugu and Dong Ding",
-        "sourceIds": []
-      },
-      {
-        "key": "shan-lin-xi",
-        "label": "Shan Lin Xi",
-        "sourceIds": []
-      },
-      {
-        "key": "ren-ai-and-lishan",
-        "label": "Ren'ai Township and Lishan",
-        "sourceIds": []
-      },
-      {
-        "key": "sun-moon-lake",
-        "label": "Sun Moon Lake and Yuchi",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "nara-prefecture",
-    "slug": "nara-prefecture",
-    "kind": "tea_area",
-    "label": "Nara",
-    "visibility": "public",
-    "nativeName": "奈良県",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p03",
-      "global-tea-hut-2020-07-p29",
-      "japan-ssr-parentage-2021",
-      "wikipedia-en-sayama-tea-2026",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Nara tea grows",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p03"
-        ]
-      },
-      {
-        "key": "slow-spring",
-        "label": "A slower spring",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p03",
-          "global-tea-hut-2020-07-p29"
-        ]
-      },
-      {
-        "key": "old-customs",
-        "label": "Old ties to temple and household",
-        "sourceIds": [
-          "wikipedia-en-sayama-tea-2026",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "yamatomidori",
-        "label": "Yamatomidori, Nara's bush",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p03",
-          "japan-ssr-parentage-2021"
         ]
       }
     ]

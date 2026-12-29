@@ -739,12 +739,16 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "yunnan",
     "leaf": "sheng",
     "sourceIds": [
+      "dao-zhengyan-zhwiki",
       "global-tea-hut-2018-06-p37",
       "global-tea-hut-2018-06-p43",
       "global-tea-hut-2018-12-p19",
       "global-tea-hut-2021-06-p31",
       "global-tea-hut-2021-06-p9",
-      "puer-mountain-aroma-2024"
+      "jino-people-zhwiki",
+      "puer-mountain-aroma-2024",
+      "sohu-gedeng-2018",
+      "sohu-gedeng-kongming-2026"
     ],
     "sections": [
       {
@@ -756,6 +760,37 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
+        "key": "gedeng-leaf",
+        "label": "Gedeng: the leaf",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p37",
+          "sohu-gedeng-2018",
+          "sohu-gedeng-kongming-2026"
+        ]
+      },
+      {
+        "key": "gedeng-story",
+        "label": "Gedeng: the mountain of the king tree",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "sohu-gedeng-2018"
+        ]
+      },
+      {
+        "key": "mangzhi-leaf",
+        "label": "Mangzhi: the leaf",
+        "sourceIds": []
+      },
+      {
+        "key": "mangzhi-story",
+        "label": "Mangzhi: where a killing changed who ruled the tea",
+        "sourceIds": [
+          "dao-zhengyan-zhwiki",
+          "global-tea-hut-2018-12-p19",
+          "jino-people-zhwiki"
+        ]
+      },
+      {
         "key": "history-history",
         "label": "The market at Niuguntang",
         "sourceIds": [
@@ -764,15 +799,8 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
-        "key": "tea-king-tree",
-        "label": "The king trees of Gedeng",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19"
-        ]
-      },
-      {
         "key": "the-tea",
-        "label": "The trees and the tea",
+        "label": "The old gardens",
         "sourceIds": [
           "global-tea-hut-2018-06-p37",
           "global-tea-hut-2018-12-p19"

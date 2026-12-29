@@ -563,9 +563,28 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2021-06-p39",
       "global-tea-hut-2021-06-p41",
       "jino-people-zhwiki",
+      "sina-jino-mountain",
       "wu-tea-garden-orchids-2024"
     ],
     "sections": [
+      {
+        "key": "leaf",
+        "label": "Strong tea from smaller leaves",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p39",
+          "global-tea-hut-2021-06-p41"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "The people who were left behind",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p41",
+          "jino-people-zhwiki",
+          "sina-jino-mountain"
+        ]
+      },
       {
         "key": "where-it-is",
         "label": "Youle, now Jinuo",
@@ -577,19 +596,16 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "people",
-        "label": "The Jino and their tea",
+        "label": "Why the name stayed quiet",
         "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p39",
           "global-tea-hut-2021-06-p41"
         ]
       },
       {
         "key": "history-history",
-        "label": "A fort, then rubber",
+        "label": "Rubber, and a new name",
         "sourceIds": [
-          "global-tea-hut-2021-06-p41",
-          "jino-people-zhwiki"
+          "global-tea-hut-2021-06-p41"
         ]
       },
       {
@@ -601,7 +617,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "known-for",
-        "label": "What Youle is known for",
+        "label": "First on the list",
         "sourceIds": [
           "global-tea-hut-2021-06-p35",
           "global-tea-hut-2021-06-p41"

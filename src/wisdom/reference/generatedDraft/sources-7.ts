@@ -5,6 +5,69 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "yee-on-tea-company-history",
+    "publisher": "Yee On Tea Company",
+    "publisherRoleLabel": "Merchant, its own history",
+    "title": "Yee On’s cellar history",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://yeeonteaco.com/pages/about-us"
+  },
+  {
+    "sourceId": "yiwu-tribute-tea-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (Tribute tea)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "yu-2026",
+    "publisher": "LWT",
+    "publisherRoleLabel": "Original research",
+    "title": "Exogenous inoculation of Klebsiella and Saccharomyces enhances core community stability and tea quality in short-term piling fermentation of Tianjian dark tea",
+    "author": "Yu et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/AGR/IND609455143"
+  },
+  {
+    "sourceId": "yue-2023-wuyi-aroma",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Aroma characteristics of Wuyi rock tea prepared from 16 different tea plant varieties",
+    "author": "Chuan Yue et al.",
+    "publishedDate": "2023-03",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945420/"
+  },
+  {
+    "sourceId": "zh-wikipedia-luxi-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Luxi Township, Qimen County",
+    "author": "",
+    "publishedDate": "2026-01",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8A%A6%E6%BA%AA%E4%B9%A1_(%E7%A5%81%E9%97%A8%E5%8E%BF)"
+  },
+  {
+    "sourceId": "zh-wikipedia-yangloudong-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Yangloudong",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://zh.wikipedia.org/wiki/%E7%BE%8A%E6%A5%BC%E6%B4%9E"
+  },
+  {
+    "sourceId": "zhai-twelve-yellow-teas-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Metabolomics and electronic sensor technology across 12 representative yellow teas",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10805769/"
+  },
+  {
     "sourceId": "zhang-puerh-raw-material-2022",
     "publisher": "Foods (MDPI)",
     "publisherRoleLabel": "Original research",
