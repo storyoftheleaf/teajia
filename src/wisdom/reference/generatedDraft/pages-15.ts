@@ -5,6 +5,54 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tie-bing",
+    "slug": "tie-bing",
+    "kind": "leaf_grade",
+    "label": "Iron cake",
+    "visibility": "public",
+    "nativeName": "铁饼",
+    "classOf": "puer",
+    "leaf": "sheng",
+    "sourceIds": [
+      "aw-puerh-storage-2026",
+      "global-tea-hut-2014-09-p15",
+      "ma-storage-2026",
+      "wikipedia-puer"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What an iron cake is",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Metal in place of cloth",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "ageing-why",
+        "label": "Why a dense disc keeps its youth",
+        "sourceIds": [
+          "aw-puerh-storage-2026",
+          "global-tea-hut-2014-09-p15",
+          "ma-storage-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "tie-guan-yin",
     "slug": "tie-guan-yin",
     "kind": "cultivar",
@@ -887,66 +935,6 @@ export const PART: readonly DraftReferencePage[] = [
           "longjing-isotopes-2026",
           "xihu-longjing-origin-metabolites-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "wet-stored",
-    "slug": "wet-stored",
-    "kind": "leaf_grade",
-    "label": "Wet storage",
-    "visibility": "public",
-    "nativeName": "湿仓",
-    "classOf": "any",
-    "leaf": "dark",
-    "sourceIds": [
-      "aw-puerh-storage-2026",
-      "global-tea-hut-2014-09-p49",
-      "global-tea-hut-2016-12-p45",
-      "global-tea-hut-2017-05-p31",
-      "global-tea-hut-2017-11-p49",
-      "wikipedia-puer",
-      "zhang-storage-environments-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Damp on purpose",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p49",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "In, turned, and out again",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p31",
-          "global-tea-hut-2017-11-p49"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The Hong Kong stores",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p45",
-          "global-tea-hut-2017-05-p31",
-          "global-tea-hut-2017-11-p49",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "water-why",
-        "label": "What the water switches on",
-        "sourceIds": [
-          "aw-puerh-storage-2026",
-          "zhang-storage-environments-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

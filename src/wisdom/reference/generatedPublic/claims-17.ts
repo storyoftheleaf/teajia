@@ -3,6 +3,179 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "india:history",
+    "pageId": "india",
+    "sectionKey": "history",
+    "label": "How an industry was built",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Colonial founding of the industry and its labour",
+    "text": "The Singpho people of the north east were drinking tea from local plants before the British took an interest. The first British tea garden followed at Chabua in Upper Assam in 1837, and commercial making began with the Assam Tea Company around 1840. Between 1848 and 1851 Robert Fortune carried plants and skilled workers out of China. Most of the plants died, and the workers' skill mattered more. The plantations relied heavily on indentured labour, much of it women, often recruited by coercion or trickery.",
+    "sourceIds": [
+      "wikipedia-history-tea-india"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "india:known-for",
+    "pageId": "india",
+    "sectionKey": "known-for",
+    "label": "Three names, three landscapes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Character of Assam, Darjeeling and Nilgiri",
+    "text": "Three place names carry most of India's reputation. Assam is warm, low river country planted with its own large-leaf tea, the base of many strong red teas. Darjeeling is steep, cool hill country that grows mostly bushes of Chinese descent. The Nilgiris have two monsoons a year and spells of fog, and their brisk, fragrant tea goes largely into blends. Much of what the country grows it drinks itself, more than 70 percent of it.",
+    "sourceIds": [
+      "wikipedia-history-tea-india",
+      "wikipedia-nilgiri-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "india:two-teas-why",
+    "pageId": "india",
+    "sectionKey": "two-teas-why",
+    "label": "Two teas domesticated apart",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "DNA of sampled cultivated tea in China and India",
+    "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
+    "sourceIds": [
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "india:where-it-is",
+    "pageId": "india",
+    "sectionKey": "where-it-is",
+    "label": "Where India's tea grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "States and regions that grow tea",
+    "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
+    "sourceIds": [
+      "wikipedia-history-tea-india"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "inzatsu-131:aroma-why",
+    "pageId": "inzatsu-131",
+    "sectionKey": "aroma-why",
+    "label": "The grape note",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "inzatsu-131"
+    },
+    "terms": [
+      {
+        "original": "そうふう",
+        "pinyin": "Sofu",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma compound and inheritance to Sofu",
+    "text": "Its child of note is Sofu, a cross with Yabukita in which Inzatsu 131 gave the pollen. Sofu smells unlike other Japanese tea, and in 2004 researchers traced this to methyl anthranilate, the compound that gives Concord grapes their smell. Of the Japanese cultivars they tested, Sofu alone had it. They then found it in Inzatsu 131 as well, and concluded that it had come down from the Assam side of the family. A later study added methyl jasmonate, a jasmine-like compound, to the explanation: the one gives the fruit, the other the flower.",
+    "sourceIds": [
+      "japan-volatiles-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "inzatsu-131:definition",
+    "pageId": "inzatsu-131",
+    "sectionKey": "definition",
+    "label": "What Inzatsu 131 is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "inzatsu-131"
+    },
+    "terms": [
+      {
+        "original": "印雑",
+        "pinyin": "inzatsu",
+        "gloss": "Indian hybrid"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, origin and parentage",
+    "text": "Inzatsu 131, in full Shizu Inzatsu 131, is a Shizuoka tea plant with Indian blood. The name records it: inzatsu is short for Indian hybrid. It was chosen from the seedlings of an introduced plant called Manipur No. 5, left to be pollinated freely, so its mother is known and its father is not. A 2024 genome study likewise set it apart from the tight group of Japanese green tea cultivars. The Assam side gives it a floral character unlike the usual Japanese green tea, and breeders have used it for that.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "seimei-genome-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "inzatsu-131:mapping",
+    "pageId": "inzatsu-131",
+    "sectionKey": "mapping",
+    "label": "A parent of the first tea gene map",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "inzatsu-131"
+    },
+    "terms": [
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Use in the first tea genetic map",
+    "text": "The plant has served science as well. A genetic map is drawn by crossing two plants and following which stretches of DNA travel together into the offspring, and it works only where the parents differ. The first such map of the tea plant was made from the offspring of Yabukita and Inzatsu 131.",
+    "sourceIds": [
+      "tea-ssr-map-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "japan:history",
     "pageId": "japan",
     "sectionKey": "history",
@@ -772,182 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-zh-jianyang-2026"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jilong-kan:definition",
-    "pageId": "jilong-kan",
-    "sectionKey": "definition",
-    "label": "An orchid strain named for its shape",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jilong-kan"
-    },
-    "terms": [
-      {
-        "original": "鸡笼刊",
-        "pinyin": "ji long kan",
-        "gloss": "chicken coop"
-      },
-      {
-        "original": "芝兰香",
-        "pinyin": "zhi lan xiang",
-        "gloss": "orchid aroma"
-      },
-      {
-        "original": "八仙",
-        "pinyin": "ba xian",
-        "gloss": "eight immortals"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity, stock and scent group",
-    "text": "Jilong Kan is one Dancong strain of Phoenix Mountain, an oolong bush of the orchid scent group, Zhi Lan Xiang. Like the other named strains it was picked out of the Phoenix Shuixian population by generations of growers. Its tea is usually written with both names, the strain and then the scent. Research that sorts Dancong by scent puts it in the orchid group beside Ba Xian, so it is a second plant behind that scent and not another name for the better known one.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jilong-kan:name",
-    "pageId": "jilong-kan",
-    "sectionKey": "name",
-    "label": "A tree that looks like a coop",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jilong-kan"
-    },
-    "terms": [
-      {
-        "original": "娘伞",
-        "pinyin": "niang san",
-        "gloss": "mother's umbrella, a strain name"
-      },
-      {
-        "original": "金狮子",
-        "pinyin": "jin shi zi",
-        "gloss": "golden lion, a strain name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name",
-    "text": "The name describes the plant, not the taste: the old tree is said to have the rounded shape of a farmyard chicken coop. That is a common habit on the mountain, where growers told one tree from the next by what it looked like. A Phoenix Mountain scholar counts fifteen strains named after things their trees resemble, among them Mother’s Umbrella, Golden Lion and Rocky Cave, apart from the ones named for a leaf or a flower.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jilong-kan:relatives-why",
-    "pageId": "jilong-kan",
-    "sectionKey": "relatives-why",
-    "label": "Its nearest match on paper",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jilong-kan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chloroplast placement only",
-    "text": "A 2022 study read the chloroplast genome of 30 kinds of Dancong. This is a small loop of DNA in the leaf that passes down from the mother plant. Jilong Kan came out on the same small branch as Lan Ren Xiang, and not beside Ba Xian, which shares its orchid scent. That should not be read as parentage. The genomes differed very little across all 30, the method cannot see the pollen parent, and the authors say that nuclear DNA is needed to settle how these bushes are related. For now the parents of Jilong Kan are unknown. What the study does suggest is that two bushes can share a scent without being each other’s closest kin.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-jun-mei:aroma-why",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "aroma-why",
-    "label": "What the buds smell of",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample of each of three red teas",
-    "text": "A 2022 study compared one Jin Jun Mei from the Wuyi reserve with one Keemun and one Yunnan red, by nose, instrument and tasting panel. The panel scored Jin Jun Mei highest for floral smell, and linalool, a citrus and flower scent, stood furthest above the level a nose can detect. Keemun led on a green note from hexanal, and the Yunnan red on a roasted, caramel note from furfuryl alcohol. With one sample of each, this shows a tendency and not a rule.",
-    "sourceIds": [
-      "niu-three-black-teas-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-jun-mei:buds",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "buds",
-    "label": "One bud at a time",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "银骏眉",
-        "pinyin": "yin jun mei",
-        "gloss": "silver steed eyebrow, a bud with one leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Picking standard and making",
-    "text": "The picking takes the single bud before any leaf opens, in early spring, from the small leaved bushes of the Tongmu mountains. It takes tens of thousands of buds, each nipped by hand, to make 500 grams of finished tea, which explains much of the price. The buds are withered, rolled gently enough to stay whole, oxidised and dried at modest heat. The related Yin Jun Mei, silver steed eyebrow, takes a bud with one leaf.",
-    "sourceIds": [
-      "wiki-jinjunmei-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-jun-mei:common-impressions",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Unsmoked bud style",
-    "text": "People often notice a honeyed, floral and fruity smell, sometimes sweet potato or longan, a thick, sweet, smooth cup with very little bitterness, a golden orange to amber liquor, and small buds standing whole in the spent leaf.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

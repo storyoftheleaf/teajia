@@ -5,6 +5,105 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "teadb-menghai-county",
+    "publisher": "TeaDB",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Pu'erh Regions: Western Xishuangbanna, Menghai County",
+    "author": "James",
+    "publishedDate": "2014-10-11",
+    "url": "https://teadb.org/menghai-county/"
+  },
+  {
+    "sourceId": "teadb-yunnan-overview",
+    "publisher": "TeaDB",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Pu'erh Regions: Yunnan Overview",
+    "author": "James",
+    "publishedDate": "2014-12-27",
+    "url": "https://teadb.org/yunnan/"
+  },
+  {
+    "sourceId": "teaguardian-raw-cooked-puer",
+    "publisher": "Tea Guardian",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Raw Puer or Cooked Puer?",
+    "author": "Leo Kwan",
+    "publishedDate": "",
+    "url": "https://www.teaguardian.com/what-is-tea/raw-puer-or-cooked-puer/"
+  },
+  {
+    "sourceId": "teajia-mahei-red",
+    "publisher": "Teajia",
+    "publisherRoleLabel": "Shop collection record",
+    "title": "Mahei Gushu Red",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.teajia.com/shop/product/mahei-gushu-red"
+  },
+  {
+    "sourceId": "teajia-malaysian-returned",
+    "publisher": "Teajia",
+    "publisherRoleLabel": "Shop collection record",
+    "title": "Malaysian Returned Liu Bao",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
+  },
+  {
+    "sourceId": "three-domestications-plos-2016",
+    "publisher": "PLOS ONE",
+    "publisherRoleLabel": "Original research",
+    "title": "Indications for Three Independent Domestication Events for the Tea Plant and New Insights into the Origin of Tea Germplasm in China and India",
+    "author": "Meegahakumbura et al.",
+    "publishedDate": "2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878758/"
+  },
+  {
+    "sourceId": "tieguanyin-roast-2021",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Sensory and chemical characteristics of Tieguanyin oolong tea after roasting",
+    "author": "Cao QQ and others",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8651997/"
+  },
+  {
+    "sourceId": "trichome-black-2024",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "An insight into trichomes-deficiency and trichomes-rich black teas by comparative metabolomics",
+    "author": "Long P and others",
+    "publishedDate": "2024",
+    "url": "https://europepmc.org/article/MED/38945627"
+  },
+  {
+    "sourceId": "trichome-white-2024",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "LC-MS and GC-MS based metabolomics analysis revealed the impact of tea trichomes on the chemical and flavor characteristics of white tea",
+    "author": "Liu X and others",
+    "publishedDate": "2024",
+    "url": "https://europepmc.org/article/MED/39059930"
+  },
+  {
+    "sourceId": "trichome-white-tea-2025",
+    "publisher": "Food Chemistry: X (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Volatile metabolomics highlights tea trichome's positive contribution to aroma and quality of white tea",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12397868/"
+  },
+  {
+    "sourceId": "triploid-leaf-2023",
+    "publisher": "PLOS ONE (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Study of Camellia sinensis diploid and triploid leaf development mechanism based on transcriptome and leaf characteristics",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937487/"
+  },
+  {
     "sourceId": "two-ap-foods-review-2017",
     "publisher": "Food Chemistry",
     "publisherRoleLabel": "Peer-reviewed review",
@@ -518,6 +617,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
   },
   {
+    "sourceId": "wikipedia-cho-ui",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Cho-ui",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Cho-ui"
+  },
+  {
+    "sourceId": "wikipedia-chong-yagyong",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Chŏng Yagyong",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Ch%C5%8Fng_Yagyong"
+  },
+  {
     "sourceId": "wikipedia-compressed-tea-2026",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -761,6 +878,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Genmaicha"
   },
   {
+    "sourceId": "wikipedia-gunpowder-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Gunpowder tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Gunpowder_tea"
+  },
+  {
     "sourceId": "wikipedia-gyokuro",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -777,131 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/H%C3%A0_Giang_province"
-  },
-  {
-    "sourceId": "wikipedia-history-tea-india",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "History of tea in India",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/History_of_tea_in_India"
-  },
-  {
-    "sourceId": "wikipedia-hojicha-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Hōjicha",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026-12",
-    "url": "https://en.wikipedia.org/wiki/H%C5%8Djicha"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Huangshan"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-maofeng-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan Maofeng",
-    "author": "",
-    "publishedDate": "2026-12",
-    "url": "https://en.wikipedia.org/wiki/Huangshan_Maofeng"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-maofeng-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan Maofeng",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E5%B1%B1%E6%AF%9B%E5%B3%B0"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-maofeng-zh-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan Maofeng",
-    "author": "",
-    "publishedDate": "2026-12",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1%E6%AF%9B%E5%B3%B0"
-  },
-  {
-    "sourceId": "wikipedia-huoshan-huangya-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huoshan Huangya tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Huoshan_Huangya_tea"
-  },
-  {
-    "sourceId": "wikipedia-ionone-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Ionone",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Ionone"
-  },
-  {
-    "sourceId": "wikipedia-james-taylor-ceylon",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "James Taylor (Ceylon)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/James_Taylor_(Ceylon)"
-  },
-  {
-    "sourceId": "wikipedia-jin-xuan-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jin Xuan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jin_Xuan_tea"
-  },
-  {
-    "sourceId": "wikipedia-kukicha",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kukicha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Kukicha"
-  },
-  {
-    "sourceId": "wikipedia-la-cumbre",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "La Cumbre, Valle del Cauca",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/La_Cumbre,_Valle_del_Cauca"
-  },
-  {
-    "sourceId": "wikipedia-lam-dong",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Lâm Đồng province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/L%C3%A2m_%C4%90%E1%BB%93ng_province"
-  },
-  {
-    "sourceId": "wikipedia-lao-cai-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Lao Cai province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/L%C3%A0o_Cai_province"
   }
 ];

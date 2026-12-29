@@ -5,6 +5,66 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "wet-stored",
+    "slug": "wet-stored",
+    "kind": "leaf_grade",
+    "label": "Wet storage",
+    "visibility": "public",
+    "nativeName": "湿仓",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "aw-puerh-storage-2026",
+      "global-tea-hut-2014-09-p49",
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49",
+      "wikipedia-puer",
+      "zhang-storage-environments-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Damp on purpose",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p49",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "In, turned, and out again",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p31",
+          "global-tea-hut-2017-11-p49"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The Hong Kong stores",
+        "sourceIds": [
+          "global-tea-hut-2016-12-p45",
+          "global-tea-hut-2017-05-p31",
+          "global-tea-hut-2017-11-p49",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "water-why",
+        "label": "What the water switches on",
+        "sourceIds": [
+          "aw-puerh-storage-2026",
+          "zhang-storage-environments-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "white",
     "slug": "white",
     "kind": "tea_family",
@@ -878,102 +938,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Two trees picked as one",
         "sourceIds": [
           "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "xishuangbanna-prefecture",
-    "slug": "xishuangbanna-prefecture",
-    "kind": "tea_area",
-    "label": "Xishuangbanna",
-    "visibility": "public",
-    "nativeName": "西双版纳",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p11",
-      "li-ancient-tea-trees-2024",
-      "zhwiki-xishuangbanna-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Xishuangbanna is",
-        "sourceIds": [
-          "zhwiki-xishuangbanna-2026"
-        ]
-      },
-      {
-        "key": "climate",
-        "label": "Warm, wet and sheltered",
-        "sourceIds": [
-          "zhwiki-xishuangbanna-2026"
-        ]
-      },
-      {
-        "key": "river-sides",
-        "label": "Two sides of the river",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p11"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From twelve panna to a prefecture",
-        "sourceIds": [
-          "zhwiki-xishuangbanna-2026"
-        ]
-      },
-      {
-        "key": "old-trees-why",
-        "label": "Why its old trees sit between two bloodlines",
-        "sourceIds": [
-          "li-ancient-tea-trees-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "xishuangbanna-tea-mountains",
-    "slug": "xishuangbanna-tea-mountains",
-    "kind": "reference_topic",
-    "label": "Xishuangbanna Tea Mountains",
-    "visibility": "draft",
-    "parentId": "yunnan",
-    "sourceIds": [
-      "ctma-xishuangbanna-twelve-mountains-2025",
-      "jingmai-ancient-teagardens-jee-2023",
-      "jingmai-bulang-dai-jee-2023"
-    ],
-    "sections": [
-      {
-        "key": "regional-grouping",
-        "label": "A regional grouping",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "mountain-names",
-        "label": "Mountain names",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "living-culture",
-        "label": "Living tea culture",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "living-culture-why",
-        "label": "What old tea gardens shelter",
-        "sourceIds": [
-          "jingmai-ancient-teagardens-jee-2023",
-          "jingmai-bulang-dai-jee-2023"
         ]
       }
     ]

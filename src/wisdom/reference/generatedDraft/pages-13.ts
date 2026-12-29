@@ -5,6 +5,124 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "rou-gui-xiang",
+    "slug": "rou-gui-xiang",
+    "kind": "cultivar",
+    "label": "Rou Gui Xiang",
+    "visibility": "public",
+    "nativeName": "肉桂香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The cinnamon scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rui-xiang",
+    "slug": "rui-xiang",
+    "kind": "cultivar",
+    "label": "Rui Xiang",
+    "visibility": "public",
+    "nativeName": "瑞香",
+    "growsIn": "wuyi-mountains",
+    "bredFrom": [
+      "huang-jin-gui"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Easy to grow, easy to like",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "The scent that woke a monk",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma",
+        "label": "Flowers and fruit in the cup",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ruicaokui",
+    "slug": "ruicaokui",
+    "kind": "tea_type",
+    "label": "Ruicaokui",
+    "visibility": "public",
+    "nativeName": "瑞草魁",
+    "parentId": "green",
+    "madeIn": [
+      "anhui"
+    ],
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2019-11-p24",
+      "tang-shaping-2025",
+      "wiki-langxi-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ruicaokui is",
+        "sourceIds": [
+          "wiki-langxi-zh"
+        ]
+      },
+      {
+        "key": "name-history",
+        "label": "A name borrowed from a poem",
+        "sourceIds": [
+          "wiki-langxi-zh"
+        ]
+      },
+      {
+        "key": "old-record",
+        "label": "Ya Mountain in the old books",
+        "sourceIds": [
+          "global-tea-hut-2019-11-p24"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "The tea today",
+        "sourceIds": []
+      },
+      {
+        "key": "shape-why",
+        "label": "What straightening does",
+        "sourceIds": [
+          "tang-shaping-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "saemidori",
     "slug": "saemidori",
     "kind": "cultivar",
@@ -849,62 +967,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "shui-jin-gui",
-    "slug": "shui-jin-gui",
-    "kind": "cultivar",
-    "label": "Shui Jin Gui",
-    "visibility": "public",
-    "nativeName": "水金龟",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites",
-      "global-tea-hut-2019-09-p45",
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast",
-      "wikipedia-zh-shuijingui"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The Golden Water Turtle",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45",
-          "wikipedia-zh-shuijingui"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "What the DNA says about its family",
-        "sourceIds": [
-          "jiang-2024-fujian-snp",
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The bush and where it grows",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "A lively leaf on paper",
-        "sourceIds": [
-          "chen-2018-wuyi-metabolites"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
       }
     ]
   }

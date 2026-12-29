@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2021-07-p39",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Lahu People",
+    "author": "Yan Jie",
+    "publishedDate": "2021-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-07-p41",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Hekai",
+    "author": "Luo Yingyin",
+    "publishedDate": "2021-07",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2021-07-p45",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -318,6 +336,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wei-Ting Hung, Chih-Chun Kuo, Jheng-Jhe Lu",
     "publishedDate": "2026",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787839/"
+  },
+  {
+    "sourceId": "ihchina-enshi-yulu",
+    "publisher": "China Intangible Cultural Heritage",
+    "publisherRoleLabel": "National list of living heritage",
+    "title": "The making of Enshi Yulu",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.ihchina.cn/project_details/14616.html"
   },
   {
     "sourceId": "japan-breeding-review-2026",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Ma B and others",
     "publishedDate": "2026-11",
     "url": "https://europepmc.org/article/MED/43033715"
-  },
-  {
-    "sourceId": "ma-zhefeng-mahei-road",
-    "publisher": "Aipu Tea",
-    "publisherRoleLabel": "Photographic field survey by Ma Zhefeng",
-    "title": "Walking the Tea Horse Road through Yiwu",
-    "author": "",
-    "publishedDate": "2024-12-21",
-    "url": "https://www.ipucha.com/mingjia/mingjialuncha/14633.html"
-  },
-  {
-    "sourceId": "ma-zhefeng-yibang-2022",
-    "publisher": "Sina",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Notes from Yibang tea mountain",
-    "author": "Ma Zhefeng",
-    "publishedDate": "2022-04-02",
-    "url": "https://k.sina.cn/article_2123370462_7e900fde00101h68t.html"
-  },
-  {
-    "sourceId": "marshaln-young-puer-2013",
-    "publisher": "A Tea Addict's Journal",
-    "publisherRoleLabel": "Community",
-    "title": "Really young puerh is not really puerh",
-    "author": "MarshalN",
-    "publishedDate": "2013-09-18",
-    "url": "https://marshaln.com/2013/09/really-young-puerh-is-not-really-puerh/"
   }
 ];

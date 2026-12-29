@@ -5,6 +5,124 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "pre-qingming",
+    "slug": "pre-qingming",
+    "kind": "leaf_grade",
+    "label": "Pre-Qingming",
+    "visibility": "public",
+    "nativeName": "明前",
+    "classOf": "any",
+    "leaf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Pre-Qingming means",
+        "sourceIds": []
+      },
+      {
+        "key": "why-valued",
+        "label": "Why the trade values it",
+        "sourceIds": []
+      },
+      {
+        "key": "where-used",
+        "label": "Where the word belongs",
+        "sourceIds": []
+      },
+      {
+        "key": "on-puer",
+        "label": "On pu’er and ripe pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "grade-and-quality",
+        "label": "What it does and does not tell you",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "pu-er-city-yunnan",
+    "slug": "pu-er-city-yunnan",
+    "kind": "tea_area",
+    "label": "Pu'er City",
+    "visibility": "public",
+    "nativeName": "普洱市",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p11",
+      "li-ancient-tea-trees-2024",
+      "wikipedia-en-puer-city-2026",
+      "zhwiki-puer-city-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Pu'er City is",
+        "sourceIds": [
+          "wikipedia-en-puer-city-2026"
+        ]
+      },
+      {
+        "key": "name-history",
+        "label": "Simao that became Pu'er",
+        "sourceIds": [
+          "zhwiki-puer-city-2026"
+        ]
+      },
+      {
+        "key": "name-on-a-label",
+        "label": "The city is not the tea",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p11"
+        ]
+      },
+      {
+        "key": "old-trees-why",
+        "label": "Why its old trees matter to geneticists",
+        "sourceIds": [
+          "li-ancient-tea-trees-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "puer",
+    "slug": "puer",
+    "kind": "tea_family",
+    "label": "Pu’er",
+    "visibility": "public",
+    "nativeName": "普洱茶",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "sections": [
+      {
+        "key": "identity",
+        "label": "A tea rooted in Yunnan",
+        "sourceIds": [
+          "ctma-puer-history-2021"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Trade and continuity",
+        "sourceIds": [
+          "ctma-puer-history-2021"
+        ]
+      },
+      {
+        "key": "modern-family",
+        "label": "The modern family",
+        "sourceIds": [
+          "ctma-puer-history-2021"
+        ]
+      }
+    ]
+  },
+  {
     "id": "purple-bud",
     "slug": "purple-bud",
     "kind": "leaf_grade",
@@ -837,124 +955,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What people often notice",
         "sourceIds": [
           "xu-rougui-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "rou-gui-xiang",
-    "slug": "rou-gui-xiang",
-    "kind": "cultivar",
-    "label": "Rou Gui Xiang",
-    "visibility": "public",
-    "nativeName": "肉桂香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The cinnamon scent",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "rui-xiang",
-    "slug": "rui-xiang",
-    "kind": "cultivar",
-    "label": "Rui Xiang",
-    "visibility": "public",
-    "nativeName": "瑞香",
-    "growsIn": "wuyi-mountains",
-    "bredFrom": [
-      "huang-jin-gui"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Easy to grow, easy to like",
-        "sourceIds": []
-      },
-      {
-        "key": "story",
-        "label": "The scent that woke a monk",
-        "sourceIds": []
-      },
-      {
-        "key": "aroma",
-        "label": "Flowers and fruit in the cup",
-        "sourceIds": [
-          "yue-2023-wuyi-aroma"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ruicaokui",
-    "slug": "ruicaokui",
-    "kind": "tea_type",
-    "label": "Ruicaokui",
-    "visibility": "public",
-    "nativeName": "瑞草魁",
-    "parentId": "green",
-    "madeIn": [
-      "anhui"
-    ],
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2019-11-p24",
-      "tang-shaping-2025",
-      "wiki-langxi-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Ruicaokui is",
-        "sourceIds": [
-          "wiki-langxi-zh"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "A name borrowed from a poem",
-        "sourceIds": [
-          "wiki-langxi-zh"
-        ]
-      },
-      {
-        "key": "old-record",
-        "label": "Ya Mountain in the old books",
-        "sourceIds": [
-          "global-tea-hut-2019-11-p24"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "The tea today",
-        "sourceIds": []
-      },
-      {
-        "key": "shape-why",
-        "label": "What straightening does",
-        "sourceIds": [
-          "tang-shaping-2025"
         ]
       }
     ]

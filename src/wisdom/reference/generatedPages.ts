@@ -3261,6 +3261,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "enshi-yulu",
+      "slug": "enshi-yulu",
+      "kind": "tea_type",
+      "label": "Enshi Yulu",
+      "nativeName": "恩施玉露",
+      "parentId": "green",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "ihchina-enshi-yulu",
+        "peoples-daily-enshi-2023",
+        "tea-society-enshi-yulu-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Enshi Yulu is",
+          "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
+          "sourceIds": [
+            "ihchina-enshi-yulu",
+            "tea-society-enshi-yulu-2020"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "One word changed in the war",
+          "text": "In the Qing, China’s last dynasty, a tea merchant named Lan, in the village of Huanglianxi, built his own stove and made a tea he called yu lü, jade green. One account puts him in 1680, another some decades later.\n\nIn 1939, with the war on and the provincial government moved up into these mountains, Yang Runzhi, who ran a tea factory at Qingyangba, reworked it. The new tea was greener and fresher, with down as white as jade, and he changed one word of the name. Yu lü became yu lu, jade dew.",
+          "sourceIds": [
+            "ihchina-enshi-yulu",
+            "tea-society-enshi-yulu-2020"
+          ]
+        },
+        {
+          "key": "revival",
+          "label": "Go over the old",
+          "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
+          "sourceIds": [
+            "peoples-daily-enshi-2023",
+            "tea-society-enshi-yulu-2020"
+          ]
+        }
+      ]
+    },
+    {
       "id": "fengqing",
       "slug": "fengqing",
       "kind": "tea_area",
@@ -4648,6 +4691,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. The pollen parent stays unseen.",
           "sourceIds": [
             "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gunpowder",
+      "slug": "gunpowder",
+      "kind": "tea_type",
+      "label": "Gunpowder",
+      "nativeName": "珠茶",
+      "parentId": "green",
+      "madeIn": [
+        "zhejiang"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "wikipedia-gunpowder-tea",
+        "wikipedia-maghrebi-mint-tea"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What gunpowder tea is",
+          "text": "Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.\n\nThe English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.",
+          "sourceIds": [
+            "wikipedia-gunpowder-tea"
+          ]
+        },
+        {
+          "key": "dyed-green",
+          "label": "The men with blue hands",
+          "text": "Buyers abroad wanted green tea of every kind to look evenly green, so some workshops made it so. When the Scottish plant hunter Robert Fortune watched green tea being finished for export in the middle of the 1800s, the workmen’s hands were blue. The man in charge was grinding Prussian blue, a paint colour, with gypsum, the mineral in plaster, and the powder went into the leaf. The people there did not colour the tea they drank themselves.",
+          "sourceIds": []
+        },
+        {
+          "key": "morocco",
+          "label": "How it came to Morocco",
+          "text": "Gunpowder found its lasting home in Morocco, with fresh mint and sugar. The usual story is that the Crimean War shut British merchants out of the Baltic in the 1850s, and they sold their tea in Moroccan ports instead. A historian of Moroccan tea, Graham Cornwell, went looking for the source of that story and found that nobody who tells it gives one. A British traveller in the 1840s, James Richardson, already found tea being drunk there all day long.",
+          "sourceIds": [
+            "wikipedia-maghrebi-mint-tea"
           ]
         }
       ]
@@ -7173,6 +7256,50 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "korean-green-tea",
+      "slug": "korean-green-tea",
+      "kind": "tea_type",
+      "label": "Korean green tea",
+      "nativeName": "녹차",
+      "parentId": "green",
+      "leaf": "green",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p27",
+        "wikipedia-cho-ui",
+        "wikipedia-chong-yagyong",
+        "wikipedia-korean-tea",
+        "wikipedia-korean-tea-ceremony"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Korean green tea is",
+          "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p27"
+          ]
+        },
+        {
+          "key": "forgotten",
+          "label": "A tea a king did not know",
+          "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
+          "sourceIds": [
+            "wikipedia-korean-tea",
+            "wikipedia-korean-tea-ceremony"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "The man who begged for tea in a poem",
+          "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
+          "sourceIds": [
+            "wikipedia-cho-ui",
+            "wikipedia-chong-yagyong"
+          ]
+        }
+      ]
+    },
+    {
       "id": "koshun",
       "slug": "koshun",
       "kind": "cultivar",
@@ -8277,6 +8404,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Lugu on a label",
           "text": "Lugu on a label or a record says the tea was grown in that township. It does not say the tea is Dong Ding oolong, and it does not say how the tea was made, whether roasted or not. Local grade marks that appear on Lugu tea are a separate matter from the place. The name Dong Ding is also used for the style when it is made outside Lugu, so Lugu is the stronger place claim of the two.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "lushan-yunwu",
+      "slug": "lushan-yunwu",
+      "kind": "tea_type",
+      "label": "Lushan cloud tea",
+      "nativeName": "庐山云雾",
+      "parentId": "green",
+      "leaf": "green",
+      "sourceIds": [
+        "paper-bai-juyi-lushan",
+        "paper-lushan-clouds-2024",
+        "peoples-daily-lushan-2023",
+        "tea-society-lushan-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Lushan cloud tea is",
+          "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
+          "sourceIds": [
+            "paper-lushan-clouds-2024",
+            "tea-society-lushan-2021"
+          ]
+        },
+        {
+          "key": "monks",
+          "label": "The tea the monks climbed for",
+          "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
+          "sourceIds": [
+            "peoples-daily-lushan-2023",
+            "tea-society-lushan-2021"
+          ]
+        },
+        {
+          "key": "bai-juyi",
+          "label": "A letter from the hut",
+          "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+          "sourceIds": [
+            "paper-bai-juyi-lushan"
+          ]
         }
       ]
     },
@@ -16958,6 +17128,45 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "yingde-red",
+      "slug": "yingde-red",
+      "kind": "tea_type",
+      "label": "Yingde red",
+      "nativeName": "英德红茶",
+      "parentId": "red",
+      "madeIn": [
+        "guangdong"
+      ],
+      "leaf": "red",
+      "sourceIds": [
+        "chinanews-li-mingshan-2023",
+        "nanfang-yinghong-2013",
+        "paper-yinghong-jinhao",
+        "xinhua-yingde-red-2023"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Yingde red is",
+          "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute.\n\nIt grows fast, and its buds are thick with down, which turns gold in the finished tea. The cup is deep red, full and sweet.",
+          "sourceIds": [
+            "paper-yinghong-jinhao",
+            "xinhua-yingde-red-2023"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "A tea that people starting again made their own",
+          "text": "The seed came in 1956, and by 1959 there was red tea to send abroad. For thirty years most of it left the country as broken leaf, tea chopped small.\n\nLi Mingshan, a tea grower there now, was nine when he left Vietnam with his father in September 1978. More than ten thousand ethnic Chinese who had to leave Vietnam were settled on the Yingde tea farm around then. When Li finished school in 1987 he learned tea there, like his father. Four years later the state gave up its hold on buying and selling tea, and Yingde’s trade in broken leaf collapsed. No. 9 was growing in little more than the institute’s own plots. Around 2002 Li gave up and planted fruit.\n\nIn 2008 the city offered farmers No. 9 and free teaching. Many doubted it, because nobody had yet made it pay. Li rented four mu, about a quarter of a hectare, and the leaf sold as soon as it was picked. By 2023 every household in his village was growing tea.",
+          "sourceIds": [
+            "chinanews-li-mingshan-2023",
+            "nanfang-yinghong-2013",
+            "paper-yinghong-jinhao"
+          ]
+        }
+      ]
+    },
+    {
       "id": "yiwu-da-ye-zhong",
       "slug": "yiwu-da-ye-zhong",
       "kind": "cultivar",
@@ -18176,6 +18385,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://productandservice.cofco.com/upload/1/zl/platform/1993169302277591040.pdf"
     },
     {
+      "sourceId": "chinanews-li-mingshan-2023",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "A tea grower who came home to Yingde",
+      "author": "",
+      "publishedDate": "2023-02-28",
+      "url": "https://www.chinanews.com.cn/cj/2023/02-28/9962218.shtml"
+    },
+    {
       "sourceId": "cho-2007",
       "publisher": "Bioscience, Biotechnology, and Biochemistry",
       "publisherRoleLabel": "Original research",
@@ -18767,6 +18985,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "title": "Tea of the Month: Ruby Red, Taiwan 18, Red Tea, Sun Moon Lake, Taiwan",
       "author": "",
       "publishedDate": "2016-03",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2016-05-p27",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Varietals of Korean Green Tea",
+      "author": "Brother Anthony of Taizé",
+      "publishedDate": "2016-05",
       "url": "https://globalteahut.org"
     },
     {
@@ -19904,6 +20131,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787839/"
     },
     {
+      "sourceId": "ihchina-enshi-yulu",
+      "publisher": "China Intangible Cultural Heritage",
+      "publisherRoleLabel": "National list of living heritage",
+      "title": "The making of Enshi Yulu",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.ihchina.cn/project_details/14616.html"
+    },
+    {
       "sourceId": "japan-breeding-review-2026",
       "publisher": "Breeding Science",
       "publisherRoleLabel": "Original research",
@@ -20588,6 +20824,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
     },
     {
+      "sourceId": "nanfang-yinghong-2013",
+      "publisher": "Southern Daily, carried by China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "The overseas Chinese of Yinghong town",
+      "author": "",
+      "publishedDate": "2013-04-17",
+      "url": "https://www.chinanews.com.cn/qxcz/2013/04-17/4738129.shtml"
+    },
+    {
       "sourceId": "netease-keemun-origins",
       "publisher": "NetEase",
       "publisherRoleLabel": "Tea writer",
@@ -20696,6 +20941,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://doaj.org/article/b6ba520b6db74b5da07494371c9f0a24"
     },
     {
+      "sourceId": "paper-bai-juyi-lushan",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "History feature",
+      "title": "Three dreams of you last night: Bai Juyi and Yuan Zhen",
+      "author": "",
+      "publishedDate": "2021-01-05",
+      "url": "https://www.thepaper.cn/newsDetail_forward_10595716"
+    },
+    {
       "sourceId": "paper-dian-hong-war-2020",
       "publisher": "The Paper",
       "publisherRoleLabel": "History feature",
@@ -20705,6 +20959,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.thepaper.cn/newsDetail_forward_10500451"
     },
     {
+      "sourceId": "paper-lushan-clouds-2024",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Weather service article",
+      "title": "Lushan, China’s capital of cloud",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://m.thepaper.cn/newsDetail_forward_27211430"
+    },
+    {
       "sourceId": "paper-tongmu-park-2019",
       "publisher": "The Paper",
       "publisherRoleLabel": "News report",
@@ -20712,6 +20975,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2019-09-23",
       "url": "https://www.thepaper.cn/newsDetail_forward_4479417"
+    },
+    {
+      "sourceId": "paper-yinghong-jinhao",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Tea institute article",
+      "title": "From golden down to golden fur: the story of Yinghong No. 9",
+      "author": "",
+      "publishedDate": "2023",
+      "url": "https://www.thepaper.cn/newsDetail_forward_22773700"
+    },
+    {
+      "sourceId": "peoples-daily-enshi-2023",
+      "publisher": "People’s Daily",
+      "publisherRoleLabel": "News report",
+      "title": "One green leaf, and the livelihoods it carries",
+      "author": "",
+      "publishedDate": "2023-07-07",
+      "url": "https://paper.people.com.cn/rmrb/html/2023-07/07/nw.D110000renmrb_20230707_1-13.htm"
+    },
+    {
+      "sourceId": "peoples-daily-lushan-2023",
+      "publisher": "People’s Daily Overseas Edition",
+      "publisherRoleLabel": "Travel feature",
+      "title": "Asking after tea on Lushan",
+      "author": "",
+      "publishedDate": "2023-06-08",
+      "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"
     },
     {
       "sourceId": "peoples-daily-yibang-steles-2022",
@@ -21198,6 +21488,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8164267/"
+    },
+    {
+      "sourceId": "tea-society-enshi-yulu-2020",
+      "publisher": "China Tea Science Society",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Enshi Yulu and Japanese gyokuro",
+      "author": "",
+      "publishedDate": "2020",
+      "url": "https://m.thepaper.cn/newsDetail_forward_8130184"
+    },
+    {
+      "sourceId": "tea-society-lushan-2021",
+      "publisher": "China Tea Science Society",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Lushan Yunwu, a famous tea of history",
+      "author": "Huang Jigang",
+      "publishedDate": "2021",
+      "url": "https://m.thepaper.cn/newsDetail_forward_15143545"
     },
     {
       "sourceId": "tea-ssr-map-2014",
@@ -21830,6 +22138,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
     },
     {
+      "sourceId": "wikipedia-cho-ui",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Cho-ui",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Cho-ui"
+    },
+    {
+      "sourceId": "wikipedia-chong-yagyong",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Chŏng Yagyong",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Ch%C5%8Fng_Yagyong"
+    },
+    {
       "sourceId": "wikipedia-compressed-tea-2026",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -22064,6 +22390,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Genmaicha"
     },
     {
+      "sourceId": "wikipedia-gunpowder-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Gunpowder tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Gunpowder_tea"
+    },
+    {
       "sourceId": "wikipedia-gyokuro",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -22172,6 +22507,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Jin_Xuan_tea"
     },
     {
+      "sourceId": "wikipedia-korean-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Korean tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Korean_tea"
+    },
+    {
+      "sourceId": "wikipedia-korean-tea-ceremony",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Korean tea ceremony",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Korean_tea_ceremony"
+    },
+    {
       "sourceId": "wikipedia-kukicha",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -22224,6 +22577,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026-12",
       "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%AE%89%E7%93%9C%E7%89%87"
+    },
+    {
+      "sourceId": "wikipedia-maghrebi-mint-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Maghrebi mint tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Maghrebi_mint_tea"
     },
     {
       "sourceId": "wikipedia-matcha-en",
@@ -22971,6 +23333,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2023-04-13",
       "url": "https://www.news.cn/politics/2023-04/13/c_1129519309.htm"
+    },
+    {
+      "sourceId": "xinhua-yingde-red-2023",
+      "publisher": "Xinhua, carried by Phoenix News",
+      "publisherRoleLabel": "News report",
+      "title": "Yingde red tea",
+      "author": "",
+      "publishedDate": "2023",
+      "url": "https://news.ifeng.com/c/8PyOnHInepD"
     },
     {
       "sourceId": "xinyang-compare-2026",

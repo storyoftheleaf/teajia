@@ -5,6 +5,118 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "yuchi",
+    "slug": "yuchi",
+    "kind": "tea_area",
+    "label": "Yuchi",
+    "visibility": "public",
+    "nativeName": "魚池",
+    "parentId": "nantou",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "wikipedia-zh-tbrs-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Yuchi is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-red-tea",
+        "label": "Why red tea grew here",
+        "sourceIds": []
+      },
+      {
+        "key": "assam-planting",
+        "label": "The Assam planting",
+        "sourceIds": []
+      },
+      {
+        "key": "research-station",
+        "label": "The research station",
+        "sourceIds": [
+          "wikipedia-zh-tbrs-2026"
+        ]
+      },
+      {
+        "key": "decline-and-return",
+        "label": "Decline and return",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "yunnan",
+    "slug": "yunnan",
+    "kind": "major_region",
+    "label": "Yunnan Pu’er Regions",
+    "visibility": "public",
+    "nativeName": "云南",
+    "leaf": "sheng",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "teadb-yunnan-overview"
+    ],
+    "sections": [
+      {
+        "key": "geographic-frame",
+        "label": "The geographic frame",
+        "sourceIds": [
+          "teadb-yunnan-overview"
+        ]
+      },
+      {
+        "key": "geographic-frame-why",
+        "label": "Tea trees, read by their genes",
+        "sourceIds": [
+          "assamica-ancient-trees-plant-diversity-2024"
+        ]
+      },
+      {
+        "key": "regional-map",
+        "label": "A map of regions",
+        "sourceIds": [
+          "teadb-yunnan-overview"
+        ]
+      },
+      {
+        "key": "reading-labels",
+        "label": "Read labels with care",
+        "sourceIds": [
+          "teadb-yunnan-overview"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yunnan-mountain-names",
+    "slug": "yunnan-mountain-names",
+    "kind": "reference_topic",
+    "label": "Reading Yunnan Mountain Names",
+    "visibility": "draft",
+    "parentId": "yunnan",
+    "sourceIds": [
+      "ctma-yunnan-108-mountains-2026"
+    ],
+    "sections": [
+      {
+        "key": "market-names",
+        "label": "Names in the tea market",
+        "sourceIds": [
+          "ctma-yunnan-108-mountains-2026"
+        ]
+      },
+      {
+        "key": "reading-the-list",
+        "label": "What a list can tell us",
+        "sourceIds": [
+          "ctma-yunnan-108-mountains-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "yunnan-white",
     "slug": "yunnan-white",
     "kind": "tea_type",
