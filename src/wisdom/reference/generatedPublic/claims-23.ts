@@ -3,6 +3,128 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "luan-guapian:roast-why",
+    "pageId": "luan-guapian",
+    "sectionKey": "roast-why",
+    "label": "What the fire changes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白霜",
+        "pinyin": "bai shuang",
+        "gloss": "white frost on the dry leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "One study batch followed through the three fires",
+    "text": "The repeated fire does more than dry. A 2026 study sampled the tea after each round. Four of the main catechins, EGCG among them, fell steadily, bitterness and astringency eased, and the nutty note grew. Aroma compounds rose too, among them benzaldehyde, which smells of bitter almond, and phenylacetaldehyde, which smells of honey. Model experiments showed that both can form when the amino acid phenylalanine breaks down in the heat or browns together with glucose. A frost-like layer on the leaf grew with every fire.",
+    "sourceIds": [
+      "guapian-roasting-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lugu:dong-ding-and-dalunshan",
+    "pageId": "lugu",
+    "sectionKey": "dong-ding-and-dalunshan",
+    "label": "Dong Ding and the higher gardens",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凍頂",
+        "pinyin": "Dòngdǐng",
+        "gloss": "Dong Ding; frozen peak"
+      },
+      {
+        "original": "大崙山",
+        "pinyin": "Dàlùnshān",
+        "gloss": "Dalunshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dong Ding mountain and the higher Lugu gardens such as Dalunshan; altitude figures differ by source",
+    "text": "Dong Ding is a mountain in Lugu, and gardens on and around it are where the tea took its name. Dong Ding mountain itself is not high, with one local source putting it at about 750 metres. Altitude for Dong Ding tea is quoted very differently, from about 600 metres up past 1,000, because the name covers more than the one mountain. Some growers have moved to higher ground in the township, such as Dalunshan, where gardens are described at about 1,250 to 1,500 metres. One account gives declining soil fertility on the old slopes as the reason. A tea from those gardens is still a Lugu tea, but it grows higher and cooler than Dong Ding mountain itself.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lugu:history",
+    "pageId": "lugu",
+    "sectionKey": "history",
+    "label": "How tea came to Lugu",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "林鳳池",
+        "pinyin": "Lín Fèngchí",
+        "gloss": "Lin Fengchi, the man credited with bringing the bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "The locally told account of how Fujian tea bushes reached Lugu; dates and details vary by source",
+    "text": "The story told locally is that tea bushes were brought to Lugu from the Wuyi Mountains in Fujian in the middle of the nineteenth century. In the most repeated version, a local man named Lin Fengchi returned from the mainland with a small number of seedlings, said to be 36, and some were planted on the slopes of Dong Ding. Places differ on the year, giving 1851 in some and 1855 in others, and on who planted what, so the details are told, not settled. What is agreed is that the bushes came from Fujian, that tea has been grown here since the nineteenth century, and that it grew into the township's main cash crop.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lugu:known-for",
+    "pageId": "lugu",
+    "sectionKey": "known-for",
+    "label": "Why people value Lugu tea",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鹿谷",
+        "pinyin": "Lùgǔ",
+        "gloss": "Lugu"
+      },
+      {
+        "original": "凍頂烏龍",
+        "pinyin": "Dòngdǐng wūlóng",
+        "gloss": "Dong Ding oolong"
+      }
+    ],
+    "rev": 2,
+    "scope": "Why Lugu matters to tea buyers: its link to Dong Ding oolong, its mist and mountain setting, and bamboo; place only, not the tea's making",
+    "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Dong Ding page.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "lugu:on-a-label",
     "pageId": "lugu",
     "sectionKey": "on-a-label",
@@ -830,119 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "duyun-grades-2026",
       "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:xinyang-history",
-    "pageId": "mao-jian",
-    "sectionKey": "xinyang-history",
-    "label": "When Xinyang took the name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the history of the name Xinyang Maojian",
-    "text": "Xinyang's teas went by other names before this one: sheet tea and loose tea under the Song, bud tea and leaf tea under the Ming. The name Xinyang Maojian was settled in the Qing. The style drunk today is generally dated to the early twentieth century, when eight new tea societies opened gardens in the hills and worked out its firing. So the tea country is old, but the tea in its present form is a little over a hundred years old.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:aroma",
-    "pageId": "mao-xie",
-    "sectionKey": "aroma",
-    "label": "What it smells of",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Volatiles of one same-garden comparison",
-    "text": "A 2026 study picked six Anxi bushes from one garden and made them all the same light way, so that the plant was the main difference. Mao Xie sat close to Ben Shan and Huang Jin Gui in its overall aroma, and had the least of the alcohols, the group that holds many flowery smells. What set it apart were two esters, one of them, cis-3-hexenyl isovalerate, well above the level a nose can pick up. This was one picking, in May 2024.",
-    "sourceIds": [
-      "wang-anxi-six-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:definition",
-    "pageId": "mao-xie",
-    "sectionKey": "definition",
-    "label": "The hairy crab bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [
-      {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "hairy crab"
-      },
-      {
-        "original": "福美",
-        "pinyin": "Fumei",
-        "gloss": "the village named as its home"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home, habit and standing",
-    "text": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wikipedia-zh-maoxie-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:notice",
-    "pageId": "mao-xie",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Commonly noticed traits",
-    "text": "Mao Xie shows white down on the bud and sometimes on the dry tea, sharply toothed leaves once they open, and a soft floral fragrance.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:plant",
-    "pageId": "mao-xie",
-    "sectionKey": "plant",
-    "label": "Down and teeth",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits and the finished leaf",
-    "text": "Two things mark the bush in the field: the dense white hairs on the buds, and a leaf margin more strongly toothed than in most tea. In the finished tea the down can show as small white tufts. They are a useful clue to Mao Xie, though not every one shows them.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "hu-oolong-spectra-2022"
     ],
     "reviewState": "approved"
   }

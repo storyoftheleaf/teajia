@@ -3,6 +3,121 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "tie-luo-han:origin",
+    "pageId": "tie-luo-han",
+    "sectionKey": "origin",
+    "label": "Where the first bush stood",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [
+      {
+        "original": "内鬼洞",
+        "pinyin": "Nèiguǐ Dòng",
+        "gloss": "inner ghost cave"
+      },
+      {
+        "original": "慧苑坑",
+        "pinyin": "Huìyuàn Kēng",
+        "gloss": "Huiyuan ravine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Traditional origin of the cultivar",
+    "text": "The first bushes are placed at the Inner Ghost Cave in Huiyuan Keng, in the heart of the rock country, where they grow in a long, narrow belt beside a small ravine with cliffs on both sides. By tradition Tie Luo Han was named in the Song dynasty, before any other Wuyi bush. That is old lore, and no dated record of the plant goes with it.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-luo-han:parentage-why",
+    "pageId": "tie-luo-han",
+    "sectionKey": "parentage-why",
+    "label": "What the DNA says about its family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [
+      {
+        "original": "武夷菜茶",
+        "pinyin": "Wǔyí càichá",
+        "gloss": "Wuyi Cai Cha, vegetable tea"
+      },
+      {
+        "original": "半天腰",
+        "pinyin": "bàntiān yāo",
+        "gloss": "Ban Tian Yao, halfway up the sky"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
+    "text": "Nobody bred Tie Luo Han by a recorded cross. It was picked out of Wuyi Cai Cha, the mixed seed-grown tea of these mountains, where every seedling is a new combination. A 2022 study compared chloroplast DNA, which passes down the mother's side only. Da Hong Pao, Rou Gui, Bai Ji Guan and Ban Tian Yao all sat on branches within the group named for Tie Luo Han, and the authors count it, with Shui Xian and Shui Jin Gui, among the oolong lines that branched off early. That shows shared mother lines. It does not show who was whose parent.",
+    "sourceIds": [
+      "jiang-2024-fujian-snp",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-luo-han:plant",
+    "pageId": "tie-luo-han",
+    "sectionKey": "plant",
+    "label": "The bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Leaf and habit of the cultivar",
+    "text": "Tie Luo Han grows taller and bigger than the other famous bushes, half open in shape and with crowded branches. The leaves are long ovals, dark green, bright and thick, with blunt, shallow teeth, and the new buds come up reddish purple with plenty of down. The purple comes from anthocyanins, pigments that help protect the leaf from ultraviolet light.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tieguanyin:ageing",
+    "pageId": "tieguanyin",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing Tieguanyin",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老铁",
+        "pinyin": "lǎo tiě",
+        "gloss": "old Tie"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Light, low-roast Tieguanyin is for drinking fresh and goes stale fast; the heavier charcoal-roasted kind is steadier and is the kind kept for years. Freshly roasted tea tastes of fire and is rested, months or years, until the fire settles. With age the tea softens: the fire fades, the liquor deepens, the body grows rounder and smoother and less sharp, and well-aged roasted tea often shows a soft fruity sourness. Keep it sealed, dry, dark and cool, away from strong smells, and look at it now and then; roasted tea does not need the refrigerator, which is for the light style.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tieguanyin:brewing",
     "pageId": "tieguanyin",
     "sectionKey": "brewing",
@@ -844,122 +959,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
     "sourceIds": [
       "global-tea-hut-2017-03-p35"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tribute-tea:puer-history",
-    "pageId": "tribute-tea",
-    "sectionKey": "puer-history",
-    "label": "Pu'er on the road to Beijing",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tribute-tea"
-    },
-    "terms": [
-      {
-        "original": "倚邦",
-        "pinyin": "Yi Bang",
-        "gloss": "Yibang mountain"
-      },
-      {
-        "original": "曹当斋",
-        "pinyin": "Cao Dangzhai",
-        "gloss": "local official put in charge in 1735"
-      }
-    ],
-    "rev": 1,
-    "scope": "Qing Pu'er tribute from the Six Great Tea Mountains",
-    "text": "Under the Qing, the court also took tea from Yunnan. Pu'er went to Beijing as tribute from 1726 at the latest until the dynasty fell in 1911, as balls and cakes of set weights, loose buds and a dark tea extract. This is how the old Six Great Tea Mountains first made their name. In 1735 a local official, Cao Dangzhai, was put in charge of the region and of gathering the court's tea. In the early and middle Qing most of it came from Yibang.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tribute-tea:song-history",
-    "pageId": "tribute-tea",
-    "sectionKey": "song-history",
-    "label": "The cakes of Beiyuan",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tribute-tea"
-    },
-    "terms": [
-      {
-        "original": "北苑",
-        "pinyin": "Bei Yuan",
-        "gloss": "North Park, the Song imperial tea gardens"
-      }
-    ],
-    "rev": 1,
-    "scope": "Northern Song tribute cakes from Beiyuan, Fujian",
-    "text": "The Song court's tribute is tied to Beiyuan, the North Park gardens in northern Fujian, which began as a gift of land to the King of Min in 933. Its tea was small buds, washed, pressed, worked into a paste and set in decorated moulds, a process of more than two weeks. The cakes were so costly that a later Ming tea manual repeats a saying that gold was easier to come by than a dragon cake.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tuo-cha:ageing",
-    "pageId": "tuo-cha",
-    "sectionKey": "ageing",
-    "label": "How the dome ages",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tuo-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Compression and ageing of pressed pu'er.",
-    "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "wikipedia-puer",
-      "xia-aroma-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tuo-cha:definition",
-    "pageId": "tuo-cha",
-    "sectionKey": "definition",
-    "label": "What a tuo cha is",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tuo-cha"
-    },
-    "terms": [
-      {
-        "original": "沱茶",
-        "pinyin": "tuo cha",
-        "gloss": "nest-shaped tea"
-      },
-      {
-        "original": "小沱茶",
-        "pinyin": "xiao tuo cha",
-        "gloss": "mini tuo"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shape, sizes and makers.",
-    "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "liu-2019",
-      "luo-2025",
-      "wikipedia-compressed-tea-2026"
     ],
     "reviewState": "approved"
   }

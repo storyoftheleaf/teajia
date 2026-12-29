@@ -5,6 +5,261 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tongmu-village-wuyi:where-it-is",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "where-it-is",
+    "label": "Where Tongmu is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "桐木",
+        "pinyin": "Tóngmù",
+        "gloss": "Tongmu village"
+      },
+      {
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
+      },
+      {
+        "original": "正山小种",
+        "pinyin": "Zhèngshān Xiǎozhǒng",
+        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and setting",
+    "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
+    "sourceIds": [
+      "wiki-wuyi-en",
+      "wiki-xiaozhong-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and setting",
+        "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both encyclopedias opened; location agrees with the live Wuyi and Lapsang pages",
+        "evidenceIds": [
+          "EVIDENCE-3316A1755E4018757CB35FB9",
+          "EVIDENCE-568BA4019E212143F8CCE3CA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:antique-cakes",
+    "pageId": "tongqinghao",
+    "sectionKey": "antique-cakes",
+    "label": "Antique cakes and the price of the name",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "standing of antique cakes",
+    "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2018-06-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "standing of antique cakes",
+        "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles read in full",
+        "evidenceIds": [
+          "EVIDENCE-E97C739B4CB7C3FFF7015C93",
+          "EVIDENCE-7DA84AAEDDE353CD9D32A80F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:cakes-history",
+    "pageId": "tongqinghao",
+    "sectionKey": "cakes-history",
+    "label": "Loose pressing, a white horse and two lions",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙马同庆",
+        "pinyin": "long ma tong qing",
+        "gloss": "dragon horse mark"
+      },
+      {
+        "original": "双狮旗图",
+        "pinyin": "shuang shi qi tu",
+        "gloss": "twin lions and flags mark"
+      },
+      {
+        "original": "刘葵光",
+        "pinyin": "Liu Kuiguang",
+        "gloss": "head of the house about 1920"
+      }
+    ],
+    "rev": 1,
+    "scope": "pressing, inner slips, bridge",
+    "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "pressing, inner slips, bridge",
+        "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+        "evidenceIds": [
+          "EVIDENCE-6E6142476C37D2CAA833C416",
+          "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
+          "EVIDENCE-DFF82C4158B828363596A8C1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:old-and-new",
+    "pageId": "tongqinghao",
+    "sectionKey": "old-and-new",
+    "label": "The old house and the name today",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "end of private house, modern company",
+    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "end of private house, modern company",
+        "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+        "evidenceIds": [
+          "EVIDENCE-4A1DAF12162BF1AE07B59DD0",
+          "EVIDENCE-9CCD5A991250CF9E28BC177B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:who",
+    "pageId": "tongqinghao",
+    "sectionKey": "who",
+    "label": "A Yiwu house of the Liu family",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "同庆",
+        "pinyin": "tong qing",
+        "gloss": "shared celebration"
+      },
+      {
+        "original": "刘汉成",
+        "pinyin": "Liu Hancheng",
+        "gloss": "Liu forebear who traded tea"
+      },
+      {
+        "original": "石屏",
+        "pinyin": "Shiping",
+        "gloss": "county in southern Yunnan"
+      }
+    ],
+    "rev": 1,
+    "scope": "family, founding, name",
+    "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "family, founding, name",
+        "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and encyclopedia entry opened; both founding years confirmed",
+        "evidenceIds": [
+          "EVIDENCE-3AD87BEDB1E56C436DB99E34",
+          "EVIDENCE-227D3244DFCD7A4FC06A76B8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tongqinghao:who-holds-the-name",
     "pageId": "tongqinghao",
     "sectionKey": "who-holds-the-name",
@@ -721,246 +976,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-158C45BC489ACEAC131108C0",
           "EVIDENCE-7C7B0EE3359A7A1340440559"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ujihikari:definition",
-    "pageId": "ujihikari",
-    "sectionKey": "definition",
-    "label": "What Ujihikari is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ujihikari"
-    },
-    "terms": [
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      },
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin, breeder, year, use",
-    "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin, breeder, year, use",
-        "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace origin quoted; institute, 1954 list and present use in Kyoto Prefecture papers",
-        "evidenceIds": [
-          "EVIDENCE-DB1157711512F4CDD607829C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ujihikari:plant",
-    "pageId": "ujihikari",
-    "sectionKey": "plant",
-    "label": "The leaf",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ujihikari"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf form, scent, hardiness",
-    "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf form, scent, hardiness",
-        "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kyoto institute and two specialist places agree",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "valle-del-cauca:bitaco",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "bitaco",
-    "label": "Bitaco, tea beside a cloud forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Bitaco and its plantation",
-    "text": "The department's tea is tied to Bitaco, a rural district at the southern end of La Cumbre municipality, in the hills of the Western range. Its Chicoral section, at about 1,900 metres, has a tea plantation, many small farms and much of the Bitaco River Forest Reserve, set up in 1973 to protect cloud forest and the river's headwaters.",
-    "sourceIds": [
-      "wikipedia-chicoral",
-      "wikipedia-la-cumbre"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bitaco and its plantation",
-        "text": "The department's tea is tied to Bitaco, a rural district at the southern end of La Cumbre municipality, in the hills of the Western range. Its Chicoral section, at about 1,900 metres, has a tea plantation, many small farms and much of the Bitaco River Forest Reserve, set up in 1973 to protect cloud forest and the river's headwaters.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened; plantation name left out",
-        "evidenceIds": [
-          "EVIDENCE-0B8F9C9ACEBA0AF4515764C2",
-          "EVIDENCE-E99B4F649C7080E42F2A09D6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "valle-del-cauca:mountain-setting",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "mountain-setting",
-    "label": "Fog at the pass",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Terrain around the plantation",
-    "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
-    "sourceIds": [
-      "wikipedia-chicoral",
-      "wikipedia-la-cumbre"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Terrain around the plantation",
-        "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Pass, fog and roads read in both articles",
-        "evidenceIds": [
-          "EVIDENCE-079874402050A7064DC0C9D6",
-          "EVIDENCE-7FA60CD1A924D993190C4448"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "valle-del-cauca:where-it-is",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "where-it-is",
-    "label": "Where Valle del Cauca is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The department's location and land",
-    "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
-    "sourceIds": [
-      "wikipedia-valle-del-cauca"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The department's location and land",
-        "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Department article opened",
-        "evidenceIds": [
-          "EVIDENCE-F447D79F4CF50553C200C477"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:forest-and-cup",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "forest-and-cup",
-    "label": "Slow trees, small harvests",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Growing conditions and reported character",
-    "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Growing conditions and reported character",
-        "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Shade, slow growth and rice scent cited",
-        "evidenceIds": [
-          "EVIDENCE-1203ADE27D94F9BFD945422E",
-          "EVIDENCE-80D9EC2180F2D3BB2E386C83"
         ]
       }
     ],

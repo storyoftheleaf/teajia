@@ -5,6 +5,123 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "jian-ou-city-fujian",
+    "slug": "jian-ou-city-fujian",
+    "kind": "tea_area",
+    "label": "Jian'ou",
+    "visibility": "public",
+    "nativeName": "建瓯市",
+    "parentId": "fujian",
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wiki-jianou-zh"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The old seat of northern Fujian",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53",
+          "wiki-jianou-zh"
+        ]
+      },
+      {
+        "key": "beiyuan-history",
+        "label": "North Park, the Song tribute gardens",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53"
+        ]
+      },
+      {
+        "key": "end-of-cakes-history",
+        "label": "The order that ended the cakes",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jiang-hua-xiang",
+    "slug": "jiang-hua-xiang",
+    "kind": "cultivar",
+    "label": "Jiang Hua Xiang",
+    "visibility": "public",
+    "nativeName": "姜花香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The ginger flower scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "Two plants behind one scent",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jiangcheng",
+    "slug": "jiangcheng",
+    "kind": "tea_area",
+    "label": "Jiangcheng",
+    "visibility": "public",
+    "nativeName": "江城",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "cao-jiangcheng-plants-2020",
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2018-06-p37",
+      "puer-mountain-aroma-2024",
+      "zhwiki-jiangcheng-county-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Jiangcheng is",
+        "sourceIds": [
+          "cao-jiangcheng-plants-2020",
+          "zhwiki-jiangcheng-county-2026"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Warm, wet and mixed",
+        "sourceIds": [
+          "cao-jiangcheng-plants-2020"
+        ]
+      },
+      {
+        "key": "beside-yiwu",
+        "label": "Next door to Yiwu",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p25",
+          "global-tea-hut-2018-06-p37"
+        ]
+      },
+      {
+        "key": "places-why",
+        "label": "How much can a county explain?",
+        "sourceIds": [
+          "puer-mountain-aroma-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jianyang",
     "slug": "jianyang",
     "kind": "tea_area",
@@ -302,6 +419,29 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "puerh-origin-isotopes-foods-2024"
         ]
+      }
+    ]
+  },
+  {
+    "id": "jinggu-da-bai",
+    "slug": "jinggu-da-bai",
+    "kind": "cultivar",
+    "label": "Jinggu Da Bai",
+    "visibility": "public",
+    "nativeName": "景谷大白茶",
+    "growsIn": "jinggu",
+    "leaf": "white",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Night on one side, moon on the other",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "One family’s trees",
+        "sourceIds": []
       }
     ]
   },
@@ -815,165 +955,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "japan-breeding-review-2026",
           "japan-ssr-parentage-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "komakage",
-    "slug": "komakage",
-    "kind": "cultivar",
-    "label": "Komakage",
-    "visibility": "public",
-    "nativeName": "こまかげ",
-    "growsIn": "uji",
-    "leaf": "green",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Komakage is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "kyoto-list-history",
-        "label": "On the Kyoto list of 1954",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "koshun",
-    "slug": "koshun",
-    "kind": "cultivar",
-    "label": "Koshun",
-    "visibility": "public",
-    "nativeName": "香駿",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "coumarin-japan-green-tea-2009",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Koshun is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A pedigree that passed the test",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "cherry-leaf",
-        "label": "A trace of cherry leaf",
-        "sourceIds": [
-          "coumarin-japan-green-tea-2009"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "kunlu-mountain",
-    "slug": "kunlu-mountain",
-    "kind": "tea_area",
-    "label": "Kunlu Mountain",
-    "visibility": "public",
-    "nativeName": "困鹿山",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where",
-        "label": "Where Kunlu Mountain is",
-        "sourceIds": []
-      },
-      {
-        "key": "trees",
-        "label": "The trees",
-        "sourceIds": []
-      },
-      {
-        "key": "tribute-history",
-        "label": "Tribute tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "kunming-tea-factory",
-    "slug": "kunming-tea-factory",
-    "kind": "producer",
-    "label": "Kunming Tea Factory",
-    "visibility": "public",
-    "nativeName": "昆明茶厂",
-    "leaf": "shou",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2017-11-p19",
-      "global-tea-hut-2017-11-p23",
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "sections": [
-      {
-        "key": "maker-history",
-        "label": "A city factory that is gone",
-        "sourceIds": [
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      },
-      {
-        "key": "ripe-pu-er",
-        "label": "Ripe pu'er at Kunming",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p19",
-          "global-tea-hut-2017-11-p23",
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      },
-      {
-        "key": "who-first",
-        "label": "Who was first, and why people argue",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p19",
-          "global-tea-hut-2017-11-p23"
-        ]
-      },
-      {
-        "key": "piling-why",
-        "label": "Why copying Guangzhou was not enough",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p23",
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      },
-      {
-        "key": "reading-the-name",
-        "label": "Reading 7581",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "wikipedia-zh-kunming-factory-2026"
         ]
       }
     ]

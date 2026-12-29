@@ -3,6 +3,113 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "taiwanese-wild-tea:history",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "history",
+    "label": "Picked before there were gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [
+      {
+        "original": "水沙连",
+        "pinyin": "Shuishalian",
+        "gloss": "old name for the hill district around Sun Moon Lake"
+      }
+    ],
+    "rev": 1,
+    "scope": "Qing-era records of wild tea at Shuishalian",
+    "text": "Written records put people drinking this leaf early. Han settlers were going into the Shuishalian hills, around today's Lugu, Yuchi and Puli, to make tea from wild trees before 1697, and the tea took the district's name. A county history of 1717 describes a great quantity of tea on those inner mountains, green in colour and grown in steep, cold ravines. The wild tree of those records is not the same as the bushes farmed in Nantou since, which came from elsewhere.",
+    "sourceIds": [
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiwanese-wild-tea:made-into",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "made-into",
+    "label": "Red tea, and Ruby",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [
+      {
+        "original": "红玉",
+        "pinyin": "Hong Yu",
+        "gloss": "Ruby"
+      }
+    ],
+    "rev": 1,
+    "scope": "uses of the leaf and breeding",
+    "text": "Some growers make the wild leaf into red tea from forest trees, and the oldest trees can pass ten metres in height. Its wider mark is through breeding. The Yuchi station crossed Taiwan's mountain tea with a large-leaf tea from Burma and released the result as TTES 18, known as Hong Yu or Ruby.",
+    "sourceIds": [
+      "global-tea-hut-2020-06-p3",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiwanese-wild-tea:notice",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for the words mountain tea or wild tea beside Taiwan, a large leaf with a ridged midrib, and a smooth, hairless tip bud where one survives. The leaf is often made as red tea.",
+    "sourceIds": [
+      "global-tea-hut-2020-06-p3",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiwanese-wild-tea:taitung",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "taitung",
+    "label": "A Taitung branch",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [
+      {
+        "original": "永康山茶",
+        "pinyin": "Yongkang shancha",
+        "gloss": "Yongkang mountain tea"
+      },
+      {
+        "original": "台茶24号",
+        "pinyin": "Taicha ershisi hao",
+        "gloss": "TTES 24"
+      }
+    ],
+    "rev": 1,
+    "scope": "regional variety and diversity within the wild group",
+    "text": "Not every wild tree on the island looks alike. The population in Taitung, in the southeast, differs enough in its outward form to have been named a variety of its own, the Yongkang mountain tea. The government tea station has since bred a cultivar, TTES 24, from that population alone. Across the island the wild plants in the 2014 collection were closer to one another than the cultivated Chinese and Assam types were among themselves.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "taiwanese-wild-tea:tell-apart",
     "pageId": "taiwanese-wild-tea",
     "sectionKey": "tell-apart",
@@ -839,121 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2019-09-p45"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-luo-han:origin",
-    "pageId": "tie-luo-han",
-    "sectionKey": "origin",
-    "label": "Where the first bush stood",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "内鬼洞",
-        "pinyin": "Nèiguǐ Dòng",
-        "gloss": "inner ghost cave"
-      },
-      {
-        "original": "慧苑坑",
-        "pinyin": "Huìyuàn Kēng",
-        "gloss": "Huiyuan ravine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional origin of the cultivar",
-    "text": "The first bushes are placed at the Inner Ghost Cave in Huiyuan Keng, in the heart of the rock country, where they grow in a long, narrow belt beside a small ravine with cliffs on both sides. By tradition Tie Luo Han was named in the Song dynasty, before any other Wuyi bush. That is old lore, and no dated record of the plant goes with it.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-luo-han:parentage-why",
-    "pageId": "tie-luo-han",
-    "sectionKey": "parentage-why",
-    "label": "What the DNA says about its family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "半天腰",
-        "pinyin": "bàntiān yāo",
-        "gloss": "Ban Tian Yao, halfway up the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
-    "text": "Nobody bred Tie Luo Han by a recorded cross. It was picked out of Wuyi Cai Cha, the mixed seed-grown tea of these mountains, where every seedling is a new combination. A 2022 study compared chloroplast DNA, which passes down the mother's side only. Da Hong Pao, Rou Gui, Bai Ji Guan and Ban Tian Yao all sat on branches within the group named for Tie Luo Han, and the authors count it, with Shui Xian and Shui Jin Gui, among the oolong lines that branched off early. That shows shared mother lines. It does not show who was whose parent.",
-    "sourceIds": [
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-luo-han:plant",
-    "pageId": "tie-luo-han",
-    "sectionKey": "plant",
-    "label": "The bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf and habit of the cultivar",
-    "text": "Tie Luo Han grows taller and bigger than the other famous bushes, half open in shape and with crowded branches. The leaves are long ovals, dark green, bright and thick, with blunt, shallow teeth, and the new buds come up reddish purple with plenty of down. The purple comes from anthocyanins, pigments that help protect the leaf from ultraviolet light.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tieguanyin:ageing",
-    "pageId": "tieguanyin",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Tieguanyin",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老铁",
-        "pinyin": "lǎo tiě",
-        "gloss": "old Tie"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Light, low-roast Tieguanyin is for drinking fresh and goes stale fast; the heavier charcoal-roasted kind is steadier and is the kind kept for years. Freshly roasted tea tastes of fire and is rested, months or years, until the fire settles. With age the tea softens: the fire fades, the liquor deepens, the body grows rounder and smoother and less sharp, and well-aged roasted tea often shows a soft fruity sourness. Keep it sealed, dry, dark and cool, away from strong smells, and look at it now and then; roasted tea does not need the refrigerator, which is for the light style.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

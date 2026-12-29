@@ -3,6 +3,114 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "sticky-rice:common-impressions",
+    "pageId": "sticky-rice",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "sticky-rice"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sticky rice",
+    "text": "In sticky rice ripe pu’er, almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sticky-rice:definition",
+    "pageId": "sticky-rice",
+    "sectionKey": "definition",
+    "label": "What sticky rice means on a tea",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "sticky-rice"
+    },
+    "terms": [
+      {
+        "original": "糯米香",
+        "pinyin": "nuò mǐ xiāng",
+        "gloss": "sticky rice scent, the herb"
+      }
+    ],
+    "rev": 2,
+    "scope": "Sticky rice",
+    "text": "Sticky rice on a tea’s name usually means the dried leaf of a southern Yunnan herb has been mixed in, though a ripe pu’er can carry some of the scent with nothing added. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sticky-rice:the-herb",
+    "pageId": "sticky-rice",
+    "sectionKey": "the-herb",
+    "label": "The herb",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "sticky-rice"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sticky rice",
+    "text": "Nuo mi xiang is a plant of the acanthus family that grows in the forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea, and only a small share of herb goes in.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "suan-gan-cha:common-impressions",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
+    "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "suan-gan-cha:definition",
+    "pageId": "suan-gan-cha",
+    "sectionKey": "definition",
+    "label": "What Suan Gan Cha is",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "suan-gan-cha"
+    },
+    "terms": [
+      {
+        "original": "酸柑茶",
+        "pinyin": "suān gān chá",
+        "gloss": "sour citrus tea"
+      }
+    ],
+    "rev": 3,
+    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
+    "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own. It is not a pu’er: the leaf inside is Taiwanese tea, today most often oolong or red tea, and in the old farmhouse way it was the broken leaf left over from making the year’s tea. It is often compared with pu’er only because it is pressed hard and keeps for many years.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "suan-gan-cha:how-made",
     "pageId": "suan-gan-cha",
     "sectionKey": "how-made",
@@ -851,113 +959,6 @@ export const PART: readonly PublicClaim[] = [
       "genomic-barcodes-thea-2025",
       "hu-tea-germplasm-2014",
       "super-barcodes-thea-2024",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:history",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "history",
-    "label": "Picked before there were gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [
-      {
-        "original": "水沙连",
-        "pinyin": "Shuishalian",
-        "gloss": "old name for the hill district around Sun Moon Lake"
-      }
-    ],
-    "rev": 1,
-    "scope": "Qing-era records of wild tea at Shuishalian",
-    "text": "Written records put people drinking this leaf early. Han settlers were going into the Shuishalian hills, around today's Lugu, Yuchi and Puli, to make tea from wild trees before 1697, and the tea took the district's name. A county history of 1717 describes a great quantity of tea on those inner mountains, green in colour and grown in steep, cold ravines. The wild tree of those records is not the same as the bushes farmed in Nantou since, which came from elsewhere.",
-    "sourceIds": [
-      "global-tea-hut-2022-12-p23",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:made-into",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "made-into",
-    "label": "Red tea, and Ruby",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [
-      {
-        "original": "红玉",
-        "pinyin": "Hong Yu",
-        "gloss": "Ruby"
-      }
-    ],
-    "rev": 1,
-    "scope": "uses of the leaf and breeding",
-    "text": "Some growers make the wild leaf into red tea from forest trees, and the oldest trees can pass ten metres in height. Its wider mark is through breeding. The Yuchi station crossed Taiwan's mountain tea with a large-leaf tea from Burma and released the result as TTES 18, known as Hong Yu or Ruby.",
-    "sourceIds": [
-      "global-tea-hut-2020-06-p3",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:notice",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for the words mountain tea or wild tea beside Taiwan, a large leaf with a ridged midrib, and a smooth, hairless tip bud where one survives. The leaf is often made as red tea.",
-    "sourceIds": [
-      "global-tea-hut-2020-06-p3",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:taitung",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "taitung",
-    "label": "A Taitung branch",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [
-      {
-        "original": "永康山茶",
-        "pinyin": "Yongkang shancha",
-        "gloss": "Yongkang mountain tea"
-      },
-      {
-        "original": "台茶24号",
-        "pinyin": "Taicha ershisi hao",
-        "gloss": "TTES 24"
-      }
-    ],
-    "rev": 1,
-    "scope": "regional variety and diversity within the wild group",
-    "text": "Not every wild tree on the island looks alike. The population in Taitung, in the southeast, differs enough in its outward form to have been named a variety of its own, the Yongkang mountain tea. The government tea station has since bred a cultivar, TTES 24, from that population alone. Across the island the wild plants in the 2014 collection were closer to one another than the cultivated Chinese and Assam types were among themselves.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
       "wikipedia-zh-formosensis"
     ],
     "reviewState": "approved"

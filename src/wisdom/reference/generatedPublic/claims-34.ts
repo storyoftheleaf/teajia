@@ -3,6 +3,119 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "shizu-7132:relatives",
+    "pageId": "shizu-7132",
+    "sectionKey": "relatives",
+    "label": "Its named daughter",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shizu-7132"
+    },
+    "terms": [
+      {
+        "original": "つゆひかり",
+        "pinyin": "Tsuyuhikari",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Offspring",
+    "text": "Shizu-7132 has a child with a proper name. Tsuyuhikari, a Shizuoka cultivar, was crossed in 1970 with Shizu-7132 as the mother and Asatsuyu as the father, and registered in 2003. The sweet, herbal scent has been found in it as well.",
+    "sourceIds": [
+      "coumarin-japan-green-tea-2009",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shizuoka:deep-steaming-why",
+    "pageId": "shizuoka",
+    "sectionKey": "deep-steaming-why",
+    "label": "Why Shizuoka steams longer",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shizuoka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "深蒸し",
+        "pinyin": "fukamushi",
+        "gloss": "deep steaming"
+      }
+    ],
+    "rev": 1,
+    "scope": "Deep steaming as practised around Shizuoka",
+    "text": "Much Shizuoka sencha is deep-steamed, called fukamushi. The reason given is sun: leaf that takes plenty of light through the day turns coarse and bitter more easily, and an ordinary steaming of about 20 to 40 seconds is not enough to make it pleasant. Deep steaming runs from about 40 seconds to two minutes. The longer heat makes the leaf soft and fragile, so rolling breaks its cells more thoroughly and leaves it in small pieces. Those fragments give up their flavour quickly. The liquor comes out cloudier, deeper in colour and fuller in body, and some of the high aroma of a short steam is given up for it.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shizuoka:history",
+    "pageId": "shizuoka",
+    "sectionKey": "history",
+    "label": "Seeds, hand rolling and machines",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shizuoka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Shizuoka tea history",
+    "text": "By tradition, Buddhist priests brought tea seed from China to Shizuoka in the 13th century. Its firmer mark on history is in the making. In 1905 the many schools of hand rolling were drawn together here into one standard method, with a national certificate for those who mastered it, and that method later shaped the design of the rolling machines. The first tea-rolling machine, developed by Takabayashi Kenzo in 1896, was mass-produced and marketed from Shizuoka.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29",
+      "yabukita-snp-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shizuoka:plants",
+    "pageId": "shizuoka",
+    "sectionKey": "plants",
+    "label": "The home of Yabukita",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shizuoka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tea plants of Shizuoka",
+    "text": "Shizuoka gave Japan its ruling tea bush. Sugiyama Hikosaburo found Yabukita there, and between 1975 and 1980 the prefecture's gardens largely changed over to it from seed-grown bushes. The old Shizuoka seed teas form genetic groups of their own, apart from those of Uji. Yabukita and its descendants sit apart from both, so the Shizuoka bush everyone knows is not typical of the old Shizuoka gardens.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p13",
+      "yabukita-snp-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "shizuoka:where-it-is",
     "pageId": "shizuoka",
     "sectionKey": "where-it-is",
@@ -838,110 +951,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2019-09-p55",
       "wiki-shuixian-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-xian:notice",
-    "pageId": "shui-xian",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "General impressions across teas of the cultivar",
-    "text": "People often notice an orchid scent, a smooth, thick, soft liquor with lasting sweetness, and more weight in the mouth than lift in the nose. Old-bush teas add wood and a hint of bamboo leaf or rice.",
-    "sourceIds": [
-      "zheng-laocong-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-xian:old-bush-why",
-    "pageId": "shui-xian",
-    "sectionKey": "old-bush-why",
-    "label": "What the old bushes smell of",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "老丛",
-        "pinyin": "lǎo cóng",
-        "gloss": "old bush"
-      },
-      {
-        "original": "丛味",
-        "pinyin": "cóng wèi",
-        "gloss": "cong flavour, old-bush flavour"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aroma chemistry of old-bush Wuyi Shui Xian",
-    "text": "The scent people look for in old-bush Shui Xian is called cong flavour. A 2025 study had a trained panel taste 12 such Wuyi teas, and they described it as woody, like the leaf that wraps rice dumplings, and like sticky rice. Earlier papers also speak of moss, but this panel found none. When the compounds were smelled one at a time, none was the flavour on its own. Theaspirone and delta-decalactone gave the woody side and 2-acetylpyrrole the rice. The paper calls the flavour especially typical of Shui Xian over 50 years old, without showing what age does to make it.",
-    "sourceIds": [
-      "zheng-laocong-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-xian:parentage-why",
-    "pageId": "shui-xian",
-    "sectionKey": "parentage-why",
-    "label": "Three sets of chromosomes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "三倍体",
-        "pinyin": "sān bèi tǐ",
-        "gloss": "triploid"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic make-up and ancestry",
-    "text": "Most tea plants carry two sets of chromosomes. Shui Xian is a natural triploid, with three. A 2021 study read its chloroplast DNA, which passes down the mother's side, and found it very close to ordinary small-leaf Chinese tea, so the mother's line is Camellia sinensis. Yet it lacked a stretch of 335 letters that none of 292 other tea cultivars lacked, while four other Camellia species lacked it too. The authors concluded that the bush arose from a cross between two parental species, with some exchange between camellias along the way. Which plants they were is still unknown.",
-    "sourceIds": [
-      "li-cp-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-xian:plant",
-    "pageId": "shui-xian",
-    "sectionKey": "plant",
-    "label": "A small tree left unpruned",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "小乔木",
-        "pinyin": "xiǎo qiáo mù",
-        "gloss": "small tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Growth habit, season and propagation",
-    "text": "Shui Xian grows as a small tree with large leaves, and it buds late in spring. In Wuyi it is by custom never pruned, so the bushes often reach about 2 metres, well above the low shrubs around them. It was registered as a national variety in 1985, and it is multiplied only from cuttings, so every bush is genetically the same plant.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p55",
-      "li-cp-2021"
     ],
     "reviewState": "approved"
   }

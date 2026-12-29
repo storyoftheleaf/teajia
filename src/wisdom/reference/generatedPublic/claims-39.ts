@@ -3,6 +3,122 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "tribute-tea:puer-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "puer-history",
+    "label": "Pu'er on the road to Beijing",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "倚邦",
+        "pinyin": "Yi Bang",
+        "gloss": "Yibang mountain"
+      },
+      {
+        "original": "曹当斋",
+        "pinyin": "Cao Dangzhai",
+        "gloss": "local official put in charge in 1735"
+      }
+    ],
+    "rev": 1,
+    "scope": "Qing Pu'er tribute from the Six Great Tea Mountains",
+    "text": "Under the Qing, the court also took tea from Yunnan. Pu'er went to Beijing as tribute from 1726 at the latest until the dynasty fell in 1911, as balls and cakes of set weights, loose buds and a dark tea extract. This is how the old Six Great Tea Mountains first made their name. In 1735 a local official, Cao Dangzhai, was put in charge of the region and of gathering the court's tea. In the early and middle Qing most of it came from Yibang.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tribute-tea:song-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "song-history",
+    "label": "The cakes of Beiyuan",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "北苑",
+        "pinyin": "Bei Yuan",
+        "gloss": "North Park, the Song imperial tea gardens"
+      }
+    ],
+    "rev": 1,
+    "scope": "Northern Song tribute cakes from Beiyuan, Fujian",
+    "text": "The Song court's tribute is tied to Beiyuan, the North Park gardens in northern Fujian, which began as a gift of land to the King of Min in 933. Its tea was small buds, washed, pressed, worked into a paste and set in decorated moulds, a process of more than two weeks. The cakes were so costly that a later Ming tea manual repeats a saying that gold was easier to come by than a dragon cake.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p21",
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tuo-cha:ageing",
+    "pageId": "tuo-cha",
+    "sectionKey": "ageing",
+    "label": "How the dome ages",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Compression and ageing of pressed pu'er.",
+    "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-puer",
+      "xia-aroma-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tuo-cha:definition",
+    "pageId": "tuo-cha",
+    "sectionKey": "definition",
+    "label": "What a tuo cha is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuo cha",
+        "gloss": "nest-shaped tea"
+      },
+      {
+        "original": "小沱茶",
+        "pinyin": "xiao tuo cha",
+        "gloss": "mini tuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Shape, sizes and makers.",
+    "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "liu-2019",
+      "luo-2025",
+      "wikipedia-compressed-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tuo-cha:drying-why",
     "pageId": "tuo-cha",
     "sectionKey": "drying-why",
@@ -843,102 +959,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "longjing-isotopes-2026",
       "xihu-longjing-origin-metabolites-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "west-lake-hangzhou:the-name-rule",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "the-name-rule",
-    "label": "Who may use the name",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Protected origin rule for West Lake Longjing",
-    "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "west-lake-hangzhou:the-villages",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "the-villages",
-    "label": "Lion, Dragon, Cloud, Tiger",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狮峰",
-        "pinyin": "Shifeng",
-        "gloss": "Lion Peak"
-      },
-      {
-        "original": "云栖",
-        "pinyin": "Yunqi",
-        "gloss": "Cloud Rest"
-      },
-      {
-        "original": "虎跑",
-        "pinyin": "Hupao",
-        "gloss": "Tiger Pawing spring"
-      },
-      {
-        "original": "梅家坞",
-        "pinyin": "Meijiawu",
-        "gloss": "a tea village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sub areas within West Lake",
-    "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en",
-      "xihu-longjing-origin-metabolites-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "west-lake-hangzhou:where-it-is",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "where-it-is",
-    "label": "Hills beside a city lake",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "龙井",
-        "pinyin": "Longjing",
-        "gloss": "Dragon Well"
-      }
-    ],
-    "rev": 1,
-    "scope": "The protected West Lake growing area",
-    "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh"
     ],
     "reviewState": "approved"
   }

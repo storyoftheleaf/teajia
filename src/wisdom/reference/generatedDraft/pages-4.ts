@@ -310,6 +310,29 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "fu-an-da-bai",
+    "slug": "fu-an-da-bai",
+    "kind": "cultivar",
+    "label": "Fu’an Da Bai",
+    "visibility": "public",
+    "nativeName": "福安大白茶",
+    "growsIn": "fu-an-city-fujian",
+    "leaf": "white",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Few buds, and fat ones",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "Once called emperor tea",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "fu-brick",
     "slug": "fu-brick",
     "kind": "leaf_grade",
@@ -473,6 +496,33 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "fujian-white-cultivars-2026"
         ]
+      }
+    ]
+  },
+  {
+    "id": "fuding-da-hao",
+    "slug": "fuding-da-hao",
+    "kind": "cultivar",
+    "label": "Fuding Da Hao",
+    "visibility": "public",
+    "nativeName": "福鼎大毫茶",
+    "growsIn": "fuding",
+    "leaf": "white",
+    "sourceIds": [
+      "fddh-genome-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The bigger of Fuding’s two bushes",
+        "sourceIds": [
+          "fddh-genome-2026"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "Big, or downy",
+        "sourceIds": []
       }
     ]
   },
@@ -877,100 +927,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "maker",
         "label": "Who Hengfengyuan is",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "golden-flower",
-    "slug": "golden-flower",
-    "kind": "leaf_grade",
-    "label": "Golden flowers",
-    "visibility": "public",
-    "nativeName": "金花",
-    "classOf": "any",
-    "leaf": "dark",
-    "sourceIds": [
-      "chen-2017",
-      "ge-2016",
-      "global-tea-hut-2015-12-p11",
-      "hu-2024",
-      "ma-2026",
-      "yan-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What golden flowers are",
-        "sourceIds": [
-          "ge-2016",
-          "global-tea-hut-2015-12-p11"
-        ]
-      },
-      {
-        "key": "fungus-name",
-        "label": "The name of the fungus",
-        "sourceIds": [
-          "chen-2017",
-          "hu-2024"
-        ]
-      },
-      {
-        "key": "flowering",
-        "label": "How the flowering is raised",
-        "sourceIds": [
-          "ge-2016",
-          "yan-2026"
-        ]
-      },
-      {
-        "key": "chemistry-why",
-        "label": "Why it changes the tea",
-        "sourceIds": [
-          "hu-2024",
-          "ma-2026",
-          "yan-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2015-12-p11",
-          "yan-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gong-jin",
-    "slug": "gong-jin",
-    "kind": "leaf_grade",
-    "label": "Gong Jin",
-    "visibility": "draft",
-    "nativeName": "贡金",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A selling name, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "where-seen",
-        "label": "Where the word turns up",
-        "sourceIds": []
-      },
-      {
-        "key": "not-gong-ting",
-        "label": "Do not read it as Gong Ting",
-        "sourceIds": []
-      },
-      {
-        "key": "not-established",
-        "label": "What is not established",
         "sourceIds": []
       }
     ]

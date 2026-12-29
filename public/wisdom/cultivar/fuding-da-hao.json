@@ -1,0 +1,27 @@
+{
+  "id": "fuding-da-hao",
+  "name": "Fuding Da Hao",
+  "chineseName": "福鼎大毫茶",
+  "altNames": [],
+  "originCountry": "China",
+  "originRegion": "Fujian",
+  "developedYear": null,
+  "parentage": null,
+  "description": "This is the bigger of Fuding’s two white tea bushes. The leaf is long, deep green and glossy, and the buds are fat and silver with hair. A hundred young shoots, each a bud with three leaves, weigh about 104 grams, against 63 for Fuding Da Bai. One reason may be inside. Most tea plants carry two sets of chromosomes, and when its genome was read in 2026 this one had three. Older Chinese books count two.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
+  "expressions": {
+    "White Tea": {},
+    "Black Tea": {}
+  },
+  "sensory": null,
+  "authorshipRung": "drafted",
+  "holding": "cultivars",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

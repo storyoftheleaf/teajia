@@ -1,0 +1,29 @@
+{
+  "id": "fu-an-da-bai",
+  "name": "Fu'an Da Bai",
+  "chineseName": "福安大白茶",
+  "altNames": [
+    "Huangdi Cha"
+  ],
+  "originCountry": "China",
+  "originRegion": "Fujian",
+  "developedYear": null,
+  "parentage": null,
+  "description": "The leaf is deep green with an oily shine, and it folds inward along the middle. The plant puts out fewer buds than most, and each one is fat: a hundred young shoots can weigh from 98 to 134 grams. It comes early, in the first days of March. Its white tea is a shade darker than Fuding’s, sweet and full in the cup.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
+  "expressions": {
+    "White Tea": {},
+    "Black Tea": {}
+  },
+  "sensory": null,
+  "authorshipRung": "drafted",
+  "holding": "cultivars",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}
