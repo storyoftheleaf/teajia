@@ -4,6 +4,7 @@
       "name": "Da Hong Pao",
       "native": "大红袍",
       "meaning": "big red robe",
+      "teaser": "They say a sick student was cured with this tea, and came back in the top scholar's red robe to thank the bush.",
       "named": "story",
       "leaf": "The new shoots come up purplish red and downy, and from a distance the bush can look red in spring. The leaves are medium-sized ovals, dark green, thick and crisp. A hundred young shoots, each a bud with three leaves, weigh about 41 grams, little more than a third of what Shui Xian's do.",
       "story": "They tell of a poor student walking to the capital for the imperial examinations. On Wuyi mountain he falls ill, and a monk from Tianxin temple brings him back with tea picked from the cliff. The student goes on and comes first in the whole empire. He returns in the red robe of the top scholar, climbs up to the bushes, and lays the robe over them.\n\nThe mountain gives the student a name, Ding Xian. He was a real man from Jianyang, the next county south, and he did come first, in 1385. An old book of court stories tells how it happened, and it is stranger than the legend. The night before the last examination, the emperor dreamed of a huge nail in the palace hall, with threads of white silk hanging from it, drifting under the sun. The examiners had already chosen someone else. Then the emperor came to Ding's paper. Ding is the old character for a nail. Xian, written the old way, has a sun in it, and silk. He put Ding first.\n\nIt did not end well. Ding was punished for another man's crime and banished to an army post in the far south, where he traded poems with the well-known men of the place and died at about forty. When the emperor heard, he said he had only meant to humble a proud young man, and he punished the officers for not looking after him.\n\nThe county history and the court stories say nothing of a robe or a cup of tea. The temple says its own record did, and that it was lost in war. The plain explanation is those red spring buds.",
@@ -14,6 +15,7 @@
       "name": "Rou Gui",
       "native": "肉桂",
       "meaning": "cinnamon",
+      "teaser": "They say someone wanted to call it Coiled Dragon, and a scholar said to name it for what is in the cup.",
       "named": "scent",
       "leaf": "This leaf ends up smelling of cinnamon with nothing added. The spice is made in the leaf itself as it is withered, shaken and roasted. It is a medium-sized leaf on a shrub that buds late in spring. When scientists rebuilt the scent from single parts, two did most of the work, and a flowery one, common in tea, could hide it.",
       "story": "Jiang Heng was a scholar who once wrote the life story of Wuyi tea as if it were a nobleman, the Marquis of Late Sweetness. The monks and tea growers loved it, and after that no tasting on the mountain was complete without him.\n\nOne early summer the owner of Panlong rock had a new tea and no name for it, so he asked Jiang to choose. Someone at the table wanted to call it Coiled Dragon, after the rock. Jiang said a tea should be named for what is in the cup, and what was in this cup was cinnamon, the sharp, warm bark that doctors prized. The owner was pleased, since cinnamon was expensive.\n\nThat is how the mountain tells it. A song about Wuyi tea is credited to Jiang, and in it the cinnamon is a little sharp. People still know the tea by that.",
@@ -24,6 +26,7 @@
       "name": "Shui Xian",
       "native": "水仙",
       "meaning": "water immortal",
+      "teaser": "They say it was found by a cave named for an immortal, and a fallen wall showed people how to grow more.",
       "named": "place",
       "leaf": "This is the giant of the mountain. The leaf is large, thick and stiff, and the buds are pale green, fat and covered in down. A hundred young shoots, each a bud with three leaves, weigh about 112 grams, against 41 for Da Hong Pao. Left unpruned, as it usually is on Wuyi, the plant often reaches about two metres, a small tree among shrubs.",
       "story": "In the hills near Dahu village, south of Wuyi, there is a cave named for an immortal, Zhu Taoxian. A tea worker was up there one day gathering firewood. By the mouth of the cave he found a tree that was like tea and not quite tea, and it was fragrant. He dug it up and planted it at home. The tea he made from it, says the county history, smelled better than all the others.\n\nThere was one trouble. The tree flowered but gave no seed, and cuttings rarely took. Then a wall fell down and crushed it flat. Where the branches were pressed into the earth, they grew roots. That is how people learned to multiply it, and it spread from county to county. Now we know why there was no seed. The plant has three sets of chromosomes where most have two, and plants like that are nearly always barren.\n\nThey named it for the cave, Zhu Xian, the immortal Zhu. In the speech of that valley the word zhu sounds like the word for water. So the immortal Zhu became the water immortal, which is also the Chinese name for the narcissus. Many people still look for the flower in the tea.",
@@ -34,6 +37,7 @@
       "name": "Tie Luo Han",
       "native": "铁罗汉",
       "meaning": "iron arhat",
+      "teaser": "The legend of an arhat who flew home drunk from a feast and dropped a branch of tea.",
       "named": "story",
       "leaf": "Tie Luo Han is the big one of the four famous bushes, taller than the others, with long, dark, shiny leaves and purple in its new shoots. The purple is a pigment that helps shield young leaf from strong sun. The leaf is low in the amino acids that make tea taste sweet and brothy, about 6 milligrams in a gram, where Bai Ji Guan has 21.",
       "story": "An arhat is someone who followed the Buddha all the way and is free. In China they are painted as wild old men with great eyebrows, and the greatest of them are said to have stayed in the world to look after it until the next Buddha comes. Five hundred of them are often pictured together, no two faces alike.\n\nOn Wuyi they tell of a feast the Queen Mother of the West gave on one of its peaks. All five hundred came, and drank. One of them was the keeper of the tea trees. Flying home drunk over Huiyuan ravine he snapped the branch he was carrying, and it fell. An old farmer found it and took it home. That night the arhat came to him in a dream and told him to plant it in the ravine and make tea from it.\n\nThere is a more human telling. Huiyuan temple had a monk named Jihui, big and dark skinned and good at making tea, and the neighbours called him the Iron Arhat. He found the bush in a crack in the rock and called the neighbours in to drink. What is it called, they asked. He had no answer. You found it and you made it, they said, so it is Iron Arhat.\n\nA third telling comes from Hui'an, a county on the coast. Between 1890 and 1931 sickness swept through it twice. People there say the sick drank Iron Arhat from a tea shop called Shi Jiquan and got well, and that the tea was named for the arhat who saves people. Nobody can say now what part the tea played.",
@@ -44,6 +48,7 @@
       "name": "Bai Ji Guan",
       "native": "白鸡冠",
       "meaning": "white cockscomb",
+      "teaser": "The legend of a white pheasant who fought an eagle for her chicks.",
       "named": "story",
       "leaf": "You can pick this bush out from across a garden. Its new leaves are yellow, close to white in the sun, against the dark green of everything around it. In strong light they make hardly any green. Researchers covered half of a leaf with foil, and within a week the covered half had turned green while the rest stayed yellow. The pale leaf also holds more theanine, the source of tea's brothy sweetness, than any of the 13 other Wuyi bushes measured beside it.",
       "story": "They tell of a monk at Huiyuan temple named Yuanhui, who met everyone with a smile, so people called him the Laughing Arhat. One day he was weeding a tea garden when an eagle came down on some golden pheasant chicks. Their mother, a white pheasant, threw herself at it. He ran over and drove the eagle off, but she was already dead. He buried her under a tea bush. The next spring that bush was different from the ones around it. Its leaves came up pale, almost white, and curled at the edges like a comb. He made tea from them and kept it in a tin.\n\nOne summer the governor of the prefecture was visiting the mountain with his family when his son was seized with stomach pain. The monk took down the tin and made him tea, and the boy got better. The governor asked what medicine it was. White Cockscomb, said the monk. The story says it went to the emperor every year after that.\n\nOthers tell it with a rooster. A farmer was carrying it to his father-in-law's birthday and put it down under a tree while he rested. A snake bit it, and its blood ran onto the root of a tea bush. He buried it there and went on to the party with nothing in his hands. Others give the bush to Bai Yuchan, a Daoist and poet of the Song dynasty who called himself the idle man of Wuyi, and whose taken name, Bai, means white.",
@@ -54,6 +59,7 @@
       "name": "Shui Jin Gui",
       "native": "水金龟",
       "meaning": "golden water turtle",
+      "teaser": "One bush slid down a cliff in the rain, and two owners went to court over it.",
       "named": "story",
       "leaf": "The leaves fold inward along the middle and shine, and they grow so close together that the bush can look like a turtle's back. Inside, the leaf is strong in two directions at once. Of 14 Wuyi bushes measured side by side it had the most caffeine, 3 percent, and it was also one of the three richest in the amino acids that make tea sweet and brothy.",
       "story": "One day it rained so hard on Wuyi that the edge of a tea garden broke away. It belonged to Tianxin temple. One of its bushes slid down the cliff and came to rest in a hollow in Niulan Keng, a ravine below, where it lay low and spread out, like a turtle that had crawled there to drink. The people who owned the ground cut steps in the rock, built a stone wall around it, and filled in the soil. They called it Shui Jin Gui, the golden turtle that came by water.\n\nThe temple wanted it back. Around 1919 the two sides went to court, and they spent thousands in silver over one bush. Some say the court ruled that heaven had moved the bush, so it belonged where it landed. Others say the case dragged on for decades and was never settled.\n\nA man named Shi Leng had four characters carved in the cliff beside it, bu ke si yi, beyond understanding. The case made the tea famous.\n\nThe mountain also tells it the turtle's way. An old turtle had practised for a thousand years to get into heaven, hoping for a good post, and the Jade Emperor set him to watering the tea. His one friend up there was the Monkey King, who looked after the peaches next door, and then the Monkey King rebelled and was gone. One spring he heard gongs far below. On Wuyi people were kneeling in the tea garden and shouting, Tea, sprout! Down there they honoured a bush more than anyone up here had honoured him. So he made it rain, turned himself into a tea bush, and rode the flood down to where someone would care for him.",
@@ -64,6 +70,7 @@
       "name": "Jin Mu Dan",
       "native": "金牡丹",
       "meaning": "golden peony",
+      "teaser": "In the legend an empress orders every flower to bloom in winter, and the peony will not.",
       "named": "story",
       "leaf": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
       "story": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
@@ -74,6 +81,7 @@
       "name": "Rui Xiang",
       "native": "瑞香",
       "meaning": "fragrance of good fortune",
+      "teaser": "An old book tells of a monk asleep on a rock, woken by a flower in his dream.",
       "named": "scent",
       "leaf": "What stands out about Rui Xiang is how forgiving it is. Chen Rongbing, who bred it, says it makes good green tea, red tea or oolong and does not ask for much skill. As rock tea it smells of flowers and sweet fruit, and he says that at its best some people take it for Rou Gui. It is picked a week to ten days after its mother, Huang Dan, the Anxi bush also sold as Huang Jin Gui.",
       "story": "An old book tells of a monk on Mount Lu who lay down on a flat rock one day and fell asleep. In his dream he smelled a flower, so strong that it woke him. He got up and followed the scent until he found it. He called it shui xiang, sleeping fragrance. People everywhere marvelled at it and took it for a lucky sign, and by changing one word they made it rui xiang, the fragrance of good fortune.\n\nThe book is about a thousand years old, and the flower is the winter daphne. The tea is young. Chen Rongbing and his colleagues at Fujian's tea institute picked it out from seedlings of Huang Dan, a bush known for its scent, and finished the work in 2003. While it was being tested it was called 305, and some growers still call it that.\n\nIt is often sold as an older bush, Bai Rui Xiang, the white one, which has its own story. They say that in a long drought a woodcutter saw a girl in white carrying water up the mountain before dawn. He followed her and watched her pour it out for a tea bush. When he came close she was gone, and only the bush was there, green, with a pale trunk.",
@@ -86,6 +94,7 @@
       "name": "Qi Dan",
       "native": "奇丹",
       "meaning": "rare red",
+      "teaser": "The bush the monks are said to have shown visitors, to keep the real Da Hong Pao safe.",
       "named": "story",
       "leaf": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
       "story": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
@@ -96,6 +105,7 @@
       "name": "Bei Dou",
       "native": "北斗",
       "meaning": "the Northern Dipper",
+      "teaser": "A scientist sent to grow rice, who is said to have climbed the peak three times to save a bush.",
       "named": "story",
       "leaf": "The buds are green with purple in them, and the leaf is a shiny green oval, thick and soft. Inside it is the odd one out. In 13 of 14 Wuyi bushes measured side by side, theanine was the main amino acid. In Bei Dou it was another one, glutamate. Da Hong Pao, which it is often said to be, had about three times its theanine.",
       "story": "In the 1950s a young tea scientist named Yao Yueming cut shoots from an old Da Hong Pao bush and planted them behind his office. Two lived. In 1958 an airport was built there, and they were pulled up.\n\nThe way it is usually told, then came the Cultural Revolution. He was named a reactionary scholar, put out of the laboratory and sent to grow rice. In his free time he went on quietly. Three times he climbed Bei Dou peak to cut shoots from a bush there, until he had plants that lived. He called them Bei Dou Number One, the name an older tea scholar, Wu Juenong, had used for that bush in the 1940s. The Northern Dipper is the pattern of seven stars that points the way north. Other accounts put the cuttings in the early 1960s, or give them to a farmer in the 1970s.\n\nOne account tells of an experiment. Three places on the mountain each claimed the true Da Hong Pao, and the three bushes did not look alike. A shoot from each was planted in the same hole. As they grew, the differences faded, and it seemed they might once have been one bush. The tests reported in 2009 say otherwise: Bei Dou is not the same plant as the bushes on the cliff. People still argue about it.",
@@ -106,6 +116,7 @@
       "name": "Ban Tian Yao",
       "native": "半天腰",
       "meaning": "halfway up the sky",
+      "teaser": "The legend of a hawk who dropped a shining stone halfway up a cliff.",
       "named": "story",
       "leaf": "The leaf is dark green, thick and crisp, and the new shoots are purplish red. High on the cliff it is cooler, so it wakes late and is picked in May. Of 14 Wuyi bushes measured side by side it had by far the most of an unusual form of EGCG, the well-known compound in green tea: 12 milligrams in a gram of leaf, where the next had 6 to 7 and some had almost none.",
       "story": "The abbot of Tianxin temple dreamed of a sparrowhawk with a shining stone in its beak. An eagle was chasing it. The hawk let the stone fall, and it landed halfway up a peak called Sanhua. In the morning he sent a young monk to look. The monk climbed to the top and let himself down on a rope, and on a ledge, in a patch of moss, he found a tea seed that had sprouted. The abbot said it was the hawk's gift and not theirs to claim, so he gave it the hawk's name.\n\nThat name was yao, the sparrowhawk in the middle of the sky. Then two tea houses went to law over the bush, and someone wrote the name with another yao, a demon. Someone else wrote it with a yao that means to die young. All of these are still in use. The plainest is the waist, because the bush grows at the waist of the cliff.",
@@ -116,6 +127,7 @@
       "name": "Que She",
       "native": "雀舌",
       "meaning": "sparrow’s tongue",
+      "teaser": "A leaf like a sparrow's tongue, and the tale of a bush that slept through spring.",
       "named": "leaf",
       "leaf": "The leaf is about five and a half centimetres long, narrow and sharply pointed, like the tongue of a sparrow, with tiny red dots between its teeth. The buds are green and purple. It is small, and it is rich: more than four times as much theanine, the source of tea's brothy sweetness, as Da Hong Pao, the bush it is said to come from.",
       "story": "It is one of the last bushes on the mountain to wake, and many people say it is the same bush as Bu Zhi Chun, the one that does not know it is spring. Luo Shengcai's book on the named bushes of Wuyi is quoted as listing them as two, with Que She raised in the early 1980s from a seedling of Da Hong Pao.\n\nThe story belongs to Bu Zhi Chun. A scholar named Han Xiutang, who read tea books and wrote tea poems, came to Wuyi for the tea and came too late, with the picking over. Walking under Tianyou peak he smelled something, now like orchid and now like osmanthus, and followed it to a cold, dark cave. A big tea tree was just opening its first buds. Spring is gone, he said, and you did not know. A girl in red laughed behind him. She had picked that tree every year, and nobody on the mountain had been able to tell her what it was called. That would do for a name, she said.",
@@ -126,11 +138,94 @@
       "name": "Zhuangyuan Hong",
       "native": "状元红",
       "meaning": "top scholar’s red",
+      "teaser": "The red a man wore when he came first in the whole empire.",
       "named": "story",
       "leaf": "This is one of the late ones. In a 2025 comparison of three named Wuyi bushes with Huang Dan, it was the last to open in spring. Made into oolong, it had the least caffeine of the three, about 16 milligrams in a gram, and came second for quality. The red in the name is not the colour of the tea, which is a dark oolong like its neighbours.",
       "story": "A zhuangyuan was the one man who came first in the imperial examinations. Thousands had sat for them, some of them all their lives. The winner rode through the capital in red, and families prayed for a son like that.\n\nNobody seems to have recorded why the Wuyi bush has this name. In Taining, across the hills, they have a story for it. Their own Zou Yinglong fell ill on Wuyi on his way to the examination, and an old monk gave him Da Hong Pao. He came first, in 1196, and went back in plain clothes to thank him. The monk wanted to give him a bush and thought they had better steal it. Zou said no, and asked the emperor. The emperor said yes, and Zou, afraid he would change his mind, carried it home that same night.\n\nHe planted it on a red cliff and paid a man to look after it. Every year that man kept a few of the trimmings and stuck them in the ground behind his own house. In time he had a tea garden.",
       "source": "the Taining legend as told on minduonline.net.cn, in Chinese. The leaf: the summary of a 2025 Chinese study comparing three Wuyi bushes",
       "plant": "zhuangyuan-hong"
+    }
+  ],
+  "threads": [
+    {
+      "name": "Which one is Da Hong Pao",
+      "why": "Each of these has been called Da Hong Pao, said to come from it, or shown in its place.",
+      "names": {
+        "Da Hong Pao": "the famous name",
+        "Qi Dan": "the bush said to have been shown in its place",
+        "Bei Dou": "often said to be the same, though tests say no",
+        "Que She": "said to be its seedling"
+      }
+    },
+    {
+      "name": "The top scholar",
+      "why": "One man in all the empire came first in the examinations, and he wore red.",
+      "names": {
+        "Da Hong Pao": "in the legend, his robe is laid over the bushes",
+        "Zhuangyuan Hong": "named for his red"
+      }
+    },
+    {
+      "name": "The monks of Tianxin temple",
+      "why": "One temple on Wuyi comes into four of these stories.",
+      "names": {
+        "Da Hong Pao": "in the legend, a monk of the temple cures the student",
+        "Qi Dan": "the bush the monks are said to show in place of Da Hong Pao",
+        "Shui Jin Gui": "the temple loses a bush to the rain",
+        "Ban Tian Yao": "the abbot dreams of a hawk"
+      }
+    },
+    {
+      "name": "Two owners in court",
+      "why": "Twice on Wuyi, a single bush ended up in a lawsuit.",
+      "names": {
+        "Shui Jin Gui": "the temple against the people below",
+        "Ban Tian Yao": "two tea houses"
+      }
+    },
+    {
+      "name": "Huiyuan temple",
+      "why": "Another temple on Wuyi. In one telling of each, a monk there comes by a new tea.",
+      "names": {
+        "Tie Luo Han": "Jihui, big and dark skinned, finds it in a crack in the rock",
+        "Bai Ji Guan": "Yuanhui, the laughing one, buries a pheasant under it"
+      }
+    },
+    {
+      "name": "Birds",
+      "why": "Three teas with a bird in the story or the name.",
+      "names": {
+        "Bai Ji Guan": "a pheasant, or in another telling a rooster",
+        "Ban Tian Yao": "a sparrowhawk",
+        "Que She": "a sparrow's tongue"
+      }
+    },
+    {
+      "name": "Three dreams",
+      "why": "Three sleepers, and what came to each of them.",
+      "names": {
+        "Tie Luo Han": "the arhat tells a farmer where to plant it",
+        "Rui Xiang": "a monk smells a flower",
+        "Ban Tian Yao": "an abbot sees a hawk"
+      }
+    },
+    {
+      "name": "Children of Huang Dan",
+      "why": "Huang Dan is a fragrant bush from Anxi, in the south of Fujian. Both of these are its children.",
+      "names": {
+        "Jin Mu Dan": "Huang Dan is the father",
+        "Rui Xiang": "Huang Dan is the mother"
+      }
+    },
+    {
+      "name": "The four famous bushes",
+      "why": "Wuyi has four famous bushes. These are the four.",
+      "names": {
+        "Da Hong Pao": "the big red robe",
+        "Tie Luo Han": "the iron arhat",
+        "Bai Ji Guan": "the white cockscomb",
+        "Shui Jin Gui": "the golden water turtle"
+      }
     }
   ]
 }

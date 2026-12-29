@@ -41,6 +41,8 @@
   .names-zoom-page { display: block; padding-bottom: var(--space-12); }
   .names-zoom-page > * { max-width: none !important; block-size: auto !important; columns: auto !important; }
   .names-zoom[data-deep] .names-zoom-body { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  /* Two long names side by side shrink the characters, so they never run under the Close button. */
+  .names-zoom-row[data-open] .zh[data-long] { font-size: calc(1em - 0.38em * var(--zoom-deep, 0)); }
   .names-zoom[data-in] .names-zoom-head .said { opacity: calc(1 - var(--zoom-deep, 0)); }
   .phoenix-mountain { height: var(--wisdom-mountain-phone); max-height: none; margin: var(--space-4) 0; }
 }

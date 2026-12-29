@@ -90,4 +90,21 @@ describe('the names of the Dancong bushes', () => {
       if (entry.plant) expect(findCultivarById(entry.plant), entry.name).toBeTruthy();
     }
   });
+
+  it('gives each rock tea, white tea and oolong bush a line of its own, and ties only bushes on the same page', () => {
+    interface Entry extends Name { teaser?: string }
+    const pages: Array<{ entries: Entry[]; threads: Array<{ name: string; why: string; names: object }> }> = [
+      { entries: baicha.common, threads: baicha.threads },
+      ...[yancha, minnan, taiwan].map(list => ({ entries: [...list.common, ...list.rarer] as Entry[], threads: list.threads })),
+    ];
+    for (const { entries, threads: ties } of pages) {
+      expect(entries.filter(entry => !entry.teaser).map(entry => entry.name)).toEqual([]);
+      const known = new Set(entries.map(entry => entry.name));
+      for (const tie of ties) {
+        expect(Object.keys(tie.names).length, tie.name).toBeGreaterThan(1);
+        expect(Object.keys(tie.names).filter(name => !known.has(name)), tie.name).toEqual([]);
+        expect(JSON.stringify(tie), tie.name).not.toContain('\u2014');
+      }
+    }
+  });
 });

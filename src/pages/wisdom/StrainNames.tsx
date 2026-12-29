@@ -25,6 +25,9 @@ interface StrainStory extends StrainName { teaser?: string; metres?: number; lea
 /** `word` is what the plants are called on the page: trees, bushes. `heading` replaces "The bushes you will meet". */
 interface StrainLists { word: string; heading?: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[]; threads?: MountainThread[]; Mountain?: React.ComponentType<{ name: string; metres: number }>; Threads?: typeof PhoenixThreads }
 
+/** A story file that holds its own threads: JSON gives every thread its own shape, so its names are read as one kind here. */
+const told = (file: Pick<StrainLists, 'common' | 'rarer'> & { threads: unknown }) => ({ ...file, threads: file.threads as MountainThread[] });
+
 const LISTS: Record<string, () => Promise<StrainLists>> = {
   dancong: async () => {
     const [stories, names, threads, mountain, drawn] = await Promise.all([
@@ -36,11 +39,11 @@ const LISTS: Record<string, () => Promise<StrainLists>> = {
     ]);
     return { word: 'trees', ...stories.default, groups: names.default, threads: threads.default as unknown as MountainThread[], Mountain: mountain.default, Threads: drawn.default };
   },
-  yancha: async () => ({ word: 'bushes', ...(await import('../../../data/tea-wisdom-source/yancha-stories.json')).default }),
-  'fujian-white': async () => ({ word: 'bushes', common: (await import('../../../data/tea-wisdom-source/baicha-stories.json')).default.common }),
+  yancha: async () => ({ word: 'bushes', ...told((await import('../../../data/tea-wisdom-source/yancha-stories.json')).default) }),
+  'fujian-white': async () => ({ word: 'bushes', ...told((await import('../../../data/tea-wisdom-source/baicha-stories.json')).default), rarer: undefined }),
   'yunnan-white': async () => ({ word: 'trees', heading: 'The tree it comes from', common: (await import('../../../data/tea-wisdom-source/baicha-stories.json')).default.rarer }),
-  tieguanyin: async () => ({ word: 'bushes', heading: 'Tie Guan Yin and its neighbours', ...(await import('../../../data/tea-wisdom-source/minnan-stories.json')).default }),
-  'taiwan-oolong': async () => ({ word: 'bushes', ...(await import('../../../data/tea-wisdom-source/taiwan-stories.json')).default }),
+  tieguanyin: async () => ({ word: 'bushes', heading: 'Tie Guan Yin and its neighbours', ...told((await import('../../../data/tea-wisdom-source/minnan-stories.json')).default) }),
+  'taiwan-oolong': async () => ({ word: 'bushes', ...told((await import('../../../data/tea-wisdom-source/taiwan-stories.json')).default) }),
 };
 
 const FOLD = 'min-h-tap py-2.5 flex items-baseline gap-3 cursor-pointer list-none group [&::-webkit-details-marker]:hidden';
@@ -146,7 +149,7 @@ const strainPage = (entry: StrainStory, lists: StrainLists, go: (id: string) => 
             {entry.name}, {thread.names[entry.name]}.{' '}
             {Object.entries(thread.names).filter(([name]) => name !== entry.name).map(([name, part]) => {
               const other = all.find(one => one.name === name);
-              return other && <React.Fragment key={name}><button type="button" className="names-zoom-tie" onClick={() => go(idOf(other))}>{name}</button>, {part}. </React.Fragment>;
+              return other && <React.Fragment key={name}><span className="whitespace-nowrap"><button type="button" className="names-zoom-tie" onClick={() => go(idOf(other))}>{name}</button>,</span> {part}. </React.Fragment>;
             })}
           </p>
         </div>
