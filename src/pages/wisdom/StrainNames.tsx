@@ -61,9 +61,9 @@ const StoryText: React.FC<{ entry: StrainStory }> = ({ entry }) => {
     <div className={`${MEASURE} pb-5`}>
       {entry.leaf && <p className={`${FACT} m-0 mb-3`}>{entry.leaf}</p>}
       {entry.facts && (
-        <dl className="m-0 mb-4">
+        <div className="mb-4">
           {entry.facts.map(([label, words]) => <Fact key={label} label={label}>{words}</Fact>)}
-        </dl>
+        </div>
       )}
       {shown.map(paragraph => <p key={paragraph} className={`${FACT} m-0 [&+p]:mt-3`}>{paragraph}</p>)}
       {(!isLong || whole) && <span className={`${CELL_CLASS} text-tea-text-sec block mt-2`}>From {entry.source}{entry.factsFrom && `. The leaf and the tree: ${entry.factsFrom}`}</span>}
