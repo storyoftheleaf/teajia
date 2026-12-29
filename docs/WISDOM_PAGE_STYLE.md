@@ -49,6 +49,18 @@ The hierarchy is family (white, red, pu’er…), then type or style within it (
 
 *Adrian's note:* "Yabao is not silver needle... That is absolutely not a white tea, in fact, sometimes it may not even be caffeinated or from camellia sinensis. So every tea you have to understand and study and research before we write this."
 
+### 6. Tell the story behind the name, not the label (Adrian, 2026-12-29)
+
+When a tea or its plant is named for someone or something, the story is who or what that is, told in full. "Named for the old immortal, for the great age of the tree" is a label. The story is who the old immortal is, what he looks like, what he once did for a boy who was going to die at nineteen. Every plant gets this, not only the ones named for a person:
+
+- **A person, a god, a legend or an event:** tell their story. What happened, to whom, and how it ended.
+- **A flower, a scent, a leaf or a thing:** find what people in China have told, done or believed about it. A gardenia, an orchid, a saw and a toad each have a story older than the tea.
+- **A place, or a tree found by chance:** tell what happened there and who was in it.
+
+Four things keep it honest. A legend is told as a legend. When nobody recorded which immortal, flower or event the growers had in mind, one sentence says so. A story that belongs to the name is never told as if it happened to the tree. And the tea comes back in at the end, in a sentence, so the story is about something in the cup. If nothing interesting is found, the entry stays short; it is never padded.
+
+*Adrian's notes, on Lao Xian Weng:* "What's interesting is who this old immortal is. The interesting thing is not the tree, but the story behind it." Then: "all of the trees should focus on what is actually interesting around it", and to keep it for the other varietals as we go through them.
+
 ## Before and after
 
 The rules above, applied to Menghai County's "Where ripe pu'er began" section.
