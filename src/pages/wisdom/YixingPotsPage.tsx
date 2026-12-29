@@ -9,6 +9,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams } from 'react-router-dom';
 import file from '../../../data/tea-wisdom-source/yixing-pot-stories.json';
+import { yixingClayHref } from '../../wisdom/yixingClays';
 import {
   AXIS_INDENT, CELL, FACT, HoldingNotFound, HoldingRow, IndexList, Invitation, MEASURE, PAGE, PageHead,
   QUIET_LINK, SPACE, SectionHead, WisdomSubNav,
@@ -83,6 +84,12 @@ const YixingPotsPage: React.FC = () => {
                 </IndexList>
               </section>
             ))}
+            <section aria-label="The clay" className={SPACE.section}>
+              <SectionHead label="The clay" />
+              <IndexList>
+                <HoldingRow to={yixingClayHref()} name="Yixing clay" note="The colors it takes in the fire, and the teas people pour in it." />
+              </IndexList>
+            </section>
           </>
         )}
       </div>

@@ -16,6 +16,7 @@ import { definingFigure, teaArea } from './productDetailFields';
 import { AlcoveGallery } from './alcove/AlcoveGallery';
 import { AlcoveIdentityHeader, hasOwnGivenName } from './alcove/AlcoveIdentityHeader';
 import { ImageOverlayModal } from './alcove/AlcoveModals';
+import { YixingClayPanel } from '../shared/YixingClayWheel';
 import { AlcoveAboutSection } from './alcove/AlcoveAboutSection';
 import type { ProductReading } from './productDetailFields';
 import { ProductOrderAccess } from './ProductOrderAccess';
@@ -252,6 +253,7 @@ export function ProductDetailLayout({
         </div>
         <div className="tea-product-reading" data-ledger={showLedger ? '' : undefined}>
           {showLedger && <aside className="tea-product-ledger" aria-label="Order" inert={privatePreview || undefined}>{ledger}</aside>}
+          {reading?.yixing && <YixingClayPanel teapot={reading.yixing} photo={gallery.allImages[0]} />}
           {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
           {tasting}
           {order && !showLedger && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
