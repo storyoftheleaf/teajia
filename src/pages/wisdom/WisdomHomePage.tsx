@@ -22,7 +22,6 @@ export interface Holding {
   label: string;
   to: string;
   count: number;
-  description: string;
 }
 
 export const PUBLISHED_WISDOM_HOLDINGS: Holding[] = [
@@ -30,37 +29,31 @@ export const PUBLISHED_WISDOM_HOLDINGS: Holding[] = [
     label: 'The Tea Plants',
     to: '/wisdom/cultivars',
     count: CULTIVARS.length,
-    description: 'Cultivars: breeding lineage, origin, and the teas made from each plant.',
   },
   {
     label: 'Growing Regions',
     to: '/wisdom/regions',
     count: REGIONS.length,
-    description: 'The ground itself: country, province, altitude and climate, and what grows there.',
   },
   {
     label: 'Producers',
     to: '/wisdom/producers',
     count: PRODUCERS.length,
-    description: 'Factories, houses and brands. Who made the tea, not who a shop bought it from.',
   },
   {
     label: 'Marks',
     to: '/wisdom/marks',
     count: MARKS.length,
-    description: 'Recipe numbers, seals and labels, most tied to a producer and an era.',
   },
   {
     label: 'Styles',
     to: '/wisdom/styles',
     count: STYLES.length,
-    description: 'Ways of making or pressing that are neither a plant variety nor a basic form.',
   },
   {
     label: 'Named Teas',
     to: '/wisdom/named',
     count: NAMED_TEAS.length,
-    description: 'Tea names and their histories, from private collections to the export trade.',
   },
 ];
 
@@ -241,7 +234,6 @@ export function teaTypesHolding(catalogue: { families: unknown[]; types: unknown
     label: 'Tea Types',
     to: '/wisdom/types',
     count: catalogue ? catalogue.families.length + catalogue.types.length : 0,
-    description: 'Tea families and the types they hold, connected to teas in the shop.',
   };
 }
 
@@ -249,7 +241,6 @@ const OLD_YIXING_TEAPOTS: Holding = {
   label: 'Old Yixing Teapots',
   to: '/wisdom/yixing-pots',
   count: 0,
-  description: 'Where they were found, how far they traveled, who copied them, and what they sell for now.',
 };
 
 const WisdomHomePage: React.FC = () => {

@@ -13,7 +13,7 @@ import { brushName, type Web } from '../../wisdom/web';
 import { searchWisdom, type Found, type FoundIn, type WisdomIndex } from '../../wisdom/reference/wisdomSearch';
 import { pictureOf } from './WisdomPlate';
 import { useWebData } from './WisdomWeb';
-import type { PublicWisdomNodeState } from './publicIndexVisibility';
+import { isWithheld, type PublicWisdomNodeState } from './publicIndexVisibility';
 import { NoMatch, type HoldingHit } from './wisdomShared';
 import './wisdomWeb.css';
 
@@ -140,7 +140,7 @@ const PAGE_OF: Record<string, string[]> = { tea_type: ['type', 'family'], mark: 
 
 /** A page an owner has hidden, and a bush whose plant page is hidden, are never found. */
 export function hiddenFrom(states: readonly PublicWisdomNodeState[]) {
-  const hidden = new Set(states.filter(state => state.public_state === 'hidden' || state.is_public === false)
+  const hidden = new Set(states.filter(isWithheld)
     .flatMap(state => (PAGE_OF[state.node_type] ?? [state.node_type]).map(kind => `/wisdom/${kind}/${state.node_id}`)));
   return (hit: Pick<Found, 'href' | 'at'>) => hidden.has(hit.href.split('?')[0]) || (hit.href.includes('?name=') && hidden.has(`/wisdom/cultivar/${hit.at}`));
 }

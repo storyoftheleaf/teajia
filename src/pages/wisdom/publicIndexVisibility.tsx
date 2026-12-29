@@ -6,6 +6,9 @@ export type { PublicWisdomNodeState } from '../../lib/api';
 
 type WisdomEntry = { id: string; name: string };
 
+/** The owner has taken this page off the public reference. */
+export const isWithheld = (state: PublicWisdomNodeState) => state.public_state === 'hidden' || state.is_public === false;
+
 export function filterPublicWisdomEntries<T extends WisdomEntry>(
   nodeType: PublicWisdomNodeType,
   entries: readonly T[],
@@ -13,7 +16,7 @@ export function filterPublicWisdomEntries<T extends WisdomEntry>(
 ): T[] {
   const withheld = new Set(
     states
-      .filter(state => state.node_type === nodeType && (state.public_state === 'hidden' || state.is_public === false))
+      .filter(state => state.node_type === nodeType && isWithheld(state))
       .map(state => state.node_id),
   );
   return entries.filter(entry => !withheld.has(entry.id));

@@ -9,6 +9,8 @@
 import type { DraftReferencePage, PublicClaim } from './claims';
 import { wisdomPageHref } from './pageHref';
 import { nameWordKind } from './nameWordKind';
+import { bushHref } from './bushStories';
+import { editDistance } from '../../../shared/editDistance';
 
 export type FoundGroup = 'teas' | 'places' | 'plants' | 'words' | 'makers';
 export const FOUND_GROUPS: Record<FoundGroup, string> = {
@@ -99,7 +101,6 @@ const sentencesOf = (text: string, weight: number, section: number): Sentence[] 
   text.split(/(?<=[.!?][”"’]?)\s+(?=[“"‘\p{Lu}\p{Script=Han}])/u).map(part => part.trim()).filter(Boolean)
     .map(part => { const words = wordsOf(part); return { text: part, words, stems: words.map(stem), weight, section }; });
 
-const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const clean = (native?: string) => native?.replace(/^"|"$/g, '') || undefined;
 const bare = (label: string) => label.replace(/^"|"$/g, '');
 /** "Lapsang Souchong (Zhengshan Xiaozhong)" is shown by its first name and found by both. */
@@ -127,7 +128,7 @@ export function buildWisdomIndex(
 
   stories.forEach((bush, at) => {
     docs.push({
-      found: { href: `/wisdom/type/${bush.typeId}?name=${slug(bush.name)}`, at: bush.plant ?? bush.typeId, name: bush.name, chineseName: bush.native, under: labels.get(bush.typeId) },
+      found: { href: bushHref(bush.typeId, bush.name), at: bush.plant ?? bush.typeId, name: bush.name, chineseName: bush.native, under: labels.get(bush.typeId) },
       group: 'teas', names: [bush.name, bush.native, bush.meaning].filter((name): name is string => Boolean(name)),
       opening: bush.teaser, order: at,
       sentences: [
@@ -230,16 +231,6 @@ function light(text: string, asked: Asked): LitText {
 }
 
 /** One slip of the hand in a name: a letter changed, missed or doubled (two in a long one). */
-function near(a: string, b: string, most: number): boolean {
-  if (Math.abs(a.length - b.length) > most) return false;
-  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i += 1) {
-    const next = [i];
-    for (let j = 1; j <= b.length; j += 1) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    row = next;
-  }
-  return row[b.length] <= most;
-}
 const slips = (word: string) => (word.length > 7 ? 2 : word.length > 3 ? 1 : 0);
 
 /** Nothing said it: a likely misspelling of a name, or a name that shares one of the words. */
@@ -247,9 +238,9 @@ function closest(index: WisdomIndex, asked: Asked): Found[] {
   if (asked.han || asked.tight.length > 40) return [];
   return index.docs.flatMap(doc => {
     if (doc.order >= A_WORD) return [];
-    const whole = doc.names.some(name => near(joined(name), asked.tight, slips(asked.tight)) && slips(asked.tight) > 0);
+    const whole = doc.names.some(name => slips(asked.tight) > 0 && editDistance(joined(name), asked.tight, slips(asked.tight)) <= slips(asked.tight));
     const words = doc.names.flatMap(wordsOf).filter(word => word.length > 3);
-    const shared = whole ? asked.stems.length + 1 : asked.stems.filter(word => word.length > 3 && words.some(other => near(stem(other), word, slips(word)))).length;
+    const shared = whole ? asked.stems.length + 1 : asked.stems.filter(word => word.length > 3 && words.some(other => editDistance(stem(other), word, slips(word)) <= slips(word))).length;
     return shared ? [{ ...doc.found, group: doc.group, words: doc.opening ? light(doc.opening, asked) : undefined, score: shared * 10 - doc.order / 10000 }] : [];
   });
 }

@@ -673,10 +673,10 @@ const ROW_HOVER = 'hover:bg-tea-accent-sub';
  * the row with `after:inset-0`, which leaves a piece of metadata free to be its
  * own link without an anchor ever nesting inside another.
  *
- * `note` exists for the front door only, where a handful of rows each need a
- * sentence saying what a holding is. It is set as prose, in sentence case, and
- * stays under the name rather than moving out to the metadata track: it is a
- * sentence, and a sentence in a column of two-word facts is not a fact.
+ * `note` is for a list whose few rows each need a sentence. It is set as prose,
+ * in sentence case, and stays under the name rather than moving out to the
+ * metadata track: it is a sentence, and a sentence in a column of two-word
+ * facts is not a fact.
  */
 export const HoldingRow: React.FC<{
   to: string;

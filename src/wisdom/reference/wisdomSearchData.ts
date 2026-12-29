@@ -1,26 +1,15 @@
 /** The words Tea Wisdom's search reads, brought in once the search is opened: every page's claims, the bush stories and the glossary. */
 import { buildWisdomIndex, type BushStory, type WisdomIndex } from './wisdomSearch';
+import { BUSH_FILES } from './bushStories';
 import * as wisdom from './wisdomData';
 
-type Told = Omit<BushStory, 'typeId'>;
-const of = (typeId: string, bushes: readonly Told[]): BushStory[] => bushes.map(bush => ({ ...bush, typeId }));
-
-/** Every bush with a story, by the type page it opens on (`StrainNames`). */
+/** Every bush with a story, by the type page it opens on. */
 export async function loadBushStories(): Promise<BushStory[]> {
-  const [yancha, dancong, baicha, minnan, taiwan] = await Promise.all([
-    import('../../../data/tea-wisdom-source/yancha-stories.json'),
-    import('../../../data/tea-wisdom-source/dancong-stories.json'),
-    import('../../../data/tea-wisdom-source/baicha-stories.json'),
-    import('../../../data/tea-wisdom-source/minnan-stories.json'),
-    import('../../../data/tea-wisdom-source/taiwan-stories.json'),
-  ]);
-  return [
-    ...of('yancha', [...yancha.default.common, ...yancha.default.rarer]),
-    ...of('dancong', [...dancong.default.common, ...dancong.default.rarer]),
-    ...of('tieguanyin', [...minnan.default.common, ...minnan.default.rarer]),
-    ...of('fujian-white', baicha.default.common), ...of('yunnan-white', baicha.default.rarer),
-    ...of('taiwan-oolong', [...taiwan.default.common, ...taiwan.default.rarer]),
-  ];
+  const lists = await Promise.all(Object.entries(BUSH_FILES).map(async ([typeId, load]) => {
+    const file: { common: ReadonlyArray<Omit<BushStory, 'typeId'>>; rarer?: ReadonlyArray<Omit<BushStory, 'typeId'>> } = await load();
+    return [...file.common, ...(file.rarer ?? [])].map(bush => ({ ...bush, typeId }));
+  }));
+  return lists.flat();
 }
 
 let loading: Promise<WisdomIndex> | null = null;
