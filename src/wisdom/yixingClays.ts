@@ -6,6 +6,8 @@
  * A teapot stands under a clay only when its own record names that clay. Never
  * choose one from a photograph, a color or a pot's name.
  */
+import { matchKey } from './matchKey';
+
 export interface YixingClay {
   id: string;
   name: string;
@@ -55,36 +57,37 @@ export const YIXING_CLAYS: YixingClay[] = [
   { id: "zi-qie-ni", name: "Zi Qie Ni", chinese: "紫茄泥", english: "Eggplant clay", close: "Smooth and violet." },
 ];
 
-/** The wheel, clockwise from the top. Some clays fire to several colors and stand in several places. */
-export const YIXING_WHEEL: { clay: string; color: string }[] = [
-  { clay: "mo-lu-ni", color: "Mo Lü Ni" },
+/** The wheel, clockwise from the top. Some clays fire to several colors and stand in several places.
+ * `photo`: Adrian's own photograph of the fired piece at the museum in Yixing. The rest are drawn. */
+export const YIXING_WHEEL: { clay: string; color: string; photo?: true }[] = [
+  { clay: "mo-lu-ni", color: "Mo Lü Ni", photo: true },
   { clay: "zhi-ma-duan", color: "Zhi Ma Duan" },
   { clay: "ben-shan-lu-ni", color: "Ben Shan Lü Ni" },
-  { clay: "li-pi-ni", color: "Li Pi Ni" },
-  { clay: "duan-ni", color: "Duan Ni" },
+  { clay: "li-pi-ni", color: "Li Pi Ni", photo: true },
+  { clay: "duan-ni", color: "Duan Ni", photo: true },
   { clay: "duan-ni", color: "Honey duanni" },
   { clay: "hong-ni", color: "Small red clay" },
-  { clay: "zhu-ni", color: "Zhu Ni" },
+  { clay: "zhu-ni", color: "Zhu Ni", photo: true },
   { clay: "jiang-po-ni", color: "Jiang Po Ni" },
   { clay: "zhu-ni", color: "Zhu Ni" },
-  { clay: "jiang-po-ni", color: "Jiang Po Ni" },
-  { clay: "hong-ni", color: "Hong Ni" },
+  { clay: "jiang-po-ni", color: "Jiang Po Ni", photo: true },
+  { clay: "hong-ni", color: "Hong Ni", photo: true },
   { clay: "da-hong-pao", color: "Da Hong Pao" },
-  { clay: "hong-pi-long", color: "Hong Pi Long" },
-  { clay: "xiao-mei-yao-zhu-ni", color: "Xiao Mei Yao Zhu Ni" },
-  { clay: "zi-ni", color: "Zi Ni" },
+  { clay: "hong-pi-long", color: "Hong Pi Long", photo: true },
+  { clay: "xiao-mei-yao-zhu-ni", color: "Xiao Mei Yao Zhu Ni", photo: true },
+  { clay: "zi-ni", color: "Zi Ni", photo: true },
   { clay: "qing-shui-ni", color: "Qing Shui Ni" },
-  { clay: "di-cao-qing", color: "Di Cao Qing" },
+  { clay: "di-cao-qing", color: "Di Cao Qing", photo: true },
   { clay: "zi-qie-ni", color: "Zi Qie Ni" },
   { clay: "pin-zi", color: "Pin Zi" },
   { clay: "tiao-sha", color: "Tiao Sha" },
   { clay: "hei-xing-tu", color: "Hei Xing Tu" },
-  { clay: "wu-se-tu", color: "Wu Se Tu" },
+  { clay: "wu-se-tu", color: "Wu Se Tu", photo: true },
   { clay: "duan-ni", color: "Old duanni" },
-  { clay: "tian-qing-ni", color: "Tian Qing Ni" },
-  { clay: "qing-hui-ni", color: "Qing Hui Ni" },
+  { clay: "tian-qing-ni", color: "Tian Qing Ni", photo: true },
+  { clay: "qing-hui-ni", color: "Qing Hui Ni", photo: true },
   { clay: "hei-ni", color: "Hei Ni" },
-  { clay: "shi-huang", color: "Shi Huang" },
+  { clay: "shi-huang", color: "Shi Huang", photo: true },
   { clay: "wu-hui", color: "Wu Hui" },
   { clay: "mo-lu-ni", color: "Cobalt blue-green" },
   { clay: "mo-lu-ni", color: "Republic green" },
@@ -94,7 +97,7 @@ export const YIXING_WHEEL: { clay: string; color: string }[] = [
 /** One picture holding the wheel's slices in this order, drawn by scripts/yixing-wheel/draw.py. */
 export const YIXING_WHEEL_PICTURE = '/photos/wisdom/yixing-wheel.webp';
 
-const key = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/^yixing\s+/, '').split('·')[0].replace(/\s+/g, '');
+const key = (value: string) => matchKey(value.replace(/^yixing\s+/i, '').split('·')[0]);
 const byName = new Map(YIXING_CLAYS.flatMap(clay =>
   [clay.name, clay.chinese, clay.stockName, ...(clay.also ?? [])].filter((name): name is string => Boolean(name)).map(name => [key(name), clay] as const)));
 const byId = new Map(YIXING_CLAYS.map(clay => [clay.id, clay]));

@@ -34,7 +34,7 @@ const SLICES = YIXING_WHEEL.map((slice, index) => {
 });
 
 export function YixingClayWheel({ lit, photo, middle, links = false }: {
-  /** The clay whose slices light. None: the whole wheel is bright. */
+  /** The clay whose slices light. None, or one with no place on the wheel: the whole wheel is bright. */
   lit?: YixingClay;
   photo?: string;
   /** Chinese name shown in the middle when there is no photograph. */
@@ -55,7 +55,7 @@ export function YixingClayWheel({ lit, photo, middle, links = false }: {
       {SLICES.map(slice => {
         const on = slice.clay === lit?.id;
         const art = (
-          <g className="yixing-wheel__slice" data-lit={on || undefined} data-dim={(lit && !on) || undefined} transform={on ? slice.lift : undefined}>
+          <g className="yixing-wheel__slice" data-lit={on || undefined} data-dim={(onWheel && !on) || undefined} transform={on ? slice.lift : undefined}>
             <g clipPath={`url(#${id}-${slice.index})`}>
               {/* One picture holds every slice; each place shows its own strip of it. */}
               <image href={YIXING_WHEEL_PICTURE} preserveAspectRatio="none" transform={`rotate(${slice.turn} ${MID} ${MID})`}
@@ -102,8 +102,22 @@ export function YixingClayFrame({ wheel, heading: Heading = 'h2', name, chinese,
   );
 }
 
-export function YixingClayFacts({ clay }: { clay: YixingClay }) {
-  const rows = [['Feels like', clay.feel], ['Up close', clay.close], ['Its teas', clay.teas], ['Shrinks in the kiln', clay.shrinks]]
+/** Which of a clay's slices are photographs and which are drawn, said in plain words. */
+function slicesSaid(clay: YixingClay) {
+  const slices = YIXING_WHEEL.filter(slice => slice.clay === clay.id);
+  const photos = slices.filter(slice => slice.photo).length;
+  if (!slices.length) return undefined;
+  if (photos === slices.length) return 'A photograph of the fired clay at the museum in Yixing.';
+  if (!photos) return slices.length > 1 ? 'Drawn from fired pots.' : 'Drawn from a fired pot.';
+  return `One is a photograph from the museum in Yixing. The ${slices.length > 2 ? 'others are' : 'other is'} drawn from fired pots.`;
+}
+
+export function YixingClayFacts({ clay, wheel = false }: {
+  clay: YixingClay;
+  /** Also say where its colors on the wheel come from. */
+  wheel?: boolean;
+}) {
+  const rows = [['Feels like', clay.feel], ['Up close', clay.close], ['Its teas', clay.teas], ['Shrinks in the kiln', clay.shrinks], ['On the wheel', wheel ? slicesSaid(clay) : undefined]]
     .filter((row): row is [string, string] => Boolean(row[1]));
   if (!rows.length) return null;
   return <dl className="yixing-panel__facts">{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;

@@ -1,6 +1,10 @@
 """Draws public/photos/wisdom/yixing-wheel.webp, the slices of the Yixing clay wheel.
 
-Each slice is drawn from numbers only (measured.json: the clay's color from top to
+Fourteen slices are Adrian's own photographs of fired pieces at the China Yixing
+Ceramics Museum (museum.webp, side by side in wheel order; public with his yes,
+2026-12-29). They are the ones marked `photo` in YIXING_WHEEL.
+
+Every other slice is drawn from numbers only (measured.json: the clay's color from top to
 bottom, the size of its grain, its light and dark specks), measured once from
 photographs of fired pots. Those photographs belong to other people and are not
 in this repository; no part of one is in the picture.
@@ -16,6 +20,7 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter as G
 
 W, H, S = 80, 176, 2
+MUSEUM = [0, 3, 4, 7, 10, 11, 13, 14, 15, 17, 22, 24, 25, 27]  # places on the wheel, clockwise from the top
 HERE = Path(__file__).parent
 
 
@@ -37,6 +42,11 @@ def paint(m,seed):
 if __name__ == '__main__':
     slices = json.loads((HERE / 'measured.json').read_text())
     sheet = Image.new('RGB', (W * len(slices), H))
+    photos = Image.open(HERE / 'museum.webp').convert('RGB')
     for i, m in enumerate(slices):
-        sheet.paste(paint(m, i + 7), (i * W, 0))
+        if i in MUSEUM:
+            n = MUSEUM.index(i)
+            sheet.paste(photos.crop((n * W, 0, (n + 1) * W, H)), (i * W, 0))
+        else:
+            sheet.paste(paint(m, i + 7), (i * W, 0))
     sheet.save(HERE.parents[1] / 'public/photos/wisdom/yixing-wheel.webp', quality=84, method=6)

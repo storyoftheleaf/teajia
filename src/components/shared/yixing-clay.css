@@ -20,11 +20,11 @@
 .yixing-panel__facts dd { margin: 0; font-weight: 400; font-size: var(--fs-ui-16); line-height: 1.55; font-family: var(--font-body); }
 .yixing-panel__go { margin-block-start: var(--space-6); inline-size: 100%; }
 
-.yixing-wheel { display: block; font-size: var(--fs-ui-28); inline-size: 100%; block-size: auto; }
+.yixing-wheel { display: block; inline-size: 100%; block-size: auto; }
 .yixing-wheel__slice[data-dim] { opacity: 0.3; }
 .yixing-wheel__edge { fill: none; stroke: rgb(var(--tea-sunken-rgb)); stroke-width: 2; }
-.yixing-wheel__han { font-family: var(--font-brush); font-size: 3em; fill: var(--tea-text); }
-.yixing-wheel__han[data-long] { font-size: 2.05em; }
+.yixing-wheel__han { font-family: var(--font-brush); font-size: calc(var(--fs-ui-28) * 3); fill: var(--tea-text); }
+.yixing-wheel__han[data-long] { font-size: calc(var(--fs-ui-28) * 2); }
 .yixing-wheel a { outline: none; }
 .yixing-wheel a:hover .yixing-wheel__slice { opacity: 1; }
 .yixing-wheel a:focus-visible .yixing-wheel__slice { opacity: 1; }

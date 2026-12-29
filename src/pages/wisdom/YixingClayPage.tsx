@@ -42,7 +42,7 @@ const YixingClayPage: React.FC = () => {
       <div ref={top} className="mt-7 scroll-mt-16">
         <YixingClayFrame heading="h1" wheel={<YixingClayWheel links lit={clay} photo={photo} middle={clay?.chinese ?? '宜兴'} />}
           name={clay?.name ?? 'Yixing clay'} chinese={clay?.chinese ?? '宜兴'} english={clay?.english}>
-          {clay ? <YixingClayFacts clay={clay} />
+          {clay ? <YixingClayFacts clay={clay} wheel />
             : <p className="yixing-panel__line">The colors Yixing clay takes in the fire. Choose one to read about it.</p>}
           {clay && <Link className="btn-secondary btn-words yixing-panel__go" to={yixingClayHref()}>See all the clays</Link>}
         </YixingClayFrame>

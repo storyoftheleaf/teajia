@@ -52,6 +52,13 @@ describe('A Yixing teapot’s clay on the wheel', () => {
     expect(stockClayReading({ material: 'Yixing clay', teawareDetails: { clay_type: 'Zini' } })).toBeUndefined();
   });
 
+  it('keeps the wheel to teapots, and a cup keeps its recorded history', () => {
+    const cup = { material: 'Yixing clay', subcategory: 'cup', teawareDetails: { clay_type: 'Zini', clay_history: 'From this workshop.' } };
+    expect(yixingTeapotClay(cup)).toBeUndefined();
+    expect(stockClayReading(cup)?.paragraphs).toContain('From this workshop.');
+    for (const subcategory of ['pot', 'Teapot', '']) expect(yixingTeapotClay({ ...cup, subcategory }), subcategory).toBeDefined();
+  });
+
   it('knows every name Stock can save', () => {
     expect(TEAWARE_CLAY_CHOICES).toEqual(expect.arrayContaining(['Zini', 'Hongni', 'Benshan lüni', 'Zhuni', 'Duanni', 'Dicaoqing', 'Yixing clay', 'Jianshui purple clay', 'Chaozhou clay']));
     expect(canonicalYixingClay('Possibly Zhu Ni')).toBe('Zhuni');

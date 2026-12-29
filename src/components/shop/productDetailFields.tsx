@@ -5,7 +5,7 @@ import { shopLeafPhoto } from '../../lib/photoPlaces';
 import type { ShareCard } from '../shared/CardShare';
 import { plantPageHref } from '../../lib/plantFacts';
 import { pieceWeightWords } from '../../lib/oldPressedTea';
-import { stockClayReading, yixingTeapotClay, type YixingTeapotClay } from '../../wisdom/teawareClay';
+import { known, stockClayReading, yixingTeapotClay, type YixingTeapotClay } from '../../wisdom/teawareClay';
 import { resolveLineage, resolveRecord } from '../../wisdom/productIdentity';
 import { reviewedLotProse } from '../../wisdom/reference/namedTeaLots';
 import { passageAnchorId } from '../../wisdom/reference/listingPassages';
@@ -163,11 +163,6 @@ function pieceLabel(item: InventoryItem): string {
   const form = normalizeTeaForm(item.form);
   const noun = form && form !== 'Loose' && form !== 'Rolled' ? form.toLowerCase() : 'piece';
   return `${pieceWeightWords(item, grams)} ${noun}`;
-}
-
-function known(value: string | undefined) {
-  const text = typeof value === 'string' ? value.trim() : '';
-  return /^(unknown|not recorded|n\/a)$/i.test(text) ? '' : text;
 }
 
 export function teawareFacts(item: InventoryItem): Fact[] {
