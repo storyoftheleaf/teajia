@@ -166,7 +166,8 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "definition",
         "label": "What Enshi Yulu is",
         "sourceIds": [
-          "ihchina-enshi-yulu"
+          "ihchina-enshi-yulu",
+          "tea-society-enshi-yulu-2020"
         ]
       },
       {
@@ -183,13 +184,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "peoples-daily-enshi-2023",
           "tea-society-enshi-yulu-2020"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "peoples-daily-enshi-2023"
         ]
       }
     ]

@@ -217,13 +217,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "paper-bai-juyi-lushan"
         ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "tea-society-lushan-2021"
-        ]
       }
     ]
   },

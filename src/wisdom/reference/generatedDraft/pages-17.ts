@@ -721,6 +721,7 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "red",
     "sourceIds": [
       "chinanews-li-mingshan-2023",
+      "nanfang-yinghong-2013",
       "paper-yinghong-jinhao",
       "xinhua-yingde-red-2023"
     ],
@@ -729,7 +730,8 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "definition",
         "label": "What Yingde red is",
         "sourceIds": [
-          "paper-yinghong-jinhao"
+          "paper-yinghong-jinhao",
+          "xinhua-yingde-red-2023"
         ]
       },
       {
@@ -737,14 +739,8 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A tea that people starting again made their own",
         "sourceIds": [
           "chinanews-li-mingshan-2023",
+          "nanfang-yinghong-2013",
           "paper-yinghong-jinhao"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "xinhua-yingde-red-2023"
         ]
       }
     ]

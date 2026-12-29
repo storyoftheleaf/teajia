@@ -3,50 +3,6 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "nannuo-mountain:elevation-why",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "elevation-why",
-    "label": "What height does on Nannuo",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two Nannuo villages at two heights, June 2014.",
-    "text": "Nannuo lets you watch height at work on one mountain. A 2019 study took June leaf, made by farmers as pu'er, from two Nannuo villages at 1162 and 1651 metres, a difference of about 3 degrees. The higher tea showed 317 aroma compounds to the lower tea's 280. It had far more of the linalool oxides, molecules that smell sweet and floral, while the lower tea leaned earthy and harsher. Cooler air is the likely reason, since the leaf was made the same way in both places. That is two teas from one June, so it shows what height can do and not what every Nannuo tea does.",
-    "sourceIds": [
-      "morimoto-nannuo-volatiles-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nannuo-mountain:history",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "history",
-    "label": "A seed garden and a factory",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Seed movement, the 1930s factory and the old king tree.",
-    "text": "Nannuo turns up in other mountains' stories. The Lahu of Hekai are said to have carried Nannuo seed home to enlarge their own old forest. In the late 1930s one of Yunnan's early machine tea factories was built on the mountain. In the 1950s a very old planted tea tree was recorded here and became known as the tea king. It died in the 1990s, and another old tree near Banpo now carries the name.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39"
-    ],
-    "reviewState": "approved"
-  },
-  {
     "claimId": "nannuo-mountain:old-gardens",
     "pageId": "nannuo-mountain",
     "sectionKey": "old-gardens",
@@ -947,6 +903,59 @@ export const PART: readonly PublicClaim[] = [
     "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
     "sourceIds": [
       "wikipedia-kukicha"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "old-tea-stems:notice",
+    "pageId": "old-tea-stems",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Stem against leaf in two studies",
+    "text": "Compared with leaf from the same shoots, stems give a sweeter, more savoury and less bitter cup, and tender stems more so than woody ones. With roasting come nutty, toasted notes.",
+    "sourceIds": [
+      "huang-stems-2024",
+      "zhang-stems-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "old-tea-stems:sorting",
+    "pageId": "old-tea-stems",
+    "sectionKey": "sorting",
+    "label": "Where they come from",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [
+      {
+        "original": "拣梗",
+        "pinyin": "jian geng",
+        "gloss": "sorting out stems"
+      },
+      {
+        "original": "大叶黄茶",
+        "pinyin": "da ye huang cha",
+        "gloss": "large leaf yellow tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "How stem material arises",
+    "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
+    "sourceIds": [
+      "huang-stems-2024",
+      "zhang-stems-2022"
     ],
     "reviewState": "approved"
   }

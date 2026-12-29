@@ -5,117 +5,6 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "purple-bud:history",
-    "pageId": "purple-bud",
-    "sectionKey": "history",
-    "label": "From nuisance to name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫者上",
-        "pinyin": "zi zhe shang",
-        "gloss": "purple ones are superior"
-      },
-      {
-        "original": "紫笋",
-        "pinyin": "zi sun",
-        "gloss": "purple bamboo shoot, a Zhejiang green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Changing value of purple leaf and the Lu Yu line",
-    "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zisun-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Changing value of purple leaf and the Lu Yu line",
-        "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2000 and 2008 opened; Zi Sun naming opened",
-        "evidenceIds": [
-          "EVIDENCE-03396BFE7CF3BEF49017B829",
-          "EVIDENCE-EDBD5F7BBEDA1C9DCF0A07AC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:notice",
-    "pageId": "purple-bud",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of purple bud teas",
-    "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of purple bud teas",
-        "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three of four places agree",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:picking",
-    "pageId": "purple-bud",
-    "sectionKey": "picking",
-    "label": "A few shoots to a tree",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Scarcity and picking of natural purple shoots",
-    "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Scarcity and picking of natural purple shoots",
-        "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Count corrected to the source: three to about twenty shoots",
-        "evidenceIds": [
-          "EVIDENCE-E9DBCA29FA583A49D4871B2D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "purple-bud:relatives",
     "pageId": "purple-bud",
     "sectionKey": "relatives",
@@ -962,6 +851,105 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-13353C2B9E99B76723676407",
           "EVIDENCE-48D356AF7A3F8834222E0DE9",
           "EVIDENCE-8F759944DB6ACBA4DDF10B84"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-zi-bing:weight-why",
+    "pageId": "qi-zi-bing",
+    "sectionKey": "weight-why",
+    "label": "Why 357 grams",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "qi-zi-bing"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The arithmetic of the standard weight",
+    "text": "The odd number makes sense as a stack. Seven cakes of 357 grams come to 2.5 kilograms, and twelve such tong give a case of about 30 kilograms, a round load to count, stack and carry. It is easy to suppose that the old Qing standard set this weight, but what it is quoted as fixing is the count of seven to a tong. The metric figure belongs to modern packing. It is a custom and not a rule: cakes are pressed from 100 grams to 5 kilograms and more, and 400 and 500 grams are common too.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "wikipedia-puer",
+      "wikipedia-zh-qizi-bing"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The arithmetic of the standard weight",
+        "text": "The odd number makes sense as a stack. Seven cakes of 357 grams come to 2.5 kilograms, and twelve such tong give a case of about 30 kilograms, a round load to count, stack and carry. It is easy to suppose that the old Qing standard set this weight, but what it is quoted as fixing is the count of seven to a tong. The metric figure belongs to modern packing. It is a custom and not a rule: cakes are pressed from 100 grams to 5 kilograms and more, and 400 and 500 grams are common too.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-A1EC0D5B6237E45ED8B76C8E",
+          "EVIDENCE-A75A713B694C39E187BD0D65",
+          "EVIDENCE-43FF2558EBA612EF3C0A1AD2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qimen:how-keemun-began",
+    "pageId": "qimen",
+    "sectionKey": "how-keemun-began",
+    "label": "How Keemun began",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ]
+    },
+    "terms": [
+      {
+        "original": "胡元龙",
+        "pinyin": "Hú Yuánlóng",
+        "gloss": "Hu Yuanlong, usually named as Keemun's founder"
+      },
+      {
+        "original": "余干臣",
+        "pinyin": "Yú Gànchén",
+        "gloss": "Yu Gancheng, tea merchant sometimes given the credit"
+      },
+      {
+        "original": "日顺",
+        "pinyin": "Rìshùn",
+        "gloss": "Rishun, name of the tea factory"
+      }
+    ],
+    "rev": 2,
+    "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
+    "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to Yu Ganchen, a native of the next county who came home from Fujian and opened tea shops in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
+        "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to the tea merchant Yu Gancheng, who opened buying stations in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
+        "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to Yu Ganchen, a native of the next county who came home from Fujian and opened tea shops in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-56F03BF894AA5B027A9940DE"
         ]
       }
     ],

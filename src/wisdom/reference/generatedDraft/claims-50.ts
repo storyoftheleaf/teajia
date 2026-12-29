@@ -5,135 +5,6 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "red:whole-and-broken",
-    "pageId": "red",
-    "sectionKey": "whole-and-broken",
-    "label": "Whole leaf and broken leaf",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red"
-    },
-    "terms": [
-      {
-        "original": "工夫红茶",
-        "pinyin": "gōng fu hóng chá",
-        "gloss": "gongfu red tea"
-      },
-      {
-        "original": "红碎茶",
-        "pinyin": "hóng suì chá",
-        "gloss": "broken red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "red:wild",
-    "pageId": "red",
-    "sectionKey": "wild",
-    "label": "What wild means on a tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "process_in_name": [
-        "wild"
-      ]
-    },
-    "terms": [
-      {
-        "original": "野生",
-        "pinyin": "yěshēng",
-        "gloss": "wild"
-      },
-      {
-        "original": "荒野",
-        "pinyin": "huāngyě",
-        "gloss": "wild-grown; a planted garden left untended"
-      }
-    ],
-    "rev": 1,
-    "scope": "Red tea with wild in its name",
-    "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
-    "sourceIds": [],
-    "reviewState": "withdrawn",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Red tea with wild in its name",
-        "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
-        "approvedAt": "2026-11-30",
-        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
-        "evidenceIds": []
-      }
-    ],
-    "withdrawn": {
-      "at": "2026-12-03",
-      "reason": "Moved to its own Wild page (wild:definition): a growing word used on every kind of tea, not only red (Adrian's every-name-word rule, 2026-12-03)"
-    },
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rou-gui-xiang:definition",
-    "pageId": "rou-gui-xiang",
-    "sectionKey": "definition",
-    "label": "The cinnamon scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui-xiang"
-    },
-    "terms": [
-      {
-        "original": "肉桂香",
-        "pinyin": "rou gui xiang",
-        "gloss": "cinnamon fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and how it differs from Wuyi Rou Gui",
-    "text": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and how it differs from Wuyi Rou Gui",
-        "text": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; Chinese cinnamon read in the Phoenix Mountain article",
-        "evidenceIds": [
-          "EVIDENCE-8EB750BE0B89EB6C350F36E7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "rou-gui-xiang:dna-why",
     "pageId": "rou-gui-xiang",
     "sectionKey": "dna-why",
@@ -959,6 +830,133 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
           "EVIDENCE-CF6C330444A063A8B62EE9ED",
           "EVIDENCE-D8E5C67D381D6BCD59165C62"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saemidori:plant",
+    "pageId": "saemidori",
+    "sectionKey": "plant",
+    "label": "Why growers take it up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "saemidori"
+    },
+    "terms": [
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Use to growers, lookalike name",
+    "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Use to growers, lookalike name",
+        "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Labour purpose and the Samidori origin both quoted",
+        "evidenceIds": [
+          "EVIDENCE-DB1157711512F4CDD607829C",
+          "EVIDENCE-5E36546363A7F9C2D8D9516A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saitama-prefecture:cold",
+    "pageId": "saitama-prefecture",
+    "sectionKey": "cold",
+    "label": "Tea near its northern edge",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "saitama"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and leaf of Sayama",
+    "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
+    "sourceIds": [
+      "wikipedia-en-sayama-tea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Climate and leaf of Sayama",
+        "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-3F1AC6D262B4A32C1F223785",
+          "EVIDENCE-0E8CFD08F9BB18665E3F62E7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saitama-prefecture:history",
+    "pageId": "saitama-prefecture",
+    "sectionKey": "history",
+    "label": "Lost and revived",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "saitama"
+      ]
+    },
+    "terms": [
+      {
+        "original": "狭山火入れ",
+        "pinyin": "Sayama hiire",
+        "gloss": "the Sayama finishing fire"
+      },
+      {
+        "original": "吉川温恭",
+        "pinyin": "Yoshikawa Yoshizumi",
+        "gloss": "a reviver of Sayama tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sayama tea history",
+    "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
+    "sourceIds": [
+      "wikipedia-en-sayama-tea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sayama tea history",
+        "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; it cites the Iruma tea museum",
+        "evidenceIds": [
+          "EVIDENCE-DD61997629A1C9750E2AD9F8",
+          "EVIDENCE-9DF0A5273496FB2BF61CFF88"
         ]
       }
     ],

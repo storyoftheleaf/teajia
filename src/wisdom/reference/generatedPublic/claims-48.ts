@@ -3,57 +3,6 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "zhi-lan-xiang:relatives-why",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "relatives-why",
-    "label": "What the DNA does and does not show",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chloroplast study of 30 Dancong kinds",
-    "text": "If Zhi Lan were one family, its strains should sit together on a family tree. A 2022 study read the whole chloroplast genome of 30 Dancong kinds, and the closest pairs cut across the scent names: Ba Xian paired with Lei Kou Chai, and Jilong Kan with a strain called Lan Ren Xiang. Neither paired with the other, or with the bush sampled as Zhi Lan Xiang. This is thin evidence on its own. Chloroplast DNA passes down the mother’s side only and changes very slowly, all 30 genomes were nearly the same, and the authors ask for nuclear DNA before the tree is drawn for good. But nothing in it points to a single orchid line. The scent is something several bushes arrived at.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhi-lan-xiang:strains",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "strains",
-    "label": "The strains behind it",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "八仙",
-        "pinyin": "ba xian",
-        "gloss": "eight immortals"
-      },
-      {
-        "original": "鸡笼刊",
-        "pinyin": "ji long kan",
-        "gloss": "chicken coop"
-      }
-    ],
-    "rev": 1,
-    "scope": "Strains that carry the scent",
-    "text": "Ba Xian, eight immortals, is the strain most often tied to the name. Jilong Kan, chicken coop, is another. A 2025 study of twelve Dancong strains files both under Zhi Lan Xiang, and lists a bush known simply as Zhi Lan Xiang beside them as a third. Chaozhou naming puts the strain first and the scent after it, as in Jilong Kan Zhi Lan Xiang, so that two orchid teas from different bushes can be told apart.",
-    "sourceIds": [
-      "liu-isotope-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
     "claimId": "zhong-cha-pai:definition",
     "pageId": "zhong-cha-pai",
     "sectionKey": "definition",

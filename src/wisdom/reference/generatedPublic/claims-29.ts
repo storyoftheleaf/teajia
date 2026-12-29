@@ -3,59 +3,6 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "old-tea-stems:notice",
-    "pageId": "old-tea-stems",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "old-tea-stems"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Stem against leaf in two studies",
-    "text": "Compared with leaf from the same shoots, stems give a sweeter, more savoury and less bitter cup, and tender stems more so than woody ones. With roasting come nutty, toasted notes.",
-    "sourceIds": [
-      "huang-stems-2024",
-      "zhang-stems-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "old-tea-stems:sorting",
-    "pageId": "old-tea-stems",
-    "sectionKey": "sorting",
-    "label": "Where they come from",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "old-tea-stems"
-    },
-    "terms": [
-      {
-        "original": "拣梗",
-        "pinyin": "jian geng",
-        "gloss": "sorting out stems"
-      },
-      {
-        "original": "大叶黄茶",
-        "pinyin": "da ye huang cha",
-        "gloss": "large leaf yellow tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "How stem material arises",
-    "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
-    "sourceIds": [
-      "huang-stems-2024",
-      "zhang-stems-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
     "claimId": "old-tea-stems:stems-why",
     "pageId": "old-tea-stems",
     "sectionKey": "stems-why",
@@ -950,6 +897,68 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
     "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phoenix-mountain:people",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "people",
+    "label": "The people of the mountain",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "畲族",
+        "pinyin": "Shēzú",
+        "gloss": "She people"
+      },
+      {
+        "original": "潮州工夫茶",
+        "pinyin": "Cháozhōu gōngfū chá",
+        "gloss": "Chaozhou gongfu tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The She people and Chaozhou gongfu tea in relation to the mountain; no start date for tea is established.",
+    "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phoenix-mountain:where-it-is",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Phoenix Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凤凰山",
+        "pinyin": "Fènghuáng Shān",
+        "gloss": "Phoenix Mountain"
+      },
+      {
+        "original": "凤凰镇",
+        "pinyin": "Fènghuáng zhèn",
+        "gloss": "Fenghuang town"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where the Phoenix Mountain range lies and what a Phoenix Mountain label refers to.",
+    "text": "Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao'an district of Chaozhou, in eastern Guangdong. It is the high ground of the Chaoshan region, with its top peak rising to about 1,500 metres. Tea grows on its slopes from low foothills up to roughly 1,100 metres, and the name on a tea label usually means this range as a whole rather than one village.",
     "sourceIds": [],
     "reviewState": "approved"
   }

@@ -3279,7 +3279,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What Enshi Yulu is",
           "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
           "sourceIds": [
-            "ihchina-enshi-yulu"
+            "ihchina-enshi-yulu",
+            "tea-society-enshi-yulu-2020"
           ]
         },
         {
@@ -3294,18 +3295,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "revival",
           "label": "Go over the old",
-          "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over elsewhere since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
+          "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
           "sourceIds": [
             "peoples-daily-enshi-2023",
             "tea-society-enshi-yulu-2020"
-          ]
-        },
-        {
-          "key": "common-impressions",
-          "label": "What people often notice",
-          "text": "People often notice how green it is: jade green when dry, clear green in the cup, and tender green in the leaf left behind.",
-          "sourceIds": [
-            "peoples-daily-enshi-2023"
           ]
         }
       ]
@@ -7240,7 +7233,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "forgotten",
           "label": "A tea a king did not know",
-          "text": "In 828 an envoy came home from Tang China with tea seeds, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
+          "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
           "sourceIds": [
             "wikipedia-korean-tea",
             "wikipedia-korean-tea-ceremony"
@@ -8392,7 +8385,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "monks",
           "label": "The tea the monks climbed for",
-          "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that the monk Huiyuan, who founded Donglin temple at the foot of the mountain in the 380s, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
+          "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
           "sourceIds": [
             "peoples-daily-lushan-2023",
             "tea-society-lushan-2021"
@@ -8401,17 +8394,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "bai-juyi",
           "label": "A letter from the hut",
-          "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it. One night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+          "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
           "sourceIds": [
             "paper-bai-juyi-lushan"
-          ]
-        },
-        {
-          "key": "common-impressions",
-          "label": "What people often notice",
-          "text": "People often notice a fresh aroma that lasts, a clear, bright liquor, and a full cup with a sweet finish.",
-          "sourceIds": [
-            "tea-society-lushan-2021"
           ]
         }
       ]
@@ -17070,6 +17055,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "red",
       "sourceIds": [
         "chinanews-li-mingshan-2023",
+        "nanfang-yinghong-2013",
         "paper-yinghong-jinhao",
         "xinhua-yingde-red-2023"
       ],
@@ -17077,9 +17063,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Yingde red is",
-          "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute. It grows fast, and its buds are thick with down, which turns gold in the finished tea.",
+          "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute.\n\nIt grows fast, and its buds are thick with down, which turns gold in the finished tea. The cup is deep red, full and sweet.",
           "sourceIds": [
-            "paper-yinghong-jinhao"
+            "paper-yinghong-jinhao",
+            "xinhua-yingde-red-2023"
           ]
         },
         {
@@ -17088,15 +17075,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The seed came in 1956, and by 1959 there was red tea to send abroad. For thirty years most of it left the country as broken leaf, tea chopped small.\n\nLi Mingshan, a tea grower there now, was nine when he left Vietnam with his father in September 1978. More than ten thousand ethnic Chinese who had to leave Vietnam were settled on the Yingde tea farm around then. When Li finished school in 1987 he learned tea there, like his father. Four years later the state gave up its hold on buying and selling tea, and Yingde’s trade in broken leaf collapsed. No. 9 was growing in little more than the institute’s own plots. Around 2002 Li gave up and planted fruit.\n\nIn 2008 the city offered farmers No. 9 and free teaching. Many doubted it, because nobody had yet made it pay. Li rented four mu, about a quarter of a hectare, and the leaf sold as soon as it was picked. By 2023 every household in his village was growing tea.",
           "sourceIds": [
             "chinanews-li-mingshan-2023",
+            "nanfang-yinghong-2013",
             "paper-yinghong-jinhao"
-          ]
-        },
-        {
-          "key": "common-impressions",
-          "label": "What people often notice",
-          "text": "People often notice a rich aroma that lasts, a deep, bright red liquor, and a full, sweet cup.",
-          "sourceIds": [
-            "xinhua-yingde-red-2023"
           ]
         }
       ]
@@ -20741,6 +20721,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
     },
     {
+      "sourceId": "nanfang-yinghong-2013",
+      "publisher": "Southern Daily, carried by China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "The overseas Chinese of Yinghong town",
+      "author": "",
+      "publishedDate": "2013-04-17",
+      "url": "https://www.chinanews.com.cn/qxcz/2013/04-17/4738129.shtml"
+    },
+    {
       "sourceId": "netease-keemun-origins",
       "publisher": "NetEase",
       "publisherRoleLabel": "Tea writer",
@@ -20843,9 +20832,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceId": "paper-bai-juyi-lushan",
       "publisher": "The Paper",
       "publisherRoleLabel": "History feature",
-      "title": "Bai Juyi’s letter from the thatched hut on Lushan",
+      "title": "Three dreams of you last night: Bai Juyi and Yuan Zhen",
       "author": "",
-      "publishedDate": "",
+      "publishedDate": "2021-01-05",
       "url": "https://www.thepaper.cn/newsDetail_forward_10595716"
     },
     {
@@ -20888,7 +20877,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceId": "peoples-daily-enshi-2023",
       "publisher": "People’s Daily",
       "publisherRoleLabel": "News report",
-      "title": "Enshi and its tea",
+      "title": "One green leaf, and the livelihoods it carries",
       "author": "",
       "publishedDate": "2023-07-07",
       "url": "https://paper.people.com.cn/rmrb/html/2023-07/07/nw.D110000renmrb_20230707_1-13.htm"
@@ -20897,7 +20886,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceId": "peoples-daily-lushan-2023",
       "publisher": "People’s Daily Overseas Edition",
       "publisherRoleLabel": "Travel feature",
-      "title": "Tea at the root of the clouds",
+      "title": "Asking after tea on Lushan",
       "author": "",
       "publishedDate": "2023-06-08",
       "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"

@@ -3,35 +3,6 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "xiao-ye-zhong:definition",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "definition",
-    "label": "What small leaf means in Yunnan",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [
-      {
-        "original": "小叶种",
-        "pinyin": "xiao ye zhong",
-        "gloss": "small leaf kind"
-      },
-      {
-        "original": "中小叶种",
-        "pinyin": "zhong xiao ye zhong",
-        "gloss": "medium and small leaf kind"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yunnan tea trees described as small or medium small leaf",
-    "text": "Xiao ye zhong means small leaf kind. In Yunnan it sets certain tea trees apart from the large leaf tea that fills most of the province. It is a description of leaf size, not one cultivar and not a species, and you will also meet it joined with medium leaf as zhong xiao ye. A tree can be old and tall and still be small in the leaf. The name tells you about the plant, and nothing about the garden's age or how the tea was made.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
     "claimId": "xiao-ye-zhong:growing",
     "pageId": "xiao-ye-zhong",
     "sectionKey": "growing",
@@ -948,6 +919,47 @@ export const PART: readonly PublicClaim[] = [
     "text": "Much of Yunnan’s loose pu’er once travelled in bulk. In Japan, importers repacked it under their own labels. In 1980, Yunnan brought packaging and tea export designers together so a box could reach a shop counter carrying the province’s own brand. Y562 had Chinese lettering on the front and the English name “Superior Yunnan Pu-erh Tea” on the back. Its companion in the range was Y671, the “little yellow box.”",
     "sourceIds": [
       "puer-magazine-export-cartons"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "y562:little-black-box",
+    "pageId": "y562",
+    "sectionKey": "little-black-box",
+    "label": "Yunnan’s little black box",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "y562"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Jixing Y562 export tea and its documented historical versions.",
+    "text": "Y562 is the export code for a loose ripe pu’er from Yunnan. Drinkers nicknamed it the “little black box” after its carton. The Jixing brand mark on the front shows a tiger coming downhill. China Tea’s catalogue lists Y562 in the classic 100 g format.",
+    "sourceIds": [
+      "china-tea-catalogue-y562",
+      "puer-magazine-jixing-design"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "y562:original-blend",
+    "pageId": "y562",
+    "sectionKey": "original-blend",
+    "label": "The tea behind the code",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "y562"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Jixing Y562 export tea and its documented historical versions.",
+    "text": "Pu’er magazine describes the original Y562 blend as grades five and six of ripe tea supplied by Menghai Tea Factory. Its yellow-box companion, Y671, used grades six and seven supplied by Kunming Tea Factory. These grades describe how the leaf was sorted for the original blends.",
+    "sourceIds": [
+      "puer-magazine-jixing-design"
     ],
     "reviewState": "approved"
   }

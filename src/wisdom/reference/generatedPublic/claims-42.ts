@@ -3,38 +3,6 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "wuyi-cai-cha:definition",
-    "pageId": "wuyi-cai-cha",
-    "sectionKey": "definition",
-    "label": "The old seed-grown bushes of Wuyi",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and kind of plant",
-    "text": "Wuyi Cai Cha, vegetable tea, is the old mixed stock of small-leaf tea bushes of the Wuyi Mountains, grown from seed. It is not a cultivar in the narrow sense, because no two plants are copies of each other. The plain name sets it against the named bushes and the modern clones. Botanists call such a population a landrace: a crop shaped by long growing in one place.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "lapsang-longan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
     "claimId": "wuyi-cai-cha:origin-history",
     "pageId": "wuyi-cai-cha",
     "sectionKey": "origin-history",
@@ -953,6 +921,35 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "xiao-2021"
     ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "xiao-ye-zhong:definition",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "definition",
+    "label": "What small leaf means in Yunnan",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "小叶种",
+        "pinyin": "xiao ye zhong",
+        "gloss": "small leaf kind"
+      },
+      {
+        "original": "中小叶种",
+        "pinyin": "zhong xiao ye zhong",
+        "gloss": "medium and small leaf kind"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yunnan tea trees described as small or medium small leaf",
+    "text": "Xiao ye zhong means small leaf kind. In Yunnan it sets certain tea trees apart from the large leaf tea that fills most of the province. It is a description of leaf size, not one cultivar and not a species, and you will also meet it joined with medium leaf as zhong xiao ye. A tree can be old and tall and still be small in the leaf. The name tells you about the plant, and nothing about the garden's age or how the tea was made.",
+    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

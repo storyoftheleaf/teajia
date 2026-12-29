@@ -5,92 +5,6 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "yellow:mengding-huoshan",
-    "pageId": "yellow",
-    "sectionKey": "mengding-huoshan",
-    "label": "Mengding Huangya and Huoshan Huangya",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow"
-    },
-    "terms": [
-      {
-        "original": "蒙顶黄芽",
-        "pinyin": "Mengding huangya",
-        "gloss": "yellow buds of Mengding"
-      },
-      {
-        "original": "霍山黄芽",
-        "pinyin": "Huoshan huangya",
-        "gloss": "yellow buds of Huoshan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two named bud teas",
-    "text": "Mengding Huangya is the yellow bud of Mengding mountain at Ya'an in Sichuan, worked in alternating rounds of smothering and pan firing, three of each in the traditional form. The result is a flat, tender yellow bud. Huoshan Huangya comes from Huoshan county in the Dabie mountains of western Anhui, a small shoot likened to a sparrow's tongue and often described as smelling of chestnut.",
-    "sourceIds": [
-      "mengding-bud-yellow-taste-2026",
-      "wiki-huoshan-zh",
-      "wiki-mengding-huangya-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two named bud teas",
-        "text": "Mengding Huangya is the yellow bud of Mengding mountain at Ya'an in Sichuan, worked in alternating rounds of smothering and pan firing, three of each in the traditional form. The result is a flat, tender yellow bud. Huoshan Huangya comes from Huoshan county in the Dabie mountains of western Anhui, a small shoot likened to a sparrow's tongue and often described as smelling of chestnut.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three rounds now cited to the study; shapes matched to the opened pages",
-        "evidenceIds": [
-          "EVIDENCE-2F6B790B6752DB611B3264F1",
-          "EVIDENCE-1C73843BD3360FE60F43AAA4",
-          "EVIDENCE-13F213F19B825ADF3A4C511F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yellow:smothering-why",
-    "pageId": "yellow",
-    "sectionKey": "smothering-why",
-    "label": "What the smothering does",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two laboratory trials, one cultivar each",
-    "text": "Fixing has already stopped the leaf's own enzymes, so what follows is mostly the slow work of warmth and water. A 2022 study of one tea, smothered for up to 13 hours, found that catechins and flavonol glycosides, the sources of much bitterness and grip, fell as the hours passed. The grassy green aroma and the brothy edge faded while sweetness and mellowness rose. Sweet taste and smell peaked at about 10 hours, after which an over oxidised smell crept in. A 2019 study of another tea found more soluble sugars, amino acids and theaflavins after longer smothering. Longer is not simply better: the maker has a window to hit.",
-    "sourceIds": [
-      "an-yellowing-time-2019",
-      "fan-yellowing-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two laboratory trials, one cultivar each",
-        "text": "Fixing has already stopped the leaf's own enzymes, so what follows is mostly the slow work of warmth and water. A 2022 study of one tea, smothered for up to 13 hours, found that catechins and flavonol glycosides, the sources of much bitterness and grip, fell as the hours passed. The grassy green aroma and the brothy edge faded while sweetness and mellowness rose. Sweet taste and smell peaked at about 10 hours, after which an over oxidised smell crept in. A 2019 study of another tea found more soluble sugars, amino acids and theaflavins after longer smothering. Longer is not simply better: the maker has a window to hit.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both studies opened; the 10 hour peak corrected to sweet taste and aroma",
-        "evidenceIds": [
-          "EVIDENCE-3A1CAB1E7C3B012FA5BB0740",
-          "EVIDENCE-A60759BD5F377F5AEA4EBE13",
-          "EVIDENCE-DF0A9F76598361DC05D8EF52"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "yi-bang-village-yunnan:forest-gardens",
     "pageId": "yi-bang-village-yunnan",
     "sectionKey": "forest-gardens",
@@ -793,47 +707,6 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "yingde-red:common-impressions",
-    "pageId": "yingde-red",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "name_any": [
-        "yingde",
-        "yinghong"
-      ],
-      "origin_includes": [
-        "guangdong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice a rich aroma that lasts, a deep, bright red liquor, and a full, sweet cup.",
-    "sourceIds": [
-      "xinhua-yingde-red-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "People often notice a rich aroma that lasts, a deep, bright red liquor, and a full, sweet cup.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
-        "evidenceIds": [
-          "EVIDENCE-B56DE9BF215AFF41FCFFFD13"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "yingde-red:definition",
     "pageId": "yingde-red",
     "sectionKey": "definition",
@@ -843,12 +716,12 @@ export const PART: readonly DraftClaim[] = [
     "listingEligible": true,
     "appliesWhen": {
       "type": "Red",
+      "origin_includes": [
+        "guangdong"
+      ],
       "name_any": [
         "yingde",
         "yinghong"
-      ],
-      "origin_includes": [
-        "guangdong"
       ]
     },
     "terms": [
@@ -865,9 +738,10 @@ export const PART: readonly DraftClaim[] = [
     ],
     "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute. It grows fast, and its buds are thick with down, which turns gold in the finished tea.",
+    "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute.\n\nIt grows fast, and its buds are thick with down, which turns gold in the finished tea. The cup is deep red, full and sweet.",
     "sourceIds": [
-      "paper-yinghong-jinhao"
+      "paper-yinghong-jinhao",
+      "xinhua-yingde-red-2023"
     ],
     "reviewState": "approved",
     "previousRevisions": [
@@ -875,12 +749,13 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute. It grows fast, and its buds are thick with down, which turns gold in the finished tea.",
+        "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute.\n\nIt grows fast, and its buds are thick with down, which turns gold in the finished tea. The cup is deep red, full and sweet.",
         "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
         "evidenceIds": [
           "EVIDENCE-227238831B444C1E2D10A00C",
-          "EVIDENCE-F764D82B08E39F22A406536D"
+          "EVIDENCE-F764D82B08E39F22A406536D",
+          "EVIDENCE-B56DE9BF215AFF41FCFFFD13"
         ]
       }
     ],
@@ -896,12 +771,12 @@ export const PART: readonly DraftClaim[] = [
     "listingEligible": false,
     "appliesWhen": {
       "type": "Red",
+      "origin_includes": [
+        "guangdong"
+      ],
       "name_any": [
         "yingde",
         "yinghong"
-      ],
-      "origin_includes": [
-        "guangdong"
       ]
     },
     "terms": [],
@@ -910,6 +785,7 @@ export const PART: readonly DraftClaim[] = [
     "text": "The seed came in 1956, and by 1959 there was red tea to send abroad. For thirty years most of it left the country as broken leaf, tea chopped small.\n\nLi Mingshan, a tea grower there now, was nine when he left Vietnam with his father in September 1978. More than ten thousand ethnic Chinese who had to leave Vietnam were settled on the Yingde tea farm around then. When Li finished school in 1987 he learned tea there, like his father. Four years later the state gave up its hold on buying and selling tea, and Yingde’s trade in broken leaf collapsed. No. 9 was growing in little more than the institute’s own plots. Around 2002 Li gave up and planted fruit.\n\nIn 2008 the city offered farmers No. 9 and free teaching. Many doubted it, because nobody had yet made it pay. Li rented four mu, about a quarter of a hectare, and the leaf sold as soon as it was picked. By 2023 every household in his village was growing tea.",
     "sourceIds": [
       "chinanews-li-mingshan-2023",
+      "nanfang-yinghong-2013",
       "paper-yinghong-jinhao"
     ],
     "reviewState": "approved",
@@ -920,14 +796,15 @@ export const PART: readonly DraftClaim[] = [
         "scope": "public Tea Wisdom page",
         "text": "The seed came in 1956, and by 1959 there was red tea to send abroad. For thirty years most of it left the country as broken leaf, tea chopped small.\n\nLi Mingshan, a tea grower there now, was nine when he left Vietnam with his father in September 1978. More than ten thousand ethnic Chinese who had to leave Vietnam were settled on the Yingde tea farm around then. When Li finished school in 1987 he learned tea there, like his father. Four years later the state gave up its hold on buying and selling tea, and Yingde’s trade in broken leaf collapsed. No. 9 was growing in little more than the institute’s own plots. Around 2002 Li gave up and planted fruit.\n\nIn 2008 the city offered farmers No. 9 and free teaching. Many doubted it, because nobody had yet made it pay. Li rented four mu, about a quarter of a hectare, and the leaf sold as soon as it was picked. By 2023 every household in his village was growing tea.",
         "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
         "evidenceIds": [
           "EVIDENCE-CC0299EE257F7113DD1416FA",
           "EVIDENCE-FFAE86262B524FAAFA7D1C75",
           "EVIDENCE-A264147BDEBA4C14CCB42BDA",
           "EVIDENCE-D9D39F58C81FE467E80000D7",
           "EVIDENCE-4CED26D2578DE0F761DAD426",
-          "EVIDENCE-8FA9C7E72D423DE0BB0F3E4F"
+          "EVIDENCE-8FA9C7E72D423DE0BB0F3E4F",
+          "EVIDENCE-6B57AEA32ED613C59CB88404"
         ]
       }
     ],
@@ -969,6 +846,115 @@ export const PART: readonly DraftClaim[] = [
         "text": "Yiwu large leaf is the local tea tree of Yiwu, in Mengla County, Xishuangbanna. Its Chinese name is Yiwu green bud tea. It belongs to the Assam variety, the large leaf tea of southern Yunnan, and it is a population raised from seed, so it is a family of trees and not one plant copied many times. Green bud describes the shoot. It does not mean green tea: most of the leaf becomes raw pu'er.",
         "approvedAt": "2026-12-24",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three Chinese accounts agree on name, home and seed-grown stock",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yiwu-da-ye-zhong:history",
+    "pageId": "yiwu-da-ye-zhong",
+    "sectionKey": "history",
+    "label": "Who planted it",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yiwu-da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "濮人",
+        "pinyin": "Pú rén",
+        "gloss": "the Pu people"
+      },
+      {
+        "original": "石屏",
+        "pinyin": "Shípíng",
+        "gloss": "Shiping"
+      }
+    ],
+    "rev": 1,
+    "scope": "Planting and development of Yiwu tea gardens",
+    "text": "The first tea gardens at Yiwu are credited to the Pu people, by tradition as early as the Tang, though that date rests on the telling and not on measured trees. In the Qing, settlers from Shiping developed the district, replanting old gardens and opening tea houses whose cakes are still collected. When the trade later failed, many gardens went back to forest, and the tea trees spread and grew on among the others.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Planting and development of Yiwu tea gardens",
+        "text": "The first tea gardens at Yiwu are credited to the Pu people, by tradition as early as the Tang, though that date rests on the telling and not on measured trees. In the Qing, settlers from Shiping developed the district, replanting old gardens and opening tea houses whose cakes are still collected. When the trade later failed, many gardens went back to forest, and the tea trees spread and grew on among the others.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Citation moved to the article that carries it; Tang date given as tradition",
+        "evidenceIds": [
+          "EVIDENCE-760BECB3A651AD1525CFCCA1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yiwu-da-ye-zhong:mixture",
+    "pageId": "yiwu-da-ye-zhong",
+    "sectionKey": "mixture",
+    "label": "Not one plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yiwu-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Variety mix in Yiwu gardens",
+    "text": "Yiwu's gardens are not uniform. Beside the old large leaf trees there are terraces planted with the same local stock, newer cultivars brought in from the 1980s on, and a very small share of small leaf trees. Yibang, a neighbouring mountain, is the one known for small leaf. So the word Yiwu on a wrapper names a place, and leaves open which plant was picked.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Variety mix in Yiwu gardens",
+        "text": "Yiwu's gardens are not uniform. Beside the old large leaf trees there are terraces planted with the same local stock, newer cultivars brought in from the 1980s on, and a very small share of small leaf trees. Yibang, a neighbouring mountain, is the one known for small leaf. So the word Yiwu on a wrapper names a place, and leaves open which plant was picked.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Citation corrected: these facts are in a different article of the same issue",
+        "evidenceIds": [
+          "EVIDENCE-8F4D5ACFC1B4627DEACA955B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yiwu-da-ye-zhong:notice",
+    "pageId": "yiwu-da-ye-zhong",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yiwu-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Commonly repeated impressions of Yiwu raw pu'er",
+    "text": "In raw pu'er made from Yiwu large leaf, people often notice a soft, smooth liquor, mild bitterness for a Yunnan large leaf tea, and a gentle sweetness that lasts long after the cup.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Commonly repeated impressions of Yiwu raw pu'er",
+        "text": "In raw pu'er made from Yiwu large leaf, people often notice a soft, smooth liquor, mild bitterness for a Yunnan large leaf tea, and a gentle sweetness that lasts long after the cup.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agrees with the live Yiwu page and three places in the note",
         "evidenceIds": []
       }
     ],

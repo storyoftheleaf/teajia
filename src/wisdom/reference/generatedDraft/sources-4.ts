@@ -149,6 +149,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
   },
   {
+    "sourceId": "nanfang-yinghong-2013",
+    "publisher": "Southern Daily, carried by China News Service",
+    "publisherRoleLabel": "News report",
+    "title": "The overseas Chinese of Yinghong town",
+    "author": "",
+    "publishedDate": "2013-04-17",
+    "url": "https://www.chinanews.com.cn/qxcz/2013/04-17/4738129.shtml"
+  },
+  {
     "sourceId": "netease-keemun-origins",
     "publisher": "NetEase",
     "publisherRoleLabel": "Tea writer",
@@ -251,9 +260,9 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "sourceId": "paper-bai-juyi-lushan",
     "publisher": "The Paper",
     "publisherRoleLabel": "History feature",
-    "title": "Bai Juyi’s letter from the thatched hut on Lushan",
+    "title": "Three dreams of you last night: Bai Juyi and Yuan Zhen",
     "author": "",
-    "publishedDate": "",
+    "publishedDate": "2021-01-05",
     "url": "https://www.thepaper.cn/newsDetail_forward_10595716"
   },
   {
@@ -296,7 +305,7 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "sourceId": "peoples-daily-enshi-2023",
     "publisher": "People’s Daily",
     "publisherRoleLabel": "News report",
-    "title": "Enshi and its tea",
+    "title": "One green leaf, and the livelihoods it carries",
     "author": "",
     "publishedDate": "2023-07-07",
     "url": "https://paper.people.com.cn/rmrb/html/2023-07/07/nw.D110000renmrb_20230707_1-13.htm"
@@ -305,7 +314,7 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "sourceId": "peoples-daily-lushan-2023",
     "publisher": "People’s Daily Overseas Edition",
     "publisherRoleLabel": "Travel feature",
-    "title": "Tea at the root of the clouds",
+    "title": "Asking after tea on Lushan",
     "author": "",
     "publishedDate": "2023-06-08",
     "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Cao QQ and others",
     "publishedDate": "2021",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8651997/"
-  },
-  {
-    "sourceId": "trichome-black-2024",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "An insight into trichomes-deficiency and trichomes-rich black teas by comparative metabolomics",
-    "author": "Long P and others",
-    "publishedDate": "2024",
-    "url": "https://europepmc.org/article/MED/38945627"
   }
 ];

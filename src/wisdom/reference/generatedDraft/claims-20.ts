@@ -794,11 +794,11 @@ export const PART: readonly DraftClaim[] = [
     "listingEligible": true,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "gunpowder"
-      ],
       "origin_includes": [
         "zhejiang"
+      ],
+      "name_any": [
+        "gunpowder"
       ]
     },
     "terms": [
@@ -827,7 +827,7 @@ export const PART: readonly DraftClaim[] = [
         "scope": "public Tea Wisdom page",
         "text": "Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.\n\nThe English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.",
         "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
         "evidenceIds": [
           "EVIDENCE-B128E86931AA0C95A90C6A36"
         ]
@@ -845,11 +845,11 @@ export const PART: readonly DraftClaim[] = [
     "listingEligible": false,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "gunpowder"
-      ],
       "origin_includes": [
         "zhejiang"
+      ],
+      "name_any": [
+        "gunpowder"
       ]
     },
     "terms": [],
@@ -865,7 +865,7 @@ export const PART: readonly DraftClaim[] = [
         "scope": "public Tea Wisdom page",
         "text": "Buyers abroad wanted green tea of every kind to look evenly green, so some workshops made it so. When the Scottish plant hunter Robert Fortune watched green tea being finished for export in the middle of the 1800s, the workmen’s hands were blue. The man in charge was grinding Prussian blue, a paint colour, with gypsum, the mineral in plaster, and the powder went into the leaf. The people there did not colour the tea they drank themselves.",
         "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
         "evidenceIds": []
       }
     ],
@@ -881,11 +881,11 @@ export const PART: readonly DraftClaim[] = [
     "listingEligible": false,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "gunpowder"
-      ],
       "origin_includes": [
         "zhejiang"
+      ],
+      "name_any": [
+        "gunpowder"
       ]
     },
     "terms": [],
@@ -903,7 +903,7 @@ export const PART: readonly DraftClaim[] = [
         "scope": "public Tea Wisdom page",
         "text": "Gunpowder found its lasting home in Morocco, with fresh mint and sugar. The usual story is that the Crimean War shut British merchants out of the Baltic in the 1850s, and they sold their tea in Moroccan ports instead. A historian of Moroccan tea, Graham Cornwell, went looking for the source of that story and found that nobody who tells it gives one. A British traveller in the 1840s, James Richardson, already found tea being drunk there all day long.",
         "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
         "evidenceIds": [
           "EVIDENCE-B811FA2722E82E4FEFC08B35",
           "EVIDENCE-327A716E8DB58FA0A5A9DB6D"

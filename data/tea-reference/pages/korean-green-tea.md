@@ -23,7 +23,7 @@ The name tells you when it was picked. Ujeon, before the rain, is the first, in 
 
 ## A tea a king did not know {#forgotten}
 
-In 828 an envoy came home from Tang China with tea seeds, and the king had them planted on Jirisan. [cite:wikipedia-korean-tea] Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it. [cite:wikipedia-korean-tea-ceremony]
+In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. [cite:wikipedia-korean-tea] Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it. [cite:wikipedia-korean-tea-ceremony]
 
 ## The man who begged for tea in a poem {#history}
 

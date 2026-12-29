@@ -909,32 +909,6 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
-    "claimId": "enshi-yulu:common-impressions",
-    "pageId": "enshi-yulu",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "enshi"
-      ],
-      "origin_includes": [
-        "hubei"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice how green it is: jade green when dry, clear green in the cup, and tender green in the leaf left behind.",
-    "sourceIds": [
-      "peoples-daily-enshi-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
     "claimId": "enshi-yulu:definition",
     "pageId": "enshi-yulu",
     "sectionKey": "definition",
@@ -944,11 +918,12 @@ export const PART: readonly PublicClaim[] = [
     "listingEligible": true,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "enshi"
-      ],
       "origin_includes": [
         "hubei"
+      ],
+      "name_includes": [
+        "enshi",
+        "yulu"
       ]
     },
     "terms": [
@@ -962,7 +937,8 @@ export const PART: readonly PublicClaim[] = [
     "scope": "public Tea Wisdom page",
     "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
     "sourceIds": [
-      "ihchina-enshi-yulu"
+      "ihchina-enshi-yulu",
+      "tea-society-enshi-yulu-2020"
     ],
     "reviewState": "approved"
   }

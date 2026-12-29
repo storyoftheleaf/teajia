@@ -348,7 +348,7 @@ export const PART: readonly PublicClaim[] = [
     "terms": [],
     "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "In 828 an envoy came home from Tang China with tea seeds, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
+    "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
     "sourceIds": [
       "wikipedia-korean-tea",
       "wikipedia-korean-tea-ceremony"

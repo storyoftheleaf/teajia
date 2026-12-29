@@ -43812,6 +43812,38 @@
       ]
     },
     {
+      "source_id": "nanfang-yinghong-2013",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Southern Daily, carried by China News Service",
+        "publisher_role_label": "News report",
+        "title": "The overseas Chinese of Yinghong town",
+        "url": "https://www.chinanews.com.cn/qxcz/2013/04-17/4738129.shtml",
+        "published_date": "2013-04-17"
+      },
+      "original_title": "The overseas Chinese of Yinghong town",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6B57AEA32ED613C59CB88404",
+          "locator": {
+            "heading": "Settled at Yinghong",
+            "section": "Settled at Yinghong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6b57aea32ed613c59cb88404aff15dfad3b49c0132c37b0c4a6261f5690c63e2",
+          "uses": [
+            {
+              "page_id": "yingde-red",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "source_id": "xinhua-yingde-red-2023",
       "source_language": "zh",
       "content_shape": "reference",
@@ -43837,7 +43869,7 @@
           "uses": [
             {
               "page_id": "yingde-red",
-              "section_key": "common-impressions"
+              "section_key": "definition"
             }
           ]
         }
@@ -43971,23 +44003,6 @@
               "section_key": "monks"
             }
           ]
-        },
-        {
-          "evidence_id": "EVIDENCE-C6389E0B91132F0D0BC0A249",
-          "locator": {
-            "heading": "The cup",
-            "section": "The cup",
-            "page": null,
-            "start": null,
-            "end": null
-          },
-          "excerpt_sha256": "c6389e0b91132f0d0bc0a249d8d6ae64cb9d26a5d4116152b1f158b4b3c6f240",
-          "uses": [
-            {
-              "page_id": "lushan-yunwu",
-              "section_key": "common-impressions"
-            }
-          ]
         }
       ]
     },
@@ -44047,11 +44062,11 @@
       "public": {
         "publisher": "People’s Daily Overseas Edition",
         "publisher_role_label": "Travel feature",
-        "title": "Tea at the root of the clouds",
+        "title": "Asking after tea on Lushan",
         "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm",
         "published_date": "2023-06-08"
       },
-      "original_title": "Tea at the root of the clouds",
+      "original_title": "庐山问茶",
       "evidence": [
         {
           "evidence_id": "EVIDENCE-20DE894BC872B0118324A7DE",
@@ -44079,10 +44094,11 @@
       "public": {
         "publisher": "The Paper",
         "publisher_role_label": "History feature",
-        "title": "Bai Juyi’s letter from the thatched hut on Lushan",
-        "url": "https://www.thepaper.cn/newsDetail_forward_10595716"
+        "title": "Three dreams of you last night: Bai Juyi and Yuan Zhen",
+        "url": "https://www.thepaper.cn/newsDetail_forward_10595716",
+        "published_date": "2021-01-05"
       },
-      "original_title": "Bai Juyi’s letter from the thatched hut on Lushan",
+      "original_title": "不知忆我因何事，昨夜三回梦见君 | 白居易与元稹",
       "evidence": [
         {
           "evidence_id": "EVIDENCE-4422BBD9694EF8993C243367",
@@ -44165,6 +44181,57 @@
       "original_title": "茶科普 | 都是玉露，恩施玉露与日本玉露有什么区别？",
       "evidence": [
         {
+          "evidence_id": "EVIDENCE-641CE00E555FA2940A747F37",
+          "locator": {
+            "heading": "Steamed since the Tang",
+            "section": "Steamed since the Tang",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "641ce00e555fa2940a747f3719da9d7779e18e87159cec4e55190e732ab4246f",
+          "uses": [
+            {
+              "page_id": "enshi-yulu",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1EB2E72F0465A5E22756CA45",
+          "locator": {
+            "heading": "The leaf",
+            "section": "The leaf",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1eb2e72f0465a5e22756ca45d9ec6211f949946b13ff2bc8a2eba425f6629976",
+          "uses": [
+            {
+              "page_id": "enshi-yulu",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E9921AADC658D42D6DD66BEA",
+          "locator": {
+            "heading": "Lan and his stove",
+            "section": "Lan and his stove",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e9921aadc658d42d6dd66beaa2860f264e1874a8acd02904908dc53be405bea7",
+          "uses": [
+            {
+              "page_id": "enshi-yulu",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
           "evidence_id": "EVIDENCE-ADEE7180FCAD2E8DCAD5739A",
           "locator": {
             "heading": "Yang Runzhi",
@@ -44207,11 +44274,11 @@
       "public": {
         "publisher": "People’s Daily",
         "publisher_role_label": "News report",
-        "title": "Enshi and its tea",
+        "title": "One green leaf, and the livelihoods it carries",
         "url": "https://paper.people.com.cn/rmrb/html/2023-07/07/nw.D110000renmrb_20230707_1-13.htm",
         "published_date": "2023-07-07"
       },
-      "original_title": "Enshi and its tea",
+      "original_title": "一片绿叶成就一个产业带富一方百姓（人民眼·农业品牌培育）",
       "evidence": [
         {
           "evidence_id": "EVIDENCE-C4B42865B2B19E015874DF52",
@@ -44244,23 +44311,6 @@
             {
               "page_id": "enshi-yulu",
               "section_key": "revival"
-            }
-          ]
-        },
-        {
-          "evidence_id": "EVIDENCE-8C11B50E57A5FDD3D2A60589",
-          "locator": {
-            "heading": "The look and cup",
-            "section": "The look and cup",
-            "page": null,
-            "start": null,
-            "end": null
-          },
-          "excerpt_sha256": "8c11b50e57a5fdd3d2a605897cacd6c7a48a224a59cafa0d60a2a28718de6022",
-          "uses": [
-            {
-              "page_id": "enshi-yulu",
-              "section_key": "common-impressions"
             }
           ]
         }
@@ -50652,6 +50702,23 @@
       "translated_date": "2026-12-29"
     },
     {
+      "evidence_id": "EVIDENCE-6B57AEA32ED613C59CB88404",
+      "source_id": "nanfang-yinghong-2013",
+      "locator": {
+        "heading": "Settled at Yinghong",
+        "section": "Settled at Yinghong",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "越南有一万多名华侨被迫回到国内，安置在英红华侨茶场",
+      "english": "More than ten thousand ethnic Chinese in Vietnam were forced to return to China and were settled on the Yinghong overseas Chinese tea farm.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
       "evidence_id": "EVIDENCE-4CED26D2578DE0F761DAD426",
       "source_id": "paper-yinghong-jinhao",
       "locator": {
@@ -50771,23 +50838,6 @@
       "translated_date": "2026-12-29"
     },
     {
-      "evidence_id": "EVIDENCE-C6389E0B91132F0D0BC0A249",
-      "source_id": "tea-society-lushan-2021",
-      "locator": {
-        "heading": "The cup",
-        "section": "The cup",
-        "page": null,
-        "start": null,
-        "end": null
-      },
-      "original": "内质香气鲜爽持久，汤色清澈明亮，滋味醇厚而甘",
-      "english": "A fresh, lasting aroma, a clear bright liquor and a full, sweet taste.",
-      "method": "direct translation",
-      "translator": "Teajia research",
-      "version": "1",
-      "translated_date": "2026-12-29"
-    },
-    {
       "evidence_id": "EVIDENCE-B44D384B2F8D7E44294B1903",
       "source_id": "paper-lushan-clouds-2024",
       "locator": {
@@ -50890,6 +50940,57 @@
       "translated_date": "2026-12-29"
     },
     {
+      "evidence_id": "EVIDENCE-641CE00E555FA2940A747F37",
+      "source_id": "tea-society-enshi-yulu-2020",
+      "locator": {
+        "heading": "Steamed since the Tang",
+        "section": "Steamed since the Tang",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "恩施玉露的蒸青工艺盛于唐代",
+      "english": "The steaming used for Enshi Yulu flourished in the Tang.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-1EB2E72F0465A5E22756CA45",
+      "source_id": "tea-society-enshi-yulu-2020",
+      "locator": {
+        "heading": "The leaf",
+        "section": "The leaf",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "匀齐挺直，形如松针，白毫显露，色泽苍翠润绿",
+      "english": "Even and straight, shaped like pine needles, with white down showing and a deep, glossy green.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E9921AADC658D42D6DD66BEA",
+      "source_id": "tea-society-enshi-yulu-2020",
+      "locator": {
+        "heading": "Lan and his stove",
+        "section": "Lan and his stove",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "恩施玉露于清朝乾隆年间，恩施芭蕉黄连溪有一蓝姓茶商，垒灶研制",
+      "english": "In the Qianlong reign of the Qing, a tea merchant named Lan at Huanglianxi, Bajiao, Enshi, built a stove and developed it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
       "evidence_id": "EVIDENCE-ADEE7180FCAD2E8DCAD5739A",
       "source_id": "tea-society-enshi-yulu-2020",
       "locator": {
@@ -50952,23 +51053,6 @@
       },
       "original": "兰远斌等20多名蓝耀尚的后人共同出资成立了恩施蓝耀尚茶业有限公司",
       "english": "Lan Yuanbin and more than twenty other descendants of Lan Yaoshang put in money together and set up a tea company in his name.",
-      "method": "direct translation",
-      "translator": "Teajia research",
-      "version": "1",
-      "translated_date": "2026-12-29"
-    },
-    {
-      "evidence_id": "EVIDENCE-8C11B50E57A5FDD3D2A60589",
-      "source_id": "peoples-daily-enshi-2023",
-      "locator": {
-        "heading": "The look and cup",
-        "section": "The look and cup",
-        "page": null,
-        "start": null,
-        "end": null
-      },
-      "original": "具有干茶翠绿、茶汤清绿、叶底嫩绿等品质特点",
-      "english": "Jade green when dry, clear green in the cup, tender green in the spent leaf.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

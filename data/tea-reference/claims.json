@@ -58438,12 +58438,12 @@
       "listing_eligible": true,
       "applies_when": {
         "type": "Red",
+        "origin_includes": [
+          "guangdong"
+        ],
         "name_any": [
           "yingde",
           "yinghong"
-        ],
-        "origin_includes": [
-          "guangdong"
         ]
       },
       "attribution": null,
@@ -58466,12 +58466,13 @@
           "rev": 1,
           "origin": "approved",
           "scope": "public Tea Wisdom page",
-          "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute. It grows fast, and its buds are thick with down, which turns gold in the finished tea.",
+          "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute.\n\nIt grows fast, and its buds are thick with down, which turns gold in the finished tea. The cup is deep red, full and sweet.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-227238831B444C1E2D10A00C",
-            "EVIDENCE-F764D82B08E39F22A406536D"
+            "EVIDENCE-F764D82B08E39F22A406536D",
+            "EVIDENCE-B56DE9BF215AFF41FCFFFD13"
           ]
         }
       ],
@@ -58484,12 +58485,12 @@
       "listing_eligible": false,
       "applies_when": {
         "type": "Red",
+        "origin_includes": [
+          "guangdong"
+        ],
         "name_any": [
           "yingde",
           "yinghong"
-        ],
-        "origin_includes": [
-          "guangdong"
         ]
       },
       "attribution": null,
@@ -58503,48 +58504,15 @@
           "scope": "public Tea Wisdom page",
           "text": "The seed came in 1956, and by 1959 there was red tea to send abroad. For thirty years most of it left the country as broken leaf, tea chopped small.\n\nLi Mingshan, a tea grower there now, was nine when he left Vietnam with his father in September 1978. More than ten thousand ethnic Chinese who had to leave Vietnam were settled on the Yingde tea farm around then. When Li finished school in 1987 he learned tea there, like his father. Four years later the state gave up its hold on buying and selling tea, and Yingde’s trade in broken leaf collapsed. No. 9 was growing in little more than the institute’s own plots. Around 2002 Li gave up and planted fruit.\n\nIn 2008 the city offered farmers No. 9 and free teaching. Many doubted it, because nobody had yet made it pay. Li rented four mu, about a quarter of a hectare, and the leaf sold as soon as it was picked. By 2023 every household in his village was growing tea.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-CC0299EE257F7113DD1416FA",
             "EVIDENCE-FFAE86262B524FAAFA7D1C75",
             "EVIDENCE-A264147BDEBA4C14CCB42BDA",
             "EVIDENCE-D9D39F58C81FE467E80000D7",
             "EVIDENCE-4CED26D2578DE0F761DAD426",
-            "EVIDENCE-8FA9C7E72D423DE0BB0F3E4F"
-          ]
-        }
-      ],
-      "withdrawn": null
-    },
-    {
-      "claim_id": "yingde-red:common-impressions",
-      "basis": "sourced",
-      "axis": "sensory_observation",
-      "listing_eligible": false,
-      "applies_when": {
-        "type": "Red",
-        "name_any": [
-          "yingde",
-          "yinghong"
-        ],
-        "origin_includes": [
-          "guangdong"
-        ]
-      },
-      "attribution": null,
-      "terms": [],
-      "status": "approved",
-      "current_rev": 1,
-      "revisions": [
-        {
-          "rev": 1,
-          "origin": "approved",
-          "scope": "public Tea Wisdom page",
-          "text": "People often notice a rich aroma that lasts, a deep, bright red liquor, and a full, sweet cup.",
-          "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
-          "evidence_ids": [
-            "EVIDENCE-B56DE9BF215AFF41FCFFFD13"
+            "EVIDENCE-8FA9C7E72D423DE0BB0F3E4F",
+            "EVIDENCE-6B57AEA32ED613C59CB88404"
           ]
         }
       ],
@@ -58557,11 +58525,11 @@
       "listing_eligible": true,
       "applies_when": {
         "type": "Green",
-        "name_any": [
-          "gunpowder"
-        ],
         "origin_includes": [
           "zhejiang"
+        ],
+        "name_any": [
+          "gunpowder"
         ]
       },
       "attribution": null,
@@ -58586,7 +58554,7 @@
           "scope": "public Tea Wisdom page",
           "text": "Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.\n\nThe English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-B128E86931AA0C95A90C6A36"
           ]
@@ -58601,11 +58569,11 @@
       "listing_eligible": false,
       "applies_when": {
         "type": "Green",
-        "name_any": [
-          "gunpowder"
-        ],
         "origin_includes": [
           "zhejiang"
+        ],
+        "name_any": [
+          "gunpowder"
         ]
       },
       "attribution": null,
@@ -58619,7 +58587,7 @@
           "scope": "public Tea Wisdom page",
           "text": "Buyers abroad wanted green tea of every kind to look evenly green, so some workshops made it so. When the Scottish plant hunter Robert Fortune watched green tea being finished for export in the middle of the 1800s, the workmen’s hands were blue. The man in charge was grinding Prussian blue, a paint colour, with gypsum, the mineral in plaster, and the powder went into the leaf. The people there did not colour the tea they drank themselves.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": []
         }
       ],
@@ -58632,11 +58600,11 @@
       "listing_eligible": false,
       "applies_when": {
         "type": "Green",
-        "name_any": [
-          "gunpowder"
-        ],
         "origin_includes": [
           "zhejiang"
+        ],
+        "name_any": [
+          "gunpowder"
         ]
       },
       "attribution": null,
@@ -58650,7 +58618,7 @@
           "scope": "public Tea Wisdom page",
           "text": "Gunpowder found its lasting home in Morocco, with fresh mint and sugar. The usual story is that the Crimean War shut British merchants out of the Baltic in the 1850s, and they sold their tea in Moroccan ports instead. A historian of Moroccan tea, Graham Cornwell, went looking for the source of that story and found that nobody who tells it gives one. A British traveller in the 1840s, James Richardson, already found tea being drunk there all day long.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-B811FA2722E82E4FEFC08B35",
             "EVIDENCE-327A716E8DB58FA0A5A9DB6D"
@@ -58666,11 +58634,11 @@
       "listing_eligible": true,
       "applies_when": {
         "type": "Green",
-        "name_any": [
-          "lushan"
-        ],
         "origin_includes": [
           "jiangxi"
+        ],
+        "name_any": [
+          "lushan"
         ]
       },
       "attribution": null,
@@ -58690,7 +58658,7 @@
           "scope": "public Tea Wisdom page",
           "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-0568D8D2B223911B2AEBA55C",
             "EVIDENCE-B44D384B2F8D7E44294B1903",
@@ -58707,11 +58675,11 @@
       "listing_eligible": false,
       "applies_when": {
         "type": "Green",
-        "name_any": [
-          "lushan"
-        ],
         "origin_includes": [
           "jiangxi"
+        ],
+        "name_any": [
+          "lushan"
         ]
       },
       "attribution": null,
@@ -58734,9 +58702,9 @@
           "rev": 1,
           "origin": "approved",
           "scope": "public Tea Wisdom page",
-          "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that the monk Huiyuan, who founded Donglin temple at the foot of the mountain in the 380s, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
+          "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-3F618277963D2E4C0B90479B",
             "EVIDENCE-20DE894BC872B0118324A7DE"
@@ -58752,11 +58720,11 @@
       "listing_eligible": false,
       "applies_when": {
         "type": "Green",
-        "name_any": [
-          "lushan"
-        ],
         "origin_includes": [
           "jiangxi"
+        ],
+        "name_any": [
+          "lushan"
         ]
       },
       "attribution": null,
@@ -58774,44 +58742,11 @@
           "rev": 1,
           "origin": "approved",
           "scope": "public Tea Wisdom page",
-          "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it. One night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+          "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-4422BBD9694EF8993C243367"
-          ]
-        }
-      ],
-      "withdrawn": null
-    },
-    {
-      "claim_id": "lushan-yunwu:common-impressions",
-      "basis": "sourced",
-      "axis": "sensory_observation",
-      "listing_eligible": false,
-      "applies_when": {
-        "type": "Green",
-        "name_any": [
-          "lushan"
-        ],
-        "origin_includes": [
-          "jiangxi"
-        ]
-      },
-      "attribution": null,
-      "terms": [],
-      "status": "approved",
-      "current_rev": 1,
-      "revisions": [
-        {
-          "rev": 1,
-          "origin": "approved",
-          "scope": "public Tea Wisdom page",
-          "text": "People often notice a fresh aroma that lasts, a clear, bright liquor, and a full cup with a sweet finish.",
-          "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
-          "evidence_ids": [
-            "EVIDENCE-C6389E0B91132F0D0BC0A249"
           ]
         }
       ],
@@ -58824,11 +58759,12 @@
       "listing_eligible": true,
       "applies_when": {
         "type": "Green",
-        "name_any": [
-          "enshi"
-        ],
         "origin_includes": [
           "hubei"
+        ],
+        "name_includes": [
+          "enshi",
+          "yulu"
         ]
       },
       "attribution": null,
@@ -58848,9 +58784,11 @@
           "scope": "public Tea Wisdom page",
           "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
-            "EVIDENCE-8FFDCDC33CCC66F587C1D1B1"
+            "EVIDENCE-8FFDCDC33CCC66F587C1D1B1",
+            "EVIDENCE-641CE00E555FA2940A747F37",
+            "EVIDENCE-1EB2E72F0465A5E22756CA45"
           ]
         }
       ],
@@ -58863,11 +58801,12 @@
       "listing_eligible": false,
       "applies_when": {
         "type": "Green",
-        "name_any": [
-          "enshi"
-        ],
         "origin_includes": [
           "hubei"
+        ],
+        "name_includes": [
+          "enshi",
+          "yulu"
         ]
       },
       "attribution": null,
@@ -58892,9 +58831,10 @@
           "scope": "public Tea Wisdom page",
           "text": "In the Qing, China’s last dynasty, a tea merchant named Lan, in the village of Huanglianxi, built his own stove and made a tea he called yu lü, jade green. One account puts him in 1680, another some decades later.\n\nIn 1939, with the war on and the provincial government moved up into these mountains, Yang Runzhi, who ran a tea factory at Qingyangba, reworked it. The new tea was greener and fresher, with down as white as jade, and he changed one word of the name. Yu lü became yu lu, jade dew.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-482AB13397253A4A6A00205B",
+            "EVIDENCE-E9921AADC658D42D6DD66BEA",
             "EVIDENCE-ADEE7180FCAD2E8DCAD5739A"
           ]
         }
@@ -58908,11 +58848,12 @@
       "listing_eligible": false,
       "applies_when": {
         "type": "Green",
-        "name_any": [
-          "enshi"
-        ],
         "origin_includes": [
           "hubei"
+        ],
+        "name_includes": [
+          "enshi",
+          "yulu"
         ]
       },
       "attribution": null,
@@ -58930,46 +58871,13 @@
           "rev": 1,
           "origin": "approved",
           "scope": "public Tea Wisdom page",
-          "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over elsewhere since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
+          "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-00FD03B4666293C98F59571D",
             "EVIDENCE-C4B42865B2B19E015874DF52",
             "EVIDENCE-3910799EA00B6142319FD16D"
-          ]
-        }
-      ],
-      "withdrawn": null
-    },
-    {
-      "claim_id": "enshi-yulu:common-impressions",
-      "basis": "sourced",
-      "axis": "sensory_observation",
-      "listing_eligible": false,
-      "applies_when": {
-        "type": "Green",
-        "name_any": [
-          "enshi"
-        ],
-        "origin_includes": [
-          "hubei"
-        ]
-      },
-      "attribution": null,
-      "terms": [],
-      "status": "approved",
-      "current_rev": 1,
-      "revisions": [
-        {
-          "rev": 1,
-          "origin": "approved",
-          "scope": "public Tea Wisdom page",
-          "text": "People often notice how green it is: jade green when dry, clear green in the cup, and tender green in the leaf left behind.",
-          "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
-          "evidence_ids": [
-            "EVIDENCE-8C11B50E57A5FDD3D2A60589"
           ]
         }
       ],
@@ -59006,7 +58914,7 @@
           "scope": "public Tea Wisdom page",
           "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-32AD3FB6F4E8A307B1193F30"
           ]
@@ -59043,9 +58951,9 @@
           "rev": 1,
           "origin": "approved",
           "scope": "public Tea Wisdom page",
-          "text": "In 828 an envoy came home from Tang China with tea seeds, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
+          "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-C642C951512A599EBAFB49F9",
             "EVIDENCE-D93C9206CC91767B6310F0AB"
@@ -59085,7 +58993,7 @@
           "scope": "public Tea Wisdom page",
           "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
           "approved_at": "2026-12-29",
-          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+          "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
           "evidence_ids": [
             "EVIDENCE-2346A02F7718E502EC4A9AFA",
             "EVIDENCE-F79DDA9ADA2A249A9A50D822"

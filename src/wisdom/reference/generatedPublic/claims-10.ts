@@ -12,11 +12,12 @@ export const PART: readonly PublicClaim[] = [
     "listingEligible": false,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "enshi"
-      ],
       "origin_includes": [
         "hubei"
+      ],
+      "name_includes": [
+        "enshi",
+        "yulu"
       ]
     },
     "terms": [
@@ -50,11 +51,12 @@ export const PART: readonly PublicClaim[] = [
     "listingEligible": false,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "enshi"
-      ],
       "origin_includes": [
         "hubei"
+      ],
+      "name_includes": [
+        "enshi",
+        "yulu"
       ]
     },
     "terms": [
@@ -66,7 +68,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over elsewhere since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
+    "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
     "sourceIds": [
       "peoples-daily-enshi-2023",
       "tea-society-enshi-yulu-2020"

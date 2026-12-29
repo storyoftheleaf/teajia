@@ -872,11 +872,11 @@ export const PART: readonly DraftClaim[] = [
     "listingEligible": false,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "lushan"
-      ],
       "origin_includes": [
         "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
       ]
     },
     "terms": [
@@ -888,7 +888,7 @@ export const PART: readonly DraftClaim[] = [
     ],
     "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it. One night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+    "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
     "sourceIds": [
       "paper-bai-juyi-lushan"
     ],
@@ -898,9 +898,9 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it. One night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+        "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
         "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
         "evidenceIds": [
           "EVIDENCE-4422BBD9694EF8993C243367"
         ]
@@ -909,27 +909,34 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "lushan-yunwu:common-impressions",
+    "claimId": "lushan-yunwu:definition",
     "pageId": "lushan-yunwu",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
+    "sectionKey": "definition",
+    "label": "What Lushan cloud tea is",
+    "axis": "type",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "lushan"
-      ],
       "origin_includes": [
         "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "庐山云雾",
+        "pinyin": "lúshān yúnwù",
+        "gloss": "Lushan cloud and mist"
+      }
+    ],
     "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "People often notice a fresh aroma that lasts, a clear, bright liquor, and a full cup with a sweet finish.",
+    "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
     "sourceIds": [
+      "paper-lushan-clouds-2024",
       "tea-society-lushan-2021"
     ],
     "reviewState": "approved",
@@ -938,11 +945,13 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "People often notice a fresh aroma that lasts, a clear, bright liquor, and a full cup with a sweet finish.",
+        "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
         "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site)",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
         "evidenceIds": [
-          "EVIDENCE-C6389E0B91132F0D0BC0A249"
+          "EVIDENCE-0568D8D2B223911B2AEBA55C",
+          "EVIDENCE-B44D384B2F8D7E44294B1903",
+          "EVIDENCE-AA116FF7FA43052597F1A0F4"
         ]
       }
     ],

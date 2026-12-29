@@ -16,7 +16,7 @@ source_ids:
 
 ## What gunpowder tea is {#definition}
 
-Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on. [cite:wikipedia-gunpowder-tea]
+Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. [cite:wikipedia-gunpowder-tea] The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.
 
 The English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.
 

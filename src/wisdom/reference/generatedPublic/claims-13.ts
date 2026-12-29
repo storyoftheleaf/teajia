@@ -871,11 +871,11 @@ export const PART: readonly PublicClaim[] = [
     "listingEligible": true,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "gunpowder"
-      ],
       "origin_includes": [
         "zhejiang"
+      ],
+      "name_any": [
+        "gunpowder"
       ]
     },
     "terms": [
@@ -908,11 +908,11 @@ export const PART: readonly PublicClaim[] = [
     "listingEligible": false,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "gunpowder"
-      ],
       "origin_includes": [
         "zhejiang"
+      ],
+      "name_any": [
+        "gunpowder"
       ]
     },
     "terms": [],
@@ -932,11 +932,11 @@ export const PART: readonly PublicClaim[] = [
     "listingEligible": false,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "gunpowder"
-      ],
       "origin_includes": [
         "zhejiang"
+      ],
+      "name_any": [
+        "gunpowder"
       ]
     },
     "terms": [],

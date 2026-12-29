@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "xu-anji-acetylome-2017",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Proteome and acetyl-proteome profiling of Camellia sinensis Anji Baicha during periodic albinism",
+    "author": "Xu Yanxia and others",
+    "publishedDate": "2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5732353/"
+  },
+  {
     "sourceId": "xu-keemun-processing-2023",
     "publisher": "Food Chemistry: X",
     "publisherRoleLabel": "Original research",

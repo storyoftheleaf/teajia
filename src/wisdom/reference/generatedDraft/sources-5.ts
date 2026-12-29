@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "trichome-black-2024",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "An insight into trichomes-deficiency and trichomes-rich black teas by comparative metabolomics",
+    "author": "Long P and others",
+    "publishedDate": "2024",
+    "url": "https://europepmc.org/article/MED/38945627"
+  },
+  {
     "sourceId": "trichome-white-2024",
     "publisher": "Food Research International",
     "publisherRoleLabel": "Original research",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Huoshan_Huangya_tea"
-  },
-  {
-    "sourceId": "wikipedia-ionone-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Ionone",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Ionone"
   }
 ];

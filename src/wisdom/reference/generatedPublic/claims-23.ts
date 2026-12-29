@@ -778,11 +778,11 @@ export const PART: readonly PublicClaim[] = [
     "listingEligible": false,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "lushan"
-      ],
       "origin_includes": [
         "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
       ]
     },
     "terms": [
@@ -794,35 +794,9 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it. One night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+    "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
     "sourceIds": [
       "paper-bai-juyi-lushan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lushan-yunwu:common-impressions",
-    "pageId": "lushan-yunwu",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "lushan"
-      ],
-      "origin_includes": [
-        "jiangxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice a fresh aroma that lasts, a clear, bright liquor, and a full cup with a sweet finish.",
-    "sourceIds": [
-      "tea-society-lushan-2021"
     ],
     "reviewState": "approved"
   },
@@ -836,11 +810,11 @@ export const PART: readonly PublicClaim[] = [
     "listingEligible": true,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "lushan"
-      ],
       "origin_includes": [
         "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
       ]
     },
     "terms": [
@@ -869,11 +843,11 @@ export const PART: readonly PublicClaim[] = [
     "listingEligible": false,
     "appliesWhen": {
       "type": "Green",
-      "name_any": [
-        "lushan"
-      ],
       "origin_includes": [
         "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
       ]
     },
     "terms": [
@@ -890,7 +864,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that the monk Huiyuan, who founded Donglin temple at the foot of the mountain in the 380s, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
+    "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
     "sourceIds": [
       "peoples-daily-lushan-2023",
       "tea-society-lushan-2021"
@@ -951,6 +925,42 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2017-03-p35",
       "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luxi:river-history",
+    "pageId": "luxi",
+    "sectionKey": "river-history",
+    "label": "A port on the way south",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "孙义顺",
+        "pinyin": "Sun Yi Shun",
+        "gloss": "an old An Cha firm"
+      },
+      {
+        "original": "向阳春",
+        "pinyin": "Xiang Yang Chun",
+        "gloss": "an old An Cha firm"
+      }
+    ],
+    "rev": 1,
+    "scope": "Luxi as a river trading place, Ming and Qing onward",
+    "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15"
     ],
     "reviewState": "approved"
   }
