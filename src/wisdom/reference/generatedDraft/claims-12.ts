@@ -5,6 +5,88 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "dancong:aged-why",
+    "pageId": "dancong",
+    "sectionKey": "aged-why",
+    "label": "What the years change in the leaf",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What the years change in oolong leaf: the 2021 storage study.",
+    "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
+    "sourceIds": [
+      "oolong-storage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the years change in oolong leaf: the 2021 storage study.",
+        "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Molecules 2021 (Hong et al., PMC8658923) abstract: with storage time nongalloylated catechins, tannins, flavonols, amino acids declined; fatty and organic acids rose; galloylated catechins and caffeine stable.",
+        "evidenceIds": [
+          "EVIDENCE-8DF569B6E0A9823E2510894D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dancong:ageing",
+    "pageId": "dancong",
+    "sectionKey": "ageing",
+    "label": "Keeping Dancong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Phoenix Dancong style kit",
+    "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Phoenix Dancong style kit",
+        "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "dancong:aromas",
     "pageId": "dancong",
     "sectionKey": "aromas",
@@ -871,91 +953,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-15",
         "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft; 'line' made 'strain', aroma type said as scent; Jilong Kan as a Zhi Lan Xiang strain per the Chaozhou standard T/CZTTBZ 002-2021.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "daping-anxi:mao-xie-home",
-    "pageId": "daping-anxi",
-    "sectionKey": "mao-xie-home",
-    "label": "Home of Mao Xie",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "daping township"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "hairy crab"
-      },
-      {
-        "original": "福美",
-        "pinyin": "Fumei",
-        "gloss": "village"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Maoxie cultivar and its home.",
-    "text": "Daping's name in tea is Mao Xie, hairy crab, which comes from Fumei. It is counted among the four main teas of Anxi, it can be made into oolong, green or red tea, and under the Republic it was also written Mao Wai. In 1985 it was among six Anxi plants on China's first list of national varieties.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wiki-maoxie-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Maoxie cultivar and its home.",
-        "text": "Daping's name in tea is Mao Xie, hairy crab, which comes from Fumei. It is counted among the four main teas of Anxi, it can be made into oolong, green or red tea, and under the Republic it was also written Mao Wai. In 1985 it was among six Anxi plants on China's first list of national varieties.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tea article and magazine page opened; agrees with the live Mao Xie page",
-        "evidenceIds": [
-          "EVIDENCE-420CB377797DE25DA9DCFC2E",
-          "EVIDENCE-D9CED9F2DFACF7D67F15ED63"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "daping-anxi:where-it-is",
-    "pageId": "daping-anxi",
-    "sectionKey": "where-it-is",
-    "label": "A township of Anxi",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "daping township"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Administrative make-up.",
-    "text": "Daping is a township of Anxi county in southern Fujian, made up of seven villages, Daping, Pingzhou, Fumei, Shuangmei, Qianyang, Xianglun and Maoshan. It is one of the Anxi places whose name is tied to a bush other than Tie Guan Yin.",
-    "sourceIds": [
-      "wiki-daping-anxi-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Administrative make-up.",
-        "text": "Daping is a township of Anxi county in southern Fujian, made up of seven villages, Daping, Pingzhou, Fumei, Shuangmei, Qianyang, Xianglun and Maoshan. It is one of the Anxi places whose name is tied to a bush other than Tie Guan Yin.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Village list read in the township article",
-        "evidenceIds": [
-          "EVIDENCE-078E45D442C38DE5D810CD0E"
-        ]
       }
     ],
     "pageVisibility": "public"

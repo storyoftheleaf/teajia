@@ -883,6 +883,7 @@ export const PART: readonly DraftReferencePage[] = [
       "black-tea-assamica-processing-metabolomics-2024",
       "global-tea-hut-2017-02-p3",
       "global-tea-hut-2017-08-p21",
+      "paper-dian-hong-war-2020",
       "zhwiki-dianhong"
     ],
     "sections": [
@@ -892,21 +893,16 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
-        "key": "definition-tcm",
-        "label": "Yang to pu'er's yin",
-        "sourceIds": [
-          "global-tea-hut-2017-02-p3"
-        ]
-      },
-      {
         "key": "large-leaf",
         "label": "Why the large leaf matters",
         "sourceIds": []
       },
       {
         "key": "history",
-        "label": "How Dian Hong began",
-        "sourceIds": []
+        "label": "The tea that was meant to buy guns",
+        "sourceIds": [
+          "paper-dian-hong-war-2020"
+        ]
       },
       {
         "key": "history-history",
@@ -914,6 +910,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2017-08-p21",
           "zhwiki-dianhong"
+        ]
+      },
+      {
+        "key": "definition-tcm",
+        "label": "Yang to pu'er's yin",
+        "sourceIds": [
+          "global-tea-hut-2017-02-p3"
         ]
       },
       {

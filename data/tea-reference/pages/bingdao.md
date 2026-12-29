@@ -7,6 +7,9 @@ native_name: 冰岛
 parent: lincang
 leaf: sheng
 visibility: public
+source_ids:
+  - china-newsweek-bingdao-2021
+  - jiemian-lincang-tea
 ---
 
 ## Where Bingdao is {#where-it-is}
@@ -17,14 +20,6 @@ Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yun
 
 Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.
 
-## The five villages {#five-villages}
-
-Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.
-
-## Five villages in one line {#five-villages-line}
-
-The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.
-
 ## The tea Bingdao is known for {#known-for}
 
 Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.
@@ -33,13 +28,27 @@ Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its 
 
 Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.
 
-## Old trees and the seed garden {#old-trees}
+## The chief’s private garden {#old-trees}
 
-Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.
+The old trees here are Mengku large leaf, tall, with a very large, long, oval leaf. The usual account is that in 1485 the Dai chief of Mengmeng sent people to find good tea seed. They came back, by one telling from the Yiwu mountains, with more than two hundred seeds, and more than a hundred and fifty grew. For the next few hundred years the garden was kept for the chief. [cite:china-newsweek-bingdao-2021]
+
+Seed from it was carried across Mengku and to other parts of Lincang, and much of the tea there is said to descend from it. When people counted in 1980, more than thirty of the first trees were still alive. [cite:jiemian-lincang-tea] Where the seed came from is argued over, and so is whether tea already grew there. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.
 
 ## Old trees in one line {#old-trees-line}
 
 Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.
+
+## The village that was told to move {#village-move}
+
+As the price rose, houses crowded in among the trees. In 2020 the county decided to move the whole old village out, to protect the trees, it said. Some villagers doubted that was the reason. A reporter who went there in 2021 found diggers at work among houses waiting to come down, and sixteen of the sixty-three families had refused to sign. [cite:china-newsweek-bingdao-2021]
+
+## The five villages {#five-villages}
+
+Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.
+
+## Five villages in one line {#five-villages-line}
+
+The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.
 
 ## Why Bingdao costs so much {#why-prized}
 

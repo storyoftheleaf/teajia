@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2021-12-p20",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Sequel to the Tea Sutra",
+    "author": "Lu Tingcan",
+    "publishedDate": "2021-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2022-06-p11",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Brief History of Phoenix Mountain, by Huang Bai Zi, Global Tea Hut, June 2022",
+    "author": "",
+    "publishedDate": "2022-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2022-06-p18",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Climate of Phoenix Mountain",
+    "author": "Huang Bai Zi",
+    "publishedDate": "2022-06",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2022-06-p2",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -363,6 +390,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Lele Jiang et al.",
     "publishedDate": "2024",
     "url": "https://www.mdpi.com/2223-7747/13/1/100"
+  },
+  {
+    "sourceId": "jiemian-lincang-tea",
+    "publisher": "Jiemian",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The tea country of Lincang",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.jiemian.com/article/1880121.html"
   },
   {
     "sourceId": "jingdong-market-plants-2025",
@@ -867,41 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Yuanyuan Meng and colleagues",
     "publishedDate": "2021-07",
     "url": "https://doaj.org/article/40e91919b41141eabc7725c220272d9a"
-  },
-  {
-    "sourceId": "mengding-bud-yellow-aroma-2026",
-    "publisher": "npj Science of Food",
-    "publisherRoleLabel": "Original research",
-    "title": "Key sweet-aroma compounds and formation mechanisms in Mengding bud yellow tea",
-    "author": "Xu Jingyi and others",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966439/"
-  },
-  {
-    "sourceId": "mengding-bud-yellow-taste-2026",
-    "publisher": "npj Science of Food",
-    "publisherRoleLabel": "Original research",
-    "title": "Comprehensive multi-omics analysis of Mengding bud yellow tea: insights into taste formation",
-    "author": "Xu Jingyi and others",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13619563/"
-  },
-  {
-    "sourceId": "mengding-green-aroma-2025",
-    "publisher": "Europe PMC (AGRICOLA record)",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of key aroma-active compounds in MengDing green teas by sensory directed flavor analysis",
-    "author": "Zhang J, Zhang M, Qiu G, Zhao C, Tian H",
-    "publishedDate": "2025",
-    "url": "https://europepmc.org/article/AGR/IND609239646"
-  },
-  {
-    "sourceId": "menghai-factory-zhwiki",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Menghai Tea Factory",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://zh.wikipedia.org/wiki/%E5%8B%90%E6%B5%B7%E8%8C%B6%E5%8E%82"
   }
 ];

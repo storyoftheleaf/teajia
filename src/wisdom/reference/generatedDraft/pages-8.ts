@@ -5,6 +5,35 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "kirari-31",
+    "slug": "kirari-31",
+    "kind": "cultivar",
+    "label": "Kirari 31",
+    "visibility": "public",
+    "nativeName": "きらり31",
+    "growsIn": "miyazaki-prefecture",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Kirari 31 is",
+        "sourceIds": []
+      },
+      {
+        "key": "family",
+        "label": "Three generations of southern breeding",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
     "id": "komakage",
     "slug": "komakage",
     "kind": "cultivar",
@@ -306,6 +335,8 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "red-dark",
     "sourceIds": [
       "global-tea-hut-2017-06-p33",
+      "paper-tongmu-park-2019",
+      "sanlian-tongmu-red-2014",
       "souchong-smoking-stages-2024"
     ],
     "sections": [
@@ -313,6 +344,20 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "definition",
         "label": "What Lapsang Souchong is",
         "sourceIds": []
+      },
+      {
+        "key": "leaf",
+        "label": "Tea trees that grow half wild",
+        "sourceIds": [
+          "paper-tongmu-park-2019"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The night an army slept on the tea",
+        "sourceIds": [
+          "sanlian-tongmu-red-2014"
+        ]
       },
       {
         "key": "smoke",
@@ -334,13 +379,15 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
-        "key": "making",
-        "label": "How Lapsang is made",
-        "sourceIds": []
+        "key": "pine",
+        "label": "The pine is harder to come by",
+        "sourceIds": [
+          "paper-tongmu-park-2019"
+        ]
       },
       {
-        "key": "history",
-        "label": "How Lapsang began",
+        "key": "making",
+        "label": "How Lapsang is made",
         "sourceIds": []
       },
       {

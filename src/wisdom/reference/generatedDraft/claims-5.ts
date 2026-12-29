@@ -510,9 +510,9 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "banzhang:history",
     "pageId": "banzhang",
     "sectionKey": "history",
-    "label": "A price that rose fast",
+    "label": "From 8 yuan to 12,000",
     "axis": "maker_history",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
@@ -520,10 +520,13 @@ export const PART: readonly DraftClaim[] = [
       ]
     },
     "terms": [],
-    "rev": 1,
-    "scope": "banzhang",
-    "text": "Prices for fresh leaf and finished tea rose steeply from the early 2000s, and the village became one of the best known names in pu’er.",
-    "sourceIds": [],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Not long ago the tea was worth very little. The villagers raised cattle and grew corn. When some families left around 1980 to start another village, they gave up their old tea trees, because the walk was too long and the leaf was not worth it. In 2000 a kilo sold for 8 yuan. By 2019 it had reached 12,000.\n\nBy 2021 there was a bank at the village entrance. Gao Xiaocheng, a young village head, looked back fondly on a childhood spent herding cattle. “Things were simpler then,” he said.",
+    "sourceIds": [
+      "global-tea-hut-2019-03-p17",
+      "global-tea-hut-2021-07-p17"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
@@ -534,6 +537,18 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "Not long ago the tea was worth very little. The villagers raised cattle and grew corn. When some families left around 1980 to start another village, they gave up their old tea trees, because the walk was too long and the leaf was not worth it. In 2000 a kilo sold for 8 yuan. By 2019 it had reached 12,000.\n\nBy 2021 there was a bank at the village entrance. Gao Xiaocheng, a young village head, looked back fondly on a childhood spent herding cattle. “Things were simpler then,” he said.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-2963FC56E6A0B89AD0760C13",
+          "EVIDENCE-C3140C41E10BCED1C28CA332"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -598,6 +613,44 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "banzhang:leaf",
+    "pageId": "banzhang",
+    "sectionKey": "leaf",
+    "label": "Trees along the village road",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "At Lao Banzhang the buds are fat and strong. Some thirty patches of old trees lie along a road that loops about eight kilometres round the village. In 2008 the village and a tea factory spent nearly a month counting, and put the trees with trunks over thirty centimetres around at more than 110,000.",
+    "sourceIds": [
+      "global-tea-hut-2019-03-p17",
+      "global-tea-hut-2021-07-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "At Lao Banzhang the buds are fat and strong. Some thirty patches of old trees lie along a road that loops about eight kilometres round the village. In 2008 the village and a tea factory spent nearly a month counting, and put the trees with trunks over thirty centimetres around at more than 110,000.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-0ED24108B895685A9E8B3C1F",
+          "EVIDENCE-E3C0BB0B77B8D33052D3CA1A"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -689,6 +742,48 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "banzhang:story",
+    "pageId": "banzhang",
+    "sectionKey": "story",
+    "label": "Land that was given",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老曼峨",
+        "pinyin": "lǎo màn é",
+        "gloss": "Lao Man’e"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "By the usual account, the Hani who tend the oldest trees at Lao Banzhang did not plant them. The village is said to be about five hundred years old, and some of its trees older than that.\n\nThey say that in 1476 a group of Hani came over from Gelanghe, looking for somewhere to live. The Bulang of a village called Lao Man’e were already here, with their tea. They gave the newcomers a piece of their land, trees and all. In return the Hani sent grain and other goods to Lao Man’e each year, a rent and a thank-you in one, and went on doing so into the 1990s.",
+    "sourceIds": [
+      "global-tea-hut-2019-03-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "By the usual account, the Hani who tend the oldest trees at Lao Banzhang did not plant them. The village is said to be about five hundred years old, and some of its trees older than that.\n\nThey say that in 1476 a group of Hani came over from Gelanghe, looking for somewhere to live. The Bulang of a village called Lao Man’e were already here, with their tea. They gave the newcomers a piece of their land, trees and all. In return the Hani sent grain and other goods to Lao Man’e each year, a rent and a thank-you in one, and went on doing so into the 1990s.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-FECA06249D223249EC624001"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -858,110 +953,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-F9DD21CBE619A67AA8682CBA",
           "EVIDENCE-4DBBE0D42C1B4A1CC0085530"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "basket-tea:making",
-    "pageId": "basket-tea",
-    "sectionKey": "making",
-    "label": "Steam, fill, press, rest",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Packing methods of Liu Bao and Liu An",
-    "text": "The leaf is steamed until soft, then tipped into the basket in layers, each pressed down before the next. For large Liu Bao baskets the aim is a firm outer wall and a slightly looser heart. The filled basket stands in a cool, airy place for about a week before it goes into storage. Liu An is pressed into small baskets lined with bamboo leaf, dried over hot coals, and tied together in blocks.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-12-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Packing methods of Liu Bao and Liu An",
-        "text": "The leaf is steamed until soft, then tipped into the basket in layers, each pressed down before the next. For large Liu Bao baskets the aim is a firm outer wall and a slightly looser heart. The filled basket stands in a cool, airy place for about a week before it goes into storage. Liu An is pressed into small baskets lined with bamboo leaf, dried over hot coals, and tied together in blocks.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-241EE9980F87FFB5D4BA6E43",
-          "EVIDENCE-9D09B14389A3319726DA3AFF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "basket-tea:notice",
-    "pageId": "basket-tea",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sensory and physical notes",
-    "text": "People often notice the scent of bamboo and lining leaf, leaf pressed in clumps that follow the weave, paper tickets tucked inside, and a mellow, woody character in old baskets that depends heavily on where they were stored.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sensory and physical notes",
-        "text": "People often notice the scent of bamboo and lining leaf, leaf pressed in clumps that follow the weave, paper tickets tucked inside, and a mellow, woody character in old baskets that depends heavily on where they were stored.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "basket-tea:sizes",
-    "pageId": "basket-tea",
-    "sectionKey": "sizes",
-    "label": "From sixty kilograms to a few hundred grams",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Basket sizes and the difference from cased cakes",
-    "text": "Sizes run very wide. Old Liu Bao baskets could take 40 or 50 kilograms, and some reach 60; one kilogram baskets came later because the big ones were awkward to move. Liu An has always been small, traditionally about 500 grams and now often 250, tied in pairs and rows. Pu'er cakes are not basket tea in this sense, though a full case of them was often bound in a loose bamboo basket with a label.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-12-p41",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Basket sizes and the difference from cased cakes",
-        "text": "Sizes run very wide. Old Liu Bao baskets could take 40 or 50 kilograms, and some reach 60; one kilogram baskets came later because the big ones were awkward to move. Liu An has always been small, traditionally about 500 grams and now often 250, tied in pairs and rows. Pu'er cakes are not basket tea in this sense, though a full case of them was often bound in a loose bamboo basket with a label.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-4914C66AA6FEA2D79B1CFF40",
-          "EVIDENCE-F6AB4666403DF4530220CB32",
-          "EVIDENCE-7AE65D6775C328D44BF10E14"
         ]
       }
     ],

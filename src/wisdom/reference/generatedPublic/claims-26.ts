@@ -3,6 +3,325 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "mengku-township-lincang:large-leaf",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "large-leaf",
+    "label": "The Mengku large leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐库大叶种",
+        "pinyin": "Měngkù dàyè zhǒng",
+        "gloss": "Mengku large-leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "The variety, as distinct from the township.",
+    "text": "The township lends its name to a tea variety. Mengku large leaf is a tree with very large oval leaves, early to bud and grown from seed. Its recorded home is Bingdao village, and it has since been planted widely across the tea counties of south-western Yunnan and in other provinces. So a tea made from Mengku large leaf need not have grown in Mengku.",
+    "sourceIds": [
+      "mengku-daye-zhwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengku-township-lincang:old-gardens-why",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "old-gardens-why",
+    "label": "Why old gardens differ underground",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One study of five Mengku sites, fresh leaf only.",
+    "text": "Researchers compared Mengku gardens more than 100 years old with gardens no older than 60, all planted to Mengku large leaf and grown without fertiliser or pesticide, at five places including Bingdao and Banuo. The old gardens had more organic matter in the soil and more soil fungi, while bacteria stayed about level. Their fresh leaf had about 1.2 times the free amino acids, along with more caffeine and total polyphenols, and less of the ester catechins, the harsher ones. Among the five places, Bingdao leaf measured highest in amino acids. Old gardens there stand close to tall trees in the shelter of forest, and the leaf litter feeds the soil, so the setting counts as well as the years.",
+    "sourceIds": [
+      "ancient-tea-plantations-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengku-township-lincang:two-halves",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "two-halves",
+    "label": "East half and west half",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [
+      {
+        "original": "东半山",
+        "pinyin": "dōng bànshān",
+        "gloss": "East Half Mountain"
+      },
+      {
+        "original": "西半山",
+        "pinyin": "xī bànshān",
+        "gloss": "West Half Mountain"
+      },
+      {
+        "original": "南勐河",
+        "pinyin": "Nánměng Hé",
+        "gloss": "Nanmeng River"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two sides of the Mengku valley.",
+    "text": "Local speech divides Mengku in two. The Nanmeng River runs down the valley, and the slopes on either side are called the East Half Mountain and the West Half Mountain. The old village of Bingdao is on the western side, Mangbang and Banuo on the eastern. People often describe the western teas as softer and sweeter and the eastern ones as firmer, though villages within one half vary as much as the halves do.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengku-township-lincang:where",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "where",
+    "label": "Where Mengku is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐库",
+        "pinyin": "Měngkù",
+        "gloss": "Mengku, a township of Shuangjiang County"
+      },
+      {
+        "original": "双江",
+        "pinyin": "Shuāngjiāng",
+        "gloss": "Shuangjiang, the county"
+      }
+    ],
+    "rev": 1,
+    "scope": "The township and what sits inside it.",
+    "text": "Mengku is a township of Shuangjiang County in Lincang, in south-western Yunnan. It is a wide tea district with many villages on the slopes around one valley, so a wrapper that says only Mengku leaves a good deal open. The village of Bingdao sits inside it, and so does the Mengku side of Daxue Mountain, with its forest of wild tea.",
+    "sourceIds": [
+      "ancient-tea-plantations-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengsong:baotang",
+    "pageId": "mengsong",
+    "sectionKey": "baotang",
+    "label": "Baotang, old and new",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baotang village, Menghai Mengsong",
+    "text": "Baotang is the village most often named for Mengsong's old tea. Around twenty Lahu families live in Old Baotang, high on the southern slope, among well spaced trees in forest that they climb to pick. About a kilometre below is New Baotang, a Han village of traders' descendants who came in the reign of the Guangxu emperor. Old tea covers the ground between the two.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p25"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengsong:height",
+    "pageId": "mengsong",
+    "sectionKey": "height",
+    "label": "Bare rock above, gardens below",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Land use by height on Huazhu Liangzi as one field report describes it",
+    "text": "Height sorts the mountain into bands. The top of the ridge is stony ground where hardly anything grows. Below about 2,100 metres come tea gardens planted in the middle and late 1970s, mostly large leaf raised from seed and set in rows. Lower again the slopes turn green and mixed, and this is where most of the old tea trees stand. Cloud and mist wrap the mountain for much of the year.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengsong:height-why",
+    "pageId": "mengsong",
+    "sectionKey": "height-why",
+    "label": "What height does to the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Altitude and leaf chemistry across Xishuangbanna, with two Mengsong samples",
+    "text": "A 2026 study compared sun dried leaf from thirteen places across Xishuangbanna, all processed the same way. The two Menghai samples picked highest, at 2,050 and 1,800 metres, stood out for more amino acids, theanine among them, the compounds behind a brothy sweetness. They also carried more floral terpenes such as linalool. The authors point to diffuse light at height, which favours the plant's nitrogen chemistry. Two of the thirteen came from this Mengsong, Baotang at 1,700 metres and Banglong at 1,610, and neither was among the standouts. The tasters found their fruity scent weak and the Baotang tea heavier and thicker, so the mountain's name alone does not promise what height can give.",
+    "sourceIds": [
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengsong:known-for",
+    "pageId": "mengsong",
+    "sectionKey": "known-for",
+    "label": "Fragrance more than force",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common character of Mengsong raw tea",
+    "text": "People go to Mengsong for fragrance and sweetness more than for force. The tea is described as smooth, with a sweet, flowery or honeyed scent, a light bitterness and a sweet aftertaste, which sets it apart from the weight of Bulang. It has also long served as base leaf in blends of the wider Menghai area, so much Mengsong tea is drunk without its name.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengsong:people-history",
+    "pageId": "mengsong",
+    "sectionKey": "people-history",
+    "label": "Traders and a wartime factory",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Twentieth century trade in Mengsong",
+    "text": "Lahu villagers planted most of the old gardens, and Han traders followed the leaf. In the 1930s merchants from Yiwu settled in Mengsong, opened tea shops and pressed tea. In 1941 the Fohai factory, in what is now Menghai, set up processing and buying here. Records from that time give more than 330 hectares of old gardens, against a little over 200 reported in recent years.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengsong:three-sides",
+    "pageId": "mengsong",
+    "sectionKey": "three-sides",
+    "label": "Three sides of one mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "滑竹梁子",
+        "pinyin": "Huazhu Liangzi",
+        "gloss": "the peak above Mengsong, named for a smooth bamboo"
+      },
+      {
+        "original": "保塘",
+        "pinyin": "Baotang",
+        "gloss": "a village on the southern slope"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
+    "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mi-lan-xiang:definition",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "definition",
+    "label": "Honey orchid, and which plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "蜜兰香",
+        "pinyin": "mi lan xiang",
+        "gloss": "honey orchid aroma"
+      },
+      {
+        "original": "岭头单丛",
+        "pinyin": "Lingtou dancong",
+        "gloss": "the Lingtou single bush"
+      },
+      {
+        "original": "白叶单丛",
+        "pinyin": "Baiye dancong",
+        "gloss": "white leaf single bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the scent name relates to the Lingtou plant",
+    "text": "Mi Lan Xiang, honey orchid aroma, names a scent among Dancong oolongs more than a single tree. A good deal of it is made from one plant, Lingtou Dancong, also called Baiye, white leaf. Lingtou shares its name with a village in Chaozhou, is a national variety in China, and is known for a honey scent of its own. Other bushes are made and sold as Mi Lan too, so the two names overlap without meaning the same thing.",
+    "sourceIds": [
+      "wang-lingtou-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mi-lan-xiang:honey-why",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "honey-why",
+    "label": "Where the honey comes from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Aroma compounds measured in Lingtou and Mi Lan oolong",
+    "text": "A 2022 study put a human nose at the end of the instrument and matched each smell in Lingtou oolong to a compound. Of 59 odour compounds, eight carried most of the character. The strongest were hotrienol, cis-citral and beta-damascenone, which the panel smelled as honey, and beta-ionone, which it smelled as flowers. A 2026 comparison of three Dancong plants points to a related set in Mi Lan: geranylacetone, beta-ionone and dihydroactinidiolide. These last are fragments of carotenoids, the family of leaf pigments that colours carrots, broken into small scented pieces as the leaf is worked. So the honey is a blend rather than one molecule, and nothing is added to make it.",
+    "sourceIds": [
+      "he-shaking-2026",
+      "wang-lingtou-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "mi-lan-xiang:name",
     "pageId": "mi-lan-xiang",
     "sectionKey": "name",
@@ -630,336 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "What mother tree means",
     "text": "Mother tree, mu shu, is the first plant a line of tea was taken from. Many named teas are no longer grown from seed but from cuttings or grafts of one chosen plant, so a whole slope can share one mother. On a tea, the words say the leaf was picked from that first plant itself, not from its younger offspring.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mother-tree:where",
-    "pageId": "mother-tree",
-    "sectionKey": "where",
-    "label": "Where the word is used",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mother-tree"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Where the word is used",
-    "text": "Two teas use it most. In Phoenix Dancong, each named strain goes back to one chosen bush on Phoenix Mountain, and a few of those first trees, some of them hundreds of years old, are still picked and made on their own. In Wuyi, Da Hong Pao began with six old bushes on a cliff at Jiulongke; picking from them stopped in 2006, so a tea sold as from those mother trees today deserves doubt.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mother-tree:why-valued",
-    "pageId": "mother-tree",
-    "sectionKey": "why-valued",
-    "label": "Why it is prized",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mother-tree"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Why it is prized",
-    "text": "There is only one of it. A mother tree is usually old and gives little leaf, so a lot from it is small by nature. Its cup is the oldest form of a plant that may now grow across a whole mountain.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mushroom-tuo:definition",
-    "pageId": "mushroom-tuo",
-    "sectionKey": "definition",
-    "label": "A tuo with a stem",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mushroom-tuo"
-    },
-    "terms": [
-      {
-        "original": "紧茶",
-        "pinyin": "jin cha",
-        "gloss": "tight tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The shape and its names, any pu'er",
-    "text": "Jincha looks like a tuo cha that has grown a stalk: a thick head on a short stem, much like a mushroom, usually 250 to 300 grams. The name means simply tight tea, and people also call it mushroom tuo. It was made above all for Tibet. The word names a shape, so it does not tell you the grade of the leaf or the mountain it came from.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "wikipedia-puer",
-      "wikipedia-zh-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mushroom-tuo:notice",
-    "pageId": "mushroom-tuo",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "mushroom-tuo"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Physical and sensory notes",
-    "text": "People often notice a very tight stem and crown that are hard to prise apart, a hollow or looser underside, and, in older pieces from the border trade, a dark, woody, rounded cup whose character owes much to where the tea was kept.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mushroom-tuo:tibet",
-    "pageId": "mushroom-tuo",
-    "sectionKey": "tibet",
-    "label": "Made for Tibet",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mushroom-tuo"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Market and use",
-    "text": "This was a border tea. Yunnan pressed it for Tibetan drinkers, who boil their tea and churn it with butter and salt, and most of it was exported that way. One telling adds that the Chinese name sounds like the word for heart to Tibetan ears, and that drinkers there saw a heart in the shape as well. The shape is plain to see, but that story about the sound is not established.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2020-05-p5"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "muzha:history",
-    "pageId": "muzha",
-    "sectionKey": "history",
-    "label": "How Tieguanyin came to Muzha",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "張迺妙",
-        "pinyin": "Zhāng Nǎimiào",
-        "gloss": "Zhang Naimiao, the tea master named for bringing Tieguanyin to Muzha"
-      },
-      {
-        "original": "安溪",
-        "pinyin": "Ānxī",
-        "gloss": "Anxi, Fujian, the home of Tieguanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Tieguanyin reached Muzha from Anxi, with the 1895 Zhang Naimiao account as the commonly named start. Later plant shipments are left out.",
-    "text": "Tieguanyin reached Muzha from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and planted them in the Zhanghu part of Muzha. Many tea families in the hills still carry the Zhang name. Later shipments of plants are reported, but the years and numbers differ from place to place, so they are not settled here.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "muzha:known-for",
-    "pageId": "muzha",
-    "sectionKey": "known-for",
-    "label": "The tea Muzha is known for",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "木柵鐵觀音",
-        "pinyin": "Mùzhà Tiěguānyīn",
-        "gloss": "Muzha Tieguanyin, the roasted oolong of Muzha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional Muzha Tieguanyin as a style: charcoal-roasted ball-rolled oolong. Describes the style, never the taste of a given lot.",
-    "text": "Muzha is known for Tieguanyin made in the traditional Taiwanese way: a ball-rolled oolong, oxidised part way and then roasted over charcoal. It is far darker and heavier than the green, lightly finished Tieguanyin many people know from Fujian. The trade describes roasted and ripe-fruit notes, nuts and honey, an amber cup with a full body, and a sweet, lingering return. The slow roasting, repeated over many days, is a large part of why the tea costs more.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "muzha:on-a-label",
-    "pageId": "muzha",
-    "sectionKey": "on-a-label",
-    "label": "Muzha on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正欉鐵觀音",
-        "pinyin": "zhèngcóng Tiěguānyīn",
-        "gloss": "Tieguanyin from the true original cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the words Muzha Tieguanyin do and do not prove about cultivar, place and roast.",
-    "text": "Muzha Tieguanyin on a label names a place and a style of making. It is not proof of the plant. True Tieguanyin trees, often called zhengcong, give little leaf and need careful hands, and some growers in Muzha now use other cultivars such as Qingxin oolong for the same style of tea. Tieguanyin is also a name used for a way of making, so leaf sold as Tieguanyin may come from other plants. Place, cultivar and roast are three separate facts, and a label rarely gives all three. How the name sits with the wider tea is on the [Tieguanyin](tieguanyin) page.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "muzha:visiting",
-    "pageId": "muzha",
-    "sectionKey": "visiting",
-    "label": "Visiting the tea hills",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Muzha tea farms as visitor destinations. Background only, not a claim about any lot.",
-    "text": "Tea here is also a place people go to. From the later twentieth century the city encouraged tea farms to open to visitors, and the hills now hold tea houses and farms that sell their own leaf. Most of those farms grow Tieguanyin. Buying at the source is common, which makes the farm and the year worth asking about.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "muzha:where-it-is",
-    "pageId": "muzha",
-    "sectionKey": "where-it-is",
-    "label": "Where Muzha is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "木柵",
-        "pinyin": "Mùzhà",
-        "gloss": "Muzha, a hill district of southeast Taipei"
-      },
-      {
-        "original": "貓空",
-        "pinyin": "Māokōng",
-        "gloss": "Maokong, the tea hillside in Muzha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Muzha as a place: southeast Taipei hill district, low hills, humid. Not a statement about any one farm.",
-    "text": "Muzha is a hill district in the southeast of Taipei, in Wenshan District, on the edge of the city. The tea slopes are low hills of a few hundred metres, and Maokong, the best known tea hillside, is part of the same tea country. The area is wet, with a large gap between day and night temperatures. Growers and sellers say this resembles Anxi in Fujian, where Tieguanyin comes from.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "naka:against-neighbours",
-    "pageId": "naka",
-    "sectionKey": "against-neighbours",
-    "label": "The fragrant one",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reputation of Naka tea.",
-    "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15",
-      "global-tea-hut-2018-03-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "naka:history",
-    "pageId": "naka",
-    "sectionKey": "history",
-    "label": "Bamboo tubes and tribute",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "竹筒茶",
-        "pinyin": "zhutong cha",
-        "gloss": "tea packed and dried in a bamboo tube"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tribute tradition and recent market history.",
-    "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "naka:mengsong-mountain",
-    "pageId": "naka",
-    "sectionKey": "mengsong-mountain",
-    "label": "Mengsong, and which Mengsong",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "勐宋",
-        "pinyin": "Mengsong",
-        "gloss": "the Menghai township and its mountain"
-      },
-      {
-        "original": "滑竹梁子",
-        "pinyin": "Huazhu Liangzi",
-        "gloss": "the smooth bamboo ridge, the high peak"
-      },
-      {
-        "original": "小勐宋",
-        "pinyin": "Xiao Mengsong",
-        "gloss": "Little Mengsong, in Jinghong"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Mengsong mountain and the two places named Mengsong.",
-    "text": "The mountain behind Naka is Huazhu Liangzi, about 2430 metres and the highest point in Xishuangbanna. Menghai's Mengsong is a township facing Nannuo across the Liusha river. Jinghong has a Mengsong of its own, a village in Damenglong town known as Little Mengsong. They are different places, and a label that says only Mengsong does not tell you which.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15",
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
     "reviewState": "approved"
   }
 ];

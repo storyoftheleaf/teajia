@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2015-05-p21",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Light Meets Life: Inner Path, shou puerh brick",
+    "author": "",
+    "publishedDate": "2015-05",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2015-06-p23",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Legend of Da Hong Pao",
+    "author": "",
+    "publishedDate": "2015-06",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2015-06-p3",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -581,6 +599,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2019-03-p17",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Lao Banzhang: The Prince of Yunnan",
+    "author": "Luo Yingyin",
+    "publishedDate": "2019-03",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2019-04-p33",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -875,33 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Banpen",
     "author": "Luo Yingyin",
     "publishedDate": "2021-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-12-p20",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Sequel to the Tea Sutra",
-    "author": "Lu Tingcan",
-    "publishedDate": "2021-12",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2022-06-p11",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Tea magazine",
-    "title": "Brief History of Phoenix Mountain, by Huang Bai Zi, Global Tea Hut, June 2022",
-    "author": "",
-    "publishedDate": "2022-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2022-06-p18",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Climate of Phoenix Mountain",
-    "author": "Huang Bai Zi",
-    "publishedDate": "2022-06",
     "url": "https://globalteahut.org"
   }
 ];

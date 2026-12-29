@@ -5,6 +5,71 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "wudong-mountain-chaozhou",
+    "slug": "wudong-mountain-chaozhou",
+    "kind": "tea_area",
+    "label": "Wudong",
+    "visibility": "public",
+    "nativeName": "乌岽山",
+    "parentId": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "dancong-gardens-2025",
+      "global-tea-hut-2022-06-p11",
+      "global-tea-hut-2022-06-p18",
+      "phoenix-mountain-wiki",
+      "wang-lingtou-2022",
+      "wikipedia-zh-ya-shi-xiang"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A peak inside Phoenix Mountain",
+        "sourceIds": [
+          "phoenix-mountain-wiki"
+        ]
+      },
+      {
+        "key": "weather",
+        "label": "Cloud, rain and frost",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p18"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Refuge and replanting",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p11"
+        ]
+      },
+      {
+        "key": "trees",
+        "label": "Old trees and young terraces",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p11",
+          "wikipedia-zh-ya-shi-xiang"
+        ]
+      },
+      {
+        "key": "neighbours",
+        "label": "Against its neighbours",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p11",
+          "global-tea-hut-2022-06-p18"
+        ]
+      },
+      {
+        "key": "altitude-why",
+        "label": "What height does, and does not do",
+        "sourceIds": [
+          "dancong-gardens-2025",
+          "wang-lingtou-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "wuliang-mountain",
     "slug": "wuliang-mountain",
     "kind": "tea_area",
@@ -861,84 +926,6 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ya-shi-xiang",
-    "slug": "ya-shi-xiang",
-    "kind": "cultivar",
-    "label": "Ya Shi Xiang",
-    "visibility": "public",
-    "nativeName": "鸭屎香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "he-shaking-2026",
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025",
-      "ma-rootstock-2026",
-      "wikipedia-zh-ya-shi-xiang",
-      "yashixiang-winter-2024",
-      "zheng-aroma-types-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "One bush with a rude name",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast",
-          "wikipedia-zh-ya-shi-xiang"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "From Lizaiping to Pingkengtou",
-        "sourceIds": [
-          "wikipedia-zh-ya-shi-xiang"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "A new name, then a craze for the old one",
-        "sourceIds": [
-          "wikipedia-zh-ya-shi-xiang"
-        ]
-      },
-      {
-        "key": "family",
-        "label": "Where it is filed",
-        "sourceIds": [
-          "liu-isotope-2025",
-          "zheng-aroma-types-2024"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "Why it can smell of honeysuckle",
-        "sourceIds": [
-          "he-shaking-2026",
-          "zheng-aroma-types-2024"
-        ]
-      },
-      {
-        "key": "winter-why",
-        "label": "What a cold season adds",
-        "sourceIds": [
-          "yashixiang-winter-2024"
-        ]
-      },
-      {
-        "key": "graft-why",
-        "label": "Why the roots under it matter",
-        "sourceIds": [
-          "ma-rootstock-2026"
-        ]
-      },
-      {
-        "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
       }

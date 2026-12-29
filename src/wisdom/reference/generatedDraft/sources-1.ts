@@ -140,6 +140,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6586998/"
   },
   {
+    "sourceId": "business-weekly-red-oolong",
+    "publisher": "Business Weekly",
+    "publisherRoleLabel": "Producer feature",
+    "title": "A Luye maker and the first red oolong competition",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.businessweekly.com.tw/style/indep/1005709"
+  },
+  {
     "sourceId": "camellia-purine-alkaloids-foods-2022",
     "publisher": "Foods (MDPI)",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -264,6 +273,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.chinacoop.gov.cn/news.html?aid=1752516"
+  },
+  {
+    "sourceId": "china-newsweek-bingdao-2021",
+    "publisher": "China Newsweek",
+    "publisherRoleLabel": "News report",
+    "title": "Trouble in Bingdao",
+    "author": "",
+    "publishedDate": "2021-05-13",
+    "url": "https://www.chinanews.com.cn/cj/2021/05-13/9476134.shtml"
   },
   {
     "sourceId": "china-tea-catalogue-y562",
@@ -884,24 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Looking Into The Dragon's Well",
     "author": "Wu De",
     "publishedDate": "2015-04",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2015-05-p21",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Light Meets Life: Inner Path, shou puerh brick",
-    "author": "",
-    "publishedDate": "2015-05",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2015-06-p23",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Legend of Da Hong Pao",
-    "author": "",
-    "publishedDate": "2015-06",
     "url": "https://globalteahut.org"
   }
 ];

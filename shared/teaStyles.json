@@ -278,6 +278,15 @@
     "nativeName": "青砖茶"
   },
   {
+    "id": "red-oolong",
+    "parent": "oolong",
+    "word": "Red oolong",
+    "names": [
+      "Red oolong"
+    ],
+    "nativeName": "紅烏龍"
+  },
+  {
     "id": "ruicaokui",
     "parent": "green",
     "word": "Ruicaokui",
