@@ -73,7 +73,9 @@ async function main() {
   }
   let failed = false;
   for (const want of links) {
-    const problem = await checkLink(want, readJson, api);
+    // An unexpected error can quote the address it choked on, so its words are
+    // never printed.
+    const problem = await checkLink(want, readJson, api).catch(() => 'the check itself failed');
     if (problem) { failed = true; console.error(`broken  ${want.label}: ${problem}`); }
     else console.log(`ok      ${want.label} opens`);
   }

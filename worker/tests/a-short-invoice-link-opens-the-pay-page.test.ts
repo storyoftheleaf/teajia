@@ -15,7 +15,7 @@ function env(db: SqliteD1) {
   return { DB: db as any, JWT_SECRET: SECRET, APP_URL: 'https://www.teajia.com' } as any;
 }
 
-async function call(db: SqliteD1, path: string, method = 'GET', userId: string | null = null) {
+async function call(db: SqliteD1, path: string, method = 'GET', userId: string | null = null, body = '{}') {
   const headers = new Headers({ 'X-Teajia-Account': 'acc-one' });
   if (userId) {
     headers.set('Authorization', `Bearer ${await signedToken(SECRET, {
@@ -23,7 +23,7 @@ async function call(db: SqliteD1, path: string, method = 'GET', userId: string |
     })}`);
   }
   if (method !== 'GET') headers.set('Content-Type', 'application/json');
-  return worker.fetch(new Request(`https://worker.test${path}`, { method, headers, body: method === 'GET' ? undefined : '{}' }), env(db));
+  return worker.fetch(new Request(`https://worker.test${path}`, { method, headers, body: method === 'GET' ? undefined : body }), env(db));
 }
 
 function seed() {
@@ -80,6 +80,19 @@ describe('the short invoice link', () => {
     const response = await call(db, '/api/invoices/inv-1/pay-link', 'POST', 'kenji-user');
     expect(response.status).toBe(200);
     expect((await response.json() as { url: string }).url).toBe('https://teajia.com/i/TJB-00007-0a1b2c3d4e5f');
+  });
+
+  it('is still there to copy once the invoice is paid, and only when asked for as the receipt', async () => {
+    const db = seed();
+    db.sqlite.prepare(`UPDATE invoices SET payment_status = 'paid' WHERE id = 'inv-1'`).run();
+    const ask = (receipt: boolean, user: string) => call(db, '/api/invoices/inv-1/pay-link', 'POST', user, receipt ? '{"receipt":true}' : '{}');
+    const paid = await ask(true, 'kenji-user');
+    expect(paid.status).toBe(200);
+    expect(await paid.json()).toMatchObject({ url: 'https://teajia.com/i/TJB-00007-0a1b2c3d4e5f', receipt: true, pay_url: null });
+    expect((await ask(false, 'kenji-user')).status).toBe(409);
+    expect([401, 403]).toContain((await ask(true, 'stranger')).status);
+    db.sqlite.prepare(`UPDATE invoices SET status = 'Void' WHERE id = 'inv-1'`).run();
+    expect((await ask(true, 'kenji-user')).status).toBe(409);
   });
 
   // A link that reached the wrong hands is ended by giving the invoice a new

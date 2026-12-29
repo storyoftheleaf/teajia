@@ -32,10 +32,10 @@ export const SendActions: React.FC<{ send: SendSummary; onRemove: () => void; on
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  const shareFor = async (): Promise<{ url: string | null; whatsapp: string | null }> => {
+  const shareFor = async (): Promise<{ url: string | null; whatsapp: string | null; receipt?: boolean }> => {
     if (send.link) return { url: send.link, whatsapp: null };
-    const share = await api.invoices.mintPayLink(send.id);
-    return { url: share?.url ?? null, whatsapp: share?.customer_whatsapp ?? null };
+    const share = await api.invoices.mintPayLink(send.id, { receipt: true });
+    return { url: share?.url ?? null, whatsapp: share?.customer_whatsapp ?? null, receipt: share?.receipt };
   };
   const linkFor = async () => (await shareFor()).url;
   const copyLink = async () => {
@@ -64,9 +64,11 @@ export const SendActions: React.FC<{ send: SendSummary; onRemove: () => void; on
   const whatsApp = async () => {
     const tab = window.open('', '_blank');
     try {
-      const { url, whatsapp } = await shareFor();
+      const { url, whatsapp, receipt } = await shareFor();
       if (!url) throw new Error('This one has no link to send');
-      const href = send.kind === 'invoice'
+      const href = receipt
+        ? buildWhatsAppUrl(whatsapp ?? '', `Here is your receipt for ${send.title}: ${url}`)
+        : send.kind === 'invoice'
         ? payLinkWhatsAppHref(url, send.title, whatsapp)
         : buildWhatsAppUrl(whatsapp ?? '', url);
       if (tab) tab.location.href = href; else window.location.href = href;

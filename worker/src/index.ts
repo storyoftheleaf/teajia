@@ -31175,6 +31175,30 @@ const handleMintInvoicePayLink: Handler = async (request, env, params) => {
     if (row.status === 'Draft' && payment.outstanding_usd > 0 && row.source_inquiry_id) {
       return json({ ...checkoutPaymentRefusal({ status: 'Draft', payment_deadline: null }), payment }, 409);
     }
+    // A paid invoice's link opens as the receipt. The shop's own Copy link asks
+    // for it by name; every other caller still hears that nothing is owed. Only
+    // the link the invoice already has is given: none is made here.
+    const asked = await request.clone().json().catch(() => null) as { receipt?: unknown } | null;
+    if (asked?.receipt === true && payment.has_methods && payment.outstanding_usd <= 0 && row.status !== 'Void') {
+      const link = await env.DB.prepare('SELECT token FROM payment_share_links WHERE invoice_id = ? AND account_id = ?')
+        .bind(row.id, ctx.accountId).first<{ token: string }>();
+      const shortPath = invoiceShortPath(row.invoice_number as string | null, link?.token);
+      if (shortPath) {
+        await logPlatformAction(env, 'pay_access.invoice_link_shared', ctx.userId, ctx.email, 'invoice', row.id as string,
+          { recipient_slug: payment.recipient_slug, receipt: true }, ctx.accountId, ctx.accountId);
+        return json({
+          url: `${shortLinkOrigin(appOrigin(env))}${shortPath}`,
+          pay_url: null,
+          receipt: true,
+          invoice_number: (row.invoice_number as string | null) ?? null,
+          customer_name: (row.customer_name as string | null) ?? null,
+          customer_whatsapp: (row.customer_whatsapp as string | null) ?? null,
+          recipient_name: payment.recipient_name,
+          outstanding_usd: payment.outstanding_usd,
+          display_currency: (row.display_currency as string | null) ?? null,
+        });
+      }
+    }
     const reason = payment.has_methods ? 'Nothing is outstanding on this order' : 'The recipient has not published transfer details';
     return json({ error: reason, code: payment.has_methods ? 'invoice_settled' : 'no_methods', payment }, 409);
   }

@@ -29,4 +29,14 @@ describe('invoice links stay private', () => {
     expect(gone).toBe('short link answered 404');
     expect([problem, gone, want.label].join()).not.toMatch(/TJB|0a1b|Rou Gui|12\.5|99/);
   });
+
+  it('prints no link even when an answer cannot be read', () => {
+    const server = `import http from 'node:http';import {spawnSync,spawn} from 'node:child_process';
+      const s=http.createServer((q,r)=>{r.setHeader('content-type','application/json');r.end(JSON.stringify({path:'http://[bad/pay?t=0a1b2c3d4e5f'}))}).listen(0,'127.0.0.1',()=>{
+      const c=spawn(process.execPath,['scripts/smoke-invoice-links.mjs'],{env:{...process.env,TEAJIA_API_ORIGIN:'http://127.0.0.1:'+s.address().port,SMOKE_INVOICE_LINKS:'TJB-00042-0a1b2c3d4e5f'}});
+      let o='';c.stdout.on('data',d=>o+=d);c.stderr.on('data',d=>o+=d);c.on('close',code=>{console.log(code+' '+o);s.close()})});`;
+    const output = execFileSync(process.execPath, ['--input-type=module', '-e', server], { encoding: 'utf8' });
+    expect(output).toContain('1 broken  invoice link 1: the check itself failed');
+    expect(output).not.toMatch(/TJB|0a1b/);
+  });
 });
