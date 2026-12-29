@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PublicClaim } from './claims';
-import { deeperFor, depthBase, depthOf, isExtraDepth, chipKindOf, chipRank } from './depths';
+import { deeperFor, depthBase, depthOf, isExtraDepth, repeatsParagraph, chipKindOf, chipRank } from './depths';
 
 const claim = (claimId: string, text = 'Some words here.'): PublicClaim => {
   const [pageId, sectionKey] = claimId.split(':');
@@ -39,5 +39,12 @@ describe('depths', () => {
     const claims = ['thought', 'mind', 'tcm', 'history', 'why'].map(kind => claim(`dancong:aged-${kind}`)).concat(claim('dancong:aged'));
     expect(deeperFor('dancong:aged', claims).map(c => c.claimId))
       .toEqual(['dancong:aged', 'dancong:aged-why', 'dancong:aged-tcm', 'dancong:aged-history', 'dancong:aged-mind', 'dancong:aged-thought']);
+  });
+});
+
+describe('a one-line version on its own page', () => {
+  it('is left out only where its full paragraph stands beside it', () => {
+    const sections = [{ key: 'old-trees' }, { key: 'old-trees-line' }, { key: 'the-line' }];
+    expect(sections.filter(({ key }) => !repeatsParagraph(key, sections)).map(({ key }) => key)).toEqual(['old-trees', 'the-line']);
   });
 });
