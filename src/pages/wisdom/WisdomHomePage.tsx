@@ -104,9 +104,12 @@ export const WisdomHomeContent: React.FC<{
   pageClassName?: string;
   /** Rows listed above the holdings that are not part of the static dataset's count, such as Tea Types. */
   leading?: Holding[];
+  /** Rows listed after them, also outside the count: the stories, which are told rather than looked up. */
+  trailing?: Holding[];
 }> = ({
   holdings = PUBLISHED_WISDOM_HOLDINGS,
   leading = [],
+  trailing = [],
   search = searchHoldings,
   visibility,
   previewDiagnostic,
@@ -178,7 +181,7 @@ export const WisdomHomeContent: React.FC<{
 
         {!searching && (
           <IndexList>
-            {[...leading, ...holdings].map(holding => (
+            {[...leading, ...holdings, ...trailing].map(holding => (
               <HoldingRow
                 key={holding.to}
                 to={holding.to}
@@ -259,10 +262,17 @@ export function teaTypesHolding(catalogue: { families: unknown[]; types: unknown
   };
 }
 
+const OLD_YIXING_TEAPOTS: Holding = {
+  label: 'Old Yixing Teapots',
+  to: '/wisdom/yixing-pots',
+  count: 0,
+  description: 'Where they were found, how far they traveled, who copied them, and what they sell for now.',
+};
+
 const WisdomHomePage: React.FC = () => {
   const { catalogue } = useTeaReferenceCatalogue();
   const visibility = usePublicWisdomVisibility();
-  return <WisdomHomeContent leading={[teaTypesHolding(catalogue)]} visibility={visibility} />;
+  return <WisdomHomeContent leading={[teaTypesHolding(catalogue)]} trailing={[OLD_YIXING_TEAPOTS]} visibility={visibility} />;
 };
 
 export default WisdomHomePage;

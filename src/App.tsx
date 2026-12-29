@@ -160,6 +160,7 @@ const WisdomHomePage = import.meta.env.MODE === 'tea-reference-preview'
   : lazyPreload(() => import('./pages/wisdom/WisdomHomePage'));
 const GlossaryPage = lazyWithRetry(() => import('./pages/wisdom/GlossaryPage'));
 const ChipKindPage = lazyWithRetry(() => import('./pages/wisdom/ChipKindPage'));
+const YixingPotsPage = lazyWithRetry(() => import('./pages/wisdom/YixingPotsPage'));
 const YixingClayPage = lazyWithRetry(() => import('./pages/wisdom/YixingClayPage'));
 const WisdomMapPage = lazyWithRetry(() => import('./pages/wisdom/WisdomMapPage'));
 const CraftMoved = lazyWithRetry(() => import('./pages/CraftMoved'));
@@ -1196,6 +1197,8 @@ const AppContent = () => {
                   <ErrorBoundary><Suspense fallback={<WisdomFallback />}><GlossaryPage /></Suspense></ErrorBoundary>
                 } />
                 <Route path="/wisdom/kind/:kind" element={<ErrorBoundary><Suspense fallback={<WisdomFallback />}><ChipKindPage /></Suspense></ErrorBoundary>} />
+                <Route path="/wisdom/yixing-pots" element={<ErrorBoundary><Suspense fallback={<WisdomFallback />}><YixingPotsPage /></Suspense></ErrorBoundary>} />
+                <Route path="/wisdom/yixing-pots/:id" element={<ErrorBoundary><Suspense fallback={<WisdomFallback />}><YixingPotsPage /></Suspense></ErrorBoundary>} />
                 <Route path="/wisdom/yixing-clay" element={<ErrorBoundary><Suspense fallback={<WisdomFallback />}><YixingClayPage /></Suspense></ErrorBoundary>} />
                 <Route path="/wisdom/map" element={<ErrorBoundary><Suspense fallback={<WisdomFallback />}><WisdomMapPage /></Suspense></ErrorBoundary>} />
                 <Route path="/wisdom/cultivars" element={

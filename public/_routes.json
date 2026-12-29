@@ -13,6 +13,7 @@
     "/read",
     "/read/*",
     "/wisdom",
+    "/wisdom/yixing-pots",
     "/tea-table",
     "/tea-houses",
     "/offerings",
