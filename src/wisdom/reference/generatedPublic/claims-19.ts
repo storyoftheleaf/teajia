@@ -722,7 +722,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 2,
     "scope": "The leaf and the story, legends told as legends.",
-    "text": "Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good.\n\nOthers name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen, which is why Chizhou claims the tea too. People still argue over which of them was first, and some say it was neither man alone.\n\nWhat followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
+    "text": "Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good.\n\nOthers name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen. Chizhou claims the tea too. People still argue over which of them was first, and some say it was neither man alone.\n\nWhat followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
     "sourceIds": [
       "global-tea-hut-2017-06-p37",
       "netease-keemun-origins",
@@ -755,7 +755,7 @@ export const PART: readonly PublicClaim[] = [
     "terms": [],
     "rev": 1,
     "scope": "The leaf and the story, legends told as legends.",
-    "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun. The finished leaf is thin, tight and dark, sieved and sorted until the strips are nearly even.",
+    "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
     "sourceIds": [
       "xinhua-keemun-2023"
     ],

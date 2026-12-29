@@ -26,7 +26,7 @@ The tea trees around Tongmu, high in the Wuyi reserve, grow scattered on the slo
 
 ## The night an army slept on the tea {#history}
 
-Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, though the dates given for it differ. Late in the Ming, they say, an army passed through Tongmu in picking season and stopped for the night. The soldiers slept on the fresh leaf. By morning it had begun to turn red. The villagers had little choice, so they rolled it, dried it over burning pine, and carried it 45 kilometres to the market at Xingcun, where they sold it cheaply. The next year a buyer came back asking for more, and offered two or three times the price. [cite:sanlian-tongmu-red-2014] In some tellings the buyers are Dutch. The story is told, not recorded.
+Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, though the dates given for it differ. Late in the Ming, they say, an army passed through Tongmu in picking season and stopped for the night. The soldiers slept on the fresh leaf. By morning it had begun to turn red. The villagers had little choice, so they rolled it, dried it over burning pine, and carried it 45 kilometres to the market at Xingcun, where they sold it cheaply. The next year a buyer came back asking for more, and offered two or three times the price. [cite:sanlian-tongmu-red-2014] In some tellings the leaf had spoiled, and the buyers were Dutch. The story is told, not recorded.
 
 A reporter who went to the village thought the weather explained more than the soldiers. A tea maker there told of one season with two clear days in a month. Leaf that has to be dried needs a fire, and pine is what grows on the mountain. [cite:sanlian-tongmu-red-2014]
 
@@ -38,7 +38,7 @@ The traditional tea is dried over a fire of local pine, and the pine smoke gives
 
 ## Smoke by accident {#smoke-history}
 
-Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style. [cite:global-tea-hut-2017-06-p33]
+By another account, homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style. [cite:global-tea-hut-2017-06-p33]
 
 ## What the pine smoke leaves behind {#smoke-why}
 

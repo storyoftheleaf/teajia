@@ -591,7 +591,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "history",
-        "label": "The tea that saved a district",
+        "label": "A tea made to save a district",
         "sourceIds": [
           "business-weekly-red-oolong",
           "moa-red-oolong-2012"

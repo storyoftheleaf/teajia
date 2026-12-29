@@ -30,7 +30,7 @@ Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterne
 
 ## The chief’s private garden {#old-trees}
 
-The old trees here are Mengku large leaf, tall, with a very large, long, oval leaf. The usual account is that in 1485 the Dai chief of Mengmeng sent people to find good tea seed. They came back, by one telling from the Yiwu mountains, with more than two hundred seeds, and more than a hundred and fifty grew. For the next few hundred years the garden was kept for the chief. [cite:china-newsweek-bingdao-2021]
+The old trees here are Mengku large leaf, tall, with a very large, long, oval leaf. The usual account is that in 1485 the Dai chief of Mengmeng sent people to find good tea seed. They came back, by one telling from the Yiwu mountains, with more than two hundred seeds, and more than a hundred and fifty grew here. For the next few hundred years the garden was kept for the chief. [cite:china-newsweek-bingdao-2021]
 
 Seed from it was carried across Mengku and to other parts of Lincang, and much of the tea there is said to descend from it. When people counted in 1980, more than thirty of the first trees were still alive. [cite:jiemian-lincang-tea] Where the seed came from is argued over, and so is whether tea already grew there. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.
 

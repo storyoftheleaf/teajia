@@ -25,13 +25,13 @@ Keemun is the red tea of Qimen county in southern Anhui, in its classic form a g
 
 ## Many mountains and little sun {#leaf}
 
-Qimen has many mountains, much cloud, mist and rain, and little direct sun. [cite:xinhua-keemun-2023] The finished leaf is thin, tight and dark, sieved and sorted until the strips are nearly even.
+Qimen has many mountains, much cloud, mist and rain, and little direct sun. [cite:xinhua-keemun-2023]
 
 ## The two men behind Keemun {#history}
 
 Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good. [cite:xinhua-keemun-2023]
 
-Others name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. [cite:netease-keemun-origins] He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen, which is why Chizhou claims the tea too. [cite:wiki-qihong-zh] People still argue over which of them was first, and some say it was neither man alone.
+Others name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. [cite:netease-keemun-origins] He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen. Chizhou claims the tea too. [cite:wiki-qihong-zh] People still argue over which of them was first, and some say it was neither man alone.
 
 What followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. [cite:global-tea-hut-2017-06-p37] Its craft is now among the Chinese tea skills listed by UNESCO in 2022. [cite:wiki-qihong-zh]
 

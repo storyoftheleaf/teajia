@@ -893,7 +893,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "The leaf and the story, legends told as legends.",
-    "text": "Red oolong is a tea from Taitung, on Taiwan’s southeast side, rolled into round, glossy, nearly black balls. It is withered hard, oxidised more than any other oolong, then roasted, and the liquor is orange-red. It is still an oolong, made with some of the work of a red tea.",
+    "text": "Red oolong is a tea from Taitung, on Taiwan’s southeast side, rolled into round, glossy, nearly black balls. It is withered hard, oxidised more than any other oolong, then roasted, and the liquor is orange-red.",
     "sourceIds": [
       "moa-red-oolong-2012"
     ],
@@ -903,7 +903,7 @@ export const PART: readonly PublicClaim[] = [
     "claimId": "red-oolong:history",
     "pageId": "red-oolong",
     "sectionKey": "history",
-    "label": "The tea that saved a district",
+    "label": "A tea made to save a district",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": false,
@@ -931,7 +931,7 @@ export const PART: readonly PublicClaim[] = [
     ],
     "rev": 1,
     "scope": "The leaf and the story, legends told as legends.",
-    "text": "Luye is a tea district in Taitung. In the 1980s its early spring and late winter tea was sought after, and at the height there were fifty or sixty factories. Then drinkers turned to high mountain tea, and tea came in from abroad. In time only a dozen or so factories were left, and gardens went wild.\n\nIn 2008 Wu Shengshun and his team at the government tea station in Taitung offered the farmers something new. It combined the making of oolong with the making of red tea. Many tea makers did not want it. The liquor was amber red, and nobody knew who would buy that. A few tried it all the same, there was a competition that same year, and the gardens began to grow again.",
+    "text": "Luye is a tea district in Taitung. In the 1980s its early spring and late winter tea was sought after, and at the height there were fifty or sixty factories. Then drinkers turned to high mountain tea, and tea came in from abroad. In time only a dozen or so factories were left, and gardens went wild.\n\nIn 2008 Wu Shengshun and his team at the government tea station in Taitung offered the farmers something new. It combined the making of oolong with the making of red tea. Many tea makers did not want it. The liquor was red, and nobody knew who would buy that. A few tried it all the same, there was a competition that same year, and the gardens began to grow again.",
     "sourceIds": [
       "business-weekly-red-oolong",
       "moa-red-oolong-2012"

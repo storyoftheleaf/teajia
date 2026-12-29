@@ -36,7 +36,7 @@ Feng called it Yun Hong. Yun is for Yunnan, and it also means cloud, for the red
 
 ## The first batch to London {#history-history}
 
-The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1938 by one account and in 1939 by another. [cite:zhwiki-dianhong] Dian Hong is a young style from a very old tea region. [cite:global-tea-hut-2017-08-p21]
+The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1939, though one account says 1938. [cite:zhwiki-dianhong] Dian Hong is a young style from a very old tea region. [cite:global-tea-hut-2017-08-p21]
 
 ## Yang to pu'er's yin {#definition-tcm}
 
