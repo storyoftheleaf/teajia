@@ -1169,7 +1169,7 @@ describe('website order lifecycle', () => {
     const db = seed();
     const id = (await create(db)).result.invoice_id;
     expect((await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending', shipping_cost_usd: 0 }, 'PUT')).status).toBe(200);
-    // The seller counted the tea out by hand before the money came (Max, TJB-00008).
+    // The seller counted the tea out by hand before the money came.
     db.sqlite.prepare('UPDATE products SET stock_grams = 10 WHERE id = ?').run('tea-a');
     expect((await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 14, method_label: 'Wise tag' })).status).toBe(201);
     expect(invoice(db, id)).toMatchObject({ inventory_deducted: 0 });

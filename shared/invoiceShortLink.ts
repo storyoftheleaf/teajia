@@ -1,4 +1,4 @@
-// The short invoice link: teajia.com/i/TJB-00007-c6c1e92016bf (Adrian, 2026-11-27).
+// The short invoice link: teajia.com/i/TJB-00007-0a1b2c3d4e5f (Adrian, 2026-11-27).
 //
 // The long pay link carries the recipient, store, amount, currency, reference
 // and share token in its query string. The short one carries only the invoice

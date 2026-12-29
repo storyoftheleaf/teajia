@@ -117,7 +117,7 @@ these rules:
   an easy override, a step in a different order, a habit the site doesn't
   expect.
 - **The agent path:** for each job, can an agent do it through the Teajia
-  connector in one sentence, the way `make_invoice` turns "Max took 50 g of
+  connector in one sentence, the way `make_invoice` turns "Mei took 50 g of
   the red at the usual price" into a priced invoice and pay link? Name the
   tool that exists, or the one that's missing.
 - A short list. No UI ideas yet.

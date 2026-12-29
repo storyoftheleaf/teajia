@@ -37,7 +37,7 @@ The ten problems found by the automated walk of 2026-12-12 (sandbox, phone size;
 
 ## 1. The buyer's path, from invoice to reorder
 
-Done once: Max's invoice TJB-00008, paid, delivered, opening as his receipt (2026-12-05, [evidence](LAUNCH_VALIDATION.md#flagship-journeys)). Adrian now sends invoices through the site.
+Done once: a real invoice, paid, delivered, opening as his receipt (2026-12-05, [evidence](LAUNCH_VALIDATION.md#flagship-journeys)). Adrian now sends invoices through the site.
 
 **Finish line:** a new buyer opens an invoice on their phone, reads each tea, keeps what they like, pays, receives it, and later finds the same tea again and reorders without asking how.
 

@@ -8677,7 +8677,7 @@ const handleUpdateInvoiceDetails: Handler = async (request, env, params) => {
   if (!plan.ok) return restError(400, plan.message, plan.error);
   if (plan.sets.length === 0) return json({ success: true, changed: [] });
   // A name fixed on the invoice is fixed on the customer too (Adrian,
-  // 2026-11-28, "Her name is Tiya"), when the customer was called what the
+  // 2026-11-28), when the customer was called what the
   // invoice was: a customer named differently on purpose is left alone.
   const newName = typeof body.customer_name === 'string' ? body.customer_name.trim() : '';
   const customer = newName && invoice.customer_id ? await env.DB.prepare(
@@ -10251,7 +10251,7 @@ interface PersonCollectionRow {
  * The person's collection: the destination the profile's tea section points
  * at. A collection this user curated (created or named as curator), still
  * active, published to this person's own page (target_id is their
- * contributor row). A link the person sent to someone else (Daniel's
+ * contributor row). A link the person sent to someone else (a customer's
  * samples, a "send my saved teas" link) is also a 'person' publication but
  * names no page of theirs, so it is never their page's collection, and its
  * teas are never rewritten from their favorites. Newest publication wins. `live` keeps only
@@ -31174,6 +31174,30 @@ const handleMintInvoicePayLink: Handler = async (request, env, params) => {
     if (payment.hold_expired) return json({ error: HOLD_EXPIRED_MESSAGE, code: 'invoice_hold_expired', payment }, 409);
     if (row.status === 'Draft' && payment.outstanding_usd > 0 && row.source_inquiry_id) {
       return json({ ...checkoutPaymentRefusal({ status: 'Draft', payment_deadline: null }), payment }, 409);
+    }
+    // A paid invoice's link opens as the receipt. The shop's own Copy link asks
+    // for it by name; every other caller still hears that nothing is owed. Only
+    // the link the invoice already has is given: none is made here.
+    const asked = await request.clone().json().catch(() => null) as { receipt?: unknown } | null;
+    if (asked?.receipt === true && payment.has_methods && payment.outstanding_usd <= 0 && row.status !== 'Void') {
+      const link = await env.DB.prepare('SELECT token FROM payment_share_links WHERE invoice_id = ? AND account_id = ?')
+        .bind(row.id, ctx.accountId).first<{ token: string }>();
+      const shortPath = invoiceShortPath(row.invoice_number as string | null, link?.token);
+      if (shortPath) {
+        await logPlatformAction(env, 'pay_access.invoice_link_shared', ctx.userId, ctx.email, 'invoice', row.id as string,
+          { recipient_slug: payment.recipient_slug, receipt: true }, ctx.accountId, ctx.accountId);
+        return json({
+          url: `${shortLinkOrigin(appOrigin(env))}${shortPath}`,
+          pay_url: null,
+          receipt: true,
+          invoice_number: (row.invoice_number as string | null) ?? null,
+          customer_name: (row.customer_name as string | null) ?? null,
+          customer_whatsapp: (row.customer_whatsapp as string | null) ?? null,
+          recipient_name: payment.recipient_name,
+          outstanding_usd: payment.outstanding_usd,
+          display_currency: (row.display_currency as string | null) ?? null,
+        });
+      }
     }
     const reason = payment.has_methods ? 'Nothing is outstanding on this order' : 'The recipient has not published transfer details';
     return json({ error: reason, code: payment.has_methods ? 'invoice_settled' : 'no_methods', payment }, 409);

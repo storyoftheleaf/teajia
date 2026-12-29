@@ -1,7 +1,7 @@
 /**
  * Settle a paid order whose goods already left the shelf by hand.
  *
- * Max's TJB-00008 (2026-11-29): Adrian counted the tea and pieces out of Stock
+ * A real order (2026-11-29): Adrian counted the tea and pieces out of Stock
  * as he handed them over, then the Wise payment came. Confirming the payment
  * tried to take the stock again, found the teapot at 0 and stopped with
  * "stock needs attention", so the paid order could never be marked handed
