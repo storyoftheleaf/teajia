@@ -276,6 +276,8 @@
   --wisdom-mountain-min: 120px;                  /* the drawn mountain inside a zoomed name */
   --wisdom-mountain-max: 260px;
   --wisdom-mountain-phone: 200px;
+  --wisdom-threads-land: 420px;                  /* the mountain with the threads on it */
+  --wisdom-threads-land-phone: 230px;
   --wisdom-hairline: 1px;
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
   --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(184, 146, 78, 0.05);

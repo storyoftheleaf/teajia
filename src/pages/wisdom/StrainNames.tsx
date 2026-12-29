@@ -8,33 +8,36 @@
  * page links to it.
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import NamesZoom, { type ZoomName } from '../../components/shared/NamesZoom';
 import { CELL_CLASS, FACT, MEASURE, NAME_CLASS, QUIET_LINK, RULE_FULL, SPACE } from './frame';
+import type PhoenixThreads from './PhoenixThreads';
+import type { MountainThread } from './PhoenixThreads';
 import { Fact, SectionHead } from './wisdomShared';
+import { useStepParam } from '../../hooks/useStepParam';
 
 interface StrainName { name: string; native?: string; meaning?: string; plant?: string }
 interface StrainGroup { id: string; label: string; native: string; meaning?: string; names: StrainName[] }
 /** `leaf` is what is unique about the plant itself; `facts` are [label, words] pairs, such as what people taste; `factsFrom` is where both come from. */
 interface StrainStory extends StrainName { teaser?: string; metres?: number; leaf?: string; facts?: string[][]; factsFrom?: string; story: string; source: string }
-/** Trees whose stories touch, why, and what each one's part in it is. */
-interface StrainThread { name: string; why: string; names: Record<string, string> }
 /** `word` is what the plants are called on the page: trees, bushes. `heading` replaces "The bushes you will meet". */
-interface StrainLists { word: string; heading?: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[]; threads?: StrainThread[]; Mountain?: React.ComponentType<{ name: string; metres: number }> }
+interface StrainLists { word: string; heading?: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[]; threads?: MountainThread[]; Mountain?: React.ComponentType<{ name: string; metres: number }>; Threads?: typeof PhoenixThreads }
 
 /** A story file that holds its own threads: JSON gives every thread its own shape, so its names are read as one kind here. */
 const told = (file: Pick<StrainLists, 'common' | 'rarer'> & { threads: unknown }) => ({ ...file, threads: file.threads as StrainThread[] });
 
 const LISTS: Record<string, () => Promise<StrainLists>> = {
   dancong: async () => {
-    const [stories, names, threads, mountain] = await Promise.all([
+    const [stories, names, threads, mountain, drawn] = await Promise.all([
       import('../../../data/tea-wisdom-source/dancong-stories.json'),
       import('../../../data/tea-wisdom-source/dancong-names.json'),
       import('../../../data/tea-wisdom-source/dancong-threads.json'),
       import('./PhoenixMountain'),
+      import('./PhoenixThreads'),
     ]);
-    return { word: 'trees', ...stories.default, groups: names.default, threads: threads.default as unknown as StrainThread[], Mountain: mountain.default };
+    return { word: 'trees', ...stories.default, groups: names.default, threads: threads.default as unknown as MountainThread[], Mountain: mountain.default, Threads: drawn.default };
   },
   yancha: async () => ({ word: 'bushes', ...told((await import('../../../data/tea-wisdom-source/yancha-stories.json')).default) }),
   'fujian-white': async () => ({ word: 'bushes', ...told((await import('../../../data/tea-wisdom-source/baicha-stories.json')).default), rarer: undefined }),
@@ -159,6 +162,7 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
   const [lists, setLists] = useState<StrainLists | null>(null);
   const [withRarer, setWithRarer] = useState(false);
   const [asList, setAsList] = useState(false);
+  const [, openName] = useStepParam('name');
   useEffect(() => {
     let live = true;
     setLists(null); setWithRarer(false);
@@ -175,8 +179,18 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
   const { word, heading, common, rarer = [], groups = [] } = lists;
   // One or two names leave nothing to give way, so they stay a list.
   const few = common.length + rarer.length < 3;
+  // A tree picked under the list: the names above may have to grow first. They do, with the page held
+  // where the person is, so that Back comes out to the same view.
+  const openFromThreads = (name: string) => {
+    const threadsTop = () => document.getElementById('threads')?.getBoundingClientRect().top ?? 0;
+    const was = threadsTop();
+    flushSync(() => { setAsList(false); if (rarer.some(entry => entry.name === name)) setWithRarer(true); });
+    window.scrollBy({ top: threadsTop() - was, behavior: 'instant' });
+    openName(idOf({ name }));
+  };
 
   return (
+    <>
     <section id="bushes" className={SPACE.section} aria-labelledby="bushes-heading">
       <SectionHead id="bushes-heading" label={heading ?? `The ${word} you will meet`} count={common.length} />
       {asList || few ? <StoryFolds entries={shown} /> : (
@@ -225,6 +239,8 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
         </details>
       )}
     </section>
+    {lists.Threads && lists.threads && <lists.Threads threads={lists.threads} trees={[...common, ...rarer]} go={openFromThreads} />}
+    </>
   );
 };
 
