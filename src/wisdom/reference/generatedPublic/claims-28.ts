@@ -3,6 +3,74 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "okumidori:uses",
+    "pageId": "okumidori",
+    "sectionKey": "uses",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made from it and what people notice",
+    "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "old-tea-stems:definition",
+    "pageId": "old-tea-stems",
+    "sectionKey": "definition",
+    "label": "Stems as a tea of their own",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [
+      {
+        "original": "茶梗",
+        "pinyin": "cha geng",
+        "gloss": "tea stem"
+      },
+      {
+        "original": "老茶梗",
+        "pinyin": "lao cha geng",
+        "gloss": "old tea stems"
+      },
+      {
+        "original": "茎茶",
+        "pinyin": "kuki cha",
+        "gloss": "stem tea, Japanese"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the term",
+    "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
+    "sourceIds": [
+      "wikipedia-kukicha"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "old-tea-stems:notice",
     "pageId": "old-tea-stems",
     "sectionKey": "notice",
@@ -872,85 +940,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2021-07-p17",
       "global-tea-hut-2021-07-p41"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:mist-and-climate",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "mist-and-climate",
-    "label": "Mist, cool air and slow leaf",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "山韵",
-        "pinyin": "shān yùn",
-        "gloss": "mountain rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "The climate of the tea gardens on Phoenix Mountain, and why the trade values it.",
-    "text": "People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:mist-and-climate-why",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "mist-and-climate-why",
-    "label": "What mist does to the leaf",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What mist and soft light do to tea leaf",
-    "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
-    "sourceIds": [
-      "tea-shading-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:old-trees",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "old-trees",
-    "label": "The old trees",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古茶树",
-        "pinyin": "gǔ cháshù",
-        "gloss": "old tea tree"
-      },
-      {
-        "original": "宋种",
-        "pinyin": "Sòngzhǒng",
-        "gloss": "Song variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
-    "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

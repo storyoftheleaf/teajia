@@ -480,6 +480,20 @@
     "expressions": null,
     "sensory": null
   },
+  "jin-mu-dan": {
+    "description": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Wuyi Rock Oolong": {}
+    },
+    "sensory": null
+  },
   "jin-xuan": {
     "description": "Jin Xuan is TTES 12, a small-leaf cultivar bred by Taiwan's national tea station and named in 1981. The breeder Wu Zhenduo named it after his grandmother; xuan is the daylily. Growers still call it number 27, from its trial code 2027. In a 2011 estimate it was the second most planted tea in Taiwan, after Qing Xin.",
     "plantType": "",
@@ -823,6 +837,20 @@
     },
     "sensory": null
   },
+  "qi-dan": {
+    "description": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Wuyi Rock Oolong": {}
+    },
+    "sensory": null
+  },
   "qi-lan": {
     "description": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
     "plantType": "",
@@ -947,6 +975,20 @@
     "distribution": null,
     "expressions": {
       "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
+  "rui-xiang": {
+    "description": "What stands out about Rui Xiang is how forgiving it is. Chen Rongbing, who bred it, says it makes good green tea, red tea or oolong and does not ask for much skill. As rock tea it smells of flowers and sweet fruit, and he says that at its best some people take it for Rou Gui. It is picked a week to ten days after its mother, Huang Dan, the Anxi bush also sold as Huang Jin Gui.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Wuyi Rock Oolong": {}
     },
     "sensory": null
   },

@@ -3,6 +3,63 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "lugu:on-a-label",
+    "pageId": "lugu",
+    "sectionKey": "on-a-label",
+    "label": "Lugu on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鹿谷",
+        "pinyin": "Lùgǔ",
+        "gloss": "Lugu"
+      },
+      {
+        "original": "凍頂",
+        "pinyin": "Dòngdǐng",
+        "gloss": "Dong Ding; frozen peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the word Lugu on a tea record does and does not establish",
+    "text": "Lugu on a label or a record says the tea was grown in that township. It does not say the tea is Dong Ding oolong, and it does not say how the tea was made, whether roasted or not. Local grade marks that appear on Lugu tea are a separate matter from the place. The name Dong Ding is also used for the style when it is made outside Lugu, so Lugu is the stronger place claim of the two.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lugu:where-it-is",
+    "pageId": "lugu",
+    "sectionKey": "where-it-is",
+    "label": "Where Lugu is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鹿谷",
+        "pinyin": "Lùgǔ",
+        "gloss": "Lugu; literally deer valley"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lugu Township as a place: location in Nantou, setting, and what a record means by it",
+    "text": "Lugu is a mountain township in the south west of Nantou County, in central Taiwan. It sits in the foothills of the Central Mountain Range and is a township of valleys, bamboo forest and tea gardens. Xitou, Shan Lin Xi and Dong Ding mountain are all known place names in or beside it. On a tea record, Lugu names a township, which is a finer place than the county Nantou and a larger one than any single mountain or garden inside it.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "luxi:land-and-river",
     "pageId": "luxi",
     "sectionKey": "land-and-river",
@@ -886,79 +943,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2018-08-p4",
       "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:standing",
-    "pageId": "mao-xie",
-    "sectionKey": "standing",
-    "label": "An everyday Anxi oolong",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Price, substitution and unknown parentage",
-    "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
-    "sourceIds": [
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:trichomes-why",
-    "pageId": "mao-xie",
-    "sectionKey": "trichomes-why",
-    "label": "What is in the down",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea leaf hairs, measured on a different cultivar",
-    "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
-    "sourceIds": [
-      "cao-trichomes-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "matcha:colour-why",
-    "pageId": "matcha",
-    "sectionKey": "colour-why",
-    "label": "Why one powder differs so much from another",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "matcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "覆い香",
-        "pinyin": "ooika",
-        "gloss": "covering aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "theanine range and covering aroma",
-    "text": "Because the whole leaf is drunk, everything in it reaches the bowl, and the growing shows plainly. Shade and an early picking keep theanine, the savoury amino acid, in the leaf and keep catechins down. A 2026 review compared matcha sold in Japan: the three samples richest in theanine averaged about 41 mg per gram and the three poorest about 8.5, and the poorer ones had more of the main catechin. The authors point to later harvests and short shading. The smell that recalls seaweed comes largely from dimethyl sulfide, released from a substance in shaded leaf when it is heated.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026",
-      "wikipedia-tencha-en"
     ],
     "reviewState": "approved"
   }

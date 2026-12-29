@@ -5,6 +5,345 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tian-jian:piling-why",
+    "pageId": "tian-jian",
+    "sectionKey": "piling-why",
+    "label": "A pile measured in hours",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tian-jian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "one laboratory inoculation study",
+    "text": "Ripe pu'er lies in its heap for weeks. Tianjian is piled for a day or less, and a 2026 study calls this short stage critical to the tea and hard to keep steady. To see what the microbes do in so little time, the researchers added a bacterium and a yeast to one batch and left another alone. In the batch with the added microbes the pile got going sooner, polyphenols ended a third lower, and theabrownins, the brown pigments of dark tea, came out at more than double. That was an experiment and not the usual practice, but it shows how much of the change, even in a single day, rides on what is living in the heap.",
+    "sourceIds": [
+      "yu-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "one laboratory inoculation study",
+        "text": "Ripe pu'er lies in its heap for weeks. Tianjian is piled for a day or less, and a 2026 study calls this short stage critical to the tea and hard to keep steady. To see what the microbes do in so little time, the researchers added a bacterium and a yeast to one batch and left another alone. In the batch with the added microbes the pile got going sooner, polyphenols ended a third lower, and theabrownins, the brown pigments of dark tea, came out at more than double. That was an experiment and not the usual practice, but it shows how much of the change, even in a single day, rides on what is living in the heap.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; 24 hours, 33.56 and 112.17 percent match",
+        "evidenceIds": [
+          "EVIDENCE-38D69A96D3FE72B611853CE7",
+          "EVIDENCE-F74332916963B0CAF7D5CFDC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-bing:ageing-why",
+    "pageId": "tie-bing",
+    "sectionKey": "ageing-why",
+    "label": "Why a dense disc keeps its youth",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tie-bing"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why dense pressing is thought to slow ageing",
+    "text": "Raw pu'er ages partly through the work of yeasts and moulds, and what they can do depends on the water they can reach. A 2026 study kept raw pu'er at controlled water activity, a measure of the free water in the leaf, and found microbes more active above 0.60. A second trial, over three years, found that more water sped up dozens of the chemical changes tied to age. Hard pressing leaves fewer paths for damp air to reach the middle of a cake, which fits the usual view that tightly pressed tea ages more slowly. How much slower an iron cake changes than a stone pressed one has not been measured.",
+    "sourceIds": [
+      "aw-puerh-storage-2026",
+      "global-tea-hut-2014-09-p15",
+      "ma-storage-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why dense pressing is thought to slow ageing",
+        "text": "Raw pu'er ages partly through the work of yeasts and moulds, and what they can do depends on the water they can reach. A 2026 study kept raw pu'er at controlled water activity, a measure of the free water in the leaf, and found microbes more active above 0.60. A second trial, over three years, found that more water sped up dozens of the chemical changes tied to age. Hard pressing leaves fewer paths for damp air to reach the middle of a cake, which fits the usual view that tightly pressed tea ages more slowly. How much slower an iron cake changes than a stone pressed one has not been measured.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-4A39D5BC5384A421A931EFED",
+          "EVIDENCE-6D1DF22134851F0F4B4610B5",
+          "EVIDENCE-FF3428D51D2CD428E6EE10F4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-bing:definition",
+    "pageId": "tie-bing",
+    "sectionKey": "definition",
+    "label": "What an iron cake is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tie-bing"
+    },
+    "terms": [
+      {
+        "original": "铁饼",
+        "pinyin": "tie bing",
+        "gloss": "iron cake"
+      }
+    ],
+    "rev": 1,
+    "scope": "The pressed form, any pu'er",
+    "text": "An iron cake, tie bing, is pu'er pressed very hard into a flat disc. The leaf goes straight into a metal mould with no cloth bag around it, and the name comes from how dense and hard the result is. It is still a cake in shape, so the word tells you how the tea was pressed. It does not tell you the grade, the place, or whether the leaf is raw or ripe.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The pressed form, any pu'er",
+        "text": "An iron cake, tie bing, is pu'er pressed very hard into a flat disc. The leaf goes straight into a metal mould with no cloth bag around it, and the name comes from how dense and hard the result is. It is still a cake in shape, so the word tells you how the tea was pressed. It does not tell you the grade, the place, or whether the leaf is raw or ripe.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-CA819F634987DE17FAF9E5BB",
+          "EVIDENCE-A8805820234DDC23BF931601"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-bing:making",
+    "pageId": "tie-bing",
+    "sectionKey": "making",
+    "label": "Metal in place of cloth",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tie-bing"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Pressing method compared with stone and cloth",
+    "text": "Most cakes are steamed, gathered into a cloth bag, twisted shut and pressed under a stone block, traditionally with someone standing on it. The knot of cloth leaves a hollow in the back. An iron cake skips the bag, so steamed leaf meets metal and there is no knot to leave its mark. The back comes out flat, and the edge stands squarer than the soft, rounded rim of a cake shaped in cloth.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pressing method compared with stone and cloth",
+        "text": "Most cakes are steamed, gathered into a cloth bag, twisted shut and pressed under a stone block, traditionally with someone standing on it. The knot of cloth leaves a hollow in the back. An iron cake skips the bag, so steamed leaf meets metal and there is no knot to leave its mark. The back comes out flat, and the edge stands squarer than the soft, rounded rim of a cake shaped in cloth.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-97E21FEB31C9C0804205F797",
+          "EVIDENCE-D93A29517DE970BAA05EE450"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-bing:notice",
+    "pageId": "tie-bing",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tie-bing"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Physical and sensory notes, raw iron cakes",
+    "text": "People often notice a hard disc that resists the pick, a flat back with no hollow, leaf that opens slowly over several infusions, and a young raw cake that stays green, firm and bitter for longer than a loosely pressed one.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Physical and sensory notes, raw iron cakes",
+        "text": "People often notice a hard disc that resists the pick, a flat back with no hollow, leaf that opens slowly over several infusions, and a young raw cake that stays green, firm and bitter for longer than a loosely pressed one.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-guan-yin:clone-why",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "clone-why",
+    "label": "Why every bush is a cutting",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genome structure and clonal propagation",
+    "text": "A tea flower generally cannot set seed with its own pollen, so each seedling mixes two parents and comes out as a new plant. Tie Guan Yin is especially mixed inside: when its genome was read in 2021, the two copies it carries differed at 2.31% of positions. A seed from it would not be Tie Guan Yin, so growers copy the bush by cuttings. The authors date its selection to the reign of the Yongzheng emperor, 1723 to 1735. In about 300 years of copying, small mutations have piled up, enough to help researchers tell its two sets of chromosomes apart.",
+    "sourceIds": [
+      "zhang-tieguanyin-genome-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genome structure and clonal propagation",
+        "text": "A tea flower generally cannot set seed with its own pollen, so each seedling mixes two parents and comes out as a new plant. Tie Guan Yin is especially mixed inside: when its genome was read in 2021, the two copies it carries differed at 2.31% of positions. A seed from it would not be Tie Guan Yin, so growers copy the bush by cuttings. The authors date its selection to the reign of the Yongzheng emperor, 1723 to 1735. In about 300 years of copying, small mutations have piled up, enough to help researchers tell its two sets of chromosomes apart.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every figure checked in the 2021 genome paper",
+        "evidenceIds": [
+          "EVIDENCE-8DA9497B5D876813D2D37924",
+          "EVIDENCE-DEE4FB03FACF4DE0895D1664",
+          "EVIDENCE-C2D4F2EFEAF05E1B35EC2FDB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-guan-yin:definition",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "definition",
+    "label": "The bush behind the name",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "tie guan yin",
+        "gloss": "iron Guanyin, the bodhisattva of mercy"
+      },
+      {
+        "original": "红心歪尾桃",
+        "pinyin": "hong xin wai wei tao",
+        "gloss": "red heart, crooked tail peach, a growers' nickname"
+      }
+    ],
+    "rev": 1,
+    "scope": "The cultivar, its home and its habit",
+    "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
+    "sourceIds": [
+      "guo-tieguanyin-benshan-2019",
+      "wikipedia-zh-tieguanyin-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The cultivar, its home and its habit",
+        "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: BMC Genomics 2019 gives habit and home; nickname quoted from encyclopedia; both opened",
+        "evidenceIds": [
+          "EVIDENCE-76EFFC1A9036BA0F8E608B01",
+          "EVIDENCE-B26EF303CBCCAAC8A53E388C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-guan-yin:lookalikes",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "lookalikes",
+    "label": "Its stand-ins",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Substitution among Anxi cultivars",
+    "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
+    "sourceIds": [
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Substitution among Anxi cultivars",
+        "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Substitution and test result both opened in the 2022 study",
+        "evidenceIds": [
+          "EVIDENCE-06C767AC3A48ED3575ACA49D",
+          "EVIDENCE-41B8E32BD223D28BAF56396B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-guan-yin:notice",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "观音韵",
+        "pinyin": "Guanyin yun",
+        "gloss": "Guanyin rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "Commonly noticed traits of the cultivar and its tea",
+    "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Commonly noticed traits of the cultivar and its tea",
+        "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fragrance and Guanyin rhyme quoted in the 2018 article; bush traits proven above",
+        "evidenceIds": [
+          "EVIDENCE-2BA93E5A8BDA9DDE63B2EC68"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tie-guan-yin:origin",
     "pageId": "tie-guan-yin",
     "sectionKey": "origin",
@@ -27,9 +366,9 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "the Wang account"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "The two claimed mother bushes",
-    "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
+    "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
     "sourceIds": [
       "global-tea-hut-2018-08-p23",
       "guo-tieguanyin-benshan-2019"
@@ -43,6 +382,18 @@ export const PART: readonly DraftClaim[] = [
         "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
         "approvedAt": "2026-12-24",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both legends read in the 2018 article; the two original plants are described in the 2019 study",
+        "evidenceIds": [
+          "EVIDENCE-68C24A0341B44B34BEFC643B",
+          "EVIDENCE-1F3D8228976EFB41837F95E6"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The two claimed mother bushes",
+        "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
+        "approvedAt": "2026-12-29",
+        "reason": "Wording corrected against the sources after a separate reader, 2026-12-29.",
         "evidenceIds": [
           "EVIDENCE-68C24A0341B44B34BEFC643B",
           "EVIDENCE-1F3D8228976EFB41837F95E6"
@@ -595,374 +946,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "Oolong from Anxi; osmanthus only on teas named for it",
         "text": "In the light style: orchid and other flowers, a fresh, clean cup and a sweet aftertaste. In the roasted style: toast and charcoal, caramel or honey, stone or dried fruit, nuts, and a liquor that runs from gold to amber.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:definition",
-    "pageId": "tieguanyin",
-    "sectionKey": "definition",
-    "label": "What Tieguanyin is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "铁观音",
-        "pinyin": "tiě guānyīn",
-        "gloss": "iron Guanyin"
-      },
-      {
-        "original": "安溪",
-        "pinyin": "ānxī",
-        "gloss": "Anxi"
-      },
-      {
-        "original": "西坪",
-        "pinyin": "xīpíng",
-        "gloss": "Xiping"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Tieguanyin is the name of a tea cultivar and of the oolong made from it. The tea comes from Anxi County in southern Fujian, where the name is protected as Anxi Tieguanyin, and the trade names Xiping township in Anxi as the place it began; Gande is another of the best-known Anxi townships. The name joins iron and Guanyin, the bodhisattva of mercy. The finished leaf is usually rolled into tight balls that open slowly in the cup. Outside Anxi, in Taiwan above all, the name can mean a way of making the tea rather than the plant.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Tieguanyin is the name of a tea cultivar and of the oolong made from it. The tea comes from Anxi County in southern Fujian, where the name is protected as Anxi Tieguanyin, and the trade names Xiping township in Anxi as the place it began; Gande is another of the best-known Anxi townships. The name joins iron and Guanyin, the bodhisattva of mercy. The finished leaf is usually rolled into tight balls that open slowly in the cup. Outside Anxi, in Taiwan above all, the name can mean a way of making the tea rather than the plant.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:grades",
-    "pageId": "tieguanyin",
-    "sectionKey": "grades",
-    "label": "Grades",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "特级",
-        "pinyin": "tèjí",
-        "gloss": "special grade"
-      },
-      {
-        "original": "一级",
-        "pinyin": "yījí",
-        "gloss": "first grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Anxi Tieguanyin has a national standard, GB 19598, first in force in 2005 and since replaced by a 2025 version. Brands print grade words such as tèjí, special grade, and yījí, first grade, in their names and listings.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Anxi Tieguanyin has a national standard, GB 19598, first in force in 2005 and since replaced by a 2025 version. Brands print grade words such as tèjí, special grade, and yījí, first grade, in their names and listings.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:guanyin-rhyme",
-    "pageId": "tieguanyin",
-    "sectionKey": "guanyin-rhyme",
-    "label": "Guanyin rhyme",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "guānyīn yùn",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "The quality the trade prizes in good Tieguanyin is called Guanyin rhyme, guanyin yun. It is a tasting word for the whole effect: an orchid or floral fragrance, a thick, sweet taste, and an aftertaste and throat feeling that lingers. Good Tieguanyin is said to stay fragrant after seven infusions, a trade saying rather than a tested limit.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "The quality the trade prizes in good Tieguanyin is called Guanyin rhyme, guanyin yun. It is a tasting word for the whole effect: an orchid or floral fragrance, a thick, sweet taste, and an aftertaste and throat feeling that lingers. Good Tieguanyin is said to stay fragrant after seven infusions, a trade saying rather than a tested limit.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:history",
-    "pageId": "tieguanyin",
-    "sectionKey": "history",
-    "label": "How Tieguanyin began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Two stories are told of how Tieguanyin began, both set in Xiping and both folk accounts, not records. In one, a farmer named Wei dreams of Guanyin, is led to a tea plant and grows it, in the Yongzheng reign of the 1720s and 1730s. In the other, a scholar named Wang finds a tea plant and presents its tea to the Qianlong emperor, who names it. Anxi sources date the making of oolong in Anxi to about 1725 to 1735.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Two stories are told of how Tieguanyin began, both set in Xiping and both folk accounts, not records. In one, a farmer named Wei dreams of Guanyin, is led to a tea plant and grows it, in the Yongzheng reign of the 1720s and 1730s. In the other, a scholar named Wang finds a tea plant and presents its tea to the Qianlong emperor, who names it. Anxi sources date the making of oolong in Anxi to about 1725 to 1735.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:making",
-    "pageId": "tieguanyin",
-    "sectionKey": "making",
-    "label": "How Tieguanyin is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "绿叶红镶边",
-        "pinyin": "lǜyè hóng xiāngbiān",
-        "gloss": "green leaf, red rim"
-      },
-      {
-        "original": "包揉",
-        "pinyin": "bāo róu",
-        "gloss": "cloth-wrap rolling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "The leaf is picked when the shoot has opened, withered in the late-afternoon sun, cooled, then shaken and rested in rounds. Shaking bruises the leaf edges so they turn red while the middle stays green, the green leaf with a red rim. The leaf is fixed in a hot pan or drum and rolled. To make the balls, it is wrapped in cloth, rolled and pressed, dried a little, and wrapped again, several times over, each round tightening it. It is finished with a slow drying at low heat.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "The leaf is picked when the shoot has opened, withered in the late-afternoon sun, cooled, then shaken and rested in rounds. Shaking bruises the leaf edges so they turn red while the middle stays green, the green leaf with a red rim. The leaf is fixed in a hot pan or drum and rolled. To make the balls, it is wrapped in cloth, rolled and pressed, dried a little, and wrapped again, several times over, each round tightening it. It is finished with a slow drying at low heat.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:notice-aged",
-    "pageId": "tieguanyin",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Tieguanyin",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "A smoother, rounder, softer cup with the fire gone, a liquor turned orange-red or reddish-brown, and often a soft fruity sourness.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "A smoother, rounder, softer cup with the fire gone, a liquor turned orange-red or reddish-brown, and often a soft fruity sourness.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:osmanthus",
-    "pageId": "tieguanyin",
-    "sectionKey": "osmanthus",
-    "label": "Osmanthus Tieguanyin",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "anxi"
-      ],
-      "name_includes": [
-        "osmanthus"
-      ]
-    },
-    "terms": [
-      {
-        "original": "桂花铁观音",
-        "pinyin": "guìhuā tiěguānyīn",
-        "gloss": "osmanthus Tieguanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:styles",
-    "pageId": "tieguanyin",
-    "sectionKey": "styles",
-    "label": "Light, roasted and aged",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "清香",
-        "pinyin": "qīngxiāng",
-        "gloss": "light fragrance"
-      },
-      {
-        "original": "浓香",
-        "pinyin": "nóngxiāng",
-        "gloss": "strong fragrance"
-      },
-      {
-        "original": "陈香",
-        "pinyin": "chénxiāng",
-        "gloss": "aged fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
         "approvedAt": "2026-11-24",
         "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
         "evidenceIds": []

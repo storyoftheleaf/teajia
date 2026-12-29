@@ -5,6 +5,106 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "qi-zi-bing",
+    "slug": "qi-zi-bing",
+    "kind": "leaf_grade",
+    "label": "Seven-son cake",
+    "visibility": "public",
+    "nativeName": "七子饼",
+    "classOf": "puer",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-05-p35",
+      "global-tea-hut-2020-05-p5",
+      "wikipedia-puer",
+      "wikipedia-zh-puer",
+      "wikipedia-zh-qizi-bing"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Seven cakes, one name",
+        "sourceIds": [
+          "wikipedia-puer",
+          "wikipedia-zh-puer",
+          "wikipedia-zh-qizi-bing"
+        ]
+      },
+      {
+        "key": "tong",
+        "label": "The tong and the case",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "global-tea-hut-2017-05-p35",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From round tea to seven sons",
+        "sourceIds": [
+          "global-tea-hut-2020-05-p5",
+          "wikipedia-zh-qizi-bing"
+        ]
+      },
+      {
+        "key": "weight-why",
+        "label": "Why 357 grams",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p19",
+          "wikipedia-puer",
+          "wikipedia-zh-qizi-bing"
+        ]
+      },
+      {
+        "key": "papers",
+        "label": "What travels with a cake",
+        "sourceIds": [
+          "global-tea-hut-2020-05-p5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qimen",
+    "slug": "qimen",
+    "kind": "major_region",
+    "label": "Qimen",
+    "visibility": "public",
+    "nativeName": "祁门",
+    "parentId": "anhui",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Qimen is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "Why people know Qimen",
+        "sourceIds": []
+      },
+      {
+        "key": "how-keemun-began",
+        "label": "How Keemun began",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p21"
+        ]
+      },
+      {
+        "key": "on-a-label",
+        "label": "Keemun on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "qing-xin",
     "slug": "qing-xin",
     "kind": "cultivar",
@@ -488,6 +588,41 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "rui-xiang",
+    "slug": "rui-xiang",
+    "kind": "cultivar",
+    "label": "Rui Xiang",
+    "visibility": "public",
+    "nativeName": "瑞香",
+    "growsIn": "wuyi-mountains",
+    "bredFrom": [
+      "huang-jin-gui"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Easy to grow, easy to like",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "The scent that woke a monk",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma",
+        "label": "Flowers and fruit in the cup",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      }
+    ]
+  },
+  {
     "id": "ruicaokui",
     "slug": "ruicaokui",
     "kind": "tea_type",
@@ -844,91 +979,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "plants-altitude-2025",
           "wang-altitude-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "shan-qie-ye",
-    "slug": "shan-qie-ye",
-    "kind": "cultivar",
-    "label": "Shan Qie Ye",
-    "visibility": "public",
-    "nativeName": "山茄叶",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A leaf like wild eggplant",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "shen-xiang",
-    "slug": "shen-xiang",
-    "kind": "leaf_grade",
-    "label": "Ginseng aroma",
-    "visibility": "public",
-    "nativeName": "参香",
-    "classOf": "any",
-    "leaf": "shou",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p41",
-      "global-tea-hut-2017-05-p17",
-      "global-tea-hut-2017-11-p49",
-      "raw-puer-storage-volatiles-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What ginseng aroma means on a tea",
-        "sourceIds": []
-      },
-      {
-        "key": "where",
-        "label": "Where you meet it",
-        "sourceIds": []
-      },
-      {
-        "key": "taste",
-        "label": "In the cup",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p17"
-        ]
-      },
-      {
-        "key": "infusions",
-        "label": "Across the steeps",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p41"
-        ]
-      },
-      {
-        "key": "where-why",
-        "label": "How the scent of raw pu'er changes with age",
-        "sourceIds": [
-          "raw-puer-storage-volatiles-2025"
-        ]
-      },
-      {
-        "key": "where-history",
-        "label": "Hong Kong's ginseng teas",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p49"
-        ]
-      },
-      {
-        "key": "chen-1992-tasting-history",
-        "label": "A taster’s 1992 shou example",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p49"
         ]
       }
     ]

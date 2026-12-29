@@ -6232,6 +6232,44 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "jin-mu-dan",
+      "slug": "jin-mu-dan",
+      "kind": "cultivar",
+      "label": "Jin Mu Dan",
+      "nativeName": "金牡丹",
+      "growsIn": "wuyi-mountains",
+      "bredFrom": [
+        "tie-guan-yin",
+        "huang-jin-gui"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "yue-2023-wuyi-aroma"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A glossy leaf with a purple bud",
+          "text": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
+          "sourceIds": []
+        },
+        {
+          "key": "story",
+          "label": "The flower that refused an empress",
+          "text": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
+          "sourceIds": []
+        },
+        {
+          "key": "aroma",
+          "label": "Flowers and fruit over the roast",
+          "text": "Every rock tea is roasted, but Jin Mu Dan's own scent comes through. When one tea master made rock tea from 16 bushes for a 2023 study, it was one of six that scored high for both flowers and fruit. Older Wuyi bushes in the same test, such as Tie Luo Han and Bei Dou, leaned to roast instead.",
+          "sourceIds": [
+            "yue-2023-wuyi-aroma"
+          ]
+        }
+      ]
+    },
+    {
       "id": "jin-xuan",
       "slug": "jin-xuan",
       "kind": "cultivar",
@@ -10915,6 +10953,40 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "qi-dan",
+      "slug": "qi-dan",
+      "kind": "cultivar",
+      "label": "Qi Dan",
+      "nativeName": "奇丹",
+      "growsIn": "wuyi-mountains",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "yue-2023-wuyi-aroma"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A bush that comes up red",
+          "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
+          "sourceIds": []
+        },
+        {
+          "key": "story",
+          "label": "The stand-in for Da Hong Pao",
+          "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
+          "sourceIds": []
+        },
+        {
+          "key": "aroma",
+          "label": "Flowers and fruit in the roast",
+          "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
+          "sourceIds": [
+            "yue-2023-wuyi-aroma"
+          ]
+        }
+      ]
+    },
+    {
       "id": "qi-lan",
       "slug": "qi-lan",
       "kind": "cultivar",
@@ -11676,6 +11748,43 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds and set seven Fujian oolongs beside them, Wuyi Rou Gui among them. Chloroplast DNA comes down from the seed parent alone. The Phoenix cinnamon tea paired with Lao Xian Weng, another Phoenix bush. Wuyi Rou Gui had a different neighbour, the Phoenix plant called Bai Yin. The two cinnamons, then, do not share a near mother line, at least in the samples that were read. The chloroplast genomes of all these teas are very alike, and the pollen parent stays unseen, so this is a hint about descent and not a family tree.",
           "sourceIds": [
             "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rui-xiang",
+      "slug": "rui-xiang",
+      "kind": "cultivar",
+      "label": "Rui Xiang",
+      "nativeName": "瑞香",
+      "growsIn": "wuyi-mountains",
+      "bredFrom": [
+        "huang-jin-gui"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "yue-2023-wuyi-aroma"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Easy to grow, easy to like",
+          "text": "What stands out about Rui Xiang is how forgiving it is. Chen Rongbing, who bred it, says it makes good green tea, red tea or oolong and does not ask for much skill. As rock tea it smells of flowers and sweet fruit, and he says that at its best some people take it for Rou Gui. It is picked a week to ten days after its mother, Huang Dan, the Anxi bush also sold as Huang Jin Gui.",
+          "sourceIds": []
+        },
+        {
+          "key": "story",
+          "label": "The scent that woke a monk",
+          "text": "An old book tells of a monk on Mount Lu who lay down on a flat rock one day and fell asleep. In his dream he smelled a flower, so strong that it woke him. He got up and followed the scent until he found it. He called it shui xiang, sleeping fragrance. People everywhere marvelled at it and took it for a lucky sign, and by changing one word they made it rui xiang, the fragrance of good fortune.\n\nThe book is about a thousand years old, and the flower is the winter daphne. The tea is young. Chen Rongbing and his colleagues at Fujian's tea institute picked it out from seedlings of Huang Dan, a bush known for its scent, and finished the work in 2003. While it was being tested it was called 305, and some growers still call it that.\n\nIt is often sold as an older bush, Bai Rui Xiang, the white one, which has its own story. They say that in a long drought a woodcutter saw a girl in white carrying water up the mountain before dawn. He followed her and watched her pour it out for a tea bush. When he came close she was gone, and only the bush was there, green, with a pale trunk.",
+          "sourceIds": []
+        },
+        {
+          "key": "aroma",
+          "label": "Flowers and fruit in the cup",
+          "text": "One tea master made rock tea from 16 different bushes for a 2023 study. Five of them were modern ones bred from Huang Dan, Rui Xiang and Jin Mu Dan among them. Compared two by two, most of the scent compounds that differed were stronger in Rui Xiang than in its four relatives, though one of them, Huang Guan Yin, had more scent in all. Tasters scored Rui Xiang high for both flowers and fruit.",
+          "sourceIds": [
+            "yue-2023-wuyi-aroma"
           ]
         }
       ]
@@ -13783,7 +13892,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "origin",
           "label": "Two first bushes",
-          "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
+          "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
           "sourceIds": [
             "global-tea-hut-2018-08-p23",
             "guo-tieguanyin-benshan-2019"

@@ -808,6 +808,74 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "jin-mu-dan:aroma",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit over the roast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-mu-dan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "Every rock tea is roasted, but Jin Mu Dan's own scent comes through. When one tea master made rock tea from 16 bushes for a 2023 study, it was one of six that scored high for both flowers and fruit. Older Wuyi bushes in the same test, such as Tie Luo Han and Bei Dou, leaned to roast instead.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jin-mu-dan:definition",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "definition",
+    "label": "A glossy leaf with a purple bud",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-mu-dan"
+    },
+    "terms": [
+      {
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "golden peony"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the leaf looks",
+    "text": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jin-mu-dan:story",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "story",
+    "label": "The flower that refused an empress",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-mu-dan"
+    },
+    "terms": [
+      {
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "golden peony"
+      }
+    ],
+    "rev": 1,
+    "scope": "The legend of the peony, told as a legend, and how the plant was bred",
+    "text": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jin-xuan:definition",
     "pageId": "jin-xuan",
     "sectionKey": "definition",
@@ -889,81 +957,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2015-03-p3",
       "wikipedia-jin-xuan-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-xuan:notice",
-    "pageId": "jin-xuan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of light Jin Xuan oolong",
-    "text": "Light Jin Xuan oolong is noted for a creamy or milky scent, light flowers sometimes likened to osmanthus, a thick, smooth liquor, and a mild, sweet finish.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-xuan:parentage-why",
-    "pageId": "jin-xuan",
-    "sectionKey": "parentage-why",
-    "label": "A grandchild of Qing Xin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [
-      {
-        "original": "硬枝红心",
-        "pinyin": "ying zhi hong xin",
-        "gloss": "hard-stem red heart, the father"
-      },
-      {
-        "original": "黄柑",
-        "pinyin": "huang gan",
-        "gloss": "an old Taiwan strain, a grandparent"
-      },
-      {
-        "original": "台农8号",
-        "pinyin": "tai nong ba hao",
-        "gloss": "the mother line"
-      }
-    ],
-    "rev": 1,
-    "scope": "Breeding record and DNA grouping",
-    "text": "Jin Xuan's mother was a breeding line called Tai Nong 8, and its father the old strain Ying Zhi Hong Xin. Tai Nong 8 was itself a cross of Huang Gan with Qing Xin, so Jin Xuan is a grandchild of Taiwan's main oolong bush. DNA does not simply follow the family tree. In a 2014 comparison of Taiwan teas, Jin Xuan fell on the branch with Huang Gan, its other grandparent, and apart from Qing Xin. Each seedling receives its own mix from its parents, so a grandchild can sit closer to one side of the family than the other.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-xuan:plant",
-    "pageId": "jin-xuan",
-    "sectionKey": "plant",
-    "label": "The bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Habit and where it grows",
-    "text": "Jin Xuan is vigorous and yields well, with rounder leaves than Qing Xin and a yellowish green cast across the field. It stands cold better than Cui Yu but not as well as Qing Xin, so it is mostly a tea of the lower and middle hills. It has also been planted outside Taiwan, where growing and production cost less.",
-    "sourceIds": [
-      "global-tea-hut-2015-03-p3",
-      "hu-taiwan-ssr-2023"
     ],
     "reviewState": "approved"
   }

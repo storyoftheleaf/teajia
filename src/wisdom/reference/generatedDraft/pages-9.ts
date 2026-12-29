@@ -5,6 +5,30 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mahei",
+    "slug": "mahei",
+    "kind": "tea_area",
+    "label": "Mahei",
+    "visibility": "public",
+    "nativeName": "麻黑",
+    "parentId": "greater-yiwu",
+    "leaf": "sheng",
+    "sourceIds": [
+      "ma-zhefeng-mahei-road",
+      "mengla-mahei-spring"
+    ],
+    "sections": [
+      {
+        "key": "village-road-and-harvest",
+        "label": "The road through Mahei",
+        "sourceIds": [
+          "ma-zhefeng-mahei-road",
+          "mengla-mahei-spring"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mahei-gushu-red",
     "slug": "mahei-gushu-red",
     "kind": "named_tea",
@@ -902,65 +926,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why old gardens differ underground",
         "sourceIds": [
           "ancient-tea-plantations-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mengsong",
-    "slug": "mengsong",
-    "kind": "tea_area",
-    "label": "Mengsong",
-    "visibility": "public",
-    "nativeName": "勐宋",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15",
-      "global-tea-hut-2018-03-p25",
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "sections": [
-      {
-        "key": "three-sides",
-        "label": "Three sides of one mountain",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "height",
-        "label": "Bare rock above, gardens below",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "baotang",
-        "label": "Baotang, old and new",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p25"
-        ]
-      },
-      {
-        "key": "people-history",
-        "label": "Traders and a wartime factory",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "Fragrance more than force",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "height-why",
-        "label": "What height does to the leaf",
-        "sourceIds": [
-          "wang-xishuangbanna-metabolomics-2026"
         ]
       }
     ]

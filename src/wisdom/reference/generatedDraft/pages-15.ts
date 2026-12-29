@@ -5,6 +5,74 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tribute-tea",
+    "slug": "tribute-tea",
+    "kind": "leaf_grade",
+    "label": "Tribute tea",
+    "visibility": "public",
+    "nativeName": "贡茶",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-04-p21",
+      "global-tea-hut-2017-04-p53",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31",
+      "wikipedia-zh-gongcha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea sent to the court",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53",
+          "wikipedia-zh-gongcha"
+        ]
+      },
+      {
+        "key": "song-history",
+        "label": "The cakes of Beiyuan",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p21",
+          "global-tea-hut-2017-04-p53"
+        ]
+      },
+      {
+        "key": "ming-history",
+        "label": "The order to stop the cakes",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53",
+          "wikipedia-zh-gongcha"
+        ]
+      },
+      {
+        "key": "puer-history",
+        "label": "Pu'er on the road to Beijing",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p25",
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "burden-why",
+        "label": "Why an honour was a burden",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53"
+        ]
+      },
+      {
+        "key": "on-a-label",
+        "label": "What the word on a label means now",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35"
+        ]
+      }
+    ]
+  },
+  {
     "id": "tuo-cha",
     "slug": "tuo-cha",
     "kind": "leaf_grade",
@@ -890,48 +958,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "rougui-origin-2023"
         ]
-      }
-    ]
-  },
-  {
-    "id": "wuzhou",
-    "slug": "wuzhou",
-    "kind": "major_region",
-    "label": "Wuzhou",
-    "visibility": "public",
-    "nativeName": "梧州",
-    "parentId": "guangxi",
-    "leaf": "dark",
-    "sourceIds": [
-      "wikipedia-wuzhou-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Wuzhou is",
-        "sourceIds": [
-          "wikipedia-wuzhou-2026"
-        ]
-      },
-      {
-        "key": "river-port",
-        "label": "The river port",
-        "sourceIds": []
-      },
-      {
-        "key": "liu-bao-trade",
-        "label": "Wuzhou and Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade fell and came back",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Wuzhou on a label",
-        "sourceIds": []
       }
     ]
   }

@@ -5,6 +5,48 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "wuzhou",
+    "slug": "wuzhou",
+    "kind": "major_region",
+    "label": "Wuzhou",
+    "visibility": "public",
+    "nativeName": "梧州",
+    "parentId": "guangxi",
+    "leaf": "dark",
+    "sourceIds": [
+      "wikipedia-wuzhou-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Wuzhou is",
+        "sourceIds": [
+          "wikipedia-wuzhou-2026"
+        ]
+      },
+      {
+        "key": "river-port",
+        "label": "The river port",
+        "sourceIds": []
+      },
+      {
+        "key": "liu-bao-trade",
+        "label": "Wuzhou and Liu Bao",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How the trade fell and came back",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Wuzhou on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "wuzhou-tea-factory",
     "slug": "wuzhou-tea-factory",
     "kind": "producer",
@@ -931,33 +973,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice-aged",
         "label": "What people often notice in aged Wuyi rock tea",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ye-lai-xiang",
-    "slug": "ye-lai-xiang",
-    "kind": "cultivar",
-    "label": "Ye Lai Xiang",
-    "visibility": "public",
-    "nativeName": "夜来香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The scent that comes at night",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "Why the night",
         "sourceIds": []
       }
     ]

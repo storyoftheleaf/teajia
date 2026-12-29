@@ -5,6 +5,33 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ye-lai-xiang",
+    "slug": "ye-lai-xiang",
+    "kind": "cultivar",
+    "label": "Ye Lai Xiang",
+    "visibility": "public",
+    "nativeName": "夜来香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The scent that comes at night",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "Why the night",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "yellow",
     "slug": "yellow",
     "kind": "tea_family",

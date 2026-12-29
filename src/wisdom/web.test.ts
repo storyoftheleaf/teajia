@@ -35,7 +35,7 @@ describe('the Wisdom web, read', () => {
     expect(groups('rou-gui')['grows in']).toEqual(['wuyi-mountains']);
     expect(groups('wuyi-mountains')['plants from here']).toContain('rou-gui');
     expect(groups('huang-guan-yin')['comes from']).toEqual(['tie-guan-yin', 'huang-jin-gui']);
-    expect(groups('tie-guan-yin')['parent of']).toEqual(['huang-guan-yin']);
+    expect(groups('tie-guan-yin')['parent of']).toEqual(['huang-guan-yin', 'jin-mu-dan']);
     const withPlant = buildWeb([{ id: 'x', name: 'X', href: '/x', type: 'Oolong', notes: [], plants: ['rou-gui'] }]);
     expect(teasUnder(withPlant, 'rou-gui')).toEqual(['t:x']);
   });

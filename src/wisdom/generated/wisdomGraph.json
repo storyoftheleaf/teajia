@@ -1001,6 +1001,18 @@
       ]
     },
     {
+      "id": "jin-mu-dan",
+      "label": "Jin Mu Dan",
+      "kind": "cultivar",
+      "cn": "金牡丹",
+      "leaf": "oolong-dark",
+      "growsIn": "wuyi-mountains",
+      "bredFrom": [
+        "tie-guan-yin",
+        "huang-jin-gui"
+      ]
+    },
+    {
       "id": "jin-xuan",
       "label": "Jin Xuan (TTES 12)",
       "kind": "cultivar",
@@ -1742,6 +1754,14 @@
       ]
     },
     {
+      "id": "qi-dan",
+      "label": "Qi Dan",
+      "kind": "cultivar",
+      "cn": "奇丹",
+      "leaf": "oolong-dark",
+      "growsIn": "wuyi-mountains"
+    },
+    {
       "id": "qi-lan",
       "label": "Qi Lan",
       "kind": "cultivar",
@@ -1843,6 +1863,17 @@
       "cn": "肉桂香",
       "leaf": "oolong-dark",
       "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "rui-xiang",
+      "label": "Rui Xiang",
+      "kind": "cultivar",
+      "cn": "瑞香",
+      "leaf": "oolong-dark",
+      "growsIn": "wuyi-mountains",
+      "bredFrom": [
+        "huang-jin-gui"
+      ]
     },
     {
       "id": "ruicaokui",
