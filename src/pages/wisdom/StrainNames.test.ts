@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import groups from '../../../data/tea-wisdom-source/dancong-names.json';
+import threads from '../../../data/tea-wisdom-source/dancong-threads.json';
+import mountain from '../../../data/tea-wisdom-source/phoenix-mountain.json';
 import stories from '../../../data/tea-wisdom-source/dancong-stories.json';
 import baicha from '../../../data/tea-wisdom-source/baicha-stories.json';
 import minnan from '../../../data/tea-wisdom-source/minnan-stories.json';
@@ -34,6 +36,18 @@ describe('the names of the Dancong bushes', () => {
       expect(['scent', 'leaf', 'tree', 'place', 'story'], entry.name).toContain(entry.named);
       if (entry.plant) expect(findCultivarById(entry.plant), entry.name).toBeTruthy();
     }
+  });
+
+  it('ties only trees that are told, each thread joining at least two, and places only trees with a height', () => {
+    const told = [...stories.common, ...stories.rarer] as Array<Name & { teaser?: string; metres?: number }>;
+    const known = new Map(told.map(entry => [entry.name, entry]));
+    for (const thread of threads) {
+      const names = Object.keys(thread.names);
+      expect(names.length, thread.name).toBeGreaterThan(1);
+      expect(names.filter(name => !known.has(name)), thread.name).toEqual([]);
+    }
+    expect(told.filter(entry => !entry.teaser).map(entry => entry.name)).toEqual([]);
+    expect(Object.keys(mountain.trees).filter(name => !known.get(name)?.metres)).toEqual([]);
   });
 
   it('gives each Dancong fact a label and words', () => {
