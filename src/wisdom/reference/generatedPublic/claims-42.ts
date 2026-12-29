@@ -3,6 +3,357 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "wuyi-cai-cha:origin-history",
+    "pageId": "wuyi-cai-cha",
+    "sectionKey": "origin-history",
+    "label": "Where the named bushes came from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "wuyi-cai-cha"
+    },
+    "terms": [
+      {
+        "original": "名丛",
+        "pinyin": "míng cóng",
+        "gloss": "named bush"
+      },
+      {
+        "original": "铁罗汉",
+        "pinyin": "tiě luóhàn",
+        "gloss": "Tie Luo Han, iron arhat"
+      },
+      {
+        "original": "水金龟",
+        "pinyin": "shuǐ jīnguī",
+        "gloss": "Shui Jin Gui, golden water turtle"
+      },
+      {
+        "original": "白鸡冠",
+        "pinyin": "bái jīguān",
+        "gloss": "Bai Ji Guan, white cockscomb"
+      },
+      {
+        "original": "半天腰",
+        "pinyin": "bàntiān yāo",
+        "gloss": "Ban Tian Yao, halfway up the sky"
+      }
+    ],
+    "rev": 1,
+    "scope": "Selection of named bushes from the population",
+    "text": "Many of the named bushes of Wuyi began here. In the late Qing and early Republic, tea makers picked out single bushes in the mixed gardens that had a character of their own and gave them names, partly because a good name helped to sell the tea. Tie Luo Han, Shui Jin Gui, Bai Ji Guan and Ban Tian Yao were all selected from Wuyi Cai Cha. From then on each was multiplied by cuttings and stayed one plant, while the old gardens went on from seed.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p29",
+      "jiang-2024-fujian-snp"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuyi-cai-cha:parentage",
+    "pageId": "wuyi-cai-cha",
+    "sectionKey": "parentage",
+    "label": "What the DNA says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "wuyi-cai-cha"
+    },
+    "terms": [
+      {
+        "original": "星村",
+        "pinyin": "Xīngcūn",
+        "gloss": "Xingcun, a town on the rock tea side"
+      },
+      {
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
+      }
+    ],
+    "rev": 1,
+    "scope": "DNA study of Wuyi tea plants",
+    "text": "A population has no parents to name, but it does have a family shape. A 2022 study compared 137 tea plants from Wuyi and nearby by their DNA. The old seed-grown bushes of the mountain fell into two groups. One, which includes plants from Xingcun, on the rock tea side, had mixed with teas from elsewhere in Fujian. The other, from Tongmu Guan and the neighbouring counties, stood more on its own. Both were distinct from the wild tea sampled in Fujian.",
+    "sourceIds": [
+      "liu-2022-wuyi-snp"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuyi-cai-cha:seed-why",
+    "pageId": "wuyi-cai-cha",
+    "sectionKey": "seed-why",
+    "label": "Why every seedling differs",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "wuyi-cai-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Self-incompatibility and seed variation",
+    "text": "A tea flower largely refuses its own pollen, a trait called self-incompatibility, so a seed almost always has two different parents. Each parent is itself mixed, with many genes that come in two unlike copies. The seeds of one bush therefore repeat neither the bush nor each other. A garden grown from seed is a crowd of siblings and cousins, each a little different in leaf and scent. That is also why it is good ground for finding something new: a fresh character can turn up in any seedling, and only a cutting will copy it unchanged.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45",
+      "japan-ssr-parentage-2021",
+      "tea-self-incompatibility-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuyi-cai-cha:uses",
+    "pageId": "wuyi-cai-cha",
+    "sectionKey": "uses",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "wuyi-cai-cha"
+    },
+    "terms": [
+      {
+        "original": "桐木",
+        "pinyin": "Tóngmù",
+        "gloss": "Tongmu village"
+      },
+      {
+        "original": "正山小种",
+        "pinyin": "Zhèngshān Xiǎozhǒng",
+        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      },
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      }
+    ],
+    "rev": 1,
+    "scope": "Red tea and rock oolong",
+    "text": "In Tongmu, high in the Wuyi nature reserve, Cai Cha is the leaf of Lapsang Souchong. A 2026 study of aged Lapsang took all its leaf from one Tongmu garden of Wuyi Cai Cha. Lower down among the cliffs it goes into rock oolong, and in the later twentieth century it and Shui Xian were the main materials there. Most rock gardens are now planted with chosen clones such as Rou Gui and Shui Xian.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p55",
+      "lapsang-longan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuyi-mountains:nature",
+    "pageId": "wuyi-mountains",
+    "sectionKey": "nature",
+    "label": "Why tea grows well here",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ]
+    },
+    "terms": [
+      {
+        "original": "岩",
+        "pinyin": "yán",
+        "gloss": "rock; cliff"
+      }
+    ],
+    "rev": 1,
+    "scope": "The physical setting of Wuyi (rock, climate, fog) as the commonly given reason for its tea; not a claim about any single tea.",
+    "text": "Wuyi is steep, wet and misty. The mountains hold in warm air from the sea, so rain is heavy and fog is common through the year. In the eastern part, red sandstone peaks rise out of the Nine-Bend River gorge as cliffs with flat tops. The west is mostly volcanic rock and granite. Tea bushes grow in the thin, stony soil of the ravines, on ledges and between rocks, where the ground drains fast and mist settles on the slopes. This is the reason people give for the mineral, stony character they look for in Wuyi tea, and for the slow growth of the bushes.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuyi-mountains:on-a-label",
+    "pageId": "wuyi-mountains",
+    "sectionKey": "on-a-label",
+    "label": "Wuyi on a label",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "What the word Wuyi on a tea's origin does and does not tell a buyer.",
+    "text": "Wuyi is a famous name, and it is used on a wide range of tea. As a protected name, Wuyi rock tea is oolong grown anywhere in Wuyishan City from suitable cultivars and made by the Wuyi method. The scenic area is a much smaller core inside that. Tea from other parts of Fujian can still be sold with a Wuyi style name, and the name Da Hong Pao in particular is used loosely. A label that says only Wuyi or Wuyi Mountains, without naming a zone or a pit, does not say how close to the core the tea grew. Ask for the zone and the cultivar when you want to know.",
+    "sourceIds": [
+      "rougui-origin-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuyi-mountains:two-teas",
+    "pageId": "wuyi-mountains",
+    "sectionKey": "two-teas",
+    "label": "Two kinds of tea, two parts of the mountain",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ]
+    },
+    "terms": [
+      {
+        "original": "桐木",
+        "pinyin": "Tóngmù",
+        "gloss": "Tongmu village, source of Lapsang Souchong"
+      },
+      {
+        "original": "正山小种",
+        "pinyin": "zhèngshān xiǎozhǒng",
+        "gloss": "Lapsang Souchong"
+      }
+    ],
+    "rev": 1,
+    "scope": "That Wuyi covers both rock oolong and Lapsang from the northern edge, from different ground.",
+    "text": "Wuyi is known for two very different teas, and they come from different ground. Rock oolong, such as Da Hong Pao, Rougui and Shui Xian, comes from the rocky valleys and cliffs lower down. Lapsang Souchong, the original smoked black tea, comes from the high northern edge of the range around Tongmu village, close to the Jiangxi border, in forested country that is also protected. Tongmu is widely called the birthplace of Chinese black tea. Both are sold as Wuyi tea, so a Wuyi label does not tell you which kind you have. The pages on rock tea and Lapsang cover each.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuyi-mountains:where-it-is",
+    "pageId": "wuyi-mountains",
+    "sectionKey": "where-it-is",
+    "label": "Where the Wuyi Mountains are",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ]
+    },
+    "terms": [
+      {
+        "original": "武夷山",
+        "pinyin": "Wǔyíshān",
+        "gloss": "Wuyi Mountains; also the city of Wuyishan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and protected status of the Wuyi Mountains as a tea place.",
+    "text": "The Wuyi Mountains run along the border of northern Fujian and Jiangxi in south-east China. The tea town is Wuyishan City, in Fujian. The range is a UNESCO World Heritage site, listed in 1999, and much of it is protected forest and nature reserve. Tea grows in several different parts of it, from the river valleys to the high northern edge, and the parts make different teas.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuyi-mountains:zones",
+    "pageId": "wuyi-mountains",
+    "sectionKey": "zones",
+    "label": "The core, the edge and the river banks",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ]
+    },
+    "terms": [
+      {
+        "original": "正岩",
+        "pinyin": "zhèngyán",
+        "gloss": "true rock; the core zone"
+      },
+      {
+        "original": "半岩",
+        "pinyin": "bànyán",
+        "gloss": "half rock; the ring around the core"
+      },
+      {
+        "original": "洲茶",
+        "pinyin": "zhōuchá",
+        "gloss": "river-bank or islet tea"
+      },
+      {
+        "original": "外山茶",
+        "pinyin": "wàishānchá",
+        "gloss": "outer-mountain tea"
+      },
+      {
+        "original": "三坑两涧",
+        "pinyin": "sān kēng liǎng jiàn",
+        "gloss": "three pits and two streams; the best-known core sites"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trade's zone naming for rock tea within Wuyi; describes a classification habit, not the quality of any one lot.",
+    "text": "The trade sorts Wuyi tea by how stony the ground is and how close it is to the scenic core. Zheng yan, true rock, is the core of about 70 square kilometres, with steep rocky ground. Its best-known part is the three pits and two streams, among them Niulan Keng and Huiyuan Keng. Ban yan, half rock, is the ring around the core, with less rock in the soil. Zhou cha is tea from the flat, sandy ground along the river. Wai shan, outer mountain, is tea from farther away still. Most buyers and growers say the stony character fades with distance from the core, though the zones are a trade habit and not a guarantee of any one cup. The shop's page on Wuyi rock tea covers how these teas are made and judged.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuzhou-tea-factory:on-a-label",
+    "pageId": "wuzhou-tea-factory",
+    "sectionKey": "on-a-label",
+    "label": "Reading it on a label",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "sanhe",
+        "cranes"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "label reading",
+    "text": "Three Cranes or Wuzhou Tea Factory on a basket names the maker. It does not give an age, a garden or a grade. It also does not stand for every tea sold as Wuzhou Liu Bao, since several other brands come from the same city.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p21"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuzhou-tea-factory:piling-history",
+    "pageId": "wuzhou-tea-factory",
+    "sectionKey": "piling-history",
+    "label": "Building a better heap",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "sanhe",
+        "cranes"
+      ]
+    },
+    "terms": [
+      {
+        "original": "堆闷",
+        "pinyin": "dui men",
+        "gloss": "piling steamed leaf to ferment"
+      }
+    ],
+    "rev": 1,
+    "scope": "hot heaping in refining, 1950s",
+    "text": "In its early days the factory steamed the rough leaf and heaped it about a metre high to ferment. From 1956 it built the heap to about one and a half metres, adding steamed leaf layer by layer, walling it with boards of China fir and laying a wet straw mat over the top. After about a day the tea was ready for its second steaming.",
+    "sourceIds": [
+      "global-tea-hut-2017-12-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "wuzhou-tea-factory:piling-why",
     "pageId": "wuzhou-tea-factory",
     "sectionKey": "piling-why",
@@ -599,357 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Yunnan tea trees described as small or medium small leaf",
     "text": "Xiao ye zhong means small leaf kind. In Yunnan it sets certain tea trees apart from the large leaf tea that fills most of the province. It is a description of leaf size, not one cultivar and not a species, and you will also meet it joined with medium leaf as zhong xiao ye. A tree can be old and tall and still be small in the leaf. The name tells you about the plant, and nothing about the garden's age or how the tea was made.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-ye-zhong:growing",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "growing",
-    "label": "Where it turns up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Distribution in Yunnan",
-    "text": "Yibang, one of the old Six Great Tea Mountains, probably holds more small leaf trees than any of the others. In neighbouring Yiwu they are a very small share. Small leaf tea also grows in Yunnan outside the old mountains, on plantations mostly making green and red tea. Jingmai is sometimes spoken of as a smaller leaf mountain, but a 2023 field study files the tea of its old gardens as the large leaf Assam variety.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "jingmai-ancient-teagardens-jee-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-ye-zhong:notice",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Pu'er made from Yibang small leaf",
-    "text": "Look for small, fine, dark strips beside the big leaf of most Yunnan tea, a high fragrance, a delicate liquor with less weight, and a fresh sweetness that lingers.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-ye-zhong:origin-history",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "origin-history",
-    "label": "Did it come from Sichuan?",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [
-      {
-        "original": "四川",
-        "pinyin": "si chuan",
-        "gloss": "Sichuan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin of Yibang small leaf tea",
-    "text": "A much repeated account says that traders or settlers from Sichuan brought small leaf seed to Yibang around the change from the Ming to the Qing. The town did draw many people from Sichuan in the Qing. Others on the mountain hold that the trees were there before them, and at least one Yunnan tea scholar treats them as a small leaved form within the local large leaf population. Where they came from is still an open question.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-ye-zhong:parentage-why",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "parentage-why",
-    "label": "A switch near a leaf size gene",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [
-      {
-        "original": "佛手",
-        "pinyin": "fo shou",
-        "gloss": "Buddha's hand, a large leaved cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetics of leaf size in tea; not tested on Yibang trees",
-    "text": "A 2022 study looked for genes behind leaf size and found a stretch of 184 letters of DNA just beside one gene of the OVATE family, a group that helps shape leaves and fruit. It checked 133 tea varieties. The large leaf Assam types carried the longer version, and the small leaf China types carried two copies of the shorter one. The exception was Fo Shou, a China type with a huge leaf, which had the long version too. The authors propose a link with leaf size rather than proving it, and the study does not say that any tree came from Yibang.",
-    "sourceIds": [
-      "an-2022-ovate"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-ye-zhong:plant",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "plant",
-    "label": "Cat's ear and its neighbours",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [
-      {
-        "original": "猫耳朵",
-        "pinyin": "mao er duo",
-        "gloss": "cat's ear"
-      },
-      {
-        "original": "柳叶形",
-        "pinyin": "liu ye xing",
-        "gloss": "willow leaf shape"
-      }
-    ],
-    "rev": 1,
-    "scope": "Old seed grown gardens of Yibang",
-    "text": "The smallest and roundest of these leaves is nicknamed cat's ear, mao er duo, for its short upright look. It is a form that turns up among seed grown trees around Yibang, not a registered variety. Seed grown gardens there hold cat's ear beside willow shaped leaf and large leaf, all crossing with one another. So two neighbouring trees can differ a great deal, and a batch sorted as small leaf is chosen tree by tree or leaf by leaf.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-ye-zhong:relatives-why",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "relatives-why",
-    "label": "How different is it really?",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan cultivated tea and wild relatives in the 2005 study",
-    "text": "Small leaf is easy to hear as a different kind of tea plant. A 2005 study of 87 Yunnan accessions, ten of them the China type and 64 large leaf Assam type, compared form, chemistry and enzyme markers across tea and its wild relatives. Flowers and leaves varied widely. Yet only 4.6% of the variation in the enzyme markers separated one kind from another, with the rest found within each kind. Those markers are an older and coarser tool than DNA sequencing. They do suggest that two Yunnan trees can look quite unlike and still be close relations.",
-    "sourceIds": [
-      "chen-2005-yunnan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xigui:aroma-why",
-    "pageId": "xigui",
-    "sectionKey": "aroma-why",
-    "label": "Why a floral note might show",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One study, three Xigui samples.",
-    "text": "A 2025 study compared raw pu'er from five producing areas, with three samples from Manglu Mountain at Xigui. Beta-ionone, a compound that smells of violets and forms as the orange carotenoid pigments in the leaf break down, was highest in the Xigui tea, at 4.93 percent of the aroma against about 3.9 to 4 percent in Menghai and Yiwu. A related compound from the same breakdown was highest there too. The well known floral compounds linalool and geraniol were lowest at Xigui. So if Xigui smells of flowers, violet-like notes may be doing more of the work than usual. A person smells the whole mixture, though, and not one compound.",
-    "sourceIds": [
-      "puerh-aroma-regions-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xigui:history",
-    "pageId": "xigui",
-    "sectionKey": "history",
-    "label": "An old name on the river",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蛮鹿",
-        "pinyin": "Mánlù",
-        "gloss": "an older spelling of Manglu"
-      },
-      {
-        "original": "锡规",
-        "pinyin": "Xīguī",
-        "gloss": "an older spelling of Xigui"
-      },
-      {
-        "original": "缅宁",
-        "pinyin": "Miǎnníng",
-        "gloss": "the old county name for Linxiang"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two names in older county records.",
-    "text": "The name has been around for some time. The county gazetteers of the Qing and Republican years are said to have noted the teas of Manglu and Xigui, written then with different characters, as good local tea. There was also an old ferry crossing on the Lancang below the village, so tea and travellers passed the same way.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xigui:known-for",
-    "pageId": "xigui",
-    "sectionKey": "known-for",
-    "label": "Orchid aroma",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "兰香",
-        "pinyin": "lán xiāng",
-        "gloss": "orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Reputation of Xigui raw pu'er.",
-    "text": "In the usual short descriptions, raw pu'er from Xigui is the one with a strong orchid scent, set against the honey note people give Bingdao. It is also described as firm in the mouth, and some people find a mushroom note alongside the flowers.",
-    "sourceIds": [
-      "puerh-aroma-regions-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xigui:land",
-    "pageId": "xigui",
-    "sectionKey": "land",
-    "label": "Low by the river",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "邦东大叶种",
-        "pinyin": "Bāngdōng dàyè zhǒng",
-        "gloss": "Bangdong large-leaf type"
-      }
-    ],
-    "rev": 1,
-    "scope": "Heights are approximate and tree ages are estimates.",
-    "text": "Xigui sits low for Yunnan pu'er. The tea gardens stand at roughly 750 to 900 metres, in the warm river valley, on red soil, with tea mixed among other trees. That is well below most of Lincang's better known mountain teas. The growers use the local Bangdong large leaf, and the old trees are often put at around 200 years, by local estimate.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xigui:origins-why",
-    "pageId": "xigui",
-    "sectionKey": "origins-why",
-    "label": "What the genomes suggest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "那罕",
-        "pinyin": "Nàhǎn",
-        "gloss": "Nahan tea mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "One genetic study of Lincang tea.",
-    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang, and sorted the Lincang tea into three genetic groups. It named Xigui, together with the Nahan tea mountain nearby, as the likely birthplace of one of those groups. The same study found the groups widely interbred, with little separating one district from another. The birthplace is inferred from the pattern in living plants, and it says that this stretch of river has been tea country for a very long time.",
-    "sourceIds": [
-      "lincang-genomes-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xigui:vine-pruning",
-    "pageId": "xigui",
-    "sectionKey": "vine-pruning",
-    "label": "Vine pruning",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "藤条茶",
-        "pinyin": "téngtiáo chá",
-        "gloss": "vine-branch tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "A practice at Xigui and nearby.",
-    "text": "One habit sets Xigui and a few Lincang neighbours apart to the eye. In vine pruning, the lower leaves and side shoots are stripped from long branches so that only the tips carry leaf, and the tree looks like a set of bare canes, each with a tuft at the end. New shoots come from the tips. Banuo, in Mengku, does the same.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xigui:where",
-    "pageId": "xigui",
-    "sectionKey": "where",
-    "label": "Where Xigui is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "昔归",
-        "pinyin": "Xīguī",
-        "gloss": "Xigui, the village"
-      },
-      {
-        "original": "忙麓山",
-        "pinyin": "Mánglù Shān",
-        "gloss": "Manglu Mountain"
-      },
-      {
-        "original": "邦东",
-        "pinyin": "Bāngdōng",
-        "gloss": "Bangdong Township"
-      },
-      {
-        "original": "澜沧江",
-        "pinyin": "Láncāng Jiāng",
-        "gloss": "Lancang River, the upper Mekong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and the two names.",
-    "text": "Xigui is a small tea place in Bangdong township, Linxiang District, Lincang, beside the Lancang, the river that becomes the Mekong. The old tea grows on Manglu Mountain, which rises from the river, and the two names are often written together. Tea from the wider Bangdong slopes is close by but is not the same place, so it helps to know which one a label means.",
-    "sourceIds": [
-      "puerh-aroma-regions-2025"
-    ],
     "reviewState": "approved"
   }
 ];

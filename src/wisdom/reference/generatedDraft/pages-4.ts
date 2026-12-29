@@ -148,6 +148,47 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "enshi-yulu",
+    "slug": "enshi-yulu",
+    "kind": "tea_type",
+    "label": "Enshi Yulu",
+    "visibility": "public",
+    "nativeName": "恩施玉露",
+    "parentId": "green",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "ihchina-enshi-yulu",
+      "peoples-daily-enshi-2023",
+      "tea-society-enshi-yulu-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Enshi Yulu is",
+        "sourceIds": [
+          "ihchina-enshi-yulu",
+          "tea-society-enshi-yulu-2020"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "One word changed in the war",
+        "sourceIds": [
+          "ihchina-enshi-yulu",
+          "tea-society-enshi-yulu-2020"
+        ]
+      },
+      {
+        "key": "revival",
+        "label": "Go over the old",
+        "sourceIds": [
+          "peoples-daily-enshi-2023",
+          "tea-society-enshi-yulu-2020"
+        ]
+      }
+    ]
+  },
+  {
     "id": "fengqing",
     "slug": "fengqing",
     "kind": "tea_area",

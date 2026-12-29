@@ -5,6 +5,137 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "puer",
+    "slug": "puer",
+    "kind": "tea_family",
+    "label": "Pu’er",
+    "visibility": "public",
+    "nativeName": "普洱茶",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "sections": [
+      {
+        "key": "identity",
+        "label": "A tea rooted in Yunnan",
+        "sourceIds": [
+          "ctma-puer-history-2021"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Trade and continuity",
+        "sourceIds": [
+          "ctma-puer-history-2021"
+        ]
+      },
+      {
+        "key": "modern-family",
+        "label": "The modern family",
+        "sourceIds": [
+          "ctma-puer-history-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "purple-bud",
+    "slug": "purple-bud",
+    "kind": "leaf_grade",
+    "label": "Purple bud (zi ya)",
+    "visibility": "public",
+    "nativeName": "紫芽",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "csan1-zijuan-scirep-2016",
+      "global-tea-hut-2017-08-p15",
+      "global-tea-hut-2017-08-p3",
+      "purple-leaf-multiomics-2024",
+      "zisun-zhwiki",
+      "ziyan-uv-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What purple bud means",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p3"
+        ]
+      },
+      {
+        "key": "picking",
+        "label": "A few shoots to a tree",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p15"
+        ]
+      },
+      {
+        "key": "colour-why",
+        "label": "Sunscreen in the leaf",
+        "sourceIds": [
+          "csan1-zijuan-scirep-2016",
+          "global-tea-hut-2017-08-p3",
+          "purple-leaf-multiomics-2024",
+          "ziyan-uv-2020"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Three purples",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p15",
+          "global-tea-hut-2017-08-p3"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From nuisance to name",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p15",
+          "zisun-zhwiki"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "qi-dan",
+    "slug": "qi-dan",
+    "kind": "cultivar",
+    "label": "Qi Dan",
+    "visibility": "public",
+    "nativeName": "奇丹",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A bush that comes up red",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "The stand-in for Da Hong Pao",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma",
+        "label": "Flowers and fruit in the roast",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      }
+    ]
+  },
+  {
     "id": "qi-lan",
     "slug": "qi-lan",
     "kind": "cultivar",
@@ -806,172 +937,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "yue-2023-wuyi-aroma"
         ]
-      }
-    ]
-  },
-  {
-    "id": "ruicaokui",
-    "slug": "ruicaokui",
-    "kind": "tea_type",
-    "label": "Ruicaokui",
-    "visibility": "public",
-    "nativeName": "瑞草魁",
-    "parentId": "green",
-    "madeIn": [
-      "anhui"
-    ],
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2019-11-p24",
-      "tang-shaping-2025",
-      "wiki-langxi-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Ruicaokui is",
-        "sourceIds": [
-          "wiki-langxi-zh"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "A name borrowed from a poem",
-        "sourceIds": [
-          "wiki-langxi-zh"
-        ]
-      },
-      {
-        "key": "old-record",
-        "label": "Ya Mountain in the old books",
-        "sourceIds": [
-          "global-tea-hut-2019-11-p24"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "The tea today",
-        "sourceIds": []
-      },
-      {
-        "key": "shape-why",
-        "label": "What straightening does",
-        "sourceIds": [
-          "tang-shaping-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "saemidori",
-    "slug": "saemidori",
-    "kind": "cultivar",
-    "label": "Saemidori",
-    "visibility": "public",
-    "nativeName": "さえみどり",
-    "growsIn": "kagoshima-prefecture",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Saemidori is",
-        "sourceIds": [
-          "japan-breeding-review-2026"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A cross that DNA confirms",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "Why growers take it up",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "saitama-prefecture",
-    "slug": "saitama-prefecture",
-    "kind": "tea_area",
-    "label": "Saitama",
-    "visibility": "public",
-    "nativeName": "埼玉県",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "wikipedia-en-iruma-2026",
-      "wikipedia-en-sayama-tea-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Sayama tea grows",
-        "sourceIds": [
-          "wikipedia-en-iruma-2026",
-          "wikipedia-en-sayama-tea-2026"
-        ]
-      },
-      {
-        "key": "cold",
-        "label": "Tea near its northern edge",
-        "sourceIds": [
-          "wikipedia-en-sayama-tea-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Lost and revived",
-        "sourceIds": [
-          "wikipedia-en-sayama-tea-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "samidori",
-    "slug": "samidori",
-    "kind": "cultivar",
-    "label": "Samidori",
-    "visibility": "public",
-    "nativeName": "さみどり",
-    "growsIn": "uji",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Samidori is",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Its children",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

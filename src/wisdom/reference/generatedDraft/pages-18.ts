@@ -5,6 +5,183 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "yunnan-white",
+    "slug": "yunnan-white",
+    "kind": "tea_type",
+    "label": "Yunnan white",
+    "visibility": "public",
+    "nativeName": "云南白茶",
+    "parentId": "white",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yunnan white is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Yunnan white is made",
+        "sourceIds": []
+      },
+      {
+        "key": "moonlight-white",
+        "label": "Moonlight White",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Yunnan white began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping Yunnan white",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Yunnan white",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "yutakamidori",
+    "slug": "yutakamidori",
+    "kind": "cultivar",
+    "label": "Yutakamidori",
+    "visibility": "public",
+    "nativeName": "ゆたかみどり",
+    "growsIn": "kagoshima-prefecture",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021",
+      "tea-cold-hardiness-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yutakamidori is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "A daughter of Asatsuyu",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "cold-why",
+        "label": "Why it belongs in the warm south",
+        "sourceIds": [
+          "tea-cold-hardiness-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zairai",
+    "slug": "zairai",
+    "kind": "cultivar",
+    "label": "Zairai",
+    "visibility": "public",
+    "nativeName": "在来",
+    "growsIn": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p13",
+      "japan-ssr-parentage-2021",
+      "yabukita-snp-2019"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What zairai is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "seed-why",
+        "label": "Why no two bushes match",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "genetics-why",
+        "label": "Uji and Shizuoka seed teas differ",
+        "sourceIds": [
+          "japan-ssr-parentage-2021",
+          "yabukita-snp-2019"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How cuttings took over",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "global-tea-hut-2020-07-p13"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhao-an-county-fujian",
+    "slug": "zhao-an-county-fujian",
+    "kind": "tea_area",
+    "label": "Zhao'an",
+    "visibility": "public",
+    "nativeName": "诏安县",
+    "parentId": "fujian",
+    "leaf": "oolong",
+    "sourceIds": [
+      "wiki-baxian-zh",
+      "wiki-zhaoan-zh",
+      "zhaoan-baxian-turning-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The southern tip of Fujian",
+        "sourceIds": [
+          "wiki-zhaoan-zh"
+        ]
+      },
+      {
+        "key": "baxian-bush-history",
+        "label": "Home of the Ba Xian bush",
+        "sourceIds": [
+          "wiki-baxian-zh"
+        ]
+      },
+      {
+        "key": "turning-why",
+        "label": "What harder turning does",
+        "sourceIds": [
+          "zhaoan-baxian-turning-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "zhejiang",
     "slug": "zhejiang",
     "kind": "major_region",
