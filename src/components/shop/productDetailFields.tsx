@@ -5,7 +5,7 @@ import { shopLeafPhoto } from '../../lib/photoPlaces';
 import type { ShareCard } from '../shared/CardShare';
 import { plantPageHref } from '../../lib/plantFacts';
 import { pieceWeightWords } from '../../lib/oldPressedTea';
-import { stockClayReading } from '../../wisdom/teawareClay';
+import { stockClayReading, yixingTeapotClay, type YixingTeapotClay } from '../../wisdom/teawareClay';
 import { resolveLineage, resolveRecord } from '../../wisdom/productIdentity';
 import { reviewedLotProse } from '../../wisdom/reference/namedTeaLots';
 import { passageAnchorId } from '../../wisdom/reference/listingPassages';
@@ -204,6 +204,8 @@ export interface ProductReading {
   teaser?: string;
   introduction?: string;
   clay?: ReadingSection;
+  /** A Yixing teapot's clay, drawn as the wheel (YixingClayPanel) in place of the clay section. */
+  yixing?: YixingTeapotClay;
   sections: ReadingSection[];
 }
 
@@ -492,14 +494,16 @@ export function teawareReading(item: InventoryItem, store: string | null): Produ
     ? `This piece holds approximately ${capacity} ml.` : '';
   const opening = listingOpening(item, fallback);
   const clay = stockClayReading(item);
+  const yixing = yixingTeapotClay(item);
   return {
     label: 'About this piece',
     ...(clay && { clay }),
+    ...(yixing && { yixing }),
     introduction: opening.introduction,
     sections: [
       passage('About this piece', ...new Set([opening.remaining, ...[item.lore, item.processingNotes, item.experience].map(known)
         .filter(text => text !== opening.introduction && text !== known(item.description))])),
-      ...(!clay ? [passage('Clay', known(details?.clay_history))] : []),
+      ...(!clay && !yixing ? [passage('Clay', known(details?.clay_history))] : []),
       passage('Form and history', known(details?.form_history)),
       passage('Provenance', known(details?.provenance)),
       passage('At the tea table', known(details?.brewing_notes)),

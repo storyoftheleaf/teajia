@@ -89,6 +89,7 @@ export function TeawareProductContent({
   const identity = { ...productIdentity(item),
     ...(privatePreview && item.teawareDetails?.is_yixing === true ? { typeLabel: 'Yixing' } : {}),
     onNavigateSource: () => navigate(`/admin/people?tab=sources&search=${encodeURIComponent(item.supplier ?? '')}`) };
+  const reading = teawareReading(item, store);
   if (card) {
     return <TeawareCard identity={identity} store={store} shareSheet={shareSheet} order={order} />;
   }
@@ -98,11 +99,12 @@ export function TeawareProductContent({
       identity={identity}
       gallery={productGallery(item, 'page')}
       actions={{ productId: item.id, label: 'Your teaware actions' }}
-      facts={teawareFacts(item)}
+      // The clay panel names the clay on this page, so the row does not say it twice.
+      facts={teawareFacts(item).filter(fact => fact.label !== 'Clay type' || !reading.yixing?.clay)}
       factsTitle="The Piece"
       order={publicHref === null || (privatePreview && !privatePreview.countKnown) ? undefined : order}
       privatePreview={Boolean(privatePreview)}
-      reading={teawareReading(item, store)}
+      reading={reading}
       teaOrder={ledge}
       soldOut={!units && (!privatePreview || privatePreview.countKnown)}
       modals={shareSheet}
