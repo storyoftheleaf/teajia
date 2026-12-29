@@ -9,6 +9,8 @@ interface TeaGlossaryProps {
   isFullView?: boolean;
   /** The page around it already names the glossary (the Wisdom Base's Glossary tab). */
   hideHeader?: boolean;
+  /** A word to open on, by id (the Wisdom search links to one). */
+  openTerm?: string | null;
 }
 
 export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
@@ -16,14 +18,15 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
   onExpandClick,
   isFullView = false,
   hideHeader = false,
+  openTerm = null,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<GlossaryCategory | 'all'>('all');
-  const [expandedTermId, setExpandedTermId] = useState<string | null>(null);
+  const [expandedTermId, setExpandedTermId] = useState<string | null>(openTerm);
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
   const searchField = useRef<HTMLInputElement>(null);
   const expandedButton = useRef<HTMLButtonElement>(null);
-  const followRelated = useRef(false);
+  const followRelated = useRef(Boolean(openTerm));
 
   // Following a term clears filters and can move its entry many screens away.
   useLayoutEffect(() => {

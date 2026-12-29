@@ -7,11 +7,14 @@
  * links land here (src/pages/CraftMoved.tsx).
  */
 import React from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { TeaGlossary } from '../../components/TeaGlossary';
 import { PAGE, PageHead, SPACE, WisdomSubNav } from './wisdomShared';
 
-const GlossaryPage: React.FC = () => (
+const GlossaryPage: React.FC = () => {
+  const openTerm = useSearchParams()[0].get('term');
+  return (
   <article className={PAGE}>
     <Helmet>
       <title>Glossary · The Tea Wisdom Base · Teajia</title>
@@ -22,9 +25,10 @@ const GlossaryPage: React.FC = () => (
       <PageHead kind="The reference" title="Glossary" note="Terms, characters and their meanings." />
     </div>
     <div className={SPACE.section}>
-      <TeaGlossary isFullView hideHeader />
+      <TeaGlossary key={openTerm} isFullView hideHeader openTerm={openTerm} />
     </div>
   </article>
-);
+  );
+};
 
 export default GlossaryPage;

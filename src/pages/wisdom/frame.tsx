@@ -123,7 +123,7 @@ export const SPACE = {
  * accepted: a 90px column at 390px leaves the value 200px of line, which is a
  * column of two-word fragments.
  */
-export const AXIS = 'sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-x-6 sm:items-baseline';
+export const AXIS = 'sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-x-6 sm:items-baseline lg:grid-cols-[9.5rem_minmax(0,1fr)] lg:gap-x-8';
 
 /**
  * The index-row axis, with a separate metadata track on wide screens.
@@ -219,7 +219,7 @@ export const GROUND = 'wisdom-ground -mx-4 px-4 md:-mx-6 md:px-6';
 export const SPLIT_SECTION = 'py-6 border-t border-tea-border lg:grid lg:grid-cols-[9.5rem_minmax(0,40rem)] lg:gap-x-8';
 
 /** Content that sits on the value edge with nothing hung in the margin beside it. */
-export const AXIS_INDENT = 'sm:ml-[9rem]';
+export const AXIS_INDENT = 'sm:ml-[9rem] lg:ml-[11.5rem]';
 
 /**
  * 66 characters. A measure is a property of the text, not of the window, so it
@@ -322,6 +322,9 @@ export function sectionForPath(pathname: string): WisdomSection['id'] {
 export const switchMark = (active: boolean): string =>
   active ? 'text-tea-gold-lt' : 'text-tea-text-sec hover:text-tea-text';
 
+/** One word in a row of section words. */
+export const SECTION_WORD = (active: boolean): string => `inline-flex items-center min-h-tap font-body text-ui-15 transition-colors ${switchMark(active)}`;
+
 /** One entry of a holding (/wisdom/type/lapsang), as against the front page or a list. */
 const isEntryPath = (pathname: string): boolean => /^\/wisdom\/[^/]+\/[^/]+/.test(pathname);
 
@@ -333,7 +336,7 @@ export const WisdomSectionWords: React.FC<{ active?: WisdomSection['id'] }> = ({
         key={section.id}
         to={section.path}
         aria-current={section.id === active ? 'page' : undefined}
-        className={`inline-flex items-center min-h-tap font-body text-ui-15 transition-colors ${switchMark(section.id === active)}`}
+        className={SECTION_WORD(section.id === active)}
       >
         {section.label}
       </Link>

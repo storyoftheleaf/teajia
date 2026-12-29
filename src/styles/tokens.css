@@ -262,6 +262,7 @@
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.4);
   --wisdom-shadow-hero: 0 30px 60px -20px rgb(0 0 0 / 0.65);
+  --wisdom-shadow-field: inset 0 2px 7px rgb(0 0 0 / 0.35);
   --wisdom-shadow-brush: 0 4px 30px rgb(0 0 0 / 0.9);
   --wisdom-pic-w: 520px;                         /* the picture a Wisdom page opens on */
   --wisdom-pic-h: 372px;
@@ -269,6 +270,10 @@
   --wisdom-cover-w: 720px;                       /* the front page's one picture, faded at its edge */
   --wisdom-cover-h: 420px;
   --wisdom-cover-h-phone: 292px;
+  --wisdom-find-w: 520px;                        /* its search field, closed and open */
+  --wisdom-find-h: 46px;
+  --wisdom-find-h-open: 52px;
+  --wisdom-tile: 56px;                           /* a found tea's leaf, and the gap between columns */
   --wisdom-ties-w: 300px;
   --wisdom-panel-w: 560px;                       /* the plate beside the full-screen web */
   --wisdom-panel-hero-h: 340px;

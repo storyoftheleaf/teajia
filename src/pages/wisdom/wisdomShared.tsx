@@ -14,7 +14,7 @@
  * imports no data so `App.tsx` can render it in the first frame. This module
  * re-exports the lot, so a page still imports from one place.
  */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { filterPublicWisdomEntries, type PublicWisdomNodeState } from './publicIndexVisibility';
 import { WisdomPagePlate } from './WisdomPlate';
@@ -40,7 +40,6 @@ import { TEA_REFERENCE_PREVIEW_ENABLED } from '../../wisdom/reference/previewMod
 import {
   AXIS,
   AXIS_INDENT,
-  CELL,
   CELL_CLASS,
   FACT,
   FACT_CLASS,
@@ -164,11 +163,11 @@ export const PageHead: React.FC<{
 }> = ({ kind, title, chineseName, note, aka, at, line, story }) => {
   if (!at && !story) return <PlainHead kind={kind} title={title} chineseName={chineseName} note={note} aka={aka} />;
   return (
-    <>
+    <div className={aka || note || !story ? 'pb-6' : ''}>
       <WisdomPagePlate at={at} kind={kind} title={title} chineseName={chineseName} line={line} story={story} />
-      {aka && <p className={`${CELL_CLASS} text-tea-text-dim mt-3 min-w-0 break-words`}>{aka}</p>}
+      {aka && <p className={`${CELL_CLASS} text-tea-text-dim mt-3 mb-5 min-w-0 break-words`}>{aka}</p>}
       {note && <p className={`${FACT} ${MEASURE} ${AXIS_INDENT} mt-4 min-w-0 break-words`}>{note}</p>}
-    </>
+    </div>
   );
 };
 
