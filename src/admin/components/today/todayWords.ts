@@ -24,7 +24,7 @@ export const needsStock = (item: AttentionItem) => item.kind === 'unsent' && ite
 export function actionLabel(item: AttentionItem): string {
   if (item.kind === 'claim') return 'Received';
   if (item.kind === 'unsent') return needsStock(item) ? 'Take stock' : 'Mark sent';
-  if (item.kind === 'request') return 'Make order';
+  if (item.kind === 'request') return item.note ? 'Answered' : 'Make order';
   if (item.kind === 'unpriced') return needsPrice(item) ? 'Set price' : needsQuote(item) ? 'Set shipping' : 'Accept';
   return 'Refund';
 }
@@ -46,6 +46,7 @@ export function askFor(item: AttentionItem): { question: string; yes: string } |
 export function doneWords(item: AttentionItem, made?: string): string {
   if (item.kind === 'claim') return item.amount_usd != null ? `${formatUsd(item.amount_usd)} received` : 'Payment confirmed';
   if (item.kind === 'unsent') return 'Marked sent';
+  if (item.note) return 'Answered';
   if (item.kind === 'request') return made ? `Order ${made} made, ready to price and send` : 'Order made';
   if (item.kind === 'unpriced') return needsPrice(item) ? 'Saved' : 'Accepted';
   return 'Refund recorded';

@@ -3,7 +3,7 @@ import type { ObservedPalate } from './evolution';
 
 /* ───────────────────────────────────────────────────────────────────────────
    Recommendations, turn the profile into a few tailored next steps with a
-   plain "why this" line. v1 routes to the section surfaces (/read/lessons, /wisdom, /read, /shop,
+   plain "why this" line. v1 routes to the section surfaces (/wisdom, /shop,
    journal) with personalized framing matched to level + flavor + brewing;
    per-article and per-product deep links can slot in later behind the same
    shape (see docs/TEA_DISCOVERY.md Phase 2).
@@ -21,6 +21,13 @@ const FLAVOR_TYPES: Record<string, string> = {
   light: 'Green,White',
   roasted: 'Oolong',
   deep: 'Shou Puer,Sheng Puer,Shou,Sheng,Dark',
+};
+
+/** The Wisdom page that explains the family they lean toward: a lesson they have not already come from. */
+const FLAVOR_LESSON: Record<string, { title: string; to: string }> = {
+  light: { title: 'What green tea is', to: '/wisdom/family/green' },
+  roasted: { title: 'What oolong is', to: '/wisdom/family/oolong' },
+  deep: { title: 'What pu’er is', to: '/wisdom/family/puer' },
 };
 
 const FLAVOR_FAMILY: Record<string, string> = {
@@ -44,9 +51,9 @@ export function recommend(profile: TeaDiscoveryProfile, observed?: ObservedPalat
   if (profile.level === 'curious') {
     recs.push({
       kind: 'learn',
-      title: 'Start with the foundations',
-      rationale: 'The leaf, the water, and your first good cup, built for where you are now.',
-      to: '/read/lessons',
+      title: FLAVOR_LESSON[flavor]?.title ?? 'The kinds of tea',
+      rationale: FLAVOR_LESSON[flavor] ? 'How it is made, and the teas that belong to it.' : 'Seven families, and the teas that belong to each.',
+      to: FLAVOR_LESSON[flavor]?.to ?? '/wisdom/types',
     });
   } else if (profile.level === 'practicing') {
     recs.push({
@@ -58,9 +65,9 @@ export function recommend(profile: TeaDiscoveryProfile, observed?: ObservedPalat
   } else {
     recs.push({
       kind: 'learn',
-      title: 'The deeper craft',
-      rationale: 'Ceremony, aging, and the long view, for a practice that’s already serious.',
-      to: '/read',
+      title: 'The clay of your teapot',
+      rationale: 'The Yixing clays: their colors, where they were dug and how they were fired.',
+      to: '/wisdom/yixing-clay',
     });
   }
 

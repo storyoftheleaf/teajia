@@ -6354,6 +6354,8 @@ export interface AttentionItem {
   bali?: BaliOrder;
   kind: AttentionKind;
   id: string;
+  /** Request only: a note about a tea space or a business, with nothing to price. */
+  note?: boolean;
   /** Plain and human, and it names the person or the order. */
   label: string;
   /** How long it has waited. Lowercase, written to follow a comma. */
@@ -6506,7 +6508,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A request nobody has answered. `replied` and `closed` have been answered;
     // a converted one has become an order and belongs to the unpriced kind.
     env.DB.prepare(
-      `SELECT id, name, email, phone, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
+      `SELECT id, name, email, phone, source, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
          FROM inquiries
         WHERE account_id = ?
           AND converted_invoice_id IS NULL
@@ -6602,10 +6604,14 @@ const handleGetAttention: Handler = async (request, env) => {
   counts.requests = trueCount(requests);
   for (const row of requests) {
     const since = toIsoTime(row.created_at) ?? new Date().toISOString();
+    const teas = inquiryTeaNames(row.items);
+    // Someone asking about a tea space or their business: nothing to price.
+    const note = row.source === 'consult' && teas.length === 0;
     items.push({
       kind: 'request',
       id: String(row.id),
-      label: `Order request from ${attentionPerson(row.name)}`,
+      ...(note ? { note } : {}),
+      label: `${note ? 'A note' : 'Order request'} from ${attentionPerson(row.name)}`,
       meta: waitingPhrase(since),
       waiting_since: since,
       href: '/admin/activity?tab=inquiries',
@@ -6613,8 +6619,8 @@ const handleGetAttention: Handler = async (request, env) => {
       person: attentionPerson(row.name),
       whatsapp: (row.phone as string | null) || null,
       email: inquiryEmail(String(row.email ?? '')) ? String(row.email) : null,
-      amount_usd: row.total_usd == null ? null : Number(row.total_usd),
-      teas: inquiryTeaNames(row.items),
+      amount_usd: note || row.total_usd == null ? null : Number(row.total_usd),
+      teas,
       message: String(row.message ?? '').trim() || null,
     });
   }
