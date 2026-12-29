@@ -11,6 +11,7 @@ import { inquiryPhone } from '../lib/whatsappContact';
 import {
   ActionBand, BandDrawing, BandLine, BandList, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../components/teaSpace/TeaSpaceBands';
+import { TeajiaWorkBands } from '../components/teaSpace/TeaSpaceRooms';
 import { KettleDrawing, TeaTableDrawing } from '../components/teaSpace/drawings';
 
 /* ── What we bring (Tea for your business, Adrian 2026-12-02): any one on its own ── */
@@ -267,6 +268,7 @@ export const ForYourSpacePage: React.FC = () => {
             <BandLine>{uc.desc}</BandLine>
           </SplitBand>
         ))}
+        <TeajiaWorkBands bare />
         <SplitBand title="How it starts" level={2} media={<BandDrawing small><KettleDrawing /></BandDrawing>}>
           <BandList items={PROCESS_STEPS} numbered />
         </SplitBand>

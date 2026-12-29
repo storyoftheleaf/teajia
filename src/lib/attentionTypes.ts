@@ -11,6 +11,8 @@ import type { BaliOrder } from './baliOrder';
 export interface AttentionItem {
   kind: 'request' | 'unpriced' | 'claim' | 'unsent' | 'refund';
   id: string;
+  /** Request only: a note about a tea space or a business, with nothing to price. It is answered, never made an order. */
+  note?: boolean;
   /** Plain and human, and it names the person or the order. */
   label: string;
   /** How long it has waited. Lowercase, written to follow a comma. */

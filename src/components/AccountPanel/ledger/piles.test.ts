@@ -31,6 +31,10 @@ describe('the piles', () => {
     expect(orderMeaning(item({ kind: 'unsent', stock_taken: false }), now)).toContain('Take stock');
     expect(orderMeaning(item({ kind: 'unsent', stock_taken: true }), now)).toContain('Mark sent');
     expect(orderMeaning(item({ kind: 'request' }), now)).toContain('Make order');
+    const note = item({ kind: 'request', note: true, teas: [] });
+    expect(orderLine(note, now)).toBe('wrote about Teajia’s help');
+    expect(orderMeaning(note, now)).toContain('Answered');
+    expect(orderMeaning(note, now)).not.toContain('order');
     expect(orderMeaning(item({ kind: 'unpriced', no_price: true }), now)).toContain('Set price');
     expect(orderMeaning(item({ kind: 'unpriced' }), now)).toContain('Accept');
   });

@@ -168,6 +168,27 @@ describe('the screen and the voice answer "what needs me" identically', () => {
     expect(await voiceUnpriced(db)).toEqual([]);
   });
 
+  it('reads a note about a tea space as a note, not an order for $0', async () => {
+    const db = await seed();
+    db.sqlite.prepare(
+      "INSERT INTO inquiries (id, account_id, name, email, source, items, total_usd, currency, status, message, created_at) VALUES ('inq-n', ?, 'Iris', 'iris@test.dev', 'consult', '[]', 0, 'USD', 'new', 'A quiet room', '2026-08-01 08:00:00')"
+    ).run(ACCOUNT);
+    const token = await signedToken(SECRET, { sub: OWNER, email: `${OWNER}@test.dev`, name: OWNER, active_account_id: ACCOUNT, platform_role: null });
+    const response = await worker.fetch(new Request('https://worker.test/api/attention', {
+      headers: { Authorization: `Bearer ${token}`, 'X-Teajia-Account': ACCOUNT },
+    }), env(db));
+    const note = ((await response.json()) as any).items.find((item: any) => item.id === 'inq-n');
+    expect(note).toMatchObject({ kind: 'request', note: true, label: 'A note from Iris', amount_usd: null, message: 'A quiet room' });
+
+    const spoken = await mcpFetch(new Request('https://worker.test/mcp', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${MCP_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'whats_waiting', arguments: { limit: 40 } } }),
+    }), env(db));
+    const said = ((await spoken.json()) as any).result.structuredContent.items.find((item: any) => item.id === 'inq-n');
+    expect(said.label).toBe('A note from Iris');
+  });
+
   it('agrees that a sent order is water under the bridge', async () => {
     const db = await seed();
     db.sqlite.prepare(

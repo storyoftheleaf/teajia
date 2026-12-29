@@ -58,6 +58,7 @@ export function orderLine(item: AttentionItem, now = Date.now()): string {
   if (item.kind === 'unsent') {
     return [teas.length > 0 && !needsStock(item) ? teasCount(teas.length) : '', `paid ${agoWords(waited)}`, needsStock(item) ? 'stock not taken' : ''].filter(Boolean).join(', ');
   }
+  if (item.note) return 'wrote about Teajia’s help';
   if (item.kind === 'request') {
     if (teas.length === 0) return 'sent an order request';
     return teas.length === 1 ? `asks for ${teas[0]}` : `asks for ${teas[0]} and ${daysWord(teas.length - 1)} more`;
@@ -75,6 +76,7 @@ export function orderMeaning(item: AttentionItem, now = Date.now()): string {
   if (item.kind === 'refund') return `This order was cancelled after it was paid, so ${sum} goes back to ${who}. Send it yourself, then record it here.`;
   if (needsStock(item)) return `${who} paid ${agoWords(waited)}, but the teas have not come out of your stock count. Take stock does that, then the parcel can be marked sent.`;
   if (item.kind === 'unsent') return `${who} paid ${agoWords(waited)} and the parcel has not gone. Mark sent once it is on its way.`;
+  if (item.note) return `${who} wrote to Teajia ${agoWords(waited)}. Write back, then Answered takes this off your list.`;
   if (item.kind === 'request') return `${who} asked for these teas from the shop ${agoWords(waited)}. Make order turns the request into an order you can price and send.`;
   if (needsQuote(item)) return `${who} ordered from the shop and waits for the shipping price. Set shipping opens the order: save the price there, then accept it, and they can pay.`;
   return needsPrice(item)

@@ -309,6 +309,7 @@ import {
   type TopTeaPick, type TopTeaShopOption,
 } from '../../src/lib/topTeas';
 import {
+  isNoteNotOrder,
   inquiryEmail, inquiryPhone, inquiryPacking, inquiryPackingLabel, quoteInquiryLine,
   catalogProductIds, INQUIRY_MAX_CONTACT, INQUIRY_MAX_INTEREST_LABEL, INQUIRY_MAX_INTERESTS,
   INQUIRY_MAX_LOCATION, INQUIRY_MAX_NAME, INQUIRY_MAX_NOTE, INQUIRY_MAX_PHONE, INQUIRY_MAX_REF_NUMBER,
@@ -6354,6 +6355,8 @@ export interface AttentionItem {
   bali?: BaliOrder;
   kind: AttentionKind;
   id: string;
+  /** Request only: a note about a tea space or a business, with nothing to price. */
+  note?: boolean;
   /** Plain and human, and it names the person or the order. */
   label: string;
   /** How long it has waited. Lowercase, written to follow a comma. */
@@ -6506,7 +6509,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A request nobody has answered. `replied` and `closed` have been answered;
     // a converted one has become an order and belongs to the unpriced kind.
     env.DB.prepare(
-      `SELECT id, name, email, phone, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
+      `SELECT id, name, email, phone, source, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
          FROM inquiries
         WHERE account_id = ?
           AND converted_invoice_id IS NULL
@@ -6602,10 +6605,13 @@ const handleGetAttention: Handler = async (request, env) => {
   counts.requests = trueCount(requests);
   for (const row of requests) {
     const since = toIsoTime(row.created_at) ?? new Date().toISOString();
+    const teas = inquiryTeaNames(row.items);
+    const note = isNoteNotOrder(row.source, teas.length);
     items.push({
       kind: 'request',
       id: String(row.id),
-      label: `Order request from ${attentionPerson(row.name)}`,
+      ...(note ? { note } : {}),
+      label: `${note ? 'A note' : 'Order request'} from ${attentionPerson(row.name)}`,
       meta: waitingPhrase(since),
       waiting_since: since,
       href: '/admin/activity?tab=inquiries',
@@ -6613,8 +6619,8 @@ const handleGetAttention: Handler = async (request, env) => {
       person: attentionPerson(row.name),
       whatsapp: (row.phone as string | null) || null,
       email: inquiryEmail(String(row.email ?? '')) ? String(row.email) : null,
-      amount_usd: row.total_usd == null ? null : Number(row.total_usd),
-      teas: inquiryTeaNames(row.items),
+      amount_usd: note || row.total_usd == null ? null : Number(row.total_usd),
+      teas,
       message: String(row.message ?? '').trim() || null,
     });
   }
@@ -25554,8 +25560,7 @@ async function sendOrderRequestEmails(env: Env, input: {
   }
 
   const lines = orderRequestLines(input.itemsJson);
-  // A consult with nothing in it is a conversation, not an order.
-  if (input.source === 'consult' && lines.length === 0) return false;
+  if (isNoteNotOrder(input.source, lines.length)) return false;
 
   const currencyKey = canonicalCurrency(input.currency);
   const currency = currencyKey ? isoCurrencyCode(currencyKey) : 'USD';

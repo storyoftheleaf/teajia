@@ -14,6 +14,7 @@ const SETTLE_KEYS = [['panel-invoice-counts'], ['panel-attention'], ['orders'], 
 async function act(item: AttentionItem): Promise<string | undefined> {
   const invoice = item.invoice_id ?? item.id;
   if (item.kind === 'claim') await api.invoicePayments.confirm(item.id);
+  else if (item.note) await api.inquiries.updateStatus(item.id, 'replied');
   else if (item.kind === 'request') return (await api.inquiries.convert(item.id)).invoice_number;
   else if (item.kind === 'unpriced') await api.invoices.update(invoice, { status: 'Pending' });
   else if (needsStock(item)) {

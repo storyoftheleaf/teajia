@@ -172,7 +172,7 @@ export function OpenedOrder({ item, invoice, label, moves, face, setFace, onClos
                 {(item?.teas ?? []).map((tea, index) => <li key={`${tea}-${index}`} className="border-b border-tea-border py-2.5 font-body text-ui-15 text-tea-text">{tea}</li>)}
               </ul>
             )}
-            {item?.message && <p className="m-0 mt-3 font-body text-ui-15 italic leading-relaxed text-tea-text">“{item.message}”</p>}
+            {item?.message && <p className="m-0 mt-3 whitespace-pre-line break-words font-body text-ui-15 italic leading-relaxed text-tea-text">“{item.message}”</p>}
             {amount != null && (
               <p className="m-0 flex items-baseline justify-between gap-3 pt-3">
                 <span className="font-sans text-ui-13 text-tea-text-sec">{item ? SUM_WORDS[item.kind] : 'Still to come'}</span>
