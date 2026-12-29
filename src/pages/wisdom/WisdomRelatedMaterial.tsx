@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { wisdomRelationsApi, type PublicWisdomRelated, type PublicWisdomTea, type PublicWisdomWriting, type WisdomNodeIdentity } from '../../admin/components/wisdom/relationsApi';
-import { AXIS_INDENT, CELL_CLASS, FACT_CLASS, GROUND, MEASURE, NAME_CLASS, ROW_RULE, RULE_SHORT, SPACE } from './frame';
+import { AXIS_INDENT, CELL_CLASS, FACT_CLASS, GROUND, MEASURE, NAME_CLASS, ROW_RULE, SPACE } from './frame';
 
 const MaterialLink: React.FC<{ href: string; className: string; children: React.ReactNode }> = ({ href, className, children }) =>
   /^https?:\/\//.test(href) ? <a href={href} className={className}>{children}</a> : <Link to={href} className={className}>{children}</Link>;
@@ -9,7 +9,6 @@ const MaterialLink: React.FC<{ href: string; className: string; children: React.
 const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className={SPACE.head}>
     <p className="font-sans text-ui-11 font-medium uppercase tracking-[0.14em] text-tea-text-dim">{children}</p>
-    <span aria-hidden="true" className={`${RULE_SHORT} mt-2`} />
   </div>
 );
 

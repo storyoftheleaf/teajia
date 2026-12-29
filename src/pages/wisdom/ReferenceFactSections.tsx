@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generatedPages';
@@ -7,6 +7,7 @@ import type { PublicProduct } from '../../types';
 import type { PublicReferenceStatement } from '../../wisdom/receiving/previewImporter';
 import type { PublicTeaReferenceSource } from '../../wisdom/reference/types';
 import type { TeaReferenceFlagPage } from '../../wisdom/reference/issues';
+import { PAGE_LEADS, splitLead } from '../../wisdom/reference/pageLeads';
 import { useFoldedStory } from './FoldedStory';
 import FlagReferenceIssueSheet from './FlagReferenceIssueSheet';
 import {
@@ -20,14 +21,12 @@ import {
   QUIET_LINK,
   RULE_FULL,
   SPACE,
+  SPLIT_SECTION,
   SectionHead,
 } from './wisdomShared';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 // Fills the Wisdom data before this screen draws (wisdomData.ts).
 import '../../wisdom/reference/wisdomDataEager';
-
-/** The heading beside its text on a laptop, above it on a phone (Adrian's pick, 2026-12-24). */
-const SPLIT_SECTION = 'mt-2 py-4 lg:mt-0 lg:py-6 lg:grid lg:grid-cols-[8rem_minmax(0,1fr)] lg:gap-x-4 lg:border-t lg:border-tea-border';
 
 interface FactGroup {
   label: string;
@@ -157,6 +156,19 @@ export const ReferenceTeas: React.FC<{
   );
 };
 
+/** The page's own story, for the head's `story`, and what is left for the sections below it. */
+export function useOpening(pageId: string | undefined, facts: readonly PublicReferenceStatement[], factDetail?: (fact: PublicReferenceStatement) => React.ReactNode) {
+  return useMemo(() => {
+    const { lead, rest } = splitLead(pageId ?? '', facts.filter(isUsefulFact));
+    return {
+      line: pageId ? PAGE_LEADS[pageId]?.line : undefined,
+      brief: (pageId && PAGE_LEADS[pageId]?.facts) || [],
+      story: lead && <ReferenceFacts facts={[lead]} factDetail={factDetail} />,
+      rest,
+    };
+  }, [pageId, facts, factDetail]);
+}
+
 /** The statements alone, grouped by section, for a page that lists its own teas (CultivarPage). */
 export const ReferenceFacts: React.FC<{
   facts: readonly PublicReferenceStatement[];
@@ -168,7 +180,7 @@ export const ReferenceFacts: React.FC<{
       return (
         <section key={group.label} aria-labelledby={sectionId} className={SPLIT_SECTION}>
           <SectionHead id={sectionId} label={group.label} />
-          <ul className={`list-none m-0 p-0 min-w-0 ${AXIS_INDENT} lg:pl-0 lg:ml-0`}>
+          <ul className="list-none m-0 p-0 min-w-0">
             {group.facts.map(fact => <FactStatement key={fact.id} fact={fact} detail={factDetail?.(fact)} />)}
           </ul>
         </section>
@@ -185,10 +197,14 @@ export const ReferenceFactSections: React.FC<{
   referencePage?: TeaReferenceFlagPage;
   /** Optional lines under a statement, e.g. a claim's scope and its Chinese terms. */
   factDetail?: (fact: PublicReferenceStatement) => React.ReactNode;
-}> = ({ facts, products, reportIdentity, referencePage, factDetail }) => {
+  /** What the page adds after its own sections and before the teas. */
+  children?: React.ReactNode;
+}> = ({ facts, products, reportIdentity, referencePage, factDetail, children }) => {
   return (
     <>
       <ReferenceFacts facts={facts} factDetail={factDetail} />
+
+      {children}
 
       {referencePage && (
         <div className={`${AXIS_INDENT} ${SPACE.section}`}>

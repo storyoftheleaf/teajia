@@ -12,10 +12,10 @@
  * cost nothing, and the fallback needs them. `wisdomShared` re-exports the
  * whole module, so every page keeps importing from one place.
  */
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
 import { TEA_REFERENCE_PREVIEW_ENABLED } from '../../wisdom/reference/previewMode';
+import './wisdomWeb.css';
 
 // ─── Three type sizes, and nothing else ──────────────────────────────────────
 
@@ -215,6 +215,9 @@ export const ROW_RULE = 'wisdom-rule';
  */
 export const GROUND = 'wisdom-ground -mx-4 px-4 md:-mx-6 md:px-6';
 
+/** A section of an entry: its heading beside its text on a laptop, above it on a phone (Adrian's pick, 2026-12-24). */
+export const SPLIT_SECTION = 'py-6 border-t border-tea-border lg:grid lg:grid-cols-[9.5rem_minmax(0,40rem)] lg:gap-x-8';
+
 /** Content that sits on the value edge with nothing hung in the margin beside it. */
 export const AXIS_INDENT = 'sm:ml-[9rem]';
 
@@ -250,24 +253,10 @@ export const PAGE = 'w-full max-w-[78rem] mx-auto pt-4 pb-nav hang-punct';
 /** Local Tea Reference compositions carry one extra rhythm step above the mobile nav. */
 export const PREVIEW_PAGE = 'w-full max-w-[78rem] mx-auto pt-4 pb-nav-gap hang-punct';
 
-/**
- * A grammar of exactly two rules, and length is what says which is which.
- *
- * RULE_FULL is a full-measure hairline in the border tone, and marks a major
- * division: the foot of a list, the start of the notes about a holding.
- *
- * RULE_SHORT is 40px of bronze at low opacity, sitting under a section head and
- * stopping dead. A rule that does not run the full measure cannot be read as a
- * divider, so the eye takes it as a typographic gesture belonging to the head
- * above it, which is exactly the job.
- *
- * Never a third weight, and never these two doing each other's job within a
- * screenful.
- */
+/** The one rule: a full-measure hairline in the border tone, at a major division. */
 export const RULE_FULL = 'border-t border-tea-border';
 /** The same rule, drawn under the block instead of over it. Same weight, same tone. */
 export const RULE_UNDER = 'border-b border-tea-border';
-export const RULE_SHORT = 'block w-10 h-px bg-tea-gold/40';
 
 /**
  * The caps rule, enforced rather than remembered. A label of three words or
@@ -329,150 +318,50 @@ export function sectionForPath(pathname: string): WisdomSection['id'] {
   return 'overview';
 }
 
-/**
- * The mark the inventory's lens rail uses: gold text plus a 2px gold bar seated
- * on the strip's own rule. Colour alone was not enough to find at a glance,
- * especially outdoors where the bronze reads close to the secondary text.
- */
+/** The one chosen word in a row of words: its colour says it, with no bar under it. */
 export const switchMark = (active: boolean): string =>
-  active
-    ? 'text-tea-gold after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-tea-gold after:rounded-full'
-    : 'text-tea-text-sec hover:text-tea-text';
+  active ? 'text-tea-gold-lt' : 'text-tea-text-sec hover:text-tea-text';
 
-/**
- * The strip as it is meant to be read: all seven holdings at once, in the order
- * the front door lists them. Wraps rather than scrolling sideways, because a nav
- * you have to discover by swiping is a nav half the readers never see.
- *
- * It is also the only wayfinding a detail page carries. A back link above it
- * saying "All tea plants" repeated what the lit "Plants" item already said, and
- * cost 44px at the top of every entry.
- */
-const WisdomStrip: React.FC<{ active: WisdomSection['id'] }> = ({ active }) => (
-  <nav aria-label="The wisdom base" className="flex flex-wrap items-center gap-x-6 border-b border-tea-border">
-    {WISDOM_SECTIONS.map(section => {
-      const isActive = section.id === active;
-      return (
-        <Link
-          key={section.id}
-          to={section.path}
-          aria-current={isActive ? 'page' : undefined}
-          className={`relative inline-flex items-center min-h-tap ${NAME_CLASS} transition-colors ${switchMark(isActive)}`}
-        >
-          {section.label}
-        </Link>
-      );
-    })}
+/** One entry of a holding (/wisdom/type/lapsang), as against the front page or a list. */
+const isEntryPath = (pathname: string): boolean => /^\/wisdom\/[^/]+\/[^/]+/.test(pathname);
+
+/** The holdings as plain words that wrap: nothing folds away and nothing scrolls sideways. */
+export const WisdomSectionWords: React.FC<{ active?: WisdomSection['id'] }> = ({ active }) => (
+  <nav aria-label="The wisdom base" className="flex flex-wrap items-center gap-x-6">
+    {WISDOM_SECTIONS.map(section => (
+      <Link
+        key={section.id}
+        to={section.path}
+        aria-current={section.id === active ? 'page' : undefined}
+        className={`inline-flex items-center min-h-tap font-body text-ui-15 transition-colors ${switchMark(section.id === active)}`}
+      >
+        {section.label}
+      </Link>
+    ))}
   </nav>
 );
 
 /**
- * The same seven holdings on a phone, where they do not fit on one line.
- *
- * Seven serif items need about 495px of line. At 390px, inside 16px of page
- * padding, there are 358px, so the strip wrapped to two 44px rows: 88px of
- * navigation above the title of every page, a tenth of the viewport, before a
- * reader had read a word. Shrinking the type to fit would have cost the strip
- * its one job, which is to be legible at a glance outdoors.
- *
- * So below sm it collapses to the holding you are in, and opens in place. Six
- * labels are hidden until asked for; nothing is unreachable, nothing scrolls
- * sideways, and the closed state still names where you are. The panel pushes
- * the page down rather than floating over it: this is a contents list, not a
- * menu that has to clear the app chrome.
- *
- * REFERENCE ONLY. DO NOT COPY THIS PATTERN INTO THE REST OF THE APP.
- *
- * Nothing else on Teajia collapses a nav this way, and that is deliberate
- * rather than an oversight nobody got to. The app's navigation is the sidebar
- * on desktop and the bottom tab bar on a phone, both of which are permanent,
- * both of which carry four items, and neither of which is ever allowed to
- * change without asking (see CLAUDE.md, "NEVER change without explicit
- * confirmation"). This is a seventh-level contents list inside one section of
- * one page, not app navigation, and it collapses because seven serif labels
- * genuinely do not fit on a 358px line.
- *
- * Three things have to be true before this earns promotion to a shared
- * primitive in src/components:
- *
- *   1. A second surface needs it. One caller is not a pattern, and a primitive
- *      built for one caller is a worse version of the caller.
- *   2. The second caller is also a contents list, not app navigation. The tab
- *      bar and the sidebar are locked surfaces and must not adopt this.
- *   3. The open state is still a push, not an overlay. A menu that floats has
- *      to clear the app chrome and obey the AnchoredMenu rules; this one does
- *      not float, which is what keeps it this small.
- *
- * Until all three hold, the right move for a new surface is to make its labels
- * fit, not to collapse them.
- */
-const WisdomCompactNav: React.FC<{ active: WisdomSection['id'] }> = ({ active }) => {
-  const [open, setOpen] = useState(false);
-  const current = WISDOM_SECTIONS.find(section => section.id === active);
-
-  return (
-    <nav aria-label="The wisdom base" className="border-b border-tea-border">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="wisdom-holdings"
-        onClick={() => setOpen(value => !value)}
-        className="w-full min-h-tap flex items-center gap-2 text-left"
-      >
-        <span className={`${NAME_CLASS} text-tea-gold min-w-0 break-words`}>
-          {current?.label ?? 'The wisdom base'}
-        </span>
-        <ChevronDown
-          size={15}
-          aria-hidden
-          className={`shrink-0 text-tea-text-sec transition-transform ${open ? 'rotate-180' : ''}`}
-        />
-        <span className={`${CELL_CLASS} text-tea-text-dim ml-auto shrink-0`}>
-          {open ? 'Close' : `${WISDOM_SECTIONS.length} sections`}
-        </span>
-      </button>
-
-      {/* No fill on the open panel. It used to take the surface tone on the
-          argument that a reader should be able to see which of the two states
-          they are in without reading a word, which is right, but surface on the
-          page background is 1.21:1 in dark mode and 1.15:1 in light, and a step
-          is only perceptible from about 1.4. The state was being carried the
-          whole time by the six rows appearing, each on its own hairline, and by
-          the button's own label changing to Close. */}
-      {open && (
-        <ul id="wisdom-holdings" className="list-none m-0 p-0 pb-1 mb-2">
-          {WISDOM_SECTIONS.filter(section => section.id !== active).map(section => (
-            <li key={section.id} className="border-t border-tea-border first:border-t-0">
-              <Link
-                to={section.path}
-                onClick={() => setOpen(false)}
-                className={`flex items-center min-h-tap px-3 ${NAME_CLASS} text-tea-text-sec hover:text-tea-text transition-colors`}
-              >
-                {section.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </nav>
-  );
-};
-
-/**
- * One switcher, two shapes. `hidden` is display:none, so exactly one of them is
- * in the accessibility tree at any width and a screen reader never hears the
- * holdings twice.
+ * The holdings at the top of a list, and of an entry on a laptop. A phone opens an
+ * entry on its picture and its name, and has the same words at the end
+ * (`WisdomSectionsFoot`), so exactly one of the two shows at any width.
  */
 export const WisdomSubNav: React.FC<{ active: WisdomSection['id'] }> = ({ active }) => (
-  <>
-    <div className="sm:hidden">
-      <WisdomCompactNav active={active} />
-    </div>
-    <div className="hidden sm:block">
-      <WisdomStrip active={active} />
-    </div>
-  </>
+  <div className={`${isEntryPath(useLocation().pathname) ? 'hidden sm:block' : ''} border-b border-tea-border`}>
+    <WisdomSectionWords active={active} />
+  </div>
 );
+
+export const WisdomSectionsFoot: React.FC = () => {
+  const { pathname } = useLocation();
+  if (!isEntryPath(pathname)) return null;
+  return (
+    <div className={`sm:hidden mt-6 pt-6 ${RULE_FULL}`}>
+      <p className={LABEL}>Sections</p>
+      <WisdomSectionWords active={sectionForPath(pathname)} />
+    </div>
+  );
+};
 
 // ─── Skeleton ────────────────────────────────────────────────────────────────
 
@@ -492,12 +381,26 @@ export const ProseSkeleton: React.FC<{ lines?: number }> = ({ lines = 3 }) => (
  */
 export const WisdomFallback: React.FC = () => {
   const { pathname } = useLocation();
+  const entry = isEntryPath(pathname);
+  if (pathname.replace(/\/$/, '') === '/wisdom') {
+    return (
+      <article className={PAGE}>
+        <div className="wisdom-cover" aria-hidden>
+          <div className="wisdom-cover-picture" />
+          <div className="shimmer-warm mt-8 h-8 w-[17rem] max-w-full" />
+          <div className="shimmer-warm mt-3 h-8 w-[13rem] max-w-full" />
+        </div>
+        <p role="status" className="sr-only">Opening the reference.</p>
+      </article>
+    );
+  }
   return (
     <article className={PAGE}>
       <WisdomSubNav active={sectionForPath(pathname)} />
       {/* The block reserved is the headword's, at its real height, so the page
           does not jump a line when the chunk lands. */}
       <div className="mt-7" aria-hidden>
+        {entry && <div className="wisdom-plate is-page"><div className="plate-pic plate-pic-waiting shimmer-warm mb-4" /></div>}
         <div className="shimmer-warm h-3 w-[7rem] rounded-md" />
         <div className="shimmer-warm mt-3 h-9 sm:h-12 w-[17rem] max-w-full rounded-md" />
         <div className={`mt-10 ${AXIS_INDENT}`}>

@@ -1,16 +1,16 @@
 /**
  * The plate: the head of every Wisdom page, and the corner of the web on a tea page
  * (Adrian, 2026-12-23 10:06, the mix he chose: "the direction with the photos in the
- * mountains"). A large picture with the name in characters, the line of places or
- * kinds it sits in, and its ties as photo cards drawn to it by gold threads. A tap on
- * "Walk the web" opens the map on it. Inside the full-screen map the same plate is the
- * panel a tap opens (12:50: "Yes, that works"), and its ties pick inside the map.
+ * mountains"; its order, 2026-12-29). The line of places or kinds it sits in, its picture,
+ * and its ties as photo cards drawn to it by gold threads. "Walk the web" opens the map
+ * on it. Inside the full-screen map a plate is the panel a tap opens (12:50: "Yes, that
+ * works"), and its ties pick inside the map.
  */
 import React, { Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ThumbImage } from '../../components/shared/ThumbImage';
 import { brushName, chainOf, mapHref, teasUnder, type NodeKind, type Web } from '../../wisdom/web';
-import { groupsFor } from './webDraw';
+import { groupsFor, type Group } from './webDraw';
 import { usePicturesSettled, useWebData } from './WisdomWeb';
 import { useWisdomPhotos } from './wisdomPhotos';
 import { lazyWithRetry } from '../../lib/lazyWithRetry';
@@ -43,12 +43,12 @@ const thumbOf = (web: Web, id: string) => {
 };
 
 /** One tie as a card: its picture (or its characters), its name and what lies under it. */
-const TieCard: React.FC<{ web: Web; id: string; onPick?: (id: string) => void }> = ({ web, id, onPick }) => {
+const TieCard: React.FC<{ web: Web; id: string; cap: string; onPick?: (id: string) => void }> = ({ web, id, cap, onPick }) => {
   const node = web.N.get(id)!;
   const picture = thumbOf(web, id);
   const brush = brushName(node);
   const under = node.kind === 'tea' ? 0 : teasUnder(web, id).length;
-  const sub = [node.cn, under ? plural(under, 'tea') : node.kind === 'tea' ? '' : undefined].filter(Boolean).join(' · ');
+  const sub = [cap, node.cn, under > 0 && plural(under, 'tea')];
   const href = node.href ?? mapHref(id);
   const inner = (
     <>
@@ -58,7 +58,11 @@ const TieCard: React.FC<{ web: Web; id: string; onPick?: (id: string) => void }>
       </span>
       <span className="min-w-0">
         <span className="plate-card-name">{node.short}</span>
-        {sub && <span className="plate-card-sub">{sub}</span>}
+        <span className="plate-card-sub">
+          {sub[0] && <span className="plate-card-cap">{sub[0]}</span>}
+          {sub[1] && <span className="plate-card-cn" lang="zh">{sub[1]}</span>}
+          {sub[2] && <span>{sub[2]}</span>}
+        </span>
       </span>
     </>
   );
@@ -68,8 +72,8 @@ const TieCard: React.FC<{ web: Web; id: string; onPick?: (id: string) => void }>
 };
 
 /** The ties of one thing, grouped by their names, as cards; notes as small words. */
-export const TieCards: React.FC<{ web: Web; at: string; maxTeas?: number; knots?: boolean; inMap?: InMap; heading?: 'h2' | 'h3' }> = ({ web, at, maxTeas = 8, knots, inMap, heading: Heading = 'h3' }) => {
-  const groups = useMemo(() => groupsFor(web, at, { maxTeas }), [web, at, maxTeas]);
+export const TieCards: React.FC<{ web: Web; at: string; maxTeas?: number; knots?: boolean; inMap?: InMap; heading?: 'h2' | 'h3'; groups?: Group[] }> = ({ web, at, maxTeas = 8, knots, inMap, heading: Heading = 'h3', groups: given }) => {
+  const groups = useMemo(() => given ?? groupsFor(web, at, { maxTeas }), [given, web, at, maxTeas]);
   return (
     <div className="plate-groups">
       {groups.map(group => (
@@ -83,7 +87,7 @@ export const TieCards: React.FC<{ web: Web; at: string; maxTeas?: number; knots?
             </div>
           ) : (
             <div className="plate-cards">
-              {group.ids.map(id => <TieCard key={id} web={web} id={id} onPick={inMap?.onPick} />)}
+              {group.ids.map(id => <TieCard key={id} web={web} id={id} cap={capWord(group.cap)} onPick={inMap?.onPick} />)}
               {group.more ? (inMap
                 ? <span className="plate-more">and {group.more} more</span>
                 : <Link to={mapHref(at)} className="plate-more tap-target">and {group.more} more</Link>) : null}
@@ -96,11 +100,11 @@ export const TieCards: React.FC<{ web: Web; at: string; maxTeas?: number; knots?
 };
 
 /** Gold threads from the picture to each group of ties, drawn once the cards are laid out. */
-function useThreads(body: React.RefObject<HTMLDivElement | null>, hero: React.RefObject<HTMLDivElement | null>, key: string, off = false) {
+function useThreads(body: React.RefObject<HTMLDivElement | null>, hero: React.RefObject<HTMLElement | null>, key: string, off = false) {
   const [paths, setPaths] = useState<{ d: string[]; x: number; y: number } | null>(null);
   useLayoutEffect(() => {
     const draw = () => {
-      if (off || !body.current || !hero.current || window.innerWidth < 768) { setPaths(null); return; }
+      if (off || !body.current || !hero.current || window.innerWidth < 1024) { setPaths(null); return; }
       const B = body.current.getBoundingClientRect();
       const L = hero.current.getBoundingClientRect();
       const x = L.right - B.left; const y = L.top - B.top + L.height * 0.42;
@@ -119,69 +123,142 @@ function useThreads(body: React.RefObject<HTMLDivElement | null>, hero: React.Re
   return paths;
 }
 
-/** The head of a Wisdom page as a plate. Without a place in the web it is the plain head. */
-export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; chineseName?: string; fallback: React.ReactNode; inMap?: InMap }> = ({ at, kind, title, chineseName, fallback, inMap }) => {
+/** Everything a plate shows about one thing in the web. */
+function usePlate(at: string | undefined, chineseName?: string) {
   const web = useWebData();
-  const body = useRef<HTMLDivElement>(null);
-  const hero = useRef<HTMLDivElement>(null);
-  const node = web.N.get(at);
-  const threads = useThreads(body, hero, at + web.N.size, Boolean(inMap));
   const settled = usePicturesSettled();
   const isOwner = useAppStore(selectIsOwnerTier);
-  const ownPhoto = useWisdomPhotos().data?.photos?.[at];
-  if (!node) return <>{fallback}</>;
+  const photos = useWisdomPhotos().data?.photos;
+  const node = at ? web.N.get(at) : undefined;
+  if (!node) return { web, node: undefined, brush: chineseName ? brushName({ cn: chineseName }) : '', chain: [], mayAddPhoto: false };
   // A country whose own page carries the same name (Taiwan) is said once.
-  const chain = [...chainOf(web, at)].reverse().filter((id, i, all) => web.N.get(id)?.short !== web.N.get(all[i + 1] ?? at)?.short);
-  const brush = brushName({ ...node, cn: chineseName ?? node.cn });
-  const made = web.E.filter(tie => tie.b === at && tie.k === 'made').map(tie => web.N.get(tie.a)?.photo).find(Boolean);
-  const picture = node.photo ?? made ?? pictureOf(web, at);
-  // No photo of its own yet: its tea type's leaf, faded back so nobody takes it for this one.
-  const standIn = picture || !settled ? undefined : node.leaf;
-  const mayAddPhoto = isOwner && !inMap && settled && (!picture || ownPhoto);
+  const chain = [...chainOf(web, node.id)].reverse().filter((id, i, all) => web.N.get(id)?.short !== web.N.get(all[i + 1] ?? node.id)?.short);
+  const made = web.E.filter(tie => tie.b === node.id && tie.k === 'made').map(tie => web.N.get(tie.a)?.photo).find(Boolean);
+  const picture = node.photo ?? made ?? pictureOf(web, node.id);
+  const ownPhoto = photos?.[node.id];
+  return {
+    web, node, chain, picture, ownPhoto,
+    brush: brushName({ ...node, cn: chineseName ?? node.cn }),
+    // No photo of its own yet: its tea type's leaf, faded back so nobody takes it for this one.
+    standIn: picture || !settled ? undefined : node.leaf,
+    mayAddPhoto: isOwner && settled && Boolean(!picture || ownPhoto),
+  };
+}
+
+const PlatePicture: React.FC<{ picture?: string; standIn?: string }> = ({ picture, standIn }) => (
+  <>
+    {picture && <div className="plate-photo" style={{ backgroundImage: `url("${picture}")` }} />}
+    {standIn && <div className="plate-photo is-stand-in" style={{ backgroundImage: `url("${standIn}")` }} />}
+    <div className={`plate-shade${standIn ? ' is-stand-in' : ''}`} />
+  </>
+);
+
+/** The line of places or kinds a thing sits in, itself last. */
+const Lineage: React.FC<{ web: Web; ids: string[]; at: string; onPick?: (id: string) => void }> = ({ web, ids, at, onPick }) => (
+  <nav aria-label="What it belongs to" className="plate-lineage">
+    {[...ids, at].map((id, index) => {
+      const step = web.N.get(id)!;
+      const inner = <><b aria-hidden>{brushName(step)}</b><span>{step.short}</span></>;
+      return (
+        <React.Fragment key={id}>
+          {index > 0 && <i className="plate-thread" aria-hidden />}
+          {onPick && id !== at
+            ? <button type="button" className="plate-step tap-target" onClick={() => onPick(id)}>{inner}</button>
+            : id === at || !step.href
+            ? <span className={`plate-step${id === at ? ' is-here' : ''}`}>{inner}</span>
+            : <Link to={step.href} className="plate-step tap-target">{inner}</Link>}
+        </React.Fragment>
+      );
+    })}
+  </nav>
+);
+
+/** Inside the full-screen map: the panel a tap opens. */
+export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; chineseName?: string; inMap: InMap }> = ({ at, kind, title, chineseName, inMap }) => {
+  const { web, node, chain, brush, picture, standIn } = usePlate(at, chineseName);
+  if (!node) return null;
   const teas = teasUnder(web, at).length;
   const ties = groupsFor(web, at).reduce((sum, group) => sum + group.ids.length + (group.more ?? 0), 0);
   return (
-    <header className={`wisdom-plate${inMap ? ' is-panel' : ''}`}>
-      {chain.length > 0 && (
-        <nav aria-label="Where it sits" className="plate-lineage">
-          {[...chain, at].map((id, index) => {
-            const step = web.N.get(id)!;
-            const inner = <><b aria-hidden>{brushName(step)}</b><span>{step.short}</span></>;
-            return (
-              <React.Fragment key={id}>
-                {index > 0 && <i className="plate-thread" aria-hidden />}
-                {inMap && id !== at
-                  ? <button type="button" className="plate-step tap-target" onClick={() => inMap.onPick(id)}>{inner}</button>
-                  : id === at || !step.href
-                  ? <span className={`plate-step${id === at ? ' is-here' : ''}`}>{inner}</span>
-                  : <Link to={step.href} className="plate-step tap-target">{inner}</Link>}
-              </React.Fragment>
-            );
-          })}
-        </nav>
-      )}
-      <div ref={body} className="plate-body">
-        <div ref={hero} className="plate-hero">
-          {picture && <div className="plate-photo" style={{ backgroundImage: `url("${picture}")` }} />}
-          {standIn && <div className="plate-photo is-stand-in" style={{ backgroundImage: `url("${standIn}")` }} />}
-          <div className={`plate-shade${standIn ? ' is-stand-in' : ''}`} />
-          {mayAddPhoto && <Suspense fallback={null}><WisdomPhotoButton pageId={at} photo={ownPhoto} /></Suspense>}
+    <header className="wisdom-plate is-panel">
+      {chain.length > 0 && <Lineage web={web} ids={chain} at={at} onPick={inMap.onPick} />}
+      <div className="plate-body">
+        <div className="plate-hero">
+          <PlatePicture picture={picture} standIn={standIn} />
           <div className="plate-words">
             {brush && <div className={`plate-brush${[...brush].length > 3 ? ' is-long' : ''}`} lang="zh">{brush}</div>}
             <div className="plate-kind">{kind}</div>
-            {inMap ? <h2 className="plate-title">{title}</h2> : <h1 className="plate-title">{title}</h1>}
+            <h2 className="plate-title">{title}</h2>
             {(ties > 0 || teas > 0) && (
               <div className="plate-count">{[ties > 0 && plural(ties, 'tie'), teas > 0 && `${plural(teas, 'tea')} in the shop`].filter(Boolean).join(' · ')}</div>
             )}
-            {inMap ? (
-              <div className="flex flex-wrap gap-2">
-                {inMap.onWalk && <button type="button" className="plate-walk is-gold" onClick={inMap.onWalk}>Walk here</button>}
-                {node.href && <Link to={node.href} className="plate-walk">{node.kind === 'tea' ? 'Open the tea' : 'Open its page'}</Link>}
-              </div>
-            ) : <Link to={mapHref(at)} className="plate-walk">Walk the web from here</Link>}
+            <div className="flex flex-wrap gap-2 mt-4">
+              {inMap.onWalk && <button type="button" className="btn-primary btn-afloat" onClick={inMap.onWalk}>Walk here</button>}
+              {node.href && <Link to={node.href} className="btn-primary btn-afloat">{node.kind === 'tea' ? 'Open the tea' : 'Open its page'}</Link>}
+            </div>
           </div>
         </div>
-        <TieCards web={web} at={at} knots inMap={inMap} heading={inMap ? 'h3' : 'h2'} />
+        <TieCards web={web} at={at} knots inMap={inMap} />
+      </div>
+    </header>
+  );
+};
+
+/** Beside the picture there is room for a few ties; the rest open on a tap. */
+const FEW_TIES = 4;
+const fewest = (groups: Group[]): Group[] => groups.slice(0, 3).map(({ more: _more, ...group }) => ({ ...group, ids: group.ids.slice(0, group.kind === 'tastes' ? 4 : 2) }));
+
+const PageTies: React.FC<{ web: Web; at: string }> = ({ web, at }) => {
+  const [open, setOpen] = useState(false);
+  const all = useMemo(() => groupsFor(web, at), [web, at]);
+  const count = all.reduce((sum, group) => sum + group.ids.length + (group.more ?? 0), 0);
+  const few = useMemo(() => (count > FEW_TIES ? fewest(all) : all), [all, count]);
+  const hidden = count > few.reduce((sum, group) => sum + group.ids.length, 0);
+  return (
+    <section aria-label="Where it sits" className={`plate-ties${count > FEW_TIES ? ' is-many' : ''}`}>
+      <p className="plate-cap plate-ties-cap" aria-hidden>Where it sits</p>
+      <TieCards web={web} at={at} groups={open ? all : few} knots heading="h2" />
+      {hidden && (
+        <button type="button" aria-expanded={open} className="plate-ties-more btn-quiet" onClick={() => setOpen(value => !value)}>
+          {open ? 'Show fewer' : `Show all ${count} ties`}
+        </button>
+      )}
+      <Link to={mapHref(at)} className="plate-walk-phone btn-primary">Walk the web from here</Link>
+    </section>
+  );
+};
+
+/**
+ * The head of a Wisdom page (Adrian, 2026-12-29, "the way in"): its picture, its name,
+ * one line, and the story the page opens on, before anything else. Its ties sit beside
+ * the picture on a laptop and after the story on a phone.
+ */
+export const WisdomPagePlate: React.FC<{
+  at?: string; kind: string; title: string; chineseName?: string; line?: string; story?: React.ReactNode;
+}> = ({ at, kind, title, chineseName, line, story }) => {
+  const { web, node, chain, brush, picture, standIn, mayAddPhoto, ownPhoto } = usePlate(at, chineseName);
+  const body = useRef<HTMLDivElement>(null);
+  const hero = useRef<HTMLElement>(null);
+  const tied = node !== undefined && groupsFor(web, node.id).length > 0;
+  const threads = useThreads(body, hero, `${at}${web.N.size}`, !tied);
+  const [, name, second] = /^(.+?)\s*\(([^)]+)\)$/.exec(title) ?? [undefined, title, undefined];
+  return (
+    <div className="wisdom-plate is-page">
+      {node && chain.length > 0 && <Lineage web={web} ids={chain} at={node.id} />}
+      <div ref={body} className={`plate-body${tied ? '' : ' is-alone'}`}>
+        <header ref={hero} className={`plate-hero${picture || standIn ? '' : ' is-bare'}`}>
+          {(picture || standIn) && <div className="plate-pic"><PlatePicture picture={picture} standIn={standIn} /></div>}
+          {mayAddPhoto && node && <Suspense fallback={null}><WisdomPhotoButton pageId={node.id} photo={ownPhoto} /></Suspense>}
+          <div className="plate-words">
+            <div className="plate-kind">{kind}</div>
+            <h1 className="plate-title">{name}</h1>
+            {(second || brush) && <p className="plate-second">{second}{second && brush && ' '}{brush && <span lang="zh">{brush}</span>}</p>}
+            {line && <p className="plate-line">{line}</p>}
+            {node && tied && <Link to={mapHref(node.id)} className="plate-walk-wide btn-primary btn-afloat">Walk the web from here</Link>}
+          </div>
+        </header>
+        {story && <div className="plate-story">{story}</div>}
+        {node && tied && <PageTies web={web} at={node.id} />}
         {threads && (
           <svg className="plate-threads" aria-hidden>
             {threads.d.map(d => <path key={d} d={d} pathLength={1} />)}
@@ -189,7 +266,7 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
           </svg>
         )}
       </div>
-    </header>
+    </div>
   );
 };
 

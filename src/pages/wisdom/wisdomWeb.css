@@ -33,7 +33,7 @@
 .wisdom-plate .plate-thread { width: 46px; height: var(--wisdom-hairline); background: linear-gradient(90deg, transparent, var(--tea-gold), transparent); }
 
 .wisdom-plate .plate-body { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; }
-.wisdom-plate .plate-hero { position: relative; min-height: var(--wisdom-plate-hero-h); border-radius: var(--radius-lg, 10px); overflow: hidden; background: var(--tea-sunken); box-shadow: var(--wisdom-shadow-hero); }
+.wisdom-plate .plate-hero { position: relative; min-height: var(--wisdom-panel-hero-h); border-radius: var(--radius-lg, 10px); overflow: hidden; background: var(--tea-sunken); box-shadow: var(--wisdom-shadow-hero); }
 .wisdom-plate .plate-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .wisdom-plate .plate-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--tea-bg-rgb) / 0) 25%, rgb(var(--tea-bg-rgb) / 0.8) 62%, var(--tea-bg) 96%); }
 .wisdom-plate .plate-photo.is-stand-in { opacity: 0.62; filter: saturate(0.55) blur(2.5px); }
@@ -42,13 +42,11 @@
 .wisdom-plate .plate-owner button { background: rgb(var(--tea-bg-rgb) / 0.72); }
 .wisdom-plate .plate-owner-said { flex-basis: 100%; margin: 0; text-align: right; font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text); }
 .wisdom-plate .plate-words { position: absolute; left: 34px; right: 34px; bottom: 30px; }
-.wisdom-plate .plate-brush { font-family: var(--font-brush); font-size: var(--fs-wisdom-brush); line-height: 1; color: var(--tea-text); opacity: 0.92; text-shadow: var(--wisdom-shadow-brush); margin-bottom: 8px; }
-.wisdom-plate .plate-brush.is-long { font-size: var(--fs-wisdom-brush-long); }
+.wisdom-plate .plate-brush { font-family: var(--font-brush); font-size: var(--fs-wisdom-brush-phone); line-height: 1; color: var(--tea-text); opacity: 0.92; text-shadow: var(--wisdom-shadow-brush); margin-bottom: 8px; }
+.wisdom-plate .plate-brush.is-long { font-size: var(--fs-wisdom-brush-long-phone); }
 .wisdom-plate .plate-kind, .full-head .plate-kind { font-family: var(--font-sans); font-size: var(--fs-ui-11); letter-spacing: 0.2em; text-transform: uppercase; color: var(--tea-gold); }
-.wisdom-plate .plate-title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-wisdom-title); line-height: 1.02; margin: 6px 0 8px; color: var(--tea-text); overflow-wrap: anywhere; }
+.wisdom-plate .plate-title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-wisdom-title-phone); line-height: 1.02; margin: 6px 0 8px; color: var(--tea-text); overflow-wrap: anywhere; }
 .wisdom-plate .plate-count { font-family: var(--font-sans); font-size: var(--fs-ui-14); color: var(--tea-text-sec); font-variant-numeric: lining-nums; }
-.wisdom-plate .plate-walk { display: inline-flex; align-items: center; min-height: var(--tap-min); margin-top: var(--space-4); padding: 0 var(--space-4); border: 1px solid var(--tea-gold); border-radius: var(--radius-control); color: var(--tea-text); font-family: var(--font-sans); font-size: var(--fs-ui-14); background: rgb(var(--tea-bg-rgb) / 0.6); transition: background 0.2s; }
-.wisdom-plate .plate-walk:hover { background: rgb(var(--tea-bg-rgb) / 0.9); color: var(--tea-gold-lt); }
 .plate-walk-link { font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-readgold); }
 .plate-walk-link:hover { color: var(--tea-gold-lt); }
 
@@ -66,7 +64,8 @@
 .wisdom-plate .plate-thumb b { position: relative; font-family: var(--font-brush); font-weight: 400; font-size: var(--fs-ui-15); color: var(--tea-text); background: rgb(var(--tea-bg-rgb) / 0.7); padding: 0 var(--space-1); border-radius: 4px 0 6px 0; }
 .wisdom-plate .plate-thumb.is-brush { align-items: center; justify-content: center; font-family: var(--font-brush); font-size: var(--fs-ui-22); color: var(--tea-gold-lt); }
 .wisdom-plate .plate-card-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-ui-19); line-height: 1.15; color: var(--tea-text); }
-.wisdom-plate .plate-card-sub { display: block; margin-top: 3px; font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-text-dim); font-variant-numeric: lining-nums; }
+.wisdom-plate .plate-card-cap { display: none; }
+.wisdom-plate .plate-card-sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); margin-top: 3px; font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-text-dim); font-variant-numeric: lining-nums; }
 .wisdom-plate .plate-more { align-self: center; padding-left: var(--space-2); font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); }
 .wisdom-plate .plate-note { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-3); border: 1px solid var(--tea-border); border-radius: 999px; font-family: var(--font-sans); font-size: var(--fs-ui-14); color: var(--tea-text-sec); }
 .wisdom-plate .plate-note:hover { border-color: var(--tea-gold); }
@@ -78,13 +77,87 @@
   .wisdom-plate .plate-step:first-child { padding-inline-start: 0; }
   .wisdom-plate .plate-thread { width: var(--space-4); }
   .wisdom-plate .plate-body { grid-template-columns: 1fr; gap: 26px; }
-  .wisdom-plate .plate-hero { min-height: var(--wisdom-plate-hero-h-phone); }
-  .wisdom-plate .plate-brush { font-size: var(--fs-wisdom-brush-phone); }
-  .wisdom-plate .plate-brush.is-long { font-size: var(--fs-wisdom-brush-long-phone); }
-  .wisdom-plate .plate-title { font-size: var(--fs-wisdom-title-phone); }
   .wisdom-plate .plate-words { left: 22px; right: 22px; bottom: 22px; }
   .wisdom-plate .plate-cards { grid-template-columns: 1fr; }
 }
+/* ─── The head of a Wisdom page (Adrian, 2026-12-29): picture, name, one line, the story, then its ties ─── */
+.wisdom-plate.is-page .plate-lineage { margin-bottom: var(--space-3); }
+.wisdom-plate.is-page .plate-step { align-items: flex-start; padding-block: 0; }
+.wisdom-plate.is-page .plate-step b { font-size: var(--fs-ui-20); }
+.wisdom-plate.is-page .plate-step span { font-size: var(--fs-ui-13); letter-spacing: 0; }
+.wisdom-plate.is-page .plate-step:first-child { padding-inline-start: 0; }
+.wisdom-plate.is-page .plate-thread { width: var(--space-6); background: var(--tea-keyline); align-self: end; margin-block-end: var(--space-2); }
+.wisdom-plate.is-page .plate-body { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.wisdom-plate.is-page .plate-hero { min-height: 0; overflow: visible; border-radius: 0; background: none; box-shadow: none; }
+.wisdom-plate.is-page .plate-pic { position: relative; overflow: hidden; block-size: var(--wisdom-pic-h-phone); margin-inline: calc(var(--space-4) * -1); }
+.wisdom-plate.is-page .plate-shade { background: linear-gradient(rgb(var(--tea-bg-rgb) / 0) 50%, var(--tea-bg) 100%); }
+.wisdom-plate.is-page .plate-words { position: relative; inset: auto; margin-top: calc(var(--space-3) * -1); }
+.wisdom-plate.is-page .is-bare .plate-words { margin-top: var(--space-3); }
+.wisdom-plate.is-page .is-bare .plate-owner { position: static; justify-content: flex-start; margin-top: var(--space-3); }
+.wisdom-plate.is-page .plate-kind { font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0.14em; color: var(--tea-gold-lt); }
+.wisdom-plate.is-page .plate-title { font-size: var(--fs-wisdom-name-phone); font-weight: 400; line-height: 1.05; margin: var(--space-2) 0 0; text-wrap: balance; overflow-wrap: break-word; }
+.wisdom-plate.is-page .plate-second { margin: var(--space-2) 0 0; font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: 1.3; color: var(--tea-text-sec); }
+.wisdom-plate.is-page .plate-second span { font-family: var(--font-brush); font-size: var(--fs-ui-22); color: var(--tea-gold-lt); margin-inline-start: var(--space-1); }
+.wisdom-plate.is-page .plate-second span:first-child { margin: 0; }
+.wisdom-plate.is-page .plate-line { margin: var(--space-3) 0 0; max-inline-size: 23em; font-family: var(--font-body); font-style: italic; font-size: var(--fs-ui-18); line-height: 1.5; color: var(--tea-text); }
+.wisdom-plate.is-page .plate-walk-wide { display: none; }
+.wisdom-plate.is-page .plate-story { margin-top: var(--space-6); }
+
+.wisdom-plate.is-page .plate-ties { padding-block: var(--space-6); border-top: 1px solid var(--tea-border); }
+.wisdom-plate.is-page .plate-cap { font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0.14em; color: var(--tea-text-dim); }
+.wisdom-plate.is-page .plate-thumb { width: var(--space-12); height: var(--space-12); border-radius: 0; }
+.wisdom-plate.is-page .plate-thumb b { border-radius: 0; }
+.wisdom-plate.is-page .plate-card-name { font-size: var(--fs-ui-20); font-weight: 400; }
+.wisdom-plate.is-page .plate-card-sub { font-size: var(--fs-ui-13); margin-top: 0; }
+.wisdom-plate.is-page .plate-card-cn { font-family: var(--font-brush); font-size: var(--fs-ui-15); color: var(--tea-gold-lt); }
+.wisdom-plate.is-page .plate-note { border-radius: 0; }
+.wisdom-plate.is-page .plate-ties-more { margin-top: var(--space-2); }
+.wisdom-plate.is-page .plate-walk-phone { display: flex; width: fit-content; margin-top: var(--space-2); }
+
+@media (min-width: 768px) {
+  .wisdom-plate.is-page .plate-pic { margin-inline: calc(var(--space-6) * -1); }
+}
+/* A phone reads the ties as rows on one gold thread, each saying how it is tied. */
+@media (max-width: 1023px) {
+  .wisdom-plate.is-page .plate-groups { position: relative; gap: 0; padding: 0; }
+  .wisdom-plate.is-page .plate-groups::before { content: ''; position: absolute; inset-block: var(--space-8); inset-inline-start: 3px; width: 1px; background: var(--tea-keyline); }
+  .wisdom-plate.is-page .plate-group > .plate-cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .wisdom-plate.is-page .plate-cards { grid-template-columns: 1fr; gap: 0; }
+  .wisdom-plate.is-page .plate-card { overflow: visible; padding: var(--space-2) 0 var(--space-2) var(--space-6); border: 0; border-radius: 0; background: none; }
+  .wisdom-plate.is-page .plate-card::before, .wisdom-plate.is-page .plate-note:first-child::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: calc(50% - 3.5px); width: 7px; height: 7px; border: 1px solid var(--tea-gold); border-radius: 50%; background: var(--tea-bg); }
+  .wisdom-plate.is-page .plate-card::after { display: none; }
+  .wisdom-plate.is-page .plate-card-cap { display: inline; }
+  .wisdom-plate.is-page .plate-group > .flex { position: relative; padding: var(--space-3) 0 var(--space-3) var(--space-6); }
+  .wisdom-plate.is-page .plate-note { position: static; }
+  .wisdom-plate.is-page .plate-more { padding: var(--space-2) 0 var(--space-2) var(--space-6); }
+}
+@media (min-width: 1024px) {
+  .wisdom-plate.is-page .plate-lineage { margin-bottom: var(--space-4); }
+  .wisdom-plate.is-page .plate-body { display: grid; grid-template-columns: var(--wisdom-pic-w) minmax(0, calc(var(--wisdom-ties-w) * 2)); column-gap: calc(var(--space-8) * 2); }
+  .wisdom-plate.is-page .plate-body.is-alone { grid-template-columns: minmax(0, 1fr); }
+  .wisdom-plate.is-page .plate-hero { display: flex; flex-direction: column; justify-content: flex-end; min-block-size: var(--wisdom-pic-h); max-inline-size: var(--wisdom-pic-w); }
+  .wisdom-plate.is-page .is-alone .plate-hero { max-inline-size: none; }
+  .wisdom-plate.is-page .is-alone .plate-hero:not(.is-bare) .plate-pic { inline-size: var(--wisdom-pic-w); }
+  .wisdom-plate.is-page .is-alone .plate-hero.is-bare { min-block-size: 0; }
+  .wisdom-plate.is-page .plate-body:not(.is-alone) .is-bare { background: var(--tea-sunken); }
+  .wisdom-plate.is-page .plate-pic { position: absolute; inset: 0; block-size: auto; margin: 0; }
+  .wisdom-plate.is-page .plate-shade { background: linear-gradient(90deg, rgb(var(--tea-bg-rgb) / 0.88), rgb(var(--tea-bg-rgb) / 0.64) 60%, rgb(var(--tea-bg-rgb) / 0.42)); }
+  .wisdom-plate.is-page .plate-words, .wisdom-plate.is-page .plate-body:not(.is-alone) .is-bare .plate-words { margin: 0; padding: var(--space-8); }
+  .wisdom-plate.is-page .is-alone .is-bare .plate-words { padding: 0; margin-top: var(--space-3); }
+  .wisdom-plate.is-page .plate-title { font-size: var(--fs-wisdom-name); }
+  .wisdom-plate.is-page .plate-walk-wide { display: inline-flex; margin-top: var(--space-4); }
+  .wisdom-plate.is-page .plate-story { grid-column: 1 / -1; grid-row: 2; margin-top: var(--space-8); }
+  .wisdom-plate.is-page .plate-story li p:first-child { font-size: var(--fs-ui-19); line-height: 1.7; }
+  .wisdom-plate.is-page .plate-ties { grid-column: 2; grid-row: 1; align-self: center; border: 0; padding: 0; }
+  .wisdom-plate.is-page .plate-ties:not(.is-many) { max-inline-size: var(--wisdom-ties-w); }
+  .wisdom-plate.is-page .plate-ties-cap, .wisdom-plate.is-page .plate-walk-phone { display: none; }
+  .wisdom-plate.is-page .plate-groups { gap: var(--space-6); padding: 0; }
+  .wisdom-plate.is-page .plate-cap { margin-bottom: var(--space-2); }
+  .wisdom-plate.is-page .plate-card { border-radius: 0; }
+  .wisdom-plate.is-page .is-many .plate-cards { grid-template-columns: 1fr 1fr; }
+  .wisdom-plate.is-page .plate-ties:not(.is-many) .plate-cards { grid-template-columns: 1fr; }
+}
+
 @keyframes web-draw { to { stroke-dashoffset: 0; } }
 
 /* ─── The whole web, the map itself ─── */
@@ -146,14 +219,8 @@
 @keyframes full-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 .wisdom-plate.is-panel .plate-body { grid-template-columns: 1fr; gap: var(--space-6); }
 .wisdom-plate.is-panel .plate-lineage { margin-bottom: var(--space-4); }
-.wisdom-plate.is-panel .plate-hero { min-height: var(--wisdom-panel-hero-h); }
-.wisdom-plate.is-panel .plate-brush { font-size: var(--fs-wisdom-brush-phone); }
-.wisdom-plate.is-panel .plate-brush.is-long { font-size: var(--fs-wisdom-brush-long-phone); }
-.wisdom-plate.is-panel .plate-title { font-size: var(--fs-wisdom-title-phone); }
 .wisdom-plate.is-panel .plate-words { left: var(--space-6); right: var(--space-6); bottom: var(--space-6); }
 .wisdom-plate.is-panel .plate-cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-.wisdom-plate .plate-walk.is-gold { background: var(--tea-gold); color: var(--tea-bg); }
-.wisdom-plate .plate-walk.is-gold:hover { background: var(--tea-gold-lt); color: var(--tea-bg); }
 @media (max-width: 767px) {
   .wisdom-full .full-head { right: var(--space-4); }
   .wisdom-full .full-scroll { padding-bottom: var(--wisdom-full-bottom); }

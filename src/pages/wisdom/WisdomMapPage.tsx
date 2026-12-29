@@ -143,7 +143,7 @@ const WisdomMapPage: React.FC = () => {
       {view === 'whole' && plateNode && (
         <aside className="full-panel" aria-label={plateNode.label}>
           <button type="button" className="full-round full-panel-x tap-target" aria-label="Close" onClick={() => pick(null)}>×</button>
-          <WisdomPlate key={plateNode.id} at={plateNode.id} kind={KIND_WORD[plateNode.kind]} title={plateNode.label} fallback={null}
+          <WisdomPlate key={plateNode.id} at={plateNode.id} kind={KIND_WORD[plateNode.kind]} title={plateNode.label}
             inMap={{ onPick: id => pick(id, 'plate'), onWalk: plateNode.id === here ? undefined : () => walk(plateNode.id) }} />
         </aside>
       )}
