@@ -3,6 +3,161 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "mi-lan-xiang:name",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "name",
+    "label": "Honey orchid or rice orchid",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "蜜兰",
+        "pinyin": "mi lan",
+        "gloss": "honey orchid"
+      },
+      {
+        "original": "米兰",
+        "pinyin": "mi lan",
+        "gloss": "Aglaia odorata, a sweet-scented shrub"
+      },
+      {
+        "original": "黄柏梓",
+        "pinyin": "Huang Bai Zi",
+        "gloss": "scholar of Phoenix Mountain tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two written forms of the name",
+    "text": "The first word of the name is usually written with the character for honey. A Phoenix Mountain scholar, Huang Bai Zi, writes it with the character for rice instead. That makes mi lan the Chinese name of Aglaia odorata, a shrub with tiny yellow flowers and a strong sweet scent, and puts the tea among the many Dancong named for a flower. The two sound almost alike. Honey is the spelling in general use.",
+    "sourceIds": [
+      "global-tea-hut-2018-07-p4",
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mi-lan-xiang:notice",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the scent type, not of one lot",
+    "text": "Honey with orchid behind it, a note of baked sweet potato, a golden liquor, and a sweetness that comes back quickly and lingers.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mi-lan-xiang:plant",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "plant",
+    "label": "A vigorous bush with a weak spot",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "水仙",
+        "pinyin": "Shuixian",
+        "gloss": "narcissus, the parent population of Dancong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lingtou as a garden plant",
+    "text": "Lingtou is a working plant. It has strong roots and copes with a wide range of ground, which is why growers also use it underneath other Dancong as a rootstock. It is not tied to the high gardens either: one study gathered its leaf from villages at about 250, 560 and 810 metres. Its weak point is anthracnose, a fungal leaf disease. When researchers wanted a plant that takes the disease easily, to set beside a resistant Shuixian, Lingtou was the one they used.",
+    "sourceIds": [
+      "li-anthracnose-2026",
+      "ma-rootstock-2026",
+      "wang-lingtou-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mi-lan-xiang:pruning-why",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "pruning-why",
+    "label": "What leaving it unpruned does",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One controlled comparison on Lingtou",
+    "text": "Dancong growers traditionally let the bushes grow without clipping. In recent years some gardens have begun to prune every year to make production more efficient. A 2021 study set the two side by side in one garden in Lingtou village, on bushes all 32 years old. The clipped ones were kept at 80 to 90 centimetres. The ones never pruned stood over 260. Leaf from the tall bushes had more free amino acids, the savoury and sweet side of tea, more of the flower and honey aroma compounds, and fewer of the catechins that bring bitterness. Twenty trained tasters, who did not know which was which, scored the oolong from the unpruned bushes higher for both aroma and taste.",
+    "sourceIds": [
+      "pruning-dancong-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mi-lan-xiang:sweet-potato-tree",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "sweet-potato-tree",
+    "label": "The sweet potato tree",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "香番薯",
+        "pinyin": "xiang fan shu",
+        "gloss": "fragrant sweet potato"
+      }
+    ],
+    "rev": 1,
+    "scope": "The name story of one old tree, told as a story",
+    "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "miaoli-county:history",
+    "pageId": "miaoli-county",
+    "sectionKey": "history",
+    "label": "One tea district with Taipei",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miaoli"
+      ]
+    },
+    "terms": [
+      {
+        "original": "膨風茶",
+        "pinyin": "peng feng cha",
+        "gloss": "bragger's tea, a name for Oriental Beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Northern tea district history including Miaoli",
+    "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "miaoli-county:tea-townships",
     "pageId": "miaoli-county",
     "sectionKey": "tea-townships",
@@ -804,153 +959,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2018-03-p04",
       "global-tea-hut-2018-03-p15",
       "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "naka:seed-why",
-    "pageId": "naka",
-    "sectionKey": "seed-why",
-    "label": "Why no two trees match",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
-    "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-03-p04"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "naka:trees",
-    "pageId": "naka",
-    "sectionKey": "trees",
-    "label": "Small leaves on rocky ground",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The tea trees of Naka.",
-    "text": "Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees whose leaf is on the smaller side, with other plants living on their bark. They are grown from seed, so leaf size differs from tree to tree and some put out purple buds. On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "naka:where-it-is",
-    "pageId": "naka",
-    "sectionKey": "where-it-is",
-    "label": "A Lahu village on Mengsong",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "那卡",
-        "pinyin": "Naka",
-        "gloss": "a Chinese spelling of a Lahu name"
-      },
-      {
-        "original": "腊卡",
-        "pinyin": "Laka",
-        "gloss": "another spelling of the same village"
-      },
-      {
-        "original": "大曼吕",
-        "pinyin": "Da Manlü",
-        "gloss": "the village that administers Naka"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, name and soil of Naka.",
-    "text": "Naka is a Lahu village on the Mengsong mountains in the north of Menghai County, about five kilometres from Da Manlü, the village that administers it. Its name is a Lahu word written in Chinese by sound, which is why it also appears as Laka. The old tea grows at about 1740 metres, on well drained yellow sandy soil.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nangang-district-taipei:coal-and-after",
-    "pageId": "nangang-district-taipei",
-    "sectionKey": "coal-and-after",
-    "label": "Coal took the gardens",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nangang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "包種",
-        "pinyin": "bao zhong",
-        "gloss": "the wrapped kind, a lightly oxidised striped oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Decline and survival of Nangang tea",
-    "text": "Nangang's tea did not last as a large trade. Late in Japanese rule it faded as coal mining and brickmaking boomed, with the mines in Dakeng and Jiuzhuang, the very ground the bushes had started on. Later industry and the city took more. What stayed is small: striped Baozhong, still skilfully made here when most districts went over to balled leaf, and a tea demonstration house in Jiuzhuang.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nangang-district-taipei:first-bushes",
-    "pageId": "nangang-district-taipei",
-    "sectionKey": "first-bushes",
-    "label": "Camphor camp to tea hills",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nangang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "王水錦",
-        "pinyin": "wang shui jin",
-        "gloss": "Wang Shuijin"
-      },
-      {
-        "original": "魏靜時",
-        "pinyin": "wei jing shi",
-        "gloss": "Wei Jingshi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival of tea planting in Nangang",
-    "text": "In 1885 two men from Anxi, Wang Shuijin and Wei Jingshi, came to a camphor camp at Dakeng. They judged the warmth, rain and soil right for tea and planted it, and Nangang is counted as the birthplace of Taiwan's Baozhong. Some thirty five years on, the same two men worked out how to bring a flower scent from the leaf alone.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
     ],
     "reviewState": "approved"
   }

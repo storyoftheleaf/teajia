@@ -5,6 +5,350 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "yilan-county:rain-why",
+    "pageId": "yilan-county",
+    "sectionKey": "rain-why",
+    "label": "Why it rains so much",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蘭雨",
+        "pinyin": "lan yu",
+        "gloss": "Yilan rain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Orographic rain on the Lanyang plain",
+    "text": "Yilan has been known for rain since old times, and an island proverb sets Hsinchu's wind beside Yilan's rain. The cause is the shape of the land. The plain lies like a dustpan, open to the sea and walled behind, so moist air driven in, above all by the winter northeast monsoon, has nowhere to go but up, where it cools and drops its water.",
+    "sourceIds": [
+      "wikipedia-zh-yilan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Orographic rain on the Lanyang plain",
+        "text": "Yilan has been known for rain since old times, and an island proverb sets Hsinchu's wind beside Yilan's rain. The cause is the shape of the land. The plain lies like a dustpan, open to the sea and walled behind, so moist air driven in, above all by the winter northeast monsoon, has nowhere to go but up, where it cools and drops its water.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Proverb, dustpan shape and monsoon read in the county article",
+        "evidenceIds": [
+          "EVIDENCE-48B1236B1B590360D66D9D06"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yilan-county:tea-and-district",
+    "pageId": "yilan-county",
+    "sectionKey": "tea-and-district",
+    "label": "Tea areas and their ties north",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "素馨茶",
+        "pinyin": "su xin cha",
+        "gloss": "Suxin tea of Dongshan"
+      },
+      {
+        "original": "玉蘭茶",
+        "pinyin": "yu lan cha",
+        "gloss": "Yulan tea of Datong"
+      },
+      {
+        "original": "冬山",
+        "pinyin": "dong shan",
+        "gloss": "Dongshan township"
+      },
+      {
+        "original": "大同",
+        "pinyin": "da tong",
+        "gloss": "Datong township"
+      },
+      {
+        "original": "三星",
+        "pinyin": "san xing",
+        "gloss": "Sanxing township"
+      },
+      {
+        "original": "礁溪",
+        "pinyin": "jiao xi",
+        "gloss": "Jiaoxi township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yilan tea townships and history",
+    "text": "The county's gardens are mostly in four townships: Dongshan, Datong, Sanxing and Jiaoxi. Dongshan's tea often goes by the name Suxin and Datong's mountain tea by the name Yulan. The county's ties run north over the hills: under Qing and Japanese rule Yilan was counted in one tea district with Taipei, Taoyuan, Hsinchu and Miaoli.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yilan tea townships and history",
+        "text": "The county's gardens are mostly in four townships: Dongshan, Datong, Sanxing and Jiaoxi. Dongshan's tea often goes by the name Suxin and Datong's mountain tea by the name Yulan. The county's ties run north over the hills: under Qing and Japanese rule Yilan was counted in one tea district with Taipei, Taoyuan, Hsinchu and Miaoli.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: District cited and opened; townships agree in three independent places",
+        "evidenceIds": [
+          "EVIDENCE-9CE0141EDD41F69B0F7045F7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yilan-county:where-it-is",
+    "pageId": "yilan-county",
+    "sectionKey": "where-it-is",
+    "label": "A plain ringed by mountains",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Yilan County geography",
+    "text": "Yilan is in the northeast, over the hills from Taipei. Its heart is the Lanyang plain, closed by mountains on three sides and open to the Pacific on the fourth, with the Xueshan Range to the west. Tea grows around the edges, where the plain climbs into the hills.",
+    "sourceIds": [
+      "wikipedia-zh-yilan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yilan County geography",
+        "text": "Yilan is in the northeast, over the hills from Taipei. Its heart is the Lanyang plain, closed by mountains on three sides and open to the Pacific on the fourth, with the Xueshan Range to the west. Tea grows around the edges, where the plain climbs into the hills.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Geography read in the county article",
+        "evidenceIds": [
+          "EVIDENCE-08CFAA423FFE31872D095A36"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ying-xiang:definition",
+    "pageId": "ying-xiang",
+    "sectionKey": "definition",
+    "label": "Welcome fragrance",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ying-xiang"
+    },
+    "terms": [
+      {
+        "original": "迎香",
+        "pinyin": "ying xiang",
+        "gloss": "welcoming fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "TTES 20",
+    "text": "Ying Xiang, welcoming fragrance, is number 20 from Taiwan's tea research station. It belongs to the Chinese small leaf type, was bred for Baozhong and oolong, and has been a protected variety since 2004. Number 19 was released with it that year, and the two share a father.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "TTES 20",
+        "text": "Ying Xiang, welcoming fragrance, is number 20 from Taiwan's tea research station. It belongs to the Chinese small leaf type, was bred for Baozhong and oolong, and has been a protected variety since 2004. Number 19 was released with it that year, and the two share a father.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 table and discussion opened",
+        "evidenceIds": [
+          "EVIDENCE-B3D29134F0B6EC28C6D63BEF",
+          "EVIDENCE-57D1B0CEA27F6CD92D921C6D",
+          "EVIDENCE-DD6F67F5F76BAA02404DEE34"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ying-xiang:made-into",
+    "pageId": "ying-xiang",
+    "sectionKey": "made-into",
+    "label": "Baozhong and red oolong",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ying-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made from TTES 20 in station samples",
+    "text": "Baozhong and oolong are what it was bred for, and it can go well beyond the light end. When station tea makers produced reference teas to the national standard for a 2026 study, they used number 20 for one of the three Wenshan Baozhong batches and for one of the three red oolongs, a far more oxidised style.",
+    "sourceIds": [
+      "hung-taiwan-native-teas-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made from TTES 20 in station samples",
+        "text": "Baozhong and oolong are what it was bred for, and it can go well beyond the light end. When station tea makers produced reference teas to the national standard for a 2026 study, they used number 20 for one of the three Wenshan Baozhong batches and for one of the three red oolongs, a far more oxidised style.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hung 2026 sample table opened",
+        "evidenceIds": [
+          "EVIDENCE-033114B73EF5885E279EA894",
+          "EVIDENCE-697D30BDB77AAE9BB26D2244"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ying-xiang:parentage",
+    "pageId": "ying-xiang",
+    "sectionKey": "parentage",
+    "label": "Its family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ying-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The pedigree of TTES 20",
+    "text": "The father is Qing Xin, the island's main oolong bush. The mother is a breeding line of the station, number 2022, itself a cross of Da Ye Oolong with a plant chosen from Hankou stock. Every name in that family is a Chinese small leaf tea, with no Assam in it. A 2014 comparison of Taiwan's teas grouped Ying Xiang with Da Ye Oolong and that bush's other descendants, on a different branch from its father.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The pedigree of TTES 20",
+        "text": "The father is Qing Xin, the island's main oolong bush. The mother is a breeding line of the station, number 2022, itself a cross of Da Ye Oolong with a plant chosen from Hankou stock. Every name in that family is a Chinese small leaf tea, with no Assam in it. A 2014 comparison of Taiwan's teas grouped Ying Xiang with Da Ye Oolong and that bush's other descendants, on a different branch from its father.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1, note and cluster text opened",
+        "evidenceIds": [
+          "EVIDENCE-7E582B6449FD7E3FB4A0AC75",
+          "EVIDENCE-35B4E00B13106C7F846D9956",
+          "EVIDENCE-D51883CF143B81A0695CB5D4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yiwu-da-ye-zhong:definition",
+    "pageId": "yiwu-da-ye-zhong",
+    "sectionKey": "definition",
+    "label": "What Yiwu large leaf is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yiwu-da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "易武绿芽茶",
+        "pinyin": "Yìwǔ lǜyá chá",
+        "gloss": "Yiwu green bud tea"
+      },
+      {
+        "original": "易武大叶茶",
+        "pinyin": "Yìwǔ dàyè chá",
+        "gloss": "Yiwu large leaf tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, identity and home of the local variety",
+    "text": "Yiwu large leaf is the local tea tree of Yiwu, in Mengla County, Xishuangbanna. Its Chinese name is Yiwu green bud tea. It belongs to the Assam variety, the large leaf tea of southern Yunnan, and it is a population raised from seed, so it is a family of trees and not one plant copied many times. Green bud describes the shoot. It does not mean green tea: most of the leaf becomes raw pu'er.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, identity and home of the local variety",
+        "text": "Yiwu large leaf is the local tea tree of Yiwu, in Mengla County, Xishuangbanna. Its Chinese name is Yiwu green bud tea. It belongs to the Assam variety, the large leaf tea of southern Yunnan, and it is a population raised from seed, so it is a family of trees and not one plant copied many times. Green bud describes the shoot. It does not mean green tea: most of the leaf becomes raw pu'er.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three Chinese accounts agree on name, home and seed-grown stock",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yiwu-da-ye-zhong:history",
+    "pageId": "yiwu-da-ye-zhong",
+    "sectionKey": "history",
+    "label": "Who planted it",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yiwu-da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "濮人",
+        "pinyin": "Pú rén",
+        "gloss": "the Pu people"
+      },
+      {
+        "original": "石屏",
+        "pinyin": "Shípíng",
+        "gloss": "Shiping"
+      }
+    ],
+    "rev": 1,
+    "scope": "Planting and development of Yiwu tea gardens",
+    "text": "The first tea gardens at Yiwu are credited to the Pu people, by tradition as early as the Tang, though that date rests on the telling and not on measured trees. In the Qing, settlers from Shiping developed the district, replanting old gardens and opening tea houses whose cakes are still collected. When the trade later failed, many gardens went back to forest, and the tea trees spread and grew on among the others.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Planting and development of Yiwu tea gardens",
+        "text": "The first tea gardens at Yiwu are credited to the Pu people, by tradition as early as the Tang, though that date rests on the telling and not on measured trees. In the Qing, settlers from Shiping developed the district, replanting old gardens and opening tea houses whose cakes are still collected. When the trade later failed, many gardens went back to forest, and the tea trees spread and grew on among the others.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Citation moved to the article that carries it; Tang date given as tradition",
+        "evidenceIds": [
+          "EVIDENCE-760BECB3A651AD1525CFCCA1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "yiwu-da-ye-zhong:mixture",
     "pageId": "yiwu-da-ye-zhong",
     "sectionKey": "mixture",
@@ -625,340 +969,5 @@ export const PART: readonly DraftClaim[] = [
       }
     ],
     "pageVisibility": "draft"
-  },
-  {
-    "claimId": "yunnan-white:ageing",
-    "pageId": "yunnan-white",
-    "sectionKey": "ageing",
-    "label": "Keeping Yunnan white",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is pressed and kept like Fujian white, and some keep it for years, but there is no agreed view of how long it should be kept or how it compares with aged Fujian white; some say it is best within a few years.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is pressed and kept like Fujian white, and some keep it for years, but there is no agreed view of how long it should be kept or how it compares with aged Fujian white; some say it is best within a few years.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:brewing",
-    "pageId": "yunnan-white",
-    "sectionKey": "brewing",
-    "label": "Brewing Yunnan white",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is brewed gently, as a white tea is, in a gaiwan or small pot, and it gives many infusions; the leaf holds up well.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Brew Yunnan white as you would other white tea: about 5 grams to 100 ml in a gaiwan, with water around 85 to 90°C for the big downy buds and leafier Moonlight White. Start with 15 to 30 seconds and add 5 to 10 seconds each round. The leaf holds up well and gives many infusions. A pressed or aged Yunnan white takes water at a full boil and a quick rinse, with short first pours that lengthen as the pressed leaf opens.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:common-impressions",
-    "pageId": "yunnan-white",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note. Yabao is sweet and silky, often with pine or herbal notes.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "A honeyed, sweet cup, often richer and fuller than Fujian white, with little bitterness, sometimes fruit like apricot or melon and a hay or herbal note.",
-        "approvedAt": "2026-11-30",
-        "reason": "Ya Bao taken out: it is its own tea with its own page, not a Yunnan white (Adrian, 2026-11-30)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:definition",
-    "pageId": "yunnan-white",
-    "sectionKey": "definition",
-    "label": "What Yunnan white is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is white tea made from Yunnan’s large-leaf tea plants, rather than from the small and medium-leaf bush cultivars of Fujian. It is mostly picked in spring, as buds or a bud with one to three leaves, and its buds are typically large and silver-haired. Unlike Fuding white tea it is mostly not sold by grade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is white tea made from Yunnan’s large-leaf tea plants, rather than from the small and medium-leaf bush cultivars of Fujian. It is mostly picked in spring, as buds or a bud with one to three leaves, and its buds are typically large and silver-haired. Unlike Fuding white tea it is mostly not sold by grade.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:history",
-    "pageId": "yunnan-white",
-    "sectionKey": "history",
-    "label": "How Yunnan white began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white is a recent tea in the market. The name Moonlight White and the trade in Yunnan white tea have grown popular only in recent years, though local practice may be older.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white is a recent tea in the market. The name Moonlight White and the trade in Yunnan white tea have grown popular only in recent years, though local practice may be older.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:making",
-    "pageId": "yunnan-white",
-    "sectionKey": "making",
-    "label": "How Yunnan white is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yunnan white follows the white tea way: the leaf is withered and then dried, never heated to stop its change and never rolled. The withering is done indoors or in shade rather than in hot midday sun, and the leaf is then dried by air, without the final low bake that Fujian white tea usually gets. A longer or darker wither gives a darker, redder cup. It is sold loose and pressed, in the cake, coin and brick shapes of pu’er.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yunnan white follows the white tea way: the leaf is withered and then dried, never heated to stop its change and never rolled. The withering is done indoors or in shade rather than in hot midday sun, and the leaf is then dried by air, without the final low bake that Fujian white tea usually gets. A longer or darker wither gives a darker, redder cup. It is sold loose and pressed, in the cake, coin and brick shapes of pu’er.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:moonlight-white",
-    "pageId": "yunnan-white",
-    "sectionKey": "moonlight-white",
-    "label": "Moonlight White",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_includes": [
-        "moonlight"
-      ]
-    },
-    "terms": [
-      {
-        "original": "月光白",
-        "pinyin": "yuè guāng bái",
-        "gloss": "Moonlight White"
-      }
-    ],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too. Two explanations are given for the name: the look of the leaf, dark on top and silver beneath, like the moon in a dark sky, and a story that it was picked or withered by moonlight.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too. Two explanations are given for the name: the look of the leaf, dark on top and silver beneath, like the moon in a dark sky, and a story that it was picked or withered by moonlight.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yunnan-white:yabao",
-    "pageId": "yunnan-white",
-    "sectionKey": "yabao",
-    "label": "",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_includes": [
-        "yabao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芽苞",
-        "pinyin": "yá bāo",
-        "gloss": "bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Yabao is made from the buds of wild-growing or old trees in south-west Yunnan, picked in late winter or early spring before they open and sun-dried with little else done to them. It is mostly sold as white tea. Which plant the buds come from is not settled: some are said to be from a wild tea species, not the cultivated tea plant.",
-    "sourceIds": [],
-    "reviewState": "withdrawn",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-        "text": "Yabao is made from the buds of wild-growing or old trees in south-west Yunnan, picked in late winter or early spring before they open and sun-dried with little else done to them. It is mostly sold as white tea. Which plant the buds come from is not settled: some are said to be from a wild tea species, not the cultivated tea plant.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 18)",
-        "evidenceIds": []
-      }
-    ],
-    "withdrawn": {
-      "at": "2026-11-30",
-      "reason": "Ya Bao is its own tea, not a Yunnan white (Adrian, 2026-11-30); it has its own page, ya-bao"
-    }
-  },
-  {
-    "claimId": "yunnan:geographic-frame",
-    "pageId": "yunnan",
-    "sectionKey": "geographic-frame",
-    "label": "The geographic frame",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Pu’er is unusually place-bound for a broad tea family. Yunnan is the central geographic frame, while comparable processing outside the province does not by itself make a tea Yunnan Pu’er.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yunnan Pu’er Regions",
-        "text": "Pu’er is unusually place-bound for a broad tea family. Yunnan is the central geographic frame, while comparable processing outside the province does not by itself make a tea Yunnan Pu’er.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-FD526336F67070D4C3DD64DF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
   }
 ];

@@ -5,6 +5,246 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "liu-an:an-cha-dew",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-dew",
+    "label": "The night in the dew",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "夜露",
+        "pinyin": "ye lu",
+        "gloss": "night dew"
+      },
+      {
+        "original": "露茶",
+        "pinyin": "lu cha",
+        "gloss": "setting the tea out in the dew"
+      },
+      {
+        "original": "白露",
+        "pinyin": "bai lu",
+        "gloss": "White Dew, a solar term in September"
+      }
+    ],
+    "rev": 1,
+    "scope": "The dew, steaming and basket steps of An Cha",
+    "text": "The dew step waits for clear weather around White Dew, in September. The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The dew, steaming and basket steps of An Cha",
+        "text": "The dew step waits for clear weather around White Dew, in September. The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Depth, turning, steaming time and quilt all opened",
+        "evidenceIds": [
+          "EVIDENCE-F6A258192383CF8B212D6732",
+          "EVIDENCE-DCADE9837E35460AB28AD700",
+          "EVIDENCE-0B6620CA2FF0EAFD92A38533",
+          "EVIDENCE-0BAADB61C2E589BC036CB140"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:an-cha-grades",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-grades",
+    "label": "The grades on an An Cha basket",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "特贡",
+        "pinyin": "te gong",
+        "gloss": "special tribute, the top grade"
+      },
+      {
+        "original": "贡尖",
+        "pinyin": "gong jian",
+        "gloss": "tribute tip"
+      },
+      {
+        "original": "毛尖",
+        "pinyin": "mao jian",
+        "gloss": "downy tip"
+      },
+      {
+        "original": "一级",
+        "pinyin": "yi ji",
+        "gloss": "first grade"
+      },
+      {
+        "original": "二级",
+        "pinyin": "er ji",
+        "gloss": "second grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "The grade words used on An Cha, the basket tea of Qimen",
+    "text": "An Cha is commonly sorted into five grades. From the most tender leaf down they are Tegong, special tribute; Gongjian, tribute tip; Maojian, downy tip; then Yi Ji and Er Ji, first and second grade. So Yi Ji, though it means first grade, is the fourth of the five, and Gongjian is the second. On Anhua dark tea from Hunan the word Gongjian names the middle one of three basket teas, made mostly from second grade leaf. A shared grade word does not mean matching leaf, and a grade speaks of the leaf, not of its age.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The grade words used on An Cha, the basket tea of Qimen",
+        "text": "An Cha is commonly sorted into five grades. From the most tender leaf down they are Tegong, special tribute; Gongjian, tribute tip; Maojian, downy tip; then Yi Ji and Er Ji, first and second grade. So Yi Ji, though it means first grade, is the fourth of the five, and Gongjian is the second. On Anhua dark tea from Hunan the word Gongjian names the middle one of three basket teas, made mostly from second grade leaf. A shared grade word does not mean matching leaf, and a grade speaks of the leaf, not of its age.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Order opened in the maker account; three further places agree; Anhua contrast matches the live Gongjian page",
+        "evidenceIds": [
+          "EVIDENCE-A7FC650B65D74F444C0BE01C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:an-cha-history",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-history",
+    "label": "The old firms and their papers",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "孙义顺",
+        "pinyin": "Sun Yi Shun",
+        "gloss": "an old An Cha firm"
+      },
+      {
+        "original": "顺",
+        "pinyin": "shun",
+        "gloss": "smooth, favourable"
+      },
+      {
+        "original": "春",
+        "pinyin": "chun",
+        "gloss": "spring"
+      },
+      {
+        "original": "三票",
+        "pinyin": "san piao",
+        "gloss": "three tickets"
+      }
+    ],
+    "rev": 1,
+    "scope": "The pre-war An Cha firms and labels",
+    "text": "Old An Cha was a trade of many small houses. A 1932 book on Qimen tea lists 47 firms making it. About 30 had names built on shun, meaning favourable, and about six on chun, meaning spring. Their baskets carried three printed papers, at the top, middle and bottom, and a carved camphor wood block for the bottom one has survived in a family tied to the firm Xiang Yang Chun. Sun Yi Shun was one of the shun names, and it was a Sun Yi Shun basket that was sent to Anhui in 1983 to ask for the tea to be made again.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The pre-war An Cha firms and labels",
+        "text": "Old An Cha was a trade of many small houses. A 1932 book on Qimen tea lists 47 firms making it. About 30 had names built on shun, meaning favourable, and about six on chun, meaning spring. Their baskets carried three printed papers, at the top, middle and bottom, and a carved camphor wood block for the bottom one has survived in a family tied to the firm Xiang Yang Chun. Sun Yi Shun was one of the shun names, and it was a Sun Yi Shun basket that was sent to Anhui in 1983 to ask for the tea to be made again.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Counts, three papers, block and 1983 basket opened",
+        "evidenceIds": [
+          "EVIDENCE-5F198709771FAA4367C44500",
+          "EVIDENCE-8A5F47C01732EC5466344BB1",
+          "EVIDENCE-C2A3311B081F0CC03E92391E",
+          "EVIDENCE-B1452C222305FED8300B51A2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:an-cha-sun-why",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-sun-why",
+    "label": "Why the drying of the rough tea matters",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Rough An Cha in one study, three drying methods",
+    "text": "Sun or oven changes what the rough tea carries into the basket. A 2025 study took Zhuye leaf from Tafang in Qimen, rolled it, and dried it by sun, by hot air or by both. Trained tasters scored bitterness 2.70 for the sun dried tea against 3.64 for the hot air one, and astringency 1.93 against 2.79. The sun dried leaf had less EGCG and ECG, two catechins that grip the tongue, and more of three flavonol glycosides. The findings concern rough tea before its autumn refining, not a finished or aged basket.",
+    "sourceIds": [
+      "ye-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Rough An Cha in one study, three drying methods",
+        "text": "Sun or oven changes what the rough tea carries into the basket. A 2025 study took Zhuye leaf from Tafang in Qimen, rolled it, and dried it by sun, by hot air or by both. Trained tasters scored bitterness 2.70 for the sun dried tea against 3.64 for the hot air one, and astringency 1.93 against 2.79. The sun dried leaf had less EGCG and ECG, two catechins that grip the tongue, and more of three flavonol glycosides. The findings concern rough tea before its autumn refining, not a finished or aged basket.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; scores and compounds match",
+        "evidenceIds": [
+          "EVIDENCE-F7F8110268E807A9C6359C1D",
+          "EVIDENCE-9B8E9F8FC7095F60F7E2C21A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "liu-an:an-cha-why",
     "pageId": "liu-an",
     "sectionKey": "an-cha-why",
@@ -710,274 +950,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-24",
         "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:history",
-    "pageId": "liu-bao",
-    "sectionKey": "history",
-    "label": "How the trade fell and returned",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu Bao tea",
-    "text": "From the late 1930s war and blockade cut the river trade, and in the decades that followed production fell further as the planned economy changed who could buy and sell tea, and later as farmers left tea for other work. When the Malaysian tin mines declined, much old stock was left sitting in warehouses in Malaysia and Hong Kong. That forgotten stock is where most very old Liu Bao comes from today.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "From the late 1930s war and blockade cut the river trade, and in the decades that followed production fell further as the planned economy changed who could buy and sell tea, and later as farmers left tea for other work. When the Malaysian tin mines declined, much old stock was left sitting in warehouses in Malaysia and Hong Kong. That forgotten stock is where most very old Liu Bao comes from today.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:making-factory",
-    "pageId": "liu-bao",
-    "sectionKey": "making-factory",
-    "label": "The factory way",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冷水渥堆",
-        "pinyin": "lěng shuǐ wò duī",
-        "gloss": "cold-water piling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Liu Bao tea",
-    "text": "In the 1950s the Wuzhou tea factory worked out cold-water piling, around 1958: the leaf is wetted and heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming. Factory tea, too, is packed in baskets and aged before sale.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "In the 1950s the Wuzhou tea factory worked out cold-water piling, around 1958: the leaf is wetted and heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming. Factory tea, too, is packed in baskets and aged before sale.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:making-factory-why",
-    "pageId": "liu-bao",
-    "sectionKey": "making-factory-why",
-    "label": "What piling does to the taste",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "What piling changes",
-    "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
-    "sourceIds": [
-      "liupao-piling-du-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What piling changes",
-        "text": "In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made with cold-water piling in Cangwu County as it fermented. Tea polyphenols, thearubigin (the red pigment of black tea), free amino acids and flavonoids fell, while theabrownin, a brown pigment, rose. The taste moved from strong and irritant to mellow and smooth. Theabrownin extracts from the 40 and 60 day samples also scavenged free radicals in the lab better than the 20 day sample.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source.",
-        "evidenceIds": [
-          "EVIDENCE-DDE65D2733D262E27C2F8FCC"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What piling changes",
-        "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-DDE65D2733D262E27C2F8FCC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:making-traditional",
-    "pageId": "liu-bao",
-    "sectionKey": "making-traditional",
-    "label": "The farmhouse way",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "篓装",
-        "pinyin": "lǒu zhuāng",
-        "gloss": "basket packing"
-      }
-    ],
-    "rev": 1,
-    "scope": "Liu Bao tea",
-    "text": "The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:nanyang-trade",
-    "pageId": "liu-bao",
-    "sectionKey": "nanyang-trade",
-    "label": "Who drank it, and why",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Liu Bao tea",
-    "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade held that it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24; one word changed after approval (held to believed) because held is a reserved review word",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:nanyang-trade-history",
-    "pageId": "liu-bao",
-    "sectionKey": "nanyang-trade-history",
-    "label": "Tea for the tin mines",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea for the tin mines",
-    "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea for the tin mines",
-        "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-4654BE661CDCCFC88C8A7FB1"
-        ]
       }
     ],
     "pageVisibility": "public"

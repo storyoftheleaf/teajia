@@ -3,6 +3,132 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "pasha:against-neighbours",
+    "pageId": "pasha",
+    "sectionKey": "against-neighbours",
+    "label": "The quieter neighbour",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Standing and reputation of Pasha among neighbouring mountains.",
+    "text": "Pasha sits among louder names. It was better known than Hekai before the road brought buyers through Hekai toward Banzhang. Raw pu'er from Pasha is commonly described as full and strong, with a sweetness that returns and stays, sitting between the force of Bulang and the gentler style of Nannuo.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pasha:gardens-and-people",
+    "pageId": "pasha",
+    "sectionKey": "gardens-and-people",
+    "label": "Hani gardens around the villages",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "僾尼",
+        "pinyin": "Aini",
+        "gloss": "a branch of the Hani people"
+      }
+    ],
+    "rev": 1,
+    "scope": "People, gardens and tree age at Pasha.",
+    "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pasha:height-why",
+    "pageId": "pasha",
+    "sectionKey": "height-why",
+    "label": "Why the high sample smelled more of flowers",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample per village, 2022 harvest.",
+    "text": "In a 2026 study, 13 sun-dried green teas from across Xishuangbanna were made the same way in 2022. Among the ten from Menghai and nearby, two stood apart for a floral and fruity aroma, and they were the two highest, one of them Pasha at 1800 metres. They carried more linalool and limonene, scent molecules also found in flowers and citrus peel, and more theanine, the amino acid behind a brothy sweetness. The authors point to the softer, scattered light of high ground. Height is not everything, though: three teas from the Mengla side, picked at only 1300 to 1400 metres, smelled more floral still.",
+    "sourceIds": [
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pasha:land",
+    "pageId": "pasha",
+    "sectionKey": "land",
+    "label": "A high, misty mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Altitude and climate of the Pasha gardens.",
+    "text": "Pasha stands high for Menghai. Much of its tea grows from about 1600 to 1800 metres, with frequent fog, plenty of rain and forest around the gardens. The Pasha leaf in a 2026 study of Xishuangbanna teas was picked at 1800 metres, above the samples from Nannuo, Hekai and Lao Banzhang in the same set.",
+    "sourceIds": [
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pasha:where-it-is",
+    "pageId": "pasha",
+    "sectionKey": "where-it-is",
+    "label": "Where Pasha is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "帕沙老寨",
+        "pinyin": "Pasha Laozhai",
+        "gloss": "Old Pasha village"
+      },
+      {
+        "original": "帕沙中寨",
+        "pinyin": "Pasha Zhongzhai",
+        "gloss": "Middle Pasha village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and hamlets of Pasha.",
+    "text": "Pasha is a group of Hani mountain villages in Gelanghe township, Menghai County, with Hekai next to it on the west. The name covers several hamlets, among them Old, Middle and New Pasha, so a cake marked Pasha may come from any of them. In the days of rough roads, one way up to Lao Banzhang went over the Pasha tea mountain.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p17",
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "phoenix-mountain:mist-and-climate",
     "pageId": "phoenix-mountain",
     "sectionKey": "mist-and-climate",
@@ -833,129 +959,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "ctma-puer-history-2021"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "puer:modern-family",
-    "pageId": "puer",
-    "sectionKey": "modern-family",
-    "label": "The modern family",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Pu’er",
-    "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
-    "sourceIds": [
-      "ctma-puer-history-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "purple-bud:colour-why",
-    "pageId": "purple-bud",
-    "sectionKey": "colour-why",
-    "label": "Sunscreen in the leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫娟",
-        "pinyin": "zi juan",
-        "gloss": "purple beauty cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pigment chemistry, light, and born against stress colour",
-    "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p3",
-      "purple-leaf-multiomics-2024",
-      "ziyan-uv-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "purple-bud:definition",
-    "pageId": "purple-bud",
-    "sectionKey": "definition",
-    "label": "What purple bud means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫芽",
-        "pinyin": "zi ya",
-        "gloss": "purple bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the term",
-    "text": "Zi ya, purple bud, describes the leaf: young shoots that come up purple instead of green. It is a word about the plant, not a kind of tea and not one cultivar, and purple leaf turns up in most families of tea. In Yunnan it appears wherever trees are raised from seed and so left free to vary. On most such trees the purple buds slowly turn green as they open into mature leaves.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "purple-bud:history",
-    "pageId": "purple-bud",
-    "sectionKey": "history",
-    "label": "From nuisance to name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫者上",
-        "pinyin": "zi zhe shang",
-        "gloss": "purple ones are superior"
-      },
-      {
-        "original": "紫笋",
-        "pinyin": "zi sun",
-        "gloss": "purple bamboo shoot, a Zhejiang green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Changing value of purple leaf and the Lu Yu line",
-    "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zisun-zhwiki"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "purple-bud:notice",
-    "pageId": "purple-bud",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of purple bud teas",
-    "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

@@ -3,6 +3,42 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jasmine-tea:rounds",
+    "pageId": "jasmine-tea",
+    "sectionKey": "rounds",
+    "label": "Round after round",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jasmine-tea"
+    },
+    "terms": [
+      {
+        "original": "窨制",
+        "pinyin": "yin zhi",
+        "gloss": "scenting"
+      },
+      {
+        "original": "窨次",
+        "pinyin": "yin ci",
+        "gloss": "number of scenting rounds"
+      },
+      {
+        "original": "提花",
+        "pinyin": "ti hua",
+        "gloss": "the last, undried scenting round"
+      }
+    ],
+    "rev": 1,
+    "scope": "Layering, drying, repeated scenting and the final round",
+    "text": "Spring tea waits for the summer flowers. Leaf and blossom are laid together for about 12 hours, the spent flowers are sifted out, and the leaf is dried again before the next round with fresh flowers. A last, lighter round of 4 to 6 hours, called tihua, is left undried. A 2023 study in Fuzhou found the scent grew fresher, stronger, purer and longer lasting with each round. The biggest gain came in the first two, with smaller gains in the third and fourth, and tihua did most for freshness.",
+    "sourceIds": [
+      "jasmine-rounds-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jasmine-tea:two-homes",
     "pageId": "jasmine-tea",
     "sectionKey": "two-homes",
@@ -930,33 +966,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Most Jin Xuan becomes rolled, lightly oxidised oolong, from low gardens such as Ming Jian in Nantou up into the high mountain country. It is also made into Wenshan Baozhong, Dong Ding and red oolong. Farmers keep it for its yield and its ease in the garden as much as for its scent.",
     "sourceIds": [
       "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-xuan:milk",
-    "pageId": "jin-xuan",
-    "sectionKey": "milk",
-    "label": "The milk note",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [
-      {
-        "original": "奶香",
-        "pinyin": "nai xiang",
-        "gloss": "milk fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "The milky aroma and flavoured imitations",
-    "text": "The note people look for in Jin Xuan is a soft, creamy, milky scent, clear in some teas and faint in others. It belongs to the leaf, and no milk goes near it. In the unflavoured tea it is only a subtle hint in the aftertaste. Teas with milk flavouring added are also sold as milk oolong, and their scent is louder. Which compounds carry the natural note is not settled.",
-    "sourceIds": [
-      "global-tea-hut-2015-03-p3",
-      "wikipedia-jin-xuan-en"
     ],
     "reviewState": "approved"
   }

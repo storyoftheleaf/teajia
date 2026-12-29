@@ -5,6 +5,159 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tong-tian-xiang",
+    "slug": "tong-tian-xiang",
+    "kind": "cultivar",
+    "label": "Tong Tian Xiang",
+    "visibility": "public",
+    "nativeName": "通天香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Tong Tian Xiang is",
+        "sourceIds": []
+      },
+      {
+        "key": "family",
+        "label": "Ginger among the ten scents",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "A scent that goes up",
+        "sourceIds": []
+      },
+      {
+        "key": "lookalikes",
+        "label": "Jiang Mu Xiang, its near namesake",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23",
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tongmu-village-wuyi",
+    "slug": "tongmu-village-wuyi",
+    "kind": "tea_area",
+    "label": "Tongmu",
+    "visibility": "public",
+    "nativeName": "桐木",
+    "parentId": "wuyi-mountains",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p33",
+      "lapsang-enwiki",
+      "liu-2022-wuyi-snp",
+      "wiki-wuyi-en",
+      "wiki-xiaozhong-zh"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Tongmu is",
+        "sourceIds": [
+          "wiki-wuyi-en",
+          "wiki-xiaozhong-zh"
+        ]
+      },
+      {
+        "key": "weather",
+        "label": "Cold, wet and short of sun",
+        "sourceIds": [
+          "wiki-xiaozhong-zh"
+        ]
+      },
+      {
+        "key": "forest",
+        "label": "Tea inside a reserve",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p33",
+          "wiki-wuyi-en"
+        ]
+      },
+      {
+        "key": "new-tea",
+        "label": "A village that changed its tea",
+        "sourceIds": [
+          "lapsang-enwiki"
+        ]
+      },
+      {
+        "key": "bushes-why",
+        "label": "What the DNA of the old bushes shows",
+        "sourceIds": [
+          "liu-2022-wuyi-snp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tongqinghao",
+    "slug": "tongqinghao",
+    "kind": "producer",
+    "label": "Tongqinghao",
+    "visibility": "public",
+    "nativeName": "同慶號",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "sections": [
+      {
+        "key": "who",
+        "label": "A Yiwu house of the Liu family",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43",
+          "wikipedia-tongqinghao-zh"
+        ]
+      },
+      {
+        "key": "cakes-history",
+        "label": "Loose pressing, a white horse and two lions",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43",
+          "wikipedia-tongqinghao-zh"
+        ]
+      },
+      {
+        "key": "old-and-new",
+        "label": "The old house and the name today",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p19",
+          "wikipedia-tongqinghao-zh"
+        ]
+      },
+      {
+        "key": "antique-cakes",
+        "label": "Antique cakes and the price of the name",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p19",
+          "global-tea-hut-2018-06-p43"
+        ]
+      },
+      {
+        "key": "who-holds-the-name",
+        "label": "When the name is on a label",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43",
+          "wikipedia-tongqinghao-zh"
+        ]
+      }
+    ]
+  },
+  {
     "id": "tribute-tea",
     "slug": "tribute-tea",
     "kind": "leaf_grade",
@@ -810,153 +963,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "dancong-gardens-2025",
           "wang-lingtou-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wuliang-mountain",
-    "slug": "wuliang-mountain",
-    "kind": "tea_area",
-    "label": "Wuliang Mountain",
-    "visibility": "public",
-    "nativeName": "无量山",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where",
-        "label": "Where Wuliang Mountain is",
-        "sourceIds": []
-      },
-      {
-        "key": "land-and-climate",
-        "label": "A wet, forested mountain",
-        "sourceIds": []
-      },
-      {
-        "key": "trees",
-        "label": "Old trees, wild and planted",
-        "sourceIds": []
-      },
-      {
-        "key": "name",
-        "label": "What the name means",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Wuliang on a label",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "wuyi-cai-cha",
-    "slug": "wuyi-cai-cha",
-    "kind": "cultivar",
-    "label": "Wuyi Cai Cha",
-    "visibility": "public",
-    "nativeName": "武夷菜茶",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "global-tea-hut-2019-09-p45",
-      "global-tea-hut-2019-09-p55",
-      "japan-ssr-parentage-2021",
-      "jiang-2024-fujian-snp",
-      "lapsang-longan-2026",
-      "liu-2022-wuyi-snp",
-      "tea-self-incompatibility-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The old seed-grown bushes of Wuyi",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p29",
-          "lapsang-longan-2026"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "Where the named bushes came from",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p29",
-          "jiang-2024-fujian-snp"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why every seedling differs",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45",
-          "japan-ssr-parentage-2021",
-          "tea-self-incompatibility-2016"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "What the DNA says",
-        "sourceIds": [
-          "liu-2022-wuyi-snp"
-        ]
-      },
-      {
-        "key": "uses",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p55",
-          "lapsang-longan-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wuyi-mountains",
-    "slug": "wuyi-mountains",
-    "kind": "major_region",
-    "label": "Wuyi Mountains",
-    "visibility": "public",
-    "nativeName": "武夷山",
-    "parentId": "fujian",
-    "photo": "/photos/wisdom/wuyi-mountains.webp",
-    "sourceIds": [
-      "rougui-origin-2023"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where the Wuyi Mountains are",
-        "sourceIds": []
-      },
-      {
-        "key": "nature",
-        "label": "Why tea grows well here",
-        "sourceIds": []
-      },
-      {
-        "key": "zones",
-        "label": "The core, the edge and the river banks",
-        "sourceIds": []
-      },
-      {
-        "key": "two-teas",
-        "label": "Two kinds of tea, two parts of the mountain",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Wuyi on a label",
-        "sourceIds": [
-          "rougui-origin-2023"
         ]
       }
     ]

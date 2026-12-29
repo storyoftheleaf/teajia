@@ -116,7 +116,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://teajia.com/wisdom/cultivar/fu-an-da-bai</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://teajia.com/wisdom/cultivar/fuding-da-bai</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://teajia.com/wisdom/cultivar/fuding-da-hao</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
@@ -192,6 +202,11 @@
   </url>
   <url>
     <loc>https://teajia.com/wisdom/cultivar/jin-xuan</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://teajia.com/wisdom/cultivar/jinggu-da-bai</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>

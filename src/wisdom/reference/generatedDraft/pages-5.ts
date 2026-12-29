@@ -5,6 +5,100 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "golden-flower",
+    "slug": "golden-flower",
+    "kind": "leaf_grade",
+    "label": "Golden flowers",
+    "visibility": "public",
+    "nativeName": "金花",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "chen-2017",
+      "ge-2016",
+      "global-tea-hut-2015-12-p11",
+      "hu-2024",
+      "ma-2026",
+      "yan-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What golden flowers are",
+        "sourceIds": [
+          "ge-2016",
+          "global-tea-hut-2015-12-p11"
+        ]
+      },
+      {
+        "key": "fungus-name",
+        "label": "The name of the fungus",
+        "sourceIds": [
+          "chen-2017",
+          "hu-2024"
+        ]
+      },
+      {
+        "key": "flowering",
+        "label": "How the flowering is raised",
+        "sourceIds": [
+          "ge-2016",
+          "yan-2026"
+        ]
+      },
+      {
+        "key": "chemistry-why",
+        "label": "Why it changes the tea",
+        "sourceIds": [
+          "hu-2024",
+          "ma-2026",
+          "yan-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2015-12-p11",
+          "yan-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gong-jin",
+    "slug": "gong-jin",
+    "kind": "leaf_grade",
+    "label": "Gong Jin",
+    "visibility": "draft",
+    "nativeName": "贡金",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A selling name, not a grade",
+        "sourceIds": []
+      },
+      {
+        "key": "where-seen",
+        "label": "Where the word turns up",
+        "sourceIds": []
+      },
+      {
+        "key": "not-gong-ting",
+        "label": "Do not read it as Gong Ting",
+        "sourceIds": []
+      },
+      {
+        "key": "not-established",
+        "label": "What is not established",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "gong-ting",
     "slug": "gong-ting",
     "kind": "leaf_grade",
@@ -833,108 +927,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "cicada-black-2026",
           "li-beauty-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hong-yu",
-    "slug": "hong-yu",
-    "kind": "cultivar",
-    "label": "Hong Yu (Ruby, TTES 18)",
-    "visibility": "public",
-    "nativeName": "红玉",
-    "growsIn": "yuchi",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "chen-tea-colour-2025",
-      "global-tea-hut-2016-03-p3",
-      "hu-tea-germplasm-2014",
-      "wang-guangdong-black-2023",
-      "wikipedia-ttes-18"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Hong Yu is",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-ttes-18"
-        ]
-      },
-      {
-        "key": "parents",
-        "label": "A wild father",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-ttes-18"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Half a century to a name",
-        "sourceIds": [
-          "global-tea-hut-2016-03-p3",
-          "wikipedia-ttes-18"
-        ]
-      },
-      {
-        "key": "scent",
-        "label": "Cinnamon and mint",
-        "sourceIds": [
-          "global-tea-hut-2016-03-p3",
-          "wikipedia-ttes-18"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "Why the colour runs deep",
-        "sourceIds": [
-          "chen-tea-colour-2025",
-          "wang-guangdong-black-2023"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wikipedia-ttes-18"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hong-yun",
-    "slug": "hong-yun",
-    "kind": "cultivar",
-    "label": "Hong Yun",
-    "visibility": "public",
-    "nativeName": "紅韻",
-    "growsIn": "taiwan",
-    "leaf": "red",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A black tea plant",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "Assam from India, Keemun from China",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not the same as Ruby",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
         ]
       }
     ]

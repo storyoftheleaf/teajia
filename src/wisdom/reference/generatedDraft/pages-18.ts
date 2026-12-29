@@ -5,6 +5,188 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "zhenghe",
+    "slug": "zhenghe",
+    "kind": "major_region",
+    "label": "Zhenghe",
+    "visibility": "public",
+    "nativeName": "政和",
+    "parentId": "fujian",
+    "leaf": "white",
+    "sourceIds": [
+      "wikipedia-zh-zhenghe-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Zhenghe is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Zhenghe is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "zhenghe-and-fuding",
+        "label": "Zhenghe and Fuding",
+        "sourceIds": []
+      },
+      {
+        "key": "zhenghe-gongfu",
+        "label": "Zhenghe Gongfu",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Zhenghe's tea story is told",
+        "sourceIds": [
+          "wikipedia-zh-zhenghe-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhenghe-da-bai",
+    "slug": "zhenghe-da-bai",
+    "kind": "cultivar",
+    "label": "Zhenghe Da Bai",
+    "visibility": "public",
+    "nativeName": "政和大白茶",
+    "growsIn": "zhenghe",
+    "leaf": "white",
+    "sourceIds": [
+      "fddh-genome-2026",
+      "fujian-white-cultivars-2026",
+      "tea-shoot-angle-2021",
+      "triploid-leaf-2023",
+      "wikipedia-fuding-dabai-2026",
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhenghe Da Bai is",
+        "sourceIds": [
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "Where it came from",
+        "sourceIds": [
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "triploid-why",
+        "label": "Three sets of chromosomes",
+        "sourceIds": [
+          "triploid-leaf-2023"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "How it stands in the garden",
+        "sourceIds": [
+          "tea-shoot-angle-2021",
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Not to be confused with",
+        "sourceIds": [
+          "fddh-genome-2026",
+          "fujian-white-cultivars-2026",
+          "wikipedia-fuding-dabai-2026"
+        ]
+      },
+      {
+        "key": "white-tea-why",
+        "label": "Why its white tea runs darker",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhengyan-area-wuyi",
+    "slug": "zhengyan-area-wuyi",
+    "kind": "tea_area",
+    "label": "Zhengyan, the rock core",
+    "visibility": "public",
+    "nativeName": "正岩",
+    "parentId": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p19",
+      "global-tea-hut-2019-09-p37",
+      "jia-rhizosphere-2025",
+      "lin-elements-2026",
+      "ye-rock-zones-2024",
+      "zhang-wuyi-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhengyan means",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p37",
+          "ye-rock-zones-2024"
+        ]
+      },
+      {
+        "key": "pits-and-gullies",
+        "label": "Three pits and two streams",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      },
+      {
+        "key": "the-ground",
+        "label": "Cliffs, gravel and shade",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      },
+      {
+        "key": "soil-why",
+        "label": "What the soil studies find",
+        "sourceIds": [
+          "jia-rhizosphere-2025",
+          "lin-elements-2026",
+          "ye-rock-zones-2024"
+        ]
+      },
+      {
+        "key": "same-hand-why",
+        "label": "The same maker, four places",
+        "sourceIds": [
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "the-line",
+        "label": "Where the line runs",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      }
+    ]
+  },
+  {
     "id": "zhi-lan-xiang",
     "slug": "zhi-lan-xiang",
     "kind": "cultivar",

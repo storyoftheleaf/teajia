@@ -2542,5 +2542,82 @@
       },
       "sensory": null
     }
+  },
+  "fuding-da-hao": {
+    "why": "New plant record with its page, 2026-12-29.",
+    "chineseName": "福鼎大毫茶",
+    "altNames": [],
+    "originCountry": "China",
+    "originRegion": "Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Big Down of Fuding",
+    "story": {
+      "description": "This is the bigger of Fuding’s two white tea bushes. The leaf is long, deep green and glossy, and the buds are fat and silver with hair. A hundred young shoots, each a bud with three leaves, weigh about 104 grams, against 63 for Fuding Da Bai. One reason may be inside. Most tea plants carry two sets of chromosomes, and when its genome was read in 2026 this one had three. Older Chinese books count two.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "White Tea": {},
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "fu-an-da-bai": {
+    "why": "New plant record with its page, 2026-12-29.",
+    "chineseName": "福安大白茶",
+    "altNames": [
+      "Huangdi Cha"
+    ],
+    "originCountry": "China",
+    "originRegion": "Fujian",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Big White of Fu'an",
+    "story": {
+      "description": "The leaf is deep green with an oily shine, and it folds inward along the middle. The plant puts out fewer buds than most, and each one is fat: a hundred young shoots can weigh from 98 to 134 grams. It comes early, in the first days of March. Its white tea is a shade darker than Fuding’s, sweet and full in the cup.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "White Tea": {},
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
+  },
+  "jinggu-da-bai": {
+    "why": "New plant record with its page, 2026-12-29.",
+    "chineseName": "景谷大白茶",
+    "altNames": [],
+    "originCountry": "China",
+    "originRegion": "Yunnan",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Big White of Jinggu",
+    "story": {
+      "description": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "White Tea": {},
+        "Black Tea": {}
+      },
+      "sensory": null
+    }
   }
 }
