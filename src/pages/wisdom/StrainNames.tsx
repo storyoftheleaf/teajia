@@ -14,8 +14,8 @@ import { SectionHead } from './wisdomShared';
 
 interface StrainName { name: string; native?: string; meaning?: string; plant?: string }
 interface StrainGroup { id: string; label: string; native: string; meaning?: string; names: StrainName[] }
-/** `leaf` is what is unique about the plant itself. `facts` are [label, words] pairs. */
-interface StrainStory extends StrainName { named: string; leaf?: string; facts?: string[][]; story: string; source: string }
+/** `leaf` is what is unique about the plant itself. */
+interface StrainStory extends StrainName { leaf?: string; story: string; source: string }
 /** `word` is what the plants are called on the page: trees, bushes. `heading` replaces "The bushes you will meet". */
 interface StrainLists { word: string; heading?: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[] }
 
@@ -60,9 +60,6 @@ const StoryText: React.FC<{ entry: StrainStory }> = ({ entry }) => {
   return (
     <div className={`${MEASURE} pb-5`}>
       {entry.leaf && <p className={`${FACT} m-0 mb-3`}>{entry.leaf}</p>}
-      {entry.facts?.map(([label, words]) => (
-        <p key={label} className={`${CELL_CLASS} text-tea-text-sec m-0 mb-3`}><span className="text-tea-text">{label}</span> {words}</p>
-      ))}
       {shown.map(paragraph => <p key={paragraph} className={`${FACT} m-0 [&+p]:mt-3`}>{paragraph}</p>)}
       {(!isLong || whole) && <span className={`${CELL_CLASS} text-tea-text-sec block mt-2`}>From {entry.source}</span>}
       <div className="flex flex-wrap items-center gap-x-6">
