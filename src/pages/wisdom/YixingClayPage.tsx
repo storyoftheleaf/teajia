@@ -1,11 +1,13 @@
 /**
  * /wisdom/yixing-clay. The Yixing clays on their wheel. Choosing one is a step
  * (?clay=duan-ni): its slices light, its words open, and the shop's teapots
- * whose own record names that clay stand under it.
+ * whose own record names that clay stand under it, with its photographs, facts
+ * and stories (YixingClayStory). Before one is chosen, the page helps a person
+ * find theirs (YixingClayGuide).
  */
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ThumbImage } from '../../components/shared/ThumbImage';
 import { YixingClayFacts, YixingClayFrame, YixingClayWheel } from '../../components/shared/YixingClayWheel';
 import { usePublicProducts } from '../../hooks/usePublicProducts';
@@ -14,13 +16,27 @@ import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { yixingTeapotClay } from '../../wisdom/teawareClay';
 import { YIXING_CLAY_WORDS } from '../../wisdom/yixingClayWords';
 import { YIXING_CLAYS, yixingClayById, yixingClayHref } from '../../wisdom/yixingClays';
-import { AXIS_INDENT, CELL, FACT, MEASURE, PAGE, QUIET_LINK, SPACE, SectionHead, WisdomSubNav } from './wisdomShared';
+import { ClayFinder, ClayPairs, FiveClays } from './YixingClayGuide';
+import { ClayMuseum, ClaySources, ClayStorySections, ClayZoom, useClayStories } from './YixingClayStory';
+import { AXIS_INDENT, CELL, FACT, MEASURE, PAGE, SPACE, SectionHead, WisdomSubNav } from './wisdomShared';
 
 const YixingClayPage: React.FC = () => {
   const [params] = useSearchParams();
   const top = useRef<HTMLDivElement>(null);
   const clay = yixingClayById(params.get('clay'));
+  const stories = useClayStories();
   const words = clay && YIXING_CLAY_WORDS[clay.id];
+  // A clay opened from further down the page starts at its top, and a link to a pair lands on it.
+  // Back and Forward keep the place the reader left (useRouteScroll).
+  // (The app's Routes take a location, so useNavigationType always answers POP here: an entry seen before is a return.)
+  const { hash, key } = useLocation(), seen = useRef(new Set<string>()), shownClay = useRef(clay?.id);
+  useEffect(() => {
+    const returning = seen.current.has(key);
+    seen.current.add(key);
+    if (!returning && hash === '#compare') document.getElementById('compare')?.scrollIntoView({ block: 'start' });
+    else if (!returning && shownClay.current !== clay?.id) top.current?.scrollIntoView({ block: 'start' });
+    shownClay.current = clay?.id;
+  }, [clay?.id, hash, key]);
   const { data: products } = usePublicProducts();
   const teapots = useMemo(() => (products ?? []).flatMap(product => {
     const item = publicProductToInventoryItem(product);
@@ -48,12 +64,15 @@ const YixingClayPage: React.FC = () => {
         </YixingClayFrame>
       </div>
 
+      {!clay && <><ClayFinder /><FiveClays /><ClayPairs /></>}
+
       {words && (
         <section aria-label={`About ${clay.name}`} className={SPACE.section}>
           <SectionHead label={`About ${clay.name}`} />
           <p className={`${FACT} ${MEASURE} ${AXIS_INDENT}`}>{words.opening}</p>
         </section>
       )}
+      {clay && <ClayMuseum clay={clay} />}
       {words?.teas && (
         <section aria-label="The teas for it" className={SPACE.section}>
           <SectionHead label="The teas for it" />
@@ -67,6 +86,8 @@ const YixingClayPage: React.FC = () => {
           </dl>
         </section>
       )}
+
+      {clay && stories && <ClayStorySections clay={clay} stories={stories} />}
 
       {shown.length > 0 && (
         <section aria-label="Teapots" className={SPACE.section}>
@@ -86,28 +107,16 @@ const YixingClayPage: React.FC = () => {
 
       <section aria-label="All the clays" className={SPACE.section}>
         <SectionHead label="All the clays" />
-        <ul className="yixing-names">
+        {!clay && stories ? <ClayZoom stories={stories} /> : <ul className="yixing-names">
           {YIXING_CLAYS.map(entry => (
             <li key={entry.id}>
-              <Link to={yixingClayHref(entry.id)} aria-current={entry.id === clay?.id ? 'true' : undefined}
-                onClick={() => top.current?.scrollIntoView({ block: 'start' })}>{entry.name}</Link>
+              <Link to={yixingClayHref(entry.id)} aria-current={entry.id === clay?.id ? 'true' : undefined}>{entry.name}</Link>
             </li>
           ))}
-        </ul>
+        </ul>}
       </section>
 
-      {words && (
-        <section aria-label="Sources" className={SPACE.section}>
-          <SectionHead label="Sources" />
-          <ul className={`list-none m-0 p-0 ${MEASURE} ${AXIS_INDENT}`}>
-            {words.sources.map(source => (
-              <li key={source.name} className={`${CELL} py-1.5`}>
-                {source.href ? <a className={`${QUIET_LINK} tap-target`} href={source.href}>{source.name}</a> : source.name}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {clay && <ClaySources clay={clay} stories={stories} />}
       </div>
     </article>
   );
