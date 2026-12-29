@@ -26,7 +26,7 @@ interface StrainStory extends StrainName { teaser?: string; metres?: number; lea
 interface StrainLists { word: string; heading?: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[]; threads?: MountainThread[]; Mountain?: React.ComponentType<{ name: string; metres: number }>; Threads?: typeof PhoenixThreads }
 
 /** A story file that holds its own threads: JSON gives every thread its own shape, so its names are read as one kind here. */
-const told = (file: Pick<StrainLists, 'common' | 'rarer'> & { threads: unknown }) => ({ ...file, threads: file.threads as StrainThread[] });
+const told = (file: Pick<StrainLists, 'common' | 'rarer'> & { threads: unknown }) => ({ ...file, threads: file.threads as MountainThread[] });
 
 const LISTS: Record<string, () => Promise<StrainLists>> = {
   dancong: async () => {
