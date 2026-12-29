@@ -43,7 +43,7 @@
 .clay-guide__sides h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-ui-24); line-height: 1.25; background: rgb(var(--tea-sunken-rgb) / 0.7); }
 .clay-guide__sides h3 a { display: block; padding: var(--space-3); color: var(--tea-text); }
 .clay-guide__sides h3 a:hover { color: var(--tea-gold-lt); }
-.clay-guide__look { margin: 3px 0; padding: var(--space-4); border: var(--border-w) solid var(--tea-gold); text-align: center; font-family: var(--font-display); font-size: var(--fs-ui-24); line-height: 1.3; color: var(--tea-text); text-wrap: balance; }
+.clay-guide__look { margin: 3px 0; padding: var(--space-4); border: var(--border-w) solid var(--tea-gold); /* as in the drawing Adrian said to ship, 2026-12-29 */ text-align: center; font-family: var(--font-display); font-size: var(--fs-ui-24); line-height: 1.3; color: var(--tea-text); text-wrap: balance; }
 .clay-guide__look span { display: block; margin-block-end: var(--space-1); font-family: var(--font-sans); font-size: var(--fs-ui-14); color: var(--tea-gold-lt); }
 .clay-guide__rows { display: grid; gap: 3px; margin: 0; }
 .clay-guide__rows > div { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1) var(--space-4); padding: var(--space-3); background: rgb(var(--tea-sunken-rgb) / 0.7); }

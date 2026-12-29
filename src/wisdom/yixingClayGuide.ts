@@ -18,7 +18,13 @@ export const claySurface = (clay: string, color?: string) => {
 };
 
 /** Adrian's photographs from the China Yixing Ceramics Museum, May 2025, made public on his word (2026-12-29). */
-export interface MuseumClay { id: number; chinese: string; english: string; from: string }
+export interface MuseumClay {
+  id: number; chinese: string; english: string; from: string;
+  /** What its fired pieces show, where one look at them would raise a question. */
+  note?: string;
+  /** Has a closer picture of the pieces in the color people know it by. */
+  close?: true;
+}
 const HILL = 'Yellow Dragon Hill';
 const MUSEUM: Record<string, MuseumClay[]> = {
   'zi-ni': [
@@ -46,7 +52,7 @@ const MUSEUM: Record<string, MuseumClay[]> = {
     { id: 7, chinese: '定窑白', english: 'Ding kiln white', from: 'Green Dragon Hill' },
   ],
   'ben-shan-lu-ni': [
-    { id: 9, chinese: '本山绿泥', english: 'Green clay from the home hill', from: HILL },
+    { id: 9, chinese: '本山绿泥', english: 'Green clay from the home hill', from: HILL, note: 'The same label covers pieces in cream, orange, grey and dark brown.', close: true },
     { id: 23, chinese: '绿泥', english: 'Green clay', from: 'Baoshan mine' },
     { id: 24, chinese: '绿泥', english: 'Green clay', from: `${HILL}, Taixi mine` },
   ],
@@ -65,6 +71,8 @@ const MUSEUM: Record<string, MuseumClay[]> = {
 export const museumClays = (clay: string): MuseumClay[] => MUSEUM[clay] ?? [];
 export const museumRock = (id: number) => `${DIR}/museum/${id}-rock.webp`;
 export const museumFired = (id: number) => `${DIR}/museum/${id}-fired.webp`;
+/** The fired picture for a small card. */
+export const museumCard = (piece: MuseumClay) => (piece.close ? `${DIR}/museum/${piece.id}-close.webp` : museumFired(piece.id));
 
 // ─── What could my pot be? ───────────────────────────────────────────────────
 
@@ -162,7 +170,7 @@ export function couldBe(color: string, feel: string): FoundClay[] {
     const { surface, ...clue } = CLUES_BY_COLOR[color as PotColor]?.[clay] ?? CLUES[clay];
     // The museum's own fired piece where it shows the color asked for; its black rock fires brown.
     const [piece] = surface || clay === 'hei-ni' ? [] : museumClays(clay);
-    return { clay, nearness, ...clue, picture: piece ? museumFired(piece.id) : claySurface(clay, surface) };
+    return { clay, nearness, ...clue, picture: piece ? museumCard(piece) : claySurface(clay, surface) };
   });
 }
 
@@ -173,7 +181,7 @@ export const FIRST_FIVE = [
   { clay: 'hong-ni', color: 'Red', words: 'Bright, with a little orange in it. Light Tie Guan Yin came first in it in one study.' },
   { clay: 'zhu-ni', color: 'Vermilion', words: 'Yellow in the ground, red from the fire. Tight and silky.' },
   { clay: 'duan-ni', color: 'Yellow', words: 'Pale and grainy. People pour green and white tea in it.' },
-  { clay: 'ben-shan-lu-ni', color: 'Green in the rock', words: 'It fires cream. Almost no iron, so it cannot turn red.' },
+  { clay: 'ben-shan-lu-ni', color: 'Green in the rock', words: 'It usually fires cream or pale yellow. There is almost no iron in it to turn it red.' },
 ];
 
 // ─── Two side by side ────────────────────────────────────────────────────────
@@ -181,7 +189,7 @@ export const FIRST_FIVE = [
 export interface ClayPair { a: string; b: string; title: string; look: string; rows: [string, string, string][] }
 export const CLAY_PAIRS: ClayPair[] = [
   { a: 'zhu-ni', b: 'hong-ni', title: 'Two reds', look: 'The grain. Hong Ni is often a little sandier.', rows: [
-    ['In the ground', 'A yellow lump', 'A brick red or rusty rock'],
+    ['In the ground', 'A yellow lump', 'A brick red or rusty yellow rock'],
     ['After the fire', 'Orange-red to vermilion', 'Bright red with a little orange'],
     ['Up close', 'Tight and silky, few grains', 'Smooth to the eye, often a little sandier'],
     ['Size of pot', 'Mostly small', 'Can be bigger'],
@@ -195,7 +203,7 @@ export const CLAY_PAIRS: ClayPair[] = [
     ['The name', 'The everyday word for Yixing clay', 'Put on almost any clean purple, because it fetches more'],
   ] },
   { a: 'duan-ni', b: 'ben-shan-lu-ni', title: 'Two yellows', look: 'How even it is. Duan Ni shifts from place to place and shows darker grains.', rows: [
-    ['In the ground', 'Green and purple clay grown together', 'A pale green rock'],
+    ['In the ground', 'Green and purple clay grown together', 'A pale grey-green rock'],
     ['After the fire', 'Cream, honey, then bronze as the heat goes up', 'Cream to soft goose yellow'],
     ['Up close', 'Soft and grainy', 'Fine and quiet'],
     ['The name', 'The museum uses it for rocks from chalk white to nearly black', 'Often put on yellow Duan Ni'],
@@ -206,7 +214,7 @@ export const CLAY_PAIRS: ClayPair[] = [
     ['Broken open', 'Black all the way through', 'It can still be red inside'],
   ] },
   { a: 'hong-pi-long', b: 'hong-ni', title: 'Red-brown and red', look: 'The skin. Hong Pi Long is coarser and more open.', rows: [
-    ['In the ground', 'A purple-brown rock', 'A brick red or rusty rock'],
+    ['In the ground', 'A purple-brown rock', 'A brick red or rusty yellow rock'],
     ['After the fire', 'Orange-red, brick, then dark brown-red as it gets hotter', 'Bright red with a little orange'],
     ['Up close', 'Sandy and open', 'Smooth and dense'],
     ['What people call it', 'Most clay writers count it as purple', 'Red clay'],

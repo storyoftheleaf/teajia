@@ -8,7 +8,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
 import {
-  CLAY_PAIRS, FIRST_FIVE, POT_COLORS, POT_FEELS, claySurface, couldBe, museumClays, museumFired, museumRock, pairKey,
+  CLAY_PAIRS, FIRST_FIVE, POT_COLORS, POT_FEELS, claySurface, couldBe, museumClays, museumCard, museumRock, pairKey,
 } from '../../wisdom/yixingClayGuide';
 import { YIXING_CLAYS, yixingClayById, yixingClayHref } from '../../wisdom/yixingClays';
 import { FACT, MEASURE, SPACE } from './wisdomShared';
@@ -87,7 +87,7 @@ export const FiveClays: React.FC = () => {
               <Link to={yixingClayHref(clay)} className="clay-guide__card">
                 <span className="clay-guide__two">
                   <img src={museumRock(piece.id)} alt={`${yixingClayById(clay)?.name} as rock`} loading="lazy" />
-                  <img src={museumFired(piece.id)} alt={`${yixingClayById(clay)?.name} after firing`} loading="lazy" />
+                  <img src={museumCard(piece)} alt={`${yixingClayById(clay)?.name} after firing`} loading="lazy" />
                 </span>
                 <span className="clay-guide__words">
                   <span className="clay-guide__kicker">{color}</span>
@@ -140,7 +140,7 @@ export const ClayPairs: React.FC = () => {
             {photographed ? (
               <>
                 <img src={museumRock(pieces[index].id)} alt={`${yixingClayById(id)?.name} as rock`} loading="lazy" />
-                <img src={museumFired(pieces[index].id)} alt={`${yixingClayById(id)?.name} after firing`} loading="lazy" />
+                <img src={museumCard(pieces[index])} alt={`${yixingClayById(id)?.name} after firing`} loading="lazy" />
               </>
             ) : <img className="clay-guide__tall" src={claySurface(id)} alt={`The color ${yixingClayById(id)?.name} fires to`} loading="lazy" />}
             <h3><Link to={yixingClayHref(id)}><ClayName id={id} /></Link></h3>
@@ -152,8 +152,8 @@ export const ClayPairs: React.FC = () => {
         {pair.rows.map(([label, a, b]) => (
           <div key={label}>
             <dt>{label}</dt>
-            <dd>{a}</dd>
-            <dd>{b}</dd>
+            <dd><span className="sr-only">{yixingClayById(pair.a)?.name}: </span>{a}</dd>
+            <dd><span className="sr-only">{yixingClayById(pair.b)?.name}: </span>{b}</dd>
           </div>
         ))}
       </dl>

@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import file from '../../data/tea-wisdom-source/yixing-clay-stories.json';
 import type { ClayStories } from '../pages/wisdom/YixingClayStory';
-import { CLAY_PAIRS, FIRST_FIVE, POT_COLORS, POT_FEELS, claySurface, couldBe, museumClays, museumFired, museumRock } from './yixingClayGuide';
+import { CLAY_PAIRS, FIRST_FIVE, POT_COLORS, POT_FEELS, claySurface, couldBe, museumCard, museumClays, museumFired, museumRock } from './yixingClayGuide';
 import { YIXING_CLAYS, YIXING_WHEEL, yixingClayById } from './yixingClays';
 
 const stories = file as unknown as ClayStories;
@@ -32,7 +32,7 @@ describe('The Yixing clay guide', () => {
     for (const { a, b } of CLAY_PAIRS) for (const id of [a, b]) expect(onDisk(claySurface(id)), id).toBe(true);
     for (const { clay } of YIXING_WHEEL) expect(onDisk(claySurface(clay)), clay).toBe(true);
     for (const { id } of YIXING_CLAYS) for (const piece of museumClays(id)) {
-      expect(onDisk(museumRock(piece.id)) && onDisk(museumFired(piece.id)), `${id} ${piece.id}`).toBe(true);
+      expect(onDisk(museumRock(piece.id)) && onDisk(museumFired(piece.id)) && onDisk(museumCard(piece)), `${id} ${piece.id}`).toBe(true);
     }
   });
 

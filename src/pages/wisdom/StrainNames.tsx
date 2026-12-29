@@ -10,12 +10,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
 import NamesZoom, { type ZoomName } from '../../components/shared/NamesZoom';
 import { CELL_CLASS, FACT, MEASURE, NAME_CLASS, QUIET_LINK, RULE_FULL, SPACE } from './frame';
 import type PhoenixThreads from './PhoenixThreads';
 import type { MountainThread } from './PhoenixThreads';
-import { Fact, SectionHead } from './wisdomShared';
+import { FOLD, FOLD_NAME, Fact, FoldMark, SectionHead, ZoomThread } from './wisdomShared';
 import { useStepParam } from '../../hooks/useStepParam';
 
 interface StrainName { name: string; native?: string; meaning?: string; plant?: string }
@@ -45,13 +44,6 @@ const LISTS: Record<string, () => Promise<StrainLists>> = {
   tieguanyin: async () => ({ word: 'bushes', heading: 'Tie Guan Yin and its neighbours', ...told((await import('../../../data/tea-wisdom-source/minnan-stories.json')).default) }),
   'taiwan-oolong': async () => ({ word: 'bushes', ...told((await import('../../../data/tea-wisdom-source/taiwan-stories.json')).default) }),
 };
-
-const FOLD = 'min-h-tap py-2.5 flex items-baseline gap-3 cursor-pointer list-none group [&::-webkit-details-marker]:hidden';
-const FOLD_NAME = `${NAME_CLASS} text-tea-text group-hover:text-tea-gold-lt transition-colors`;
-
-const FoldMark: React.FC<{ className: string }> = ({ className }) => (
-  <ChevronDown aria-hidden="true" size={16} className={`self-center shrink-0 text-tea-text-dim transition-transform motion-reduce:transition-none ${className}`} />
-);
 
 const BushName: React.FC<{ entry: StrainName }> = ({ entry }) => (
   <span className={`${NAME_CLASS} text-tea-text`}>
@@ -143,16 +135,11 @@ const strainPage = (entry: StrainStory, lists: StrainLists, go: (id: string) => 
       <p className={`${CELL_CLASS} text-tea-text-dim m-0 mt-3`}>From {entry.source}{entry.factsFrom && `. The leaf and the tree: ${entry.factsFrom}`}</p>
       {entry.plant && <Link to={`/wisdom/cultivar/${entry.plant}`} className={`${CELL_CLASS} ${QUIET_LINK} min-h-tap inline-flex items-center`}>{entry.name}, the plant</Link>}
       {ties.map(thread => (
-        <div key={thread.name} className="break-inside-avoid mt-3">
-          <h4 className={`${NAME_CLASS} text-tea-text m-0`}>{thread.name}</h4>
-          <p className={`${CELL_CLASS} text-tea-text-sec m-0`}>
-            {entry.name}, {thread.names[entry.name]}.{' '}
-            {Object.entries(thread.names).filter(([name]) => name !== entry.name).map(([name, part]) => {
-              const other = all.find(one => one.name === name);
-              return other && <React.Fragment key={name}><span className="whitespace-nowrap"><button type="button" className="names-zoom-tie" onClick={() => go(idOf(other))}>{name}</button>,</span> {part}. </React.Fragment>;
-            })}
-          </p>
-        </div>
+        <ZoomThread key={thread.name} title={thread.name} name={entry.name} part={thread.names[entry.name]} mark=","
+          others={Object.entries(thread.names).filter(([name]) => name !== entry.name).flatMap(([name, part]) => {
+            const other = all.find(one => one.name === name);
+            return other ? [{ name, part, go: () => go(idOf(other)) }] : [];
+          })} />
       ))}
     </>,
   ];

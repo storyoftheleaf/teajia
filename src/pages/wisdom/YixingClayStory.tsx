@@ -6,15 +6,14 @@
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
 import NamesZoom from '../../components/shared/NamesZoom';
-import { claySurface, museumClays, museumFired, museumRock, pairKey, pairsWith } from '../../wisdom/yixingClayGuide';
+import { claySurface, museumCard, museumClays, museumFired, museumRock, pairKey, pairsWith } from '../../wisdom/yixingClayGuide';
 import { YIXING_CLAY_WORDS } from '../../wisdom/yixingClayWords';
 import { YIXING_CLAYS, YIXING_CLAY_PATH, yixingClayById, yixingClayHref, type YixingClay } from '../../wisdom/yixingClays';
 import type { ClayFact } from './YixingClayGlance';
 import ClayGlance from './YixingClayGlance';
-import { AXIS_INDENT, CELL, FACT, MEASURE, QUIET_LINK, SPACE, SectionHead } from './wisdomShared';
-import { CELL_CLASS, NAME_CLASS, RULE_FULL } from './frame';
+import { AXIS_INDENT, CELL, FACT, FOLD, FOLD_NAME, FoldMark, MEASURE, QUIET_LINK, SPACE, SectionHead, ZoomThread } from './wisdomShared';
+import { NAME_CLASS, RULE_FULL } from './frame';
 import './yixing-clay-guide.css';
 
 interface ClayStory {
@@ -51,7 +50,7 @@ export const ClayMuseum: React.FC<{ clay: YixingClay }> = ({ clay }) => {
               <img src={museumRock(piece.id)} alt={`${piece.english}, the rock`} loading="lazy" />
               <img src={museumFired(piece.id)} alt={`${piece.english}, after firing`} loading="lazy" />
             </div>
-            <p>{piece.english} <span lang="zh">{piece.chinese}</span><br /><span>{piece.from}</span></p>
+            <p>{piece.english} <span lang="zh">{piece.chinese}</span><br /><span>{piece.from}{piece.note && `. ${piece.note}`}</span></p>
           </li>
         ))}
       </ul>
@@ -97,9 +96,9 @@ export const ClayStorySections: React.FC<{ clay: YixingClay; stories: ClayStorie
           <div className={`${AXIS_INDENT} mt-6`}>
             {told.more.map(({ title, text }) => (
               <details key={title} className={`${RULE_FULL} group/story`}>
-                <summary className="min-h-tap py-2.5 flex items-baseline gap-3 cursor-pointer list-none group [&::-webkit-details-marker]:hidden">
-                  <span className={`${NAME_CLASS} text-tea-text group-hover:text-tea-gold-lt transition-colors flex-1 min-w-0`}>{title}</span>
-                  <ChevronDown aria-hidden="true" size={16} className="self-center shrink-0 text-tea-text-dim transition-transform motion-reduce:transition-none group-open/story:rotate-180" />
+                <summary className={FOLD}>
+                  <span className={`${FOLD_NAME} flex-1 min-w-0`}>{title}</span>
+                  <FoldMark className="group-open/story:rotate-180" />
                 </summary>
                 <div className={`${MEASURE} pb-5`}><Paragraphs text={text} /></div>
               </details>
@@ -151,7 +150,7 @@ export const ClayZoom: React.FC<{ stories: ClayStories }> = ({ stories }) => {
         <>
           <p className={`${FACT} text-tea-text m-0`}>{told.hook}</p>
           {piece
-            ? <div className="clay-zoom__pictures"><img src={museumRock(piece.id)} alt={`${clay?.name} as rock`} /><img src={museumFired(piece.id)} alt={`${clay?.name} after firing`} /></div>
+            ? <div className="clay-zoom__pictures"><img src={museumRock(piece.id)} alt={`${clay?.name} as rock`} /><img src={museumCard(piece)} alt={`${clay?.name} after firing`} /></div>
             : surface && <div className="clay-zoom__pictures"><img src={surface} alt={`The color ${clay?.name} fires to`} /></div>}
           <p className={`${FACT} m-0 mt-3`}>{YIXING_CLAY_WORDS[id]?.opening}</p>
           <Link to={yixingClayHref(id)} className={`${FACT} ${QUIET_LINK} min-h-tap inline-flex items-center`}>Everything on {clay?.name}</Link>
@@ -160,15 +159,9 @@ export const ClayZoom: React.FC<{ stories: ClayStories }> = ({ stories }) => {
           <h3 className="font-display text-ui-26 font-normal text-tea-text m-0 mb-2 max-lg:mt-6">The story</h3>
           <Paragraphs text={told.story} />
           {ties.map(thread => (
-            <div key={thread.name} className="break-inside-avoid mt-3">
-              <h4 className={`${NAME_CLASS} text-tea-text m-0`}>{thread.name}</h4>
-              <p className={`${CELL_CLASS} text-tea-text-sec m-0`}>
-                {clay?.name}: {thread.names[id]}.{' '}
-                {Object.entries(thread.names).filter(([other]) => other !== id).map(([other, part]) => (
-                  <React.Fragment key={other}><button type="button" className="names-zoom-tie" onClick={() => go(other)}>{yixingClayById(other)?.name}</button>: {part}. </React.Fragment>
-                ))}
-              </p>
-            </div>
+            <ZoomThread key={thread.name} title={thread.name} name={clay?.name ?? ''} part={thread.names[id]} mark=":"
+              others={Object.entries(thread.names).filter(([other]) => other !== id)
+                .map(([other, part]) => ({ name: yixingClayById(other)?.name ?? other, part, go: () => go(other) }))} />
           ))}
         </>,
       ];
