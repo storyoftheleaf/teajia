@@ -130,7 +130,7 @@ function usePlate(at: string | undefined, chineseName?: string) {
   const isOwner = useAppStore(selectIsOwnerTier);
   const photos = useWisdomPhotos().data?.photos;
   const node = at ? web.N.get(at) : undefined;
-  if (!node) return { web, node: undefined, brush: chineseName ? brushName({ cn: chineseName }) : '', chain: [], mayAddPhoto: false };
+  if (!node) return { web, node: undefined, brush: chineseName ? brushName({ cn: chineseName }) : '', chain: [], waiting: false, mayAddPhoto: false };
   // A country whose own page carries the same name (Taiwan) is said once.
   const chain = [...chainOf(web, node.id)].reverse().filter((id, i, all) => web.N.get(id)?.short !== web.N.get(all[i + 1] ?? node.id)?.short);
   const made = web.E.filter(tie => tie.b === node.id && tie.k === 'made').map(tie => web.N.get(tie.a)?.photo).find(Boolean);
@@ -141,6 +141,8 @@ function usePlate(at: string | undefined, chineseName?: string) {
     brush: brushName({ ...node, cn: chineseName ?? node.cn }),
     // No photo of its own yet: its tea type's leaf, faded back so nobody takes it for this one.
     standIn: picture || !settled ? undefined : node.leaf,
+    // Which picture it will be is still being asked, but there will be one: its place is kept.
+    waiting: !picture && !settled && Boolean(node.leaf),
     mayAddPhoto: isOwner && settled && Boolean(!picture || ownPhoto),
   };
 }
@@ -236,7 +238,7 @@ const PageTies: React.FC<{ web: Web; at: string }> = ({ web, at }) => {
 export const WisdomPagePlate: React.FC<{
   at?: string; kind: string; title: string; chineseName?: string; line?: string; story?: React.ReactNode;
 }> = ({ at, kind, title, chineseName, line, story }) => {
-  const { web, node, chain, brush, picture, standIn, mayAddPhoto, ownPhoto } = usePlate(at, chineseName);
+  const { web, node, chain, brush, picture, standIn, waiting, mayAddPhoto, ownPhoto } = usePlate(at, chineseName);
   const body = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLElement>(null);
   const tied = node !== undefined && groupsFor(web, node.id).length > 0;
@@ -246,8 +248,8 @@ export const WisdomPagePlate: React.FC<{
     <div className="wisdom-plate is-page">
       {node && chain.length > 0 && <Lineage web={web} ids={chain} at={node.id} />}
       <div ref={body} className={`plate-body${tied ? '' : ' is-alone'}`}>
-        <header ref={hero} className={`plate-hero${picture || standIn ? '' : ' is-bare'}`}>
-          {(picture || standIn) && <div className="plate-pic"><PlatePicture picture={picture} standIn={standIn} /></div>}
+        <header ref={hero} className={`plate-hero${picture || standIn || waiting ? '' : ' is-bare'}`}>
+          {(picture || standIn || waiting) && <div className="plate-pic"><PlatePicture picture={picture} standIn={standIn} /></div>}
           {mayAddPhoto && node && <Suspense fallback={null}><WisdomPhotoButton pageId={node.id} photo={ownPhoto} /></Suspense>}
           <div className="plate-words">
             <div className="plate-kind">{kind}</div>
