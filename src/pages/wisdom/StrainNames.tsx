@@ -14,7 +14,8 @@ import { SectionHead } from './wisdomShared';
 interface StrainName { name: string; native?: string; meaning?: string; plant?: string }
 interface StrainGroup { id: string; label: string; native: string; meaning?: string; names: StrainName[] }
 interface StrainStory extends StrainName { named: string; story: string; source: string }
-interface StrainLists { common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[] }
+/** `word` is what the plants are called on the page: trees, bushes. */
+interface StrainLists { word: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[] }
 
 const LISTS: Record<string, () => Promise<StrainLists>> = {
   dancong: async () => {
@@ -22,7 +23,7 @@ const LISTS: Record<string, () => Promise<StrainLists>> = {
       import('../../../data/tea-wisdom-source/dancong-stories.json'),
       import('../../../data/tea-wisdom-source/dancong-names.json'),
     ]);
-    return { ...stories.default, groups: names.default };
+    return { word: 'trees', ...stories.default, groups: names.default };
   },
 };
 
@@ -107,16 +108,16 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
     return () => { live = false; };
   }, [typeId]);
   if (!lists) return null;
-  const { common, rarer = [], groups = [] } = lists;
+  const { word, common, rarer = [], groups = [] } = lists;
 
   return (
     <section id="bushes" className={SPACE.section} aria-labelledby="bushes-heading">
-      <SectionHead id="bushes-heading" label="The trees you will meet" count={common.length} />
+      <SectionHead id="bushes-heading" label={`The ${word} you will meet`} count={common.length} />
       <StoryFolds entries={common} />
       {rarer.length > 0 && (
         <details id="rarer-bushes" className={`${RULE_FULL} group/more mt-6`}>
           <summary className={FOLD}>
-            <span className={FOLD_NAME}>Rarer trees, if you find them</span>
+            <span className={FOLD_NAME}>Rarer {word}, if you find them</span>
             <span className={`${CELL_CLASS} text-tea-text-sec figures-tab ml-auto`}>{rarer.length}</span>
             <FoldMark className="group-open/more:rotate-180" />
           </summary>
