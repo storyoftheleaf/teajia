@@ -3,7 +3,7 @@
  * it writes styles sixty times a second. It holds the one number (how far in) and follows the hand:
  * scroll, pinch, click, a push or pull on a phone. Nothing snaps, and a scroll never does two jobs.
  */
-import { type Aim, type Box, INERTIA_MS, clamp, frameAt, pinchStep, rowHeights, smooth, wheelStep } from './namesZoomMath';
+import { type Aim, type Box, type Coast, INERTIA_MS, clamp, frameAt, pinchStep, rowHeights, smooth, stillCoasting, wheelStep } from './namesZoomMath';
 
 interface Row { root: HTMLElement; head: HTMLElement; body: HTMLElement; lift: number; lit: number; height: number; top: number }
 
@@ -27,6 +27,10 @@ export class NamesZoomStage {
   private frame = 0; private last = 0; private outAt = -1e6; private settled: number | null = null;
   private touch: { y: number; depth: number; on: boolean; spread: number } | null = null;
   private pinch = 1;
+  private coast: Coast | null = null;
+  /** Opened from a link, so its row may be nowhere near the window. */
+  private linked = false;
+  private everywhere: AbortController | null = null;
   private readonly still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private readonly off = new AbortController();
 
@@ -53,7 +57,7 @@ export class NamesZoomStage {
   }
 
   destroy() {
-    cancelAnimationFrame(this.frame); this.off.abort(); this.leaveWindow();
+    cancelAnimationFrame(this.frame); this.off.abort(); this.leaveWindow(); this.everywhere?.abort();
     // The rows outlive this stage when the list changes, so the marks go with it.
     this.rows.forEach(row => { row.root.removeAttribute('data-kin'); row.root.removeAttribute('data-open'); });
   }
@@ -67,12 +71,14 @@ export class NamesZoomStage {
     if (document.activeElement !== this.rows[index].head) this.stage.focus({ preventScroll: true });
     if (moved) this.pick(index);
     if (!this.isIn || !this.aim) this.aimAt(index, clientY);
+    if (at_once) this.linked = true;
     if (at_once || this.still) { this.depth = this.seen = 1; this.dive = null; } else if (this.seen < 1) this.dive = { from: this.seen, to: 1, at: performance.now() };
     this.run();
   }
 
   close(at_once = false) {
     if (!this.isIn) return;
+    this.bringRow();
     // The X, a tie or a link is about to be hidden: hand the keys back to the name.
     if (this.active !== null && this.stage.contains(document.activeElement)) this.rows[this.active].head.focus({ preventScroll: true });
     if (at_once || this.still) { this.depth = this.seen = 0; this.dive = null; } else this.dive = { from: this.seen, to: 0, at: performance.now() };
@@ -96,6 +102,15 @@ export class NamesZoomStage {
   private aimAt(index: number, clientY?: number) {
     const box = this.stage.getBoundingClientRect(), row = this.rows[index], y = clientY ?? box.top + row.top + row.height / 2;
     this.aim = { y, part: clamp((y - box.top - row.top) / Math.max(1, row.height), 0, 1) };
+  }
+
+  /** From a link the page beneath was never scrolled to the list. Do it while it is still covered, so coming out lands on the name. */
+  private bringRow() {
+    if (!this.linked || this.active === null) return;
+    this.linked = false;
+    const { y, h } = this.rest(), row = y + h * (this.active + 0.5) / this.count, { h: tall } = this.full();
+    if (row < tall * 0.2 || row > tall * 0.8) window.scrollBy({ top: row - tall / 2, behavior: 'instant' });
+    this.aim = null; this.aimedAt = null;
   }
 
   private pick(index: number | null) {
@@ -125,10 +140,10 @@ export class NamesZoomStage {
   }
 
   private wheel(event: WheelEvent) {
-    const now = performance.now();
     if (!this.isIn && !event.ctrlKey) {
-      // The end of a flick that brought the reader out must not go on to scroll the page.
-      if (now - this.outAt < INERTIA_MS) { event.preventDefault(); this.outAt = now; }
+      // The end of a flick that brought the reader out must not go on to scroll the page. A new push may.
+      this.coast = stillCoasting(this.coast, event.deltaY, performance.now());
+      if (this.coast) event.preventDefault(); else this.everywhere?.abort();
       return;
     }
     if (this.phone && this.seen >= 1 && !event.ctrlKey) return;
@@ -139,6 +154,7 @@ export class NamesZoomStage {
   private move(step: number, clientX: number, clientY: number) {
     if (this.dive) { this.dive = null; this.depth = this.seen; }
     if (!this.isIn && step <= 0) return;
+    if (step < 0) this.bringRow();
     const far = !this.aimedAt || Math.hypot(clientX - this.aimedAt[0], clientY - this.aimedAt[1]) > 36;
     if (far || !this.isIn) {
       this.aimedAt = [clientX, clientY];
@@ -178,7 +194,7 @@ export class NamesZoomStage {
     if (!touch.on) {
       if (Math.abs(pulled) < 8) return;
       if (touch.depth >= 1 && (pulled < 0 || this.rows[this.active].body.scrollTop > 0)) { this.touch = null; return; }
-      this.dive = null; touch.on = true; touch.y = a.clientY;
+      this.dive = null; this.bringRow(); touch.on = true; touch.y = a.clientY;
     }
     if (event.cancelable) event.preventDefault();
     this.depth = clamp(touch.depth - (a.clientY - touch.y) / (window.innerHeight * 0.55), 0, 1);
@@ -216,6 +232,10 @@ export class NamesZoomStage {
   private enterWindow() {
     if (this.stage.hasAttribute('data-in')) return;
     this.stage.setAttribute('data-in', '');
+    // Coming out, the names shrink away from under the pointer; the scroll that moves them must still be heard.
+    this.everywhere?.abort(); this.everywhere = new AbortController();
+    // Back on the page, a ctrl wheel elsewhere is the browser's own zoom again, not ours.
+    window.addEventListener('wheel', event => { if (!event.defaultPrevented && (this.isIn || !event.ctrlKey)) this.wheel(event); }, { signal: this.everywhere.signal, passive: false });
     if (typeof this.stage.showPopover === 'function') { this.stage.setAttribute('popover', 'manual'); this.stage.showPopover(); }
   }
   private leaveWindow() {
@@ -223,7 +243,8 @@ export class NamesZoomStage {
     if (this.stage.hasAttribute('popover')) { this.stage.hidePopover(); this.stage.removeAttribute('popover'); }
     this.stage.removeAttribute('data-in'); this.stage.style.cssText = '';
     this.rows.forEach(row => { row.body.scrollTop = 0; });
-    this.outAt = performance.now(); this.aim = null;
+    this.outAt = performance.now(); this.aim = null; this.linked = false;
+    this.coast = { since: this.outAt, first: 0, at: this.outAt, size: Infinity };
     if (this.phone) { this.active = null; this.rows.forEach(row => { row.root.removeAttribute('data-kin'); row.root.removeAttribute('data-open'); }); }
   }
 
@@ -250,7 +271,7 @@ export class NamesZoomStage {
       style.cssText = `transform:translateY(${row.top.toFixed(2)}px);height:${height.toFixed(2)}px;visibility:${height < 1 ? 'hidden' : 'visible'};--zoom-lit:${row.lit.toFixed(3)};--zoom-hint:${(row.lit * clamp(1 - this.seen * 7, 0, 1)).toFixed(3)}`;
       const line = Math.min(height, HEAD_REST), headHeight = line + (HEAD_REST + (HEAD_DEEP - HEAD_REST) * own - line) * row.lit, small = clamp(height / 26, 0.3, 1);
       const size = small + ((this.phone ? 1 : 1.16) + 0.9 * own - small) * row.lit;
-      row.head.style.cssText = `top:${(headHeight / 2 - 22).toFixed(2)}px;font-size:${size.toFixed(3)}em;opacity:${(clamp((height - 8) / 6, 0, 1) * (1 - row.lit) + row.lit).toFixed(3)}`;
+      row.head.style.cssText = `top:${(headHeight / 2).toFixed(2)}px;font-size:${size.toFixed(3)}em;opacity:${(clamp((height - 8) / 6, 0, 1) * (1 - row.lit) + row.lit).toFixed(3)}`;
       if (row.lit < 0.02) { row.body.style.visibility = 'hidden'; return; }
       const bodyTop = HEAD_REST + (HEAD_DEEP - HEAD_REST) * own, room = height - bodyTop;
       row.body.style.cssText = `visibility:visible;top:${bodyTop.toFixed(2)}px;opacity:${clamp(row.lit * 1.6 - 0.6, 0, 1).toFixed(3)};--zoom-edge:${this.seen >= 1 ? 0 : 1}`;

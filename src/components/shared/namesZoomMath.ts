@@ -15,6 +15,16 @@ const PINCH_GAIN = 4.7;
 /** How long a flick may still be running after the list is back on the page. */
 export const INERTIA_MS = 220;
 
+/** A flick running on after the list is back: when it began and how strong, its last event and how strong that was. */
+export interface Coast { since: number; first: number; at: number; size: number }
+/** The flick with this event added, or null once it has died down, been pushed again, or turned out to be a hand still scrolling. */
+export function stillCoasting(coast: Coast | null, deltaY: number, now: number): Coast | null {
+  if (!coast) return null;
+  const size = Math.abs(deltaY), first = coast.first || size, ran = now - coast.since;
+  if (now - coast.at > INERTIA_MS || size > coast.size * 1.4 + 4 || ran > (size < first * 0.6 ? 1600 : 700)) return null;
+  return { since: coast.since, first, at: now, size };
+}
+
 export interface WheelLike { deltaY: number; deltaMode: number; ctrlKey: boolean }
 /** How much deeper one wheel event goes. Up, or fingers spreading, goes in, as on a map. */
 export function wheelStep(event: WheelLike): number {
