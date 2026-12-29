@@ -252,7 +252,9 @@ promise about this lot.
 - **Flavor.** Name the note and where it comes from (a compound, a step, age, the
   plant), with sources. Always "in teas like this"; this lot's taste is Adrian's
   alone, in his note and tasting.
-- **Story.** Real and sourced; a legend is told as a legend. A maker's name only
+- **Story.** Real and sourced; a legend is told as a legend. A named plant or tea tells
+  who or what it is named for, in full
+  ([WISDOM_PAGE_STYLE.md rule 6](WISDOM_PAGE_STYLE.md#6-tell-the-story-behind-the-name-not-the-label-adrian-2026-12-29)). A maker's name only
   when it is on the tea itself, never the trail to the seller.
 
 ## 6. Flavor teaches tasting
