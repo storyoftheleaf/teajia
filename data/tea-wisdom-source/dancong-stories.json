@@ -5,153 +5,571 @@
    "native": "蜜兰香",
    "meaning": "honey orchid",
    "named": "scent",
-   "story": "Often named as a good first Dancong, and one of the most widely made. A scholar of the mountain spells it with the character for rice, not honey, which turns it into the name of a small yellow flower. The honey spelling is the one that stayed.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "mi-lan-xiang"
+   "story": "High on Wudong, at a place called Shi Tou Jiao, stood an old tree whose tea smelled of baked sweet potato. Growers called it that, sweet potato tea, until someone gave it a finer name, honey orchid.\n\nEven the finer name may be a slip of the brush. A scholar of the mountain says it was never honey at all. He writes it with the character for rice, and that turns it into mi lan, a shrub whose yellow flowers are as small as grains of millet. The two names sound alike, and honey is the one that stayed.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain, and several Chinese accounts",
+   "plant": "mi-lan-xiang",
+   "leaf": "Look for a leaf paler than its neighbours, a light yellow green. Much of the tea sold under this name now comes from that pale bush. Dried, the leaf is brown with a yellow tint, where many Dancongs are nearly black.",
+   "facts": [
+    [
+     "Scent family",
+     "Honey orchid"
+    ],
+    [
+     "What people often notice",
+     "Honey with orchid behind it, a note of baked sweet potato, and a sweetness that comes back quickly and lingers."
+    ],
+    [
+     "In the cup",
+     "Bright orange yellow."
+    ],
+    [
+     "The dry leaf",
+     "Tight strips, yellow brown with a shine."
+    ],
+    [
+     "The old tree",
+     "One old tree of this scent stands at Da An, 950 metres up. It is said to be about 200 years old."
+    ]
+   ],
+   "metres": 950,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu"
   },
   {
    "name": "Ya Shi Xiang",
    "native": "鸭屎香",
    "meaning": "duck shit",
    "named": "story",
-   "story": "The story goes that a grower had a bush so fragrant he feared for it. Asked what it was, he said it only grew in duck shit soil, the local name for a yellow earth. The ugly name was meant to keep people away. It spread all the same.",
-   "source": "Chinese Wikipedia",
-   "plant": "ya-shi-xiang"
+   "story": "An old grower called Wei Chunse told it when he was about eighty. The bush had come down from Wudong with his family and was planted in yellow earth, which people there call duck shit soil. It took to the low ground, and its tea was so fragrant that the whole village came to ask what it was. He was afraid they would take it. It is nothing special, he said, it just smells of duck shit.\n\nThey got their cuttings anyway, and the name went with them. In 2014 growers and tea experts tasted it together and renamed it silver flower, for the wild honeysuckle on the mountain. It did not take. Within a few years duck shit was the name on lemon tea all over China, and a word meant to hide one bush had made it the best known of them all.",
+   "source": "Ye Hanzhong and Huang Bai Zi, Phoenix Dancong, as quoted by several Chinese writers, and Chinese Wikipedia",
+   "plant": "ya-shi-xiang",
+   "leaf": "The leaf is a very dark green. Growers compare it to the leaf of the duck's foot tree, a common tree of the south. It is rounder and smaller than Da Wu Ye, the big dark leaf, which is often sold in its place, because Ya Shi costs more and the two look and smell alike when dry.",
+   "facts": [
+    [
+     "Scent family",
+     "Lists disagree. Almond, orchid, gardenia or honeysuckle."
+    ],
+    [
+     "What people often notice",
+     "Honeysuckle or gardenia first, a creamy softness, honey and sometimes fruit, and a sweetness that returns after swallowing."
+    ],
+    [
+     "In the cup",
+     "Golden."
+    ],
+    [
+     "The dry leaf",
+     "Large, tight and heavy, dark brown with a shine."
+    ],
+    [
+     "The old tree",
+     "The mother tree stands at Ping Keng Tou village, 900 metres up."
+    ]
+   ],
+   "metres": 900,
+   "factsFrom": "a Chinese account of the duck shit tree, on Sina, and a Chinese comparison of the dark leafed bushes, on Sohu"
   },
   {
    "name": "Ling Tou",
    "native": "岭头",
    "meaning": "the village of Ling Tou",
    "named": "place",
-   "story": "Also called Bai Ye, white leaf, for its pale, yellow green leaf. It was picked out at Ling Tou village around 1961, and accounts differ on who first found it. Much of the honey orchid tea people drink comes from this bush.",
-   "source": "several Chinese accounts",
-   "plant": "ling-tou-dancong"
+   "story": "The village of Ling Tou, in the next county, had tea that is said to have come from Phoenix Mountain as seed. Seedlings are like children, and no two are the same. One was the odd one out. It budded well before the rest, and its leaves were a pale yellow green, as if something were wrong with it. Around 1961 the villagers began to pick it by itself, and each year its tea came out smelling of flowers and honey. Much of the honey orchid tea people drink now descends from it.\n\nThen they lost the mother. She stood deep in the hills, and in time nobody knew where. A grower called Xu Yuzhou, home from the army, went looking whenever he had a free day. A newspaper told how he found her after some years, high on the mountain, with eighteen branches rising from one low trunk. The trunk was about a metre across, and nobody could yet say how old it was. A tree chosen in 1961 as one odd seedling should be much smaller than that, so perhaps he found something else.",
+   "source": "a Chinese reporter's account of the search, kept on Sina, and several accounts of the bush",
+   "plant": "ling-tou-dancong",
+   "leaf": "This is the pale one. The leaf is a light yellow green, and it buds very early in spring. People also call it Bai Ye, white leaf.",
+   "facts": [
+    [
+     "Scent family",
+     "Flowers and honey"
+    ],
+    [
+     "What people often notice",
+     "Flowers and honey, a clear sweet potato note, and a full, sweet aftertaste."
+    ],
+    [
+     "In the cup",
+     "Orange red, clear and bright."
+    ],
+    [
+     "The dry leaf",
+     "Slightly curved, yellow brown like the skin of an eel."
+    ],
+    [
+     "The old tree",
+     "The tree taken for the mother was found on Shuang Ji Niang mountain in Raoping, about 980 metres up."
+    ]
+   ],
+   "metres": 980,
+   "factsFrom": "Chinese accounts of Ling Tou, on Sohu, Sina and NetEase"
   },
   {
    "name": "Zhi Lan Xiang",
    "native": "芝兰香",
    "meaning": "orchid",
    "named": "scent",
-   "story": "A scent shared by several bushes. When the bush is known, its name goes first, as in Ba Xian Zhi Lan Xiang or Jilong Kan Zhi Lan Xiang.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "zhi-lan-xiang"
+   "story": "Confucius was on his way home. He had gone from court to court for years, and no ruler had wanted what he taught. In a hidden valley he saw orchids in flower among the weeds, and he stopped the carriage. This is the scent of kings, he said, and here it stands with common grass. He took out his zither and played a song for the orchid, and for himself.\n\nHe is also remembered for saying that the orchid grows in deep forest and does not hold back its scent because nobody is there. Scholars doubt that the song is really his. But since then the orchid in China has meant a person who stays good when no one is looking.",
+   "source": "the old zither books, a legend",
+   "plant": "zhi-lan-xiang",
+   "leaf": "This is a scent carried by several bushes, so there is no single leaf to know it by. Bamboo leaf, tangerine leaf and carp leaf are all in this family, each named for what its leaf looks like. What they share comes out in the finished tea, a natural orchid scent.",
+   "facts": [
+    [
+     "Scent family",
+     "Orchid"
+    ],
+    [
+     "What people often notice",
+     "A clear orchid scent, quiet rather than loud, a sweet liquor with little bite, and a sweetness that returns and stays."
+    ],
+    [
+     "In the cup",
+     "Golden."
+    ],
+    [
+     "The dry leaf",
+     "Straight and slender, grey brown with a shine."
+    ],
+    [
+     "The old tree",
+     "One well known tree is the Song orchid tree, 1,200 metres up on Wudong and said to be more than 400 years old. The town had cuttings taken from it in 1984."
+    ]
+   ],
+   "metres": 1200,
+   "factsFrom": "Chen Shaoping for the China Tea Science Society, on The Paper"
   },
   {
    "name": "Huang Zhi Xiang",
    "native": "黄枝香",
    "meaning": "gardenia",
    "named": "scent",
-   "story": "The largest family on the mountain, and the scent of many of the old Song trees. Written down it reads as yellow sprig. Said aloud it is the local name for gardenia.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "huang-zhi-xiang"
+   "story": "Gardenia was once wanted for its colour as much as for its scent. The flower is white, but the fruit that follows holds a strong yellow dye. A book on the offices of the Han dynasty says that the court kept gardens of gardenia and madder to dye the emperor's robes, and yellow silks from a tomb of that age are thought to have been coloured with it.\n\nWritten down, the name of this tea reads as yellow sprig. Said aloud on the mountain it is the word for gardenia. It is the scent of many of the old Song trees.",
+   "source": "Huang Bai Zi, The Trees of Phoenix Mountain, and Chinese accounts of the dye",
+   "plant": "huang-zhi-xiang",
+   "leaf": "More bushes belong to this scent than to any other, and their leaves differ. Some are large and dark, and some are pale. What they share is a finished tea that smells of gardenia, though no flower ever touches it.",
+   "facts": [
+    [
+     "Scent family",
+     "Gardenia"
+    ],
+    [
+     "What people often notice",
+     "Gardenia, high and strong, a full fresh taste, and a sweetness that comes back."
+    ],
+    [
+     "In the cup",
+     "Orange yellow, clear and bright."
+    ],
+    [
+     "The dry leaf",
+     "Tight, thick and straight, dark brown with a shine."
+    ]
+   ],
+   "factsFrom": "a Chinese guide to the ten scents, on Jiemian"
   },
   {
    "name": "Da Wu Ye",
    "native": "大乌叶",
    "meaning": "big dark leaf",
    "named": "leaf",
-   "story": "An everyday bush with a broad dark leaf. In the story of the Eight Immortals, the eight cuttings came from a tree of this name.",
-   "source": "several Chinese accounts",
-   "plant": "da-wu-ye"
+   "story": "This is the plain one, the tea that nearly every family on the mountain grows and drinks at home. In 1958 the village of Shang Jiao brought down a batch of seedlings from Li Zai Ping, high on Wudong. A grower called Lin Miansheng and his neighbours noticed one with darker, bigger leaves than the rest, and made its tea apart. People nicknamed it the monkey.\n\nThere is an older big dark leaf in the stories too. In 1898, they say, a grower took cuttings from it and eight lived, and those became the Eight Immortals. In 2022 scientists read the DNA that comes down from the mother, and the two teas did not come out as closest kin. All the teas were so alike that this settles nothing. More than one bush has carried this name. That older one is said to have grown at Ya Hou village, and it may not be the one people drink today.",
+   "source": "two Chinese accounts of the 1958 seedlings, and a 2022 study of 30 Dancong",
+   "plant": "da-wu-ye",
+   "leaf": "A bigger leaf than most bushes here. On a measured tree the leaves averaged 11.2 centimetres long and 3.8 wide, thick and soft, with the main vein sunk deep along the middle. The green is so dark that people here call it black.",
+   "facts": [
+    [
+     "Scent family",
+     "Lists disagree. Gardenia, almond or pomelo flower."
+    ],
+    [
+     "What people often notice",
+     "A strong, high scent and a clean sweetness. It is usually roasted lightly to keep the scent."
+    ],
+    [
+     "In the cup",
+     "Orange yellow and clear."
+    ],
+    [
+     "The dry leaf",
+     "Large and straight, grey brown to dark brown."
+    ],
+    [
+     "The bush",
+     "The measured tree was about 50 years old and 2.76 metres tall, with eight branches rising from the ground."
+    ]
+   ],
+   "factsFrom": "a Chinese comparison of the dark leafed bushes, on Sohu"
   },
   {
    "name": "Ba Xian",
    "native": "八仙",
    "meaning": "eight immortals",
    "named": "story",
-   "story": "In 1898, the story goes, a grower from Li Zai Ping took cuttings from an old dark leafed tree, and eight lived. Planted in different places, each grew its own shape, yet all made the same good tea. Visitors in 1958 were reminded of the eight immortals who cross the sea, each in their own way.",
-   "source": "several Chinese accounts",
-   "plant": "ba-xian"
+   "story": "Eight immortals were on their way home from a feast and came to the edge of the Eastern Sea. They could have taken a boat. Instead each threw in whatever they carried and stepped onto it. Li, who was lame, rode his iron crutch. Old Zhang Guo rode a donkey made of paper. One had a flute, one a jade tablet, one a basket or a pair of clappers. There was no single right way across, and in China people still say it of any group in which each one shines in their own way.\n\nIn 1898, it is told, a grower took cuttings from one old tree and eight lived. Each grew into its own shape in its own garden, yet all eight made the same good tea. Visitors in 1958 looked at them and saw the immortals crossing.",
+   "source": "the Ming novel Journey to the East, and several Chinese accounts of the tea",
+   "plant": "ba-xian",
+   "leaf": "The middle vein still shows on the leaf after it is rolled and dried. The eight bushes this tea began with grew into different shapes but kept the mother tree's good traits, because all eight were cut from her.",
+   "facts": [
+    [
+     "Scent family",
+     "Orchid. In some weather the finished tea turns to osmanthus."
+    ],
+    [
+     "What people often notice",
+     "A clear orchid fragrance that stays in the mouth, a smooth, slightly sweet liquor, and the lasting depth people call mountain rhyme."
+    ],
+    [
+     "In the cup",
+     "Golden and bright."
+    ],
+    [
+     "The dry leaf",
+     "Large, tight and straight, dark brown with a shine."
+    ],
+    [
+     "The old tree",
+     "The eight stand in gardens on Wudong, 1,050 metres up. They were started in 1898."
+    ]
+   ],
+   "metres": 1050,
+   "factsFrom": "Chen Shaoping for the China Tea Science Society, on The Paper, and a Chinese guide to the ten scents, on Jiemian"
   },
   {
    "name": "Xing Ren Xiang",
    "native": "杏仁香",
    "meaning": "almond",
    "named": "scent",
-   "story": "The almond here is the kernel of the apricot, sweet and nutty. The bush most often behind it is Ju Duo Zai, the little saw.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "xing-ren-xiang"
+   "story": "In China a good doctor is called a person of the apricot grove. The first was Dong Feng, some eighteen hundred years ago. He took no money. Those he cured of something grave planted five apricot trees, and those with a small complaint planted one. In time there was a forest of them.\n\nWhen the fruit came he built a small storehouse in the grove, and whoever wanted a basket of apricots left a basket of grain in it. The story says that tigers lived among the trees and chased anyone who took too much. The grain went to the poor. The almond in this tea is the kernel of that fruit.",
+   "source": "Ge Hong, Lives of the Immortals, a legend",
+   "plant": "xing-ren-xiang",
+   "leaf": "Almond here means the kernel of the apricot, the one used in Chinese medicine. A few different bushes carry it, among them a saw toothed one, so the name follows the scent and not the leaf.",
+   "facts": [
+    [
+     "Scent family",
+     "Apricot kernel"
+    ],
+    [
+     "What people often notice",
+     "A sweet apricot kernel smell, sometimes with ripe fruit and flowers, a smooth, thick liquor and a sweetness that returns."
+    ],
+    [
+     "In the cup",
+     "Pale yellow and bright."
+    ],
+    [
+     "The dry leaf",
+     "Thick, straight strips, yellow brown with a shine."
+    ],
+    [
+     "The old tree",
+     "One old tree of this scent stands at about 650 metres and is said to be about 200 years old."
+    ]
+   ],
+   "metres": 650,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu, and a Chinese guide to the ten scents, on Jiemian"
   },
   {
    "name": "Ju Duo Zai",
    "native": "锯朵仔",
    "meaning": "little saw",
    "named": "leaf",
-   "story": "The edge of the leaf explains the name. Its teeth are small, deep and sharp, like the blade of a saw.",
-   "source": "several Chinese accounts",
-   "plant": "ju-duo-zai"
+   "story": "Lu Ban, the carpenter whom Chinese builders still honour as their master, was climbing a hill to cut timber when a blade of grass opened his hand. He was more curious than hurt. He looked at the leaf and saw that its edge was a row of tiny teeth. He went home, cut teeth into a strip of metal, and had the first saw.\n\nIt is a folk tale, and real saws are older. But turn over a leaf of this bush and you see what he saw, small, deep, sharp teeth all the way round. The growers called it little saw.",
+   "source": "Chinese folk tale, and several accounts of the tea",
+   "plant": "ju-duo-zai",
+   "leaf": "Run a finger along the edge. The teeth of this leaf are small, deep and sharp, like a little iron saw, and that is where the name comes from.",
+   "facts": [
+    [
+     "Scent family",
+     "Apricot kernel"
+    ],
+    [
+     "What people often notice",
+     "A strong apricot kernel scent, a fresh taste and a clear returning sweetness."
+    ],
+    [
+     "In the cup",
+     "Golden and bright."
+    ],
+    [
+     "The dry leaf",
+     "Fine, tight and even, dark brown with a shine."
+    ],
+    [
+     "The bush",
+     "A tree that stands for the kind grows on Wudong at 1,000 metres. It is a copy of the mother tree, not grown from seed."
+    ]
+   ],
+   "metres": 1000,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu"
   },
   {
    "name": "Gui Hua Xiang",
    "native": "桂花香",
    "meaning": "osmanthus",
    "named": "scent",
-   "story": "Named for the small gold flower that scents southern China in autumn. No flower goes near the leaf.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "gui-hua-xiang"
+   "story": "There is an osmanthus tree on the moon, and a man who has to cut it down. His name is Wu Gang. He had done wrong, and the tales do not agree on what. Heaven set him a task that sounds simple. Fell the tree, and you may go. But each time he lifts the axe, the cut closes.\n\nHe was already chopping in a book of the ninth century, and he is chopping still. On the night of the autumn moon, when osmanthus is in flower across southern China, people look up and point out his shadow.",
+   "source": "Miscellaneous Morsels from Youyang, a Tang dynasty book",
+   "plant": "gui-hua-xiang",
+   "leaf": "The finished leaf is fairly slender. The scent of osmanthus is in the leaf itself. Nothing is added.",
+   "facts": [
+    [
+     "Scent family",
+     "Osmanthus"
+    ],
+    [
+     "What people often notice",
+     "Osmanthus, strong and lasting, a mellow taste, and a sweetness that returns."
+    ],
+    [
+     "In the cup",
+     "Golden and very clear."
+    ],
+    [
+     "The dry leaf",
+     "Tight and slender, dark brown."
+    ],
+    [
+     "The old tree",
+     "One old tree of this scent stands on Wudong at about 990 metres and is said to be about 120 years old."
+    ]
+   ],
+   "metres": 990,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu, and a Chinese guide to the ten scents, on Jiemian"
   },
   {
    "name": "Song Zhong",
    "native": "宋种",
    "meaning": "of the Song",
    "named": "story",
-   "story": "The story goes that a boy emperor fleeing the Mongols in 1278 came over the mountain thirsty, and a phoenix brought him tea. It is a legend, since the records put him at sea with his fleet. The oldest trees still carry the name of his dynasty.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "song-zhong"
+   "story": "The last emperor of the Song was a boy of about seven. The Mongols had taken his capital, and what was left of the court fled south with him by sea. On this mountain they say he came through, thirsty and hunted. A phoenix brought him tea. He hid in a cave on Wudong, and a spider closed the mouth of it with her web, so that the soldiers passed by.\n\nThe records put him with his fleet, not on the mountain. They also say how it ended. In March 1279 the fleet was lost, and his minister took the boy on his back and went into the sea. The mountain tells the other story, the one where he is given something to drink. Its oldest trees keep the name of his dynasty.",
+   "source": "Huang Bai Zi, Brief History of Phoenix Mountain, and accounts of the Prince’s Cave on Wudong",
+   "plant": "song-zhong",
+   "leaf": "One of the old tree's earlier names was Big Leaf Fragrance. Dried, it makes thick, stout strips, yellow brown and shiny like the skin of an eel.",
+   "facts": [
+    [
+     "Scent family",
+     "Gardenia for the most famous tree. Another Song tree is an orchid tea."
+    ],
+    [
+     "What people often notice",
+     "Gardenia with ripe stone fruit, honey, sometimes baked sweet potato, a rich, smooth liquor and a sweetness that lingers."
+    ],
+    [
+     "In the cup",
+     "Golden."
+    ],
+    [
+     "The dry leaf",
+     "Thick, straight and stout, yellow brown with a shine."
+    ],
+    [
+     "The old tree",
+     "The most famous one stood at Li Zai Ping on Wudong, about 1,150 metres up, and is said to have been about 600 years old."
+    ]
+   ],
+   "metres": 1150,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu"
   },
   {
    "name": "Yu Lan Xiang",
    "native": "玉兰香",
    "meaning": "magnolia",
    "named": "scent",
-   "story": "The flower is the white magnolia grown beside houses and temples in the south. It is a small family, and the bush named most often is Guan Mu Shi, after the place its old tree stood.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "yu-lan-xiang"
+   "story": "On summer mornings in Shanghai and Suzhou, old women sit by the road with a basket under a damp cloth. Inside are white magnolia buds threaded on a twist of wire. You hook them to a button and carry the scent with you. One seller keeps a block of ice in the bottom of her basket, because in the heat the flowers wilt within hours.\n\nIn the far south the trees line the streets, and you walk through the scent on your way home. The bush behind this tea most often is called Guan Mu Shi, after the place where its old tree stood.",
+   "source": "Chinese press accounts of the flower sellers, and Huang Bai Zi on the bush",
+   "plant": "yu-lan-xiang",
+   "leaf": "The flower meant is the white magnolia of the south. One bush of this family, Golden Magnolia, has a yellow green leaf. The finished leaf is long, tight and grey brown.",
+   "facts": [
+    [
+     "Scent family",
+     "Magnolia"
+    ],
+    [
+     "What people often notice",
+     "A clear, high magnolia scent and a sweet, mellow taste that lasts."
+    ],
+    [
+     "In the cup",
+     "Orange yellow and bright."
+    ],
+    [
+     "The dry leaf",
+     "Long and tight, grey brown with a shine."
+    ],
+    [
+     "The old tree",
+     "One old tree of this scent stands at Zi Mao, 650 metres up, and is said to be about 300 years old."
+    ]
+   ],
+   "metres": 650,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu, and a Chinese guide to the ten scents, on Jiemian"
   },
   {
    "name": "Jiang Hua Xiang",
    "native": "姜花香",
    "meaning": "ginger flower",
    "named": "scent",
-   "story": "Named for the flower of the white ginger lily, not the root in the kitchen.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "jiang-hua-xiang"
+   "story": "The white ginger lily grows wild from the Himalayas to southern China, and its flower looks like a butterfly that has just come to rest. It travelled far. In Cuba it became the national flower, and there is a reason.\n\nWhen Cubans were fighting Spain for their independence, women wore it as they always had. The flower head is so intricate that a slip of paper disappears inside it. They hid messages there and carried them for the cause. It is this flower, and not the root in the kitchen, that the tea is named for.",
+   "source": "Wikipedia, citing the Cuban foreign ministry, and Huang Bai Zi on the tea",
+   "plant": "jiang-hua-xiang",
+   "leaf": "The finished leaf is thin and straight, a pale yellow brown, and after brewing it is soft. What sets it apart is a light warmth in the taste, like a slice of ginger, which gave it an older name, Ginger Mother.",
+   "facts": [
+    [
+     "Scent family",
+     "White ginger lily"
+    ],
+    [
+     "What people often notice",
+     "Ginger lily, a light sweetness with a faint ginger heat, and a feeling that sits under the tongue."
+    ],
+    [
+     "In the cup",
+     "Pale to golden yellow, bright."
+    ],
+    [
+     "The dry leaf",
+     "Straight and quite slender, pale yellow brown."
+    ],
+    [
+     "The old tree",
+     "One old tree stands at 900 metres and is said to be more than 200 years old."
+    ]
+   ],
+   "metres": 900,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu, and a Chinese guide to the ten scents, on Jiemian"
   },
   {
    "name": "Tong Tian Xiang",
    "native": "通天香",
    "meaning": "the scent that reaches the sky",
    "named": "story",
-   "story": "Some accounts also call it Jiang Mu Xiang, ginger root, for a light warmth in the cup, and others keep the two apart. The grander name is said to come from the scent that rises while the tea is being made, strong enough to reach the sky.",
-   "source": "several Chinese accounts",
-   "plant": "tong-tian-xiang"
+   "story": "Long before there was incense in China, people who wanted to speak to heaven lit a fire. They burned wood and sweet smelling plants on an altar, and the smoke went up where they could not. Later the great fires became a stick of incense in a bowl, but the idea stayed the same. The smoke rises, and the scent carries what you meant to say.\n\nSo a scent that reaches the sky is a large thing to call a tea. It is said to have come from the workshop, where the scent rose so strongly while the leaf was being made that people said it reached the sky. Some also call the tea Jiang Mu Xiang, ginger root, for its light warmth, and others keep the two apart.",
+   "source": "studies of incense in Chinese folk religion, and several Chinese accounts of the tea",
+   "plant": "tong-tian-xiang",
+   "leaf": "The leaf dries straight and shiny, the brown of an eel's skin. The name is about what happens when water touches it. The scent rises and fills the whole room.",
+   "facts": [
+    [
+     "Scent family",
+     "White ginger lily"
+    ],
+    [
+     "What people often notice",
+     "A high, sharp ginger lily scent and a sweet, mellow taste."
+    ],
+    [
+     "In the cup",
+     "Golden and bright."
+    ],
+    [
+     "The dry leaf",
+     "Tight and straight, eel brown with a shine."
+    ],
+    [
+     "The old tree",
+     "One old tree stands at 1,000 metres and is said to be more than 300 years old."
+    ]
+   ],
+   "metres": 1000,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu"
   },
   {
    "name": "Ye Lai Xiang",
    "native": "夜来香",
    "meaning": "the scent that comes at night",
    "named": "scent",
-   "story": "Two stories are told. One is that it smells of a flower that opens after dark. The other is that the leaf is shaken through the night, and its scent grows stronger with every hour until it goes to the fire.",
-   "source": "several Chinese accounts",
-   "plant": "ye-lai-xiang"
+   "story": "In wartime Shanghai a singer called Li Xianglan recorded a slow song about a flower that opens after dark, Ye Lai Xiang. It became a classic, and people took her for Chinese. When the war ended she was arrested as a traitor and faced death. Then her family papers were smuggled to her, hidden, she said, in the head of a doll. They proved that she was Japanese, born Yoshiko Yamaguchi. A foreigner could not betray China. The judges let her go.\n\nThe tea shares the name of the flower, and of the song. Growers gave it the name because the finished tea smells like that flower. It is said that Chinese families who had gone to live overseas ordered its whole crop every year, so the scent that comes at night went straight to people far from home.",
+   "source": "the life of Yoshiko Yamaguchi, and several Chinese accounts of the tea",
+   "plant": "ye-lai-xiang",
+   "leaf": "The finished leaf is long and tight, a light brown. The flower it recalls opens its scent after dark. It is a small family, and the bush named most often for it is Po Tou.",
+   "facts": [
+    [
+     "Scent family",
+     "Night flower"
+    ],
+    [
+     "What people often notice",
+     "A strong scent of night flowers and a sweet, mellow taste."
+    ],
+    [
+     "In the cup",
+     "Golden and bright."
+    ],
+    [
+     "The dry leaf",
+     "Long and tight, light brown with a shine."
+    ],
+    [
+     "The old tree",
+     "One old tree stands on Wudong at 1,100 metres and is said to be more than 300 years old."
+    ]
+   ],
+   "metres": 1100,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu"
   },
   {
    "name": "Rou Gui Xiang",
    "native": "肉桂香",
    "meaning": "cinnamon",
    "named": "scent",
-   "story": "Named for the warmth of cassia bark. It is not the Rou Gui of the Wuyi cliffs, which is another plant from another province.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "rou-gui-xiang"
+   "story": "Among the oldest tales of Chinese immortals is one about a man of the far south who lived on cinnamon. They called him Gui Fu, Father Cinnamon. He rolled the bark into pills and mixed it with mallow and the brains of turtles. His skin was dark, and at times it turned white, or yellow, or red. The people of the South Sea saw this and honoured him.\n\nThis tea is named for the warmth of that bark. It is not the Rou Gui of the Wuyi cliffs, which is another plant from another province.",
+   "source": "Lives of the Immortals, an early Chinese collection, and Huang Bai Zi on the tea",
+   "plant": "rou-gui-xiang",
+   "leaf": "The leaf dries thin, long and reddish brown. It is a different plant from the Rou Gui of the Wuyi cliffs.",
+   "facts": [
+    [
+     "Scent family",
+     "Cinnamon"
+    ],
+    [
+     "What people often notice",
+     "Clear cinnamon bark, as in Chinese medicine, over a sweet, mellow taste."
+    ],
+    [
+     "In the cup",
+     "Golden and bright."
+    ],
+    [
+     "The dry leaf",
+     "Thin, long and straight, reddish brown."
+    ],
+    [
+     "The old tree",
+     "The first tree grew at Feng Xi and has died. Cuttings were taken before it was gone."
+    ]
+   ],
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu"
   },
   {
    "name": "Mo Li Xiang",
    "native": "茉莉香",
    "meaning": "jasmine",
    "named": "scent",
-   "story": "Jasmine tea takes its scent from fresh flowers laid in the leaf. This tea never meets a flower, and its leaf recalls jasmine by itself.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "mo-li-xiang-dancong"
+   "story": "Jasmine is a foreigner in China. It came by sea from the west, and it has been there so long that one of the country's best loved folk songs is about it. A girl sees a jasmine in flower and wants to pick it and wear it. Then she thinks of the gardener who would scold her, and of the plant that might not bud again next year. She sings about it instead.\n\nAn English diplomat wrote the tune down in 1793, and Puccini gave it to his Chinese princess in Turandot. Jasmine tea takes its scent from fresh flowers laid in the leaf. In this tea no flower is ever used.",
+   "source": "the history of the song Mo Li Hua, and Huang Bai Zi on the tea",
+   "plant": "mo-li-xiang-dancong",
+   "leaf": "Jasmine tea is made by laying leaves with fresh flowers. This leaf never meets one. It dries long, tightly curled and dark, and smells of jasmine on its own.",
+   "facts": [
+    [
+     "Scent family",
+     "Jasmine"
+    ],
+    [
+     "What people often notice",
+     "A strong, clear jasmine scent and a sweet, mellow taste."
+    ],
+    [
+     "In the cup",
+     "Golden and bright."
+    ],
+    [
+     "The dry leaf",
+     "Long and tightly curled, dark brown with a shine."
+    ],
+    [
+     "The old tree",
+     "One old tree stands at Feng Xi, 810 metres up, and is said to be about 160 years old."
+    ]
+   ],
+   "metres": 810,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu"
   }
  ],
  "rarer": [
@@ -160,124 +578,433 @@
    "native": "老仙翁",
    "meaning": "the old immortal",
    "named": "tree",
-   "story": "The name honours the great age of the mother tree, and some say people saw an old man in its shape. Accounts differ on whether that tree still stands. The tea on sale comes from its descendants.",
-   "source": "several Chinese accounts",
-   "plant": "lao-xian-weng"
+   "story": "In China the old immortal is the god of long life. He is the one in the New Year pictures, with a white beard, a great bare forehead, a peach in his hand and a deer at his side. He is also a star, the second brightest in the night sky. From Beijing it never clears the horizon. From Phoenix Mountain it shines low in the south on winter nights.\n\nA boy was told he would die at nineteen. A fortune teller sent him to a mulberry tree where two old men were playing Go, with wine and dried venison, and told him to pour and say nothing. The two drank without looking up from the board. When the game was over they saw him, and the one on the north side was angry. The one on the south side said, we have drunk his wine. He asked for the book of lives, found the boy's nineteen, turned the figures around, and it read ninety. The north writes our deaths, the story says, and the south writes our births. Many tell it now as a story of the old immortal.\n\nThe growers gave his name to a tree that was very old and strange to look at. They felt a spirit in it, and thought its tea could sit beside the Eight Immortals. Nobody wrote down which immortal they had in mind. This is the one the name brings to mind.",
+   "source": "In Search of the Supernatural, a book of wonders from the fourth century, and several Chinese accounts of the tea",
+   "plant": "lao-xian-weng",
+   "leaf": "A long oval leaf, about 8.5 centimetres by 3.5, thick, stiff enough to snap, with a wavy edge and about 24 pairs of fine teeth. It wakes late. The buds open in early April and are picked in early May.",
+   "facts": [
+    [
+     "Scent family",
+     "Gardenia"
+    ],
+    [
+     "What people often notice",
+     "A high scent that lasts, a smooth, sweet, lively taste, and a very strong returning sweetness."
+    ],
+    [
+     "In the cup",
+     "Golden and bright."
+    ],
+    [
+     "The dry leaf",
+     "Thin and tight, almost black, with a shine."
+    ],
+    [
+     "The old tree",
+     "It stood at Li Zai Ping, 1,100 metres up, over 2.7 metres tall and said to be more than 400 years old. In the spring of 1997 it gave 750 grams of tea. By one account it died in 2006, after rock was broken around its roots."
+    ]
+   ],
+   "metres": 1100,
+   "factsFrom": "a Chinese portrait of the tree, on NetEase, and a Chinese guide to Dancong, on Sina"
   },
   {
    "name": "Dong Fang Hong",
    "native": "东方红",
    "meaning": "the East is Red",
    "named": "story",
-   "story": "An old Song tree, renamed after a song in praise of Mao. By the mountain's account it was damaged with an axe in the 1980s, nursed behind a fence for some thirty years, and died in 2016. Younger bushes carry it on.",
-   "source": "several Chinese accounts",
-   "plant": "dong-fang-hong"
+   "story": "It began as a love song. A peasant girl on the dry yellow hills of the north misses her man after three days apart. In the 1940s a farmer put new words to the tune, the east is red, the sun is rising, and the sun was Mao. By the 1960s it was played from loudspeakers at dawn and dusk. In 1970 China's first satellite sent it down from space.\n\nThe tree changed names as often as the tune changed words. Round tree leaf, treasure on the rock, gardenia, High Yield, and around 1969 The East is Red. In 1980 it went into one villager's care and was Song tea again. In 1987 it was badly cut, and it gave far less leaf after that. It died in 2016. Its body stands in a museum in the town of Fenghuang now, with a room of its own, kept there so that growers remember to look after the ones still living. Younger bushes carry it on.",
+   "source": "the history of the song, several Chinese accounts of the tree, and The Paper on the museum",
+   "plant": "dong-fang-hong",
+   "leaf": "This is the same leaf as Song Zhong, because it was the same tree under another name. A younger tree, grown from its seed, is called The East Is Red Number Two, and some say its tea is better than the mother's.",
+   "facts": [
+    [
+     "Scent family",
+     "Gardenia"
+    ],
+    [
+     "What people often notice",
+     "For Number Two, natural gardenia, a full, fresh taste, and the depth of an old tree."
+    ],
+    [
+     "The old tree",
+     "It stood at Li Zai Ping on Wudong, about 1,150 metres up, and is said to have been about 600 years old."
+    ]
+   ],
+   "metres": 1150,
+   "factsFrom": "a Chinese guide to Dancong, on Sina"
   },
   {
    "name": "Zong Suo Xie",
    "native": "棕蓑挟",
    "meaning": "carried under a rain cape",
    "named": "story",
-   "story": "The story is of a young woman picking tea when the sky opened. She wrapped the leaf in her palm fibre rain cape and hurried home with it. The tea came out so well that the tree was named for that day.",
-   "source": "several Chinese accounts",
-   "plant": "zong-suo-xie"
+   "story": "It was picking time on Wudong, about a hundred and fifty years ago, the story goes, and the third daughter of a family in Yin village was out on the hill when the sky opened. She had a cape of palm fibre against the rain. She took it off, wrapped it around the basket of leaf, and carried it home. The tea she made was so good that people named it, and the tree, for the cape under her arm.\n\nThe same tea was given grander names later, the Chairman's Tea, and Proud Son of Heaven, which is what Mao called Genghis Khan in a poem. The cape is the name that stayed. The girl's own is not told.",
+   "source": "a Chinese account of the third daughter, kept on Sina, and Mao Zedong, Snow",
+   "plant": "zong-suo-xie",
+   "leaf": "The finished leaf is neat, even and tight. One tea drinker's family drank nearly all of it first, and said it was much like Song Zhong.",
+   "facts": [
+    [
+     "Scent family",
+     "Gardenia in most lists"
+    ],
+    [
+     "What people often notice",
+     "Natural gardenia."
+    ],
+    [
+     "The dry leaf",
+     "Tight and even."
+    ]
+   ],
+   "factsFrom": "a Chinese guide to the ten scents, on Jiemian, and a tea drinker's notes, on Sina"
   },
   {
    "name": "Jilong Kan",
    "native": "鸡笼刊",
    "meaning": "chicken coop",
    "named": "tree",
-   "story": "The old tree is said to spread low and round, like the basket coop in a farmyard.",
-   "source": "several Chinese accounts",
-   "plant": "jilong-kan"
+   "story": "Farmyards on the mountain keep a round coop of woven bamboo, wide at the bottom and closed over at the top. It is set down over the hens to keep them in. The old tree near Zhong Ping village grew in just that shape for a time, as if it were keeping something in. The word at the end of the name is the local one for shutting them in.\n\nIt is said to be more than three hundred years old. The mountain is full of names like this one, given by people who worked with animals. There is a tree called Cockroach Wing, for its small thin leaves, one called Leech, for the shape of its finished tea, and one called Black Ants, because ants kept building their nests in it.",
+   "source": "several Chinese accounts of the oddly named trees",
+   "plant": "jilong-kan",
+   "leaf": "The leaf dries thick, tightly curled and almost black. It is the tree that is unusual here, and the name comes from its shape and not its leaf.",
+   "facts": [
+    [
+     "Scent family",
+     "Orchid"
+    ],
+    [
+     "What people often notice",
+     "A clear, long orchid scent, a sweet, mellow taste, and plenty of mountain rhyme."
+    ],
+    [
+     "In the cup",
+     "Golden and bright."
+    ],
+    [
+     "The dry leaf",
+     "Sturdy and tightly curled, black brown with a shine."
+    ],
+    [
+     "The old tree",
+     "It stands near Zhong Ping village, 831 metres up, and is said to be more than 300 years old."
+    ]
+   ],
+   "metres": 831,
+   "factsFrom": "Chen Shaoping for the China Tea Science Society, on The Paper"
   },
   {
    "name": "Lei Kou Chai",
    "native": "雷扣柴",
    "meaning": "wood struck by lightning",
    "named": "story",
-   "story": "Lightning struck the mother tree, the story goes, and it slowly died. Growers had taken cuttings in time, and those bushes are the tea we have now.",
-   "source": "several Chinese accounts",
-   "plant": "lei-kou-chai"
+   "story": "In China, wood that lightning has struck is not firewood. The thunder god is said to strike at evil hiding in the tree, and what is left of it frightens ghosts. Daoist priests make their ritual tools from it. Some say it only counts if the tree lives on after the blow.\n\nThe mother tree of this tea was struck, the story goes, and died slowly over the years. Before she was gone, growers cut twigs from her and rooted them. One of those children stands in a garden below the big firs at Li Zai Ping. So in a way she did live on, and by that story every bush of Lei Kou Chai comes from the tree that the thunder found.",
+   "source": "Chinese folk belief about lightning wood, and several Chinese accounts of the tea",
+   "plant": "lei-kou-chai",
+   "leaf": "The finished leaf is even, straight and dark. Its scent is so strong that the tea has a second name, Thunderbolt Fragrance.",
+   "facts": [
+    [
+     "Scent family",
+     "Orchid in most lists, ginger lily in others"
+    ],
+    [
+     "What people often notice",
+     "A strong orchid scent and a soft, clean, full taste."
+    ],
+    [
+     "In the cup",
+     "Orange yellow and bright."
+    ],
+    [
+     "The dry leaf",
+     "Even and straight, dark brown with a shine."
+    ],
+    [
+     "The bush",
+     "The mother tree is gone. One grown from her cuttings stands at Li Zai Ping, 1,050 metres up, and is over 50 years old."
+    ]
+   ],
+   "metres": 1050,
+   "factsFrom": "Chen Shaoping for the China Tea Science Society, on The Paper, and the Atlas of Chinese Phoenix Dancong, as quoted on NetEase"
   },
   {
    "name": "Xiong Di Zai",
    "native": "兄弟仔",
    "meaning": "the brothers",
    "named": "story",
-   "story": "Two trees grew close together at Li Zai Ping, with leaves so alike that they were picked and made as one tea. People came to call the pair the brothers. One of them has since died.",
-   "source": "several Chinese accounts",
-   "plant": "xiong-di-zai"
+   "story": "Three brothers named Tian were dividing what their father left. They split everything else evenly, and then came to the redbud tree in front of the hall. They agreed to cut it in three the next day. Then they found it dead, and dry. The eldest, Tian Zhen, was shaken. It heard it was to be divided, he said, and it could not bear it. We are less than this tree. They gave up cutting it, and at once the redbud came into leaf again. The brothers put everything back together.\n\nOn this mountain two tea trees grew close together at Li Zai Ping, so alike that they were picked and made as one. People called them the brothers. One has since died.",
+   "source": "Wu Jun, a sixth century book of tales, and several Chinese accounts of the tea",
+   "plant": "xiong-di-zai",
+   "leaf": "Two trees had leaves so alike that growers picked both and made them as one tea.",
+   "facts": [
+    [
+     "Scent family",
+     "Orchid in most lists, gardenia in others"
+    ],
+    [
+     "What people often notice",
+     "A quiet, elegant orchid scent and a sweet, mellow taste."
+    ],
+    [
+     "In the cup",
+     "Orange yellow."
+    ],
+    [
+     "The dry leaf",
+     "Tight and fairly straight, yellow brown with a shine."
+    ],
+    [
+     "The old tree",
+     "The one still living stands at Li Zai Ping, 1,050 metres up, and is said to be more than 200 years old."
+    ]
+   ],
+   "metres": 1050,
+   "factsFrom": "Chen Shaoping for the China Tea Science Society, on The Paper"
   },
   {
    "name": "Hai Di Lao Zhen",
    "native": "海底捞针",
    "meaning": "a needle from the sea",
    "named": "story",
-   "story": "Drop a very little of this leaf into another tea, the story goes, and its scent can still be picked out, like a needle fished from the bottom of the sea.",
-   "source": "several Chinese accounts",
-   "plant": "hai-di-lao-zhen"
+   "story": "Looking for a needle at the bottom of the sea is what people in China say when a thing cannot be done. The Monkey King did it. He went down to the Dragon King of the Eastern Sea and asked for a weapon, and nothing was heavy enough for him. At last they showed him an iron pillar, once used to measure the depth of the great flood. He told it to be smaller, and it was. He made it as small as a needle and kept it inside his ear.\n\nThe tea is named for how little of it you need. A few leaves in all that water, and its scent still finds you. It was nearly lost like the needle, too. In 1981 growers rooted cuttings from the old tree, and only three lived. In 1989 the old tree died. The bush also has a plainer name, Water Way, because it grew beside a ditch.",
+   "source": "Journey to the West, and two Chinese accounts of the tree",
+   "plant": "hai-di-lao-zhen",
+   "leaf": "It has a big leaf, and the finished strips are large, straight and grey brown. A few of them dropped into a pot of plain oolong are enough to change its scent.",
+   "facts": [
+    [
+     "Scent family",
+     "Gardenia"
+    ],
+    [
+     "What people often notice",
+     "A clear, fine, piercing gardenia scent, a strong returning sweetness, and a feeling that stays in the throat."
+    ],
+    [
+     "In the cup",
+     "Bright yellow and clear."
+    ],
+    [
+     "The dry leaf",
+     "Long, straight and tight, grey brown."
+    ],
+    [
+     "The old tree",
+     "The old tree gave up to 7 kilograms of tea in a spring before it died in 1989. A tree from one of the three cuttings stands above Shen Ya village, 750 metres up."
+    ]
+   ],
+   "metres": 750,
+   "factsFrom": "the Atlas of Chinese Phoenix Dancong, as quoted on NetEase, and a Chinese list of the ten scents and their trees, on Sohu"
   },
   {
    "name": "Tuo Fu Hou",
    "native": "托富后",
    "meaning": "behind the hollow",
    "named": "place",
-   "story": "The mother tree stood behind a hollow in the ground near Dan Hu village. As people grew fond of the tea, the word for hollow was swapped for one that sounds alike and means wealth.",
+   "story": "At New Year many families hang the character for good fortune upside down on the door. It is a pun. The word for upside down sounds like the word for arrived, so a visitor who points out the mistake has just said, your fortune has arrived.\n\nThis tea is the same kind of joke. Its mother tree stood behind a hollow in the ground near Dan Hu village, and it was called just that, behind the hollow. As people grew fond of the tea, somebody swapped the word for one that sounds alike and means wealth. The tree never moved, and its address became a blessing.",
    "source": "several Chinese accounts",
-   "plant": "tuo-fu-hou"
+   "plant": "tuo-fu-hou",
+   "leaf": "A scholar of the mountain describes the face of the leaf as bumpy, like the skin of a frog, and holds that this and Ha Gu Lao, the toad, are one bush.",
+   "facts": [
+    [
+     "Scent family",
+     "Gardenia"
+    ],
+    [
+     "What people often notice",
+     "A clear, high gardenia scent and a sweet, mellow taste."
+    ],
+    [
+     "In the cup",
+     "Orange yellow and bright."
+    ],
+    [
+     "The dry leaf",
+     "Tight and even, yellow brown like the skin of an eel."
+    ],
+    [
+     "The old tree",
+     "The mother tree grew behind a hollow near Dan Hu village, more than 700 metres up, and is put at more than 150 years old."
+    ]
+   ],
+   "metres": 700,
+   "factsFrom": "Chinese accounts of the tea, on Jiemian and Sina"
   },
   {
    "name": "Ha Gu Lao",
    "native": "蛤古捞",
    "meaning": "the toad",
    "named": "leaf",
-   "story": "A homely name in the spirit of duck shit. Some say the leaf is blistered like a toad's back, others that the old tree sat like one.",
-   "source": "several Chinese accounts",
-   "plant": "ha-gu-lao"
+   "story": "The old books say that a toad lives in the moon. Some say it is Chang'e. Her husband had been given a medicine against death, and she swallowed it and floated up to the moon. We remember her as a lonely beauty. An astronomer of the second century wrote it down differently. When she arrived, she turned into a toad.\n\nThe toad in this name is a homelier one, a plain farmer's name like duck shit. Most say the leaf is blistered like a toad's back, others that the old tree sat like one. A scholar of the mountain holds that this and Tuo Fu Hou are one bush. If he is right, the same tree is called a toad by one farmer and good fortune by another.",
+   "source": "Zhang Heng, a Han dynasty astronomer, and Huang Bai Zi, Chinese Phoenix Tea, as quoted by a Chinese writer",
+   "plant": "ha-gu-lao",
+   "leaf": "The leaf is bumpy all over, raised and dented like the skin of a frog or a toad. Dried, it is dark brown with specks the red of cinnabar.",
+   "facts": [
+    [
+     "Scent family",
+     "Lists do not agree"
+    ],
+    [
+     "What people often notice",
+     "A clear, high scent with fragrant rice in it, a full taste and a strong returning sweetness."
+    ],
+    [
+     "The dry leaf",
+     "Tightly curled, dark brown with red specks."
+    ],
+    [
+     "The old tree",
+     "The old tree grew at the Zi Mao tea farm in Feng Xi and has died. Younger bushes carry it on."
+    ]
+   ],
+   "factsFrom": "the Atlas of Chinese Phoenix Dancong, as quoted on NetEase"
   },
   {
    "name": "Po Tou",
    "native": "陂头",
    "meaning": "a place name",
    "named": "place",
-   "story": "Named, as many bushes are, for a place, though accounts differ on where that is. It is the one most often made into Ye Lai Xiang.",
+   "story": "This one keeps its secret. The name means the head of the dyke, the place where water is held back to feed the fields. People cannot agree on where this one was. What is known is what became of the bush. It is the bush most often made into Ye Lai Xiang, the scent that comes at night.",
    "source": "several Chinese accounts",
-   "plant": "po-tou"
+   "plant": "po-tou",
+   "facts": [
+    [
+     "Scent family",
+     "Night flower"
+    ]
+   ]
   },
   {
    "name": "Xiang Fan Shu",
    "native": "香番薯",
    "meaning": "fragrant sweet potato",
    "named": "scent",
-   "story": "An old tree at Shi Tou Jiao, high on Wudong, whose tea smelled of baked sweet potato, so that is what growers called it. It was later given a more formal name, Song Zhong Mi Lan Xiang.",
-   "source": "several Chinese accounts"
+   "story": "Sweet potato is a stranger in China too. In 1593 a merchant from Fujian, Chen Zhenlong, saw it growing in the Philippines, on poor ground where nothing else would. The Spanish did not let it leave. The story says he twisted a vine into a ship's rope, smeared it with mud, and sailed home past the inspectors. The first crop did so well that the governor had it planted across Fujian against hunger. Some historians doubt parts of the tale.\n\nAt Shi Tou Jiao, high on Wudong, there was an old tree whose tea smelled of baked sweet potato. It was later given a more formal name, Song Zhong Mi Lan Xiang.",
+   "source": "Chinese accounts of Chen Zhenlong, and several accounts of the tree",
+   "leaf": "The old name of honey orchid tea. The finished leaf is tight and grey brown, and when hot water meets it, a smell of sweet potato rises.",
+   "facts": [
+    [
+     "Scent family",
+     "Honey orchid"
+    ],
+    [
+     "What people often notice",
+     "Sweet potato and thick honey, a full, mellow taste, and a strong returning sweetness."
+    ],
+    [
+     "In the cup",
+     "Orange yellow and bright."
+    ],
+    [
+     "The dry leaf",
+     "Tight, grey brown with a shine."
+    ],
+    [
+     "The old tree",
+     "It stands on Wudong at 1,150 metres and is said to be more than 600 years old."
+    ]
+   ],
+   "metres": 1150,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu"
   },
   {
    "name": "Niang Zai San",
    "native": "娘仔伞",
    "meaning": "a young woman's parasol",
    "named": "tree",
-   "story": "The tree opens at the top like an umbrella. Some say a young woman is holding it, others that it is the parasol carried for a bride.",
-   "source": "several Chinese accounts"
+   "story": "Lu Ban the carpenter built pavilions so that people could shelter from the rain. His wife said to him, your houses are fine, but they cannot come along. She split bamboo into thin ribs, covered them with skin, and made a small pavilion that opened and closed in the hand. That, they say, was the first umbrella.\n\nIn Chaozhou a bride leaves home under a red one, so that on that day she does not walk under the open sky. The old tree opens at the top like an umbrella. Some see a young woman holding it, and others see the bride.",
+   "source": "Chinese folk tale, an account of Chaozhou weddings, and several accounts of the tea",
+   "leaf": "The tree is short and wide, like a big umbrella left open. Its finished leaf is straight with a slight curl, grey brown.",
+   "facts": [
+    [
+     "Scent family",
+     "Magnolia"
+    ],
+    [
+     "What people often notice",
+     "Something like magnolia, over a sweet, mellow taste."
+    ],
+    [
+     "In the cup",
+     "Golden and bright."
+    ],
+    [
+     "The dry leaf",
+     "Slightly curled, grey brown."
+    ],
+    [
+     "The old tree",
+     "It stands halfway up the hill behind Guan Tou She village, about 1,130 metres up, and is said to be nearly 100 years old."
+    ]
+   ],
+   "metres": 1130,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu, and the Atlas of Chinese Phoenix Dancong, as quoted on NetEase"
   },
   {
    "name": "Zhu Ye",
    "native": "竹叶",
    "meaning": "bamboo leaf",
    "named": "leaf",
-   "story": "Named for its long, narrow leaf. Its tea is most often an orchid one.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "zhu-ye-dancong"
+   "story": "The poet Su Dongpo loved meat so much that a dish of pork is named after him. Yet when he visited a monk whose hut stood among bamboo, he wrote that he could do without meat but could not live in a place without bamboo. Without meat a person grows thin. Without bamboo, he said, a person grows vulgar, and there is no medicine for that.\n\nThe name of the tea is as plain as the monk's hut, but growers have a second one for it. They call it the Orchid King.",
+   "source": "Su Dongpo, a poem of 1073, and two Chinese accounts of the tea",
+   "plant": "zhu-ye-dancong",
+   "leaf": "A long, narrow leaf, like bamboo. Dried, it is straight, like an iron nail.",
+   "facts": [
+    [
+     "Scent family",
+     "Orchid"
+    ],
+    [
+     "What people often notice",
+     "A high orchid scent that lasts, the depth of an old tree, and a strong returning sweetness."
+    ],
+    [
+     "In the cup",
+     "Orange yellow and bright."
+    ],
+    [
+     "The dry leaf",
+     "Tight and straight, pale brown to dark brown."
+    ],
+    [
+     "The old tree",
+     "It stands on Wudong at 1,130 metres and is said to be more than 300 years old."
+    ]
+   ],
+   "metres": 1130,
+   "factsFrom": "Chen Shaoping for the China Tea Science Society, on The Paper, and a Chinese guide to the ten scents, on Jiemian"
   },
   {
    "name": "Shan Qie Ye",
    "native": "山茄叶",
    "meaning": "wild eggplant leaf",
    "named": "leaf",
-   "story": "Growers thought its leaf looked like that of a wild eggplant. The name fixes the leaf and leaves the scent open: some lists put it with cinnamon, others with ginger flower.",
-   "source": "Huang Bai Zi, The Trees of Phoenix Mountain",
-   "plant": "shan-qie-ye"
+   "story": "Eggplant is thought to have come to China from India. Emperor Yang of the Sui is said to have been so fond of it that he gave it a title, the purple melon of Kunlun.\n\nThe one in this name is its poor cousin, a wild eggplant. Growers thought the leaf of the tea bush looked like it.",
+   "source": "Chinese accounts of the eggplant, a legend, and Chinese lists of the old trees",
+   "plant": "shan-qie-ye",
+   "leaf": "The leaf has the shape of a wild eggplant's leaf. That is all the name tells you.",
+   "facts": [
+    [
+     "Scent family",
+     "Cinnamon in some lists, ginger lily in others"
+    ],
+    [
+     "What people often notice",
+     "Clear cinnamon bark over a sweet, mellow taste."
+    ],
+    [
+     "In the cup",
+     "Golden."
+    ],
+    [
+     "The dry leaf",
+     "Tight, dark brown with a shine."
+    ],
+    [
+     "The old tree",
+     "It stands at 960 metres and is said to be about 160 years old."
+    ]
+   ],
+   "metres": 960,
+   "factsFrom": "a Chinese list of the ten scents and their trees, on Sohu"
   }
  ]
 }
