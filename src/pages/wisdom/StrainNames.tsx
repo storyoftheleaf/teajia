@@ -1,7 +1,7 @@
 /**
  * The plants a tea type is picked from, near the top of its page: the ones a person is likely to meet,
  * widest made first, each name opening its story in place; then the rarer ones and every name on
- * record, folded under them. Each opens with the leaf, shown whole, then the story; a much bigger story
+ * record, folded under them. Each opens with the leaf, shown whole, then what is known of its taste and its old tree, then the story; a much bigger story
  * opens on its beginning, with Read more for the rest. The lists live in data/tea-wisdom-source/
  * (*-stories.json, and dancong-names.json); a type without one shows nothing. A bush with its own
  * page links to it.
@@ -10,12 +10,12 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { CELL_CLASS, FACT, MEASURE, NAME_CLASS, QUIET_LINK, RULE_FULL, SPACE } from './frame';
-import { SectionHead } from './wisdomShared';
+import { Fact, SectionHead } from './wisdomShared';
 
 interface StrainName { name: string; native?: string; meaning?: string; plant?: string }
 interface StrainGroup { id: string; label: string; native: string; meaning?: string; names: StrainName[] }
-/** `leaf` is what is unique about the plant itself. */
-interface StrainStory extends StrainName { leaf?: string; story: string; source: string }
+/** `leaf` is what is unique about the plant itself; `facts` are [label, words] pairs, such as what people taste; `factsFrom` is where both come from. */
+interface StrainStory extends StrainName { leaf?: string; facts?: string[][]; factsFrom?: string; story: string; source: string }
 /** `word` is what the plants are called on the page: trees, bushes. `heading` replaces "The bushes you will meet". */
 interface StrainLists { word: string; heading?: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[] }
 
@@ -60,8 +60,13 @@ const StoryText: React.FC<{ entry: StrainStory }> = ({ entry }) => {
   return (
     <div className={`${MEASURE} pb-5`}>
       {entry.leaf && <p className={`${FACT} m-0 mb-3`}>{entry.leaf}</p>}
+      {entry.facts && (
+        <dl className="m-0 mb-4">
+          {entry.facts.map(([label, words]) => <Fact key={label} label={label}>{words}</Fact>)}
+        </dl>
+      )}
       {shown.map(paragraph => <p key={paragraph} className={`${FACT} m-0 [&+p]:mt-3`}>{paragraph}</p>)}
-      {(!isLong || whole) && <span className={`${CELL_CLASS} text-tea-text-sec block mt-2`}>From {entry.source}</span>}
+      {(!isLong || whole) && <span className={`${CELL_CLASS} text-tea-text-sec block mt-2`}>From {entry.source}{entry.factsFrom && `. The leaf and the tree: ${entry.factsFrom}`}</span>}
       <div className="flex flex-wrap items-center gap-x-6">
         {isLong && (
           <button type="button" aria-expanded={whole} aria-label={`${whole ? 'Read less' : 'Read more'} about ${entry.name}`}

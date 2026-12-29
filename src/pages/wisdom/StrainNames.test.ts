@@ -36,6 +36,16 @@ describe('the names of the Dancong bushes', () => {
     }
   });
 
+  it('gives each Dancong fact a label and words', () => {
+    const told: Array<Name & { facts?: string[][] }> = [...stories.common, ...stories.rarer];
+    for (const entry of told) {
+      for (const fact of entry.facts ?? []) {
+        expect(fact.length, entry.name).toBe(2);
+        expect(fact.every(part => part.trim().length > 0 && !part.includes('\u2014')), entry.name).toBe(true);
+      }
+    }
+  });
+
   it('opens each rock tea, white tea and oolong bush with its leaf, then its story', () => {
     interface Told extends Name { leaf?: string; story: string; source: string }
     const told: Told[] = [yancha, baicha, minnan, taiwan].flatMap(list => [...list.common, ...list.rarer] as Told[]);
