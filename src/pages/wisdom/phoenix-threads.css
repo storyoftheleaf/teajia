@@ -17,7 +17,7 @@
 .phoenix-threads-words:hover > :first-child { color: var(--tea-gold-lt); }
 .phoenix-threads-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-12); }
 .phoenix-threads-picker { display: flex; flex-wrap: wrap; column-gap: var(--space-6); margin-top: var(--space-4); border-top: 1px solid var(--tea-border); padding-top: var(--space-2); }
-@media (max-width: 819px) {
+@media (max-width: 819px), (max-height: 31em) {
   .phoenix-threads-peak[data-edge] { transform: translate(-34%, -190%); }
   .phoenix-threads-land { block-size: var(--wisdom-threads-land-phone); }
   .phoenix-threads-list { display: grid; }

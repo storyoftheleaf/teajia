@@ -1,7 +1,7 @@
 /**
  * What ties the Dancong trees together, drawn on Phoenix Mountain: every tree with a known height stands
  * at it, and one thread at a time runs from tree to tree with each one's part in it written beside it.
- * Trees whose height is not recorded are listed below the mountain. Any tree goes to its own page.
+ * Trees with no recorded height, or on another mountain, are listed below. Any tree goes to its own page.
  */
 import React, { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CELL_CLASS, FACT, NAME_CLASS, QUIET_LINK, SPACE } from './frame';
