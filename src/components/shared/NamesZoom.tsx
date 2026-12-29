@@ -120,7 +120,7 @@ const NamesZoom: React.FC<NamesZoomProps> = ({ items, page, kin, label, onMissin
             </div>
             <button type="button" data-zoom-head className="names-zoom-head" aria-label={[item.name, item.meaning].filter(Boolean).join(', ')}>
               <span>{item.name}</span>
-              {item.native && <span className="zh" lang="zh">{item.native}</span>}
+              {item.native && <span className="zh" lang="zh" data-long={item.name.length + item.native.length * 2 > 20 ? '' : undefined}>{item.native}</span>}
               {item.meaning && <span className="said">{item.meaning}</span>}
             </button>
             <span className="names-zoom-hint" aria-hidden="true">Click to go in, scroll to come back out</span>
