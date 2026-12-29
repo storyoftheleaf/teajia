@@ -48,7 +48,7 @@
       "name": "Mei Zhan",
       "native": "梅占",
       "meaning": "the plum comes first",
-      "teaser": "Asked for a name he did not know, he looked up and read one off the door.",
+      "teaser": "They say a man was asked for a name he did not know, and read one off the door.",
       "named": "story",
       "leaf": "It stands up like a small tree, with a clear trunk and long bare stretches of stem between one leaf and the next. In Anxi some call it tall-legged oolong. The leaf is large, long and dark green, smooth and folded along the middle, with shallow teeth.",
       "story": "People in Lutian had a tall tea tree and no name for it. Around 1821 a man named Wang came over from Xiping to honour his ancestors, and they decided to test him. What is this tree called? He had no idea. He looked up, and over the door was a line of poetry: the plum takes first place among the hundred flowers. Mei zhan, he said, the plum comes first. It has been called that ever since.\n\nThe village of Sanyang, in Lutian, tells it more kindly. Around 1810 a farmer, Yang Yitang, was working his field when an old man came by carrying tea seedlings and asked for something to eat. Yang fed him well. The old man gave him three of the plants. They grew beside the house, and the tea was so good that the whole village came to taste it, but nobody could say what it was. A scholar of the village looked at the flowers, thought of wintersweet, which in Chinese is a kind of plum, and gave it the name.\n\nNot everyone agrees that it began here. One account brings the bush down from Wuyi, in the north.",
@@ -115,7 +115,7 @@
         "Tie Guan Yin": "both of its stories are told there",
         "Huang Dan": "the bride came from there",
         "Ben Shan": "from its village of Yaoyang",
-        "Mei Zhan": "the man who named it came from there"
+        "Mei Zhan": "in one telling, the man who named it came from there"
       }
     },
     {
@@ -123,15 +123,15 @@
       "why": "In 1937 he went through Anxi asking farmers about their tea.",
       "names": {
         "Ben Shan": "they told him who found it",
-        "Fo Shou": "they told him of the monk, and he did not believe it"
+        "Fo Shou": "they told him of the monk, and he doubted it"
       }
     },
     {
-      "name": "A gift that grew",
-      "why": "Someone gave a few plants away, and a whole district ended up with them.",
+      "name": "Plants passed on",
+      "why": "In the telling of each, young plants pass from one person to another.",
       "names": {
         "Huang Dan": "a mother to her daughter",
-        "Mao Xie": "Gao Xiang to a man passing by",
+        "Mao Xie": "from Gao Xiang's to the home of a man passing by",
         "Mei Zhan": "an old man, in return for a meal"
       }
     },

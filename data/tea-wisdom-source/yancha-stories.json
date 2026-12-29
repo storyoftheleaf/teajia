@@ -15,7 +15,7 @@
       "name": "Rou Gui",
       "native": "肉桂",
       "meaning": "cinnamon",
-      "teaser": "Someone wanted to call it Coiled Dragon. The scholar at the table said to name it for what is in the cup.",
+      "teaser": "They say someone wanted to call it Coiled Dragon, and a scholar said to name it for what is in the cup.",
       "named": "scent",
       "leaf": "This leaf ends up smelling of cinnamon with nothing added. The spice is made in the leaf itself as it is withered, shaken and roasted. It is a medium-sized leaf on a shrub that buds late in spring. When scientists rebuilt the scent from single parts, two did most of the work, and a flowery one, common in tea, could hide it.",
       "story": "Jiang Heng was a scholar who once wrote the life story of Wuyi tea as if it were a nobleman, the Marquis of Late Sweetness. The monks and tea growers loved it, and after that no tasting on the mountain was complete without him.\n\nOne early summer the owner of Panlong rock had a new tea and no name for it, so he asked Jiang to choose. Someone at the table wanted to call it Coiled Dragon, after the rock. Jiang said a tea should be named for what is in the cup, and what was in this cup was cinnamon, the sharp, warm bark that doctors prized. The owner was pleased, since cinnamon was expensive.\n\nThat is how the mountain tells it. A song about Wuyi tea is credited to Jiang, and in it the cinnamon is a little sharp. People still know the tea by that.",
@@ -26,7 +26,7 @@
       "name": "Shui Xian",
       "native": "水仙",
       "meaning": "water immortal",
-      "teaser": "It came from an immortal's cave, and a wall falling on it showed people how to grow more.",
+      "teaser": "They say it was found by a cave named for an immortal, and a fallen wall showed people how to grow more.",
       "named": "place",
       "leaf": "This is the giant of the mountain. The leaf is large, thick and stiff, and the buds are pale green, fat and covered in down. A hundred young shoots, each a bud with three leaves, weigh about 112 grams, against 41 for Da Hong Pao. Left unpruned, as it usually is on Wuyi, the plant often reaches about two metres, a small tree among shrubs.",
       "story": "In the hills near Dahu village, south of Wuyi, there is a cave named for an immortal, Zhu Taoxian. A tea worker was up there one day gathering firewood. By the mouth of the cave he found a tree that was like tea and not quite tea, and it was fragrant. He dug it up and planted it at home. The tea he made from it, says the county history, smelled better than all the others.\n\nThere was one trouble. The tree flowered but gave no seed, and cuttings rarely took. Then a wall fell down and crushed it flat. Where the branches were pressed into the earth, they grew roots. That is how people learned to multiply it, and it spread from county to county. Now we know why there was no seed. The plant has three sets of chromosomes where most have two, and plants like that are nearly always barren.\n\nThey named it for the cave, Zhu Xian, the immortal Zhu. In the speech of that valley the word zhu sounds like the word for water. So the immortal Zhu became the water immortal, which is also the Chinese name for the narcissus. Many people still look for the flower in the tea.",
@@ -70,7 +70,7 @@
       "name": "Jin Mu Dan",
       "native": "金牡丹",
       "meaning": "golden peony",
-      "teaser": "An empress ordered every flower to bloom in winter. The peony would not.",
+      "teaser": "In the legend an empress orders every flower to bloom in winter, and the peony will not.",
       "named": "story",
       "leaf": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
       "story": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
@@ -81,7 +81,7 @@
       "name": "Rui Xiang",
       "native": "瑞香",
       "meaning": "fragrance of good fortune",
-      "teaser": "A monk asleep on a rock was woken by a flower in his dream.",
+      "teaser": "An old book tells of a monk asleep on a rock, woken by a flower in his dream.",
       "named": "scent",
       "leaf": "What stands out about Rui Xiang is how forgiving it is. Chen Rongbing, who bred it, says it makes good green tea, red tea or oolong and does not ask for much skill. As rock tea it smells of flowers and sweet fruit, and he says that at its best some people take it for Rou Gui. It is picked a week to ten days after its mother, Huang Dan, the Anxi bush also sold as Huang Jin Gui.",
       "story": "An old book tells of a monk on Mount Lu who lay down on a flat rock one day and fell asleep. In his dream he smelled a flower, so strong that it woke him. He got up and followed the scent until he found it. He called it shui xiang, sleeping fragrance. People everywhere marvelled at it and took it for a lucky sign, and by changing one word they made it rui xiang, the fragrance of good fortune.\n\nThe book is about a thousand years old, and the flower is the winter daphne. The tea is young. Chen Rongbing and his colleagues at Fujian's tea institute picked it out from seedlings of Huang Dan, a bush known for its scent, and finished the work in 2003. While it was being tested it was called 305, and some growers still call it that.\n\nIt is often sold as an older bush, Bai Rui Xiang, the white one, which has its own story. They say that in a long drought a woodcutter saw a girl in white carrying water up the mountain before dawn. He followed her and watched her pour it out for a tea bush. When he came close she was gone, and only the bush was there, green, with a pale trunk.",
@@ -161,7 +161,7 @@
       "name": "The top scholar",
       "why": "One man in all the empire came first in the examinations, and he wore red.",
       "names": {
-        "Da Hong Pao": "his robe is laid over the bush",
+        "Da Hong Pao": "in the legend, his robe is laid over the bushes",
         "Zhuangyuan Hong": "named for his red"
       }
     },
@@ -169,15 +169,15 @@
       "name": "The monks of Tianxin temple",
       "why": "One temple on Wuyi comes into four of these stories.",
       "names": {
-        "Da Hong Pao": "a monk of the temple cures the student",
-        "Qi Dan": "the monks are said to show another bush in its place",
+        "Da Hong Pao": "in the legend, a monk of the temple cures the student",
+        "Qi Dan": "the bush the monks are said to show in place of Da Hong Pao",
         "Shui Jin Gui": "the temple loses a bush to the rain",
         "Ban Tian Yao": "the abbot dreams of a hawk"
       }
     },
     {
       "name": "Two owners in court",
-      "why": "People went to law over a single bush, twice.",
+      "why": "Twice on Wuyi, a single bush ended up in a lawsuit.",
       "names": {
         "Shui Jin Gui": "the temple against the people below",
         "Ban Tian Yao": "two tea houses"
@@ -185,7 +185,7 @@
     },
     {
       "name": "Huiyuan temple",
-      "why": "Another temple on Wuyi, where two monks each found a tea.",
+      "why": "Another temple on Wuyi. In one telling of each, a monk there comes by a new tea.",
       "names": {
         "Tie Luo Han": "Jihui, big and dark skinned, finds it in a crack in the rock",
         "Bai Ji Guan": "Yuanhui, the laughing one, buries a pheasant under it"
@@ -201,7 +201,7 @@
       }
     },
     {
-      "name": "Found in a dream",
+      "name": "Three dreams",
       "why": "Three sleepers, and what came to each of them.",
       "names": {
         "Tie Luo Han": "the arhat tells a farmer where to plant it",
@@ -219,7 +219,7 @@
     },
     {
       "name": "The four famous bushes",
-      "why": "For a long time these were the four great names of Wuyi.",
+      "why": "Wuyi has four famous bushes. These are the four.",
       "names": {
         "Da Hong Pao": "the big red robe",
         "Tie Luo Han": "the iron arhat",
