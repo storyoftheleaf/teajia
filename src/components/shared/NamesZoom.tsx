@@ -29,7 +29,6 @@ export interface NamesZoomProps {
 }
 
 const NO_KIN: ReadonlySet<number> = new Set();
-const ROW = 44, PHONE_ROW = 48, OPEN_ROOM = 150;
 
 const NamesZoom: React.FC<NamesZoomProps> = ({ items, page, kin, label, onMissing }) => {
   const hold = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), engine = useRef<NamesZoomStage | null>(null);
@@ -98,8 +97,7 @@ const NamesZoom: React.FC<NamesZoomProps> = ({ items, page, kin, label, onMissin
   };
 
   return (
-    <div ref={hold} className="names-zoom-hold relative" style={{ ['--rows' as string]: items.length, minHeight: items.length > 1 ? undefined : OPEN_ROOM }}>
-      <style>{`.names-zoom-hold{height:max(calc(var(--rows) * ${ROW}px), calc(var(--rows) * 30px + ${OPEN_ROOM}px))}@media (max-width:819px){.names-zoom-hold{height:calc(var(--rows) * ${PHONE_ROW}px)!important;min-height:0!important}}`}</style>
+    <div ref={hold} className="names-zoom-hold relative" style={{ ['--rows' as string]: items.length }}>
       <div ref={stage} className="names-zoom" role="group" aria-label={label} onKeyDown={onKeyDown}>
         <button type="button" className="names-zoom-close icon-button tap-target text-tea-text-sec hover:text-tea-text" aria-label="Close" onClick={() => engine.current?.close()}>
           <X size={20} aria-hidden="true" />
