@@ -15,7 +15,7 @@ export interface StageHooks {
   kinOf: (index: number) => ReadonlySet<number>;
 }
 
-const HEAD_REST = 44, HEAD_DEEP = 84, TEASER_ROOM = 104, SMALL = '(max-width: 819px), (max-height: 499px)', FOLLOW = 22, HOVER = 11, DIVE_MS = 620;
+const HEAD_REST = 44, HEAD_DEEP = 84, TEASER_ROOM = 104, SMALL = '(max-width: 819px), (max-height: 31em)', FOLLOW = 22, HOVER = 11, DIVE_MS = 620;
 
 export class NamesZoomStage {
   private rows: Row[] = [];

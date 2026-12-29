@@ -33,7 +33,7 @@
 .phoenix-mountain .near { stop-color: color-mix(in srgb, var(--tea-gold) 13%, var(--tea-bg)); }
 .phoenix-mountain .foot { stop-color: var(--tea-bg); }
 
-@media (max-width: 819px), (max-height: 499px) {
+@media (max-width: 819px), (max-height: 31em) {
   .names-zoom-hold { block-size: calc(var(--rows) * var(--space-12)); }
   .names-zoom-hint { display: none; }
   .names-zoom { --zoom-side: var(--space-4); }
