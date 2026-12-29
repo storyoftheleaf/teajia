@@ -194,7 +194,7 @@ export class NamesZoomStage {
     if (!touch.on) {
       if (Math.abs(pulled) < 8) return;
       if (touch.depth >= 1 && (pulled < 0 || this.rows[this.active].body.scrollTop > 0)) { this.touch = null; return; }
-      this.dive = null; touch.on = true; touch.y = a.clientY;
+      this.dive = null; this.bringRow(); touch.on = true; touch.y = a.clientY;
     }
     if (event.cancelable) event.preventDefault();
     this.depth = clamp(touch.depth - (a.clientY - touch.y) / (window.innerHeight * 0.55), 0, 1);
@@ -234,7 +234,8 @@ export class NamesZoomStage {
     this.stage.setAttribute('data-in', '');
     // Coming out, the names shrink away from under the pointer; the scroll that moves them must still be heard.
     this.everywhere?.abort(); this.everywhere = new AbortController();
-    window.addEventListener('wheel', event => { if (!event.defaultPrevented) this.wheel(event); }, { signal: this.everywhere.signal, passive: false });
+    // Back on the page, a ctrl wheel elsewhere is the browser's own zoom again, not ours.
+    window.addEventListener('wheel', event => { if (!event.defaultPrevented && (this.isIn || !event.ctrlKey)) this.wheel(event); }, { signal: this.everywhere.signal, passive: false });
     if (typeof this.stage.showPopover === 'function') { this.stage.setAttribute('popover', 'manual'); this.stage.showPopover(); }
   }
   private leaveWindow() {
