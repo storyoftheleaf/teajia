@@ -29,9 +29,9 @@
 .phoenix-mountain svg { display: block; width: 100%; block-size: 100%; }
 .phoenix-mountain text { font-family: var(--font-sans); font-size: var(--fs-ui-12); fill: var(--tea-text-dim); }
 .phoenix-mountain .here { font-size: var(--fs-ui-15); fill: var(--tea-text); }
-.phoenix-mountain .far { stop-color: color-mix(in srgb, var(--tea-gold) 46%, var(--tea-bg)); }
-.phoenix-mountain .near { stop-color: color-mix(in srgb, var(--tea-gold) 13%, var(--tea-bg)); }
-.phoenix-mountain .foot { stop-color: var(--tea-bg); }
+:is(.phoenix-mountain, .phoenix-threads-land) .far { stop-color: color-mix(in srgb, var(--tea-gold) 46%, var(--tea-bg)); }
+:is(.phoenix-mountain, .phoenix-threads-land) .near { stop-color: color-mix(in srgb, var(--tea-gold) 13%, var(--tea-bg)); }
+:is(.phoenix-mountain, .phoenix-threads-land) .foot { stop-color: var(--tea-bg); }
 
 @media (max-width: 819px), (max-height: 31em) {
   .names-zoom-hold { block-size: calc(var(--rows) * var(--space-12)); }

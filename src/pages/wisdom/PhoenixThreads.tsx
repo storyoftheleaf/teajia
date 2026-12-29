@@ -57,7 +57,7 @@ const PhoenixThreads: React.FC<{ threads: MountainThread[]; trees: MountainTree[
   const lit = standing.filter(tree => tree.name in thread.names).map(tree => ({ name: tree.name, ...spot(tree), words: upper(thread.names[tree.name]) })).sort((a, b) => a.x - b.x);
   const labels = roomy ? placeWords(lit, size.w, size.h) : [];
   const listed = Object.keys(thread.names).filter(name => !roomy || !lit.some(tree => tree.name === name));
-  const pick = (index: number) => { setChosen(index); if (!roomy) frame.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  const pick = (index: number) => { setChosen(index); if (!roomy || (frame.current?.getBoundingClientRect().top ?? 0) < 0) frame.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
 
   return (
     <section id="threads" className={SPACE.section} aria-labelledby="threads-heading">
@@ -86,14 +86,14 @@ const PhoenixThreads: React.FC<{ threads: MountainThread[]; trees: MountainTree[
             const { x, y } = spot(tree), on = tree.name in thread.names;
             return (
               <button key={tree.name} type="button" className="phoenix-threads-tree" data-on={on || undefined} style={{ left: x, top: y }}
-                aria-label={`${tree.name}, ${tree.metres} metres up`} onClick={() => go(tree.name)}>
+                aria-label={`${tree.name}, ${tree.metres} metres up${on ? `, ${thread.names[tree.name]}` : ''}`} onClick={() => go(tree.name)}>
                 <svg viewBox="0 0 16 19" aria-hidden="true"><path d="M8 18C8.3 15 7.6 13 8 10" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /><path d={CROWN} fill="currentColor" /></svg>
                 <span className={`${NAME_CLASS} phoenix-threads-name`} data-left={x > size.w * 0.7 || undefined}>{tree.name}</span>
               </button>
             );
           })}
           {labels.map(label => (
-            <button key={label.name} type="button" tabIndex={-1} className="phoenix-threads-words" style={{ left: label.x, top: label.y, width: label.w, textAlign: label.side }} onClick={() => go(label.name)}>
+            <button key={label.name} type="button" tabIndex={-1} aria-hidden="true" className="phoenix-threads-words" style={{ left: label.x, top: label.y, width: label.w, textAlign: label.side }} onClick={() => go(label.name)}>
               <span className={`${NAME_CLASS} text-tea-text block`}>{label.name}</span>
               <span className={`${CELL_CLASS} text-tea-text-sec block`}>{upper(thread.names[label.name])}</span>
             </button>

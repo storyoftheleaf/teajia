@@ -1,9 +1,6 @@
 /* The threads on Phoenix Mountain (PhoenixThreads). The mountain's own colors are in names-zoom.css. */
 .phoenix-threads-land { position: relative; block-size: var(--wisdom-threads-land); margin-top: var(--space-4); }
 .phoenix-threads-land > svg { position: absolute; inset: 0; width: 100%; block-size: 100%; pointer-events: none; }
-.phoenix-threads-land .far { stop-color: color-mix(in srgb, var(--tea-gold) 46%, var(--tea-bg)); }
-.phoenix-threads-land .near { stop-color: color-mix(in srgb, var(--tea-gold) 13%, var(--tea-bg)); }
-.phoenix-threads-land .foot { stop-color: var(--tea-bg); }
 .phoenix-threads-peak { position: absolute; transform: translate(-50%, -190%); white-space: nowrap; }
 .phoenix-threads-lines { overflow: visible; }
 .phoenix-threads-lines path { fill: none; stroke: var(--tea-gold-lt); stroke-width: 1.3; stroke-dasharray: 1; animation: phoenix-thread 0.7s ease-out backwards; }

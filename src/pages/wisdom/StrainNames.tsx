@@ -8,6 +8,7 @@
  * page links to it.
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import NamesZoom, { type ZoomName } from '../../components/shared/NamesZoom';
@@ -175,6 +176,15 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
   const { word, heading, common, rarer = [], groups = [] } = lists;
   // One or two names leave nothing to give way, so they stay a list.
   const few = common.length + rarer.length < 3;
+  // A tree picked under the list: the names above may have to grow first. They do, with the page held
+  // where the person is, so that Back comes out to the same view.
+  const openFromThreads = (name: string) => {
+    const threadsTop = () => document.getElementById('threads')?.getBoundingClientRect().top ?? 0;
+    const was = threadsTop();
+    flushSync(() => { setAsList(false); if (rarer.some(entry => entry.name === name)) setWithRarer(true); });
+    window.scrollBy({ top: threadsTop() - was, behavior: 'instant' });
+    openName(idOf({ name }));
+  };
 
   return (
     <>
@@ -226,7 +236,7 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
         </details>
       )}
     </section>
-    {lists.Threads && lists.threads && <lists.Threads threads={lists.threads} trees={[...common, ...rarer]} go={name => { setAsList(false); openName(idOf({ name })); }} />}
+    {lists.Threads && lists.threads && <lists.Threads threads={lists.threads} trees={[...common, ...rarer]} go={openFromThreads} />}
     </>
   );
 };
