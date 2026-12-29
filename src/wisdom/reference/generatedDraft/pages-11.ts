@@ -5,6 +5,195 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nannuo-mountain",
+    "slug": "nannuo-mountain",
+    "kind": "tea_area",
+    "label": "Nannuo Mountain",
+    "visibility": "public",
+    "nativeName": "南糯山",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45",
+      "global-tea-hut-2021-07-p13",
+      "global-tea-hut-2021-07-p39",
+      "morimoto-nannuo-volatiles-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nannuo is",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "old-gardens",
+        "label": "Old gardens on the slopes",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "people",
+        "label": "The Hani of Nannuo",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p13"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A seed garden and a factory",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p39"
+        ]
+      },
+      {
+        "key": "elevation-why",
+        "label": "What height does on Nannuo",
+        "sourceIds": [
+          "morimoto-nannuo-volatiles-2019"
+        ]
+      },
+      {
+        "key": "against-neighbours",
+        "label": "The sweetness others measure by",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p45"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nanqiao-ruigong-brick",
+    "slug": "nanqiao-ruigong-brick",
+    "kind": "named_tea",
+    "label": "Nanqiao Ruigong Brick",
+    "visibility": "public",
+    "nativeName": "南峤瑞贡金砖",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [
+      "ctma-nanqiao-company",
+      "dahonghua-ruigong-brick"
+    ],
+    "sections": [
+      {
+        "key": "malaysian-tea-fair",
+        "label": "A brick on the Malaysian tea market",
+        "sourceIds": [
+          "dahonghua-ruigong-brick"
+        ]
+      },
+      {
+        "key": "nanqiao-name",
+        "label": "Where the Nanqiao name comes from",
+        "sourceIds": [
+          "ctma-nanqiao-company"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nantou",
+    "slug": "nantou",
+    "kind": "major_region",
+    "label": "Nantou",
+    "visibility": "public",
+    "nativeName": "南投",
+    "parentId": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nantou is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-people-value-it",
+        "label": "Why people value Nantou tea",
+        "sourceIds": []
+      },
+      {
+        "key": "altitude-bands",
+        "label": "Low, middle and high Nantou",
+        "sourceIds": []
+      },
+      {
+        "key": "lugu-dong-ding",
+        "label": "Lugu and Dong Ding",
+        "sourceIds": []
+      },
+      {
+        "key": "shan-lin-xi",
+        "label": "Shan Lin Xi",
+        "sourceIds": []
+      },
+      {
+        "key": "ren-ai-and-lishan",
+        "label": "Ren'ai Township and Lishan",
+        "sourceIds": []
+      },
+      {
+        "key": "sun-moon-lake",
+        "label": "Sun Moon Lake and Yuchi",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "nara-prefecture",
+    "slug": "nara-prefecture",
+    "kind": "tea_area",
+    "label": "Nara",
+    "visibility": "public",
+    "nativeName": "奈良県",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p03",
+      "global-tea-hut-2020-07-p29",
+      "japan-ssr-parentage-2021",
+      "wikipedia-en-sayama-tea-2026",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nara tea grows",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p03"
+        ]
+      },
+      {
+        "key": "slow-spring",
+        "label": "A slower spring",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p03",
+          "global-tea-hut-2020-07-p29"
+        ]
+      },
+      {
+        "key": "old-customs",
+        "label": "Old ties to temple and household",
+        "sourceIds": [
+          "wikipedia-en-sayama-tea-2026",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "yamatomidori",
+        "label": "Yamatomidori, Nara's bush",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p03",
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nishio-city-aichi",
     "slug": "nishio-city-aichi",
     "kind": "tea_area",
@@ -759,221 +948,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What the mother line says",
         "sourceIds": [
           "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pre-qingming",
-    "slug": "pre-qingming",
-    "kind": "leaf_grade",
-    "label": "Pre-Qingming",
-    "visibility": "public",
-    "nativeName": "明前",
-    "classOf": "any",
-    "leaf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Pre-Qingming means",
-        "sourceIds": []
-      },
-      {
-        "key": "why-valued",
-        "label": "Why the trade values it",
-        "sourceIds": []
-      },
-      {
-        "key": "where-used",
-        "label": "Where the word belongs",
-        "sourceIds": []
-      },
-      {
-        "key": "on-puer",
-        "label": "On pu’er and ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "grade-and-quality",
-        "label": "What it does and does not tell you",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "pu-er-city-yunnan",
-    "slug": "pu-er-city-yunnan",
-    "kind": "tea_area",
-    "label": "Pu'er City",
-    "visibility": "public",
-    "nativeName": "普洱市",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p11",
-      "li-ancient-tea-trees-2024",
-      "wikipedia-en-puer-city-2026",
-      "zhwiki-puer-city-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Pu'er City is",
-        "sourceIds": [
-          "wikipedia-en-puer-city-2026"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "Simao that became Pu'er",
-        "sourceIds": [
-          "zhwiki-puer-city-2026"
-        ]
-      },
-      {
-        "key": "name-on-a-label",
-        "label": "The city is not the tea",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p11"
-        ]
-      },
-      {
-        "key": "old-trees-why",
-        "label": "Why its old trees matter to geneticists",
-        "sourceIds": [
-          "li-ancient-tea-trees-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "puer",
-    "slug": "puer",
-    "kind": "tea_family",
-    "label": "Pu’er",
-    "visibility": "public",
-    "nativeName": "普洱茶",
-    "sourceIds": [
-      "ctma-puer-history-2021"
-    ],
-    "sections": [
-      {
-        "key": "identity",
-        "label": "A tea rooted in Yunnan",
-        "sourceIds": [
-          "ctma-puer-history-2021"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Trade and continuity",
-        "sourceIds": [
-          "ctma-puer-history-2021"
-        ]
-      },
-      {
-        "key": "modern-family",
-        "label": "The modern family",
-        "sourceIds": [
-          "ctma-puer-history-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "purple-bud",
-    "slug": "purple-bud",
-    "kind": "leaf_grade",
-    "label": "Purple bud (zi ya)",
-    "visibility": "public",
-    "nativeName": "紫芽",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3",
-      "purple-leaf-multiomics-2024",
-      "zisun-zhwiki",
-      "ziyan-uv-2020"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What purple bud means",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p3"
-        ]
-      },
-      {
-        "key": "picking",
-        "label": "A few shoots to a tree",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15"
-        ]
-      },
-      {
-        "key": "colour-why",
-        "label": "Sunscreen in the leaf",
-        "sourceIds": [
-          "csan1-zijuan-scirep-2016",
-          "global-tea-hut-2017-08-p3",
-          "purple-leaf-multiomics-2024",
-          "ziyan-uv-2020"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Three purples",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "global-tea-hut-2017-08-p3"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From nuisance to name",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "zisun-zhwiki"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qi-dan",
-    "slug": "qi-dan",
-    "kind": "cultivar",
-    "label": "Qi Dan",
-    "visibility": "public",
-    "nativeName": "奇丹",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A bush that comes up red",
-        "sourceIds": []
-      },
-      {
-        "key": "story",
-        "label": "The stand-in for Da Hong Pao",
-        "sourceIds": []
-      },
-      {
-        "key": "aroma",
-        "label": "Flowers and fruit in the roast",
-        "sourceIds": [
-          "yue-2023-wuyi-aroma"
         ]
       }
     ]

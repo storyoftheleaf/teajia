@@ -5,6 +5,777 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "lincang:scope",
+    "pageId": "lincang",
+    "sectionKey": "scope",
+    "label": "Northern Pu’er country",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Lincang",
+    "text": "Lincang lies north of Pu’er Prefecture and against Myanmar to the west. Its tea geography includes Mengku, Yongde, Fengqing, Bangdong, Bingdao, and Xigui, with repeated place names such as Daxueshan making precise labels especially important.",
+    "sourceIds": [
+      "teadb-lincang"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lincang",
+        "text": "Lincang lies north of Pu’er Prefecture and against Myanmar to the west. Its tea geography includes Mengku, Yongde, Fengqing, Bangdong, Bingdao, and Xigui, with repeated place names such as Daxueshan making precise labels especially important.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-4F088D1E4FC6C3B3B00588A1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ling-tou-dancong:definition",
+    "pageId": "ling-tou-dancong",
+    "sectionKey": "definition",
+    "label": "The pale leaf from Raoping",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ling-tou-dancong"
+    },
+    "terms": [
+      {
+        "original": "岭头单丛",
+        "pinyin": "ling tou dan cong",
+        "gloss": "the single bush of Ling Tou village"
+      },
+      {
+        "original": "白叶",
+        "pinyin": "bai ye",
+        "gloss": "white leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity, origin and use",
+    "text": "Ling Tou Dancong is also called Bai Ye, white leaf, because its leaf is a paler, yellower green than that of the dark leafed bushes. It was picked out of Phoenix Shuixian at Ling Tou village in Raoping, the county beside Phoenix Mountain, and is now a national variety. Much of what is sold as Mi Lan Xiang, honey orchid, is made from it, and its own scent is honey.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity, origin and use",
+        "text": "Ling Tou Dancong is also called Bai Ye, white leaf, because its leaf is a paler, yellower green than that of the dark leafed bushes. It was picked out of Phoenix Shuixian at Ling Tou village in Raoping, the county beside Phoenix Mountain, and is now a national variety. Much of what is sold as Mi Lan Xiang, honey orchid, is made from it, and its own scent is honey.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on origin and pale leaf; the pale class read in the Phoenix Mountain article; matches the live Mi Lan Xiang page",
+        "evidenceIds": [
+          "EVIDENCE-727C7A1C08F0B55CD9B6C6EF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ling-tou-dancong:story",
+    "pageId": "ling-tou-dancong",
+    "sectionKey": "story",
+    "label": "Picked out at Ling Tou",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ling-tou-dancong"
+    },
+    "terms": [
+      {
+        "original": "岭头",
+        "pinyin": "ling tou",
+        "gloss": "the village of Ling Tou"
+      }
+    ],
+    "rev": 1,
+    "scope": "The selection story; accounts differ on the finder",
+    "text": "The bush was picked out at Ling Tou around 1961, by most accounts, because it budded early and its young leaf was so yellow a green. Accounts differ on who first found it. It is recorded as a provincial variety in 1988 and a national one in 2002.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The selection story; accounts differ on the finder",
+        "text": "The bush was picked out at Ling Tou around 1961, by most accounts, because it budded early and its young leaf was so yellow a green. Accounts differ on who first found it. It is recorded as a provincial variety in 1988 and a national one in 2002.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reworded by the reader; finder left open",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:ageing",
+    "pageId": "liu-an",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing Liu An",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "Liu An is said to improve with years in its basket, turning mellower, rounder and redder in the cup. Young tea has an edge of charcoal or smoke that settles with age. Keep it dry, clean, away from smells and direct sun, in wrapping that breathes, not sealed airtight.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu An basket tea style kit",
+        "text": "Liu An is said to improve with years in its basket, turning mellower, rounder and redder in the cup. Young tea has an edge of charcoal or smoke that settles with age. Keep it dry, clean, away from smells and direct sun, in wrapping that breathes, not sealed airtight.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:an-cha-dew",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-dew",
+    "label": "The night in the dew",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "夜露",
+        "pinyin": "ye lu",
+        "gloss": "night dew"
+      },
+      {
+        "original": "露茶",
+        "pinyin": "lu cha",
+        "gloss": "setting the tea out in the dew"
+      },
+      {
+        "original": "白露",
+        "pinyin": "bai lu",
+        "gloss": "White Dew, a solar term in September"
+      }
+    ],
+    "rev": 1,
+    "scope": "The dew, steaming and basket steps of An Cha",
+    "text": "The dew step waits for clear weather around White Dew, in September. The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The dew, steaming and basket steps of An Cha",
+        "text": "The dew step waits for clear weather around White Dew, in September. The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Depth, turning, steaming time and quilt all opened",
+        "evidenceIds": [
+          "EVIDENCE-F6A258192383CF8B212D6732",
+          "EVIDENCE-DCADE9837E35460AB28AD700",
+          "EVIDENCE-0B6620CA2FF0EAFD92A38533",
+          "EVIDENCE-0BAADB61C2E589BC036CB140"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:an-cha-grades",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-grades",
+    "label": "The grades on an An Cha basket",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "特贡",
+        "pinyin": "te gong",
+        "gloss": "special tribute, the top grade"
+      },
+      {
+        "original": "贡尖",
+        "pinyin": "gong jian",
+        "gloss": "tribute tip"
+      },
+      {
+        "original": "毛尖",
+        "pinyin": "mao jian",
+        "gloss": "downy tip"
+      },
+      {
+        "original": "一级",
+        "pinyin": "yi ji",
+        "gloss": "first grade"
+      },
+      {
+        "original": "二级",
+        "pinyin": "er ji",
+        "gloss": "second grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "The grade words used on An Cha, the basket tea of Qimen",
+    "text": "An Cha is commonly sorted into five grades. From the most tender leaf down they are Tegong, special tribute; Gongjian, tribute tip; Maojian, downy tip; then Yi Ji and Er Ji, first and second grade. So Yi Ji, though it means first grade, is the fourth of the five, and Gongjian is the second. On Anhua dark tea from Hunan the word Gongjian names the middle one of three basket teas, made mostly from second grade leaf. A shared grade word does not mean matching leaf, and a grade speaks of the leaf, not of its age.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The grade words used on An Cha, the basket tea of Qimen",
+        "text": "An Cha is commonly sorted into five grades. From the most tender leaf down they are Tegong, special tribute; Gongjian, tribute tip; Maojian, downy tip; then Yi Ji and Er Ji, first and second grade. So Yi Ji, though it means first grade, is the fourth of the five, and Gongjian is the second. On Anhua dark tea from Hunan the word Gongjian names the middle one of three basket teas, made mostly from second grade leaf. A shared grade word does not mean matching leaf, and a grade speaks of the leaf, not of its age.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Order opened in the maker account; three further places agree; Anhua contrast matches the live Gongjian page",
+        "evidenceIds": [
+          "EVIDENCE-A7FC650B65D74F444C0BE01C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:an-cha-history",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-history",
+    "label": "The old firms and their papers",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "孙义顺",
+        "pinyin": "Sun Yi Shun",
+        "gloss": "an old An Cha firm"
+      },
+      {
+        "original": "顺",
+        "pinyin": "shun",
+        "gloss": "smooth, favourable"
+      },
+      {
+        "original": "春",
+        "pinyin": "chun",
+        "gloss": "spring"
+      },
+      {
+        "original": "三票",
+        "pinyin": "san piao",
+        "gloss": "three tickets"
+      }
+    ],
+    "rev": 1,
+    "scope": "The pre-war An Cha firms and labels",
+    "text": "Old An Cha was a trade of many small houses. A 1932 book on Qimen tea lists 47 firms making it. About 30 had names built on shun, meaning favourable, and about six on chun, meaning spring. Their baskets carried three printed papers, at the top, middle and bottom, and a carved camphor wood block for the bottom one has survived in a family tied to the firm Xiang Yang Chun. Sun Yi Shun was one of the shun names, and it was a Sun Yi Shun basket that was sent to Anhui in 1983 to ask for the tea to be made again.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The pre-war An Cha firms and labels",
+        "text": "Old An Cha was a trade of many small houses. A 1932 book on Qimen tea lists 47 firms making it. About 30 had names built on shun, meaning favourable, and about six on chun, meaning spring. Their baskets carried three printed papers, at the top, middle and bottom, and a carved camphor wood block for the bottom one has survived in a family tied to the firm Xiang Yang Chun. Sun Yi Shun was one of the shun names, and it was a Sun Yi Shun basket that was sent to Anhui in 1983 to ask for the tea to be made again.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Counts, three papers, block and 1983 basket opened",
+        "evidenceIds": [
+          "EVIDENCE-5F198709771FAA4367C44500",
+          "EVIDENCE-8A5F47C01732EC5466344BB1",
+          "EVIDENCE-C2A3311B081F0CC03E92391E",
+          "EVIDENCE-B1452C222305FED8300B51A2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:an-cha-sun-why",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-sun-why",
+    "label": "Why the drying of the rough tea matters",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Rough An Cha in one study, three drying methods",
+    "text": "Sun or oven changes what the rough tea carries into the basket. A 2025 study took Zhuye leaf from Tafang in Qimen, rolled it, and dried it by sun, by hot air or by both. Trained tasters scored bitterness 2.70 for the sun dried tea against 3.64 for the hot air one, and astringency 1.93 against 2.79. The sun dried leaf had less EGCG and ECG, two catechins that grip the tongue, and more of three flavonol glycosides. The findings concern rough tea before its autumn refining, not a finished or aged basket.",
+    "sourceIds": [
+      "ye-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Rough An Cha in one study, three drying methods",
+        "text": "Sun or oven changes what the rough tea carries into the basket. A 2025 study took Zhuye leaf from Tafang in Qimen, rolled it, and dried it by sun, by hot air or by both. Trained tasters scored bitterness 2.70 for the sun dried tea against 3.64 for the hot air one, and astringency 1.93 against 2.79. The sun dried leaf had less EGCG and ECG, two catechins that grip the tongue, and more of three flavonol glycosides. The findings concern rough tea before its autumn refining, not a finished or aged basket.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; scores and compounds match",
+        "evidenceIds": [
+          "EVIDENCE-F7F8110268E807A9C6359C1D",
+          "EVIDENCE-9B8E9F8FC7095F60F7E2C21A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:an-cha-why",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-why",
+    "label": "Why an old basket smells different",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Volatile compounds in An Cha of four ages, one maker",
+    "text": "Aroma moves as the basket waits. A 2022 study measured An Cha from one Luxi maker at 1, 2, 7 and 12 years and found 64 volatile compounds in the aged teas. Alcohols made up a smaller share with age, and esters led the 12 year sample. Two compounds stood high at every age: linalool, which is floral and also found in lavender, and beta-ionone, part of the scent of violets. The authors ranked the 7 year tea highest on their combined aroma score, so in these samples more years did not simply mean a higher mark. They were different baskets compared at one time, not one basket followed.",
+    "sourceIds": [
+      "wikipedia-ionone-2026",
+      "yao-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Volatile compounds in An Cha of four ages, one maker",
+        "text": "Aroma moves as the basket waits. A 2022 study measured An Cha from one Luxi maker at 1, 2, 7 and 12 years and found 64 volatile compounds in the aged teas. Alcohols made up a smaller share with age, and esters led the 12 year sample. Two compounds stood high at every age: linalool, which is floral and also found in lavender, and beta-ionone, part of the scent of violets. The authors ranked the 7 year tea highest on their combined aroma score, so in these samples more years did not simply mean a higher mark. They were different baskets compared at one time, not one basket followed.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; ages, 64 compounds and top score match",
+        "evidenceIds": [
+          "EVIDENCE-367D831B1B1ED1D4C9CA2138",
+          "EVIDENCE-F48652F7D5AD1DF3B112461C",
+          "EVIDENCE-765C266390F51BF367C1FBC6",
+          "EVIDENCE-52C9E8573A3311D2FF0F8A08",
+          "EVIDENCE-DCC5E7377018F0E7CA8D0B98"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:an-cha-wild",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-wild",
+    "label": "What wild means on An Cha",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "荒野",
+        "pinyin": "huang ye",
+        "gloss": "wild, often said of gardens left untended"
+      },
+      {
+        "original": "谷雨",
+        "pinyin": "gu yu",
+        "gloss": "Grain Rain, a solar term in late April"
+      }
+    ],
+    "rev": 1,
+    "scope": "The word wild on an An Cha label",
+    "text": "Wild is not one of the An Cha grades, and it has no fixed meaning on a basket. An old belief says the leaf comes from old mountain trees. A Luxi maker has said plainly that it does not: it is picked in the ten or so days around Grain Rain, in late April and early May. Where wild does appear, it often speaks of how a garden was kept, bushes that were planted and then left alone for some years. It does not date the bushes, and on its own it does not show that they were never planted.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The word wild on an An Cha label",
+        "text": "Wild is not one of the An Cha grades, and it has no fixed meaning on a basket. An old belief says the leaf comes from old mountain trees. A Luxi maker has said plainly that it does not: it is picked in the ten or so days around Grain Rain, in late April and early May. Where wild does appear, it often speaks of how a garden was kept, bushes that were planted and then left alone for some years. It does not date the bushes, and on its own it does not show that they were never planted.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Maker statement opened; reading of wild agrees with the live Wild page",
+        "evidenceIds": [
+          "EVIDENCE-2ABA732445389B21E9C24D2B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:basket",
+    "pageId": "liu-an",
+    "sectionKey": "basket",
+    "label": "The basket and its tickets",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "箬叶",
+        "pinyin": "ruò yè",
+        "gloss": "bamboo leaf lining"
+      },
+      {
+        "original": "茶票",
+        "pinyin": "chá piào",
+        "gloss": "tea ticket"
+      },
+      {
+        "original": "孙义顺",
+        "pinyin": "sūn yì shùn",
+        "gloss": "Sun Yi Shun"
+      }
+    ],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "The tea is packed into woven bamboo baskets lined with bamboo leaf, from about 250 to 600 grams each, several tied into a bundle. The leaf lining gives the tea a bamboo note that sellers liken to rice dumplings, and drinkers keep the leaves to brew a small piece with the tea. Old baskets carry printed paper tickets naming the firm, which collectors use to tell editions and fakes apart. Sun Yi Shun is the best-known old firm, but modern baskets carry the name too, so the name alone does not date a basket.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu An basket tea style kit",
+        "text": "The tea is packed into woven bamboo baskets lined with bamboo leaf, from about 250 to 600 grams each, several tied into a bundle. The leaf lining gives the tea a bamboo note that sellers liken to rice dumplings, and drinkers keep the leaves to brew a small piece with the tea. Old baskets carry printed paper tickets naming the firm, which collectors use to tell editions and fakes apart. Sun Yi Shun is the best-known old firm, but modern baskets carry the name too, so the name alone does not date a basket.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:brewing",
+    "pageId": "liu-an",
+    "sectionKey": "brewing",
+    "label": "Brewing Liu An",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Liu An basket tea style kit",
+    "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket’s bamboo leaf is often brewed with it. An aged Liu An takes a full boil and a pot that holds the heat, because old, dense leaf opens slowly. If a cup runs heavy, pour sooner.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu An basket tea style kit",
+        "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket's bamboo leaf is often brewed with it. Aged tea can also be simmered in a larger pot, about 1 gram to 200 to 300 ml, for a few minutes or longer.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Liu An basket tea style kit",
+        "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket’s bamboo leaf is often brewed with it. An aged Liu An takes a full boil and a pot that holds the heat, because old, dense leaf opens slowly. If a cup runs heavy, pour sooner.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:common-impressions",
+    "pageId": "liu-an",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu An basket tea style kit",
+        "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:definition",
+    "pageId": "liu-an",
+    "sectionKey": "definition",
+    "label": "What Liu An basket tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六安篓茶",
+        "pinyin": "liù ān lǒu chá",
+        "gloss": "Liu An basket tea"
+      },
+      {
+        "original": "安茶",
+        "pinyin": "ān chá",
+        "gloss": "An tea"
+      },
+      {
+        "original": "祁门",
+        "pinyin": "qímén",
+        "gloss": "Qimen"
+      },
+      {
+        "original": "六安瓜片",
+        "pinyin": "liù ān guāpiàn",
+        "gloss": "Liu An Gua Pian"
+      }
+    ],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "Liu An basket tea is a dark tea packed into small bamboo baskets and kept for years. Despite its name it is made in Qimen County in southern Anhui, around Luxi and Rongkou, not in Lu'an, from the local small-leaf Qimen bush that Keemun red tea also comes from. In the south it was sold as Liu An, and sellers today use Liu An, Lu An, Lao Liu An and An tea for the same basket tea; the name is said to come from its following the Liu An way of making and trading. It is not Liu An Gua Pian, a green tea from the Lu'an area that only shares part of the name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu An basket tea style kit",
+        "text": "Liu An basket tea is a dark tea packed into small bamboo baskets and kept for years. Despite its name it is made in Qimen County in southern Anhui, around Luxi and Rongkou, not in Lu'an, from the local small-leaf Qimen bush that Keemun red tea also comes from. In the south it was sold as Liu An, and sellers today use Liu An, Lu An, Lao Liu An and An tea for the same basket tea; the name is said to come from its following the Liu An way of making and trading. It is not Liu An Gua Pian, a green tea from the Lu'an area that only shares part of the name.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:making",
+    "pageId": "liu-an",
+    "sectionKey": "making",
+    "label": "How Liu An is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "夜露",
+        "pinyin": "yè lù",
+        "gloss": "night dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "Spring leaf, picked around Grain Rain, is first made much like a green tea: withered, fixed, rolled and dried into rough tea, which rests through the summer. In early autumn it is sorted, graded, blended and fired over charcoal. Then comes the step most accounts single out: the fired tea is spread on bamboo mats outdoors for one night to take the dew, and gathered before sunrise. It is steamed soft, packed into baskets lined with bamboo leaf, tied into bundles and fired a last time over charcoal, and it is sold only after resting for some years, commonly three.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu An basket tea style kit",
+        "text": "Spring leaf, picked around Grain Rain, is first made much like a green tea: withered, fixed, rolled and dried into rough tea, which rests through the summer. In early autumn it is sorted, graded, blended and fired over charcoal. Then comes the step most accounts single out: the fired tea is spread on bamboo mats outdoors for one night to take the dew, and gathered before sunrise. It is steamed soft, packed into baskets lined with bamboo leaf, tied into bundles and fired a last time over charcoal, and it is sold only after resting for some years, commonly three.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:notice-aged",
+    "pageId": "liu-an",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in Liu An kept for years",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "A redder, browner liquor, the smoke gone, and the cup moving toward medicinal, woody and camphor notes, often with betel nut.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu An basket tea style kit",
+        "text": "A redder, browner liquor, the smoke gone, and the cup moving toward medicinal, woody and camphor notes, often with betel nut.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "liu-an:old-stock",
     "pageId": "liu-an",
     "sectionKey": "old-stock",
@@ -190,760 +961,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-24",
         "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:brewing",
-    "pageId": "liu-bao",
-    "sectionKey": "brewing",
-    "label": "Brewing Liu Bao",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Liu Bao tea",
-    "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:common-impressions",
-    "pageId": "liu-bao",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "红浓陈醇",
-        "pinyin": "hóng nóng chén chún",
-        "gloss": "red, thick, aged, mellow"
-      },
-      {
-        "original": "槟榔香",
-        "pinyin": "bīng láng xiāng",
-        "gloss": "betel nut aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Liu Bao tea",
-    "text": "A sweet, smooth cup, woody and herbal, which the trade sums up as red, thick, aged and mellow. The note most often named is betel nut, faint in younger tea and clearer with age.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "A sweet, smooth cup, woody and herbal, which the trade sums up as red, thick, aged and mellow. The note most often named is betel nut, faint in younger tea and clearer with age.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:definition",
-    "pageId": "liu-bao",
-    "sectionKey": "definition",
-    "label": "What Liu Bao is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六堡茶",
-        "pinyin": "liù bǎo chá",
-        "gloss": "Liu Bao tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Liu Bao tea",
-    "text": "Liu Bao is a dark tea from Cangwu County, near Wuzhou in Guangxi, named for the town of Liubao where it began. Like every dark tea, its leaf is piled after it is made, so that warmth, moisture and microbes turn it darker and softer, and then it is packed and left to age.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "Liu Bao is a dark tea from Cangwu County, near Wuzhou in Guangxi, named for the town of Liubao where it began. Like every dark tea, its leaf is piled after it is made, so that warmth, moisture and microbes turn it darker and softer, and then it is packed and left to age.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:history",
-    "pageId": "liu-bao",
-    "sectionKey": "history",
-    "label": "How the trade fell and returned",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu Bao tea",
-    "text": "From the late 1930s war and blockade cut the river trade, and in the decades that followed production fell further as the planned economy changed who could buy and sell tea, and later as farmers left tea for other work. When the Malaysian tin mines declined, much old stock was left sitting in warehouses in Malaysia and Hong Kong. That forgotten stock is where most very old Liu Bao comes from today.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "From the late 1930s war and blockade cut the river trade, and in the decades that followed production fell further as the planned economy changed who could buy and sell tea, and later as farmers left tea for other work. When the Malaysian tin mines declined, much old stock was left sitting in warehouses in Malaysia and Hong Kong. That forgotten stock is where most very old Liu Bao comes from today.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:making-factory",
-    "pageId": "liu-bao",
-    "sectionKey": "making-factory",
-    "label": "The factory way",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冷水渥堆",
-        "pinyin": "lěng shuǐ wò duī",
-        "gloss": "cold-water piling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Liu Bao tea",
-    "text": "In the 1950s the Wuzhou tea factory worked out cold-water piling, around 1958: the leaf is wetted and heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming. Factory tea, too, is packed in baskets and aged before sale.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "In the 1950s the Wuzhou tea factory worked out cold-water piling, around 1958: the leaf is wetted and heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming. Factory tea, too, is packed in baskets and aged before sale.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:making-factory-why",
-    "pageId": "liu-bao",
-    "sectionKey": "making-factory-why",
-    "label": "What piling does to the taste",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "What piling changes",
-    "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
-    "sourceIds": [
-      "liupao-piling-du-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What piling changes",
-        "text": "In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made with cold-water piling in Cangwu County as it fermented. Tea polyphenols, thearubigin (the red pigment of black tea), free amino acids and flavonoids fell, while theabrownin, a brown pigment, rose. The taste moved from strong and irritant to mellow and smooth. Theabrownin extracts from the 40 and 60 day samples also scavenged free radicals in the lab better than the 20 day sample.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source.",
-        "evidenceIds": [
-          "EVIDENCE-DDE65D2733D262E27C2F8FCC"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What piling changes",
-        "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-DDE65D2733D262E27C2F8FCC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:making-traditional",
-    "pageId": "liu-bao",
-    "sectionKey": "making-traditional",
-    "label": "The farmhouse way",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "篓装",
-        "pinyin": "lǒu zhuāng",
-        "gloss": "basket packing"
-      }
-    ],
-    "rev": 1,
-    "scope": "Liu Bao tea",
-    "text": "The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:nanyang-trade",
-    "pageId": "liu-bao",
-    "sectionKey": "nanyang-trade",
-    "label": "Who drank it, and why",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Liu Bao tea",
-    "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade held that it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24; one word changed after approval (held to believed) because held is a reserved review word",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:nanyang-trade-history",
-    "pageId": "liu-bao",
-    "sectionKey": "nanyang-trade-history",
-    "label": "Tea for the tin mines",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea for the tin mines",
-    "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea for the tin mines",
-        "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-4654BE661CDCCFC88C8A7FB1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:notice-aged",
-    "pageId": "liu-bao",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Liu Bao",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "槟榔香",
-        "pinyin": "bīng láng xiāng",
-        "gloss": "betel nut aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Liu Bao of ten years and more",
-    "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao of ten years and more",
-        "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:old-stock",
-    "pageId": "liu-bao",
-    "sectionKey": "old-stock",
-    "label": "Old stock",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "回流",
-        "pinyin": "huí liú",
-        "gloss": "returned"
-      }
-    ],
-    "rev": 1,
-    "scope": "Liu Bao tea",
-    "text": "Liu Bao that is several decades old is mostly stock that sat in Malaysia or Hong Kong after the mining trade ended. It is prized and hard to date, so the trade reads its age from the basket, the labels and the papers packed with it, and the place it was stored gives each lot its own character.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "Liu Bao that is several decades old is mostly stock that sat in Malaysia or Hong Kong after the mining trade ended. It is prized and hard to date, so the trade reads its age from the basket, the labels and the papers packed with it, and the place it was stored gives each lot its own character.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liubao-town:land",
-    "pageId": "liubao-town",
-    "sectionKey": "land",
-    "label": "Fog, sandy slopes and streams",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "田心茶",
-        "pinyin": "tián xīn chá",
-        "gloss": "tea from the middle of the fields"
-      }
-    ],
-    "rev": 1,
-    "scope": "Soil, weather and slope",
-    "text": "Tea here grows on hills and low mountains of sandstone and shale, which break down into a loose, sandy, slightly acid soil. From autumn to spring the area is mostly wrapped in thick fog, and the higher western villages have a wide swing between day and night. Slope matters to local people. Leaf from ridges and hillsides is counted rich and fragrant, while leaf from flat fields fed with nitrogen comes out weak, and they call it tea from the belly of the fields.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Soil, weather and slope",
-        "text": "Tea here grows on hills and low mountains of sandstone and shale, which break down into a loose, sandy, slightly acid soil. From autumn to spring the area is mostly wrapped in thick fog, and the higher western villages have a wide swing between day and night. Slope matters to local people. Leaf from ridges and hillsides is counted rich and fragrant, while leaf from flat fields fed with nitrogen comes out weak, and they call it tea from the belly of the fields.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Soil, fog and slope quotes checked; now cited throughout",
-        "evidenceIds": [
-          "EVIDENCE-B77B0DB1F46F65087326BE56",
-          "EVIDENCE-C15CE1382CE88059FC6209B6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liubao-town:named-places",
-    "pageId": "liubao-town",
-    "sectionKey": "named-places",
-    "label": "The names on old baskets",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黑石",
-        "pinyin": "Hēishí",
-        "gloss": "black stone"
-      },
-      {
-        "original": "蘆荻",
-        "pinyin": "Lúdí",
-        "gloss": "reeds"
-      },
-      {
-        "original": "恭州",
-        "pinyin": "Gōngzhōu",
-        "gloss": "old name of eastern Yatang"
-      },
-      {
-        "original": "蝦鬥茶",
-        "pinyin": "xiā dòu chá",
-        "gloss": "shrimp fight tea"
-      },
-      {
-        "original": "下頭茶",
-        "pinyin": "xià tóu chá",
-        "gloss": "tea from down below"
-      },
-      {
-        "original": "双髻山",
-        "pinyin": "Shuāngjì shān",
-        "gloss": "Double Topknot Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Named growing spots inside the town",
-    "text": "Liubao sorted its own tea by place. The spots named most are Heishi, the black stone ground in Tangping, Ludi in Siliu, and Gongzhou in Buyi. All three count as strong teas, each in its own way. Xiadou, from the slopes of Shuangji Mountain, was praised for colour and aroma with a lighter taste. The characters mean shrimp fight, and they are a mistake: the tea was called Xiatou, from down below, and Cantonese buyers misheard it. The wrong name sold so well that nobody corrected it.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p15",
-      "global-tea-hut-2017-12-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Named growing spots inside the town",
-        "text": "Liubao sorted its own tea by place. The spots named most are Heishi, the black stone ground in Tangping, Ludi in Siliu, and Gongzhou in Buyi. All three count as strong teas, each in its own way. Xiadou, from the slopes of Shuangji Mountain, was praised for colour and aroma with a lighter taste. The characters mean shrimp fight, and they are a mistake: the tea was called Xiatou, from down below, and Cantonese buyers misheard it. The wrong name sold so well that nobody corrected it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Place names and the shrimp fight story checked in two opened articles",
-        "evidenceIds": [
-          "EVIDENCE-2E74B558BAE1FA46C0BB6B3A",
-          "EVIDENCE-612C4B5B3978E36A3D675C69"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liubao-town:old-population",
-    "pageId": "liubao-town",
-    "sectionKey": "old-population",
-    "label": "The original Liubao bush",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "原种六堡茶",
-        "pinyin": "yuánzhǒng Liùbǎo chá",
-        "gloss": "original Liubao tea plant"
-      },
-      {
-        "original": "群体种",
-        "pinyin": "qúntǐ zhǒng",
-        "gloss": "seed-grown population"
-      },
-      {
-        "original": "槠叶",
-        "pinyin": "zhūyè",
-        "gloss": "the Hunan bush some say it came from"
-      }
-    ],
-    "rev": 1,
-    "scope": "The native landrace and its disputed origin",
-    "text": "The town's own tea plant is a population raised from seed, not one plant copied. It is a bush with medium leaves that sprouts early and stands cold and drought well. Neighbouring bushes differ in leaf shape and colour, and red or purple leaves turn up more often in the mountain gardens of Siliu and Buyi. Some growers say the stock came from Hunan about two hundred years ago. Others point to local trees with trunks 30 to 40 cm thick and say tea is far older here.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p17",
-      "global-tea-hut-2017-12-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The native landrace and its disputed origin",
-        "text": "The town's own tea plant is a population raised from seed, not one plant copied. It is a bush with medium leaves that sprouts early and stands cold and drought well. Neighbouring bushes differ in leaf shape and colour, and red or purple leaves turn up more often in the mountain gardens of Siliu and Buyi. Some growers say the stock came from Hunan about two hundred years ago. Others point to local trees with trunks 30 to 40 cm thick and say tea is far older here.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Plant description and both origin accounts checked",
-        "evidenceIds": [
-          "EVIDENCE-03F483EDF6EE618A6036FA8D",
-          "EVIDENCE-5AFD8A8BD5E27C5F08ABF834"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liubao-town:old-population-why",
-    "pageId": "liubao-town",
-    "sectionKey": "old-population-why",
-    "label": "A borrowed set of genes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "突肋茶",
-        "pinyin": "tūlèi chá",
-        "gloss": "Camellia costata"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetics of the Liubao tea population",
-    "text": "A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied.",
-    "sourceIds": [
-      "yao-liupao-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetics of the Liubao tea population",
-        "text": "A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Abstract opened; every number and the direction of the cross checked",
-        "evidenceIds": [
-          "EVIDENCE-34DA35BFEC7AFF75BADD9C4C",
-          "EVIDENCE-DD11AC2A3E389A8EF3E361D0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liubao-town:tea-street-history",
-    "pageId": "liubao-town",
-    "sectionKey": "tea-street-history",
-    "label": "Hekou Street",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nèi fēi",
-        "gloss": "inner ticket naming the maker"
-      },
-      {
-        "original": "茶庄",
-        "pinyin": "cházhuāng",
-        "gloss": "tea trading house"
-      }
-    ],
-    "rev": 1,
-    "scope": "The trading town up to the war",
-    "text": "The trade gathered on Hekou Street, beside the river. Merchants from Guangdong bought leaf there, steamed it into baskets, and sent it off by small boat on the first stage to Guangzhou. Some houses put a printed ticket inside the tea to prove whose it was. When Guangzhou fell in October 1938 the boats stopped, and two tea buyers were stranded in Liubao with their stock. They sold it in 1945, seven years old, at about four times the usual price, a story still told there as early proof of what age does for this tea.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p43",
-      "global-tea-hut-2017-12-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The trading town up to the war",
-        "text": "The trade gathered on Hekou Street, beside the river. Merchants from Guangdong bought leaf there, steamed it into baskets, and sent it off by small boat on the first stage to Guangzhou. Some houses put a printed ticket inside the tea to prove whose it was. When Guangzhou fell in October 1938 the boats stopped, and two tea buyers were stranded in Liubao with their stock. They sold it in 1945, seven years old, at about four times the usual price, a story still told there as early proof of what age does for this tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1938, 1945 and the price checked in the opened article; no tea house named",
-        "evidenceIds": [
-          "EVIDENCE-80F6B315B0A802B7BABA0280",
-          "EVIDENCE-BD4AD93AE4C76CFE7ED2885A"
-        ]
       }
     ],
     "pageVisibility": "public"

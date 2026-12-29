@@ -14,19 +14,35 @@ source_ids:
   - global-tea-hut-2021-06-p25
   - global-tea-hut-2021-06-p31
   - global-tea-hut-2021-06-p9
+  - ma-zhefeng-yibang-2022
+  - peoples-daily-yibang-steles-2022
 ---
+
+## The small leaf {#leaf}
+
+Most old tea in southern Yunnan has big leaves. Yibang is known for small ones. The smallest are round and tiny, and people call them cat's ear. The tea is fragrant and light, and it stays in the mouth for a long time. [cite:ma-zhefeng-yibang-2022] [cite:global-tea-hut-2021-06-p31]
+
+Old trees of cat’s ear grow around the village of Malishu. A willow leaf form and large leaf trees grow on the same mountain. All of them were raised from seed and have crossed freely for centuries, so one garden can hold several shapes of leaf. [cite:global-tea-hut-2018-06-p19] [cite:global-tea-hut-2021-06-p31]
+
+## Where the rules were carved in stone {#story}
+
+Yibang was the town that ran the tea mountains, and most of the emperor's pu'er was its own. In the good years about 90,000 people lived on the mountain. By the start of the twentieth century, fewer than a thousand were left on its main street.
+
+What those years were like is written on three stones. A local family, the Xus, gathered them from the ruins of the old government office and guild hall and kept them against a wall in their yard.
+
+The first is from 1738. Officials and soldiers had been forcing growers to sell cheap, and the stone forbids it. The land is thin and grows no rice, it says. The people are poor, and tea is all they have to live on.
+
+The second is from 1848. Sickness had come through two years running, and two out of every three pickers were dead. The tribute tea could not be sent on time, so every load sold was charged a little silver to help pay for it.
+
+The third is from 1888. Fever, wild animals and bandits killed many of the hired men who carried the tea, and families and bosses argued over the money. The stone settles it: a dead man's wages stop on the day the news reaches his family. [cite:global-tea-hut-2021-06-p31] [cite:peoples-daily-yibang-steles-2022]
 
 ## Where Yibang is {#where-it-is}
 
 Yibang is one of the old Six Great Tea Mountains, in the north of Mengla County in Xishuangbanna. It lies in Xiangming township with three others of the six, Manzhuan, Gedeng and Mangzhi. [cite:global-tea-hut-2021-06-p9] The name covers both the mountain and its old market town. In the Ming it was Mola Yibang, which in the Dai language means a place with tea trees and water wells. [cite:global-tea-hut-2021-06-p31] A later legend gives another origin: Zhuge Liang, the minister of the Three Kingdoms, left a wooden clapper here and the mountain was named for it. [cite:global-tea-hut-2018-12-p19]
 
-## The small leaf {#leaf}
-
-Old tea across southern Yunnan is mostly large leaf. Yibang is the mountain known for its small leaf. [cite:global-tea-hut-2018-06-p19] The smallest form is called cat's ear, and old trees of it grow around the village of Malishu. A willow leaf form and large leaf trees grow on the same mountain. All of them were raised from seed and have crossed freely for centuries, so one garden can hold several shapes of leaf. [cite:global-tea-hut-2021-06-p31]
-
 ## The capital of the tea mountains {#history-history}
 
-In the early and middle Qing, Yibang was the seat from which the Six Great Tea Mountains were run, and most of the tea they sent to the court was its own. In 1735 Cao Dangzhai was put in charge, and his family looked after the mountains for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. [cite:global-tea-hut-2021-06-p25] War, disease and closed trade routes then emptied it. By the early twentieth century fewer than a thousand people lived on Yibang Street. [cite:global-tea-hut-2021-06-p31]
+In 1735 Cao Dangzhai was put in charge of the Six Great Tea Mountains, with his seat at Yibang, and his family looked after them for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. [cite:global-tea-hut-2021-06-p25] War, disease and closed trade routes then emptied it. [cite:global-tea-hut-2021-06-p31]
 
 ## Gardens in the forest {#forest-gardens}
 

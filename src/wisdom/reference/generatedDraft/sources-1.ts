@@ -293,6 +293,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://productandservice.cofco.com/upload/1/zl/platform/1993169302277591040.pdf"
   },
   {
+    "sourceId": "chinanews-li-mingshan-2023",
+    "publisher": "China News Service",
+    "publisherRoleLabel": "News report",
+    "title": "A tea grower who came home to Yingde",
+    "author": "",
+    "publishedDate": "2023-02-28",
+    "url": "https://www.chinanews.com.cn/cj/2023/02-28/9962218.shtml"
+  },
+  {
     "sourceId": "cho-2007",
     "publisher": "Bioscience, Biotechnology, and Biochemistry",
     "publisherRoleLabel": "Original research",
@@ -462,6 +471,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025-04",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12073577/"
+  },
+  {
+    "sourceId": "dao-zhengyan-zhwiki",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Dao Zhengyan (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%88%80%E6%AD%A3%E5%BD%A6"
   },
   {
     "sourceId": "dayecha-zhwiki",
@@ -884,24 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: Winter 2014 Buddha's Palm Oolong, Pinglin, Taiwan",
     "author": "",
     "publishedDate": "2015-01",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2015-03-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Winter 2014 Jing Shuan Oolong, Ming Jian, Taiwan",
-    "author": "",
-    "publishedDate": "2015-03",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2015-04-p9",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Looking Into The Dragon's Well",
-    "author": "Wu De",
-    "publishedDate": "2015-04",
     "url": "https://globalteahut.org"
   }
 ];

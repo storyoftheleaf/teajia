@@ -5,6 +5,29 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "golden-bull",
+    "slug": "golden-bull",
+    "kind": "leaf_grade",
+    "label": "Golden Bull",
+    "visibility": "draft",
+    "nativeName": "金牛",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "what-it-is",
+        "label": "A product name, not a grade",
+        "sourceIds": []
+      },
+      {
+        "key": "maker",
+        "label": "Who Hengfengyuan is",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "golden-flower",
     "slug": "golden-flower",
     "kind": "leaf_grade",
@@ -529,6 +552,44 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "gunpowder",
+    "slug": "gunpowder",
+    "kind": "tea_type",
+    "label": "Gunpowder",
+    "visibility": "public",
+    "nativeName": "珠茶",
+    "parentId": "green",
+    "madeIn": [
+      "zhejiang"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-gunpowder-tea",
+      "wikipedia-maghrebi-mint-tea"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What gunpowder tea is",
+        "sourceIds": [
+          "wikipedia-gunpowder-tea"
+        ]
+      },
+      {
+        "key": "dyed-green",
+        "label": "The men with blue hands",
+        "sourceIds": []
+      },
+      {
+        "key": "morocco",
+        "label": "How it came to Morocco",
+        "sourceIds": [
+          "wikipedia-maghrebi-mint-tea"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gushu",
     "slug": "gushu",
     "kind": "leaf_grade",
@@ -860,74 +921,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "honey-fragrance",
-    "slug": "honey-fragrance",
-    "kind": "leaf_grade",
-    "label": "Honey fragrance, mi xiang",
-    "visibility": "public",
-    "nativeName": "蜜香",
-    "classOf": "any",
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "cicada-black-2026",
-      "global-tea-hut-2018-09-p61",
-      "kong-jinguanyin-2025",
-      "li-beauty-2023",
-      "qin-2015",
-      "scott-2020"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A scent asked of the leaf",
-        "sourceIds": [
-          "cicada-black-2026",
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "farming",
-        "label": "A pest that growers keep",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p61",
-          "qin-2015",
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "diol-why",
-        "label": "From a bite to a honeyed molecule",
-        "sourceIds": [
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "red-why",
-        "label": "What happens when it is made red",
-        "sourceIds": [
-          "cicada-black-2026"
-        ]
-      },
-      {
-        "key": "how-much",
-        "label": "More bites are not more honey",
-        "sourceIds": [
-          "kong-jinguanyin-2025",
-          "li-beauty-2023",
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "cicada-black-2026",
-          "li-beauty-2023"
-        ]
       }
     ]
   }

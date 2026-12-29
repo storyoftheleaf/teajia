@@ -5,6 +5,203 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "shui-jin-gui",
+    "slug": "shui-jin-gui",
+    "kind": "cultivar",
+    "label": "Shui Jin Gui",
+    "visibility": "public",
+    "nativeName": "水金龟",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites",
+      "global-tea-hut-2019-09-p45",
+      "jiang-2024-fujian-snp",
+      "liu-2022-oolong-chloroplast",
+      "wikipedia-zh-shuijingui"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The Golden Water Turtle",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45",
+          "wikipedia-zh-shuijingui"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "What the DNA says about its family",
+        "sourceIds": [
+          "jiang-2024-fujian-snp",
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The bush and where it grows",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "A lively leaf on paper",
+        "sourceIds": [
+          "chen-2018-wuyi-metabolites"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shui-xian",
+    "slug": "shui-xian",
+    "kind": "cultivar",
+    "label": "Shui Xian",
+    "visibility": "public",
+    "nativeName": "水仙",
+    "growsIn": "fujian",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p55",
+      "li-cp-2021",
+      "liu-2022-oolong-chloroplast",
+      "wiki-shuixian-zh",
+      "zhang-wuyi-2024",
+      "zheng-laocong-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A big-leafed bush from northern Fujian",
+        "sourceIds": [
+          "wiki-shuixian-zh",
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The tree by the temple",
+        "sourceIds": [
+          "wiki-shuixian-zh"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "Three sets of chromosomes",
+        "sourceIds": [
+          "li-cp-2021"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "A small tree left unpruned",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p55",
+          "li-cp-2021"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "One bush, several teas",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p55",
+          "wiki-shuixian-zh"
+        ]
+      },
+      {
+        "key": "old-bush-why",
+        "label": "What the old bushes smell of",
+        "sourceIds": [
+          "zheng-laocong-2025"
+        ]
+      },
+      {
+        "key": "lookalikes",
+        "label": "Phoenix Shui Xian is another plant",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "zheng-laocong-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "si-ji-chun",
+    "slug": "si-ji-chun",
+    "kind": "cultivar",
+    "label": "Si Ji Chun (Four Seasons Spring)",
+    "visibility": "public",
+    "nativeName": "四季春",
+    "growsIn": "muzha",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2013-06-p2",
+      "global-tea-hut-2016-09-p29",
+      "global-tea-hut-2019-11-p4",
+      "hu-tea-germplasm-2014"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Si Ji Chun is",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p29",
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "first-bush",
+        "label": "The first bush",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p29"
+        ]
+      },
+      {
+        "key": "dna-why",
+        "label": "Why DNA points to Qing Xin",
+        "sourceIds": [
+          "global-tea-hut-2019-11-p4",
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The bush",
+        "sourceIds": [
+          "global-tea-hut-2013-06-p2",
+          "global-tea-hut-2016-09-p29"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2013-06-p2",
+          "global-tea-hut-2019-11-p4"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "sichuan-dark",
     "slug": "sichuan-dark",
     "kind": "tea_type",
@@ -769,209 +966,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A pile measured in hours",
         "sourceIds": [
           "yu-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tie-bing",
-    "slug": "tie-bing",
-    "kind": "leaf_grade",
-    "label": "Iron cake",
-    "visibility": "public",
-    "nativeName": "铁饼",
-    "classOf": "puer",
-    "leaf": "sheng",
-    "sourceIds": [
-      "aw-puerh-storage-2026",
-      "global-tea-hut-2014-09-p15",
-      "ma-storage-2026",
-      "wikipedia-puer"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What an iron cake is",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Metal in place of cloth",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "ageing-why",
-        "label": "Why a dense disc keeps its youth",
-        "sourceIds": [
-          "aw-puerh-storage-2026",
-          "global-tea-hut-2014-09-p15",
-          "ma-storage-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tie-guan-yin",
-    "slug": "tie-guan-yin",
-    "kind": "cultivar",
-    "label": "Tie Guan Yin, the plant",
-    "visibility": "public",
-    "nativeName": "铁观音",
-    "growsIn": "anxi",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4",
-      "guo-tieguanyin-benshan-2019",
-      "hu-oolong-spectra-2022",
-      "kong-jinguanyin-2025",
-      "wang-snp-pedigree-2022",
-      "wikipedia-zh-tieguanyin-2026",
-      "zhang-tieguanyin-genome-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The bush behind the name",
-        "sourceIds": [
-          "guo-tieguanyin-benshan-2019",
-          "wikipedia-zh-tieguanyin-2026"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "Two first bushes",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "guo-tieguanyin-benshan-2019"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "Known children, unknown parents",
-        "sourceIds": [
-          "kong-jinguanyin-2025",
-          "wang-snp-pedigree-2022"
-        ]
-      },
-      {
-        "key": "clone-why",
-        "label": "Why every bush is a cutting",
-        "sourceIds": [
-          "zhang-tieguanyin-genome-2021"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "Leaf and shoot",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4",
-          "guo-tieguanyin-benshan-2019"
-        ]
-      },
-      {
-        "key": "taiwan",
-        "label": "The bush and the name in Taiwan",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-tieguanyin-2026"
-        ]
-      },
-      {
-        "key": "lookalikes",
-        "label": "Its stand-ins",
-        "sourceIds": [
-          "hu-oolong-spectra-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tie-luo-han",
-    "slug": "tie-luo-han",
-    "kind": "cultivar",
-    "label": "Tie Luo Han",
-    "visibility": "public",
-    "nativeName": "铁罗汉",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites",
-      "global-tea-hut-2019-09-p45",
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast",
-      "wikipedia-tieluohan",
-      "yue-2023-wuyi-aroma"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The Iron Arhat",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45",
-          "wikipedia-tieluohan"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "Where the first bush stood",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "What the DNA says about its family",
-        "sourceIds": [
-          "jiang-2024-fujian-snp",
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The bush",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "What the leaf carries",
-        "sourceIds": [
-          "chen-2018-wuyi-metabolites"
-        ]
-      },
-      {
-        "key": "aroma",
-        "label": "Roast ahead of perfume",
-        "sourceIds": [
-          "yue-2023-wuyi-aroma"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
         ]
       }
     ]

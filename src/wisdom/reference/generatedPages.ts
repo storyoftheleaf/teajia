@@ -3261,6 +3261,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "enshi-yulu",
+      "slug": "enshi-yulu",
+      "kind": "tea_type",
+      "label": "Enshi Yulu",
+      "nativeName": "恩施玉露",
+      "parentId": "green",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "ihchina-enshi-yulu",
+        "peoples-daily-enshi-2023",
+        "tea-society-enshi-yulu-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Enshi Yulu is",
+          "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
+          "sourceIds": [
+            "ihchina-enshi-yulu",
+            "tea-society-enshi-yulu-2020"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "One word changed in the war",
+          "text": "In the Qing, China’s last dynasty, a tea merchant named Lan, in the village of Huanglianxi, built his own stove and made a tea he called yu lü, jade green. One account puts him in 1680, another some decades later.\n\nIn 1939, with the war on and the provincial government moved up into these mountains, Yang Runzhi, who ran a tea factory at Qingyangba, reworked it. The new tea was greener and fresher, with down as white as jade, and he changed one word of the name. Yu lü became yu lu, jade dew.",
+          "sourceIds": [
+            "ihchina-enshi-yulu",
+            "tea-society-enshi-yulu-2020"
+          ]
+        },
+        {
+          "key": "revival",
+          "label": "Go over the old",
+          "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
+          "sourceIds": [
+            "peoples-daily-enshi-2023",
+            "tea-society-enshi-yulu-2020"
+          ]
+        }
+      ]
+    },
+    {
       "id": "fengqing",
       "slug": "fengqing",
       "kind": "tea_area",
@@ -3903,12 +3946,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "yunnan",
       "leaf": "sheng",
       "sourceIds": [
+        "dao-zhengyan-zhwiki",
         "global-tea-hut-2018-06-p37",
         "global-tea-hut-2018-06-p43",
         "global-tea-hut-2018-12-p19",
         "global-tea-hut-2021-06-p31",
         "global-tea-hut-2021-06-p9",
-        "puer-mountain-aroma-2024"
+        "jino-people-zhwiki",
+        "puer-mountain-aroma-2024",
+        "sohu-gedeng-2018",
+        "sohu-gedeng-kongming-2026"
       ],
       "sections": [
         {
@@ -3921,6 +3968,41 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "gedeng-leaf",
+          "label": "Gedeng: the leaf",
+          "text": "Guides disagree about Gedeng. Some say its leaf is mostly large, others mostly small and medium. The dry tea is black and glossy, and the liquor is golden and smooth, with a bitterness that has sweetness inside it.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p37",
+            "sohu-gedeng-2018",
+            "sohu-gedeng-kongming-2026"
+          ]
+        },
+        {
+          "key": "gedeng-story",
+          "label": "Gedeng: the mountain of the king tree",
+          "text": "Gedeng is the smallest of the six mountains, and it had the most famous tree. The old records of the region say it stood taller than every tea tree around it, and that nobody picked until wine had been poured for it.\n\nPeople said Zhuge Liang had left it there. He was the great strategist of the Three Kingdoms, who marched south about 1,800 years ago, and tea growers here still honour him as the father of tea. The tree faced a mountain that carries his other name, Kongming.\n\nIn the Qing, they say, thousands of people came to the long grassy slope beside the tree. They bowed towards Kongming Mountain, poured wine, sang and danced. Whatever you sang from that ridge, the mountain sang back.\n\nThe tree died about a hundred years ago. What is left is the hole where it stood. People call it the king tree pit, and villagers still come and make offerings to it.",
+          "sourceIds": [
+            "global-tea-hut-2018-12-p19",
+            "sohu-gedeng-2018"
+          ]
+        },
+        {
+          "key": "mangzhi-leaf",
+          "label": "Mangzhi: the leaf",
+          "text": "Chinese guides to the mountain describe small and medium leaf for the most part, with some large leaf mixed in. The tea is soft and flowery. The bitterness is short, and sweetness comes quickly after it.",
+          "sourceIds": []
+        },
+        {
+          "key": "mangzhi-story",
+          "label": "Mangzhi: where a killing changed who ruled the tea",
+          "text": "In 1728 a tea merchant from Jiangxi was buying on Mangzhi. He insulted the wife of a local man named Ma Bupeng, and Ma killed him. Some tell it as an affair.\n\nIt could have ended there. But Ortai, the governor-general, wanted these mountains under the emperor's own officials, and a powerful Dai lord named Dao Zhengyan stood in the way. Ortai blamed the killing on him and sent in soldiers.\n\nMa ran. The soldiers chased him as far as Yibang, and the Dai and Hani people there rose up against them. They were beaten and scattered across the Mekong. Ma and Dao were both caught, taken to Kunming and executed as rebels.\n\nThe next year, 1729, the government set up Pu'er prefecture, and put a fort with five hundred soldiers on the mountain of Youle. The tea takes its name from the town of Pu'er, and from then on the town had the tea mountains under it.",
+          "sourceIds": [
+            "dao-zhengyan-zhwiki",
+            "global-tea-hut-2018-12-p19",
+            "jino-people-zhwiki"
+          ]
+        },
+        {
           "key": "history-history",
           "label": "The market at Niuguntang",
           "text": "In the Qing tea years, four market streets grew up on these mountains: Yibang, Mangong, Manzhuan and Niuguntang. Niuguntang, the buffalo wallow, was Mangzhi's, and horse caravans carried tea back and forth between it and the others. When the older mountains declined in the nineteenth century, Yiwu took over their trade. In 1912 the Yiwu area made more tea than Yibang, Mansa, Manzhuan and Gedeng put together.",
@@ -3930,17 +4012,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
-          "key": "tea-king-tree",
-          "label": "The king trees of Gedeng",
-          "text": "Gedeng is remembered for its king trees. Ruan Fu, writing about Pu'er tea in the Qing, recorded tea trees on the mountain that were taller and larger than the rest. Local people said Zhuge Liang had left them, and made offerings to them before the first picking of the year. It is a legend about particular trees of that time, and tells nothing about the age of the trees behind a Gedeng tea today.",
-          "sourceIds": [
-            "global-tea-hut-2018-12-p19"
-          ]
-        },
-        {
           "key": "the-tea",
-          "label": "The trees and the tea",
-          "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through, and Gedeng is one of the places known for them. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan. Today neither Gedeng nor Mangzhi has a character people agree on as they do for Yiwu or Yibang.",
+          "label": "The old gardens",
+          "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan.",
           "sourceIds": [
             "global-tea-hut-2018-06-p37",
             "global-tea-hut-2018-12-p19"
@@ -4617,6 +4691,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. The pollen parent stays unseen.",
           "sourceIds": [
             "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gunpowder",
+      "slug": "gunpowder",
+      "kind": "tea_type",
+      "label": "Gunpowder",
+      "nativeName": "珠茶",
+      "parentId": "green",
+      "madeIn": [
+        "zhejiang"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "wikipedia-gunpowder-tea",
+        "wikipedia-maghrebi-mint-tea"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What gunpowder tea is",
+          "text": "Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.\n\nThe English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.",
+          "sourceIds": [
+            "wikipedia-gunpowder-tea"
+          ]
+        },
+        {
+          "key": "dyed-green",
+          "label": "The men with blue hands",
+          "text": "Buyers abroad wanted green tea of every kind to look evenly green, so some workshops made it so. When the Scottish plant hunter Robert Fortune watched green tea being finished for export in the middle of the 1800s, the workmen’s hands were blue. The man in charge was grinding Prussian blue, a paint colour, with gypsum, the mineral in plaster, and the powder went into the leaf. The people there did not colour the tea they drank themselves.",
+          "sourceIds": []
+        },
+        {
+          "key": "morocco",
+          "label": "How it came to Morocco",
+          "text": "Gunpowder found its lasting home in Morocco, with fresh mint and sugar. The usual story is that the Crimean War shut British merchants out of the Baltic in the 1850s, and they sold their tea in Moroccan ports instead. A historian of Moroccan tea, Graham Cornwell, went looking for the source of that story and found that nobody who tells it gives one. A British traveller in the 1840s, James Richardson, already found tea being drunk there all day long.",
+          "sourceIds": [
+            "wikipedia-maghrebi-mint-tea"
           ]
         }
       ]
@@ -6636,9 +6750,30 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2021-06-p39",
         "global-tea-hut-2021-06-p41",
         "jino-people-zhwiki",
+        "sina-jino-mountain",
         "wu-tea-garden-orchids-2024"
       ],
       "sections": [
+        {
+          "key": "leaf",
+          "label": "Strong tea from smaller leaves",
+          "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p39",
+            "global-tea-hut-2021-06-p41"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "The people who were left behind",
+          "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
+          "sourceIds": [
+            "global-tea-hut-2018-12-p19",
+            "global-tea-hut-2021-06-p41",
+            "jino-people-zhwiki",
+            "sina-jino-mountain"
+          ]
+        },
         {
           "key": "where-it-is",
           "label": "Youle, now Jinuo",
@@ -6651,21 +6786,18 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "people",
-          "label": "The Jino and their tea",
-          "text": "The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known.",
+          "label": "Why the name stayed quiet",
+          "text": "Until about 2013 most growers here sold their leaf fresh and left the making to others, which is part of why Youle stayed quiet while its neighbours became known.",
           "sourceIds": [
-            "global-tea-hut-2018-12-p19",
-            "global-tea-hut-2021-06-p39",
             "global-tea-hut-2021-06-p41"
           ]
         },
         {
           "key": "history-history",
-          "label": "A fort, then rubber",
-          "text": "In 1729 the Qing court put an official on Youle with a brick wall and 500 soldiers. Rebellion and malaria drove the office back to Simao within about seven years. In the Republic, a quarrel with merchants over tea brought in troops, and the people fled. Rubber came with the state farms of the 1960s and took over many slopes. Then in 1979 the Jino were recognised as one of China's peoples and the mountain took their name, which left buyers unsure where Youle had gone.",
+          "label": "Rubber, and a new name",
+          "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
           "sourceIds": [
-            "global-tea-hut-2021-06-p41",
-            "jino-people-zhwiki"
+            "global-tea-hut-2021-06-p41"
           ]
         },
         {
@@ -6678,8 +6810,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "known-for",
-          "label": "What Youle is known for",
-          "text": "Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. Manzhuan is called the strongest of the six as well, so the title is shared.",
+          "label": "First on the list",
+          "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
           "sourceIds": [
             "global-tea-hut-2021-06-p35",
             "global-tea-hut-2021-06-p41"
@@ -7120,6 +7252,50 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "On the Kyoto list of 1954",
           "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "korean-green-tea",
+      "slug": "korean-green-tea",
+      "kind": "tea_type",
+      "label": "Korean green tea",
+      "nativeName": "녹차",
+      "parentId": "green",
+      "leaf": "green",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p27",
+        "wikipedia-cho-ui",
+        "wikipedia-chong-yagyong",
+        "wikipedia-korean-tea",
+        "wikipedia-korean-tea-ceremony"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Korean green tea is",
+          "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p27"
+          ]
+        },
+        {
+          "key": "forgotten",
+          "label": "A tea a king did not know",
+          "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
+          "sourceIds": [
+            "wikipedia-korean-tea",
+            "wikipedia-korean-tea-ceremony"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "The man who begged for tea in a poem",
+          "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
+          "sourceIds": [
+            "wikipedia-cho-ui",
+            "wikipedia-chong-yagyong"
+          ]
         }
       ]
     },
@@ -8232,6 +8408,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "lushan-yunwu",
+      "slug": "lushan-yunwu",
+      "kind": "tea_type",
+      "label": "Lushan cloud tea",
+      "nativeName": "庐山云雾",
+      "parentId": "green",
+      "leaf": "green",
+      "sourceIds": [
+        "paper-bai-juyi-lushan",
+        "paper-lushan-clouds-2024",
+        "peoples-daily-lushan-2023",
+        "tea-society-lushan-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Lushan cloud tea is",
+          "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
+          "sourceIds": [
+            "paper-lushan-clouds-2024",
+            "tea-society-lushan-2021"
+          ]
+        },
+        {
+          "key": "monks",
+          "label": "The tea the monks climbed for",
+          "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
+          "sourceIds": [
+            "peoples-daily-lushan-2023",
+            "tea-society-lushan-2021"
+          ]
+        },
+        {
+          "key": "bai-juyi",
+          "label": "A letter from the hut",
+          "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+          "sourceIds": [
+            "paper-bai-juyi-lushan"
+          ]
+        }
+      ]
+    },
+    {
       "id": "luxi",
       "slug": "luxi",
       "kind": "tea_area",
@@ -8519,9 +8738,27 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2021-06-p35",
         "global-tea-hut-2021-06-p41",
         "global-tea-hut-2021-06-p9",
+        "netease-manzhuan-2021",
         "unpruned-tea-trees-yunnan-2022"
       ],
       "sections": [
+        {
+          "key": "leaf",
+          "label": "One of the two strong ones",
+          "text": "This is one of the two strong ones, with Youle. The dry leaf is very dark. The liquor is powerful, and the bitterness sits inside something sweet and smooth and takes its time to show itself.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p35"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "The tea inside other people’s cakes",
+          "text": "Qing writers put Manzhuan beside Yibang as the best tasting of the six. Yet much of its tea was sold under someone else's name.\n\nIt had plenty of tea gardens and very few tea companies. So by the late Qing, the famous houses in Yiwu were buying Manzhuan leaf and pressing it under their own names. There is a saying about it: half of a Yiwu cake is Manzhuan tea.\n\nThree families did well here, the Fengs, the Weis and the Quans. The foundation stones of the Feng house ran more than forty metres. Then came the fires, and then the war, and the trade fell away. Today only about twenty households live in Manzhuang, the old main village, and nearly all of them are still Feng, Wei or Quan.\n\nGrowers remember when tea made a poor present. Relatives who lived far away wanted cured pork. Now they ask for the tea.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p35",
+            "netease-manzhuan-2021"
+          ]
+        },
         {
           "key": "where-it-is",
           "label": "Where Manzhuan is",
@@ -8535,7 +8772,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "history-history",
           "label": "A rich mountain before the fires",
-          "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then. Qing writers named Yibang and Manzhuan together as the mountains with the good taste. Several fires and other disasters later broke the trade and scattered the people.",
+          "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then.",
           "sourceIds": [
             "global-tea-hut-2021-06-p25",
             "global-tea-hut-2021-06-p35"
@@ -8551,8 +8788,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "known-for",
-          "label": "What Manzhuan is known for",
-          "text": "Manzhuan is known as one of the strong teas of the six mountains: a very dark leaf and a powerful liquor, with bitterness folded into a sweet, smooth body that opens slowly. The reputation is old. A Qing book of medicines already called its tea bitter and potent. Youle, across the county line in Jinghong, is called the strongest of the six just as often.",
+          "label": "An old reputation",
+          "text": "A Qing book of medicines already called Manzhuan tea bitter and potent. People still name it the strongest of the six. Youle, across the county line in Jinghong, is called the strongest just as often.",
           "sourceIds": [
             "global-tea-hut-2018-12-p19",
             "global-tea-hut-2021-06-p35",
@@ -14813,7 +15050,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "forest-terrace-tea-sandu-2026",
-        "global-tea-hut-2018-06-p25",
         "global-tea-hut-2018-06-p37",
         "global-tea-hut-2021-06-p17"
       ],
@@ -14827,17 +15063,25 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
-          "key": "wangong-history",
-          "label": "The village that vanished",
-          "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
+          "key": "leaf",
+          "label": "Mansa: tea from deep forest",
+          "text": "The old trees here are scattered through deep forest, under much taller trees, so they get little sun and grow slowly. The tea is thick and sweet, very fragrant, and it tastes wild.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p17"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "The mountain that lost its name to Yiwu",
+          "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
           "sourceIds": [
             "global-tea-hut-2021-06-p17"
           ]
         },
         {
           "key": "found-again-history",
-          "label": "Found again",
-          "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+          "label": "Who picks it now",
+          "text": "Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
           "sourceIds": [
             "global-tea-hut-2021-06-p17"
           ]
@@ -14845,9 +15089,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "forest-and-cup",
           "label": "Slow trees, small harvests",
-          "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
+          "text": "The trees are too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard.",
           "sourceIds": [
-            "global-tea-hut-2018-06-p25",
             "global-tea-hut-2018-06-p37"
           ]
         },
@@ -16689,9 +16932,30 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2018-12-p19",
         "global-tea-hut-2021-06-p25",
         "global-tea-hut-2021-06-p31",
-        "global-tea-hut-2021-06-p9"
+        "global-tea-hut-2021-06-p9",
+        "ma-zhefeng-yibang-2022",
+        "peoples-daily-yibang-steles-2022"
       ],
       "sections": [
+        {
+          "key": "leaf",
+          "label": "The small leaf",
+          "text": "Most old tea in southern Yunnan has big leaves. Yibang is known for small ones. The smallest are round and tiny, and people call them cat's ear. The tea is fragrant and light, and it stays in the mouth for a long time.\n\nOld trees of cat’s ear grow around the village of Malishu. A willow leaf form and large leaf trees grow on the same mountain. All of them were raised from seed and have crossed freely for centuries, so one garden can hold several shapes of leaf.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p19",
+            "global-tea-hut-2021-06-p31",
+            "ma-zhefeng-yibang-2022"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "Where the rules were carved in stone",
+          "text": "Yibang was the town that ran the tea mountains, and most of the emperor's pu'er was its own. In the good years about 90,000 people lived on the mountain. By the start of the twentieth century, fewer than a thousand were left on its main street.\n\nWhat those years were like is written on three stones. A local family, the Xus, gathered them from the ruins of the old government office and guild hall and kept them against a wall in their yard.\n\nThe first is from 1738. Officials and soldiers had been forcing growers to sell cheap, and the stone forbids it. The land is thin and grows no rice, it says. The people are poor, and tea is all they have to live on.\n\nThe second is from 1848. Sickness had come through two years running, and two out of every three pickers were dead. The tribute tea could not be sent on time, so every load sold was charged a little silver to help pay for it.\n\nThe third is from 1888. Fever, wild animals and bandits killed many of the hired men who carried the tea, and families and bosses argued over the money. The stone settles it: a dead man's wages stop on the day the news reaches his family.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p31",
+            "peoples-daily-yibang-steles-2022"
+          ]
+        },
         {
           "key": "where-it-is",
           "label": "Where Yibang is",
@@ -16703,18 +16967,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
-          "key": "leaf",
-          "label": "The small leaf",
-          "text": "Old tea across southern Yunnan is mostly large leaf. Yibang is the mountain known for its small leaf. The smallest form is called cat's ear, and old trees of it grow around the village of Malishu. A willow leaf form and large leaf trees grow on the same mountain. All of them were raised from seed and have crossed freely for centuries, so one garden can hold several shapes of leaf.",
-          "sourceIds": [
-            "global-tea-hut-2018-06-p19",
-            "global-tea-hut-2021-06-p31"
-          ]
-        },
-        {
           "key": "history-history",
           "label": "The capital of the tea mountains",
-          "text": "In the early and middle Qing, Yibang was the seat from which the Six Great Tea Mountains were run, and most of the tea they sent to the court was its own. In 1735 Cao Dangzhai was put in charge, and his family looked after the mountains for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. War, disease and closed trade routes then emptied it. By the early twentieth century fewer than a thousand people lived on Yibang Street.",
+          "text": "In 1735 Cao Dangzhai was put in charge of the Six Great Tea Mountains, with his seat at Yibang, and his family looked after them for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. War, disease and closed trade routes then emptied it.",
           "sourceIds": [
             "global-tea-hut-2021-06-p25",
             "global-tea-hut-2021-06-p31"
@@ -16868,6 +17123,45 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Baozhong and oolong are what it was bred for, and it can go well beyond the light end. When station tea makers produced reference teas to the national standard for a 2026 study, they used number 20 for one of the three Wenshan Baozhong batches and for one of the three red oolongs, a far more oxidised style.",
           "sourceIds": [
             "hung-taiwan-native-teas-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yingde-red",
+      "slug": "yingde-red",
+      "kind": "tea_type",
+      "label": "Yingde red",
+      "nativeName": "英德红茶",
+      "parentId": "red",
+      "madeIn": [
+        "guangdong"
+      ],
+      "leaf": "red",
+      "sourceIds": [
+        "chinanews-li-mingshan-2023",
+        "nanfang-yinghong-2013",
+        "paper-yinghong-jinhao",
+        "xinhua-yingde-red-2023"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Yingde red is",
+          "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute.\n\nIt grows fast, and its buds are thick with down, which turns gold in the finished tea. The cup is deep red, full and sweet.",
+          "sourceIds": [
+            "paper-yinghong-jinhao",
+            "xinhua-yingde-red-2023"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "A tea that people starting again made their own",
+          "text": "The seed came in 1956, and by 1959 there was red tea to send abroad. For thirty years most of it left the country as broken leaf, tea chopped small.\n\nLi Mingshan, a tea grower there now, was nine when he left Vietnam with his father in September 1978. More than ten thousand ethnic Chinese who had to leave Vietnam were settled on the Yingde tea farm around then. When Li finished school in 1987 he learned tea there, like his father. Four years later the state gave up its hold on buying and selling tea, and Yingde’s trade in broken leaf collapsed. No. 9 was growing in little more than the institute’s own plots. Around 2002 Li gave up and planted fruit.\n\nIn 2008 the city offered farmers No. 9 and free teaching. Many doubted it, because nobody had yet made it pay. Li rented four mu, about a quarter of a hectare, and the leaf sold as soon as it was picked. By 2023 every household in his village was growing tea.",
+          "sourceIds": [
+            "chinanews-li-mingshan-2023",
+            "nanfang-yinghong-2013",
+            "paper-yinghong-jinhao"
           ]
         }
       ]
@@ -18091,6 +18385,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://productandservice.cofco.com/upload/1/zl/platform/1993169302277591040.pdf"
     },
     {
+      "sourceId": "chinanews-li-mingshan-2023",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "A tea grower who came home to Yingde",
+      "author": "",
+      "publishedDate": "2023-02-28",
+      "url": "https://www.chinanews.com.cn/cj/2023/02-28/9962218.shtml"
+    },
+    {
       "sourceId": "cho-2007",
       "publisher": "Bioscience, Biotechnology, and Biochemistry",
       "publisherRoleLabel": "Original research",
@@ -18215,6 +18518,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2025-04",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12073577/"
+    },
+    {
+      "sourceId": "dao-zhengyan-zhwiki",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Dao Zhengyan (Chinese Wikipedia)",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%88%80%E6%AD%A3%E5%BD%A6"
     },
     {
       "sourceId": "dayecha-zhwiki",
@@ -18673,6 +18985,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "title": "Tea of the Month: Ruby Red, Taiwan 18, Red Tea, Sun Moon Lake, Taiwan",
       "author": "",
       "publishedDate": "2016-03",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2016-05-p27",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Varietals of Korean Green Tea",
+      "author": "Brother Anthony of Taizé",
+      "publishedDate": "2016-05",
       "url": "https://globalteahut.org"
     },
     {
@@ -19810,6 +20131,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787839/"
     },
     {
+      "sourceId": "ihchina-enshi-yulu",
+      "publisher": "China Intangible Cultural Heritage",
+      "publisherRoleLabel": "National list of living heritage",
+      "title": "The making of Enshi Yulu",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.ihchina.cn/project_details/14616.html"
+    },
+    {
       "sourceId": "japan-breeding-review-2026",
       "publisher": "Breeding Science",
       "publisherRoleLabel": "Original research",
@@ -20341,6 +20671,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.ipucha.com/mingjia/mingjialuncha/14633.html"
     },
     {
+      "sourceId": "ma-zhefeng-yibang-2022",
+      "publisher": "Sina",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Notes from Yibang tea mountain",
+      "author": "Ma Zhefeng",
+      "publishedDate": "2022-04-02",
+      "url": "https://k.sina.cn/article_2123370462_7e900fde00101h68t.html"
+    },
+    {
       "sourceId": "marshaln-young-puer-2013",
       "publisher": "A Tea Addict's Journal",
       "publisherRoleLabel": "Community",
@@ -20485,6 +20824,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
     },
     {
+      "sourceId": "nanfang-yinghong-2013",
+      "publisher": "Southern Daily, carried by China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "The overseas Chinese of Yinghong town",
+      "author": "",
+      "publishedDate": "2013-04-17",
+      "url": "https://www.chinanews.com.cn/qxcz/2013/04-17/4738129.shtml"
+    },
+    {
       "sourceId": "netease-keemun-origins",
       "publisher": "NetEase",
       "publisherRoleLabel": "Tea writer",
@@ -20492,6 +20840,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://www.163.com/dy/article/FV3DP03L0532B0PR.html"
+    },
+    {
+      "sourceId": "netease-manzhuan-2021",
+      "publisher": "NetEase",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Manzhuan, the undervalued mountain",
+      "author": "",
+      "publishedDate": "2021-09-24",
+      "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
     },
     {
       "sourceId": "niu-three-black-teas-2022",
@@ -20584,6 +20941,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://doaj.org/article/b6ba520b6db74b5da07494371c9f0a24"
     },
     {
+      "sourceId": "paper-bai-juyi-lushan",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "History feature",
+      "title": "Three dreams of you last night: Bai Juyi and Yuan Zhen",
+      "author": "",
+      "publishedDate": "2021-01-05",
+      "url": "https://www.thepaper.cn/newsDetail_forward_10595716"
+    },
+    {
       "sourceId": "paper-dian-hong-war-2020",
       "publisher": "The Paper",
       "publisherRoleLabel": "History feature",
@@ -20593,6 +20959,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.thepaper.cn/newsDetail_forward_10500451"
     },
     {
+      "sourceId": "paper-lushan-clouds-2024",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Weather service article",
+      "title": "Lushan, China’s capital of cloud",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://m.thepaper.cn/newsDetail_forward_27211430"
+    },
+    {
       "sourceId": "paper-tongmu-park-2019",
       "publisher": "The Paper",
       "publisherRoleLabel": "News report",
@@ -20600,6 +20975,42 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2019-09-23",
       "url": "https://www.thepaper.cn/newsDetail_forward_4479417"
+    },
+    {
+      "sourceId": "paper-yinghong-jinhao",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Tea institute article",
+      "title": "From golden down to golden fur: the story of Yinghong No. 9",
+      "author": "",
+      "publishedDate": "2023",
+      "url": "https://www.thepaper.cn/newsDetail_forward_22773700"
+    },
+    {
+      "sourceId": "peoples-daily-enshi-2023",
+      "publisher": "People’s Daily",
+      "publisherRoleLabel": "News report",
+      "title": "One green leaf, and the livelihoods it carries",
+      "author": "",
+      "publishedDate": "2023-07-07",
+      "url": "https://paper.people.com.cn/rmrb/html/2023-07/07/nw.D110000renmrb_20230707_1-13.htm"
+    },
+    {
+      "sourceId": "peoples-daily-lushan-2023",
+      "publisher": "People’s Daily Overseas Edition",
+      "publisherRoleLabel": "Travel feature",
+      "title": "Asking after tea on Lushan",
+      "author": "",
+      "publishedDate": "2023-06-08",
+      "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"
+    },
+    {
+      "sourceId": "peoples-daily-yibang-steles-2022",
+      "publisher": "People's Daily Overseas Edition",
+      "publisherRoleLabel": "News report",
+      "title": "To Yibang in search of the pu’er tea steles",
+      "author": "",
+      "publishedDate": "2022-02-24",
+      "url": "https://paper.people.com.cn/hwbwap/html/2022-02/24/content_25904791.htm"
     },
     {
       "sourceId": "phoenix-mountain-wiki",
@@ -20908,6 +21319,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://europepmc.org/article/MED/42561853"
     },
     {
+      "sourceId": "sina-jino-mountain",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Travel writer",
+      "title": "In a village on Jinuo Mountain",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
+    },
+    {
       "sourceId": "six-tea-mountains-enwiki",
       "publisher": "English Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -20924,6 +21344,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+    },
+    {
+      "sourceId": "sohu-gedeng-2018",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Gedeng tea mountain in three minutes",
+      "author": "",
+      "publishedDate": "2018-06-27",
+      "url": "https://www.sohu.com/a/238057485_250209"
+    },
+    {
+      "sourceId": "sohu-gedeng-kongming-2026",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Travel writer",
+      "title": "Gedeng, the Kongming legend and its tea",
+      "author": "",
+      "publishedDate": "2026-10-21",
+      "url": "https://www.sohu.com/a/1090789547_121123844"
     },
     {
       "sourceId": "sohu-yiwu-villages-2016",
@@ -21050,6 +21488,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8164267/"
+    },
+    {
+      "sourceId": "tea-society-enshi-yulu-2020",
+      "publisher": "China Tea Science Society",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Enshi Yulu and Japanese gyokuro",
+      "author": "",
+      "publishedDate": "2020",
+      "url": "https://m.thepaper.cn/newsDetail_forward_8130184"
+    },
+    {
+      "sourceId": "tea-society-lushan-2021",
+      "publisher": "China Tea Science Society",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Lushan Yunwu, a famous tea of history",
+      "author": "Huang Jigang",
+      "publishedDate": "2021",
+      "url": "https://m.thepaper.cn/newsDetail_forward_15143545"
     },
     {
       "sourceId": "tea-ssr-map-2014",
@@ -21682,6 +22138,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
     },
     {
+      "sourceId": "wikipedia-cho-ui",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Cho-ui",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Cho-ui"
+    },
+    {
+      "sourceId": "wikipedia-chong-yagyong",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Chŏng Yagyong",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Ch%C5%8Fng_Yagyong"
+    },
+    {
       "sourceId": "wikipedia-compressed-tea-2026",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -21916,6 +22390,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Genmaicha"
     },
     {
+      "sourceId": "wikipedia-gunpowder-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Gunpowder tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Gunpowder_tea"
+    },
+    {
       "sourceId": "wikipedia-gyokuro",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -22024,6 +22507,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Jin_Xuan_tea"
     },
     {
+      "sourceId": "wikipedia-korean-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Korean tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Korean_tea"
+    },
+    {
+      "sourceId": "wikipedia-korean-tea-ceremony",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Korean tea ceremony",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Korean_tea_ceremony"
+    },
+    {
       "sourceId": "wikipedia-kukicha",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -22076,6 +22577,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026-12",
       "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%AE%89%E7%93%9C%E7%89%87"
+    },
+    {
+      "sourceId": "wikipedia-maghrebi-mint-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Maghrebi mint tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Maghrebi_mint_tea"
     },
     {
       "sourceId": "wikipedia-matcha-en",
@@ -22823,6 +23333,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2023-04-13",
       "url": "https://www.news.cn/politics/2023-04/13/c_1129519309.htm"
+    },
+    {
+      "sourceId": "xinhua-yingde-red-2023",
+      "publisher": "Xinhua, carried by Phoenix News",
+      "publisherRoleLabel": "News report",
+      "title": "Yingde red tea",
+      "author": "",
+      "publishedDate": "2023",
+      "url": "https://news.ifeng.com/c/8PyOnHInepD"
     },
     {
       "sourceId": "xinyang-compare-2026",

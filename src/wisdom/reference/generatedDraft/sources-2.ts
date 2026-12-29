@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2015-03-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Winter 2014 Jing Shuan Oolong, Ming Jian, Taiwan",
+    "author": "",
+    "publishedDate": "2015-03",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2015-04-p9",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Looking Into The Dragon's Well",
+    "author": "Wu De",
+    "publishedDate": "2015-04",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2015-05-p21",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -56,6 +74,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: Ruby Red, Taiwan 18, Red Tea, Sun Moon Lake, Taiwan",
     "author": "",
     "publishedDate": "2016-03",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-05-p27",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Varietals of Korean Green Tea",
+    "author": "Brother Anthony of Taizé",
+    "publishedDate": "2016-05",
     "url": "https://globalteahut.org"
   },
   {
@@ -874,33 +901,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisherRoleLabel": "Tea magazine",
     "title": "Lao Man'e, by Luo Yingyin, Global Tea Hut, July 2021",
     "author": "",
-    "publishedDate": "2021-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-07-p39",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Lahu People",
-    "author": "Yan Jie",
-    "publishedDate": "2021-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-07-p41",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Hekai",
-    "author": "Luo Yingyin",
-    "publishedDate": "2021-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-07-p45",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Banpen",
-    "author": "Luo Yingyin",
     "publishedDate": "2021-07",
     "url": "https://globalteahut.org"
   }

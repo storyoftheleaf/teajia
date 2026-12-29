@@ -5,6 +5,148 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "long-jing-43",
+    "slug": "long-jing-43",
+    "kind": "cultivar",
+    "label": "Long Jing No. 43",
+    "visibility": "public",
+    "nativeName": "龙井43号",
+    "growsIn": "west-lake-hangzhou",
+    "leaf": "green",
+    "sourceIds": [
+      "longjing-peptides-2025",
+      "wang-2020-longjing43-genome"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Longjing 43 is",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "Why gardens plant it",
+        "sourceIds": [
+          "wang-2020-longjing43-genome"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "The clone and the crowd, measured",
+        "sourceIds": [
+          "longjing-peptides-2025"
+        ]
+      },
+      {
+        "key": "genome-why",
+        "label": "The bush whose genome was read",
+        "sourceIds": [
+          "wang-2020-longjing43-genome"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "long-jing-qunti-zhong",
+    "slug": "long-jing-qunti-zhong",
+    "kind": "cultivar",
+    "label": "Long Jing Qunti (seed grown population)",
+    "visibility": "public",
+    "nativeName": "龙井群体种",
+    "growsIn": "west-lake-hangzhou",
+    "leaf": "green",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023",
+      "longjing-altitude-2024",
+      "longjing-peptides-2025",
+      "wiki-xihu-longjing-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Qunti means",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh"
+        ]
+      },
+      {
+        "key": "seed-why",
+        "label": "Why no two bushes match",
+        "sourceIds": [
+          "lei-biluochun-gwas-2023"
+        ]
+      },
+      {
+        "key": "leaf",
+        "label": "Beside Number 43",
+        "sourceIds": [
+          "longjing-altitude-2024",
+          "longjing-peptides-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "longjing",
+    "slug": "longjing",
+    "kind": "tea_type",
+    "label": "Longjing (Dragon Well)",
+    "visibility": "public",
+    "nativeName": "龙井",
+    "parentId": "green",
+    "madeIn": [
+      "west-lake-hangzhou"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2019-07-p49",
+      "longjing-flat-aroma-2024",
+      "wiki-longjing-zh",
+      "wiki-xihu-longjing-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Longjing is",
+        "sourceIds": [
+          "wiki-longjing-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "One pan, no rolling",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Temple tea to tribute",
+        "sourceIds": [
+          "global-tea-hut-2019-07-p49",
+          "wiki-longjing-zh"
+        ]
+      },
+      {
+        "key": "bushes",
+        "label": "Old seed bushes and Number 43",
+        "sourceIds": []
+      },
+      {
+        "key": "chestnut-why",
+        "label": "Where the chestnut smell comes from",
+        "sourceIds": [
+          "longjing-flat-aroma-2024"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "luan-guapian",
     "slug": "luan-guapian",
     "kind": "tea_type",
@@ -116,6 +258,47 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Lugu on a label",
         "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "lushan-yunwu",
+    "slug": "lushan-yunwu",
+    "kind": "tea_type",
+    "label": "Lushan cloud tea",
+    "visibility": "public",
+    "nativeName": "庐山云雾",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "paper-bai-juyi-lushan",
+      "paper-lushan-clouds-2024",
+      "peoples-daily-lushan-2023",
+      "tea-society-lushan-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Lushan cloud tea is",
+        "sourceIds": [
+          "paper-lushan-clouds-2024",
+          "tea-society-lushan-2021"
+        ]
+      },
+      {
+        "key": "monks",
+        "label": "The tea the monks climbed for",
+        "sourceIds": [
+          "peoples-daily-lushan-2023",
+          "tea-society-lushan-2021"
+        ]
+      },
+      {
+        "key": "bai-juyi",
+        "label": "A letter from the hut",
+        "sourceIds": [
+          "paper-bai-juyi-lushan"
+        ]
       }
     ]
   },
@@ -393,9 +576,25 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2021-06-p35",
       "global-tea-hut-2021-06-p41",
       "global-tea-hut-2021-06-p9",
+      "netease-manzhuan-2021",
       "unpruned-tea-trees-yunnan-2022"
     ],
     "sections": [
+      {
+        "key": "leaf",
+        "label": "One of the two strong ones",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p35"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "The tea inside other people’s cakes",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p35",
+          "netease-manzhuan-2021"
+        ]
+      },
       {
         "key": "where-it-is",
         "label": "Where Manzhuan is",
@@ -422,7 +621,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "known-for",
-        "label": "What Manzhuan is known for",
+        "label": "An old reputation",
         "sourceIds": [
           "global-tea-hut-2018-12-p19",
           "global-tea-hut-2021-06-p35",
@@ -775,201 +974,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice",
         "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mengding-huangya",
-    "slug": "mengding-huangya",
-    "kind": "tea_type",
-    "label": "Mengding Huangya",
-    "visibility": "public",
-    "nativeName": "蒙顶黄芽",
-    "parentId": "yellow",
-    "madeIn": [
-      "mengding-mountain-ya-an"
-    ],
-    "leaf": "yellow",
-    "sourceIds": [
-      "mengding-bud-yellow-aroma-2026",
-      "mengding-bud-yellow-taste-2026",
-      "wiki-mengding-huangya-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The yellow bud of Mengding",
-        "sourceIds": [
-          "mengding-bud-yellow-taste-2026",
-          "wiki-mengding-huangya-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Three yellowings, three fryings",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From tribute to the Republic",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026",
-          "wiki-mengding-huangya-zh"
-        ]
-      },
-      {
-        "key": "sweetness-why",
-        "label": "Which round does the work",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mengding-mountain-ya-an",
-    "slug": "mengding-mountain-ya-an",
-    "kind": "tea_area",
-    "label": "Mengding Mountain",
-    "visibility": "public",
-    "nativeName": "蒙顶山",
-    "parentId": "ya-an",
-    "leaf": "green",
-    "sourceIds": [
-      "lushan-altitude-2026",
-      "mengding-bud-yellow-taste-2026",
-      "wikipedia-mengding-ganlu-en",
-      "wikipedia-mengding-shan-zh"
-    ],
-    "sections": [
-      {
-        "key": "five-peaks",
-        "label": "Five peaks in Mingshan",
-        "sourceIds": [
-          "wikipedia-mengding-shan-zh"
-        ]
-      },
-      {
-        "key": "seven-bushes-history",
-        "label": "Seven bushes and a title",
-        "sourceIds": [
-          "wikipedia-mengding-ganlu-en"
-        ]
-      },
-      {
-        "key": "tribute-history",
-        "label": "Three hundred and sixty leaves",
-        "sourceIds": [
-          "mengding-bud-yellow-taste-2026",
-          "wikipedia-mengding-ganlu-en"
-        ]
-      },
-      {
-        "key": "many-teas",
-        "label": "One mountain, several teas",
-        "sourceIds": [
-          "mengding-bud-yellow-taste-2026",
-          "wikipedia-mengding-ganlu-en"
-        ]
-      },
-      {
-        "key": "cloud-why",
-        "label": "What cloud and height do",
-        "sourceIds": [
-          "lushan-altitude-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "menghai-county",
-    "slug": "menghai-county",
-    "kind": "tea_area",
-    "label": "Menghai County",
-    "visibility": "public",
-    "nativeName": "勐海县",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "menghai-factory-zhwiki",
-      "menghai-factory-zhwiki-wetpile",
-      "teadb-menghai-county",
-      "wodui-menghai-enwiki"
-    ],
-    "sections": [
-      {
-        "key": "why-people-value-it",
-        "label": "Why people value Menghai",
-        "sourceIds": []
-      },
-      {
-        "key": "scope",
-        "label": "Western Xishuangbanna",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "common-character",
-        "label": "A forceful reputation",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Why the name is so well known",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "mengsong-naka",
-        "label": "Mengsong and Naka",
-        "sourceIds": [
-          "teadb-menghai-county"
-        ]
-      },
-      {
-        "key": "ripe-origins",
-        "label": "Where ripe pu’er began",
-        "sourceIds": []
-      },
-      {
-        "key": "ripe-origins-history",
-        "label": "A factory before a name",
-        "sourceIds": [
-          "menghai-factory-zhwiki",
-          "menghai-factory-zhwiki-wetpile",
-          "wodui-menghai-enwiki"
-        ]
-      },
-      {
-        "key": "peoples",
-        "label": "Who tends the mountains",
-        "sourceIds": []
-      },
-      {
-        "key": "county-and-factory",
-        "label": "Menghai the place, Menghai Tea Factory the maker",
-        "sourceIds": []
-      },
-      {
-        "key": "old-gardens",
-        "label": "Old trees, left to grow",
         "sourceIds": []
       }
     ]

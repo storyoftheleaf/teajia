@@ -148,6 +148,47 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "enshi-yulu",
+    "slug": "enshi-yulu",
+    "kind": "tea_type",
+    "label": "Enshi Yulu",
+    "visibility": "public",
+    "nativeName": "恩施玉露",
+    "parentId": "green",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "ihchina-enshi-yulu",
+      "peoples-daily-enshi-2023",
+      "tea-society-enshi-yulu-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Enshi Yulu is",
+        "sourceIds": [
+          "ihchina-enshi-yulu",
+          "tea-society-enshi-yulu-2020"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "One word changed in the war",
+        "sourceIds": [
+          "ihchina-enshi-yulu",
+          "tea-society-enshi-yulu-2020"
+        ]
+      },
+      {
+        "key": "revival",
+        "label": "Go over the old",
+        "sourceIds": [
+          "peoples-daily-enshi-2023",
+          "tea-society-enshi-yulu-2020"
+        ]
+      }
+    ]
+  },
+  {
     "id": "fengqing",
     "slug": "fengqing",
     "kind": "tea_area",
@@ -739,12 +780,16 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "yunnan",
     "leaf": "sheng",
     "sourceIds": [
+      "dao-zhengyan-zhwiki",
       "global-tea-hut-2018-06-p37",
       "global-tea-hut-2018-06-p43",
       "global-tea-hut-2018-12-p19",
       "global-tea-hut-2021-06-p31",
       "global-tea-hut-2021-06-p9",
-      "puer-mountain-aroma-2024"
+      "jino-people-zhwiki",
+      "puer-mountain-aroma-2024",
+      "sohu-gedeng-2018",
+      "sohu-gedeng-kongming-2026"
     ],
     "sections": [
       {
@@ -756,6 +801,37 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
+        "key": "gedeng-leaf",
+        "label": "Gedeng: the leaf",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p37",
+          "sohu-gedeng-2018",
+          "sohu-gedeng-kongming-2026"
+        ]
+      },
+      {
+        "key": "gedeng-story",
+        "label": "Gedeng: the mountain of the king tree",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "sohu-gedeng-2018"
+        ]
+      },
+      {
+        "key": "mangzhi-leaf",
+        "label": "Mangzhi: the leaf",
+        "sourceIds": []
+      },
+      {
+        "key": "mangzhi-story",
+        "label": "Mangzhi: where a killing changed who ruled the tea",
+        "sourceIds": [
+          "dao-zhengyan-zhwiki",
+          "global-tea-hut-2018-12-p19",
+          "jino-people-zhwiki"
+        ]
+      },
+      {
         "key": "history-history",
         "label": "The market at Niuguntang",
         "sourceIds": [
@@ -764,15 +840,8 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
-        "key": "tea-king-tree",
-        "label": "The king trees of Gedeng",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19"
-        ]
-      },
-      {
         "key": "the-tea",
-        "label": "The trees and the tea",
+        "label": "The old gardens",
         "sourceIds": [
           "global-tea-hut-2018-06-p37",
           "global-tea-hut-2018-12-p19"
@@ -904,29 +973,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice",
         "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "golden-bull",
-    "slug": "golden-bull",
-    "kind": "leaf_grade",
-    "label": "Golden Bull",
-    "visibility": "draft",
-    "nativeName": "金牛",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "what-it-is",
-        "label": "A product name, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "maker",
-        "label": "Who Hengfengyuan is",
         "sourceIds": []
       }
     ]

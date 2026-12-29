@@ -510,6 +510,14 @@
       "country": "china"
     },
     {
+      "id": "enshi-yulu",
+      "label": "Enshi Yulu",
+      "kind": "tea_type",
+      "cn": "恩施玉露",
+      "leaf": "green-needle",
+      "parent": "green"
+    },
+    {
       "id": "fengqing",
       "label": "Fengqing",
       "kind": "tea_area",
@@ -723,6 +731,17 @@
       "cn": "桂花香",
       "leaf": "oolong-twisted",
       "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "gunpowder",
+      "label": "Gunpowder",
+      "kind": "tea_type",
+      "cn": "珠茶",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "zhejiang"
+      ]
     },
     {
       "id": "gushu",
@@ -1152,6 +1171,14 @@
       "growsIn": "uji"
     },
     {
+      "id": "korean-green-tea",
+      "label": "Korean green tea",
+      "kind": "tea_type",
+      "cn": "녹차",
+      "leaf": "green",
+      "parent": "green"
+    },
+    {
       "id": "koshun",
       "label": "Koshun",
       "kind": "cultivar",
@@ -1314,6 +1341,14 @@
       "cn": "鹿谷",
       "leaf": "oolong-rolled",
       "parent": "nantou"
+    },
+    {
+      "id": "lushan-yunwu",
+      "label": "Lushan cloud tea",
+      "kind": "tea_type",
+      "cn": "庐山云雾",
+      "leaf": "green",
+      "parent": "green"
     },
     {
       "id": "luxi",
@@ -2639,6 +2674,17 @@
       "cn": "迎香",
       "leaf": "oolong-rolled",
       "growsIn": "taiwan"
+    },
+    {
+      "id": "yingde-red",
+      "label": "Yingde red",
+      "kind": "tea_type",
+      "cn": "英德红茶",
+      "leaf": "red",
+      "parent": "red",
+      "madeIn": [
+        "guangdong"
+      ]
     },
     {
       "id": "yiwu-da-ye-zhong",

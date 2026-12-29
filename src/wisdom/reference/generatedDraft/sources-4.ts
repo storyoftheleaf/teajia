@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "ma-zhefeng-mahei-road",
+    "publisher": "Aipu Tea",
+    "publisherRoleLabel": "Photographic field survey by Ma Zhefeng",
+    "title": "Walking the Tea Horse Road through Yiwu",
+    "author": "",
+    "publishedDate": "2024-12-21",
+    "url": "https://www.ipucha.com/mingjia/mingjialuncha/14633.html"
+  },
+  {
+    "sourceId": "ma-zhefeng-yibang-2022",
+    "publisher": "Sina",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Notes from Yibang tea mountain",
+    "author": "Ma Zhefeng",
+    "publishedDate": "2022-04-02",
+    "url": "https://k.sina.cn/article_2123370462_7e900fde00101h68t.html"
+  },
+  {
+    "sourceId": "marshaln-young-puer-2013",
+    "publisher": "A Tea Addict's Journal",
+    "publisherRoleLabel": "Community",
+    "title": "Really young puerh is not really puerh",
+    "author": "MarshalN",
+    "publishedDate": "2013-09-18",
+    "url": "https://marshaln.com/2013/09/really-young-puerh-is-not-really-puerh/"
+  },
+  {
+    "sourceId": "mei-2017",
+    "publisher": "Food Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Formation and emission of linalool in tea leaves infested by tea green leafhopper",
+    "author": "Mei Xin",
+    "publishedDate": "2017-12",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28764007/"
+  },
+  {
+    "sourceId": "meng-forest-tea-arthropods-2021",
+    "publisher": "Ecosphere",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of different tea plantation management systems on arthropod assemblages and network structure",
+    "author": "Yuanyuan Meng and colleagues",
+    "publishedDate": "2021-07",
+    "url": "https://doaj.org/article/40e91919b41141eabc7725c220272d9a"
+  },
+  {
     "sourceId": "mengding-bud-yellow-aroma-2026",
     "publisher": "npj Science of Food",
     "publisherRoleLabel": "Original research",
@@ -122,6 +167,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
   },
   {
+    "sourceId": "nanfang-yinghong-2013",
+    "publisher": "Southern Daily, carried by China News Service",
+    "publisherRoleLabel": "News report",
+    "title": "The overseas Chinese of Yinghong town",
+    "author": "",
+    "publishedDate": "2013-04-17",
+    "url": "https://www.chinanews.com.cn/qxcz/2013/04-17/4738129.shtml"
+  },
+  {
     "sourceId": "netease-keemun-origins",
     "publisher": "NetEase",
     "publisherRoleLabel": "Tea writer",
@@ -129,6 +183,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.163.com/dy/article/FV3DP03L0532B0PR.html"
+  },
+  {
+    "sourceId": "netease-manzhuan-2021",
+    "publisher": "NetEase",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Manzhuan, the undervalued mountain",
+    "author": "",
+    "publishedDate": "2021-09-24",
+    "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
   },
   {
     "sourceId": "niu-three-black-teas-2022",
@@ -221,6 +284,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://doaj.org/article/b6ba520b6db74b5da07494371c9f0a24"
   },
   {
+    "sourceId": "paper-bai-juyi-lushan",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "History feature",
+    "title": "Three dreams of you last night: Bai Juyi and Yuan Zhen",
+    "author": "",
+    "publishedDate": "2021-01-05",
+    "url": "https://www.thepaper.cn/newsDetail_forward_10595716"
+  },
+  {
     "sourceId": "paper-dian-hong-war-2020",
     "publisher": "The Paper",
     "publisherRoleLabel": "History feature",
@@ -230,6 +302,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.thepaper.cn/newsDetail_forward_10500451"
   },
   {
+    "sourceId": "paper-lushan-clouds-2024",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "Weather service article",
+    "title": "Lushan, China’s capital of cloud",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://m.thepaper.cn/newsDetail_forward_27211430"
+  },
+  {
     "sourceId": "paper-tongmu-park-2019",
     "publisher": "The Paper",
     "publisherRoleLabel": "News report",
@@ -237,6 +318,42 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2019-09-23",
     "url": "https://www.thepaper.cn/newsDetail_forward_4479417"
+  },
+  {
+    "sourceId": "paper-yinghong-jinhao",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "Tea institute article",
+    "title": "From golden down to golden fur: the story of Yinghong No. 9",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://www.thepaper.cn/newsDetail_forward_22773700"
+  },
+  {
+    "sourceId": "peoples-daily-enshi-2023",
+    "publisher": "People’s Daily",
+    "publisherRoleLabel": "News report",
+    "title": "One green leaf, and the livelihoods it carries",
+    "author": "",
+    "publishedDate": "2023-07-07",
+    "url": "https://paper.people.com.cn/rmrb/html/2023-07/07/nw.D110000renmrb_20230707_1-13.htm"
+  },
+  {
+    "sourceId": "peoples-daily-lushan-2023",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "Travel feature",
+    "title": "Asking after tea on Lushan",
+    "author": "",
+    "publishedDate": "2023-06-08",
+    "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"
+  },
+  {
+    "sourceId": "peoples-daily-yibang-steles-2022",
+    "publisher": "People's Daily Overseas Edition",
+    "publisherRoleLabel": "News report",
+    "title": "To Yibang in search of the pu’er tea steles",
+    "author": "",
+    "publishedDate": "2022-02-24",
+    "url": "https://paper.people.com.cn/hwbwap/html/2022-02/24/content_25904791.htm"
   },
   {
     "sourceId": "phoenix-mountain-wiki",
@@ -554,6 +671,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://europepmc.org/article/MED/42561853"
   },
   {
+    "sourceId": "sina-jino-mountain",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Travel writer",
+    "title": "In a village on Jinuo Mountain",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
+  },
+  {
     "sourceId": "six-tea-mountains-enwiki",
     "publisher": "English Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -570,6 +696,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "sohu-gedeng-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Gedeng tea mountain in three minutes",
+    "author": "",
+    "publishedDate": "2018-06-27",
+    "url": "https://www.sohu.com/a/238057485_250209"
+  },
+  {
+    "sourceId": "sohu-gedeng-kongming-2026",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Travel writer",
+    "title": "Gedeng, the Kongming legend and its tea",
+    "author": "",
+    "publishedDate": "2026-10-21",
+    "url": "https://www.sohu.com/a/1090789547_121123844"
   },
   {
     "sourceId": "sohu-yiwu-villages-2016",
@@ -716,6 +860,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8164267/"
   },
   {
+    "sourceId": "tea-society-enshi-yulu-2020",
+    "publisher": "China Tea Science Society",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Enshi Yulu and Japanese gyokuro",
+    "author": "",
+    "publishedDate": "2020",
+    "url": "https://m.thepaper.cn/newsDetail_forward_8130184"
+  },
+  {
+    "sourceId": "tea-society-lushan-2021",
+    "publisher": "China Tea Science Society",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Lushan Yunwu, a famous tea of history",
+    "author": "Huang Jigang",
+    "publishedDate": "2021",
+    "url": "https://m.thepaper.cn/newsDetail_forward_15143545"
+  },
+  {
     "sourceId": "tea-ssr-map-2014",
     "publisher": "PLOS ONE",
     "publisherRoleLabel": "Original research",
@@ -741,167 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "James",
     "publishedDate": "2015-02-07",
     "url": "https://teadb.org/lincang/"
-  },
-  {
-    "sourceId": "teadb-menghai-county",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Western Xishuangbanna, Menghai County",
-    "author": "James",
-    "publishedDate": "2014-10-11",
-    "url": "https://teadb.org/menghai-county/"
-  },
-  {
-    "sourceId": "teadb-yunnan-overview",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Yunnan Overview",
-    "author": "James",
-    "publishedDate": "2014-12-27",
-    "url": "https://teadb.org/yunnan/"
-  },
-  {
-    "sourceId": "teaguardian-raw-cooked-puer",
-    "publisher": "Tea Guardian",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Raw Puer or Cooked Puer?",
-    "author": "Leo Kwan",
-    "publishedDate": "",
-    "url": "https://www.teaguardian.com/what-is-tea/raw-puer-or-cooked-puer/"
-  },
-  {
-    "sourceId": "teajia-mahei-red",
-    "publisher": "Teajia",
-    "publisherRoleLabel": "Shop collection record",
-    "title": "Mahei Gushu Red",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.teajia.com/shop/product/mahei-gushu-red"
-  },
-  {
-    "sourceId": "teajia-malaysian-returned",
-    "publisher": "Teajia",
-    "publisherRoleLabel": "Shop collection record",
-    "title": "Malaysian Returned Liu Bao",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
-  },
-  {
-    "sourceId": "three-domestications-plos-2016",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Indications for Three Independent Domestication Events for the Tea Plant and New Insights into the Origin of Tea Germplasm in China and India",
-    "author": "Meegahakumbura et al.",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878758/"
-  },
-  {
-    "sourceId": "tieguanyin-roast-2021",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Sensory and chemical characteristics of Tieguanyin oolong tea after roasting",
-    "author": "Cao QQ and others",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8651997/"
-  },
-  {
-    "sourceId": "trichome-black-2024",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "An insight into trichomes-deficiency and trichomes-rich black teas by comparative metabolomics",
-    "author": "Long P and others",
-    "publishedDate": "2024",
-    "url": "https://europepmc.org/article/MED/38945627"
-  },
-  {
-    "sourceId": "trichome-white-2024",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "LC-MS and GC-MS based metabolomics analysis revealed the impact of tea trichomes on the chemical and flavor characteristics of white tea",
-    "author": "Liu X and others",
-    "publishedDate": "2024",
-    "url": "https://europepmc.org/article/MED/39059930"
-  },
-  {
-    "sourceId": "trichome-white-tea-2025",
-    "publisher": "Food Chemistry: X (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Volatile metabolomics highlights tea trichome's positive contribution to aroma and quality of white tea",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12397868/"
-  },
-  {
-    "sourceId": "triploid-leaf-2023",
-    "publisher": "PLOS ONE (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Study of Camellia sinensis diploid and triploid leaf development mechanism based on transcriptome and leaf characteristics",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937487/"
-  },
-  {
-    "sourceId": "two-ap-foods-review-2017",
-    "publisher": "Food Chemistry",
-    "publisherRoleLabel": "Peer-reviewed review",
-    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
-    "author": "",
-    "publishedDate": "2017",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
-  },
-  {
-    "sourceId": "two-ap-foods-review-2017-2026",
-    "publisher": "Food chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
-    "author": "Wei X, Handoko DD, Pather L, Methven L, Elmore JS",
-    "publishedDate": "2017",
-    "url": "https://europepmc.org/article/MED/28490108"
-  },
-  {
-    "sourceId": "unban-miang-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Valorization and Functional Enhancement of Mature Assam Tea Leaves Through Indigenous Filamentous Fungi-Based Fermentation",
-    "author": "Unban K et al.",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13163280/"
-  },
-  {
-    "sourceId": "unpruned-tea-trees-yunnan-2022",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Unpruning improvement the quality of tea through increasing the levels of amino acids and reducing contents of flavonoids and caffeine",
-    "author": "",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558131/"
-  },
-  {
-    "sourceId": "vietnam-wild-ancient-teas-molecules-2023",
-    "publisher": "Molecules (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Characteristics and Relationships between Total Polyphenol and Flavonoid Contents, Antioxidant Capacities, and the Content of Caffeine, Gallic Acid, and Major Catechins in Wild/Ancient and Cultivated Teas in Vietnam (Nhu-Trang, Nguyen, Cong-Hau, Anh-Dao et al.)",
-    "author": "",
-    "publishedDate": "2023-04-14",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10142074/"
-  },
-  {
-    "sourceId": "wambulwa-africa-2017",
-    "publisher": "Scientific Reports",
-    "publisherRoleLabel": "Original research",
-    "title": "Multiple origins and a narrow genepool characterise the African tea germplasm",
-    "author": "Wambulwa and others",
-    "publishedDate": "2017",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5481375/"
-  },
-  {
-    "sourceId": "wang-2020-longjing43-genome",
-    "publisher": "Nature Communications",
-    "publisherRoleLabel": "Original research",
-    "title": "Population sequencing enhances understanding of tea plant evolution",
-    "author": "Xinchao Wang et al.",
-    "publishedDate": "2020",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477583/"
   }
 ];
