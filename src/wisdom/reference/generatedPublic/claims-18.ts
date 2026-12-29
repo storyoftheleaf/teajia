@@ -3,6 +3,94 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jilong-kan:definition",
+    "pageId": "jilong-kan",
+    "sectionKey": "definition",
+    "label": "An orchid strain named for its shape",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jilong-kan"
+    },
+    "terms": [
+      {
+        "original": "鸡笼刊",
+        "pinyin": "ji long kan",
+        "gloss": "chicken coop"
+      },
+      {
+        "original": "芝兰香",
+        "pinyin": "zhi lan xiang",
+        "gloss": "orchid aroma"
+      },
+      {
+        "original": "八仙",
+        "pinyin": "ba xian",
+        "gloss": "eight immortals"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity, stock and scent group",
+    "text": "Jilong Kan is one Dancong strain of Phoenix Mountain, an oolong bush of the orchid scent group, Zhi Lan Xiang. Like the other named strains it was picked out of the Phoenix Shuixian population by generations of growers. Its tea is usually written with both names, the strain and then the scent. Research that sorts Dancong by scent puts it in the orchid group beside Ba Xian, so it is a second plant behind that scent and not another name for the better known one.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jilong-kan:name",
+    "pageId": "jilong-kan",
+    "sectionKey": "name",
+    "label": "A tree that looks like a coop",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jilong-kan"
+    },
+    "terms": [
+      {
+        "original": "娘伞",
+        "pinyin": "niang san",
+        "gloss": "mother's umbrella, a strain name"
+      },
+      {
+        "original": "金狮子",
+        "pinyin": "jin shi zi",
+        "gloss": "golden lion, a strain name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the name",
+    "text": "The name describes the plant, not the taste: the old tree is said to have the rounded shape of a farmyard chicken coop. That is a common habit on the mountain, where growers told one tree from the next by what it looked like. A Phoenix Mountain scholar counts fifteen strains named after things their trees resemble, among them Mother’s Umbrella, Golden Lion and Rocky Cave, apart from the ones named for a leaf or a flower.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jilong-kan:relatives-why",
+    "pageId": "jilong-kan",
+    "sectionKey": "relatives-why",
+    "label": "Its nearest match on paper",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jilong-kan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chloroplast placement only",
+    "text": "A 2022 study read the chloroplast genome of 30 kinds of Dancong. This is a small loop of DNA in the leaf that passes down from the mother plant. Jilong Kan came out on the same small branch as Lan Ren Xiang, and not beside Ba Xian, which shares its orchid scent. That should not be read as parentage. The genomes differed very little across all 30, the method cannot see the pollen parent, and the authors say that nuclear DNA is needed to settle how these bushes are related. For now the parents of Jilong Kan are unknown. What the study does suggest is that two bushes can share a scent without being each other’s closest kin.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jin-jun-mei:aroma-why",
     "pageId": "jin-jun-mei",
     "sectionKey": "aroma-why",
@@ -870,76 +958,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "red-star-jingmai-2021"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:villages",
-    "pageId": "jingmai",
-    "sectionKey": "villages",
-    "label": "Blang villages and Dai villages",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芒景",
-        "pinyin": "Mángjǐng",
-        "gloss": "Mangjing village"
-      },
-      {
-        "original": "布朗族",
-        "pinyin": "Bùlǎngzú",
-        "gloss": "Blang people"
-      },
-      {
-        "original": "傣族",
-        "pinyin": "Dǎizú",
-        "gloss": "Dai people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Communities and how they protect the forest",
-    "text": "Five of the listed old villages are Blang, also written Bulang, and four are Dai. The Dai live mainly around Jingmai and the Blang around Mangjing. Their forebears are said to have found wild tea when they reached the mountain, built their villages inside the forest and planted tea around them under the trees. Buddhist belief and village rules still shape how people treat the forest, its animals and its plants.",
-    "sourceIds": [
-      "jingmai-ancient-teagardens-jee-2023",
-      "zhwiki-jingmai-landscape-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:where",
-    "pageId": "jingmai",
-    "sectionKey": "where",
-    "label": "Where Jingmai is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "景迈山",
-        "pinyin": "jǐngmài shān",
-        "gloss": "Jingmai Mountain"
-      },
-      {
-        "original": "芒景",
-        "pinyin": "mángjǐng",
-        "gloss": "Mangjing, the neighbouring village"
-      }
-    ],
-    "rev": 1,
-    "scope": "jingmai",
-    "text": "Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu’er City, Yunnan. Its old tea forests and villages were listed together as a UNESCO World Heritage cultural landscape in 2023. The listing names five tea forests, nine villages and three protective forests, around the villages of Jingmai and Mangjing. Places give the height of the tea as about 1,000 to 1,600 metres.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

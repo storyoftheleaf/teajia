@@ -5,6 +5,349 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tongqinghao:old-and-new",
+    "pageId": "tongqinghao",
+    "sectionKey": "old-and-new",
+    "label": "The old house and the name today",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "end of private house, modern company",
+    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "end of private house, modern company",
+        "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+        "evidenceIds": [
+          "EVIDENCE-4A1DAF12162BF1AE07B59DD0",
+          "EVIDENCE-9CCD5A991250CF9E28BC177B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:who",
+    "pageId": "tongqinghao",
+    "sectionKey": "who",
+    "label": "A Yiwu house of the Liu family",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "同庆",
+        "pinyin": "tong qing",
+        "gloss": "shared celebration"
+      },
+      {
+        "original": "刘汉成",
+        "pinyin": "Liu Hancheng",
+        "gloss": "Liu forebear who traded tea"
+      },
+      {
+        "original": "石屏",
+        "pinyin": "Shiping",
+        "gloss": "county in southern Yunnan"
+      }
+    ],
+    "rev": 1,
+    "scope": "family, founding, name",
+    "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "family, founding, name",
+        "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and encyclopedia entry opened; both founding years confirmed",
+        "evidenceIds": [
+          "EVIDENCE-3AD87BEDB1E56C436DB99E34",
+          "EVIDENCE-227D3244DFCD7A4FC06A76B8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:who-holds-the-name",
+    "pageId": "tongqinghao",
+    "sectionKey": "who-holds-the-name",
+    "label": "When the name is on a label",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "copies and reuse of the name",
+    "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "copies and reuse of the name",
+        "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Copies confirmed in the opened entry; reuse of the name in the article",
+        "evidenceIds": [
+          "EVIDENCE-5AFF157249E7095ED2861D60",
+          "EVIDENCE-B9ED84C4A941DFD11B8A813C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:burden-why",
+    "pageId": "tribute-tea",
+    "sectionKey": "burden-why",
+    "label": "Why an honour was a burden",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "斤",
+        "pinyin": "jin",
+        "gloss": "a Chinese weight unit"
+      }
+    ],
+    "rev": 1,
+    "scope": "the burden of tribute as described in a Ming memorial",
+    "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the burden of tribute as described in a Ming memorial",
+        "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2D3826A7FC32A3C87D22DFD3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:definition",
+    "pageId": "tribute-tea",
+    "sectionKey": "definition",
+    "label": "Tea sent to the court",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "贡茶",
+        "pinyin": "gong cha",
+        "gloss": "tribute tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "the historical institution of tribute tea in China",
+    "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the historical institution of tribute tea in China",
+        "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-7CE77D4DF6E0A0E35D895F45",
+          "EVIDENCE-B6EE514DCDC4BB168E9443FF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:ming-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "ming-history",
+    "label": "The order to stop the cakes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the Ming decrees of 1375 and 1391",
+    "text": "In 1391 the first Ming emperor ordered the dragon rounds abolished, because making them strained the people, and asked for tea buds in their place. It was his second such order: in 1375 he had already stopped the cakes of Guzhu in Zhejiang. By then whole leaf tea was widely drunk elsewhere, so the decree did not invent loose tea. It ended the court's demand for pressed cakes and the old art built around them.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the Ming decrees of 1375 and 1391",
+        "text": "In 1391 the first Ming emperor ordered the dragon rounds abolished, because making them strained the people, and asked for tea buds in their place. It was his second such order: in 1375 he had already stopped the cakes of Guzhu in Zhejiang. By then whole leaf tea was widely drunk elsewhere, so the decree did not invent loose tea. It ended the court's demand for pressed cakes and the old art built around them.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-C92A6C310569C59313CAAAFC",
+          "EVIDENCE-D8DD87352A0FBD0D41E26D42"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:on-a-label",
+    "pageId": "tribute-tea",
+    "sectionKey": "on-a-label",
+    "label": "What the word on a label means now",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the word on modern labels",
+    "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the word on modern labels",
+        "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-95418E710F24D6F4977DEB3F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:puer-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "puer-history",
+    "label": "Pu'er on the road to Beijing",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "倚邦",
+        "pinyin": "Yi Bang",
+        "gloss": "Yibang mountain"
+      },
+      {
+        "original": "曹当斋",
+        "pinyin": "Cao Dangzhai",
+        "gloss": "local official put in charge in 1735"
+      }
+    ],
+    "rev": 1,
+    "scope": "Qing Pu'er tribute from the Six Great Tea Mountains",
+    "text": "Under the Qing, the court also took tea from Yunnan. Pu'er went to Beijing as tribute from 1726 at the latest until the dynasty fell in 1911, as balls and cakes of set weights, loose buds and a dark tea extract. This is how the old Six Great Tea Mountains first made their name. In 1735 a local official, Cao Dangzhai, was put in charge of the region and of gathering the court's tea. In the early and middle Qing most of it came from Yibang.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Qing Pu'er tribute from the Six Great Tea Mountains",
+        "text": "Under the Qing, the court also took tea from Yunnan. Pu'er went to Beijing as tribute from 1726 at the latest until the dynasty fell in 1911, as balls and cakes of set weights, loose buds and a dark tea extract. This is how the old Six Great Tea Mountains first made their name. In 1735 a local official, Cao Dangzhai, was put in charge of the region and of gathering the court's tea. In the early and middle Qing most of it came from Yibang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-4E6B492DC641C28472DAA603",
+          "EVIDENCE-73CB6CDEFD26BC610E2F30A2",
+          "EVIDENCE-C98F546F24B16B2D5EE5AD7F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tribute-tea:song-history",
     "pageId": "tribute-tea",
     "sectionKey": "song-history",
@@ -606,359 +949,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-0B8F9C9ACEBA0AF4515764C2",
           "EVIDENCE-E99B4F649C7080E42F2A09D6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "valle-del-cauca:mountain-setting",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "mountain-setting",
-    "label": "Fog at the pass",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Terrain around the plantation",
-    "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
-    "sourceIds": [
-      "wikipedia-chicoral",
-      "wikipedia-la-cumbre"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Terrain around the plantation",
-        "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Pass, fog and roads read in both articles",
-        "evidenceIds": [
-          "EVIDENCE-079874402050A7064DC0C9D6",
-          "EVIDENCE-7FA60CD1A924D993190C4448"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "valle-del-cauca:where-it-is",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "where-it-is",
-    "label": "Where Valle del Cauca is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The department's location and land",
-    "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
-    "sourceIds": [
-      "wikipedia-valle-del-cauca"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The department's location and land",
-        "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Department article opened",
-        "evidenceIds": [
-          "EVIDENCE-F447D79F4CF50553C200C477"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:forest-and-cup",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "forest-and-cup",
-    "label": "Slow trees, small harvests",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Growing conditions and reported character",
-    "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Growing conditions and reported character",
-        "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Shade, slow growth and rice scent cited",
-        "evidenceIds": [
-          "EVIDENCE-1203ADE27D94F9BFD945422E",
-          "EVIDENCE-80D9EC2180F2D3BB2E386C83"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:forest-and-cup-why",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "forest-and-cup-why",
-    "label": "What forest changes in the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
-    "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
-    "sourceIds": [
-      "forest-terrace-tea-sandu-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
-        "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; its own limits stated",
-        "evidenceIds": [
-          "EVIDENCE-38D0A41A5EAF97802FD8B6BC",
-          "EVIDENCE-B7FE05E3C9881E4E29867CB5",
-          "EVIDENCE-DC8C316D92EBD56878AAF720"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:found-again-history",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "found-again-history",
-    "label": "Found again",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Modern harvest at Wangong",
-    "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Modern harvest at Wangong",
-        "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
-        "evidenceIds": [
-          "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:wangong-history",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "wangong-history",
-    "label": "The village that vanished",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Qing period Wangong village",
-    "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Qing period Wangong village",
-        "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source; ethnic strife softened to unrest",
-        "evidenceIds": [
-          "EVIDENCE-4B793B68403427DAA377F67F",
-          "EVIDENCE-C5C481CF66B3903930A68928"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:where-they-are",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "where-they-are",
-    "label": "Two forest grounds of old Mansa",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "弯弓",
-        "pinyin": "Wangong",
-        "gloss": "bent bow"
-      },
-      {
-        "original": "薄荷塘",
-        "pinyin": "Bohetang",
-        "gloss": "mint pond"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two forest tea grounds and who holds them",
-    "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two forest tea grounds and who holds them",
-        "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ownership and tree count read in the source",
-        "evidenceIds": [
-          "EVIDENCE-3DD9928B3374F6F88FD53F73",
-          "EVIDENCE-8D8847D9947FFF5EBA7578EC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wazuka-town-kyoto:history",
-    "pageId": "wazuka-town-kyoto",
-    "sectionKey": "history",
-    "label": "Temple tea on the mountain",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wazuka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "海住山寺",
-        "pinyin": "Kaijusen-ji",
-        "gloss": "the temple credited with the first planting"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wazuka tea history as told",
-    "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
-    "sourceIds": [
-      "wikipedia-en-uji-tea-2026",
-      "wikipedia-en-wazuka-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wazuka tea history as told",
-        "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; told as local tradition",
-        "evidenceIds": [
-          "EVIDENCE-648BC686E3805ABEA35CE893",
-          "EVIDENCE-54044108C4C58C287107B677"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wazuka-town-kyoto:known-for",
-    "pageId": "wazuka-town-kyoto",
-    "sectionKey": "known-for",
-    "label": "What Wazuka grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wazuka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wazuka's role in Kyoto tea",
-    "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
-    "sourceIds": [
-      "wikipedia-en-wazuka-2026",
-      "wikipedia-zh-wazuka-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wazuka's role in Kyoto tea",
-        "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-F1C91B2B0339E68D97C56B15",
-          "EVIDENCE-3EFB39C8F6009C29F70C4319"
         ]
       }
     ],

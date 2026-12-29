@@ -5,6 +5,173 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "guafengzhai:forest-neighbours-why",
+    "pageId": "guafengzhai",
+    "sectionKey": "forest-neighbours-why",
+    "label": "What tree neighbours do to a tea leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "氨基酸",
+        "pinyin": "ānjīsuān",
+        "gloss": "amino acids"
+      },
+      {
+        "original": "板栗",
+        "pinyin": "bǎnlì",
+        "gloss": "Chinese chestnut"
+      }
+    ],
+    "rev": 1,
+    "scope": "A chestnut intercropping study, not Guafengzhai leaf",
+    "text": "A tea tree among other trees shares their shade and their fallen leaves. A 2021 study measured what company does to the leaf, comparing tea grown among Chinese chestnut trees since the 1980s with tea grown alone in the same region. Of the amino acids it tracked, 21 were higher in the leaf from under the chestnuts and only 3 lower, and about half of the ones that rose are good for taste. Sugars were higher too, and some bitter flavonoids lower. Tasters ranked that tea above the other. A chestnut orchard is not an old forest and the tea was a green tea, so this shows the direction of the effect and not its size at Guafengzhai.",
+    "sourceIds": [
+      "chestnut-tea-intercrop-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A chestnut intercropping study, not Guafengzhai leaf",
+        "text": "A tea tree among other trees shares their shade and their fallen leaves. A 2021 study measured what company does to the leaf, comparing tea grown among Chinese chestnut trees since the 1980s with tea grown alone in the same region. Of the amino acids it tracked, 21 were higher in the leaf from under the chestnuts and only 3 lower, and about half of the ones that rose are good for taste. Sugars were higher too, and some bitter flavonoids lower. Tasters ranked that tea above the other. A chestnut orchard is not an old forest and the tea was a green tea, so this shows the direction of the effect and not its size at Guafengzhai.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Abstract opened; every number checked; limits said once",
+        "evidenceIds": [
+          "EVIDENCE-5FA3F417EA3B531024393041"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guafengzhai:history-history",
+    "pageId": "guafengzhai",
+    "sectionKey": "history-history",
+    "label": "A young name in tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How the village came to sell tea",
+    "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. They did not yet know how to fire the leaf and at first added water to the pan, as if cooking dinner. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2021-06-p21"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the village came to sell tea",
+        "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. They did not yet know how to fire the leaf and at first added water to the pan, as if cooking dinner. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2003 and 2004 checked in two opened articles",
+        "evidenceIds": [
+          "EVIDENCE-36A617F9066D8581FB8A3F65",
+          "EVIDENCE-6801760D25A2DE1B40470B53"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guafengzhai:known-for",
+    "pageId": "guafengzhai",
+    "sectionKey": "known-for",
+    "label": "What Guafengzhai is known for",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "丁家寨",
+        "pinyin": "Dīngjiā zhài",
+        "gloss": "Dingjiazhai, a neighbouring Yao village"
+      }
+    ],
+    "rev": 1,
+    "scope": "General reputation, not any lot",
+    "text": "Tea King Tree is the ground that made the village's name, liked for sweetness, freshness and vigour with a fragrance that lingers. Within Yiwu, old tree leaf from Guafengzhai and Dingjiazhai has drawn the highest prices. The draw is the setting: tea trees scattered among other trees, filtered light and slow spring growth, too spread out for anyone to spray.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2018-06-p37",
+      "global-tea-hut-2021-06-p21"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "General reputation, not any lot",
+        "text": "Tea King Tree is the ground that made the village's name, liked for sweetness, freshness and vigour with a fragrance that lingers. Within Yiwu, old tree leaf from Guafengzhai and Dingjiazhai has drawn the highest prices. The draw is the setting: tea trees scattered among other trees, filtered light and slow spring growth, too spread out for anyone to spray.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Praise now attributed to Tea King Tree, as in the source; price claim cited",
+        "evidenceIds": [
+          "EVIDENCE-583B251BCCF9ACFF7EC0022D",
+          "EVIDENCE-921E9482AEBD4C5494F80503",
+          "EVIDENCE-A0F92C804BA628EF12941C90"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guafengzhai:regrown-trees",
+    "pageId": "guafengzhai",
+    "sectionKey": "regrown-trees",
+    "label": "Trees that look like bushes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Old tea in the Tea King Tree grounds",
+    "text": "Some of the old tea in the Tea King Tree forest has no visible trunk and could be taken for shrubs. The villagers' explanation is fire. Forest fires, some of them from clearing land to farm, burned the trunks away, but the roots lived and new stems rose from them. So a thin stem there may be standing on a much older root.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p21"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Old tea in the Tea King Tree grounds",
+        "text": "Some of the old tea in the Tea King Tree forest has no visible trunk and could be taken for shrubs. The villagers' explanation is fire. Forest fires, some of them from clearing land to farm, burned the trunks away, but the roots lived and new stems rose from them. So a thin stem there may be standing on a much older root.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quote checked; claim about judging age by girth removed",
+        "evidenceIds": [
+          "EVIDENCE-1D205DDA2BCF0602DA27E872"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "guafengzhai:tea-grounds",
     "pageId": "guafengzhai",
     "sectionKey": "tea-grounds",
@@ -780,170 +947,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
           "EVIDENCE-714B2DCC9AB172A4FBC64197"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gunpowder:definition",
-    "pageId": "gunpowder",
-    "sectionKey": "definition",
-    "label": "What gunpowder tea is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "zhejiang"
-      ],
-      "name_any": [
-        "gunpowder"
-      ]
-    },
-    "terms": [
-      {
-        "original": "珠茶",
-        "pinyin": "zhū chá",
-        "gloss": "pearl tea"
-      },
-      {
-        "original": "平水",
-        "pinyin": "píngshuǐ",
-        "gloss": "Pingshui"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.\n\nThe English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.",
-    "sourceIds": [
-      "wikipedia-gunpowder-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.\n\nThe English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-B128E86931AA0C95A90C6A36"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gunpowder:dyed-green",
-    "pageId": "gunpowder",
-    "sectionKey": "dyed-green",
-    "label": "The men with blue hands",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "zhejiang"
-      ],
-      "name_any": [
-        "gunpowder"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Buyers abroad wanted green tea of every kind to look evenly green, so some workshops made it so. When the Scottish plant hunter Robert Fortune watched green tea being finished for export in the middle of the 1800s, the workmen’s hands were blue. The man in charge was grinding Prussian blue, a paint colour, with gypsum, the mineral in plaster, and the powder went into the leaf. The people there did not colour the tea they drank themselves.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Buyers abroad wanted green tea of every kind to look evenly green, so some workshops made it so. When the Scottish plant hunter Robert Fortune watched green tea being finished for export in the middle of the 1800s, the workmen’s hands were blue. The man in charge was grinding Prussian blue, a paint colour, with gypsum, the mineral in plaster, and the powder went into the leaf. The people there did not colour the tea they drank themselves.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gunpowder:morocco",
-    "pageId": "gunpowder",
-    "sectionKey": "morocco",
-    "label": "How it came to Morocco",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "zhejiang"
-      ],
-      "name_any": [
-        "gunpowder"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Gunpowder found its lasting home in Morocco, with fresh mint and sugar. The usual story is that the Crimean War shut British merchants out of the Baltic in the 1850s, and they sold their tea in Moroccan ports instead. A historian of Moroccan tea, Graham Cornwell, went looking for the source of that story and found that nobody who tells it gives one. A British traveller in the 1840s, James Richardson, already found tea being drunk there all day long.",
-    "sourceIds": [
-      "wikipedia-maghrebi-mint-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Gunpowder found its lasting home in Morocco, with fresh mint and sugar. The usual story is that the Crimean War shut British merchants out of the Baltic in the 1850s, and they sold their tea in Moroccan ports instead. A historian of Moroccan tea, Graham Cornwell, went looking for the source of that story and found that nobody who tells it gives one. A British traveller in the 1840s, James Richardson, already found tea being drunk there all day long.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-B811FA2722E82E4FEFC08B35",
-          "EVIDENCE-327A716E8DB58FA0A5A9DB6D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:age-and-plantation",
-    "pageId": "gushu",
-    "sectionKey": "age-and-plantation",
-    "label": "How old, and how it differs from plantation tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "How old a tree must be (the common 100-year line and stricter lines), the disputed big-tree tier, and old trees against plantation bushes.",
-    "text": "The line most often drawn is 100 years. Some drinkers and sellers hold gushu to a stricter 300 years. You will also meet da shu, big tree: some Chinese sources use it for the same thing as gushu, and one market scheme in English sets it apart as trees of about 50 to 100 years. Either way, both grow as full trees. Plantation tea, tai di cha, is the other end: low, clipped bushes set in rows on terraces from about the 1970s, planted for yield and easy picking. So the word separates old trees from plantation bushes, but where the age line falls is not settled.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How old a tree must be (the common 100-year line and stricter lines), the disputed big-tree tier, and old trees against plantation bushes.",
-        "text": "The line most often drawn is 100 years. Some drinkers and sellers hold gushu to a stricter 300 years. You will also meet da shu, big tree: some Chinese sources use it for the same thing as gushu, and one market scheme in English sets it apart as trees of about 50 to 100 years. Either way, both grow as full trees. Plantation tea, tai di cha, is the other end: low, clipped bushes set in rows on terraces from about the 1970s, planted for yield and easy picking. So the word separates old trees from plantation bushes, but where the age line falls is not settled.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim matches the research note: the 100-year line, the stricter 300-year line, the disputed meaning of da shu shown as disputed, old trees as full trees, and plantation bushes in rows from about the 1970s for yield; the numbers carry meaning, it has no em dashes and no hype, and grade is kept apart from type and place.",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

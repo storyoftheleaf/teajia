@@ -473,6 +473,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12073577/"
   },
   {
+    "sourceId": "dao-zhengyan-zhwiki",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Dao Zhengyan (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%88%80%E6%AD%A3%E5%BD%A6"
+  },
+  {
     "sourceId": "dayecha-zhwiki",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -893,15 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: Winter 2014 Buddha's Palm Oolong, Pinglin, Taiwan",
     "author": "",
     "publishedDate": "2015-01",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2015-03-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Winter 2014 Jing Shuan Oolong, Ming Jian, Taiwan",
-    "author": "",
-    "publishedDate": "2015-03",
     "url": "https://globalteahut.org"
   }
 ];

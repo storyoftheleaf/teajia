@@ -5,6 +5,134 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huang-guan-yin:parentage",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "parentage",
+    "label": "Mother and father",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "tiě guānyīn",
+        "gloss": "Tie Guan Yin, iron Guanyin"
+      },
+      {
+        "original": "黄棪",
+        "pinyin": "huáng dàn",
+        "gloss": "Huang Dan, also called Huang Jin Gui"
+      },
+      {
+        "original": "黄金桂",
+        "pinyin": "huáng jīn guì",
+        "gloss": "Huang Jin Gui, golden osmanthus"
+      },
+      {
+        "original": "金观音",
+        "pinyin": "jīn guānyīn",
+        "gloss": "Jin Guan Yin, golden Guanyin"
+      },
+      {
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "Jin Mu Dan, golden peony"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage of the cultivar",
+    "text": "The mother is Tie Guan Yin, the bush behind the Anxi oolong of the same name. The father is Huang Dan, an early, very fragrant Anxi cultivar whose tea is sold as Huang Jin Gui. Jin Guan Yin comes from the same cross. Jin Mu Dan belongs to the same breeding programme. Each grew from its own seed, so each drew its own mix from the parents.",
+    "sourceIds": [
+      "wang-2021-huangdan-genome",
+      "zheng-2019-heterosis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Parentage of the cultivar",
+        "text": "The mother is Tie Guan Yin, the bush behind the Anxi oolong of the same name. The father is Huang Dan, an early, very fragrant Anxi cultivar whose tea is sold as Huang Jin Gui. Jin Guan Yin comes from the same cross. Jin Mu Dan belongs to the same breeding programme. Each grew from its own seed, so each drew its own mix from the parents.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: Tie Guan Yin female parent, Huang Dan male",
+        "evidenceIds": [
+          "EVIDENCE-6AE28944BC45745D288367A5",
+          "EVIDENCE-4B65122DEA6FD8ABB036D49F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:plant",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "plant",
+    "label": "The bush",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit and uses of the cultivar",
+    "text": "Huang Guan Yin grows as a small tree with medium-sized leaves and buds early in spring. It crops well and stands up to cold and drought. One bush can serve for oolong, black and green tea, which helps explain why it is grown well beyond the cliffs of Wuyi.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Habit and uses of the cultivar",
+        "text": "Huang Guan Yin grows as a small tree with medium-sized leaves and buds early in spring. It crops well and stands up to cold and drought. One bush can serve for oolong, black and green tea, which helps explain why it is grown well beyond the cliffs of Wuyi.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three separate Chinese variety pages agree; details only one gives were removed",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-jin-gui:aroma-why",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "aroma-why",
+    "label": "Why it smells so strongly",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic and measured basis of fragrance",
+    "text": "Much of a flower's smell is made of terpenes, and the leaf builds them with enzymes called terpene synthases. When Huang Dan's genome was read in 2021, it carried 93 genes of this family against 72 in Shu Cha Zao, a green tea cultivar, and the authors propose that the larger set lies behind the fragrance. A later study picked six Anxi bushes from one garden and made them the same way. Huang Jin Gui carried the most aroma compounds by weight, 69 micrograms in each gram of tea, and also the greatest number present strongly enough to smell.",
+    "sourceIds": [
+      "wang-2021-huangdan-genome",
+      "wang-anxi-six-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic and measured basis of fragrance",
+        "text": "Much of a flower's smell is made of terpenes, and the leaf builds them with enzymes called terpene synthases. When Huang Dan's genome was read in 2021, it carried 93 genes of this family against 72 in Shu Cha Zao, a green tea cultivar, and the authors propose that the larger set lies behind the fragrance. A later study picked six Anxi bushes from one garden and made them the same way. Huang Jin Gui carried the most aroma compounds by weight, 69 micrograms in each gram of tea, and also the greatest number present strongly enough to smell.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Gene counts and the 69.01 figure checked in the two papers",
+        "evidenceIds": [
+          "EVIDENCE-228A3AAAB158D7562D89CF73",
+          "EVIDENCE-B4A3017D44CD459FE0F3F0BE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huang-jin-gui:definition",
     "pageId": "huang-jin-gui",
     "sectionKey": "definition",
@@ -819,129 +947,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-313E14F3C778E9E1A0EF0AB7",
           "EVIDENCE-87596739B4030DCF1C4A7363",
           "EVIDENCE-28CC490E6332F86FB29C3E40"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan-qunti-zhong:place-why",
-    "pageId": "huangshan-qunti-zhong",
-    "sectionKey": "place-why",
-    "label": "The same plant moved north",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huangshan-qunti-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of two sites.",
-    "text": "A 2025 study compared green tea from the Huangshan variety grown at home with tea from the same variety moved to Rizhao in Shandong, far to the north. The home leaf was richer in theanine, GABA and lysine. The northern leaf had more asparagine, glutamate and arginine, and more of the galloylated catechins, the more astringent group. Caffeine and total polyphenols showed no difference between the two. The plant was the same kind in both places, so what moved the balance was the ground, the climate and the way it was grown.",
-    "sourceIds": [
-      "huangshanzhong-translocation-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One comparison of two sites.",
-        "text": "A 2025 study compared green tea from the Huangshan variety grown at home with tea from the same variety moved to Rizhao in Shandong, far to the north. The home leaf was richer in theanine, GABA and lysine. The northern leaf had more asparagine, glutamate and arginine, and more of the galloylated catechins, the more astringent group. Caffeine and total polyphenols showed no difference between the two. The plant was the same kind in both places, so what moved the balance was the ground, the climate and the way it was grown.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: DOAJ abstract opened, all statements checked",
-        "evidenceIds": [
-          "EVIDENCE-4339DDA5A099C5208B8605D4",
-          "EVIDENCE-F516FAD14A2FEF9ECF9D0985"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan:houkui",
-    "pageId": "huangshan",
-    "sectionKey": "houkui",
-    "label": "Houkui, from the Taiping side",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "猴坑",
-        "pinyin": "Houkeng",
-        "gloss": "monkey hollow"
-      },
-      {
-        "original": "柿大茶",
-        "pinyin": "shidacha",
-        "gloss": "persimmon large tea, a local landrace"
-      }
-    ],
-    "rev": 1,
-    "scope": "Taiping Houkui places within the Huangshan area",
-    "text": "North of the peaks, the old Taiping county makes a very different green. Taiping Houkui is long, straight and flat, two leaves folded round a bud, and comes from Shidacha, a large leaved local bush. Its core villages are Houkeng, the monkey hollow, with Hougang and Yanjiachun, and tea from the country around sells under the same name for much less. It has been a commercial tea since about 1900.",
-    "sourceIds": [
-      "taiping-houkui-regions-2024",
-      "wikipedia-taiping-houkui-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Taiping Houkui places within the Huangshan area",
-        "text": "North of the peaks, the old Taiping county makes a very different green. Taiping Houkui is long, straight and flat, two leaves folded round a bud, and comes from Shidacha, a large leaved local bush. Its core villages are Houkeng, the monkey hollow, with Hougang and Yanjiachun, and tea from the country around sells under the same name for much less. It has been a commercial tea since about 1900.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Villages, bush and date cited; line about another page cut",
-        "evidenceIds": [
-          "EVIDENCE-84AA06670E406A620E6F1572",
-          "EVIDENCE-BC2FB637573FA97D1E3E2159",
-          "EVIDENCE-56D6DF4C7A09C304E208A8D4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan:land",
-    "pageId": "huangshan",
-    "sectionKey": "land",
-    "label": "Cloud, pine and granite",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and landform of the range",
-    "text": "Peaks above 1,800 metres stand over a sea of clouds that covers much of the park on most days, and pines grow straight out of the rock. The same broken country runs down into the tea valleys, where the light is often soft and the nights are cool. That setting, more than any one village, is what people mean when they say a green tea tastes of Huangshan.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p17",
-      "wikipedia-huangshan-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Climate and landform of the range",
-        "text": "Peaks above 1,800 metres stand over a sea of clouds that covers much of the park on most days, and pines grow straight out of the rock. The same broken country runs down into the tea valleys, where the light is often soft and the nights are cool. That setting, more than any one village, is what people mean when they say a green tea tastes of Huangshan.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height and cloud read in the source",
-        "evidenceIds": [
-          "EVIDENCE-245DED7774937A173CE93081",
-          "EVIDENCE-440A364BCA185F57E69C5B1B"
         ]
       }
     ],

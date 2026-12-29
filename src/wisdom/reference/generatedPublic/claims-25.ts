@@ -3,6 +3,251 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "mao-jian:picking",
+    "pageId": "mao-jian",
+    "sectionKey": "picking",
+    "label": "What actually gets picked",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mao-jian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "picking standards of Xinyang and Duyun Maojian",
+    "text": "The word does not fix a picking standard. For Xinyang the special grade is one bud with one leaf just opening, grade one is a bud with two young leaves, and lower grades take two or three. For Duyun the top grade is single unopened buds, the next two are a bud with one leaf, and the last two are a bud with two leaves. The same two words can therefore cover quite different leaf.",
+    "sourceIds": [
+      "duyun-grades-2026",
+      "wikipedia-zh-xinyang"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mao-jian:xinyang-history",
+    "pageId": "mao-jian",
+    "sectionKey": "xinyang-history",
+    "label": "When Xinyang took the name",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mao-jian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the history of the name Xinyang Maojian",
+    "text": "Xinyang's teas went by other names before this one: sheet tea and loose tea under the Song, bud tea and leaf tea under the Ming. The name Xinyang Maojian was settled in the Qing. The style drunk today is generally dated to the early twentieth century, when eight new tea societies opened gardens in the hills and worked out its firing. So the tea country is old, but the tea in its present form is a little over a hundred years old.",
+    "sourceIds": [
+      "wikipedia-zh-xinyang"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mao-xie:aroma",
+    "pageId": "mao-xie",
+    "sectionKey": "aroma",
+    "label": "What it smells of",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Volatiles of one same-garden comparison",
+    "text": "A 2026 study picked six Anxi bushes from one garden and made them all the same light way, so that the plant was the main difference. Mao Xie sat close to Ben Shan and Huang Jin Gui in its overall aroma, and had the least of the alcohols, the group that holds many flowery smells. What set it apart were two esters, one of them, cis-3-hexenyl isovalerate, well above the level a nose can pick up. This was one picking, in May 2024.",
+    "sourceIds": [
+      "wang-anxi-six-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mao-xie:definition",
+    "pageId": "mao-xie",
+    "sectionKey": "definition",
+    "label": "The hairy crab bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [
+      {
+        "original": "毛蟹",
+        "pinyin": "mao xie",
+        "gloss": "hairy crab"
+      },
+      {
+        "original": "福美",
+        "pinyin": "Fumei",
+        "gloss": "the village named as its home"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, home, habit and standing",
+    "text": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "wikipedia-zh-maoxie-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mao-xie:notice",
+    "pageId": "mao-xie",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Commonly noticed traits",
+    "text": "Mao Xie shows white down on the bud and sometimes on the dry tea, sharply toothed leaves once they open, and a soft floral fragrance.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mao-xie:plant",
+    "pageId": "mao-xie",
+    "sectionKey": "plant",
+    "label": "Down and teeth",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Field traits and the finished leaf",
+    "text": "Two things mark the bush in the field: the dense white hairs on the buds, and a leaf margin more strongly toothed than in most tea. In the finished tea the down can show as small white tufts. They are a useful clue to Mao Xie, though not every one shows them.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mao-xie:standing",
+    "pageId": "mao-xie",
+    "sectionKey": "standing",
+    "label": "An everyday Anxi oolong",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Price, substitution and unknown parentage",
+    "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
+    "sourceIds": [
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mao-xie:trichomes-why",
+    "pageId": "mao-xie",
+    "sectionKey": "trichomes-why",
+    "label": "What is in the down",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tea leaf hairs, measured on a different cultivar",
+    "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
+    "sourceIds": [
+      "cao-trichomes-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "matcha:colour-why",
+    "pageId": "matcha",
+    "sectionKey": "colour-why",
+    "label": "Why one powder differs so much from another",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "matcha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "覆い香",
+        "pinyin": "ooika",
+        "gloss": "covering aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "theanine range and covering aroma",
+    "text": "Because the whole leaf is drunk, everything in it reaches the bowl, and the growing shows plainly. Shade and an early picking keep theanine, the savoury amino acid, in the leaf and keep catechins down. A 2026 review compared matcha sold in Japan: the three samples richest in theanine averaged about 41 mg per gram and the three poorest about 8.5, and the poorer ones had more of the main catechin. The authors point to later harvests and short shading. The smell that recalls seaweed comes largely from dimethyl sulfide, released from a substance in shaded leaf when it is heated.",
+    "sourceIds": [
+      "japan-green-tea-compounds-2026",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "matcha:definition",
+    "pageId": "matcha",
+    "sectionKey": "definition",
+    "label": "What matcha is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "matcha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "抹茶",
+        "pinyin": "matcha",
+        "gloss": "ground tea"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "tea for grinding"
+      }
+    ],
+    "rev": 1,
+    "scope": "definition, tencha standard, regions",
+    "text": "Matcha is shaded green tea ground to a fine powder, so the leaf itself is drunk. The powder is made from one thing, tencha: leaf grown under cover, steamed and dried without rolling, then stripped of stem and vein. The Japanese trade's labelling standard draws that line, and calls other ground tea powdered tea. Uji near Kyoto and Nishio in Aichi are the old names for it, and Kagoshima and Shizuoka now grow much of the leaf.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p41",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "matcha:history",
     "pageId": "matcha",
     "sectionKey": "history",
@@ -685,287 +930,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-mengding-shan-zh"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mengding-mountain-ya-an:many-teas",
-    "pageId": "mengding-mountain-ya-an",
-    "sectionKey": "many-teas",
-    "label": "One mountain, several teas",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengding mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蒙顶甘露",
-        "pinyin": "Mengding Ganlu",
-        "gloss": "sweet dew of Mengding"
-      },
-      {
-        "original": "蒙顶黄芽",
-        "pinyin": "Mengding Huangya",
-        "gloss": "Mengding yellow bud"
-      },
-      {
-        "original": "石花",
-        "pinyin": "shihua",
-        "gloss": "stone flower"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made on the mountain",
-    "text": "The mountain keeps several old tea names. Mengding Ganlu is a small, tightly curled, downy green. Mengding Huangya is a yellow tea made from single buds, rested warm and damp between short firings. Shihua is a flat bud tea. The bushes are not all ancient stock: a 2026 study of Huangya plucked buds of Fuxuan 9, a modern clone.",
-    "sourceIds": [
-      "mengding-bud-yellow-taste-2026",
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mengding-mountain-ya-an:seven-bushes-history",
-    "pageId": "mengding-mountain-ya-an",
-    "sectionKey": "seven-bushes-history",
-    "label": "Seven bushes and a title",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengding mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "吴理真",
-        "pinyin": "Wu Lizhen",
-        "gloss": "the planter of the legend"
-      },
-      {
-        "original": "皇茶园",
-        "pinyin": "huang cha yuan",
-        "gloss": "Imperial Tea Garden"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wu Lizhen legend",
-    "text": "The founding legend is told of Wu Lizhen, who planted seven tea bushes on the mountain in the Ganlu years of the Han, 53 to 50 BCE. Much later a Song emperor gave him a religious title containing the words for sweet dew, and the mountain's most widely known tea took that name. The story is repeated at the Imperial Tea Garden, and it does not settle where people first grew tea.",
-    "sourceIds": [
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mengding-mountain-ya-an:tribute-history",
-    "pageId": "mengding-mountain-ya-an",
-    "sectionKey": "tribute-history",
-    "label": "Three hundred and sixty leaves",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengding mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tribute tea from Mengding",
-    "text": "From the Tang dynasty into the Qing, tea from Mengding went to the court as tribute. The detail people remember is how small the most honoured portion was: by tradition 360 leaves, picked and prepared each spring by the monks of the mountain and used by the emperor as a ceremonial offering. The long run of tribute, more than the legend, is why the mountain's name carries such weight.",
-    "sourceIds": [
-      "mengding-bud-yellow-taste-2026",
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "menghai-county:common-character",
-    "pageId": "menghai-county",
-    "sectionKey": "common-character",
-    "label": "A forceful reputation",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "attribution": {
-      "sourceId": "teadb-menghai-county",
-      "sourceRole": "specialist_editorial",
-      "sample": "Regional convention reported in specialist writing about Menghai County"
-    },
-    "terms": [],
-    "rev": 3,
-    "scope": "Menghai County",
-    "text": "Menghai’s forceful reputation belongs mostly to its Bulang side, where raw pu’er is strong and bitter at first, then turns sweet and stays. Nannuo is softer and more floral, so the county is not one taste, and a strong Menghai set against a gentler east is a trade convention more than a rule. Tree age, craft, blend and storage change the cup a great deal within every mountain.",
-    "sourceIds": [
-      "teadb-menghai-county"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "menghai-county:county-and-factory",
-    "pageId": "menghai-county",
-    "sectionKey": "county-and-factory",
-    "label": "Menghai the place, Menghai Tea Factory the maker",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "menghai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "勐海茶厂",
-        "pinyin": "Měnghǎi Cháchǎng",
-        "gloss": "Menghai Tea Factory"
-      },
-      {
-        "original": "大益",
-        "pinyin": "Dàyì",
-        "gloss": "Dayi"
-      }
-    ],
-    "rev": 1,
-    "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
-    "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "menghai-county:history",
-    "pageId": "menghai-county",
-    "sectionKey": "history",
-    "label": "Why the name is so well known",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 2,
-    "scope": "Menghai County",
-    "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
-    "sourceIds": [
-      "teadb-menghai-county"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "menghai-county:mengsong-naka",
-    "pageId": "menghai-county",
-    "sectionKey": "mengsong-naka",
-    "label": "Mengsong and Naka",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
-      ],
-      "name_includes": [
-        "naka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "勐宋",
-        "pinyin": "Měngsòng",
-        "gloss": "Mengsong township"
-      },
-      {
-        "original": "那卡",
-        "pinyin": "Nàkǎ",
-        "gloss": "Naka village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Naka village in Mengsong, Menghai County",
-    "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
-    "sourceIds": [
-      "teadb-menghai-county"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "menghai-county:old-gardens",
-    "pageId": "menghai-county",
-    "sectionKey": "old-gardens",
-    "label": "Old trees, left to grow",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "menghai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古茶园",
-        "pinyin": "gǔ cháyuán",
-        "gloss": "old tea garden"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the old-tree gardens of Menghai County are generally kept, as against plantation bushes; not a statement about any single tea's garden.",
-    "text": "What sets the old Menghai gardens apart is how they are kept. The trees are allowed to grow tall, with little pruning, and farmers use little or no fertiliser or spray. They give far less leaf than pruned plantation bushes, which are picked again and again through the season. People who buy old-garden Menghai tea are paying for that slow, low-yield leaf, and it is why the same mountain can taste so different from its plantation tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "menghai-county:peoples",
-    "pageId": "menghai-county",
-    "sectionKey": "peoples",
-    "label": "Who tends the mountains",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "menghai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗族",
-        "pinyin": "Bùlǎngzú",
-        "gloss": "Bulang people"
-      },
-      {
-        "original": "拉祜族",
-        "pinyin": "Lāhùzú",
-        "gloss": "Lahu people"
-      },
-      {
-        "original": "哈尼族",
-        "pinyin": "Hānízú",
-        "gloss": "Hani people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Which peoples are tied to Bulang, Nannuo and Mengsong within Menghai County; not every garden or village.",
-    "text": "Menghai’s tea mountains are not one community. Bulang Mountain is the home of the Bulang people, and the Bulang are widely credited as some of the first to grow and make tea here. Nannuo is mostly tended by Hani families today (the Aini branch), although the Bulang are said to have planted its earliest trees. In Mengsong, most of the old gardens were planted by Lahu villagers. Who planted and who picks shapes each mountain’s gardens and its tea, so a mountain name is a better guide to a cup than the county name.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "menghai-county:ripe-origins",
-    "pageId": "menghai-county",
-    "sectionKey": "ripe-origins",
-    "label": "Where ripe pu’er began",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 2,
-    "scope": "Menghai County",
-    "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

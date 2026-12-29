@@ -5,6 +5,200 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "miaoli-county:history",
+    "pageId": "miaoli-county",
+    "sectionKey": "history",
+    "label": "One tea district with Taipei",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miaoli"
+      ]
+    },
+    "terms": [
+      {
+        "original": "膨風茶",
+        "pinyin": "peng feng cha",
+        "gloss": "bragger's tea, a name for Oriental Beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Northern tea district history including Miaoli",
+    "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Northern tea district history including Miaoli",
+        "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page 51 read in full; all points in it",
+        "evidenceIds": [
+          "EVIDENCE-9CE0141EDD41F69B0F7045F7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "miaoli-county:tea-townships",
+    "pageId": "miaoli-county",
+    "sectionKey": "tea-townships",
+    "label": "The white tip townships",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miaoli"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白毫烏龍",
+        "pinyin": "bai hao wu long",
+        "gloss": "white tip oolong"
+      },
+      {
+        "original": "頭份",
+        "pinyin": "tou fen",
+        "gloss": "Toufen"
+      },
+      {
+        "original": "頭屋",
+        "pinyin": "tou wu",
+        "gloss": "Touwu"
+      },
+      {
+        "original": "老田寮",
+        "pinyin": "lao tian liao",
+        "gloss": "Laotianliao"
+      },
+      {
+        "original": "三灣",
+        "pinyin": "san wan",
+        "gloss": "Sanwan"
+      },
+      {
+        "original": "南庄",
+        "pinyin": "nan zhuang",
+        "gloss": "Nanzhuang"
+      },
+      {
+        "original": "獅潭",
+        "pinyin": "shi tan",
+        "gloss": "Shitan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oriental Beauty townships in Miaoli",
+    "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p17",
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oriental Beauty townships in Miaoli",
+        "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page and Taiwan tea article opened; township list matches",
+        "evidenceIds": [
+          "EVIDENCE-2479484F9C0A89C94D46DF08",
+          "EVIDENCE-D81EB26EB629719CBAC10D30"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "miaoli-county:where-it-is",
+    "pageId": "miaoli-county",
+    "sectionKey": "where-it-is",
+    "label": "Hills between range and strait",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miaoli"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Miaoli County geography",
+    "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
+    "sourceIds": [
+      "wikipedia-zh-miaoli"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Miaoli County geography",
+        "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Terrain quote opened on the county page",
+        "evidenceIds": [
+          "EVIDENCE-42D376AE6169C4E2C04F3298"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mie-prefecture:kabusecha",
+    "pageId": "mie-prefecture",
+    "sectionKey": "kabusecha",
+    "label": "Covered tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mie"
+      ]
+    },
+    "terms": [
+      {
+        "original": "かぶせ茶",
+        "pinyin": "kabusecha",
+        "gloss": "covered tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kabusecha as made in Mie",
+    "text": "Mie, with Fukuoka, is one of the main homes of kabusecha. The name means covered tea: the bushes are shaded for one to three weeks before picking, blocking roughly half to four fifths of the light. That is lighter than the shading for gyokuro, and the tea lands between gyokuro and sencha, with some of the sweetness of the one and the freshness of the other.",
+    "sourceIds": [
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Kabusecha as made in Mie",
+        "text": "Mie, with Fukuoka, is one of the main homes of kabusecha. The name means covered tea: the bushes are shaded for one to three weeks before picking, blocking roughly half to four fifths of the light. That is lighter than the shading for gyokuro, and the tea lands between gyokuro and sencha, with some of the sweetness of the one and the freshness of the other.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; decorative second cite removed",
+        "evidenceIds": [
+          "EVIDENCE-B96FD59251B21A1BBD79883A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mie-prefecture:old-name-and-uji",
     "pageId": "mie-prefecture",
     "sectionKey": "old-name-and-uji",
@@ -739,240 +933,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-9755F44093C4915B45728E5A",
           "EVIDENCE-39F87B28A0233DF27A8AE126"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "muzha:history",
-    "pageId": "muzha",
-    "sectionKey": "history",
-    "label": "How Tieguanyin came to Muzha",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "張迺妙",
-        "pinyin": "Zhāng Nǎimiào",
-        "gloss": "Zhang Naimiao, the tea master named for bringing Tieguanyin to Muzha"
-      },
-      {
-        "original": "安溪",
-        "pinyin": "Ānxī",
-        "gloss": "Anxi, Fujian, the home of Tieguanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Tieguanyin reached Muzha from Anxi, with the 1895 Zhang Naimiao account as the commonly named start. Later plant shipments are left out.",
-    "text": "Tieguanyin reached Muzha from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and planted them in the Zhanghu part of Muzha. Many tea families in the hills still carry the Zhang name. Later shipments of plants are reported, but the years and numbers differ from place to place, so they are not settled here.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Tieguanyin reached Muzha from Anxi, with the 1895 Zhang Naimiao account as the commonly named start. Later plant shipments are left out.",
-        "text": "Tieguanyin reached Muzha from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and planted them in the Zhanghu part of Muzha. Many tea families in the hills still carry the Zhang name. Later shipments of plants are reported, but the years and numbers differ from place to place, so they are not settled here.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "muzha:known-for",
-    "pageId": "muzha",
-    "sectionKey": "known-for",
-    "label": "The tea Muzha is known for",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "木柵鐵觀音",
-        "pinyin": "Mùzhà Tiěguānyīn",
-        "gloss": "Muzha Tieguanyin, the roasted oolong of Muzha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional Muzha Tieguanyin as a style: charcoal-roasted ball-rolled oolong. Describes the style, never the taste of a given lot.",
-    "text": "Muzha is known for Tieguanyin made in the traditional Taiwanese way: a ball-rolled oolong, oxidised part way and then roasted over charcoal. It is far darker and heavier than the green, lightly finished Tieguanyin many people know from Fujian. The trade describes roasted and ripe-fruit notes, nuts and honey, an amber cup with a full body, and a sweet, lingering return. The slow roasting, repeated over many days, is a large part of why the tea costs more.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Traditional Muzha Tieguanyin as a style: charcoal-roasted ball-rolled oolong. Describes the style, never the taste of a given lot.",
-        "text": "Muzha is known for Tieguanyin made in the traditional Taiwanese way: a ball-rolled oolong, oxidised part way and then roasted over charcoal. It is far darker and heavier than the green, lightly finished Tieguanyin many people know from Fujian. The trade describes roasted and ripe-fruit notes, nuts and honey, an amber cup with a full body, and a sweet, lingering return. The slow roasting, repeated over many days, is a large part of why the tea costs more.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "muzha:on-a-label",
-    "pageId": "muzha",
-    "sectionKey": "on-a-label",
-    "label": "Muzha on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正欉鐵觀音",
-        "pinyin": "zhèngcóng Tiěguānyīn",
-        "gloss": "Tieguanyin from the true original cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the words Muzha Tieguanyin do and do not prove about cultivar, place and roast.",
-    "text": "Muzha Tieguanyin on a label names a place and a style of making. It is not proof of the plant. True Tieguanyin trees, often called zhengcong, give little leaf and need careful hands, and some growers in Muzha now use other cultivars such as Qingxin oolong for the same style of tea. Tieguanyin is also a name used for a way of making, so leaf sold as Tieguanyin may come from other plants. Place, cultivar and roast are three separate facts, and a label rarely gives all three. How the name sits with the wider tea is on the [Tieguanyin](tieguanyin) page.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the words Muzha Tieguanyin do and do not prove about cultivar, place and roast.",
-        "text": "Muzha Tieguanyin on a label names a place and a style of making. It is not proof of the plant. True Tieguanyin trees, often called zhengcong, give little leaf and need careful hands, and some growers in Muzha now use other cultivars such as Qingxin oolong for the same style of tea. Tieguanyin is also a name used for a way of making, so leaf sold as Tieguanyin may come from other plants. Place, cultivar and roast are three separate facts, and a label rarely gives all three. How the name sits with the wider tea is on the [Tieguanyin](tieguanyin) page.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "muzha:visiting",
-    "pageId": "muzha",
-    "sectionKey": "visiting",
-    "label": "Visiting the tea hills",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Muzha tea farms as visitor destinations. Background only, not a claim about any lot.",
-    "text": "Tea here is also a place people go to. From the later twentieth century the city encouraged tea farms to open to visitors, and the hills now hold tea houses and farms that sell their own leaf. Most of those farms grow Tieguanyin. Buying at the source is common, which makes the farm and the year worth asking about.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Muzha tea farms as visitor destinations. Background only, not a claim about any lot.",
-        "text": "Tea here is also a place people go to. From the later twentieth century the city encouraged tea farms to open to visitors, and the hills now hold tea houses and farms that sell their own leaf. Most of those farms grow Tieguanyin. Buying at the source is common, which makes the farm and the year worth asking about.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "muzha:where-it-is",
-    "pageId": "muzha",
-    "sectionKey": "where-it-is",
-    "label": "Where Muzha is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "木柵",
-        "pinyin": "Mùzhà",
-        "gloss": "Muzha, a hill district of southeast Taipei"
-      },
-      {
-        "original": "貓空",
-        "pinyin": "Māokōng",
-        "gloss": "Maokong, the tea hillside in Muzha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Muzha as a place: southeast Taipei hill district, low hills, humid. Not a statement about any one farm.",
-    "text": "Muzha is a hill district in the southeast of Taipei, in Wenshan District, on the edge of the city. The tea slopes are low hills of a few hundred metres, and Maokong, the best known tea hillside, is part of the same tea country. The area is wet, with a large gap between day and night temperatures. Growers and sellers say this resembles Anxi in Fujian, where Tieguanyin comes from.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Muzha as a place: southeast Taipei hill district, low hills, humid. Not a statement about any one farm.",
-        "text": "Muzha is a hill district in the southeast of Taipei, in Wenshan District, on the edge of the city. The tea slopes are low hills of a few hundred metres, and Maokong, the best known tea hillside, is part of the same tea country. The area is wet, with a large gap between day and night temperatures. Growers and sellers say this resembles Anxi in Fujian, where Tieguanyin comes from.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "naka:against-neighbours",
-    "pageId": "naka",
-    "sectionKey": "against-neighbours",
-    "label": "The fragrant one",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reputation of Naka tea.",
-    "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15",
-      "global-tea-hut-2018-03-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reputation of Naka tea.",
-        "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in three Global Tea Hut articles.",
-        "evidenceIds": [
-          "EVIDENCE-67746C330C01A4C5AD1FF734",
-          "EVIDENCE-C20C3132CADAF1101D8F7A32",
-          "EVIDENCE-C105779A3C091DD440D0DE38"
         ]
       }
     ],

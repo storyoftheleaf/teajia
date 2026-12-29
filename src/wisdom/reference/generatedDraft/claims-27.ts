@@ -5,6 +5,104 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jianyang:jian-ware",
+    "pageId": "jianyang",
+    "sectionKey": "jian-ware",
+    "label": "The black bowls of Shuiji",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jianyang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "水吉",
+        "pinyin": "Shuiji",
+        "gloss": "the town of the kilns"
+      },
+      {
+        "original": "建盏",
+        "pinyin": "jian zhan",
+        "gloss": "Jian tea bowl"
+      },
+      {
+        "original": "天目",
+        "pinyin": "tian mu",
+        "gloss": "tenmoku in Japanese"
+      }
+    ],
+    "rev": 1,
+    "scope": "Jian ware kilns at Shuiji",
+    "text": "At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls. In the Song dynasty people whisked tea and judged it in contests, and the experts at these contests were fond of the black bowls, with glazes lined like rabbit fur or spotted like oil. The court and high officials valued them too, and kilns all over Fujian began to imitate them. Pale froth shows up well against a dark glaze. Japan knows this family of wares as tenmoku. Since the 1990s potters near Shuiji have been making the bowls again from the original clay.",
+    "sourceIds": [
+      "global-tea-hut-2018-05-p25",
+      "wikipedia-en-jian-ware-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Jian ware kilns at Shuiji",
+        "text": "At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls. In the Song dynasty people whisked tea and judged it in contests, and the experts at these contests were fond of the black bowls, with glazes lined like rabbit fur or spotted like oil. The court and high officials valued them too, and kilns all over Fujian began to imitate them. Pale froth shows up well against a dark glaze. Japan knows this family of wares as tenmoku. Since the 1990s potters near Shuiji have been making the bowls again from the original clay.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; revival date corrected to the 1990s from the encyclopedia",
+        "evidenceIds": [
+          "EVIDENCE-EDE81F455A08EBB5437834B1",
+          "EVIDENCE-25A867FF80912FE68CDEF340",
+          "EVIDENCE-948737E400C0512A7D88AF25"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jianyang:shui-xian-home",
+    "pageId": "jianyang",
+    "sectionKey": "shui-xian-home",
+    "label": "Home of Shui Xian",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jianyang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "水仙白",
+        "pinyin": "Shui Xian bai",
+        "gloss": "Shui Xian white tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Shui Xian origin and Shui Xian white",
+    "text": "The Shui Xian bush, now grown across Wuyi and beyond, is traced to Jianyang, and the first white tea made from it, Shui Xian Bai, was made here too. That white tea uses a big leaf better known for oolong, so it sits a little apart from the Silver Needle and White Peony made from the Da Bai bushes. ",
+    "sourceIds": [
+      "wikipedia-zh-jianyang-2026"
+    ],
+    "reviewState": "pending",
+    "pendingText": "The Shui Xian bush, now grown across Wuyi and beyond, is traced to Jianyang, and the first white tea made from it, Shui Xian Bai, was made here too. That white tea uses a big leaf better known for oolong, so it sits a little apart from the Silver Needle and White Peony made from the Da Bai bushes.",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Shui Xian origin and Shui Xian white",
+        "text": "The Shui Xian bush, now grown across Wuyi and beyond, is traced to Jianyang, and the first white tea made from it, Shui Xian Bai, was made here too. That white tea uses a big leaf better known for oolong, so it sits a little apart from the Silver Needle and White Peony made from the Da Bai bushes. ",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia line opened; agrees with live Shui Xian page",
+        "evidenceIds": [
+          "EVIDENCE-BEEF344F795D44CF238EE698"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jianyang:where-it-is",
     "pageId": "jianyang",
     "sectionKey": "where-it-is",
@@ -876,78 +974,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-A7C731D70ADAB61A5D61253E",
           "EVIDENCE-FC4613A74780A45F445B4486"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinggu-da-bai:definition",
-    "pageId": "jinggu-da-bai",
-    "sectionKey": "definition",
-    "label": "Night on one side, moon on the other",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jinggu-da-bai"
-    },
-    "terms": [
-      {
-        "original": "景谷大白茶",
-        "pinyin": "jǐnggǔ dà bái chá",
-        "gloss": "the big white of Jinggu"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the name story, legends told as legends.",
-    "text": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the name story, legends told as legends.",
-        "text": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinggu-da-bai:story",
-    "pageId": "jinggu-da-bai",
-    "sectionKey": "story",
-    "label": "One family’s trees",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jinggu-da-bai"
-    },
-    "terms": [
-      {
-        "original": "景谷大白茶",
-        "pinyin": "jǐnggǔ dà bái chá",
-        "gloss": "the big white of Jinggu"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the name story, legends told as legends.",
-    "text": "The big white tea comes from Yangta, a village in the hills of Jinggu, and the village gives its trees to one family, the Chens.\n\nIn one telling, Chen Liujiu was on his way home from trading when he came to a grove of tea and picked some of its fruit to plant. In another it was 1840, and the seeds came from the tea country of Mengku, a few dozen of them, hidden in a hollow bamboo carrying pole. When they sprouted, one plant had yellow shoots, unlike the rest. It was moved to the garden beside the house, and the big white tea is said to come from it. Not everyone in the village counts that way. Some of the trees are said to be more than 500 years old.\n\nThey say the tea was rare and prized. It was made in the shape of an ear of grain and handed to the local chieftain, and he sent it on to the emperor under the name White Dragon’s Beard.\n\nMoonlight White is the name of the tea, not the tree. Some say it is for the leaf, dark above and pale below. The other story is that young women picked it and dried it by the light of the moon, with no sun ever touching it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the name story, legends told as legends.",
-        "text": "The big white tea comes from Yangta, a village in the hills of Jinggu, and the village gives its trees to one family, the Chens.\n\nIn one telling, Chen Liujiu was on his way home from trading when he came to a grove of tea and picked some of its fruit to plant. In another it was 1840, and the seeds came from the tea country of Mengku, a few dozen of them, hidden in a hollow bamboo carrying pole. When they sprouted, one plant had yellow shoots, unlike the rest. It was moved to the garden beside the house, and the big white tea is said to come from it. Not everyone in the village counts that way. Some of the trees are said to be more than 500 years old.\n\nThey say the tea was rare and prized. It was made in the shape of an ear of grain and handed to the local chieftain, and he sent it on to the emperor under the name White Dragon’s Beard.\n\nMoonlight White is the name of the tea, not the tree. Some say it is for the leaf, dark above and pale below. The other story is that young women picked it and dried it by the light of the moon, with no sun ever touching it.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

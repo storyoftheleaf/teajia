@@ -854,6 +854,64 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "gedeng-and-mangzhi:gedeng-leaf",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "gedeng-leaf",
+    "label": "Gedeng: the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "gedeng and mangzhi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Guides disagree about Gedeng. Some say its leaf is mostly large, others mostly small and medium. The dry tea is black and glossy, and the liquor is golden and smooth, with a bitterness that has sweetness inside it.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p37",
+      "sohu-gedeng-2018",
+      "sohu-gedeng-kongming-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gedeng-and-mangzhi:gedeng-story",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "gedeng-story",
+    "label": "Gedeng: the mountain of the king tree",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "gedeng and mangzhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "king tea tree"
+      },
+      {
+        "original": "孔明山",
+        "pinyin": "kǒngmíng shān",
+        "gloss": "Kongming Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The king tree, told as local memory; its death and the pit seen through search only",
+    "text": "Gedeng is the smallest of the six mountains, and it had the most famous tree. The old records of the region say it stood taller than every tea tree around it, and that nobody picked until wine had been poured for it.\n\nPeople said Zhuge Liang had left it there. He was the great strategist of the Three Kingdoms, who marched south about 1,800 years ago, and tea growers here still honour him as the father of tea. The tree faced a mountain that carries his other name, Kongming.\n\nIn the Qing, they say, thousands of people came to the long grassy slope beside the tree. They bowed towards Kongming Mountain, poured wine, sang and danced. Whatever you sang from that ridge, the mountain sang back.\n\nThe tree died about a hundred years ago. What is left is the hole where it stood. People call it the king tree pit, and villagers still come and make offerings to it.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "sohu-gedeng-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "gedeng-and-mangzhi:history-history",
     "pageId": "gedeng-and-mangzhi",
     "sectionKey": "history-history",
@@ -883,13 +941,13 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
-    "claimId": "gedeng-and-mangzhi:mountain-taste-why",
+    "claimId": "gedeng-and-mangzhi:mangzhi-leaf",
     "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "mountain-taste-why",
-    "label": "Can you taste a mountain",
+    "sectionKey": "mangzhi-leaf",
+    "label": "Mangzhi: the leaf",
     "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
         "gedeng and mangzhi"
@@ -897,67 +955,9 @@ export const PART: readonly PublicClaim[] = [
     },
     "terms": [],
     "rev": 1,
-    "scope": "A study of Pu'er City mountains, not these two",
-    "text": "The trade has a saying, one mountain, one flavour. A 2024 study tested it on raw pu'er from 26 tea mountains in Pu'er City, north of these two, with all the leaf made the same way so that only place and plant could speak. It measured 225 aroma compounds. The mountains did differ, and the county a tea came from explained its aroma type far better than its altitude did. Yet location in every form, county, altitude, latitude and longitude together, accounted for only about 37% of the differences in aroma, and the authors found the variation smaller than the saying implies. So a mountain leaves a mark on the leaf, but a lighter one than its name suggests.",
-    "sourceIds": [
-      "puer-mountain-aroma-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:tea-king-tree",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "tea-king-tree",
-    "label": "The king trees of Gedeng",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      },
-      {
-        "original": "阮福",
-        "pinyin": "Ruǎn Fú",
-        "gloss": "Ruan Fu, Qing writer on Pu'er tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Qing record of the Gedeng tea trees",
-    "text": "Gedeng is remembered for its king trees. Ruan Fu, writing about Pu'er tea in the Qing, recorded tea trees on the mountain that were taller and larger than the rest. Local people said Zhuge Liang had left them, and made offerings to them before the first picking of the year. It is a legend about particular trees of that time, and tells nothing about the age of the trees behind a Gedeng tea today.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:the-tea",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "the-tea",
-    "label": "The trees and the tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Trees and reputation of both mountains",
-    "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through, and Gedeng is one of the places known for them. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan. Today neither Gedeng nor Mangzhi has a character people agree on as they do for Yiwu or Yibang.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2018-12-p19"
-    ],
+    "scope": "Mangzhi leaf and taste, from Chinese guides seen through search only",
+    "text": "Chinese guides to the mountain describe small and medium leaf for the most part, with some large leaf mixed in. The tea is soft and flowery. The bitterness is short, and sweetness comes quickly after it.",
+    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

@@ -3,6 +3,366 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "tongqinghao:old-and-new",
+    "pageId": "tongqinghao",
+    "sectionKey": "old-and-new",
+    "label": "The old house and the name today",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "end of private house, modern company",
+    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tongqinghao:who",
+    "pageId": "tongqinghao",
+    "sectionKey": "who",
+    "label": "A Yiwu house of the Liu family",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "同庆",
+        "pinyin": "tong qing",
+        "gloss": "shared celebration"
+      },
+      {
+        "original": "刘汉成",
+        "pinyin": "Liu Hancheng",
+        "gloss": "Liu forebear who traded tea"
+      },
+      {
+        "original": "石屏",
+        "pinyin": "Shiping",
+        "gloss": "county in southern Yunnan"
+      }
+    ],
+    "rev": 1,
+    "scope": "family, founding, name",
+    "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tongqinghao:who-holds-the-name",
+    "pageId": "tongqinghao",
+    "sectionKey": "who-holds-the-name",
+    "label": "When the name is on a label",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "copies and reuse of the name",
+    "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tribute-tea:burden-why",
+    "pageId": "tribute-tea",
+    "sectionKey": "burden-why",
+    "label": "Why an honour was a burden",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "斤",
+        "pinyin": "jin",
+        "gloss": "a Chinese weight unit"
+      }
+    ],
+    "rev": 1,
+    "scope": "the burden of tribute as described in a Ming memorial",
+    "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tribute-tea:definition",
+    "pageId": "tribute-tea",
+    "sectionKey": "definition",
+    "label": "Tea sent to the court",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "贡茶",
+        "pinyin": "gong cha",
+        "gloss": "tribute tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "the historical institution of tribute tea in China",
+    "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tribute-tea:ming-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "ming-history",
+    "label": "The order to stop the cakes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the Ming decrees of 1375 and 1391",
+    "text": "In 1391 the first Ming emperor ordered the dragon rounds abolished, because making them strained the people, and asked for tea buds in their place. It was his second such order: in 1375 he had already stopped the cakes of Guzhu in Zhejiang. By then whole leaf tea was widely drunk elsewhere, so the decree did not invent loose tea. It ended the court's demand for pressed cakes and the old art built around them.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tribute-tea:on-a-label",
+    "pageId": "tribute-tea",
+    "sectionKey": "on-a-label",
+    "label": "What the word on a label means now",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the word on modern labels",
+    "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tribute-tea:puer-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "puer-history",
+    "label": "Pu'er on the road to Beijing",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "倚邦",
+        "pinyin": "Yi Bang",
+        "gloss": "Yibang mountain"
+      },
+      {
+        "original": "曹当斋",
+        "pinyin": "Cao Dangzhai",
+        "gloss": "local official put in charge in 1735"
+      }
+    ],
+    "rev": 1,
+    "scope": "Qing Pu'er tribute from the Six Great Tea Mountains",
+    "text": "Under the Qing, the court also took tea from Yunnan. Pu'er went to Beijing as tribute from 1726 at the latest until the dynasty fell in 1911, as balls and cakes of set weights, loose buds and a dark tea extract. This is how the old Six Great Tea Mountains first made their name. In 1735 a local official, Cao Dangzhai, was put in charge of the region and of gathering the court's tea. In the early and middle Qing most of it came from Yibang.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tribute-tea:song-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "song-history",
+    "label": "The cakes of Beiyuan",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "北苑",
+        "pinyin": "Bei Yuan",
+        "gloss": "North Park, the Song imperial tea gardens"
+      }
+    ],
+    "rev": 1,
+    "scope": "Northern Song tribute cakes from Beiyuan, Fujian",
+    "text": "The Song court's tribute is tied to Beiyuan, the North Park gardens in northern Fujian, which began as a gift of land to the King of Min in 933. Its tea was small buds, washed, pressed, worked into a paste and set in decorated moulds, a process of more than two weeks. The cakes were so costly that a later Ming tea manual repeats a saying that gold was easier to come by than a dragon cake.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p21",
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tuo-cha:ageing",
+    "pageId": "tuo-cha",
+    "sectionKey": "ageing",
+    "label": "How the dome ages",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Compression and ageing of pressed pu'er.",
+    "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-puer",
+      "xia-aroma-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tuo-cha:definition",
+    "pageId": "tuo-cha",
+    "sectionKey": "definition",
+    "label": "What a tuo cha is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuo cha",
+        "gloss": "nest-shaped tea"
+      },
+      {
+        "original": "小沱茶",
+        "pinyin": "xiao tuo cha",
+        "gloss": "mini tuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Shape, sizes and makers.",
+    "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "liu-2019",
+      "luo-2025",
+      "wikipedia-compressed-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tuo-cha:drying-why",
+    "pageId": "tuo-cha",
+    "sectionKey": "drying-why",
+    "label": "Why the order of drying matters",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One study of Chongqing raw tuo cha.",
+    "text": "A pressed tuo leaves the steam damp and has to be dried, and the way it is done marks the tea. A 2025 study of Chongqing raw tuo tried two orders of work. Tea that was baked first and then dried in the sun scored higher with tasters than tea that was sunned first and then baked. Longer baking raised the amino acids, including the savoury and sweet ones, and lowered the flavonoid glycosides.",
+    "sourceIds": [
+      "luo-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tuo-cha:xiaguan-history",
+    "pageId": "tuo-cha",
+    "sectionKey": "xiaguan-history",
+    "label": "A Xiaguan shape",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [
+      {
+        "original": "下关",
+        "pinyin": "Xiaguan",
+        "gloss": "the town in Dali"
+      },
+      {
+        "original": "永昌祥",
+        "pinyin": "Yongchangxiang",
+        "gloss": "the trading firm"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where and when the shape took its modern form.",
+    "text": "The modern tuo comes from Xiaguan in Dali, the old caravan town below Erhai lake. The date usually given is 1902, when the trading house Yongchangxiang is credited with it, though other years are told. It suited the road. Several domes were wrapped, tied in a row and bound in straw for the mule trains, and one dome was far easier to buy than a whole brick. When a new factory opened there in 1941 it split its work by market: tight tea and cakes for Tibet, tuo for Sichuan. The name is explained by the round shape or by the Tuo river on the trade route, and neither is settled.",
+    "sourceIds": [
+      "wikipedia-puer",
+      "wikipedia-zh-tuocha",
+      "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tuo-fu-hou:definition",
     "pageId": "tuo-fu-hou",
     "sectionKey": "definition",
@@ -323,11 +683,10 @@ export const PART: readonly PublicClaim[] = [
       ]
     },
     "terms": [],
-    "rev": 1,
+    "rev": 2,
     "scope": "Growing conditions and reported character",
-    "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
+    "text": "The trees are too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard.",
     "sourceIds": [
-      "global-tea-hut-2018-06-p25",
       "global-tea-hut-2018-06-p37"
     ],
     "reviewState": "approved"
@@ -358,7 +717,7 @@ export const PART: readonly PublicClaim[] = [
     "claimId": "wangong-and-bohetang:found-again-history",
     "pageId": "wangong-and-bohetang",
     "sectionKey": "found-again-history",
-    "label": "Found again",
+    "label": "Who picks it now",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -368,19 +727,19 @@ export const PART: readonly PublicClaim[] = [
       ]
     },
     "terms": [],
-    "rev": 1,
+    "rev": 2,
     "scope": "Modern harvest at Wangong",
-    "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+    "text": "Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
     "sourceIds": [
       "global-tea-hut-2021-06-p17"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "wangong-and-bohetang:wangong-history",
+    "claimId": "wangong-and-bohetang:leaf",
     "pageId": "wangong-and-bohetang",
-    "sectionKey": "wangong-history",
-    "label": "The village that vanished",
+    "sectionKey": "leaf",
+    "label": "Mansa: tea from deep forest",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -391,8 +750,41 @@ export const PART: readonly PublicClaim[] = [
     },
     "terms": [],
     "rev": 1,
-    "scope": "Qing period Wangong village",
-    "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old trees here are scattered through deep forest, under much taller trees, so they get little sun and grow slowly. The tea is thick and sweet, very fragrant, and it tastes wild.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wangong-and-bohetang:story",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "story",
+    "label": "The mountain that lost its name to Yiwu",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曼撒",
+        "pinyin": "mànsā",
+        "gloss": "Mansa"
+      },
+      {
+        "original": "弯弓",
+        "pinyin": "wāngōng",
+        "gloss": "Wangong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
     "sourceIds": [
       "global-tea-hut-2021-06-p17"
     ],
@@ -572,375 +964,6 @@ export const PART: readonly PublicClaim[] = [
       "hung-taiwan-native-teas-2026",
       "jasmine-lactone-2018",
       "oolong-wounding-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wenshan-baozhong:history",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "history",
-    "label": "From flower scent to leaf scent",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南港式制茶法",
-        "pinyin": "Nangang shi zhicha fa",
-        "gloss": "the Nangang way of making tea"
-      },
-      {
-        "original": "魏静时",
-        "pinyin": "Wei Jingshi",
-        "gloss": "tea maker of Nangang"
-      },
-      {
-        "original": "王水锦",
-        "pinyin": "Wang Shuijin",
-        "gloss": "tea maker of Nangang"
-      }
-    ],
-    "rev": 1,
-    "scope": "1873 to the 1920s",
-    "text": "Baozhong began in Taiwan as a rescue. When the island's oolong stopped selling in 1873, merchants sent it to Fuzhou to be scented with flowers, and by 1881 a Fujian merchant, Wu Fuyuan, was making such tea in Taipei. Around 1921 Wang Shuijin and Wei Jingshi, working at Nangang, worked out that careful withering and shaking brought out a flowery smell with no flowers at all. Tea seminars spread it from 1922. The colonial government engaged Wei to teach what became known as the Nangang method, which one account dates to 1916, so the years do not quite agree.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-baozhong"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wenshan-baozhong:making",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "making",
-    "label": "Less sun, gentler hands",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "processing differences",
-    "text": "A description from the Japanese years sets out how it parts from the older Fujian-style oolong. The leaf is wilted in the sun only about half as much, rests longer indoors, and is tossed more gently, so it oxidises about half as far. It is then fired hotter and for a shorter time, which leaves a dark green leaf and a golden cup. The finished tea is a strip, green in colour, where balled oolongs are kneaded into pellets.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-wenshan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wenshan-baozhong:name",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "name",
-    "label": "A tea named for its parcel",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "包种",
-        "pinyin": "baozhong",
-        "gloss": "wrapped kind"
-      },
-      {
-        "original": "毛边纸",
-        "pinyin": "maobian zhi",
-        "gloss": "a rough bamboo writing paper"
-      }
-    ],
-    "rev": 1,
-    "scope": "the paper parcel and origin of the name",
-    "text": "Baozhong means wrapped kind. The finished tea was folded into two sheets of rough bamboo paper, four Chinese ounces at a time, in a square parcel stamped with the tea's name and the merchant's, to keep the scent in. A Japanese scholar traced the custom to a tea merchant from Anxi in Fujian named Wang Yicheng. The name was once wider than the shape. Balled tea from other districts has also been called Baozhong, though it is now sold as oolong.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-baozhong"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wenshan-baozhong:notice",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
-    "sourceIds": [
-      "wikipedia-zh-wenshan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "west-lake-hangzhou:bushes",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "bushes",
-    "label": "Old mixed bushes and Number 43",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "群体种",
-        "pinyin": "qunti zhong",
-        "gloss": "seed grown population"
-      },
-      {
-        "original": "龙井43",
-        "pinyin": "Longjing 43",
-        "gloss": "a clonal cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Plant material grown in West Lake",
-    "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "west-lake-hangzhou:emperor-and-spring-history",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "emperor-and-spring-history",
-    "label": "An emperor, eighteen bushes and a spring",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "History and legends of the West Lake tea ground",
-    "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "west-lake-hangzhou:origin-why",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "origin-why",
-    "label": "Can the leaf prove where it grew?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chemical and isotope tracing of Longjing origin",
-    "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
-    "sourceIds": [
-      "longjing-isotopes-2026",
-      "xihu-longjing-origin-metabolites-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "west-lake-hangzhou:the-name-rule",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "the-name-rule",
-    "label": "Who may use the name",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Protected origin rule for West Lake Longjing",
-    "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "west-lake-hangzhou:the-villages",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "the-villages",
-    "label": "Lion, Dragon, Cloud, Tiger",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狮峰",
-        "pinyin": "Shifeng",
-        "gloss": "Lion Peak"
-      },
-      {
-        "original": "云栖",
-        "pinyin": "Yunqi",
-        "gloss": "Cloud Rest"
-      },
-      {
-        "original": "虎跑",
-        "pinyin": "Hupao",
-        "gloss": "Tiger Pawing spring"
-      },
-      {
-        "original": "梅家坞",
-        "pinyin": "Meijiawu",
-        "gloss": "a tea village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sub areas within West Lake",
-    "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en",
-      "xihu-longjing-origin-metabolites-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "west-lake-hangzhou:where-it-is",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "where-it-is",
-    "label": "Hills beside a city lake",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "龙井",
-        "pinyin": "Longjing",
-        "gloss": "Dragon Well"
-      }
-    ],
-    "rev": 1,
-    "scope": "The protected West Lake growing area",
-    "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wet-stored:definition",
-    "pageId": "wet-stored",
-    "sectionKey": "definition",
-    "label": "Damp on purpose",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [
-      {
-        "original": "湿仓",
-        "pinyin": "shi cang",
-        "gloss": "wet store"
-      },
-      {
-        "original": "干仓",
-        "pinyin": "gan cang",
-        "gloss": "dry store"
-      }
-    ],
-    "rev": 1,
-    "scope": "The terms and their limits",
-    "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p49",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wet-stored:history",
-    "pageId": "wet-stored",
-    "sectionKey": "history",
-    "label": "The Hong Kong stores",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Hong Kong practice and the later reversal",
-    "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p45",
-      "global-tea-hut-2017-05-p31",
-      "global-tea-hut-2017-11-p49",
-      "wikipedia-puer"
     ],
     "reviewState": "approved"
   }

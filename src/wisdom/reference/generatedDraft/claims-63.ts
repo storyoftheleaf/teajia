@@ -5,6 +5,461 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "west-lake-hangzhou:the-villages",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "the-villages",
+    "label": "Lion, Dragon, Cloud, Tiger",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [
+      {
+        "original": "狮峰",
+        "pinyin": "Shifeng",
+        "gloss": "Lion Peak"
+      },
+      {
+        "original": "云栖",
+        "pinyin": "Yunqi",
+        "gloss": "Cloud Rest"
+      },
+      {
+        "original": "虎跑",
+        "pinyin": "Hupao",
+        "gloss": "Tiger Pawing spring"
+      },
+      {
+        "original": "梅家坞",
+        "pinyin": "Meijiawu",
+        "gloss": "a tea village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sub areas within West Lake",
+    "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh",
+      "wikipedia-longjing-en",
+      "xihu-longjing-origin-metabolites-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sub areas within West Lake",
+        "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: A study's introduction had been called a research standard; corrected",
+        "evidenceIds": [
+          "EVIDENCE-6D2D41900968DA6F3E460E5A",
+          "EVIDENCE-214DBAF43036A4251A24339D",
+          "EVIDENCE-D707008C4C51E8575DF7B29B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:where-it-is",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "where-it-is",
+    "label": "Hills beside a city lake",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙井",
+        "pinyin": "Longjing",
+        "gloss": "Dragon Well"
+      }
+    ],
+    "rev": 1,
+    "scope": "The protected West Lake growing area",
+    "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The protected West Lake growing area",
+        "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Areas checked on the Chinese page",
+        "evidenceIds": [
+          "EVIDENCE-DAC4DFAFFD6D3A2871B213BA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:definition",
+    "pageId": "wet-stored",
+    "sectionKey": "definition",
+    "label": "Damp on purpose",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "湿仓",
+        "pinyin": "shi cang",
+        "gloss": "wet store"
+      },
+      {
+        "original": "干仓",
+        "pinyin": "gan cang",
+        "gloss": "dry store"
+      }
+    ],
+    "rev": 1,
+    "scope": "The terms and their limits",
+    "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p49",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The terms and their limits",
+        "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-9DFA3E2764577D75BFB99A09",
+          "EVIDENCE-C442124031FC564C8C9A9D8F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:history",
+    "pageId": "wet-stored",
+    "sectionKey": "history",
+    "label": "The Hong Kong stores",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Hong Kong practice and the later reversal",
+    "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong practice and the later reversal",
+        "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (4 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-C8C795183E279AB50D8A08C7",
+          "EVIDENCE-0A1C2C01949ABBD70F3B5FD6",
+          "EVIDENCE-A2E8E083813EA5811219A8B3",
+          "EVIDENCE-18D041AE49208A573994209E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:making",
+    "pageId": "wet-stored",
+    "sectionKey": "making",
+    "label": "In, turned, and out again",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "退仓",
+        "pinyin": "tui cang",
+        "gloss": "retreat from the store"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hong Kong style practice; durations vary",
+    "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong style practice; durations vary",
+        "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2FC897FDE74E88AE1A5FB476",
+          "EVIDENCE-AE0A136C9EC56FBF7EC80F54"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:notice",
+    "pageId": "wet-stored",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sensory and visual signs",
+    "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sensory and visual signs",
+        "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:water-why",
+    "pageId": "wet-stored",
+    "sectionKey": "water-why",
+    "label": "What the water switches on",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Measured effects of humidity on raw pu'er",
+    "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
+    "sourceIds": [
+      "aw-puerh-storage-2026",
+      "zhang-storage-environments-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Measured effects of humidity on raw pu'er",
+        "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-52F54935958A6F8A90C39B08",
+          "EVIDENCE-8CF9A57BDFC034F49DCC53EE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:aroma-why",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "aroma-why",
+    "label": "What a wet pile does to scent",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "荷香",
+        "pinyin": "he xiang",
+        "gloss": "lotus scent"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma chemistry of ripe pu-er and the lotus word",
+    "text": "Two forces work in a ripe pu'er pile: heat with moisture, and living microbes. A 2024 study by Li and colleagues separated them by fermenting one pile sterile and letting the other go naturally. Heat and moisture alone built plum like and sweet notes. Microbes brought the aged, stale smell, and when the authors added gallic acid, a compound found in tea leaf, they could show that microbes were the main makers of methoxybenzenes, the compounds behind much of that smell. The study did not look for lotus, so the scent in the name stays a drinker's word and not a measured one.",
+    "sourceIds": [
+      "li-pile-aroma-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma chemistry of ripe pu-er and the lotus word",
+        "text": "Two forces work in a ripe pu'er pile: heat with moisture, and living microbes. A 2024 study by Li and colleagues separated them by fermenting one pile sterile and letting the other go naturally. Heat and moisture alone built plum like and sweet notes. Microbes brought the aged, stale smell, and when the authors added gallic acid, a compound found in tea leaf, they could show that microbes were the main makers of methoxybenzenes, the compounds behind much of that smell. The study did not look for lotus, so the scent in the name stays a drinker's word and not a measured one.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; sterile and natural piles, gallic acid test match; lotus gloss citation dropped",
+        "evidenceIds": [
+          "EVIDENCE-A540ED5AA701B4B00FFDA650",
+          "EVIDENCE-FD257669E341703CDBFC34C1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:definition",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "definition",
+    "label": "What the name means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "白针金莲",
+        "pinyin": "bai zhen jin lian",
+        "gloss": "white needle, golden lotus"
+      },
+      {
+        "original": "熟茶",
+        "pinyin": "shu cha",
+        "gloss": "ripe tea"
+      },
+      {
+        "original": "荷香",
+        "pinyin": "he xiang",
+        "gloss": "lotus scent"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the name and what it is",
+    "text": "White Needle Golden Lotus, bai zhen jin lian, is a name for a ripe pu'er of small, bud rich leaf, tied to the Menghai Tea Factory. The needles are the thin, tight buds, and the lotus points to a scent drinkers look for in the cup. Ripe means the leaf was wet piled and fermented before it was sold. The name belongs to one family of recipes, not to a leaf grade or a kind of plant, and no lotus goes into the tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Meaning of the name and what it is",
+        "text": "White Needle Golden Lotus, bai zhen jin lian, is a name for a ripe pu'er of small, bud rich leaf, tied to the Menghai Tea Factory. The needles are the thin, tight buds, and the lotus points to a scent drinkers look for in the cup. Ripe means the leaf was wet piled and fermented before it was sold. The name belongs to one family of recipes, not to a leaf grade or a kind of plant, and no lotus goes into the tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Five of six places agree that the name is a ripe tea",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:lotus",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "lotus",
+    "label": "An older lotus",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "芽茶",
+        "pinyin": "ya cha",
+        "gloss": "bud tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The lotus comparison in a book of 1775",
+    "text": "The lotus comparison is far older than ripe tea. A Qing book of 1775, retold by the writer Yang Kai, says that bud tea from the Puerh area, picked before Grain Rain and left unpressed, had a flavour as sweet as lotus flowers and a colour as green as lotus leaves. That was fresh, green leaf. The later name borrows the flower for a dark, fermented tea, so the old line is a cousin of the name and not proof of where the recipe came from.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The lotus comparison in a book of 1775",
+        "text": "The lotus comparison is far older than ripe tea. A Qing book of 1775, retold by the writer Yang Kai, says that bud tea from the Puerh area, picked before Grain Rain and left unpressed, had a flavour as sweet as lotus flowers and a colour as green as lotus leaves. That was fresh, green leaf. The later name borrows the flower for a dark, fermented tea, so the old line is a cousin of the name and not proof of where the recipe came from.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Date and words opened in the 2018 history",
+        "evidenceIds": [
+          "EVIDENCE-6D50A62DFD4F00E07EC99147"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:notice",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of teas under this name",
+    "text": "People often look for a lotus leaf or lotus flower scent, a soft and sweet cup, a deep red liquor and small, golden tipped leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of teas under this name",
+        "text": "People often look for a lotus leaf or lotus flower scent, a soft and sweet cup, a deep red liquor and small, golden tipped leaf.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four of six places agree",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "white-needle-golden-lotus:raw-question",
     "pageId": "white-needle-golden-lotus",
     "sectionKey": "raw-question",
@@ -487,486 +942,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. A good deal of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye: abandoned gardens, which is about being left alone rather than being wild. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
         "approvedAt": "2026-12-03",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is backed by the research: huang ye means planted gardens later abandoned and is not truly wild tea (agreed by 4 of 5 and 3 of 5 sources), true wild tea is rarely sold, and sellers use the two words loosely. The text keeps the grade apart from type and place, adds no family or style, uses no em dashes, and opens on a real fact in plain, direct words.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wild:ye-fang",
-    "pageId": "wild",
-    "sectionKey": "ye-fang",
-    "label": "Ye fang on a label",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wild"
-    },
-    "terms": [
-      {
-        "original": "野放",
-        "pinyin": "yěfàng",
-        "gloss": "let go wild; planted trees left untended"
-      },
-      {
-        "original": "野生",
-        "pinyin": "yěshēng",
-        "gloss": "wild"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ye fang on a wild tea's label",
-    "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ye fang on a wild tea's label",
-        "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
-        "approvedAt": "2026-12-11",
-        "reason": "Adrian approved Wild Bulang Mountain 1990's write-up naming ye fang, 2026-12-11 (thread: Correct Wild Bulang 1990 to sheng)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wu-yi:definition",
-    "pageId": "wu-yi",
-    "sectionKey": "definition",
-    "label": "A Fujian name in Taiwan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wu-yi"
-    },
-    "terms": [
-      {
-        "original": "武夷",
-        "pinyin": "wu yi",
-        "gloss": "the Wuyi Mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Taiwan cultivar Wu Yi",
-    "text": "In Taiwan, Wu Yi can mean a particular tea plant: an oolong bush brought from China that carries the name of the mountains in northern Fujian. It belongs to the Chinese small leaf type and is listed for Baozhong and oolong. The name on its own is no sign that a tea came from the Wuyi Mountains, and the bush is not the same thing as Wuyi rock oolong.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Taiwan cultivar Wu Yi",
-        "text": "In Taiwan, Wu Yi can mean a particular tea plant: an oolong bush brought from China that carries the name of the mountains in northern Fujian. It belongs to the Chinese small leaf type and is listed for Baozhong and oolong. The name on its own is no sign that a tea came from the Wuyi Mountains, and the bush is not the same thing as Wuyi rock oolong.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1 opened",
-        "evidenceIds": [
-          "EVIDENCE-F8B9DC254854DECD33C7B3F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wu-yi:gardens",
-    "pageId": "wu-yi",
-    "sectionKey": "gardens",
-    "label": "Where it turns up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wu-yi"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Plantings of this cultivar in Taiwan",
-    "text": "It is a minor bush today. Growers in Muzha, the Tieguanyin hills of Taipei, plant a little of it beside Four Seasons Spring and Mei Zhan so that the whole picking does not fall in the same two weeks. It also grows in Pinglin and, less often, around Beipu, where it is sometimes called Da Ye, big leaf. Its leaf is only larger than that of other Taiwan bushes, not large leaf tea in the botanical sense.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p7",
-      "wikipedia-zh-taiwan-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Plantings of this cultivar in Taiwan",
-        "text": "It is a minor bush today. Growers in Muzha, the Tieguanyin hills of Taipei, plant a little of it beside Four Seasons Spring and Mei Zhan so that the whole picking does not fall in the same two weeks. It also grows in Pinglin and, less often, around Beipu, where it is sometimes called Da Ye, big leaf. Its leaf is only larger than that of other Taiwan bushes, not large leaf tea in the botanical sense.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Wikipedia Muzha passage and Global Tea Hut p9 opened",
-        "evidenceIds": [
-          "EVIDENCE-F5C573F347A75E69D8BA8C0E",
-          "EVIDENCE-628AD7E4035BBBA8F91888B8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wu-yi:relatives-why",
-    "pageId": "wu-yi",
-    "sectionKey": "relatives-why",
-    "label": "What the DNA says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wu-yi"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic placement of the cultivar and related accessions",
-    "text": "The name invites a guess that this is one of the familiar bushes of Wuyi, Shui Xian perhaps, which Taiwan also imported. The research station keeps the two apart, as separate introductions from China. A 2014 study compared 55 of its teas at 39 points in their DNA, and Wu Yi fell in the same branch as Qing Xin, Si Ji Chun and Bai Mao Hou, three of the island's oolong bushes. Nor is Wu Yi a single thing. A 2017 list of the island's varieties has a white heart and a red heart Wu Yi beside the plain one.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "lee-its2-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic placement of the cultivar and related accessions",
-        "text": "The name invites a guess that this is one of the familiar bushes of Wuyi, Shui Xian perhaps, which Taiwan also imported. The research station keeps the two apart, as separate introductions from China. A 2014 study compared 55 of its teas at 39 points in their DNA, and Wu Yi fell in the same branch as Qing Xin, Si Ji Chun and Bai Mao Hou, three of the island's oolong bushes. Nor is Wu Yi a single thing. A 2017 list of the island's varieties has a white heart and a red heart Wu Yi beside the plain one.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 table and cluster, Lee 2017 table opened; claim about Shui Xian softened",
-        "evidenceIds": [
-          "EVIDENCE-E43B39D7B280080E64999D82",
-          "EVIDENCE-14926737078DD9A336B970AC",
-          "EVIDENCE-C37872BCC2B5DF4207D53A9E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wudong-mountain-chaozhou:altitude-why",
-    "pageId": "wudong-mountain-chaozhou",
-    "sectionKey": "altitude-why",
-    "label": "What height does, and does not do",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "岭头单丛",
-        "pinyin": "Lingtou dancong",
-        "gloss": "the plant used in the 2022 study"
-      }
-    ],
-    "rev": 1,
-    "scope": "Studies of altitude in Chaozhou Dancong",
-    "text": "Height changes the leaf, though not along one straight line. A 2022 study took one plant, Lingtou, from about 250, 560 and 810 metres. Linalool and geraniol, both floral, and hotrienol, which smells of honey, all rose with altitude, and the higher leaf had more of the building block that linalool is made from. A 2025 study of four old Dancong gardens, from 578 to about 1,130 metres, found something less tidy. The lowest garden and the highest had the most aroma in the fresh leaf, and the two between them had the least. Most of the taste compounds differed little, and the minerals in the leaf seemed to matter as much as the metres. So a high garden is a promise of cool air and slow growth, and not of more of everything.",
-    "sourceIds": [
-      "dancong-gardens-2025",
-      "wang-lingtou-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Studies of altitude in Chaozhou Dancong",
-        "text": "Height changes the leaf, though not along one straight line. A 2022 study took one plant, Lingtou, from about 250, 560 and 810 metres. Linalool and geraniol, both floral, and hotrienol, which smells of honey, all rose with altitude, and the higher leaf had more of the building block that linalool is made from. A 2025 study of four old Dancong gardens, from 578 to about 1,130 metres, found something less tidy. The lowest garden and the highest had the most aroma in the fresh leaf, and the two between them had the least. Most of the taste compounds differed little, and the minerals in the leaf seemed to matter as much as the metres. So a high garden is a promise of cool air and slow growth, and not of more of everything.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both papers opened; the 2025 result was misread as low beats high and is corrected; missed quote replaced",
-        "evidenceIds": [
-          "EVIDENCE-B17CAB54CA208BFD47EC720D",
-          "EVIDENCE-5A8BC85C412AAE9EE5F8D527",
-          "EVIDENCE-5CEB1DF09279480137673B6C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wudong-mountain-chaozhou:history",
-    "pageId": "wudong-mountain-chaozhou",
-    "sectionKey": "history",
-    "label": "Refuge and replanting",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "十里香",
-        "pinyin": "shi li xiang",
-        "gloss": "ten li fragrance, a Dancong name"
-      },
-      {
-        "original": "待诏山",
-        "pinyin": "Daizhao shan",
-        "gloss": "Daizhao mountain"
-      },
-      {
-        "original": "吴六奇",
-        "pinyin": "Wu Liuqi",
-        "gloss": "military commander of Raoping"
-      },
-      {
-        "original": "畲族",
-        "pinyin": "She zu",
-        "gloss": "the She people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tradition and the recorded garden",
-    "text": "In the story the mountain tells, Wudong is where the tea survived. She tradition says that a wildfire once killed the tea trees around the home of their ancestors on the highest peak, and that trees were left only on Wudong and on Daizhao. The first planting with a date comes much later. In 1662 the military commander of Raoping, Wu Liuqi, had land cleared halfway up Wudong for a tea garden and planted it with a Dancong called Shi Li Xiang. The tea went to a temple on the mountain and to county officials, and was sold in the markets.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p11"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tradition and the recorded garden",
-        "text": "In the story the mountain tells, Wudong is where the tea survived. She tradition says that a wildfire once killed the tea trees around the home of their ancestors on the highest peak, and that trees were left only on Wudong and on Daizhao. The first planting with a date comes much later. In 1662 the military commander of Raoping, Wu Liuqi, had land cleared halfway up Wudong for a tea garden and planted it with a Dancong called Shi Li Xiang. The tea went to a temple on the mountain and to county officials, and was sold in the markets.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; fire told as tradition, 1662 garden matched",
-        "evidenceIds": [
-          "EVIDENCE-EFCA3B5FD710FC0222AD86FE",
-          "EVIDENCE-11E511F528C93EB7BA198C1B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wudong-mountain-chaozhou:neighbours",
-    "pageId": "wudong-mountain-chaozhou",
-    "sectionKey": "neighbours",
-    "label": "Against its neighbours",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大质山",
-        "pinyin": "Dazhi shan",
-        "gloss": "the present name of Daizhao"
-      }
-    ],
-    "rev": 1,
-    "scope": "Comparison with other parts of the range",
-    "text": "Within Phoenix Mountain, Wudong is the name tied to height and to the oldest trees. Daizhao, now called Dazhi, stands to the south-east, where the peaks are lower and the sea wind arrives first, and by the late fifteenth century its tea was already sent to the court as tribute. The villages of the middle and upper slopes are younger tea country in part: from 1979 they turned their rice paddies over to tea. The name Wudong places a tea on one peak. It does not say how old the bush was.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p11",
-      "global-tea-hut-2022-06-p18"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Comparison with other parts of the range",
-        "text": "Within Phoenix Mountain, Wudong is the name tied to height and to the oldest trees. Daizhao, now called Dazhi, stands to the south-east, where the peaks are lower and the sea wind arrives first, and by the late fifteenth century its tea was already sent to the court as tribute. The villages of the middle and upper slopes are younger tea country in part: from 1979 they turned their rice paddies over to tea. The name Wudong places a tea on one peak. It does not say how old the bush was.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Articles read in full; paddies were on the middle and upper slopes, not the valleys",
-        "evidenceIds": [
-          "EVIDENCE-8F22E84EE4E3B1C1261AF0AF",
-          "EVIDENCE-D6B893D9A74F940061E58C56",
-          "EVIDENCE-2646A92719C307852B8BDFDE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wudong-mountain-chaozhou:trees",
-    "pageId": "wudong-mountain-chaozhou",
-    "sectionKey": "trees",
-    "label": "Old trees and young terraces",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "李仔坪",
-        "pinyin": "Lizaiping",
-        "gloss": "village on Wudong"
-      },
-      {
-        "original": "鸭屎香",
-        "pinyin": "ya shi xiang",
-        "gloss": "duck shit aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Garden types and one strain that began here",
-    "text": "Two kinds of garden share the slopes. Near the top stand trees that are centuries old, grown tall. On the slopes leading up to them run terraces planted with second and third generation cuttings. Both are Wudong tea, and they are very different things: one is a single old tree with a small harvest, the other a young garden of a proven strain. Strains have also travelled down from here. The mother bush of Ya Shi Xiang came from Lizaiping, a village on Wudong above 1,000 metres.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p11",
-      "wikipedia-zh-ya-shi-xiang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Garden types and one strain that began here",
-        "text": "Two kinds of garden share the slopes. Near the top stand trees that are centuries old, grown tall. On the slopes leading up to them run terraces planted with second and third generation cuttings. Both are Wudong tea, and they are very different things: one is a single old tree with a small harvest, the other a young garden of a proven strain. Strains have also travelled down from here. The mother bush of Ya Shi Xiang came from Lizaiping, a village on Wudong above 1,000 metres.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources opened; the one proven strain kept, several dropped",
-        "evidenceIds": [
-          "EVIDENCE-2A43E992948994AC8C3A6B1F",
-          "EVIDENCE-B104B85AF7120A1707014D9F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wudong-mountain-chaozhou:weather",
-    "pageId": "wudong-mountain-chaozhou",
-    "sectionKey": "weather",
-    "label": "Cloud, rain and frost",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大坪",
-        "pinyin": "Daping",
-        "gloss": "a village with more sun"
-      }
-    ],
-    "rev": 1,
-    "scope": "Local climate",
-    "text": "Sea winds rise against the range, cool and drop their water, and every 100 metres of height takes nearly half a degree off the temperature. In April, in the middle of the spring harvest, about eight days in ten on Wudong are overcast and wet. A local saying has it that Daping village is good for sun-drying tea, while Wudong village never sees the sun. Winter can bite too. In December 1999 the lake near the summit froze more than 30 centimetres thick, branches snapped, and young plants and grafts died.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p18"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Local climate",
-        "text": "Sea winds rise against the range, cool and drop their water, and every 100 metres of height takes nearly half a degree off the temperature. In April, in the middle of the spring harvest, about eight days in ten on Wudong are overcast and wet. A local saying has it that Daping village is good for sun-drying tea, while Wudong village never sees the sun. Winter can bite too. In December 1999 the lake near the summit froze more than 30 centimetres thick, branches snapped, and young plants and grafts died.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; April share, temperature step and 1999 freeze all matched",
-        "evidenceIds": [
-          "EVIDENCE-A495E703B508FF6430748E0E",
-          "EVIDENCE-DE34CE51AEF607E3E3BCBE53",
-          "EVIDENCE-69693C21CBB1229B69405A69"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wudong-mountain-chaozhou:where-it-is",
-    "pageId": "wudong-mountain-chaozhou",
-    "sectionKey": "where-it-is",
-    "label": "A peak inside Phoenix Mountain",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "乌岽山",
-        "pinyin": "Wudong shan",
-        "gloss": "Wudong mountain"
-      },
-      {
-        "original": "天池",
-        "pinyin": "Tianchi",
-        "gloss": "Heavenly Lake"
-      },
-      {
-        "original": "鸟髻山",
-        "pinyin": "Niaoji shan",
-        "gloss": "Bird Topknot, the highest peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "Position within the range",
-    "text": "Wudong is one peak of the Phoenix range, above Fenghuang town in Chaozhou. It is not the whole mountain, nor its highest point. It rises to about 1,391 metres, second to Niaoji, the Bird Topknot, at about 1,498. Just below its summit lies Tianchi, Heavenly Lake, in the crater of an old volcano, with the tea gardens and hamlets on the slopes beneath. A tea marked Wudong claims this part of the range and no other.",
-    "sourceIds": [
-      "phoenix-mountain-wiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Position within the range",
-        "text": "Wudong is one peak of the Phoenix range, above Fenghuang town in Chaozhou. It is not the whole mountain, nor its highest point. It rises to about 1,391 metres, second to Niaoji, the Bird Topknot, at about 1,498. Just below its summit lies Tianchi, Heavenly Lake, in the crater of an old volcano, with the tea gardens and hamlets on the slopes beneath. A tea marked Wudong claims this part of the range and no other.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Heights and crater lake matched in the opened entry; lake height agrees with a second source",
-        "evidenceIds": [
-          "EVIDENCE-36815970F1E1D906963D0596",
-          "EVIDENCE-12368EC610A8E7ADDB849544"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuliang-mountain:common-impressions",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What sellers and writers most often note in the cup across the whole range; general, not any one lot",
-    "text": "Sellers and tea writers most often describe a fragrant tea, with floral notes such as orchid, and a soft, fairly gentle cup with little bitterness. Some describe a fuller, sweeter body, and some find the tea thin. Reports differ because the range is so large and the teas come from different parts of it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What sellers and writers most often note in the cup across the whole range; general, not any one lot",
-        "text": "Sellers and tea writers most often describe a fragrant tea, with floral notes such as orchid, and a soft, fairly gentle cup with little bitterness. Some describe a fuller, sweeter body, and some find the tea thin. Reports differ because the range is so large and the teas come from different parts of it.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],

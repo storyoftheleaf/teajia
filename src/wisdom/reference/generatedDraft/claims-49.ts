@@ -5,6 +5,270 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "qing-xin:plant",
+    "pageId": "qing-xin",
+    "sectionKey": "plant",
+    "label": "A delicate bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Growth habit and where growers plant it",
+    "text": "Growers put up with a good deal for Qing Xin. It is a sensitive plant that sickens easily, above all low down, and its leaves are long and narrow, with side veins that leave the midrib at a slant. It does well in cold air, which is why it fills the high mountain gardens. It is not tied to them: one organic grower in Nantou has it thriving on a hill of 400 metres.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "global-tea-hut-2018-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Growth habit and where growers plant it",
+        "text": "Growers put up with a good deal for Qing Xin. It is a sensitive plant that sickens easily, above all low down, and its leaves are long and narrow, with side veins that leave the midrib at a slant. It does well in cold air, which is why it fills the high mountain gardens. It is not tied to them: one organic grower in Nantou has it thriving on a hill of 400 metres.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Weakness at low altitude and the 400 metre garden both read in the articles",
+        "evidenceIds": [
+          "EVIDENCE-27CD46CD567ECB0785F4E816",
+          "EVIDENCE-D195CC29243A2818A0877032"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qing-xin:relatives",
+    "pageId": "qing-xin",
+    "sectionKey": "relatives",
+    "label": "Names that look alike",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [
+      {
+        "original": "青心大冇",
+        "pinyin": "qing xin da mao",
+        "gloss": "the Oriental Beauty bush"
+      },
+      {
+        "original": "青心柑仔",
+        "pinyin": "qing xin gan zi",
+        "gloss": "the Sanxia green tea bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lookalike names and relatives",
+    "text": "Three Taiwan bushes begin with the words Qing Xin and are different plants: this one, Qing Xin Da Mao of Oriental Beauty, and Qing Xin Gan Zi of Sanxia green tea. A closer relative goes by another name. In DNA tests Si Ji Chun sits much nearer to Qing Xin than Taiwan's teas usually sit to each other. Qing Xin is also the father of TTES 19 and TTES 20, two oolong cultivars released in 2004.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "hung-taiwan-native-teas-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lookalike names and relatives",
+        "text": "Three Taiwan bushes begin with the words Qing Xin and are different plants: this one, Qing Xin Da Mao of Oriental Beauty, and Qing Xin Gan Zi of Sanxia green tea. A closer relative goes by another name. In DNA tests Si Ji Chun sits much nearer to Qing Xin than Taiwan's teas usually sit to each other. Qing Xin is also the father of TTES 19 and TTES 20, two oolong cultivars released in 2004.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: DNA distance and both offspring opened in the 2014 study",
+        "evidenceIds": [
+          "EVIDENCE-B3D29134F0B6EC28C6D63BEF",
+          "EVIDENCE-3514942F9E8A81B8EBEBECE3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qing-zhuan:definition",
+    "pageId": "qing-zhuan",
+    "sectionKey": "definition",
+    "label": "What Qing zhuan is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_any": [
+        "qingzhuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青砖",
+        "pinyin": "qing zhuan",
+        "gloss": "green brick"
+      },
+      {
+        "original": "赤壁",
+        "pinyin": "Chibi",
+        "gloss": "county-level city in Hubei"
+      }
+    ],
+    "rev": 1,
+    "scope": "the style",
+    "text": "Qing zhuan, green brick, is the pressed dark tea of Hubei, and Chibi, in the south of the province, is its old centre. The green in the name should not mislead: the leaf is pile fermented before it is pressed, so it belongs with the dark teas. It has long been a daily drink in Mongolia, Xinjiang, Qinghai and Gansu.",
+    "sourceIds": [
+      "feng-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the style",
+        "text": "Qing zhuan, green brick, is the pressed dark tea of Hubei, and Chibi, in the south of the province, is its old centre. The green in the name should not mislead: the leaf is pile fermented before it is pressed, so it belongs with the dark teas. It has long been a daily drink in Mongolia, Xinjiang, Qinghai and Gansu.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Introduction opened; Hubei, pile and border use stated",
+        "evidenceIds": [
+          "EVIDENCE-D34B4E52236240A875F68CD7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qing-zhuan:history",
+    "pageId": "qing-zhuan",
+    "sectionKey": "history",
+    "label": "Yangloudong and the road north",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_any": [
+        "qingzhuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "羊楼洞",
+        "pinyin": "Yang Lou Dong",
+        "gloss": "old tea town in Chibi"
+      }
+    ],
+    "rev": 1,
+    "scope": "the town's role in the brick trade",
+    "text": "The old name to know is Yangloudong, a town in the south west of Chibi, near the Hunan border. Through the Ming, Qing and Republican years it was Hubei's most famous gathering point for brick tea, and Shanxi and Russian merchants shipped large amounts from it to Russia. At its height it had 40,000 people, more than the county seat, and was nicknamed Little Hankou. Its stone paved street from those centuries still stands.",
+    "sourceIds": [
+      "zh-wikipedia-yangloudong-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the town's role in the brick trade",
+        "text": "The old name to know is Yangloudong, a town in the south west of Chibi, near the Hunan border. Through the Ming, Qing and Republican years it was Hubei's most famous gathering point for brick tea, and Shanxi and Russian merchants shipped large amounts from it to Russia. At its height it had 40,000 people, more than the county seat, and was nicknamed Little Hankou. Its stone paved street from those centuries still stands.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia entry opened; every sentence is in it",
+        "evidenceIds": [
+          "EVIDENCE-843B0D56320D6EE3D25826B9",
+          "EVIDENCE-AE8A346CC003B720A9E9D462"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qing-zhuan:making",
+    "pageId": "qing-zhuan",
+    "sectionKey": "making",
+    "label": "How the brick is made",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_any": [
+        "qingzhuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "process as described at a Chibi factory",
+    "text": "The leaf is mature: one study describes a bud with five leaves. It is fixed at high heat, rolled and dried in the sun, which gives a rough raw tea. That is wetted and heaped in a large pile, turned three times, and then left to rest for some months. Only after this is it steamed, pressed into bricks and dried.",
+    "sourceIds": [
+      "feng-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "process as described at a Chibi factory",
+        "text": "The leaf is mature: one study describes a bud with five leaves. It is fixed at high heat, rolled and dried in the sun, which gives a rough raw tea. That is wetted and heaped in a large pile, turned three times, and then left to rest for some months. Only after this is it steamed, pressed into bricks and dried.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Introduction and methods opened; steps match in order",
+        "evidenceIds": [
+          "EVIDENCE-CA2335ED642059F7F710DCE0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qing-zhuan:pile-why",
+    "pageId": "qing-zhuan",
+    "sectionKey": "pile-why",
+    "label": "What happens in the pile",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_any": [
+        "qingzhuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "two studies from one Hubei research group",
+    "text": "A 2023 study sampled a factory pile in Chibi ten times, every other day, and read the DNA of what was living in it. The community shifted from one led by bacteria to one rich in fungi. As the heap warmed, heat loving moulds of the Talaromyces and Rasamsonia kinds appeared, and they grew strongly in the last stage, while Aspergillus was present from start to end. The authors name these moulds, together with Penicillium, as key makers of the tea's character. An earlier study followed the leaf itself through every step of making and found that the pile changes its chemistry more than any other stage.",
+    "sourceIds": [
+      "feng-2020",
+      "feng-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "two studies from one Hubei research group",
+        "text": "A 2023 study sampled a factory pile in Chibi ten times, every other day, and read the DNA of what was living in it. The community shifted from one led by bacteria to one rich in fungi. As the heap warmed, heat loving moulds of the Talaromyces and Rasamsonia kinds appeared, and they grew strongly in the last stage, while Aspergillus was present from start to end. The authors name these moulds, together with Penicillium, as key makers of the tea's character. An earlier study followed the leaf itself through every step of making and found that the pile changes its chemistry more than any other stage.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both papers opened; sampling, moulds and stage claims match; unclear-cause line cut",
+        "evidenceIds": [
+          "EVIDENCE-8E53A895444B3A7947883CA4",
+          "EVIDENCE-5DEB2EA22986C81500E867DC",
+          "EVIDENCE-8119D4927B9E83732CABB49F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "que-she:definition",
     "pageId": "que-she",
     "sectionKey": "definition",
@@ -673,302 +937,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "red:making",
-    "pageId": "red",
-    "sectionKey": "making",
-    "label": "How red tea is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red"
-    },
-    "terms": [
-      {
-        "original": "萎凋",
-        "pinyin": "wěi diāo",
-        "gloss": "withering"
-      },
-      {
-        "original": "揉捻",
-        "pinyin": "róu niǎn",
-        "gloss": "rolling"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Red tea is made in four steps, each with a reason. The fresh leaf is withered, spread out until it loses water and goes soft enough to work. It is rolled, twisted and bruised so its juices and enzymes meet and the change can begin. It is left to oxidise in warmth and damp air, and the maker judges it by smell and colour, as the grassy smell turns floral or fruity and the leaf turns reddish brown. Then it is dried with hot air, which ends the change and makes the tea stable. Graded teas are then sorted and blended.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Red tea is made in four steps, each with a reason. The fresh leaf is withered, spread out until it loses water and goes soft enough to work. It is rolled, twisted and bruised so its juices and enzymes meet and the change can begin. It is left to oxidise in warmth and damp air, and the maker judges it by smell and colour, as the grassy smell turns floral or fruity and the leaf turns reddish brown. Then it is dried with hot air, which ends the change and makes the tea stable. Graded teas are then sorted and blended.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "red:old-method",
-    "pageId": "red",
-    "sectionKey": "old-method",
-    "label": "What old-method means on a red tea",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "process_in_name": [
-        "method",
-        "gufa"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古法",
-        "pinyin": "gǔ fǎ",
-        "gloss": "old method"
-      },
-      {
-        "original": "晒红",
-        "pinyin": "shài hóng",
-        "gloss": "sun-dried red"
-      }
-    ],
-    "rev": 1,
-    "scope": "The word old-method (gu fa) on red tea; not a statement about any one lot",
-    "text": "Old-method, gu fa in Chinese, is written on a tea to say it was made the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The word old-method (gu fa) on red tea; not a statement about any one lot",
-        "text": "Old-method, gu fa in Chinese, is written on a tea to say it was made the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: It says gu fa is a seller’s word with no agreed steps, used on pu’er and red, and that on Yunnan red it usually points to sun drying, all in the agreed list (points 1 to 4), and it promises nothing about a lot.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "red:old-method-line",
-    "pageId": "red",
-    "sectionKey": "old-method-line",
-    "label": "Old-method in one line",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "process_in_name": [
-        "method",
-        "gufa"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古法",
-        "pinyin": "gǔ fǎ",
-        "gloss": "old method"
-      },
-      {
-        "original": "晒红",
-        "pinyin": "shài hóng",
-        "gloss": "sun-dried red"
-      }
-    ],
-    "rev": 1,
-    "scope": "The seller's word old-method (gu fa) on a tea; the sun-drying sense is for Yunnan red only",
-    "text": "Old-method, gu fa, is a word with no fixed steps; on a Yunnan red it usually points to drying in the sun.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The seller's word old-method (gu fa) on a tea; the sun-drying sense is for Yunnan red only",
-        "text": "Old-method, gu fa, is a word with no fixed steps; on a Yunnan red it usually points to drying in the sun.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: A seller's word with no agreed steps that on Yunnan red usually points to sun drying is agreed points 1 and 3, in one whole sentence of 23 words kept to the Yunnan sense.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "red:old-method-why",
-    "pageId": "red",
-    "sectionKey": "old-method-why",
-    "label": "What sun drying changes",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "process_in_name": [
-        "method",
-        "gufa"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古法",
-        "pinyin": "gǔ fǎ",
-        "gloss": "old method"
-      },
-      {
-        "original": "晒红",
-        "pinyin": "shài hóng",
-        "gloss": "sun-dried red"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "The clearest difference is heat. Sun-dried red is withered, rolled and oxidised like any red tea, then laid out in the sun to dry instead of going into a hot drier. The trade holds that red dried this way goes on changing in storage, and that its aroma is quieter than oven-dried red. On a Yunnan red, old method usually means this sun drying, sold as shai hong. The word itself sets no steps. Outside Yunnan, gu fa, old method, has also been put on a Guizhou red baked over pine wood and on Fujian teas baked over longan charcoal, so it says the older way in general rather than naming one finish. On a Yunnan red, sun drying is the step to ask about.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "The clearest difference is heat. Sun-dried red is withered, rolled and oxidised like any red tea, then laid out in the sun to dry instead of going into a hot drier. The trade holds that red dried this way goes on changing in storage, and that its aroma is quieter than oven-dried red. On a Yunnan red, old method usually means this sun drying, sold as shai hong. The word itself sets no steps. Outside Yunnan, gu fa, old method, has also been put on a Guizhou red baked over pine wood and on Fujian teas baked over longan charcoal, so it says the older way in general rather than naming one finish. On a Yunnan red, sun drying is the step to ask about.",
-    "previousRevisions": [],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "red:whole-and-broken",
-    "pageId": "red",
-    "sectionKey": "whole-and-broken",
-    "label": "Whole leaf and broken leaf",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red"
-    },
-    "terms": [
-      {
-        "original": "工夫红茶",
-        "pinyin": "gōng fu hóng chá",
-        "gloss": "gongfu red tea"
-      },
-      {
-        "original": "红碎茶",
-        "pinyin": "hóng suì chá",
-        "gloss": "broken red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "red:wild",
-    "pageId": "red",
-    "sectionKey": "wild",
-    "label": "What wild means on a tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "process_in_name": [
-        "wild"
-      ]
-    },
-    "terms": [
-      {
-        "original": "野生",
-        "pinyin": "yěshēng",
-        "gloss": "wild"
-      },
-      {
-        "original": "荒野",
-        "pinyin": "huāngyě",
-        "gloss": "wild-grown; a planted garden left untended"
-      }
-    ],
-    "rev": 1,
-    "scope": "Red tea with wild in its name",
-    "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
-    "sourceIds": [],
-    "reviewState": "withdrawn",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Red tea with wild in its name",
-        "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
-        "approvedAt": "2026-11-30",
-        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
-        "evidenceIds": []
-      }
-    ],
-    "withdrawn": {
-      "at": "2026-12-03",
-      "reason": "Moved to its own Wild page (wild:definition): a growing word used on every kind of tea, not only red (Adrian's every-name-word rule, 2026-12-03)"
-    },
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rou-gui-xiang:definition",
-    "pageId": "rou-gui-xiang",
-    "sectionKey": "definition",
-    "label": "The cinnamon scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui-xiang"
-    },
-    "terms": [
-      {
-        "original": "肉桂香",
-        "pinyin": "rou gui xiang",
-        "gloss": "cinnamon fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and how it differs from Wuyi Rou Gui",
-    "text": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and how it differs from Wuyi Rou Gui",
-        "text": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; Chinese cinnamon read in the Phoenix Mountain article",
-        "evidenceIds": [
-          "EVIDENCE-8EB750BE0B89EB6C350F36E7"
-        ]
       }
     ],
     "pageVisibility": "public"

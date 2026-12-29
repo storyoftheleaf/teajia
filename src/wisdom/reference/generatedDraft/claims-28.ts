@@ -5,6 +5,78 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jinggu-da-bai:definition",
+    "pageId": "jinggu-da-bai",
+    "sectionKey": "definition",
+    "label": "Night on one side, moon on the other",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jinggu-da-bai"
+    },
+    "terms": [
+      {
+        "original": "景谷大白茶",
+        "pinyin": "jǐnggǔ dà bái chá",
+        "gloss": "the big white of Jinggu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the name story, legends told as legends.",
+        "text": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu-da-bai:story",
+    "pageId": "jinggu-da-bai",
+    "sectionKey": "story",
+    "label": "One family’s trees",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jinggu-da-bai"
+    },
+    "terms": [
+      {
+        "original": "景谷大白茶",
+        "pinyin": "jǐnggǔ dà bái chá",
+        "gloss": "the big white of Jinggu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "The big white tea comes from Yangta, a village in the hills of Jinggu, and the village gives its trees to one family, the Chens.\n\nIn one telling, Chen Liujiu was on his way home from trading when he came to a grove of tea and picked some of its fruit to plant. In another it was 1840, and the seeds came from the tea country of Mengku, a few dozen of them, hidden in a hollow bamboo carrying pole. When they sprouted, one plant had yellow shoots, unlike the rest. It was moved to the garden beside the house, and the big white tea is said to come from it. Not everyone in the village counts that way. Some of the trees are said to be more than 500 years old.\n\nThey say the tea was rare and prized. It was made in the shape of an ear of grain and handed to the local chieftain, and he sent it on to the emperor under the name White Dragon’s Beard.\n\nMoonlight White is the name of the tea, not the tree. Some say it is for the leaf, dark above and pale below. The other story is that young women picked it and dried it by the light of the moon, with no sun ever touching it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the name story, legends told as legends.",
+        "text": "The big white tea comes from Yangta, a village in the hills of Jinggu, and the village gives its trees to one family, the Chens.\n\nIn one telling, Chen Liujiu was on his way home from trading when he came to a grove of tea and picked some of its fruit to plant. In another it was 1840, and the seeds came from the tea country of Mengku, a few dozen of them, hidden in a hollow bamboo carrying pole. When they sprouted, one plant had yellow shoots, unlike the rest. It was moved to the garden beside the house, and the big white tea is said to come from it. Not everyone in the village counts that way. Some of the trees are said to be more than 500 years old.\n\nThey say the tea was rare and prized. It was made in the shape of an ear of grain and handed to the local chieftain, and he sent it on to the emperor under the name White Dragon’s Beard.\n\nMoonlight White is the name of the tea, not the tree. Some say it is for the leaf, dark above and pale below. The other story is that young women picked it and dried it by the light of the moon, with no sun ever touching it.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jinggu:aroma-why",
     "pageId": "jinggu",
     "sectionKey": "aroma-why",
@@ -718,7 +790,7 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "jinuo-mountain:history-history",
     "pageId": "jinuo-mountain",
     "sectionKey": "history-history",
-    "label": "A fort, then rubber",
+    "label": "Rubber, and a new name",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -734,12 +806,11 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "Simao"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "Political and farming history",
-    "text": "In 1729 the Qing court put an official on Youle with a brick wall and 500 soldiers. Rebellion and malaria drove the office back to Simao within about seven years. In the Republic, a quarrel with merchants over tea brought in troops, and the people fled. Rubber came with the state farms of the 1960s and took over many slopes. Then in 1979 the Jino were recognised as one of China's peoples and the mountain took their name, which left buyers unsure where Youle had gone.",
+    "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p41",
-      "jino-people-zhwiki"
+      "global-tea-hut-2021-06-p41"
     ],
     "reviewState": "approved",
     "previousRevisions": [
@@ -754,6 +825,18 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-A8FD7122811327628B68341A",
           "EVIDENCE-625906A4FE1E6FB638F65957"
         ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Political and farming history",
+        "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+        "evidenceIds": [
+          "EVIDENCE-A8FD7122811327628B68341A",
+          "EVIDENCE-91AC366A2205C9728CE0FB7B"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -762,7 +845,7 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "jinuo-mountain:known-for",
     "pageId": "jinuo-mountain",
     "sectionKey": "known-for",
-    "label": "What Youle is known for",
+    "label": "First on the list",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -772,9 +855,9 @@ export const PART: readonly DraftClaim[] = [
       ]
     },
     "terms": [],
-    "rev": 1,
+    "rev": 2,
     "scope": "General reputation, not any lot",
-    "text": "Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. Manzhuan is called the strongest of the six as well, so the title is shared.",
+    "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
     "sourceIds": [
       "global-tea-hut-2021-06-p35",
       "global-tea-hut-2021-06-p41"
@@ -788,6 +871,18 @@ export const PART: readonly DraftClaim[] = [
         "text": "Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. Manzhuan is called the strongest of the six as well, so the title is shared.",
         "approvedAt": "2026-12-24",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quotes checked; list order no longer called a ranking",
+        "evidenceIds": [
+          "EVIDENCE-6D165B22D6F30634B58C259F",
+          "EVIDENCE-F6640B18F7CC3E4504FCBB2B"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "General reputation, not any lot",
+        "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
         "evidenceIds": [
           "EVIDENCE-6D165B22D6F30634B58C259F",
           "EVIDENCE-F6640B18F7CC3E4504FCBB2B"
@@ -844,10 +939,10 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "jinuo-mountain:orchids-why",
+    "claimId": "jinuo-mountain:leaf",
     "pageId": "jinuo-mountain",
-    "sectionKey": "orchids-why",
-    "label": "Why orchids grow on old tea trees",
+    "sectionKey": "leaf",
+    "label": "Strong tea from smaller leaves",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -856,71 +951,11 @@ export const PART: readonly DraftClaim[] = [
         "jinuo"
       ]
     },
-    "terms": [
-      {
-        "original": "附生植物",
-        "pinyin": "fùshēng zhíwù",
-        "gloss": "epiphytes"
-      },
-      {
-        "original": "兰科",
-        "pinyin": "lánkē",
-        "gloss": "the orchid family"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "A survey of three old tea gardens, Jinuo among them",
-    "text": "Look up in an old garden on Jinuo and the tea trees are not alone. A survey published in 2024 searched three old tea gardens, on Jinuo Mountain, Jingmai Mountain and at Lao Banzhang, and counted 88 kinds of orchid across them. All but three were epiphytes, plants that perch on bark and take nothing from the tree. The gardens were more than a roof for them. Bees, flies and ants there pollinated the flowers, and seedlings of 26 kinds were found coming up. The authors put this down to gardens that kept their shade trees for hundreds of years, and argue that such places are worth protecting for the orchids alone. A clipped terrace in full sun gives an orchid little to hold on to.",
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
     "sourceIds": [
-      "wu-tea-garden-orchids-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A survey of three old tea gardens, Jinuo among them",
-        "text": "Look up in an old garden on Jinuo and the tea trees are not alone. A survey published in 2024 searched three old tea gardens, on Jinuo Mountain, Jingmai Mountain and at Lao Banzhang, and counted 88 kinds of orchid across them. All but three were epiphytes, plants that perch on bark and take nothing from the tree. The gardens were more than a roof for them. Bees, flies and ants there pollinated the flowers, and seedlings of 26 kinds were found coming up. The authors put this down to gardens that kept their shade trees for hundreds of years, and argue that such places are worth protecting for the orchids alone. A clipped terrace in full sun gives an orchid little to hold on to.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: New section: abstract opened, Jinuo is one of the three gardens; replaces the maize trial",
-        "evidenceIds": [
-          "EVIDENCE-EC6EDA29431BD1CF3F59E509",
-          "EVIDENCE-911EC7166DE690BE1FD68AD9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinuo-mountain:people",
-    "pageId": "jinuo-mountain",
-    "sectionKey": "people",
-    "label": "The Jino and their tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "基诺族",
-        "pinyin": "Jīnuò zú",
-        "gloss": "the Jino people"
-      },
-      {
-        "original": "凉拌茶",
-        "pinyin": "liángbàn chá",
-        "gloss": "fresh tea leaf salad"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Jino people and tea",
-    "text": "The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
       "global-tea-hut-2021-06-p39",
       "global-tea-hut-2021-06-p41"
     ],
@@ -929,13 +964,12 @@ export const PART: readonly DraftClaim[] = [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The Jino people and tea",
-        "text": "The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every line checked in three opened articles",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
         "evidenceIds": [
-          "EVIDENCE-01270B6FA3FF6B6E1833178A",
-          "EVIDENCE-7D4EC4BBB1F89DE76CFF467B",
+          "EVIDENCE-6D165B22D6F30634B58C259F",
           "EVIDENCE-2DE39B5A6634E485BF18C7D4"
         ]
       }

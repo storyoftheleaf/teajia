@@ -5,6 +5,69 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "teadb-menghai-county",
+    "publisher": "TeaDB",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Pu'erh Regions: Western Xishuangbanna, Menghai County",
+    "author": "James",
+    "publishedDate": "2014-10-11",
+    "url": "https://teadb.org/menghai-county/"
+  },
+  {
+    "sourceId": "teadb-yunnan-overview",
+    "publisher": "TeaDB",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Pu'erh Regions: Yunnan Overview",
+    "author": "James",
+    "publishedDate": "2014-12-27",
+    "url": "https://teadb.org/yunnan/"
+  },
+  {
+    "sourceId": "teaguardian-raw-cooked-puer",
+    "publisher": "Tea Guardian",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Raw Puer or Cooked Puer?",
+    "author": "Leo Kwan",
+    "publishedDate": "",
+    "url": "https://www.teaguardian.com/what-is-tea/raw-puer-or-cooked-puer/"
+  },
+  {
+    "sourceId": "teajia-mahei-red",
+    "publisher": "Teajia",
+    "publisherRoleLabel": "Shop collection record",
+    "title": "Mahei Gushu Red",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.teajia.com/shop/product/mahei-gushu-red"
+  },
+  {
+    "sourceId": "teajia-malaysian-returned",
+    "publisher": "Teajia",
+    "publisherRoleLabel": "Shop collection record",
+    "title": "Malaysian Returned Liu Bao",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
+  },
+  {
+    "sourceId": "three-domestications-plos-2016",
+    "publisher": "PLOS ONE",
+    "publisherRoleLabel": "Original research",
+    "title": "Indications for Three Independent Domestication Events for the Tea Plant and New Insights into the Origin of Tea Germplasm in China and India",
+    "author": "Meegahakumbura et al.",
+    "publishedDate": "2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878758/"
+  },
+  {
+    "sourceId": "tieguanyin-roast-2021",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Sensory and chemical characteristics of Tieguanyin oolong tea after roasting",
+    "author": "Cao QQ and others",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8651997/"
+  },
+  {
     "sourceId": "trichome-black-2024",
     "publisher": "Food Research International",
     "publisherRoleLabel": "Original research",
@@ -840,68 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/H%C3%A0_Giang_province"
-  },
-  {
-    "sourceId": "wikipedia-history-tea-india",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "History of tea in India",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/History_of_tea_in_India"
-  },
-  {
-    "sourceId": "wikipedia-hojicha-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Hōjicha",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026-12",
-    "url": "https://en.wikipedia.org/wiki/H%C5%8Djicha"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Huangshan"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-maofeng-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan Maofeng",
-    "author": "",
-    "publishedDate": "2026-12",
-    "url": "https://en.wikipedia.org/wiki/Huangshan_Maofeng"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-maofeng-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan Maofeng",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E5%B1%B1%E6%AF%9B%E5%B3%B0"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-maofeng-zh-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan Maofeng",
-    "author": "",
-    "publishedDate": "2026-12",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1%E6%AF%9B%E5%B3%B0"
-  },
-  {
-    "sourceId": "wikipedia-huoshan-huangya-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huoshan Huangya tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Huoshan_Huangya_tea"
   }
 ];

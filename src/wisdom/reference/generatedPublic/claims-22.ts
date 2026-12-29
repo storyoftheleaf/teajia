@@ -3,6 +3,183 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "liu-an:an-cha-dew",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-dew",
+    "label": "The night in the dew",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "夜露",
+        "pinyin": "ye lu",
+        "gloss": "night dew"
+      },
+      {
+        "original": "露茶",
+        "pinyin": "lu cha",
+        "gloss": "setting the tea out in the dew"
+      },
+      {
+        "original": "白露",
+        "pinyin": "bai lu",
+        "gloss": "White Dew, a solar term in September"
+      }
+    ],
+    "rev": 1,
+    "scope": "The dew, steaming and basket steps of An Cha",
+    "text": "The dew step waits for clear weather around White Dew, in September. The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liu-an:an-cha-grades",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-grades",
+    "label": "The grades on an An Cha basket",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "特贡",
+        "pinyin": "te gong",
+        "gloss": "special tribute, the top grade"
+      },
+      {
+        "original": "贡尖",
+        "pinyin": "gong jian",
+        "gloss": "tribute tip"
+      },
+      {
+        "original": "毛尖",
+        "pinyin": "mao jian",
+        "gloss": "downy tip"
+      },
+      {
+        "original": "一级",
+        "pinyin": "yi ji",
+        "gloss": "first grade"
+      },
+      {
+        "original": "二级",
+        "pinyin": "er ji",
+        "gloss": "second grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "The grade words used on An Cha, the basket tea of Qimen",
+    "text": "An Cha is commonly sorted into five grades. From the most tender leaf down they are Tegong, special tribute; Gongjian, tribute tip; Maojian, downy tip; then Yi Ji and Er Ji, first and second grade. So Yi Ji, though it means first grade, is the fourth of the five, and Gongjian is the second. On Anhua dark tea from Hunan the word Gongjian names the middle one of three basket teas, made mostly from second grade leaf. A shared grade word does not mean matching leaf, and a grade speaks of the leaf, not of its age.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liu-an:an-cha-history",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-history",
+    "label": "The old firms and their papers",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "孙义顺",
+        "pinyin": "Sun Yi Shun",
+        "gloss": "an old An Cha firm"
+      },
+      {
+        "original": "顺",
+        "pinyin": "shun",
+        "gloss": "smooth, favourable"
+      },
+      {
+        "original": "春",
+        "pinyin": "chun",
+        "gloss": "spring"
+      },
+      {
+        "original": "三票",
+        "pinyin": "san piao",
+        "gloss": "three tickets"
+      }
+    ],
+    "rev": 1,
+    "scope": "The pre-war An Cha firms and labels",
+    "text": "Old An Cha was a trade of many small houses. A 1932 book on Qimen tea lists 47 firms making it. About 30 had names built on shun, meaning favourable, and about six on chun, meaning spring. Their baskets carried three printed papers, at the top, middle and bottom, and a carved camphor wood block for the bottom one has survived in a family tied to the firm Xiang Yang Chun. Sun Yi Shun was one of the shun names, and it was a Sun Yi Shun basket that was sent to Anhui in 1983 to ask for the tea to be made again.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liu-an:an-cha-sun-why",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-sun-why",
+    "label": "Why the drying of the rough tea matters",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Rough An Cha in one study, three drying methods",
+    "text": "Sun or oven changes what the rough tea carries into the basket. A 2025 study took Zhuye leaf from Tafang in Qimen, rolled it, and dried it by sun, by hot air or by both. Trained tasters scored bitterness 2.70 for the sun dried tea against 3.64 for the hot air one, and astringency 1.93 against 2.79. The sun dried leaf had less EGCG and ECG, two catechins that grip the tongue, and more of three flavonol glycosides. The findings concern rough tea before its autumn refining, not a finished or aged basket.",
+    "sourceIds": [
+      "ye-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "liu-an:an-cha-why",
     "pageId": "liu-an",
     "sectionKey": "an-cha-why",
@@ -755,195 +932,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Tea here grows on hills and low mountains of sandstone and shale, which break down into a loose, sandy, slightly acid soil. From autumn to spring the area is mostly wrapped in thick fog, and the higher western villages have a wide swing between day and night. Slope matters to local people. Leaf from ridges and hillsides is counted rich and fragrant, while leaf from flat fields fed with nitrogen comes out weak, and they call it tea from the belly of the fields.",
     "sourceIds": [
       "global-tea-hut-2017-12-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "liubao-town:named-places",
-    "pageId": "liubao-town",
-    "sectionKey": "named-places",
-    "label": "The names on old baskets",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黑石",
-        "pinyin": "Hēishí",
-        "gloss": "black stone"
-      },
-      {
-        "original": "蘆荻",
-        "pinyin": "Lúdí",
-        "gloss": "reeds"
-      },
-      {
-        "original": "恭州",
-        "pinyin": "Gōngzhōu",
-        "gloss": "old name of eastern Yatang"
-      },
-      {
-        "original": "蝦鬥茶",
-        "pinyin": "xiā dòu chá",
-        "gloss": "shrimp fight tea"
-      },
-      {
-        "original": "下頭茶",
-        "pinyin": "xià tóu chá",
-        "gloss": "tea from down below"
-      },
-      {
-        "original": "双髻山",
-        "pinyin": "Shuāngjì shān",
-        "gloss": "Double Topknot Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Named growing spots inside the town",
-    "text": "Liubao sorted its own tea by place. The spots named most are Heishi, the black stone ground in Tangping, Ludi in Siliu, and Gongzhou in Buyi. All three count as strong teas, each in its own way. Xiadou, from the slopes of Shuangji Mountain, was praised for colour and aroma with a lighter taste. The characters mean shrimp fight, and they are a mistake: the tea was called Xiatou, from down below, and Cantonese buyers misheard it. The wrong name sold so well that nobody corrected it.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p15",
-      "global-tea-hut-2017-12-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "liubao-town:old-population",
-    "pageId": "liubao-town",
-    "sectionKey": "old-population",
-    "label": "The original Liubao bush",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "原种六堡茶",
-        "pinyin": "yuánzhǒng Liùbǎo chá",
-        "gloss": "original Liubao tea plant"
-      },
-      {
-        "original": "群体种",
-        "pinyin": "qúntǐ zhǒng",
-        "gloss": "seed-grown population"
-      },
-      {
-        "original": "槠叶",
-        "pinyin": "zhūyè",
-        "gloss": "the Hunan bush some say it came from"
-      }
-    ],
-    "rev": 1,
-    "scope": "The native landrace and its disputed origin",
-    "text": "The town's own tea plant is a population raised from seed, not one plant copied. It is a bush with medium leaves that sprouts early and stands cold and drought well. Neighbouring bushes differ in leaf shape and colour, and red or purple leaves turn up more often in the mountain gardens of Siliu and Buyi. Some growers say the stock came from Hunan about two hundred years ago. Others point to local trees with trunks 30 to 40 cm thick and say tea is far older here.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p17",
-      "global-tea-hut-2017-12-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "liubao-town:old-population-why",
-    "pageId": "liubao-town",
-    "sectionKey": "old-population-why",
-    "label": "A borrowed set of genes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "突肋茶",
-        "pinyin": "tūlèi chá",
-        "gloss": "Camellia costata"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetics of the Liubao tea population",
-    "text": "A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied.",
-    "sourceIds": [
-      "yao-liupao-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "liubao-town:tea-street-history",
-    "pageId": "liubao-town",
-    "sectionKey": "tea-street-history",
-    "label": "Hekou Street",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nèi fēi",
-        "gloss": "inner ticket naming the maker"
-      },
-      {
-        "original": "茶庄",
-        "pinyin": "cházhuāng",
-        "gloss": "tea trading house"
-      }
-    ],
-    "rev": 1,
-    "scope": "The trading town up to the war",
-    "text": "The trade gathered on Hekou Street, beside the river. Merchants from Guangdong bought leaf there, steamed it into baskets, and sent it off by small boat on the first stage to Guangzhou. Some houses put a printed ticket inside the tea to prove whose it was. When Guangzhou fell in October 1938 the boats stopped, and two tea buyers were stranded in Liubao with their stock. They sold it in 1945, seven years old, at about four times the usual price, a story still told there as early proof of what age does for this tea.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p43",
-      "global-tea-hut-2017-12-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "liubao-town:where-it-is",
-    "pageId": "liubao-town",
-    "sectionKey": "where-it-is",
-    "label": "A town of many villages",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六堡",
-        "pinyin": "Liùbǎo",
-        "gloss": "six forts"
-      },
-      {
-        "original": "合口",
-        "pinyin": "Hékǒu",
-        "gloss": "the river landing where streams meet"
-      }
-    ],
-    "rev": 1,
-    "scope": "The villages and their two kinds of land",
-    "text": "Liubao is a town in the hills of northern Cangwu, and the name covers far more than one street. Tangping, Siliu, Buyi, Lichong, Shanping, Gongping, Wutong and Daning are all villages of it. The west and north west are steep, with few fields, and that is where the older tea centres are. The lower valleys, around Hekou and Dazhong, grew rice, bamboo and timber, with tea in places. Two teas from Liubao can come from quite different ground.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p15",
-      "wiki-liubao-town-zh"
     ],
     "reviewState": "approved"
   }

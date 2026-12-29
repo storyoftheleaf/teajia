@@ -5,6 +5,74 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "honey-fragrance",
+    "slug": "honey-fragrance",
+    "kind": "leaf_grade",
+    "label": "Honey fragrance, mi xiang",
+    "visibility": "public",
+    "nativeName": "蜜香",
+    "classOf": "any",
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "cicada-black-2026",
+      "global-tea-hut-2018-09-p61",
+      "kong-jinguanyin-2025",
+      "li-beauty-2023",
+      "qin-2015",
+      "scott-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A scent asked of the leaf",
+        "sourceIds": [
+          "cicada-black-2026",
+          "scott-2020"
+        ]
+      },
+      {
+        "key": "farming",
+        "label": "A pest that growers keep",
+        "sourceIds": [
+          "global-tea-hut-2018-09-p61",
+          "qin-2015",
+          "scott-2020"
+        ]
+      },
+      {
+        "key": "diol-why",
+        "label": "From a bite to a honeyed molecule",
+        "sourceIds": [
+          "scott-2020"
+        ]
+      },
+      {
+        "key": "red-why",
+        "label": "What happens when it is made red",
+        "sourceIds": [
+          "cicada-black-2026"
+        ]
+      },
+      {
+        "key": "how-much",
+        "label": "More bites are not more honey",
+        "sourceIds": [
+          "kong-jinguanyin-2025",
+          "li-beauty-2023",
+          "scott-2020"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "cicada-black-2026",
+          "li-beauty-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "hong-yu",
     "slug": "hong-yu",
     "kind": "cultivar",
@@ -851,104 +919,6 @@ export const PART: readonly DraftReferencePage[] = [
           "japan-breeding-review-2026",
           "yabukita-snp-2019"
         ]
-      }
-    ]
-  },
-  {
-    "id": "jasmine-tea",
-    "slug": "jasmine-tea",
-    "kind": "leaf_grade",
-    "label": "Jasmine tea",
-    "visibility": "public",
-    "nativeName": "茉莉花茶",
-    "classOf": "any",
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "hengzhou-zhwiki",
-      "jasmine-rounds-2023",
-      "jasmine-stages-2017",
-      "wikipedia-en-jasmine-tea-2026",
-      "wikipedia-zh-jasmine-tea-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Tea that has slept with flowers",
-        "sourceIds": [
-          "wikipedia-en-jasmine-tea-2026"
-        ]
-      },
-      {
-        "key": "night-why",
-        "label": "Why the work is done at night",
-        "sourceIds": [
-          "jasmine-stages-2017"
-        ]
-      },
-      {
-        "key": "rounds",
-        "label": "Round after round",
-        "sourceIds": [
-          "jasmine-rounds-2023"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From a sealed jar to Fuzhou",
-        "sourceIds": [
-          "global-tea-hut-2017-04-p21",
-          "jasmine-rounds-2023",
-          "wikipedia-en-jasmine-tea-2026",
-          "wikipedia-zh-jasmine-tea-2026"
-        ]
-      },
-      {
-        "key": "two-homes",
-        "label": "Fuzhou and Hengzhou",
-        "sourceIds": [
-          "hengzhou-zhwiki",
-          "wikipedia-en-jasmine-tea-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "jia-ji",
-    "slug": "jia-ji",
-    "kind": "leaf_grade",
-    "label": "Jia Ji",
-    "visibility": "public",
-    "nativeName": "甲级",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p43",
-      "global-tea-hut-2018-12-p53"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the words mean",
-        "sourceIds": []
-      },
-      {
-        "key": "blue-seal",
-        "label": "Grade A and B on early cakes",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p43",
-          "global-tea-hut-2018-12-p53"
-        ]
-      },
-      {
-        "key": "tuo",
-        "label": "On the tuo from Xiaguan",
-        "sourceIds": []
       }
     ]
   }

@@ -3,6 +3,195 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "liubao-town:named-places",
+    "pageId": "liubao-town",
+    "sectionKey": "named-places",
+    "label": "The names on old baskets",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黑石",
+        "pinyin": "Hēishí",
+        "gloss": "black stone"
+      },
+      {
+        "original": "蘆荻",
+        "pinyin": "Lúdí",
+        "gloss": "reeds"
+      },
+      {
+        "original": "恭州",
+        "pinyin": "Gōngzhōu",
+        "gloss": "old name of eastern Yatang"
+      },
+      {
+        "original": "蝦鬥茶",
+        "pinyin": "xiā dòu chá",
+        "gloss": "shrimp fight tea"
+      },
+      {
+        "original": "下頭茶",
+        "pinyin": "xià tóu chá",
+        "gloss": "tea from down below"
+      },
+      {
+        "original": "双髻山",
+        "pinyin": "Shuāngjì shān",
+        "gloss": "Double Topknot Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Named growing spots inside the town",
+    "text": "Liubao sorted its own tea by place. The spots named most are Heishi, the black stone ground in Tangping, Ludi in Siliu, and Gongzhou in Buyi. All three count as strong teas, each in its own way. Xiadou, from the slopes of Shuangji Mountain, was praised for colour and aroma with a lighter taste. The characters mean shrimp fight, and they are a mistake: the tea was called Xiatou, from down below, and Cantonese buyers misheard it. The wrong name sold so well that nobody corrected it.",
+    "sourceIds": [
+      "global-tea-hut-2017-12-p15",
+      "global-tea-hut-2017-12-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liubao-town:old-population",
+    "pageId": "liubao-town",
+    "sectionKey": "old-population",
+    "label": "The original Liubao bush",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "原种六堡茶",
+        "pinyin": "yuánzhǒng Liùbǎo chá",
+        "gloss": "original Liubao tea plant"
+      },
+      {
+        "original": "群体种",
+        "pinyin": "qúntǐ zhǒng",
+        "gloss": "seed-grown population"
+      },
+      {
+        "original": "槠叶",
+        "pinyin": "zhūyè",
+        "gloss": "the Hunan bush some say it came from"
+      }
+    ],
+    "rev": 1,
+    "scope": "The native landrace and its disputed origin",
+    "text": "The town's own tea plant is a population raised from seed, not one plant copied. It is a bush with medium leaves that sprouts early and stands cold and drought well. Neighbouring bushes differ in leaf shape and colour, and red or purple leaves turn up more often in the mountain gardens of Siliu and Buyi. Some growers say the stock came from Hunan about two hundred years ago. Others point to local trees with trunks 30 to 40 cm thick and say tea is far older here.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p17",
+      "global-tea-hut-2017-12-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liubao-town:old-population-why",
+    "pageId": "liubao-town",
+    "sectionKey": "old-population-why",
+    "label": "A borrowed set of genes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "突肋茶",
+        "pinyin": "tūlèi chá",
+        "gloss": "Camellia costata"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of the Liubao tea population",
+    "text": "A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied.",
+    "sourceIds": [
+      "yao-liupao-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liubao-town:tea-street-history",
+    "pageId": "liubao-town",
+    "sectionKey": "tea-street-history",
+    "label": "Hekou Street",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "内飞",
+        "pinyin": "nèi fēi",
+        "gloss": "inner ticket naming the maker"
+      },
+      {
+        "original": "茶庄",
+        "pinyin": "cházhuāng",
+        "gloss": "tea trading house"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trading town up to the war",
+    "text": "The trade gathered on Hekou Street, beside the river. Merchants from Guangdong bought leaf there, steamed it into baskets, and sent it off by small boat on the first stage to Guangzhou. Some houses put a printed ticket inside the tea to prove whose it was. When Guangzhou fell in October 1938 the boats stopped, and two tea buyers were stranded in Liubao with their stock. They sold it in 1945, seven years old, at about four times the usual price, a story still told there as early proof of what age does for this tea.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p43",
+      "global-tea-hut-2017-12-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liubao-town:where-it-is",
+    "pageId": "liubao-town",
+    "sectionKey": "where-it-is",
+    "label": "A town of many villages",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六堡",
+        "pinyin": "Liùbǎo",
+        "gloss": "six forts"
+      },
+      {
+        "original": "合口",
+        "pinyin": "Hékǒu",
+        "gloss": "the river landing where streams meet"
+      }
+    ],
+    "rev": 1,
+    "scope": "The villages and their two kinds of land",
+    "text": "Liubao is a town in the hills of northern Cangwu, and the name covers far more than one street. Tangping, Siliu, Buyi, Lichong, Shanping, Gongping, Wutong and Daning are all villages of it. The west and north west are steep, with few fields, and that is where the older tea centres are. The lower valleys, around Hekou and Dazhong, grew rice, bamboo and timber, with tea in places. Two teas from Liubao can come from quite different ground.",
+    "sourceIds": [
+      "global-tea-hut-2017-12-p15",
+      "wiki-liubao-town-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "long-jing-43:definition",
     "pageId": "long-jing-43",
     "sectionKey": "definition",
@@ -766,202 +955,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Lugu Township as a place: location in Nantou, setting, and what a record means by it",
     "text": "Lugu is a mountain township in the south west of Nantou County, in central Taiwan. It sits in the foothills of the Central Mountain Range and is a township of valleys, bamboo forest and tea gardens. Xitou, Shan Lin Xi and Dong Ding mountain are all known place names in or beside it. On a tea record, Lugu names a township, which is a finer place than the county Nantou and a larger one than any single mountain or garden inside it.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lushan-yunwu:bai-juyi",
-    "pageId": "lushan-yunwu",
-    "sectionKey": "bai-juyi",
-    "label": "A letter from the hut",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangxi"
-      ],
-      "name_any": [
-        "lushan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白居易",
-        "pinyin": "bái jūyì",
-        "gloss": "Bai Juyi"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
-    "sourceIds": [
-      "paper-bai-juyi-lushan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lushan-yunwu:definition",
-    "pageId": "lushan-yunwu",
-    "sectionKey": "definition",
-    "label": "What Lushan cloud tea is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangxi"
-      ],
-      "name_any": [
-        "lushan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "庐山云雾",
-        "pinyin": "lúshān yúnwù",
-        "gloss": "Lushan cloud and mist"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
-    "sourceIds": [
-      "paper-lushan-clouds-2024",
-      "tea-society-lushan-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lushan-yunwu:monks",
-    "pageId": "lushan-yunwu",
-    "sectionKey": "monks",
-    "label": "The tea the monks climbed for",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangxi"
-      ],
-      "name_any": [
-        "lushan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "钻林茶",
-        "pinyin": "zuān lín chá",
-        "gloss": "through-the-forest tea"
-      },
-      {
-        "original": "慧远",
-        "pinyin": "huìyuǎn",
-        "gloss": "Huiyuan"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
-    "sourceIds": [
-      "peoples-daily-lushan-2023",
-      "tea-society-lushan-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "luxi:land-and-river",
-    "pageId": "luxi",
-    "sectionKey": "land-and-river",
-    "label": "River, forest and tea ground",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Luxi village and its river valley",
-    "text": "This is low ground among wooded hills, the lowest lying in the county, where five streams join and the river spreads to its widest in Qimen. Old camphor and maple stand along the banks. More than nine tenths of the land around Luxi village is given to forestry, and tea is its second industry. So the tea gardens here are neighbours of woodland and water, not one unbroken sheet of bushes.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "luxi:lost-and-revived",
-    "pageId": "luxi",
-    "sectionKey": "lost-and-revived",
-    "label": "The lost decades and the return",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "江南春",
-        "pinyin": "Jiang Nan Chun",
-        "gloss": "an An Cha works founded in 1992"
-      }
-    ],
-    "rev": 1,
-    "scope": "Revival of An Cha in Luxi",
-    "text": "War closed the southern trade, and An Cha making was lost in the 1930s and 1940s. In 1983 a basket of old Sun Yi Shun tea reached Anhui from Hong Kong with a request to make the tea again, and the Qimen tea company began trials in Luxi. Jiangnan Chun, set up in 1992, was Luxi's earliest modern An Cha works. The Sun Yi Shun name was registered again as a company in 1997.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2017-03-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "luxi:river-history",
-    "pageId": "luxi",
-    "sectionKey": "river-history",
-    "label": "A port on the way south",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "孙义顺",
-        "pinyin": "Sun Yi Shun",
-        "gloss": "an old An Cha firm"
-      },
-      {
-        "original": "向阳春",
-        "pinyin": "Xiang Yang Chun",
-        "gloss": "an old An Cha firm"
-      }
-    ],
-    "rev": 1,
-    "scope": "Luxi as a river trading place, Ming and Qing onward",
-    "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15"
-    ],
     "reviewState": "approved"
   }
 ];

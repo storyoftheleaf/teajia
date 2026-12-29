@@ -5,6 +5,102 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "liu-bao:brewing",
+    "pageId": "liu-bao",
+    "sectionKey": "brewing",
+    "label": "Brewing Liu Bao",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Liu Bao tea",
+    "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao tea",
+        "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Liu Bao tea",
+        "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-bao:common-impressions",
+    "pageId": "liu-bao",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "红浓陈醇",
+        "pinyin": "hóng nóng chén chún",
+        "gloss": "red, thick, aged, mellow"
+      },
+      {
+        "original": "槟榔香",
+        "pinyin": "bīng láng xiāng",
+        "gloss": "betel nut aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Liu Bao tea",
+    "text": "A sweet, smooth cup, woody and herbal, which the trade sums up as red, thick, aged and mellow. The note most often named is betel nut, faint in younger tea and clearer with age.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao tea",
+        "text": "A sweet, smooth cup, woody and herbal, which the trade sums up as red, thick, aged and mellow. The note most often named is betel nut, faint in younger tea and clearer with age.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "liu-bao:definition",
     "pageId": "liu-bao",
     "sectionKey": "definition",
@@ -852,123 +948,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Wang 2020 introduction opened; budding lead in 3 places",
         "evidenceIds": [
           "EVIDENCE-47DE07FE310BE93EDB62F1ED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "long-jing-qunti-zhong:definition",
-    "pageId": "long-jing-qunti-zhong",
-    "sectionKey": "definition",
-    "label": "What Qunti means",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "long-jing-qunti-zhong"
-    },
-    "terms": [
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the term and its place at West Lake.",
-    "text": "Qunti zhong means a population variety: not one plant but many, raised from seed and kept as a mixed local stock. For West Lake Longjing this is the traditional bush, the one the single clones were later chosen from. The word says how the plants were bred and nothing about age, so a Qunti tea is not by that name an old bush tea.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the term and its place at West Lake.",
-        "text": "Qunti zhong means a population variety: not one plant but many, raised from seed and kept as a mixed local stock. For West Lake Longjing this is the traditional bush, the one the single clones were later chosen from. The word says how the plants were bred and nothing about age, so a Qunti tea is not by that name an old bush tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chinese Wikipedia varieties line opened",
-        "evidenceIds": [
-          "EVIDENCE-8590309E4715544E76FAE024"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "long-jing-qunti-zhong:leaf",
-    "pageId": "long-jing-qunti-zhong",
-    "sectionKey": "leaf",
-    "label": "Beside Number 43",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "long-jing-qunti-zhong"
-    },
-    "terms": [
-      {
-        "original": "龙井长叶",
-        "pinyin": "long jing chang ye",
-        "gloss": "Longjing long leaf, another clone"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two studies comparing the population with Longjing 43.",
-    "text": "Set beside its widely planted child, the old population shows a shared base and real differences. A 2025 study found similar amounts of catechins in both, more theanine and glutamine in Longjing 43, and far more kinds of small peptides in the Qunti leaf, 865 against 497. A 2024 study picked both at 80 and at 500 metres. Green tea from the higher leaf had more flavonoids, amino acids and sugars.",
-    "sourceIds": [
-      "longjing-altitude-2024",
-      "longjing-peptides-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two studies comparing the population with Longjing 43.",
-        "text": "Set beside its widely planted child, the old population shows a shared base and real differences. A 2025 study found similar amounts of catechins in both, more theanine and glutamine in Longjing 43, and far more kinds of small peptides in the Qunti leaf, 865 against 497. A 2024 study picked both at 80 and at 500 metres. Green tea from the higher leaf had more flavonoids, amino acids and sugars.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both abstracts opened",
-        "evidenceIds": [
-          "EVIDENCE-AC78646DFAA1AB51A0D6CA09",
-          "EVIDENCE-4BA71A05EC3EC64F794210CE",
-          "EVIDENCE-5D2190B057429407270FE5C4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "long-jing-qunti-zhong:seed-why",
-    "pageId": "long-jing-qunti-zhong",
-    "sectionKey": "seed-why",
-    "label": "Why no two bushes match",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "long-jing-qunti-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Seed propagation in tea and its effect on a population garden.",
-    "text": "A tea flower as a rule will not set seed with its own pollen, so every seed has two different parents and comes up as a new combination. A garden grown this way is a family, not a row of copies. That is why its shoots open at different times and differ in size and colour, and why the finished leaf looks less even than that of a clone. It is also a store of variety: Longjing 43 was one plant found in it, and there is no telling what else it holds until someone goes bush by bush.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Seed propagation in tea and its effect on a population garden.",
-        "text": "A tea flower as a rule will not set seed with its own pollen, so every seed has two different parents and comes up as a new combination. A garden grown this way is a family, not a row of copies. That is why its shoots open at different times and differ in size and colour, and why the finished leaf looks less even than that of a clone. It is also a store of variety: Longjing 43 was one plant found in it, and there is no telling what else it holds until someone goes bush by bush.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Self incompatibility read in Lei 2023; unevenness in 3 places and on live Longjing page",
-        "evidenceIds": [
-          "EVIDENCE-6D9A0990607C443579454B6B"
         ]
       }
     ],

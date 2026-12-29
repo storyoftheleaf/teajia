@@ -5,6 +5,67 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nannuo-mountain",
+    "slug": "nannuo-mountain",
+    "kind": "tea_area",
+    "label": "Nannuo Mountain",
+    "visibility": "public",
+    "nativeName": "南糯山",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45",
+      "global-tea-hut-2021-07-p13",
+      "global-tea-hut-2021-07-p39",
+      "morimoto-nannuo-volatiles-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nannuo is",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "old-gardens",
+        "label": "Old gardens on the slopes",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "people",
+        "label": "The Hani of Nannuo",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p13"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A seed garden and a factory",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p39"
+        ]
+      },
+      {
+        "key": "elevation-why",
+        "label": "What height does on Nannuo",
+        "sourceIds": [
+          "morimoto-nannuo-volatiles-2019"
+        ]
+      },
+      {
+        "key": "against-neighbours",
+        "label": "The sweetness others measure by",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p45"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nanqiao-ruigong-brick",
     "slug": "nanqiao-ruigong-brick",
     "kind": "named_tea",
@@ -887,90 +948,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What the mother line says",
         "sourceIds": [
           "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pre-qingming",
-    "slug": "pre-qingming",
-    "kind": "leaf_grade",
-    "label": "Pre-Qingming",
-    "visibility": "public",
-    "nativeName": "明前",
-    "classOf": "any",
-    "leaf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Pre-Qingming means",
-        "sourceIds": []
-      },
-      {
-        "key": "why-valued",
-        "label": "Why the trade values it",
-        "sourceIds": []
-      },
-      {
-        "key": "where-used",
-        "label": "Where the word belongs",
-        "sourceIds": []
-      },
-      {
-        "key": "on-puer",
-        "label": "On pu’er and ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "grade-and-quality",
-        "label": "What it does and does not tell you",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "pu-er-city-yunnan",
-    "slug": "pu-er-city-yunnan",
-    "kind": "tea_area",
-    "label": "Pu'er City",
-    "visibility": "public",
-    "nativeName": "普洱市",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p11",
-      "li-ancient-tea-trees-2024",
-      "wikipedia-en-puer-city-2026",
-      "zhwiki-puer-city-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Pu'er City is",
-        "sourceIds": [
-          "wikipedia-en-puer-city-2026"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "Simao that became Pu'er",
-        "sourceIds": [
-          "zhwiki-puer-city-2026"
-        ]
-      },
-      {
-        "key": "name-on-a-label",
-        "label": "The city is not the tea",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p11"
-        ]
-      },
-      {
-        "key": "old-trees-why",
-        "label": "Why its old trees matter to geneticists",
-        "sourceIds": [
-          "li-ancient-tea-trees-2024"
         ]
       }
     ]

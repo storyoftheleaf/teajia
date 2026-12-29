@@ -11097,6 +11097,10 @@
             {
               "page_id": "gedeng-and-mangzhi",
               "section_key": "tea-king-tree"
+            },
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "gedeng-story"
             }
           ]
         },
@@ -11148,6 +11152,10 @@
             {
               "page_id": "jinuo-mountain",
               "section_key": "people"
+            },
+            {
+              "page_id": "jinuo-mountain",
+              "section_key": "story"
             }
           ]
         },
@@ -11252,6 +11260,23 @@
               "section_key": "puer-history"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-23ED52F14FB8D482956F7D4D",
+          "locator": {
+            "heading": "A Brief History of Puerh Tea",
+            "section": "A Brief History of Puerh Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "23ed52f14fb8d482956f7d4d3d6ea66e5176cbba8bc0a863562e4ad4df2d2962",
+          "uses": [
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "mangzhi-story"
+            }
+          ]
         }
       ]
     },
@@ -11338,6 +11363,10 @@
             {
               "page_id": "yi-bang-village-yunnan",
               "section_key": "history-history"
+            },
+            {
+              "page_id": "yi-bang-village-yunnan",
+              "section_key": "story"
             }
           ]
         },
@@ -11457,6 +11486,23 @@
             {
               "page_id": "xiao-ye-zhong",
               "section_key": "origin-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-962A58276401D653E70E2B92",
+          "locator": {
+            "heading": "The Yi Village of Yibang",
+            "section": "The Yi Village of Yibang",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "962a58276401d653e70e2b927a2434211678596d303dbf7b7428f1e5b388a2cc",
+          "uses": [
+            {
+              "page_id": "yi-bang-village-yunnan",
+              "section_key": "story"
             }
           ]
         }
@@ -11642,6 +11688,10 @@
             {
               "page_id": "gedeng-and-mangzhi",
               "section_key": "the-tea"
+            },
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "gedeng-leaf"
             }
           ]
         },
@@ -12299,6 +12349,10 @@
             {
               "page_id": "wangong-and-bohetang",
               "section_key": "wangong-history"
+            },
+            {
+              "page_id": "wangong-and-bohetang",
+              "section_key": "story"
             }
           ]
         },
@@ -12316,6 +12370,10 @@
             {
               "page_id": "wangong-and-bohetang",
               "section_key": "wangong-history"
+            },
+            {
+              "page_id": "wangong-and-bohetang",
+              "section_key": "story"
             }
           ]
         },
@@ -12333,6 +12391,78 @@
             {
               "page_id": "wangong-and-bohetang",
               "section_key": "found-again-history"
+            },
+            {
+              "page_id": "wangong-and-bohetang",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-042CEF5ED8BA6A3C6D9BD3AE",
+          "locator": {
+            "heading": "The Yao Village of Dingjia Zhai",
+            "section": "The Yao Village of Dingjia Zhai",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "042cef5ed8ba6a3c6d9bd3ae78fe81c8587ea03d7360587bd6c8e5f97ffeca01",
+          "uses": [
+            {
+              "page_id": "wangong-and-bohetang",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A769A8FFC5DA1017F9745B86",
+          "locator": {
+            "heading": "Mansa Old Street and Wangong",
+            "section": "Mansa Old Street and Wangong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a769a8ffc5da1017f9745b86a8f6b1791f0fe27c6c9fd5708c27ab1b93c0de1c",
+          "uses": [
+            {
+              "page_id": "wangong-and-bohetang",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1E7BD0662C240ACF65A732B6",
+          "locator": {
+            "heading": "The Yao Village of Dingjia Zhai",
+            "section": "The Yao Village of Dingjia Zhai",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1e7bd0662c240acf65a732b6fe8e0a53d110e48fdf7d6fdca2aaa83782fb5f2c",
+          "uses": [
+            {
+              "page_id": "wangong-and-bohetang",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A48CB6418FE17ED757A4E147",
+          "locator": {
+            "heading": "The Yao Village of Dingjia Zhai",
+            "section": "The Yao Village of Dingjia Zhai",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a48cb6418fe17ed757a4e14743ff747f399374991b9c6fc37300f09efd3cf25c",
+          "uses": [
+            {
+              "page_id": "wangong-and-bohetang",
+              "section_key": "story"
             }
           ]
         }
@@ -16274,6 +16404,10 @@
             {
               "page_id": "jinuo-mountain",
               "section_key": "history-history"
+            },
+            {
+              "page_id": "jinuo-mountain",
+              "section_key": "story"
             }
           ]
         },
@@ -16312,6 +16446,27 @@
             {
               "page_id": "manzhuan",
               "section_key": "known-for"
+            },
+            {
+              "page_id": "jinuo-mountain",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-91AC366A2205C9728CE0FB7B",
+          "locator": {
+            "heading": "First Among the Six Great Tea Mountains",
+            "section": "First Among the Six Great Tea Mountains",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "91ac366a2205c9728ce0fb7bc6f5fbde38b75ab25cca6b12fd46db18f7e11c46",
+          "uses": [
+            {
+              "page_id": "jinuo-mountain",
+              "section_key": "history-history"
             }
           ]
         }
@@ -16345,6 +16500,10 @@
             {
               "page_id": "jinuo-mountain",
               "section_key": "people"
+            },
+            {
+              "page_id": "jinuo-mountain",
+              "section_key": "leaf"
             }
           ]
         }
@@ -16377,6 +16536,14 @@
             {
               "page_id": "jinuo-mountain",
               "section_key": "history-history"
+            },
+            {
+              "page_id": "jinuo-mountain",
+              "section_key": "story"
+            },
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "mangzhi-story"
             }
           ]
         }
@@ -16478,6 +16645,44 @@
             {
               "page_id": "manzhuan",
               "section_key": "known-for"
+            },
+            {
+              "page_id": "manzhuan",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BEC69826187AA4DDA04BF7F3",
+          "locator": {
+            "heading": "Old Mountain Turns Over a New Leaf",
+            "section": "Old Mountain Turns Over a New Leaf",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bec69826187aa4dda04bf7f3305cf0cca386c85e7714bf9b0404f97e543700f7",
+          "uses": [
+            {
+              "page_id": "manzhuan",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0D5FB690FA68D38C2F626D60",
+          "locator": {
+            "heading": "The Yi People of Manzhuan",
+            "section": "The Yi People of Manzhuan",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0d5fb690fa68d38c2f626d60904bb14d23aa03a4685f90e3cec37228aa730fa6",
+          "uses": [
+            {
+              "page_id": "manzhuan",
+              "section_key": "story"
             }
           ]
         }
@@ -44476,6 +44681,400 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "peoples-daily-yibang-steles-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People's Daily Overseas Edition",
+        "publisher_role_label": "News report",
+        "title": "To Yibang in search of the pu’er tea steles",
+        "url": "https://paper.people.com.cn/hwbwap/html/2022-02/24/content_25904791.htm",
+        "published_date": "2022-02-24"
+      },
+      "original_title": "去倚邦探普洱茶碑",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-32AA5B71AC0ACE7F0B218FE8",
+          "locator": {
+            "heading": "The three steles",
+            "section": "The three steles",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "32aa5b71ac0ace7f0b218fe8523bb439856b28a82112863605a51015fd045ba8",
+          "uses": [
+            {
+              "page_id": "yi-bang-village-yunnan",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D5C852F2EA7F534F927BEC7A",
+          "locator": {
+            "heading": "The 1738 stele",
+            "section": "The 1738 stele",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d5c852f2ea7f534f927bec7ab361e3580e796d662ba16adc75a8c509ce49c3f0",
+          "uses": [
+            {
+              "page_id": "yi-bang-village-yunnan",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C0952FAE373D7BD51EE13413",
+          "locator": {
+            "heading": "The 1848 stele",
+            "section": "The 1848 stele",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c0952fae373d7bd51ee134137b1921b5aedbe628a0f6a732b060605ae971d91d",
+          "uses": [
+            {
+              "page_id": "yi-bang-village-yunnan",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BF644FF9969ED2790B5AAE6D",
+          "locator": {
+            "heading": "The 1888 stele",
+            "section": "The 1888 stele",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bf644ff9969ed2790b5aae6dae58daab01d88f463782b18bb39655024bebf1ec",
+          "uses": [
+            {
+              "page_id": "yi-bang-village-yunnan",
+              "section_key": "story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ma-zhefeng-yibang-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina",
+        "publisher_role_label": "Tea writer",
+        "title": "Notes from Yibang tea mountain",
+        "url": "https://k.sina.cn/article_2123370462_7e900fde00101h68t.html",
+        "author": "Ma Zhefeng",
+        "published_date": "2022-04-02"
+      },
+      "original_title": "倚邦茶山行纪",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E6220B3A93F62F736BA00C83",
+          "locator": {
+            "heading": "Cat’s ear leaf",
+            "section": "Cat’s ear leaf",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e6220b3a93f62f736ba00c83decf3b8c19310b9e46042af30bdc65e50d51ef59",
+          "uses": [
+            {
+              "page_id": "yi-bang-village-yunnan",
+              "section_key": "leaf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "dao-zhengyan-zhwiki",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Dao Zhengyan (Chinese Wikipedia)",
+        "url": "https://zh.wikipedia.org/wiki/%E5%88%80%E6%AD%A3%E5%BD%A6",
+        "published_date": "2026"
+      },
+      "original_title": "刀正彦",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-253AD0DF100A89C066200E96",
+          "locator": {
+            "heading": "Life",
+            "section": "Life",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "253ad0df100a89c066200e967220776030695bfc2fcd0e8457e34e3110a061a2",
+          "uses": [
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "mangzhi-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5E302E656BCCE1F01035E6C8",
+          "locator": {
+            "heading": "Life",
+            "section": "Life",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5e302e656bcce1f01035e6c886cedf9993bac309c0d02a7d1734b63349d02d2a",
+          "uses": [
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "mangzhi-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-gedeng-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Gedeng tea mountain in three minutes",
+        "url": "https://www.sohu.com/a/238057485_250209",
+        "published_date": "2018-06-27"
+      },
+      "original_title": "三分钟读懂普洱茶：解读革登古茶山普洱茶的特点与价格",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F3CF3D6A21C78CF9617E2340",
+          "locator": {
+            "heading": "The tea of Gedeng",
+            "section": "The tea of Gedeng",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f3cf3d6a21c78cf9617e23401383ce91c45381bf7509bf6b192c43d6b682e5da",
+          "uses": [
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "gedeng-leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BFE63352FE3CA7D2E910EFCC",
+          "locator": {
+            "heading": "The king tree",
+            "section": "The king tree",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bfe63352fe3ca7d2e910efccf45755724b82a6a88d8b2cadcbbd91f59ebeb19e",
+          "uses": [
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "gedeng-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C07497BAABB2B1D9F4F75EEB",
+          "locator": {
+            "heading": "The gatherings at the king tree",
+            "section": "The gatherings at the king tree",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c07497baabb2b1d9f4f75eeb64c578005de9bec9041bf91a555222df719dae07",
+          "uses": [
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "gedeng-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5D656209165EBE4A58F4BFEB",
+          "locator": {
+            "heading": "The echo",
+            "section": "The echo",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5d656209165ebe4a58f4bfeb172e29ca971cfe6dbe3a080216d7b1185f726e21",
+          "uses": [
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "gedeng-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-gedeng-kongming-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Travel writer",
+        "title": "Gedeng, the Kongming legend and its tea",
+        "url": "https://www.sohu.com/a/1090789547_121123844",
+        "published_date": "2026-10-21"
+      },
+      "original_title": "来革登古茶山！寻孔明传说，品香甜古茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-706CECAE8B4B03A293FDDC5C",
+          "locator": {
+            "heading": "The tea of Gedeng",
+            "section": "The tea of Gedeng",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "706cecae8b4b03a293fddc5cbd29028ce489d71abb6744fcbc065f49884bb20a",
+          "uses": [
+            {
+              "page_id": "gedeng-and-mangzhi",
+              "section_key": "gedeng-leaf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-manzhuan-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "NetEase",
+        "publisher_role_label": "Tea writer",
+        "title": "Manzhuan, the undervalued mountain",
+        "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html",
+        "published_date": "2021-09-24"
+      },
+      "original_title": "穿越深山秘境，追求被低估的小叶种--蛮砖",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-344567D5ABEA6B335B804324",
+          "locator": {
+            "heading": "Manzhuan in the records",
+            "section": "Manzhuan in the records",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "344567d5abea6b335b804324f262fd283e30fdcf0d2400d652c51b0b384d49cc",
+          "uses": [
+            {
+              "page_id": "manzhuan",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0326F764FC60C9D3E3E2AAFF",
+          "locator": {
+            "heading": "Manzhuan and the Yiwu houses",
+            "section": "Manzhuan and the Yiwu houses",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0326f764fc60c9d3e3e2aaff455b3b529a2effd6a64b7b80c95eb5597cd34ce2",
+          "uses": [
+            {
+              "page_id": "manzhuan",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0D58C53EA4BEA1B9D7462B3B",
+          "locator": {
+            "heading": "Manzhuang today",
+            "section": "Manzhuang today",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0d58c53ea4bea1b9d7462b3b16d67d567fffdb765f228b674591b4a617f7f39b",
+          "uses": [
+            {
+              "page_id": "manzhuan",
+              "section_key": "story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-jino-mountain",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Travel writer",
+        "title": "In a village on Jinuo Mountain",
+        "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
+      },
+      "original_title": "在基诺山寨",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F27E242C161462AE3AF22B4C",
+          "locator": {
+            "heading": "The rising of 1941",
+            "section": "The rising of 1941",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f27e242c161462ae3af22b4c07d7008f5e6d0d3db18f5d26e04060c6630ed459",
+          "uses": [
+            {
+              "page_id": "jinuo-mountain",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-66AF31F99A215A0BBD1EDF51",
+          "locator": {
+            "heading": "The fort",
+            "section": "The fort",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "66af31f99a215a0bbd1edf51036583e88f8162dd161be4b21f82d552ab015ddf",
+          "uses": [
+            {
+              "page_id": "jinuo-mountain",
+              "section_key": "story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -51053,6 +51652,295 @@
       },
       "original": "兰远斌等20多名蓝耀尚的后人共同出资成立了恩施蓝耀尚茶业有限公司",
       "english": "Lan Yuanbin and more than twenty other descendants of Lan Yaoshang put in money together and set up a tea company in his name.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-32AA5B71AC0ACE7F0B218FE8",
+      "source_id": "peoples-daily-yibang-steles-2022",
+      "locator": {
+        "heading": "The three steles",
+        "section": "The three steles",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在院子一侧的墙根下，存放着三块石碑，徐辉棋说这是当年他的祖辈从土司衙门、石屏会馆的旧址上搜罗来的。",
+      "english": "At the foot of the wall on one side of the yard stood three stone steles. Xu Huiqi said his forebears had gathered them from the sites of the old chieftain’s office and the Shiping guild hall.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-D5C852F2EA7F534F927BEC7A",
+      "source_id": "peoples-daily-yibang-steles-2022",
+      "locator": {
+        "heading": "The 1738 stele",
+        "section": "The 1738 stele",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "普思茶山地方，瘠薄不产米谷，夷人穷苦，唯籍种茶为业得价养生。",
+      "english": "The tea mountains of Pu’er and Simao are barren and grow no rice or grain; the people are poor, and only by growing tea do they earn a living.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C0952FAE373D7BD51EE13413",
+      "source_id": "peoples-daily-yibang-steles-2022",
+      "locator": {
+        "heading": "The 1848 stele",
+        "section": "The 1848 stele",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "道光二十五年和道光二十六年间，倚邦茶山遭遇瘟疫，“采丁三殁其二”，应征收的贡茶钱粮无法按时完成。",
+      "english": "In 1845 and 1846 an epidemic struck the Yibang tea mountain, two of every three pickers died, and the tribute tea and tax due could not be delivered on time.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-BF644FF9969ED2790B5AAE6D",
+      "source_id": "peoples-daily-yibang-steles-2022",
+      "locator": {
+        "heading": "The 1888 stele",
+        "section": "The 1888 stele",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "照旧于凶信报到该工家属之日截止工价，其亲眷人等不准借端磕索。",
+      "english": "As before, wages stop on the day the news of the death reaches the worker’s family, and relatives may not use it as a pretext to demand money.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E6220B3A93F62F736BA00C83",
+      "source_id": "ma-zhefeng-yibang-2022",
+      "locator": {
+        "heading": "Cat’s ear leaf",
+        "section": "Cat’s ear leaf",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "真正要是标准意义上的猫耳，都要那种叶形圆圆小小，浑似小猫的耳朵般可爱。",
+      "english": "True cat’s ear in the strict sense has to have that round, tiny leaf, as charming as a kitten’s ear.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-253AD0DF100A89C066200E96",
+      "source_id": "dao-zhengyan-zhwiki",
+      "locator": {
+        "heading": "Life",
+        "section": "Life",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "雍正六年（1728年），云贵总督鄂尔泰借江西茶商在西双版纳莽芝山贩茶时，因侮辱麻布朋之妻被麻布朋杀死一事，诬陷此事受刀正彦指使，派兵进剿基诺山等地。",
+      "english": "In 1728 a Jiangxi tea merchant trading on Mangzhi mountain insulted Ma Bupeng’s wife and was killed by him. The governor-general Ortai used this to accuse Dao Zhengyan falsely of being behind it, and sent troops against Jinuo Mountain and other places.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5E302E656BCCE1F01035E6C8",
+      "source_id": "dao-zhengyan-zhwiki",
+      "locator": {
+        "heading": "Life",
+        "section": "Life",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "不久，刀正彦与麻布朋被捕获，押解至昆明，以“反叛”罪名被杀害。",
+      "english": "Before long Dao Zhengyan and Ma Bupeng were captured, taken to Kunming and put to death on the charge of rebellion.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F3CF3D6A21C78CF9617E2340",
+      "source_id": "sohu-gedeng-2018",
+      "locator": {
+        "heading": "The tea of Gedeng",
+        "section": "The tea of Gedeng",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶叶条索黑亮，冲瀹品之，茶汤呈金黄且明亮，汤质饱满滑顺，苦显于涩，苦中带甜",
+      "english": "The dry leaf is black and glossy; brewed, the liquor is golden and bright, full and smooth, more bitter than drying, with sweetness inside the bitterness.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-706CECAE8B4B03A293FDDC5C",
+      "source_id": "sohu-gedeng-kongming-2026",
+      "locator": {
+        "heading": "The tea of Gedeng",
+        "section": "The tea of Gedeng",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "革登茶以中小叶种为主，甜度高、香气显，滋味醇厚柔滑",
+      "english": "Gedeng tea is mostly medium and small leaf, very sweet and clearly fragrant, with a full, soft and smooth taste.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-BFE63352FE3CA7D2E910EFCC",
+      "source_id": "sohu-gedeng-2018",
+      "locator": {
+        "heading": "The king tree",
+        "section": "The king tree",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "其治革登山，有茶王树，较众茶树独高大，土人当采茶时，先具酒醴礼祭于此。",
+      "english": "On Gedeng mountain, under its rule, there is a king tea tree, taller and larger than all the others. When the local people pick tea they first make an offering of wine there.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C07497BAABB2B1D9F4F75EEB",
+      "source_id": "sohu-gedeng-2018",
+      "locator": {
+        "heading": "The gatherings at the king tree",
+        "section": "The gatherings at the king tree",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "清朝时期祭茶王树时，几千人在大草坪上，面对孔明山叩首、敬酒、对歌、跳舞",
+      "english": "In the Qing, when offerings were made to the king tree, several thousand people on the great lawn bowed towards Kongming Mountain, offered wine, sang to each other and danced.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5D656209165EBE4A58F4BFEB",
+      "source_id": "sohu-gedeng-2018",
+      "locator": {
+        "heading": "The echo",
+        "section": "The echo",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "只要在茶王树梁子上唱什么？对面的孔明山就会回应什么！",
+      "english": "Whatever you sang on the king tree ridge, Kongming Mountain opposite would answer with it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-344567D5ABEA6B335B804324",
+      "source_id": "netease-manzhuan-2021",
+      "locator": {
+        "heading": "Manzhuan in the records",
+        "section": "Manzhuan in the records",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "《本草拾遗》和《滇海虞衡志》都提到六大茶山“以倚邦、蛮砖者味较胜”。",
+      "english": "Two Qing books both say that of the six tea mountains, those of Yibang and Manzhuan have the better taste.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0326F764FC60C9D3E3E2AAFF",
+      "source_id": "netease-manzhuan-2021",
+      "locator": {
+        "heading": "Manzhuan and the Yiwu houses",
+        "section": "Manzhuan and the Yiwu houses",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "历史上茶园多但茶号少，清末民初时多卖给易武茶号加工，“易武七子饼一半是蛮砖茶”。",
+      "english": "It had many tea gardens but few tea companies, and in the late Qing and early Republic it mostly sold to the Yiwu tea houses for making: “half of a Yiwu seven sons cake is Manzhuan tea.”",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0D58C53EA4BEA1B9D7462B3B",
+      "source_id": "netease-manzhuan-2021",
+      "locator": {
+        "heading": "Manzhuang today",
+        "section": "Manzhuang today",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "时至今日曼庄也只有20多户人家，几乎都是丰家、卫家、权家的后人。",
+      "english": "Today Manzhuang has only some twenty households, nearly all descendants of the Feng, Wei and Quan families.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F27E242C161462AE3AF22B4C",
+      "source_id": "sina-jino-mountain",
+      "locator": {
+        "heading": "The rising of 1941",
+        "section": "The rising of 1941",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1941年10月至1943年4月，基诺族人民为了反抗国民党地方政府的残酷压榨，在操腰的领导下，团结哈尼、瑶、汉等族人民，同国民党地方政府的军队进行了英勇斗争，最终迫使云南省地方政府把车里县长撤职查办。",
+      "english": "From October 1941 to April 1943 the Jino, led by Caoyao and joined by Hani, Yao and Han people, fought the troops of the local government against its harsh exactions, and in the end the provincial government had to dismiss and investigate the county head of Cheli.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-66AF31F99A215A0BBD1EDF51",
+      "source_id": "sina-jino-mountain",
+      "locator": {
+        "heading": "The fort",
+        "section": "The fort",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "筑了砖城，驻军500人，欲在这里建立滇南重镇，但时隔6年因瘴气厉害而裁撤",
+      "english": "A brick fort was built with 500 soldiers, meant as a stronghold of southern Yunnan, but after six years it was given up because the fevers were so bad.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

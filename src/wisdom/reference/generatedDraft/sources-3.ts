@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2021-07-p39",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Lahu People",
+    "author": "Yan Jie",
+    "publishedDate": "2021-07",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2021-07-p41",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Ma B and others",
     "publishedDate": "2026-11",
     "url": "https://europepmc.org/article/MED/43033715"
-  },
-  {
-    "sourceId": "ma-zhefeng-mahei-road",
-    "publisher": "Aipu Tea",
-    "publisherRoleLabel": "Photographic field survey by Ma Zhefeng",
-    "title": "Walking the Tea Horse Road through Yiwu",
-    "author": "",
-    "publishedDate": "2024-12-21",
-    "url": "https://www.ipucha.com/mingjia/mingjialuncha/14633.html"
   }
 ];

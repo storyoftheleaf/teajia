@@ -5,6 +5,114 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "kang-brick",
+    "slug": "kang-brick",
+    "kind": "leaf_grade",
+    "label": "Kang brick",
+    "visibility": "public",
+    "nativeName": "康砖",
+    "parentId": "sichuan-dark",
+    "classOf": "sichuan-dark",
+    "sourceIds": [
+      "cao-1998",
+      "kangzhuan-theabrownins-2022",
+      "wikipedia-zh-tibetan-tea-2026",
+      "xie-2018"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What a Kang brick is",
+        "sourceIds": [
+          "kangzhuan-theabrownins-2022",
+          "wikipedia-zh-tibetan-tea-2026",
+          "xie-2018"
+        ]
+      },
+      {
+        "key": "old-leaf-why",
+        "label": "What old leaf stores",
+        "sourceIds": [
+          "cao-1998"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "keemun",
+    "slug": "keemun",
+    "kind": "tea_type",
+    "label": "Keemun (Qimen red tea)",
+    "visibility": "public",
+    "nativeName": "祁门红茶",
+    "parentId": "red",
+    "madeIn": [
+      "qimen"
+    ],
+    "leaf": "red-dark",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3",
+      "global-tea-hut-2017-06-p37",
+      "netease-keemun-origins",
+      "wiki-keemun-en",
+      "wiki-qihong-zh",
+      "xinhua-keemun-2023",
+      "xu-keemun-processing-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Keemun is",
+        "sourceIds": [
+          "wiki-keemun-en"
+        ]
+      },
+      {
+        "key": "leaf",
+        "label": "Many mountains and little sun",
+        "sourceIds": [
+          "xinhua-keemun-2023"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The two men behind Keemun",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p37",
+          "netease-keemun-origins",
+          "wiki-qihong-zh",
+          "xinhua-keemun-2023"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Why it is called gongfu",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p3"
+        ]
+      },
+      {
+        "key": "shapes",
+        "label": "Congou, Hao Ya and the newer shapes",
+        "sourceIds": [
+          "xu-keemun-processing-2023"
+        ]
+      },
+      {
+        "key": "shapes-why",
+        "label": "Same leaf, different scent",
+        "sourceIds": [
+          "xu-keemun-processing-2023"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "kirari-31",
     "slug": "kirari-31",
     "kind": "cultivar",
@@ -859,88 +967,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2016-12-p43",
           "global-tea-hut-2017-12-p29"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "long-jing-43",
-    "slug": "long-jing-43",
-    "kind": "cultivar",
-    "label": "Long Jing No. 43",
-    "visibility": "public",
-    "nativeName": "龙井43号",
-    "growsIn": "west-lake-hangzhou",
-    "leaf": "green",
-    "sourceIds": [
-      "longjing-peptides-2025",
-      "wang-2020-longjing43-genome"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Longjing 43 is",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "Why gardens plant it",
-        "sourceIds": [
-          "wang-2020-longjing43-genome"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "The clone and the crowd, measured",
-        "sourceIds": [
-          "longjing-peptides-2025"
-        ]
-      },
-      {
-        "key": "genome-why",
-        "label": "The bush whose genome was read",
-        "sourceIds": [
-          "wang-2020-longjing43-genome"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "long-jing-qunti-zhong",
-    "slug": "long-jing-qunti-zhong",
-    "kind": "cultivar",
-    "label": "Long Jing Qunti (seed grown population)",
-    "visibility": "public",
-    "nativeName": "龙井群体种",
-    "growsIn": "west-lake-hangzhou",
-    "leaf": "green",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023",
-      "longjing-altitude-2024",
-      "longjing-peptides-2025",
-      "wiki-xihu-longjing-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Qunti means",
-        "sourceIds": [
-          "wiki-xihu-longjing-zh"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why no two bushes match",
-        "sourceIds": [
-          "lei-biluochun-gwas-2023"
-        ]
-      },
-      {
-        "key": "leaf",
-        "label": "Beside Number 43",
-        "sourceIds": [
-          "longjing-altitude-2024",
-          "longjing-peptides-2025"
         ]
       }
     ]

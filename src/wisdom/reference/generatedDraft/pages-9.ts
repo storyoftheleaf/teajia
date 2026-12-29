@@ -5,6 +5,88 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "long-jing-43",
+    "slug": "long-jing-43",
+    "kind": "cultivar",
+    "label": "Long Jing No. 43",
+    "visibility": "public",
+    "nativeName": "龙井43号",
+    "growsIn": "west-lake-hangzhou",
+    "leaf": "green",
+    "sourceIds": [
+      "longjing-peptides-2025",
+      "wang-2020-longjing43-genome"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Longjing 43 is",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "Why gardens plant it",
+        "sourceIds": [
+          "wang-2020-longjing43-genome"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "The clone and the crowd, measured",
+        "sourceIds": [
+          "longjing-peptides-2025"
+        ]
+      },
+      {
+        "key": "genome-why",
+        "label": "The bush whose genome was read",
+        "sourceIds": [
+          "wang-2020-longjing43-genome"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "long-jing-qunti-zhong",
+    "slug": "long-jing-qunti-zhong",
+    "kind": "cultivar",
+    "label": "Long Jing Qunti (seed grown population)",
+    "visibility": "public",
+    "nativeName": "龙井群体种",
+    "growsIn": "west-lake-hangzhou",
+    "leaf": "green",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023",
+      "longjing-altitude-2024",
+      "longjing-peptides-2025",
+      "wiki-xihu-longjing-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Qunti means",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh"
+        ]
+      },
+      {
+        "key": "seed-why",
+        "label": "Why no two bushes match",
+        "sourceIds": [
+          "lei-biluochun-gwas-2023"
+        ]
+      },
+      {
+        "key": "leaf",
+        "label": "Beside Number 43",
+        "sourceIds": [
+          "longjing-altitude-2024",
+          "longjing-peptides-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "longjing",
     "slug": "longjing",
     "kind": "tea_type",
@@ -494,9 +576,25 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2021-06-p35",
       "global-tea-hut-2021-06-p41",
       "global-tea-hut-2021-06-p9",
+      "netease-manzhuan-2021",
       "unpruned-tea-trees-yunnan-2022"
     ],
     "sections": [
+      {
+        "key": "leaf",
+        "label": "One of the two strong ones",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p35"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "The tea inside other people’s cakes",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p35",
+          "netease-manzhuan-2021"
+        ]
+      },
       {
         "key": "where-it-is",
         "label": "Where Manzhuan is",
@@ -523,7 +621,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "known-for",
-        "label": "What Manzhuan is known for",
+        "label": "An old reputation",
         "sourceIds": [
           "global-tea-hut-2018-12-p19",
           "global-tea-hut-2021-06-p35",
@@ -877,66 +975,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mengding-huangya",
-    "slug": "mengding-huangya",
-    "kind": "tea_type",
-    "label": "Mengding Huangya",
-    "visibility": "public",
-    "nativeName": "蒙顶黄芽",
-    "parentId": "yellow",
-    "madeIn": [
-      "mengding-mountain-ya-an"
-    ],
-    "leaf": "yellow",
-    "sourceIds": [
-      "mengding-bud-yellow-aroma-2026",
-      "mengding-bud-yellow-taste-2026",
-      "wiki-mengding-huangya-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The yellow bud of Mengding",
-        "sourceIds": [
-          "mengding-bud-yellow-taste-2026",
-          "wiki-mengding-huangya-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Three yellowings, three fryings",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From tribute to the Republic",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026",
-          "wiki-mengding-huangya-zh"
-        ]
-      },
-      {
-        "key": "sweetness-why",
-        "label": "Which round does the work",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026"
-        ]
       }
     ]
   }

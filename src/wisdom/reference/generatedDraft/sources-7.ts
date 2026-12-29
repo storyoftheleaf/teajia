@@ -5,6 +5,69 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "xie-2018",
+    "publisher": "Molecules",
+    "publisherRoleLabel": "Original research",
+    "title": "Antioxidant and cytoprotective effects of Tibetan tea and its phenolic components",
+    "author": "Xie H",
+    "publishedDate": "2018-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6017439/"
+  },
+  {
+    "sourceId": "xihu-longjing-origin-metabolites-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Non-volatile metabolomic differentiation of geographical origin and quality grade in pre-Qingming Xihu Longjing green tea",
+    "author": "Wang Xing-Cai and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651642/"
+  },
+  {
+    "sourceId": "xinhua-keemun-2023",
+    "publisher": "Xinhua",
+    "publisherRoleLabel": "News report",
+    "title": "Keemun, the red tea known around the world",
+    "author": "",
+    "publishedDate": "2023-04-13",
+    "url": "https://www.news.cn/politics/2023-04/13/c_1129519309.htm"
+  },
+  {
+    "sourceId": "xinhua-yingde-red-2023",
+    "publisher": "Xinhua, carried by Phoenix News",
+    "publisherRoleLabel": "News report",
+    "title": "Yingde red tea",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://news.ifeng.com/c/8PyOnHInepD"
+  },
+  {
+    "sourceId": "xinyang-compare-2026",
+    "publisher": "Journal of the Science of Food and Agriculture",
+    "publisherRoleLabel": "Original research",
+    "title": "Distinct sensory quality of Xinyang Maojian against five premium green teas",
+    "author": "Peng L. et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/MED/42995392"
+  },
+  {
+    "sourceId": "xinyang-population-2023",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Transcriptome-based variations in the Xinyang Maojian tea population",
+    "author": "Cheng L. et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986275/"
+  },
+  {
+    "sourceId": "xinyang-shaping-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of different shaping processes on the quality of Xinyang Maojian green tea",
+    "author": "Luo J. et al.",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13742501/"
+  },
+  {
     "sourceId": "xu-anji-acetylome-2017",
     "publisher": "Frontiers in Plant Science",
     "publisherRoleLabel": "Original research",

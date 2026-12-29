@@ -5,6 +5,104 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "jasmine-tea",
+    "slug": "jasmine-tea",
+    "kind": "leaf_grade",
+    "label": "Jasmine tea",
+    "visibility": "public",
+    "nativeName": "茉莉花茶",
+    "classOf": "any",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p21",
+      "hengzhou-zhwiki",
+      "jasmine-rounds-2023",
+      "jasmine-stages-2017",
+      "wikipedia-en-jasmine-tea-2026",
+      "wikipedia-zh-jasmine-tea-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea that has slept with flowers",
+        "sourceIds": [
+          "wikipedia-en-jasmine-tea-2026"
+        ]
+      },
+      {
+        "key": "night-why",
+        "label": "Why the work is done at night",
+        "sourceIds": [
+          "jasmine-stages-2017"
+        ]
+      },
+      {
+        "key": "rounds",
+        "label": "Round after round",
+        "sourceIds": [
+          "jasmine-rounds-2023"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From a sealed jar to Fuzhou",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p21",
+          "jasmine-rounds-2023",
+          "wikipedia-en-jasmine-tea-2026",
+          "wikipedia-zh-jasmine-tea-2026"
+        ]
+      },
+      {
+        "key": "two-homes",
+        "label": "Fuzhou and Hengzhou",
+        "sourceIds": [
+          "hengzhou-zhwiki",
+          "wikipedia-en-jasmine-tea-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "jia-ji",
+    "slug": "jia-ji",
+    "kind": "leaf_grade",
+    "label": "Jia Ji",
+    "visibility": "public",
+    "nativeName": "甲级",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43",
+      "global-tea-hut-2018-12-p53"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the words mean",
+        "sourceIds": []
+      },
+      {
+        "key": "blue-seal",
+        "label": "Grade A and B on early cakes",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p43",
+          "global-tea-hut-2018-12-p53"
+        ]
+      },
+      {
+        "key": "tuo",
+        "label": "On the tuo from Xiaguan",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "jian-ou-city-fujian",
     "slug": "jian-ou-city-fujian",
     "kind": "tea_area",
@@ -563,9 +661,28 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2021-06-p39",
       "global-tea-hut-2021-06-p41",
       "jino-people-zhwiki",
+      "sina-jino-mountain",
       "wu-tea-garden-orchids-2024"
     ],
     "sections": [
+      {
+        "key": "leaf",
+        "label": "Strong tea from smaller leaves",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p39",
+          "global-tea-hut-2021-06-p41"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "The people who were left behind",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p41",
+          "jino-people-zhwiki",
+          "sina-jino-mountain"
+        ]
+      },
       {
         "key": "where-it-is",
         "label": "Youle, now Jinuo",
@@ -577,19 +694,16 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "people",
-        "label": "The Jino and their tea",
+        "label": "Why the name stayed quiet",
         "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p39",
           "global-tea-hut-2021-06-p41"
         ]
       },
       {
         "key": "history-history",
-        "label": "A fort, then rubber",
+        "label": "Rubber, and a new name",
         "sourceIds": [
-          "global-tea-hut-2021-06-p41",
-          "jino-people-zhwiki"
+          "global-tea-hut-2021-06-p41"
         ]
       },
       {
@@ -601,7 +715,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "known-for",
-        "label": "What Youle is known for",
+        "label": "First on the list",
         "sourceIds": [
           "global-tea-hut-2021-06-p35",
           "global-tea-hut-2021-06-p41"
@@ -854,114 +968,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "japan-ssr-parentage-2021"
         ]
-      }
-    ]
-  },
-  {
-    "id": "kang-brick",
-    "slug": "kang-brick",
-    "kind": "leaf_grade",
-    "label": "Kang brick",
-    "visibility": "public",
-    "nativeName": "康砖",
-    "parentId": "sichuan-dark",
-    "classOf": "sichuan-dark",
-    "sourceIds": [
-      "cao-1998",
-      "kangzhuan-theabrownins-2022",
-      "wikipedia-zh-tibetan-tea-2026",
-      "xie-2018"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What a Kang brick is",
-        "sourceIds": [
-          "kangzhuan-theabrownins-2022",
-          "wikipedia-zh-tibetan-tea-2026",
-          "xie-2018"
-        ]
-      },
-      {
-        "key": "old-leaf-why",
-        "label": "What old leaf stores",
-        "sourceIds": [
-          "cao-1998"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "keemun",
-    "slug": "keemun",
-    "kind": "tea_type",
-    "label": "Keemun (Qimen red tea)",
-    "visibility": "public",
-    "nativeName": "祁门红茶",
-    "parentId": "red",
-    "madeIn": [
-      "qimen"
-    ],
-    "leaf": "red-dark",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3",
-      "global-tea-hut-2017-06-p37",
-      "netease-keemun-origins",
-      "wiki-keemun-en",
-      "wiki-qihong-zh",
-      "xinhua-keemun-2023",
-      "xu-keemun-processing-2023"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Keemun is",
-        "sourceIds": [
-          "wiki-keemun-en"
-        ]
-      },
-      {
-        "key": "leaf",
-        "label": "Many mountains and little sun",
-        "sourceIds": [
-          "xinhua-keemun-2023"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The two men behind Keemun",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p37",
-          "netease-keemun-origins",
-          "wiki-qihong-zh",
-          "xinhua-keemun-2023"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Why it is called gongfu",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p3"
-        ]
-      },
-      {
-        "key": "shapes",
-        "label": "Congou, Hao Ya and the newer shapes",
-        "sourceIds": [
-          "xu-keemun-processing-2023"
-        ]
-      },
-      {
-        "key": "shapes-why",
-        "label": "Same leaf, different scent",
-        "sourceIds": [
-          "xu-keemun-processing-2023"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

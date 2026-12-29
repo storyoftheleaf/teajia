@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "ma-zhefeng-mahei-road",
+    "publisher": "Aipu Tea",
+    "publisherRoleLabel": "Photographic field survey by Ma Zhefeng",
+    "title": "Walking the Tea Horse Road through Yiwu",
+    "author": "",
+    "publishedDate": "2024-12-21",
+    "url": "https://www.ipucha.com/mingjia/mingjialuncha/14633.html"
+  },
+  {
+    "sourceId": "ma-zhefeng-yibang-2022",
+    "publisher": "Sina",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Notes from Yibang tea mountain",
+    "author": "Ma Zhefeng",
+    "publishedDate": "2022-04-02",
+    "url": "https://k.sina.cn/article_2123370462_7e900fde00101h68t.html"
+  },
+  {
     "sourceId": "marshaln-young-puer-2013",
     "publisher": "A Tea Addict's Journal",
     "publisherRoleLabel": "Community",
@@ -167,6 +185,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.163.com/dy/article/FV3DP03L0532B0PR.html"
   },
   {
+    "sourceId": "netease-manzhuan-2021",
+    "publisher": "NetEase",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Manzhuan, the undervalued mountain",
+    "author": "",
+    "publishedDate": "2021-09-24",
+    "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
+  },
+  {
     "sourceId": "niu-three-black-teas-2022",
     "publisher": "Molecules",
     "publisherRoleLabel": "Original research",
@@ -318,6 +345,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2023-06-08",
     "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"
+  },
+  {
+    "sourceId": "peoples-daily-yibang-steles-2022",
+    "publisher": "People's Daily Overseas Edition",
+    "publisherRoleLabel": "News report",
+    "title": "To Yibang in search of the pu’er tea steles",
+    "author": "",
+    "publishedDate": "2022-02-24",
+    "url": "https://paper.people.com.cn/hwbwap/html/2022-02/24/content_25904791.htm"
   },
   {
     "sourceId": "phoenix-mountain-wiki",
@@ -635,6 +671,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://europepmc.org/article/MED/42561853"
   },
   {
+    "sourceId": "sina-jino-mountain",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Travel writer",
+    "title": "In a village on Jinuo Mountain",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
+  },
+  {
     "sourceId": "six-tea-mountains-enwiki",
     "publisher": "English Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -651,6 +696,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "sohu-gedeng-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Gedeng tea mountain in three minutes",
+    "author": "",
+    "publishedDate": "2018-06-27",
+    "url": "https://www.sohu.com/a/238057485_250209"
+  },
+  {
+    "sourceId": "sohu-gedeng-kongming-2026",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Travel writer",
+    "title": "Gedeng, the Kongming legend and its tea",
+    "author": "",
+    "publishedDate": "2026-10-21",
+    "url": "https://www.sohu.com/a/1090789547_121123844"
   },
   {
     "sourceId": "sohu-yiwu-villages-2016",
@@ -840,68 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "James",
     "publishedDate": "2015-02-07",
     "url": "https://teadb.org/lincang/"
-  },
-  {
-    "sourceId": "teadb-menghai-county",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Western Xishuangbanna, Menghai County",
-    "author": "James",
-    "publishedDate": "2014-10-11",
-    "url": "https://teadb.org/menghai-county/"
-  },
-  {
-    "sourceId": "teadb-yunnan-overview",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Yunnan Overview",
-    "author": "James",
-    "publishedDate": "2014-12-27",
-    "url": "https://teadb.org/yunnan/"
-  },
-  {
-    "sourceId": "teaguardian-raw-cooked-puer",
-    "publisher": "Tea Guardian",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Raw Puer or Cooked Puer?",
-    "author": "Leo Kwan",
-    "publishedDate": "",
-    "url": "https://www.teaguardian.com/what-is-tea/raw-puer-or-cooked-puer/"
-  },
-  {
-    "sourceId": "teajia-mahei-red",
-    "publisher": "Teajia",
-    "publisherRoleLabel": "Shop collection record",
-    "title": "Mahei Gushu Red",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.teajia.com/shop/product/mahei-gushu-red"
-  },
-  {
-    "sourceId": "teajia-malaysian-returned",
-    "publisher": "Teajia",
-    "publisherRoleLabel": "Shop collection record",
-    "title": "Malaysian Returned Liu Bao",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
-  },
-  {
-    "sourceId": "three-domestications-plos-2016",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Indications for Three Independent Domestication Events for the Tea Plant and New Insights into the Origin of Tea Germplasm in China and India",
-    "author": "Meegahakumbura et al.",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878758/"
-  },
-  {
-    "sourceId": "tieguanyin-roast-2021",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Sensory and chemical characteristics of Tieguanyin oolong tea after roasting",
-    "author": "Cao QQ and others",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8651997/"
   }
 ];
