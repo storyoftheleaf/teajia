@@ -7,6 +7,7 @@ import { useTeajiaWhatsApp } from '../hooks/useTeajiaWhatsApp';
 import { isEmailAddress } from '../lib/checkoutDetails';
 import { sendConsultInquiry } from '../lib/consultInquiry';
 import { resolveContactChannels } from '../lib/contact';
+import { inquiryPhone } from '../lib/whatsappContact';
 import {
   ActionBand, BandDrawing, BandLine, BandList, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../components/teaSpace/TeaSpaceBands';
@@ -184,7 +185,7 @@ export const ForYourSpacePage: React.FC = () => {
     const contact = form.contactValue.trim();
     if (!contact) e.contactValue = form.contactMethod === 'email' ? 'Email is required' : 'WhatsApp number is required';
     else if (form.contactMethod === 'email' && !isEmailAddress(contact)) e.contactValue = 'Check your email address';
-    else if (form.contactMethod === 'whatsapp' && contact.replace(/\D/g, '').length < 7) e.contactValue = 'Check your WhatsApp number';
+    else if (form.contactMethod === 'whatsapp' && !inquiryPhone(contact)) e.contactValue = 'Check your WhatsApp number';
     return e;
   };
 
@@ -197,7 +198,10 @@ export const ForYourSpacePage: React.FC = () => {
 
   const save = async () => {
     const note = businessNote(form);
-    if (savedNote.current === note) return;
+    if (savedNote.current === note) {
+      setSaving('saved');
+      return;
+    }
     setSaving('sending');
     try {
       const contact = form.contactValue.trim();
