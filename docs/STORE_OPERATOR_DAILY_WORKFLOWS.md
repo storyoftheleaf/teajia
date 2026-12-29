@@ -4,7 +4,7 @@ kg:
   id: teajia:daily-workflows
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Store Operator Daily Workflows

@@ -4,7 +4,7 @@ kg:
   id: teajia:money-rules
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Money rules: freight, exchange rates, entered numbers, defaults, cost and currency

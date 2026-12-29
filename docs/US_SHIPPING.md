@@ -4,7 +4,7 @@ kg:
   id: teajia:us-shipping
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # US shipping and the payment window

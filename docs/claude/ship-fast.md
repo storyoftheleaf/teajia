@@ -4,7 +4,7 @@ kg:
   id: teajia:ship-fast
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Ship fast

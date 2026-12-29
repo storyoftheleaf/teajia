@@ -4,7 +4,7 @@ kg:
   id: teajia:wisdom-style
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["teajia:tea-ladders"]
 ---

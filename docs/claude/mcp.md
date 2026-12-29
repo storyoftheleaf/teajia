@@ -4,7 +4,7 @@ kg:
   id: teajia:agent-tools
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Voice and agent control (MCP)

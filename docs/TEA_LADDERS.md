@@ -4,7 +4,7 @@ kg:
   id: teajia:tea-ladders
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # How a tea is told: six ladders, three depths

@@ -4,7 +4,7 @@ kg:
   id: teajia:curate-contract
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Curate consumer contract
