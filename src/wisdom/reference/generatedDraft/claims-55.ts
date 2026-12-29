@@ -5,6 +5,68 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "taiping-county-anhui:houkeng-villages",
+    "pageId": "taiping-county-anhui",
+    "sectionKey": "houkeng-villages",
+    "label": "Houkeng, Hougang and Yanjia",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "taiping county"
+      ]
+    },
+    "terms": [
+      {
+        "original": "猴坑",
+        "pinyin": "Hou Keng",
+        "gloss": "monkey hollow"
+      },
+      {
+        "original": "猴岗",
+        "pinyin": "Hou Gang",
+        "gloss": "Hougang"
+      },
+      {
+        "original": "颜家",
+        "pinyin": "Yan Jia",
+        "gloss": "Yanjia"
+      },
+      {
+        "original": "新明乡",
+        "pinyin": "Xinming Xiang",
+        "gloss": "Xinming township"
+      },
+      {
+        "original": "太平猴魁",
+        "pinyin": "tai ping hou kui",
+        "gloss": "Taiping Houkui"
+      }
+    ],
+    "rev": 1,
+    "scope": "Core villages of Houkui.",
+    "text": "The county's tea is Taiping Houkui, first made around 1900. Its home ground is a small cluster of villages in Xinming township around Houkeng, the monkey hollow, with Hougang and Yanjia among them. Those names on a packet point to the small core, while Taiping alone speaks for the wider county.",
+    "sourceIds": [
+      "wikipedia-taiping-houkui-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Core villages of Houkui.",
+        "text": "The county's tea is Taiping Houkui, first made around 1900. Its home ground is a small cluster of villages in Xinming township around Houkeng, the monkey hollow, with Hougang and Yanjia among them. Those names on a packet point to the small core, while Taiping alone speaks for the wider county.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tea article opened; villages match the live Houkui page",
+        "evidenceIds": [
+          "EVIDENCE-23540AE0EACC152DF31685B1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "taiping-county-anhui:where-it-is",
     "pageId": "taiping-county-anhui",
     "sectionKey": "where-it-is",
@@ -900,76 +962,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "What Taiwan's tea trade is known for across the island; not any one tea or style",
         "text": "Taiwan is known above all for oolong. Its trade is built on rolled, bead-shaped oolong, much of it lightly oxidised, and on the high mountain teas grown above about 1,000 metres, where cool air, fog and short hours of direct sun slow the leaf and the tea tastes sweet and low in bitterness. Taiwan is also known for how many distinct styles it makes on one small island: roasted Dong Ding, the long-strip Baozhong, the heavily oxidised Oriental Beauty, and traditional Tieguanyin from Muzha. Black tea, green tea and newer oolong styles are made as well, but oolong is what the name Taiwan stands for.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwan:on-a-label",
-    "pageId": "taiwan",
-    "sectionKey": "on-a-label",
-    "label": "Taiwan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What a bare origin of Taiwan does and does not tell a buyer",
-    "text": "Taiwan on its own is a country, not a mountain, a county or a style. It tells you the tea was grown on the island and nothing more about where, at what height, from which cultivar or in which style. Two teas that both say Taiwan can be a roasted lowland oolong and a light high mountain oolong. Where a seller names a mountain or township, that is the fuller claim, and a bare Taiwan is the weaker one. The kind of tea, such as oolong, red tea or green tea, is a separate fact again.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What a bare origin of Taiwan does and does not tell a buyer",
-        "text": "Taiwan on its own is a country, not a mountain, a county or a style. It tells you the tea was grown on the island and nothing more about where, at what height, from which cultivar or in which style. Two teas that both say Taiwan can be a roasted lowland oolong and a light high mountain oolong. Where a seller names a mountain or township, that is the fuller claim, and a bare Taiwan is the weaker one. The kind of tea, such as oolong, red tea or green tea, is a separate fact again.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwan:where-it-is",
-    "pageId": "taiwan",
-    "sectionKey": "where-it-is",
-    "label": "Where Taiwan is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "台灣",
-        "pinyin": "Táiwān",
-        "gloss": "Taiwan"
-      }
-    ],
-    "rev": 1,
-    "scope": "The island's position, its central mountain range and why gardens sit on the west side; true of Taiwan as a whole",
-    "text": "Taiwan is an island off the coast of Fujian, across the strait from mainland China, and its tea came from Fujian. A tall mountain range runs down the middle and the east, with many peaks above 2,000 metres, and the tea gardens are mostly on the western side. The range shelters that side from ocean storms, the climate is warm and wet, and the higher gardens sit in cloud and mist for much of the day.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The island's position, its central mountain range and why gardens sit on the west side; true of Taiwan as a whole",
-        "text": "Taiwan is an island off the coast of Fujian, across the strait from mainland China, and its tea came from Fujian. A tall mountain range runs down the middle and the east, with many peaks above 2,000 metres, and the tea gardens are mostly on the western side. The range shelters that side from ocean storms, the climate is warm and wet, and the higher gardens sit in cloud and mist for much of the day.",
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []

@@ -5,6 +5,100 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "wudong-mountain-chaozhou:neighbours",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "neighbours",
+    "label": "Against its neighbours",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大质山",
+        "pinyin": "Dazhi shan",
+        "gloss": "the present name of Daizhao"
+      }
+    ],
+    "rev": 1,
+    "scope": "Comparison with other parts of the range",
+    "text": "Within Phoenix Mountain, Wudong is the name tied to height and to the oldest trees. Daizhao, now called Dazhi, stands to the south-east, where the peaks are lower and the sea wind arrives first, and by the late fifteenth century its tea was already sent to the court as tribute. The villages of the middle and upper slopes are younger tea country in part: from 1979 they turned their rice paddies over to tea. The name Wudong places a tea on one peak. It does not say how old the bush was.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p11",
+      "global-tea-hut-2022-06-p18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Comparison with other parts of the range",
+        "text": "Within Phoenix Mountain, Wudong is the name tied to height and to the oldest trees. Daizhao, now called Dazhi, stands to the south-east, where the peaks are lower and the sea wind arrives first, and by the late fifteenth century its tea was already sent to the court as tribute. The villages of the middle and upper slopes are younger tea country in part: from 1979 they turned their rice paddies over to tea. The name Wudong places a tea on one peak. It does not say how old the bush was.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Articles read in full; paddies were on the middle and upper slopes, not the valleys",
+        "evidenceIds": [
+          "EVIDENCE-8F22E84EE4E3B1C1261AF0AF",
+          "EVIDENCE-D6B893D9A74F940061E58C56",
+          "EVIDENCE-2646A92719C307852B8BDFDE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wudong-mountain-chaozhou:trees",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "trees",
+    "label": "Old trees and young terraces",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "李仔坪",
+        "pinyin": "Lizaiping",
+        "gloss": "village on Wudong"
+      },
+      {
+        "original": "鸭屎香",
+        "pinyin": "ya shi xiang",
+        "gloss": "duck shit aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Garden types and one strain that began here",
+    "text": "Two kinds of garden share the slopes. Near the top stand trees that are centuries old, grown tall. On the slopes leading up to them run terraces planted with second and third generation cuttings. Both are Wudong tea, and they are very different things: one is a single old tree with a small harvest, the other a young garden of a proven strain. Strains have also travelled down from here. The mother bush of Ya Shi Xiang came from Lizaiping, a village on Wudong above 1,000 metres.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p11",
+      "wikipedia-zh-ya-shi-xiang"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Garden types and one strain that began here",
+        "text": "Two kinds of garden share the slopes. Near the top stand trees that are centuries old, grown tall. On the slopes leading up to them run terraces planted with second and third generation cuttings. Both are Wudong tea, and they are very different things: one is a single old tree with a small harvest, the other a young garden of a proven strain. Strains have also travelled down from here. The mother bush of Ya Shi Xiang came from Lizaiping, a village on Wudong above 1,000 metres.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources opened; the one proven strain kept, several dropped",
+        "evidenceIds": [
+          "EVIDENCE-2A43E992948994AC8C3A6B1F",
+          "EVIDENCE-B104B85AF7120A1707014D9F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "wudong-mountain-chaozhou:weather",
     "pageId": "wudong-mountain-chaozhou",
     "sectionKey": "weather",
@@ -876,86 +970,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1 m, 1.5 m, 1956 and 24 hours all opened; earlier than the 1958 cold water method on live pages, no conflict",
         "evidenceIds": [
           "EVIDENCE-D8D9D719AAB60333217D1439"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:piling-why",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "piling-why",
-    "label": "Why half a metre mattered",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "why pile depth changes the result",
-    "text": "A heap of freshly steamed leaf ferments on the heat and water it can keep. At about a metre the Wuzhou pile was too shallow. The steam escaped, the leaf was often under fermented, and the liquor came out short of red with a bitter, drying edge that lingered. The taller pile answered each part of that. Every layer was pressed as it went on, though the middle was left loose enough not to turn solid. Water was sprinkled on the floor so the bottom layer stayed moist, and the boards and wet mat closed the sides and the top. More warmth and damp stayed where the change happens, and the fermentation came out fuller and more even.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "why pile depth changes the result",
-        "text": "A heap of freshly steamed leaf ferments on the heat and water it can keep. At about a metre the Wuzhou pile was too shallow. The steam escaped, the leaf was often under fermented, and the liquor came out short of red with a bitter, drying edge that lingered. The taller pile answered each part of that. Every layer was pressed as it went on, though the middle was left loose enough not to turn solid. Water was sprinkled on the floor so the bottom layer stayed moist, and the boards and wet mat closed the sides and the top. More warmth and damp stayed where the change happens, and the fermentation came out fuller and more even.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: every step and the fault it fixed opened in the source",
-        "evidenceIds": [
-          "EVIDENCE-805769F6802A9F730D8A344A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:state-era",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "state-era",
-    "label": "The finishing house of the planned years",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "state buying from 1954",
-    "text": "In 1953 Wuzhou still had more than ten private tea firms, most of them family workshops. The next year the state began to stop private firms from buying rough leaf. A state supply department bought it at set grades and prices and sent all of it to the Wuzhou Tea Factory for finishing. For those years the story of the factory and the story of finished Liu Bao run very close together.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p43"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "state buying from 1954",
-        "text": "In 1953 Wuzhou still had more than ten private tea firms, most of them family workshops. The next year the state began to stop private firms from buying rough leaf. A state supply department bought it at set grades and prices and sent all of it to the Wuzhou Tea Factory for finishing. For those years the story of the factory and the story of finished Liu Bao run very close together.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: dates and arrangement opened",
-        "evidenceIds": [
-          "EVIDENCE-937E596FF5303547B3C5B1BD"
         ]
       }
     ],

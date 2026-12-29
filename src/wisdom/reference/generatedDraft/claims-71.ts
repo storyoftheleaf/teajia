@@ -5,6 +5,48 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "zhenghe-da-bai:triploid-why",
+    "pageId": "zhenghe-da-bai",
+    "sectionKey": "triploid-why",
+    "label": "Three sets of chromosomes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhenghe-da-bai"
+    },
+    "terms": [
+      {
+        "original": "三倍体",
+        "pinyin": "san bei ti",
+        "gloss": "triploid"
+      }
+    ],
+    "rev": 1,
+    "scope": "what a third set of chromosomes does",
+    "text": "Most tea plants have two sets of chromosomes, 30 in all. Zhenghe Da Bai is counted as a natural triploid, with three sets and 45. Three sets cannot be shared out evenly when a plant makes pollen and egg cells, which is why the bush flowers but sets little or no seed, and why growers raise it from cuttings and layers. An extra set also tends to build bigger parts. A 2023 study compared a tea bush with a triploid made from its seed by radiation, and the triploid leaf was 59.81% larger, with pores that were bigger and half as crowded. That was a different pair of plants, but it shows what a third set can do to a tea leaf.",
+    "sourceIds": [
+      "triploid-leaf-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "what a third set of chromosomes does",
+        "text": "Most tea plants have two sets of chromosomes, 30 in all. Zhenghe Da Bai is counted as a natural triploid, with three sets and 45. Three sets cannot be shared out evenly when a plant makes pollen and egg cells, which is why the bush flowers but sets little or no seed, and why growers raise it from cuttings and layers. An extra set also tends to build bigger parts. A 2023 study compared a tea bush with a triploid made from its seed by radiation, and the triploid leaf was 59.81% larger, with pores that were bigger and half as crowded. That was a different pair of plants, but it shows what a third set can do to a tea leaf.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three Chinese references call it triploid; the leaf study was read and is named as another plant",
+        "evidenceIds": [
+          "EVIDENCE-D785DB093774D3E679EDBA4C",
+          "EVIDENCE-B941AB282FF7A5D44814C9A6",
+          "EVIDENCE-DDEBD104A4F64FD750154A20"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "zhenghe-da-bai:white-tea-why",
     "pageId": "zhenghe-da-bai",
     "sectionKey": "white-tea-why",

@@ -5,6 +5,54 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "shui-xian:made-into",
+    "pageId": "shui-xian",
+    "sectionKey": "made-into",
+    "label": "One bush, several teas",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "菜茶",
+        "pinyin": "càichá",
+        "gloss": "Cai Cha, vegetable tea"
+      },
+      {
+        "original": "漳平水仙",
+        "pinyin": "Zhāngpíng shuǐ xiān",
+        "gloss": "Zhangping Shui Xian, pressed squares"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made from the cultivar",
+    "text": "In Wuyi it becomes rock oolong, and in the later twentieth century Shui Xian and Cai Cha, the old mixed seedling bushes, were the two main materials of the mountain. In Zhangping, in the south west of Fujian, the rolled leaf is pressed in a square wooden mould into small cakes, a craft that is now on China's national heritage list.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p55",
+      "wiki-shuixian-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made from the cultivar",
+        "text": "In Wuyi it becomes rock oolong, and in the later twentieth century Shui Xian and Cai Cha, the old mixed seedling bushes, were the two main materials of the mountain. In Zhangping, in the south west of Fujian, the rolled leaf is pressed in a square wooden mould into small cakes, a craft that is now on China's national heritage list.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources opened; Guangdong line cut because it blurs with Phoenix Shui Xian",
+        "evidenceIds": [
+          "EVIDENCE-2483CF3D291773D829DEFE72",
+          "EVIDENCE-E08E6B17D1868E5E51C26007",
+          "EVIDENCE-202BACC2AD342B20C894DB4B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "shui-xian:notice",
     "pageId": "shui-xian",
     "sectionKey": "notice",
@@ -888,49 +936,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-16",
         "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "small-yellow-mark:dating-why",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "dating-why",
-    "label": "Why a wrapper cannot date a cake",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "small-yellow-mark"
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nei fei",
-        "gloss": "inner ticket pressed into the cake"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why packaging and codes do not date tea",
-    "text": "A wrapper dates a design, and designs outlived their first years. In factory recipe numbers the first two digits give the year a recipe was begun, not the year a cake was pressed, so a cake whose number begins with 75 could come from 2006. Collectors therefore read several things together: the fibre of the handmade paper, the colour of the ink, the form of the printed characters and the ticket pressed into the leaf. Some call this study wrapperology. Leaf that has come loose is harder still, because very few aged loose teas are pure and most are blends, some made up long after picking.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2014-09-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why packaging and codes do not date tea",
-        "text": "A wrapper dates a design, and designs outlived their first years. In factory recipe numbers the first two digits give the year a recipe was begun, not the year a cake was pressed, so a cake whose number begins with 75 could come from 2006. Collectors therefore read several things together: the fibre of the handmade paper, the colour of the ink, the form of the printed characters and the ticket pressed into the leaf. Some call this study wrapperology. Leaf that has come loose is harder still, because very few aged loose teas are pure and most are blends, some made up long after picking.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Recipe code, paper reading and loose blends all opened",
-        "evidenceIds": [
-          "EVIDENCE-20959E5CD5C6BC9E336AC30D",
-          "EVIDENCE-05DBBAECE52E1A188487AE13",
-          "EVIDENCE-0A41C6DD1CE29749930A1D49"
-        ]
       }
     ],
     "pageVisibility": "public"

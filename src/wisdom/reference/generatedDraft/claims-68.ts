@@ -5,6 +5,87 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "yellow:junshan",
+    "pageId": "yellow",
+    "sectionKey": "junshan",
+    "label": "Junshan Yinzhen",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "君山银针",
+        "pinyin": "Junshan yinzhen",
+        "gloss": "silver needle of Jun mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named tea from Junshan island",
+    "text": "Junshan Yinzhen, the silver needle of Junshan, comes from a small island in Dongting Lake at Yueyang in Hunan. It is buds alone, picked around Qingming, and its craft wraps the part dried buds in kraft paper and boxes them twice to yellow. It was sent to the Qing court, and in the glass the buds are known for standing upright and drifting up and down. It shares the words silver needle with Fujian's white tea and nothing of its making. The island is small, and so is the harvest.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The named tea from Junshan island",
+        "text": "Junshan Yinzhen, the silver needle of Junshan, comes from a small island in Dongting Lake at Yueyang in Hunan. It is buds alone, picked around Qingming, and its craft wraps the part dried buds in kraft paper and boxes them twice to yellow. It was sent to the Qing court, and in the glass the buds are known for standing upright and drifting up and down. It shares the words silver needle with Fujian's white tea and nothing of its making. The island is small, and so is the harvest.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Every fact checked on the Chinese page",
+        "evidenceIds": [
+          "EVIDENCE-52AC5F971BD0E90050E29DAC",
+          "EVIDENCE-4097D8058576D85C90AA105D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yellow:making",
+    "pageId": "yellow",
+    "sectionKey": "making",
+    "label": "How it is made",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "闷黄",
+        "pinyin": "men huang",
+        "gloss": "smothering to yellow"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fix, smother, dry; variants by house and place",
+    "text": "The leaf is fixed with heat, often rolled lightly, then smothered and dried. Makers call the smothering men huang, sealing to yellow. Some wrap the warm leaf in paper and close it in a box, some heap it under cloth, and some do it more than once with drying or light pan work between. Time, warmth and moisture set how far it goes, from a few hours to days, so two yellow teas can differ widely. Leaf that skips the step is simply green tea.",
+    "sourceIds": [
+      "fan-yellowing-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fix, smother, dry; variants by house and place",
+        "text": "The leaf is fixed with heat, often rolled lightly, then smothered and dried. Makers call the smothering men huang, sealing to yellow. Some wrap the warm leaf in paper and close it in a box, some heap it under cloth, and some do it more than once with drying or light pan work between. Time, warmth and moisture set how far it goes, from a few hours to days, so two yellow teas can differ widely. Leaf that skips the step is simply green tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yellowing as the step that parts it from green tea is cited",
+        "evidenceIds": [
+          "EVIDENCE-AEA1EA2AC170AD2FB96DD9E2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "yellow:mengding-huoshan",
     "pageId": "yellow",
     "sectionKey": "mengding-huoshan",
@@ -874,70 +955,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-760BECB3A651AD1525CFCCA1"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yiwu-da-ye-zhong:mixture",
-    "pageId": "yiwu-da-ye-zhong",
-    "sectionKey": "mixture",
-    "label": "Not one plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "yiwu-da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Variety mix in Yiwu gardens",
-    "text": "Yiwu's gardens are not uniform. Beside the old large leaf trees there are terraces planted with the same local stock, newer cultivars brought in from the 1980s on, and a very small share of small leaf trees. Yibang, a neighbouring mountain, is the one known for small leaf. So the word Yiwu on a wrapper names a place, and leaves open which plant was picked.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p19"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Variety mix in Yiwu gardens",
-        "text": "Yiwu's gardens are not uniform. Beside the old large leaf trees there are terraces planted with the same local stock, newer cultivars brought in from the 1980s on, and a very small share of small leaf trees. Yibang, a neighbouring mountain, is the one known for small leaf. So the word Yiwu on a wrapper names a place, and leaves open which plant was picked.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Citation corrected: these facts are in a different article of the same issue",
-        "evidenceIds": [
-          "EVIDENCE-8F4D5ACFC1B4627DEACA955B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yiwu-da-ye-zhong:notice",
-    "pageId": "yiwu-da-ye-zhong",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "yiwu-da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Commonly repeated impressions of Yiwu raw pu'er",
-    "text": "In raw pu'er made from Yiwu large leaf, people often notice a soft, smooth liquor, mild bitterness for a Yunnan large leaf tea, and a gentle sweetness that lasts long after the cup.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Commonly repeated impressions of Yiwu raw pu'er",
-        "text": "In raw pu'er made from Yiwu large leaf, people often notice a soft, smooth liquor, mild bitterness for a Yunnan large leaf tea, and a gentle sweetness that lasts long after the cup.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agrees with the live Yiwu page and three places in the note",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

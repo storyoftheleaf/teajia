@@ -3,6 +3,72 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "nangang-district-taipei:where-it-is",
+    "pageId": "nangang-district-taipei",
+    "sectionKey": "where-it-is",
+    "label": "Taipei's eastern hills",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nangang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大坑",
+        "pinyin": "da keng",
+        "gloss": "Dakeng, the great ravine"
+      },
+      {
+        "original": "舊莊",
+        "pinyin": "jiu zhuang",
+        "gloss": "Jiuzhuang"
+      },
+      {
+        "original": "文山",
+        "pinyin": "wen shan",
+        "gloss": "Wenshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nangang District geography",
+    "text": "Nangang is a district at the eastern edge of the Taipei basin. Its northern half is a small plain along the Keelung River where most people live, and its southern half is hills of a few hundred metres, which run on into Shenkeng and Shiding. The tea belonged to those hills, around Dakeng and what is now Jiuzhuang, inside the wider Wenshan Baozhong country.",
+    "sourceIds": [
+      "wikipedia-zh-nangang"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nannuo-mountain:against-neighbours",
+    "pageId": "nannuo-mountain",
+    "sectionKey": "against-neighbours",
+    "label": "The sweetness others measure by",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nannuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大曼吕",
+        "pinyin": "Da Manlü",
+        "gloss": "a village on Mengsong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Reputation of Nannuo against its neighbours.",
+    "text": "On neighbouring mountains Nannuo serves as a measure of sweetness. In Da Manlü, across on the Mengsong side, a local phrase places the village's tea close to Naka in fragrance and chasing Nannuo in sweetness. Against the force of Bulang, Nannuo is commonly described as softer, sweeter and more floral, though still with some real astringency.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "nannuo-mountain:elevation-why",
     "pageId": "nannuo-mountain",
     "sectionKey": "elevation-why",
@@ -879,74 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "japan-breeding-review-2026",
       "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "okumidori:uses",
-    "pageId": "okumidori",
-    "sectionKey": "uses",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "okumidori"
-    },
-    "terms": [
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made from it and what people notice",
-    "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "old-tea-stems:definition",
-    "pageId": "old-tea-stems",
-    "sectionKey": "definition",
-    "label": "Stems as a tea of their own",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "old-tea-stems"
-    },
-    "terms": [
-      {
-        "original": "茶梗",
-        "pinyin": "cha geng",
-        "gloss": "tea stem"
-      },
-      {
-        "original": "老茶梗",
-        "pinyin": "lao cha geng",
-        "gloss": "old tea stems"
-      },
-      {
-        "original": "茎茶",
-        "pinyin": "kuki cha",
-        "gloss": "stem tea, Japanese"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the term",
-    "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
-    "sourceIds": [
-      "wikipedia-kukicha"
     ],
     "reviewState": "approved"
   }

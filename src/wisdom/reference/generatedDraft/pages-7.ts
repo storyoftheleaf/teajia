@@ -160,7 +160,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "jin-mu-dan",
     "kind": "cultivar",
     "label": "Jin Mu Dan",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "金牡丹",
     "growsIn": "wuyi-mountains",
     "bredFrom": [

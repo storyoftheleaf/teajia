@@ -765,7 +765,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "qi-dan",
     "kind": "cultivar",
     "label": "Qi Dan",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "奇丹",
     "growsIn": "wuyi-mountains",
     "leaf": "oolong-dark",

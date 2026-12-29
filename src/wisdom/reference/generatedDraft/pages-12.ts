@@ -592,7 +592,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "rui-xiang",
     "kind": "cultivar",
     "label": "Rui Xiang",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "瑞香",
     "growsIn": "wuyi-mountains",
     "bredFrom": [
@@ -615,7 +615,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "aroma",
-        "label": "More scent than its relatives",
+        "label": "Flowers and fruit in the cup",
         "sourceIds": [
           "yue-2023-wuyi-aroma"
         ]
