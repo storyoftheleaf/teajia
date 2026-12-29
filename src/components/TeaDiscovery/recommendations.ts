@@ -1,5 +1,7 @@
 import type { TeaDiscoveryProfile } from './types';
 import type { ObservedPalate } from './evolution';
+import { wisdomPageHref } from '../../wisdom/reference/pageHref';
+import { YIXING_CLAY_PATH } from '../../wisdom/yixingClays';
 
 /* ───────────────────────────────────────────────────────────────────────────
    Recommendations, turn the profile into a few tailored next steps with a
@@ -25,9 +27,9 @@ const FLAVOR_TYPES: Record<string, string> = {
 
 /** The Wisdom page that explains the family they lean toward: a lesson they have not already come from. */
 const FLAVOR_LESSON: Record<string, { title: string; to: string }> = {
-  light: { title: 'What green tea is', to: '/wisdom/family/green' },
-  roasted: { title: 'What oolong is', to: '/wisdom/family/oolong' },
-  deep: { title: 'What pu’er is', to: '/wisdom/family/puer' },
+  light: { title: 'What green tea is', to: wisdomPageHref('green', 'tea_family')! },
+  roasted: { title: 'What oolong is', to: wisdomPageHref('oolong', 'tea_family')! },
+  deep: { title: 'What pu’er is', to: wisdomPageHref('puer', 'tea_family')! },
 };
 
 const FLAVOR_FAMILY: Record<string, string> = {
@@ -67,7 +69,7 @@ export function recommend(profile: TeaDiscoveryProfile, observed?: ObservedPalat
       kind: 'learn',
       title: 'The clay of your teapot',
       rationale: 'The Yixing clays: their colors, where they were dug and how they were fired.',
-      to: '/wisdom/yixing-clay',
+      to: YIXING_CLAY_PATH,
     });
   }
 

@@ -309,6 +309,7 @@ import {
   type TopTeaPick, type TopTeaShopOption,
 } from '../../src/lib/topTeas';
 import {
+  isNoteNotOrder,
   inquiryEmail, inquiryPhone, inquiryPacking, inquiryPackingLabel, quoteInquiryLine,
   catalogProductIds, INQUIRY_MAX_CONTACT, INQUIRY_MAX_INTEREST_LABEL, INQUIRY_MAX_INTERESTS,
   INQUIRY_MAX_LOCATION, INQUIRY_MAX_NAME, INQUIRY_MAX_NOTE, INQUIRY_MAX_PHONE, INQUIRY_MAX_REF_NUMBER,
@@ -6605,8 +6606,7 @@ const handleGetAttention: Handler = async (request, env) => {
   for (const row of requests) {
     const since = toIsoTime(row.created_at) ?? new Date().toISOString();
     const teas = inquiryTeaNames(row.items);
-    // Someone asking about a tea space or their business: nothing to price.
-    const note = row.source === 'consult' && teas.length === 0;
+    const note = isNoteNotOrder(row.source, teas.length);
     items.push({
       kind: 'request',
       id: String(row.id),
@@ -25560,8 +25560,7 @@ async function sendOrderRequestEmails(env: Env, input: {
   }
 
   const lines = orderRequestLines(input.itemsJson);
-  // A consult with nothing in it is a conversation, not an order.
-  if (input.source === 'consult' && lines.length === 0) return false;
+  if (isNoteNotOrder(input.source, lines.length)) return false;
 
   const currencyKey = canonicalCurrency(input.currency);
   const currency = currencyKey ? isoCurrencyCode(currencyKey) : 'USD';

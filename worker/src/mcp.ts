@@ -140,7 +140,7 @@ import {
   assertInvoiceCustomerBelongsToAccount,
   releaseInvoiceLinkLease,
 } from './invoiceDomain';
-import { inquiryEmail, inquiryPhone, sha256Hex } from './inquiryDomain';
+import { inquiryEmail, inquiryPhone, isNoteNotOrder, sha256Hex } from './inquiryDomain';
 import type {
   InvoiceLedgerTotals,
   InvoiceMoney,
@@ -4977,8 +4977,7 @@ async function gatherAttention(env: Env, accountId: string): Promise<AttentionRe
     const who = String(row.name || 'someone');
     const ref = (row.ref_number as string | null) || null;
     const lines = countInquiryItems(row.items);
-    // Someone asking about a tea space or their business: nothing to price.
-    const note = row.source === 'consult' && lines === 0;
+    const note = isNoteNotOrder(row.source, lines);
     items.push({
       kind: 'request',
       id: row.id as string,

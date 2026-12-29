@@ -15,6 +15,11 @@ export function inquiryPhone(value: unknown): string | null {
   return value.replace(/\D/g, '').length >= 7 ? value.trim() : null;
 }
 
+/** Someone asking about a tea space or their business, with nothing in it: a conversation to answer, not an order. */
+export function isNoteNotOrder(source: unknown, lineCount: number): boolean {
+  return source === 'consult' && lineCount === 0;
+}
+
 /** Use the shop's current catalogue and its shared pack arithmetic, never a client price. */
 export function quoteInquiryLine(item: Record<string, any>, product: Record<string, any>): number {
   const packing = inquiryPacking(item);
