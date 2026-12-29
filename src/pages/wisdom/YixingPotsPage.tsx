@@ -33,6 +33,12 @@ const Story: React.FC<{ story: PotStory }> = ({ story }) => {
   return (
     <>
       <PageHead kind="Old Yixing teapots" title={story.title} aka={story.when} note={story.teaser} />
+      {'photo' in story && story.photo && (
+        <figure className={`mt-7 mb-0 mx-0 ${MEASURE}`}>
+          <img src={story.photo.src} width={story.photo.width} height={story.photo.height} alt={story.photo.alt} className="block w-full h-auto rounded-sm" />
+          <figcaption className={`${CELL} mt-2.5`}>{story.photo.caption}</figcaption>
+        </figure>
+      )}
       <Prose label="What to look for" paragraphs={[story.look]} />
       <Prose label="The story" paragraphs={story.story} />
       <Prose label="How we know" paragraphs={[story.how]} />
