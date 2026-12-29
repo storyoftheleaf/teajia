@@ -1,7 +1,7 @@
 /**
  * The plants a tea type is picked from, near the top of its page: the ones a person is likely to meet,
  * widest made first, each name opening its story in place; then the rarer ones and every name on
- * record, folded under them. A long story opens on its beginning, with Read more for the rest.
+ * record, folded under them. A much bigger story opens on its beginning, with Read more for the rest.
  * Only Phoenix Dancong has such lists (data/tea-wisdom-source/dancong-stories.json and
  * dancong-names.json); any other type shows nothing. A bush with its own page links to it.
  */
@@ -42,8 +42,8 @@ const BushName: React.FC<{ entry: StrainName }> = ({ entry }) => (
   </span>
 );
 
-/** A story longer than this opens on its beginning, with Read more for the rest. */
-const LONG_STORY_WORDS = 90;
+/** Only a much bigger story opens on its beginning, with Read more for the rest (Adrian, 2026-12-29). */
+const LONG_STORY_WORDS = 200;
 
 const StoryText: React.FC<{ entry: StrainStory }> = ({ entry }) => {
   const [whole, setWhole] = useState(false);
