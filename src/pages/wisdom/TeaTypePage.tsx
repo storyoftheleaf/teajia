@@ -83,6 +83,7 @@ const TeaTypePage: React.FC = () => {
               {family ? <Link to={`/wisdom/family/${family.id}`} className={`${QUIET_LINK} tap-target`}>{family.name}</Link> : null}
             </Fact>
           </div>
+          <StrainNames typeId={type.id} />
           {displayedOrigins.length > 0 && (
             <section className={SPACE.section} aria-labelledby="type-origins-heading">
               <SectionHead
@@ -108,7 +109,6 @@ const TeaTypePage: React.FC = () => {
             sources={catalogue?.sources ?? []}
             products={products.filter(product => type.productIds.includes(product.id))}
             reportIdentity={`Tea type: ${type.name}`}
-            afterFacts={<StrainNames typeId={type.id} />}
             referencePage={catalogue?.pages.find(page => page.kind === 'tea_type' && page.id === type.id)}
           />
         </>

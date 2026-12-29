@@ -129,6 +129,7 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
             )}
           </div>
 
+          {kind === 'tea_type' && <StrainNames typeId={page.id} />}
           <WisdomCitedIn pageId={page.id} always />
 
           <ReferenceFactSections
@@ -137,7 +138,6 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
             products={teas}
             reportIdentity={`${kindWord}: ${page.label}`}
             factDetail={factDetail}
-            afterFacts={kind === 'tea_type' ? <StrainNames typeId={page.id} /> : undefined}
           />
 
         </>
