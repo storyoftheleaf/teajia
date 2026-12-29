@@ -5,6 +5,142 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "y562",
+    "slug": "y562",
+    "kind": "named_tea",
+    "label": "Y562",
+    "visibility": "public",
+    "nativeName": "中茶吉幸Y562",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [
+      "china-tea-catalogue-y562",
+      "puer-magazine-export-cartons",
+      "puer-magazine-jixing-design"
+    ],
+    "sections": [
+      {
+        "key": "little-black-box",
+        "label": "Yunnan’s little black box",
+        "sourceIds": [
+          "china-tea-catalogue-y562",
+          "puer-magazine-jixing-design"
+        ]
+      },
+      {
+        "key": "export-trade",
+        "label": "The box was part of the tea’s story",
+        "sourceIds": [
+          "puer-magazine-export-cartons"
+        ]
+      },
+      {
+        "key": "designers",
+        "label": "A tiger and a hand-painted carton",
+        "sourceIds": [
+          "puer-magazine-export-cartons",
+          "puer-magazine-jixing-design"
+        ]
+      },
+      {
+        "key": "original-blend",
+        "label": "The tea behind the code",
+        "sourceIds": [
+          "puer-magazine-jixing-design"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ya-an",
+    "slug": "ya-an",
+    "kind": "major_region",
+    "label": "Ya'an",
+    "visibility": "public",
+    "nativeName": "雅安",
+    "leaf": "dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Ya'an is",
+        "sourceIds": []
+      },
+      {
+        "key": "climate",
+        "label": "Why tea grows well in Ya'an",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "The two teas Ya'an is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "mengding-shan",
+        "label": "Mengding Shan",
+        "sourceIds": []
+      },
+      {
+        "key": "tibet-trade",
+        "label": "Ya'an and the road to Tibet",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "ya-bao",
+    "slug": "ya-bao",
+    "kind": "leaf_grade",
+    "label": "Ya Bao",
+    "visibility": "public",
+    "nativeName": "芽苞",
+    "classOf": "own",
+    "leaf": "sheng",
+    "sourceIds": [
+      "camellia-purine-alkaloids-foods-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ya Bao is",
+        "sourceIds": []
+      },
+      {
+        "key": "how-made-and-sold",
+        "label": "Where it comes from and how it is made",
+        "sourceIds": []
+      },
+      {
+        "key": "which-plant",
+        "label": "Which plant it comes from",
+        "sourceIds": []
+      },
+      {
+        "key": "caffeine",
+        "label": "Caffeine",
+        "sourceIds": []
+      },
+      {
+        "key": "caffeine-why",
+        "label": "Caffeine in the bud and in the leaf",
+        "sourceIds": [
+          "camellia-purine-alkaloids-foods-2022"
+        ]
+      },
+      {
+        "key": "what-it-tells",
+        "label": "What the name does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "ya-shi-xiang",
     "slug": "ya-shi-xiang",
     "kind": "cultivar",
@@ -572,6 +708,48 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "yingde-red",
+    "slug": "yingde-red",
+    "kind": "tea_type",
+    "label": "Yingde red",
+    "visibility": "public",
+    "nativeName": "英德红茶",
+    "parentId": "red",
+    "madeIn": [
+      "guangdong"
+    ],
+    "leaf": "red",
+    "sourceIds": [
+      "chinanews-li-mingshan-2023",
+      "paper-yinghong-jinhao",
+      "xinhua-yingde-red-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yingde red is",
+        "sourceIds": [
+          "paper-yinghong-jinhao"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A tea that people starting again made their own",
+        "sourceIds": [
+          "chinanews-li-mingshan-2023",
+          "paper-yinghong-jinhao"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": [
+          "xinhua-yingde-red-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "yiwu-da-ye-zhong",
     "slug": "yiwu-da-ye-zhong",
     "kind": "cultivar",
@@ -801,183 +979,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What a list can tell us",
         "sourceIds": [
           "ctma-yunnan-108-mountains-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yunnan-white",
-    "slug": "yunnan-white",
-    "kind": "tea_type",
-    "label": "Yunnan white",
-    "visibility": "public",
-    "nativeName": "云南白茶",
-    "parentId": "white",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yunnan white is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Yunnan white is made",
-        "sourceIds": []
-      },
-      {
-        "key": "moonlight-white",
-        "label": "Moonlight White",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Yunnan white began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping Yunnan white",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Yunnan white",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yutakamidori",
-    "slug": "yutakamidori",
-    "kind": "cultivar",
-    "label": "Yutakamidori",
-    "visibility": "public",
-    "nativeName": "ゆたかみどり",
-    "growsIn": "kagoshima-prefecture",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021",
-      "tea-cold-hardiness-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yutakamidori is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "A daughter of Asatsuyu",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "cold-why",
-        "label": "Why it belongs in the warm south",
-        "sourceIds": [
-          "tea-cold-hardiness-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zairai",
-    "slug": "zairai",
-    "kind": "cultivar",
-    "label": "Zairai",
-    "visibility": "public",
-    "nativeName": "在来",
-    "growsIn": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p13",
-      "japan-ssr-parentage-2021",
-      "yabukita-snp-2019"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What zairai is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why no two bushes match",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "genetics-why",
-        "label": "Uji and Shizuoka seed teas differ",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "yabukita-snp-2019"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How cuttings took over",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "global-tea-hut-2020-07-p13"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhao-an-county-fujian",
-    "slug": "zhao-an-county-fujian",
-    "kind": "tea_area",
-    "label": "Zhao'an",
-    "visibility": "public",
-    "nativeName": "诏安县",
-    "parentId": "fujian",
-    "leaf": "oolong",
-    "sourceIds": [
-      "wiki-baxian-zh",
-      "wiki-zhaoan-zh",
-      "zhaoan-baxian-turning-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "The southern tip of Fujian",
-        "sourceIds": [
-          "wiki-zhaoan-zh"
-        ]
-      },
-      {
-        "key": "baxian-bush-history",
-        "label": "Home of the Ba Xian bush",
-        "sourceIds": [
-          "wiki-baxian-zh"
-        ]
-      },
-      {
-        "key": "turning-why",
-        "label": "What harder turning does",
-        "sourceIds": [
-          "zhaoan-baxian-turning-2026"
         ]
       }
     ]

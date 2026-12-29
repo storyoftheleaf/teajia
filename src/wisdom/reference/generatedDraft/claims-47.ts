@@ -5,6 +5,920 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "purple-bud:history",
+    "pageId": "purple-bud",
+    "sectionKey": "history",
+    "label": "From nuisance to name",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫者上",
+        "pinyin": "zi zhe shang",
+        "gloss": "purple ones are superior"
+      },
+      {
+        "original": "紫笋",
+        "pinyin": "zi sun",
+        "gloss": "purple bamboo shoot, a Zhejiang green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Changing value of purple leaf and the Lu Yu line",
+    "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "zisun-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Changing value of purple leaf and the Lu Yu line",
+        "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2000 and 2008 opened; Zi Sun naming opened",
+        "evidenceIds": [
+          "EVIDENCE-03396BFE7CF3BEF49017B829",
+          "EVIDENCE-EDBD5F7BBEDA1C9DCF0A07AC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "purple-bud:notice",
+    "pageId": "purple-bud",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of purple bud teas",
+    "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of purple bud teas",
+        "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three of four places agree",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "purple-bud:picking",
+    "pageId": "purple-bud",
+    "sectionKey": "picking",
+    "label": "A few shoots to a tree",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Scarcity and picking of natural purple shoots",
+    "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Scarcity and picking of natural purple shoots",
+        "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Count corrected to the source: three to about twenty shoots",
+        "evidenceIds": [
+          "EVIDENCE-E9DBCA29FA583A49D4871B2D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "purple-bud:relatives",
+    "pageId": "purple-bud",
+    "sectionKey": "relatives",
+    "label": "Three purples",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫娟",
+        "pinyin": "zi juan",
+        "gloss": "purple beauty cultivar"
+      },
+      {
+        "original": "野生紫",
+        "pinyin": "ye sheng zi",
+        "gloss": "wild purple"
+      }
+    ],
+    "rev": 1,
+    "scope": "Purple bud against Zi Juan and wild purple",
+    "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "global-tea-hut-2017-08-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Purple bud against Zi Juan and wild purple",
+        "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three kinds, Dehong variety and 1985 tree opened",
+        "evidenceIds": [
+          "EVIDENCE-ED0D984AD5911EDC6EF07FBA",
+          "EVIDENCE-043F0ACC29844DFF2A562A8A",
+          "EVIDENCE-3189A43612190A5F04F77ABD"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-dan:aroma",
+    "pageId": "qi-dan",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit in the roast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One comparison of finished teas",
+        "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": [
+          "EVIDENCE-D34E1BFAEF4C615B3311C954"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-dan:definition",
+    "pageId": "qi-dan",
+    "sectionKey": "definition",
+    "label": "A bush that comes up red",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [
+      {
+        "original": "奇丹",
+        "pinyin": "qí dān",
+        "gloss": "rare red"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the spring shoots look, and its tie to Da Hong Pao",
+    "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the spring shoots look, and its tie to Da Hong Pao",
+        "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-dan:story",
+    "pageId": "qi-dan",
+    "sectionKey": "story",
+    "label": "The stand-in for Da Hong Pao",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [
+      {
+        "original": "奇丹",
+        "pinyin": "qí dān",
+        "gloss": "rare red"
+      }
+    ],
+    "rev": 1,
+    "scope": "Accounts of the temple, Lin Fuquan and Zhang Tianfu; they differ and the page says so",
+    "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Accounts of the temple, Lin Fuquan and Zhang Tianfu; they differ and the page says so",
+        "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-lan:definition",
+    "pageId": "qi-lan",
+    "sectionKey": "definition",
+    "label": "A southern Fujian orchid",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [
+      {
+        "original": "奇兰",
+        "pinyin": "qilan",
+        "gloss": "wondrous orchid"
+      }
+    ],
+    "rev": 1,
+    "scope": "identity, name and home",
+    "text": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "wikipedia-zh-pinghe"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "identity, name and home",
+        "text": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Anxi and Pinghe both read; unknown parents stated once",
+        "evidenceIds": [
+          "EVIDENCE-2EAE3FB21295796071FC063C",
+          "EVIDENCE-14967F38B9853CDB813A3F86"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-lan:notice",
+    "pageId": "qi-lan",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for a clean orchid smell and a mild, sweet, slightly nutty cup, cloth-rolled in Pinghe and made as rock oolong in Wuyi. Baiya or White Bud beside the name points to the Pinghe bush.",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "wikipedia-qilan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "recognition",
+        "text": "Look for a clean orchid smell and a mild, sweet, slightly nutty cup, cloth-rolled in Pinghe and made as rock oolong in Wuyi. Baiya or White Bud beside the name points to the Pinghe bush.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Taste words matched to the source",
+        "evidenceIds": [
+          "EVIDENCE-5668E06274F217EBEF845172",
+          "EVIDENCE-1A673FEAC6FDCC7EE2475550"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-lan:place-why",
+    "pageId": "qi-lan",
+    "sectionKey": "place-why",
+    "label": "The same bush, higher up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "environment effects on leaf chemistry and aroma",
+    "text": "A study in Minqing, Fujian, grew Qilan and five other oolong bushes at two heights and made each into tea. Tasters gave the high-grown Qilan the top floral score of 9, about two points above the low-grown, and found it a little sweeter. The leaf did not simply gain everything, though: its soluble sugars and flavonoids were lower up high. A second study grew Qilan at Wuyishan and on Hainan and reported the southern leaf larger and richer in polyphenols, caffeine and amino acids, with a different balance of aromas. Both are single trials, but they show how much place can change one plant.",
+    "sourceIds": [
+      "plants-altitude-2025",
+      "qilan-wuyi-hainan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "environment effects on leaf chemistry and aroma",
+        "text": "A study in Minqing, Fujian, grew Qilan and five other oolong bushes at two heights and made each into tea. Tasters gave the high-grown Qilan the top floral score of 9, about two points above the low-grown, and found it a little sweeter. The leaf did not simply gain everything, though: its soluble sugars and flavonoids were lower up high. A second study grew Qilan at Wuyishan and on Hainan and reported the southern leaf larger and richer in polyphenols, caffeine and amino acids, with a different balance of aromas. Both are single trials, but they show how much place can change one plant.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Scores and leaf chemistry matched in both studies; source title corrected",
+        "evidenceIds": [
+          "EVIDENCE-8A5BC0FAB81ACFB178E02BF7",
+          "EVIDENCE-26ECE9E8DB86DAE33F523066"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-lan:travels",
+    "pageId": "qi-lan",
+    "sectionKey": "travels",
+    "label": "Up into Wuyi and south to Hainan",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "spread and other uses",
+    "text": "Qi Lan has since moved well away from home. In the Wuyi Mountains it is made as rock oolong, a mild cup with a sweet, nutty smell. It is also grown on Hainan island, far to the south, where one study made it into red tea. Qi Lan on a label therefore does not say by itself where the leaf grew or how it was made, and the origin is worth reading beside the name.",
+    "sourceIds": [
+      "qilan-wuyi-hainan-2026",
+      "wikipedia-qilan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "spread and other uses",
+        "text": "Qi Lan has since moved well away from home. In the Wuyi Mountains it is made as rock oolong, a mild cup with a sweet, nutty smell. It is also grown on Hainan island, far to the south, where one study made it into red tea. Qi Lan on a label therefore does not say by itself where the leaf grew or how it was made, and the origin is worth reading beside the name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Wuyi and Hainan growing read",
+        "evidenceIds": [
+          "EVIDENCE-1A673FEAC6FDCC7EE2475550",
+          "EVIDENCE-391299CAD7A11D767216AB34"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-lan:white-bud",
+    "pageId": "qi-lan",
+    "sectionKey": "white-bud",
+    "label": "The white-budded Pinghe one",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [
+      {
+        "original": "白芽奇兰",
+        "pinyin": "baiya qilan",
+        "gloss": "white-bud wondrous orchid"
+      },
+      {
+        "original": "做青",
+        "pinyin": "zuoqing",
+        "gloss": "shaking and resting the leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Baiya Qilan and its making",
+    "text": "The most fully described form is Baiya Qilan, White Bud Qilan, named for its pale green buds and grown around Pinghe. It is made as a rolled oolong: withered, shaken, fired, rolled, kneaded in cloth and roasted, with the shaking and roast adjusted to keep its fresh floral smell. Among five southern Fujian oolongs compared in one study, it stood out for a lasting orchid scent.",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "minnan-varieties-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baiya Qilan and its making",
+        "text": "The most fully described form is Baiya Qilan, White Bud Qilan, named for its pale green buds and grown around Pinghe. It is made as a rolled oolong: withered, shaken, fired, rolled, kneaded in cloth and roasted, with the shaking and roast adjusted to keep its fresh floral smell. Among five southern Fujian oolongs compared in one study, it stood out for a lasting orchid scent.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Process read; roast wording corrected to adjusted",
+        "evidenceIds": [
+          "EVIDENCE-68EFCF3C65E760851B50248B",
+          "EVIDENCE-77894DDDF8E9F15B931F6FCC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-men-zhong:aroma-why",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "aroma-why",
+    "label": "What makes the Keemun scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "祁门香",
+        "pinyin": "Qimen xiang",
+        "gloss": "Qimen aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "key aroma compounds in Keemun made from Qimen leaf",
+    "text": "Keemun's scent has a name of its own, Qimen aroma, and no single molecule owns it. A 2026 study made Keemun from leaf of the Qimen bush and weighed each compound against the least a nose can detect. Six stood out. In the finished tea beta-ionone, a scent of violets, came first, at nearly 9,000 times its threshold. Linalool followed at about 3,100 times and geraniol at about 500, both flowery. Linalool and geraniol are partly stored in the leaf bound to sugars, without a smell, until enzymes and heat set them free. The honeyed phenylacetaldehyde rose while the tea dried, just as the tasters noticed more sweetness.",
+    "sourceIds": [
+      "keemun-drying-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "key aroma compounds in Keemun made from Qimen leaf",
+        "text": "Keemun's scent has a name of its own, Qimen aroma, and no single molecule owns it. A 2026 study made Keemun from leaf of the Qimen bush and weighed each compound against the least a nose can detect. Six stood out. In the finished tea beta-ionone, a scent of violets, came first, at nearly 9,000 times its threshold. Linalool followed at about 3,100 times and geraniol at about 500, both flowery. Linalool and geraniol are partly stored in the leaf bound to sugars, without a smell, until enzymes and heat set them free. The honeyed phenylacetaldehyde rose while the tea dried, just as the tasters noticed more sweetness.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Rebuilt on an open study that used this bush; old version quoted a study nobody could open",
+        "evidenceIds": [
+          "EVIDENCE-53F5E39F4959842D8944979B",
+          "EVIDENCE-5CD750EDE1441CCF20FE4616",
+          "EVIDENCE-CEAA35BDF60EC5DF10AABB47",
+          "EVIDENCE-F04538DEF9AAA92714D7E7BD",
+          "EVIDENCE-AD29E0292A40A5A7D3C5ABD3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-men-zhong:definition",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "definition",
+    "label": "What the Qimen bush is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "祁门种",
+        "pinyin": "Qimen zhong",
+        "gloss": "Qimen variety"
+      },
+      {
+        "original": "槠叶种",
+        "pinyin": "zhu ye zhong",
+        "gloss": "zhu-leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "name and kind of plant",
+    "text": "Qimen Zhong, the Qimen variety, is the local tea bush of Qimen county in southern Anhui, the plant behind Keemun red tea. It is a population and not a clone. The bushes were raised from seed, so they share a home and a general character while each one differs a little. The type most often named within it is Zhuye Zhong, after a leaf likened to that of the zhu, an evergreen tree of the oak family, and the two names are often used for one another.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "name and kind of plant",
+        "text": "Qimen Zhong, the Qimen variety, is the local tea bush of Qimen county in southern Anhui, the plant behind Keemun red tea. It is a population and not a clone. The bushes were raised from seed, so they share a home and a general character while each one differs a little. The type most often named within it is Zhuye Zhong, after a leaf likened to that of the zhu, an evergreen tree of the oak family, and the two names are often used for one another.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Magazine, DNA study of local landraces and two Chinese references agree; unopenable study dropped",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-men-zhong:notice",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "red tea from Qimen leaf, not one lot",
+    "text": "In red tea from the Qimen bush people often notice fine, dark strips of leaf, a smell of honey or orchids, sometimes a faint smokiness, and a sweet, delicate cup.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "red tea from Qimen leaf, not one lot",
+        "text": "In red tea from the Qimen bush people often notice fine, dark strips of leaf, a smell of honey or orchids, sometimes a faint smokiness, and a sweet, delicate cup.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; agrees with the live Qimen page",
+        "evidenceIds": [
+          "EVIDENCE-14F190F02B8CFD508191661F",
+          "EVIDENCE-ECCA5518CD1AEA9C91B3C880"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-men-zhong:origin-history",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "origin-history",
+    "label": "Older than the red tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "安茶",
+        "pinyin": "An cha",
+        "gloss": "the basket tea of Qimen, also sold as Liu An"
+      }
+    ],
+    "rev": 1,
+    "scope": "what the bushes made before and after 1875",
+    "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21",
+      "global-tea-hut-2017-06-p37"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "what the bushes made before and after 1875",
+        "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut articles read in full; 1875 and 1984 are in them; recognition date dropped as unproven",
+        "evidenceIds": [
+          "EVIDENCE-66FB5FB60C3B1C56036B2EBB",
+          "EVIDENCE-84A0551769C30E15AB4678C6",
+          "EVIDENCE-BE6DDE8BA881D99A0FAA9891"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-men-zhong:parentage",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "parentage",
+    "label": "What the DNA says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "genetic study of Huangshan landraces",
+    "text": "A population grown from seed has many parents, so there is no single cross to name. A 2025 study took 287 local tea plants from six districts and counties around Huangshan, Qimen among them. It found plenty of difference from plant to plant and little distance between one county and the next, which the authors put down to how close together they lie. The same paper warns that these old seed gardens have been shrinking as farmers replant with clones.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "genetic study of Huangshan landraces",
+        "text": "A population grown from seed has many parents, so there is no single cross to name. A 2025 study took 287 local tea plants from six districts and counties around Huangshan, Qimen among them. It found plenty of difference from plant to plant and little distance between one county and the next, which the authors put down to how close together they lie. The same paper warns that these old seed gardens have been shrinking as farmers replant with clones.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Open DNA study read; sample size, result and the authors' own reason match",
+        "evidenceIds": [
+          "EVIDENCE-C48174F5FCEC1822610E6E87",
+          "EVIDENCE-3DA36B697EFBDC75129A15F8",
+          "EVIDENCE-D90BF4C66576F1D3645C224B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-men-zhong:plant",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "plant",
+    "label": "The leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "leaf form and seed propagation",
+    "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "leaf form and seed propagation",
+        "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; explains the small-leaf wording on the live Qimen page",
+        "evidenceIds": [
+          "EVIDENCE-B3F9705F2695DFE578CB8A5A",
+          "EVIDENCE-E3DB3058D593F2EAC06558A2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-men-zhong:relatives",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "relatives",
+    "label": "Not the only Keemun bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "other material and names used for Keemun",
+    "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3",
+      "keemun-process-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "other material and names used for Keemun",
+        "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Magazine and study abstract read; the clone name nobody could cite was removed",
+        "evidenceIds": [
+          "EVIDENCE-25BEB57BC94B6B2A84FCA7A2",
+          "EVIDENCE-F4BCD5FF720A7EFBED14373C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-men-zhong:uses",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "uses",
+    "label": "One leaf, three teas",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "六安茶",
+        "pinyin": "Liu An cha",
+        "gloss": "basket-aged dark tea of Luxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "teas made from Qimen leaf",
+    "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "teas made from Qimen leaf",
+        "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; order of picking and volumes are in it",
+        "evidenceIds": [
+          "EVIDENCE-BE82BA7D54A89BBA87E964BC",
+          "EVIDENCE-910FD2423653ADEC009D1065"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-zi-bing:definition",
+    "pageId": "qi-zi-bing",
+    "sectionKey": "definition",
+    "label": "Seven cakes, one name",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "qi-zi-bing"
+    },
+    "terms": [
+      {
+        "original": "七子饼",
+        "pinyin": "qi zi bing",
+        "gloss": "seven son cake"
+      },
+      {
+        "original": "圆茶",
+        "pinyin": "yuan cha",
+        "gloss": "round tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The cake and its name, any pu'er",
+    "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
+    "sourceIds": [
+      "wikipedia-puer",
+      "wikipedia-zh-puer",
+      "wikipedia-zh-qizi-bing"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The cake and its name, any pu'er",
+        "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-4B12820DEC53CFAFD4C1FB81",
+          "EVIDENCE-73246770A3E026DA26B9A96D",
+          "EVIDENCE-3B5486A87F88C0B4B2D2485C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-zi-bing:history",
+    "pageId": "qi-zi-bing",
+    "sectionKey": "history",
+    "label": "From round tea to seven sons",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "qi-zi-bing"
+    },
+    "terms": [
+      {
+        "original": "雍正",
+        "pinyin": "Yongzheng",
+        "gloss": "emperor who reigned 1722 to 1735"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and bundle history; dates as told",
+    "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
+    "sourceIds": [
+      "global-tea-hut-2020-05-p5",
+      "wikipedia-zh-qizi-bing"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and bundle history; dates as told",
+        "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-3A47D5C9A6F0BF00772F368B",
+          "EVIDENCE-82CB637772F5361B99B7E6FC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-zi-bing:papers",
+    "pageId": "qi-zi-bing",
+    "sectionKey": "papers",
+    "label": "What travels with a cake",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "qi-zi-bing"
+    },
+    "terms": [
+      {
+        "original": "内飞",
+        "pinyin": "nei fei",
+        "gloss": "trademark ticket pressed into the cake"
+      },
+      {
+        "original": "内票",
+        "pinyin": "nei piao",
+        "gloss": "inner slip"
+      },
+      {
+        "original": "大票",
+        "pinyin": "da piao",
+        "gloss": "case label"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tickets and recipe numbers on factory cakes",
+    "text": "A cake may carry several kinds of paper. The nei fei is a small ticket pressed into the leaf, so it stays with the tea when the wrapper is lost. The nei piao is a loose slip between cake and wrapper. A case once carried a large label, the da piao, naming the batch and recipe. Factory recipe numbers such as 7542 name a blend, and their first two digits give the year the recipe began, not the year a particular cake was made.",
+    "sourceIds": [
+      "global-tea-hut-2020-05-p5"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tickets and recipe numbers on factory cakes",
+        "text": "A cake may carry several kinds of paper. The nei fei is a small ticket pressed into the leaf, so it stays with the tea when the wrapper is lost. The nei piao is a loose slip between cake and wrapper. A case once carried a large label, the da piao, naming the batch and recipe. Factory recipe numbers such as 7542 name a blend, and their first two digits give the year the recipe began, not the year a particular cake was made.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2BB293A78EB49452EDEFD66A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "qi-zi-bing:tong",
     "pageId": "qi-zi-bing",
     "sectionKey": "tong",
@@ -48,894 +962,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-13353C2B9E99B76723676407",
           "EVIDENCE-48D356AF7A3F8834222E0DE9",
           "EVIDENCE-8F759944DB6ACBA4DDF10B84"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:weight-why",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "weight-why",
-    "label": "Why 357 grams",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The arithmetic of the standard weight",
-    "text": "The odd number makes sense as a stack. Seven cakes of 357 grams come to 2.5 kilograms, and twelve such tong give a case of about 30 kilograms, a round load to count, stack and carry. It is easy to suppose that the old Qing standard set this weight, but what it is quoted as fixing is the count of seven to a tong. The metric figure belongs to modern packing. It is a custom and not a rule: cakes are pressed from 100 grams to 5 kilograms and more, and 400 and 500 grams are common too.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "wikipedia-puer",
-      "wikipedia-zh-qizi-bing"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The arithmetic of the standard weight",
-        "text": "The odd number makes sense as a stack. Seven cakes of 357 grams come to 2.5 kilograms, and twelve such tong give a case of about 30 kilograms, a round load to count, stack and carry. It is easy to suppose that the old Qing standard set this weight, but what it is quoted as fixing is the count of seven to a tong. The metric figure belongs to modern packing. It is a custom and not a rule: cakes are pressed from 100 grams to 5 kilograms and more, and 400 and 500 grams are common too.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-A1EC0D5B6237E45ED8B76C8E",
-          "EVIDENCE-A75A713B694C39E187BD0D65",
-          "EVIDENCE-43FF2558EBA612EF3C0A1AD2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qimen:how-keemun-began",
-    "pageId": "qimen",
-    "sectionKey": "how-keemun-began",
-    "label": "How Keemun began",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "胡元龙",
-        "pinyin": "Hú Yuánlóng",
-        "gloss": "Hu Yuanlong, usually named as Keemun's founder"
-      },
-      {
-        "original": "余干臣",
-        "pinyin": "Yú Gànchén",
-        "gloss": "Yu Gancheng, tea merchant sometimes given the credit"
-      },
-      {
-        "original": "日顺",
-        "pinyin": "Rìshùn",
-        "gloss": "Rishun, name of the tea factory"
-      }
-    ],
-    "rev": 2,
-    "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
-    "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to Yu Ganchen, a native of the next county who came home from Fujian and opened tea shops in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
-        "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to the tea merchant Yu Gancheng, who opened buying stations in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
-        "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to Yu Ganchen, a native of the next county who came home from Fujian and opened tea shops in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": [
-          "EVIDENCE-56F03BF894AA5B027A9940DE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qimen:known-for",
-    "pageId": "qimen",
-    "sectionKey": "known-for",
-    "label": "Why people know Qimen",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门",
-        "pinyin": "Qímén",
-        "gloss": "Qimen"
-      },
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qímén hóngchá",
-        "gloss": "Keemun, Qimen red tea"
-      },
-      {
-        "original": "祁门香",
-        "pinyin": "Qímén xiāng",
-        "gloss": "Qimen aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why Qimen is known: Keemun, its setting and the Qimen aroma",
-    "text": "Qimen is known for one tea, Keemun, the red tea named after the county. The land suits it: hilly, wooded ground with mild, damp weather, plenty of rain and frequent cloud and mist. Keemun is made mostly from a small-leaved local tea plant, and the trade prizes its scent above everything else. That scent is so closely tied to the county that it has its own name, Qimen aroma. People describe it as floral and fruity, sometimes with a faint smokiness, over a smooth, sweet cup with little astringency. It is one of the classic Chinese teas of the export trade, and it has long been used in English-style breakfast blends.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why Qimen is known: Keemun, its setting and the Qimen aroma",
-        "text": "Qimen is known for one tea, Keemun, the red tea named after the county. The land suits it: hilly, wooded ground with mild, damp weather, plenty of rain and frequent cloud and mist. Keemun is made mostly from a small-leaved local tea plant, and the trade prizes its scent above everything else. That scent is so closely tied to the county that it has its own name, Qimen aroma. People describe it as floral and fruity, sometimes with a faint smokiness, over a smooth, sweet cup with little astringency. It is one of the classic Chinese teas of the export trade, and it has long been used in English-style breakfast blends.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qimen:on-a-label",
-    "pageId": "qimen",
-    "sectionKey": "on-a-label",
-    "label": "Keemun on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qímén hóngchá",
-        "gloss": "Keemun, Qimen red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Keemun and Qimen mean on a tea label, county versus style",
-    "text": "Keemun is a style as well as a place. Tea made by the Keemun method also comes from nearby counties in Anhui, such as Dongzhi, Shitai and Yi County, and from Fuliang in Jiangxi, so Keemun on a label does not by itself mean the leaf grew in Qimen County. The name also sells well, and tea sold as Keemun varies a lot in quality. Qimen, named as the place of origin, is the stronger claim. Black teas from Hubei sold as Hubei Keemun are not Keemun at all.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Keemun and Qimen mean on a tea label, county versus style",
-        "text": "Keemun is a style as well as a place. Tea made by the Keemun method also comes from nearby counties in Anhui, such as Dongzhi, Shitai and Yi County, and from Fuliang in Jiangxi, so Keemun on a label does not by itself mean the leaf grew in Qimen County. The name also sells well, and tea sold as Keemun varies a lot in quality. Qimen, named as the place of origin, is the stronger claim. Black teas from Hubei sold as Hubei Keemun are not Keemun at all.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qimen:where-it-is",
-    "pageId": "qimen",
-    "sectionKey": "where-it-is",
-    "label": "Where Qimen is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门",
-        "pinyin": "Qímén",
-        "gloss": "Qimen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Qimen County is, in Anhui near Huangshan and the Jiangxi border",
-    "text": "Qimen is a county in the south of Anhui Province, in the hills near the Huangshan mountains and close to the border with Jiangxi. It belongs to Huangshan City. Tea is grown in other parts of the same hill country, but the name Qimen on a tea record points to the county itself.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where Qimen County is, in Anhui near Huangshan and the Jiangxi border",
-        "text": "Qimen is a county in the south of Anhui Province, in the hills near the Huangshan mountains and close to the border with Jiangxi. It belongs to Huangshan City. Tea is grown in other parts of the same hill country, but the name Qimen on a tea record points to the county itself.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:definition",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "definition",
-    "label": "What Qing Xin Da Mao is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "青心大冇",
-        "pinyin": "qing xin da mao",
-        "gloss": "green heart, with a last character meaning hollow, read mou in Taiwanese"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar",
-    "text": "Qing Xin Da Mao, also written Dapang or Dapan in English, is an old small-leaf bush of Taiwan's northwest and the one most tied to Oriental Beauty. The last character of its name means hollow, or not solid, and is often mistyped. It is a landrace, a strain farmers already grew before any breeding station.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The cultivar",
-        "text": "Qing Xin Da Mao, also written Dapang or Dapan in English, is an old small-leaf bush of Taiwan's northwest and the one most tied to Oriental Beauty. The last character of its name means hollow, or not solid, and is often mistyped. It is a landrace, a strain farmers already grew before any breeding station.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Landrace and north-west planting quoted from the 2014 table",
-        "evidenceIds": [
-          "EVIDENCE-814197EB26A039FEFC8613C7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:leafhopper-why",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "leafhopper-why",
-    "label": "What the making adds to a bitten leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "小绿叶蝉",
-        "pinyin": "xiao lv ye chan",
-        "gloss": "the small green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "One study on this cultivar during making",
-    "text": "When the tea leafhopper feeds, the leaf defends itself, and the making of the tea carries that further. A 2007 study followed bitten Qing Xin Da Mao leaf through the making of Oriental Beauty. Scented compounds rose along the way, among them linalool oxides, benzyl alcohol and 2-phenylethanol. Many of the genes switched on by the first tossing resembled genes that plants use under stress, and the stress hormone abscisic acid rose too. The authors conclude that the traditional method works by drawing on the plant's own defences to build the aroma of ripe fruit and honey.",
-    "sourceIds": [
-      "cho-2007"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One study on this cultivar during making",
-        "text": "When the tea leafhopper feeds, the leaf defends itself, and the making of the tea carries that further. A 2007 study followed bitten Qing Xin Da Mao leaf through the making of Oriental Beauty. Scented compounds rose along the way, among them linalool oxides, benzyl alcohol and 2-phenylethanol. Many of the genes switched on by the first tossing resembled genes that plants use under stress, and the stress hormone abscisic acid rose too. The authors conclude that the traditional method works by drawing on the plant's own defences to build the aroma of ripe fruit and honey.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every finding is in the abstract, which was opened",
-        "evidenceIds": [
-          "EVIDENCE-6CB0E9C874C53481C92E00BD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:made-into",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "made-into",
-    "label": "Oriental Beauty and more",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "东方美人",
-        "pinyin": "dong fang mei ren",
-        "gloss": "Oriental Beauty"
-      },
-      {
-        "original": "白毫乌龙",
-        "pinyin": "bai hao wu long",
-        "gloss": "white tip oolong, the same tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "The tea most tied to it is Oriental Beauty, the deeply oxidised summer oolong made from shoots that leafhoppers have bitten. The bush is more versatile than that link suggests: Taiwan's researchers list it for green tea, baozhong, oolong and black tea. Other bushes are used for Oriental Beauty as well, so the name of the tea does not tell you the cultivar.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made from this cultivar",
-        "text": "The tea most tied to it is Oriental Beauty, the deeply oxidised summer oolong made from shoots that leafhoppers have bitten. The bush is more versatile than that link suggests: Taiwan's researchers list it for green tea, baozhong, oolong and black tea. Other bushes are used for Oriental Beauty as well, so the name of the tea does not tell you the cultivar.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Uses quoted from two research tables",
-        "evidenceIds": [
-          "EVIDENCE-A7E24FA80F445EC01042C33D",
-          "EVIDENCE-B2057151B156781ABAB8CD32"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:notice",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of Oriental Beauty from this bush",
-    "text": "Oriental Beauty made from Qing Xin Da Mao is noted for honey and ripe fruit in the aroma, a soft, sweet liquor, and a dry leaf of mixed white, brown and red with downy tips.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of Oriental Beauty from this bush",
-        "text": "Oriental Beauty made from Qing Xin Da Mao is noted for honey and ripe fruit in the aroma, a soft, sweet liquor, and a dry leaf of mixed white, brown and red with downy tips.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: General impressions agreed in three or more places in the note",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:origin-history",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "origin-history",
-    "label": "An old strain of the north",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "四大名种",
-        "pinyin": "si da ming zhong",
-        "gloss": "the four great cultivars"
-      }
-    ],
-    "rev": 1,
-    "scope": "History",
-    "text": "Like Taiwan's other old strains, Qing Xin Da Mao goes back to plants brought from Fujian or Guangdong, and no record names its parents. Under Japanese rule it was one of four bushes recommended to farmers, alongside Qing Xin, Da Ye Oolong and Ying Zhi Hong Xin. It is still planted in the hills of Taoyuan, Hsinchu and Miaoli.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "History",
-        "text": "Like Taiwan's other old strains, Qing Xin Da Mao goes back to plants brought from Fujian or Guangdong, and no record names its parents. Under Japanese rule it was one of four bushes recommended to farmers, alongside Qing Xin, Da Ye Oolong and Ying Zhi Hong Xin. It is still planted in the hills of Taoyuan, Hsinchu and Miaoli.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two opened sources agree on the four recommended bushes",
-        "evidenceIds": [
-          "EVIDENCE-41B40A9C02D5AC9BF1475EE8",
-          "EVIDENCE-C577487DEF2084B39769AD25",
-          "EVIDENCE-6FA06ADF073A5C7447559DFB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-da-mao:relatives",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "relatives",
-    "label": "Not a form of Qing Xin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic position and offspring",
-    "text": "The shared opening words suggest a sister of Qing Xin oolong, but DNA does not bear that out. A 2014 study of 55 Taiwan teas placed Qing Xin on one branch of the Chinese-variety family, and Qing Xin Da Mao on another, together with Da Ye Oolong, Ying Zhi Hong Xin and the Sanxia green tea bush. Qing Xin Da Mao has also been a mother in breeding: TTES 1 is a cross of it with Kyang, a large-leaf tea from India.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic position and offspring",
-        "text": "The shared opening words suggest a sister of Qing Xin oolong, but DNA does not bear that out. A 2014 study of 55 Taiwan teas placed Qing Xin on one branch of the Chinese-variety family, and Qing Xin Da Mao on another, together with Da Ye Oolong, Ying Zhi Hong Xin and the Sanxia green tea bush. Qing Xin Da Mao has also been a mother in breeding: TTES 1 is a cross of it with Kyang, a large-leaf tea from India.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Branches and the TTES 1 cross checked in the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-19BDD93B001BE72E1E6F0472",
-          "EVIDENCE-918C8207662C41D8879C778E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-gan-zhi:amino-why",
-    "pageId": "qing-xin-gan-zhi",
-    "sectionKey": "amino-why",
-    "label": "Full of the savoury acids",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-gan-zhi"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chemistry of green stage samples of this cultivar in one 2026 study",
-    "text": "A green tea tastes brothy and sweet largely through its free amino acids. In a 2026 study, makers at Taiwan's tea research station produced nine Taiwanese teas to the national standard and measured the leaf at each stage. When all nine were compared before any oxidation, the Sanxia Bi Luo Chun leaf, all of it from this bush, had the most free amino acids in total, though a small leaf black tea made from Qing Xin had more theanine. The authors read the total as likely a trait of the plant. Picking, leaf age and height differed between the teas too, so the bush is not the only possible cause.",
-    "sourceIds": [
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chemistry of green stage samples of this cultivar in one 2026 study",
-        "text": "A green tea tastes brothy and sweet largely through its free amino acids. In a 2026 study, makers at Taiwan's tea research station produced nine Taiwanese teas to the national standard and measured the leaf at each stage. When all nine were compared before any oxidation, the Sanxia Bi Luo Chun leaf, all of it from this bush, had the most free amino acids in total, though a small leaf black tea made from Qing Xin had more theanine. The authors read the total as likely a trait of the plant. Picking, leaf age and height differed between the teas too, so the bush is not the only possible cause.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hung 2026 results, methods and Table opened; theanine exception added",
-        "evidenceIds": [
-          "EVIDENCE-7D6577ACCE1E30FD87F441B4",
-          "EVIDENCE-4888FF689678A1CF877CEE19"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-gan-zhi:definition",
-    "pageId": "qing-xin-gan-zhi",
-    "sectionKey": "definition",
-    "label": "The green tea bush of Sanxia",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-gan-zhi"
-    },
-    "terms": [
-      {
-        "original": "青心柑仔",
-        "pinyin": "qing xin gan zai",
-        "gloss": "green heart mandarin"
-      }
-    ],
-    "rev": 1,
-    "scope": "The landrace Qing Xin Gan Zi",
-    "text": "Qing Xin Gan Zi, green heart mandarin, is a local Taiwan bush of the Chinese small leaf type, grown in New Taipei and above all in Sanxia. You will also see it as Gan Zai. Most of the island's well known bushes go to oolong, and this one is listed for green tea alone. Despite the shared opening words it is not a kind of Qing Xin: a 2014 study placed its DNA on another branch, with Qing Xin Da Mao and Da Ye Oolong.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The landrace Qing Xin Gan Zi",
-        "text": "Qing Xin Gan Zi, green heart mandarin, is a local Taiwan bush of the Chinese small leaf type, grown in New Taipei and above all in Sanxia. You will also see it as Gan Zai. Most of the island's well known bushes go to oolong, and this one is listed for green tea alone. Despite the shared opening words it is not a kind of Qing Xin: a 2014 study placed its DNA on another branch, with Qing Xin Da Mao and Da Ye Oolong.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1 and cluster text opened",
-        "evidenceIds": [
-          "EVIDENCE-E3437E560FD96AE3FE8556E6",
-          "EVIDENCE-7AE089086DDE6328FE6205DD",
-          "EVIDENCE-BC679D55083AAC4D41D66A85"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin-gan-zhi:sanxia-history",
-    "pageId": "qing-xin-gan-zhi",
-    "sectionKey": "sanxia-history",
-    "label": "How Sanxia turned it green",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-gan-zhi"
-    },
-    "terms": [
-      {
-        "original": "三峽",
-        "pinyin": "san xia",
-        "gloss": "Sanxia, a district of New Taipei"
-      },
-      {
-        "original": "王清松",
-        "pinyin": "wang qing song",
-        "gloss": "promotion head of the Sanxia farmers' association"
-      },
-      {
-        "original": "蜜香紅茶",
-        "pinyin": "mi xiang hong cha",
-        "gloss": "honey scented red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green and red tea from this plant in Sanxia",
-    "text": "By the 1980s the export trade that had fed Sanxia was gone, and its tea land had shrunk from more than 1,000 hectares to little over 100. Wang Qingsong, who ran promotion for the farmers' association, proposed a green Bi Luo Chun made with the skills of Baozhong, and the new tea brought the gardens back. Summer leaf bitten by the small green leafhopper found a use of its own: since 2008 it has gone into a honey scented red tea.",
-    "sourceIds": [
-      "wikipedia-zh-sanxia"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Green and red tea from this plant in Sanxia",
-        "text": "By the 1980s the export trade that had fed Sanxia was gone, and its tea land had shrunk from more than 1,000 hectares to little over 100. Wang Qingsong, who ran promotion for the farmers' association, proposed a green Bi Luo Chun made with the skills of Baozhong, and the new tea brought the gardens back. Summer leaf bitten by the small green leafhopper found a use of its own: since 2008 it has gone into a honey scented red tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chinese Wikipedia Sanxia tea section opened, figures checked",
-        "evidenceIds": [
-          "EVIDENCE-E015369AE7F6E658A24E13BA",
-          "EVIDENCE-B95858875091400C865F4F1A",
-          "EVIDENCE-3FF562F222A12414E74D24E0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:altitude-why",
-    "pageId": "qing-xin",
-    "sectionKey": "altitude-why",
-    "label": "Why the cold matters",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "多酚氧化酶",
-        "pinyin": "duo fen yang hua mei",
-        "gloss": "polyphenol oxidase"
-      }
-    ],
-    "rev": 1,
-    "scope": "Measured gene expression in fresh leaf",
-    "text": "Polyphenol oxidase is the enzyme that browns a bruised leaf, the engine of oxidation when tea is made. A 2022 study compared four Taiwan cultivars and found that Qing Xin switched on the gene for it most strongly, in young leaves and old. It also picked Qing Xin leaves from gardens at 700, 1000 and 1300 metres in Nantou: the higher the garden, the less the gene was expressed. Summer leaf showed more than winter leaf. The activity of the enzyme itself was the same across the four cultivars, so the gene is only one piece of why the same bush behaves differently high and low.",
-    "sourceIds": [
-      "chen-tea-ppo-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Measured gene expression in fresh leaf",
-        "text": "Polyphenol oxidase is the enzyme that browns a bruised leaf, the engine of oxidation when tea is made. A 2022 study compared four Taiwan cultivars and found that Qing Xin switched on the gene for it most strongly, in young leaves and old. It also picked Qing Xin leaves from gardens at 700, 1000 and 1300 metres in Nantou: the higher the garden, the less the gene was expressed. Summer leaf showed more than winter leaf. The activity of the enzyme itself was the same across the four cultivars, so the gene is only one piece of why the same bush behaves differently high and low.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes, season and equal enzyme activity all checked in the 2022 study",
-        "evidenceIds": [
-          "EVIDENCE-55AA3A714B8C0D15ACBE6338"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:definition",
-    "pageId": "qing-xin",
-    "sectionKey": "definition",
-    "label": "What Qing Xin is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "青心乌龙",
-        "pinyin": "qing xin wu long",
-        "gloss": "green heart oolong"
-      },
-      {
-        "original": "软枝乌龙",
-        "pinyin": "ruan zhi wu long",
-        "gloss": "soft stem oolong, another name"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar as grown in Taiwan",
-    "text": "Qing Xin, green heart, is the Qing Xin oolong bush, also written Chin Shin or Chin Hsin. It is a small-leaf plant of the Chinese variety, an old strain that came to Taiwan from the mainland and was not crossed on a research station. The tree is small and spreading, buds late, and has thick, dark, glossy leaves. In 2011 it covered an estimated 57% of Taiwan's tea land, far ahead of any other cultivar.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The cultivar as grown in Taiwan",
-        "text": "Qing Xin, green heart, is the Qing Xin oolong bush, also written Chin Shin or Chin Hsin. It is a small-leaf plant of the Chinese variety, an old strain that came to Taiwan from the mainland and was not crossed on a research station. The tree is small and spreading, buds late, and has thick, dark, glossy leaves. In 2011 it covered an estimated 57% of Taiwan's tea land, far ahead of any other cultivar.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Landrace origin and 57.3 percent opened in the 2014 study; habit from the encyclopedia entry",
-        "evidenceIds": [
-          "EVIDENCE-7FE1D8ECB6BFE7143AC55C22",
-          "EVIDENCE-457C1C8A2704167B696769F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:made-into",
-    "pageId": "qing-xin",
-    "sectionKey": "made-into",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gao shan cha",
-        "gloss": "high mountain tea"
-      },
-      {
-        "original": "文山包种",
-        "pinyin": "Wenshan baozhong",
-        "gloss": "lightly oxidised strip oolong of the north"
-      },
-      {
-        "original": "冻顶",
-        "pinyin": "Dong Ding",
-        "gloss": "the mountain in Lugu and its oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Qing Xin is the usual bush behind Taiwan's high mountain oolong. It is also made into Wenshan Baozhong and Dong Ding oolong, some Oriental Beauty, and a small-leaf black tea. People value it for a flowery aroma, often likened to orchid, and a cool sweetness that lingers after the sip.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made from this cultivar",
-        "text": "Qing Xin is the usual bush behind Taiwan's high mountain oolong. It is also made into Wenshan Baozhong and Dong Ding oolong, some Oriental Beauty, and a small-leaf black tea. People value it for a flowery aroma, often likened to orchid, and a cool sweetness that lingers after the sip.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Teas checked against the table of the 2026 study; aroma agreed in the note",
-        "evidenceIds": [
-          "EVIDENCE-54B9D39C8FFCCD1AC2D3A006",
-          "EVIDENCE-81D0A3885D08491CAA178F9B",
-          "EVIDENCE-2C5EAB13CE835543AA693E31"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:notice",
-    "pageId": "qing-xin",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of light oolong from this bush",
-    "text": "Light oolong from Qing Xin is noted for orchid and other white flowers, a clear pale liquor, and a cool sweetness that comes back on the breath. More oxidation or roast brings rounder fruit and toast.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of light oolong from this bush",
-        "text": "Light oolong from Qing Xin is noted for orchid and other white flowers, a clear pale liquor, and a cool sweetness that comes back on the breath. More oxidation or roast brings rounder fruit and toast.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: General impressions agreed in three or more places in the note",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:origin-history",
-    "pageId": "qing-xin",
-    "sectionKey": "origin-history",
-    "label": "How it reached Taiwan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "林凤池",
-        "pinyin": "Lin Fengchi",
-        "gloss": "the man of the Dong Ding story"
-      },
-      {
-        "original": "矮脚乌龙",
-        "pinyin": "ai jiao wu long",
-        "gloss": "short-foot oolong, the Fujian bush it is linked to"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival and early spread",
-    "text": "A legend told in Lugu has Lin Fengchi bringing plants from Fujian in 1855 and setting them on Dong Ding mountain. Where in Fujian the bush came from is unsettled: Anxi, the Wuyi mountains and Jian'ou are all put forward. What is on firmer ground is that under Japanese rule Qing Xin was one of four old strains recommended to Taiwan's tea farmers, and that it later served as a parent for new cultivars.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Arrival and early spread",
-        "text": "A legend told in Lugu has Lin Fengchi bringing plants from Fujian in 1855 and setting them on Dong Ding mountain. Where in Fujian the bush came from is unsettled: Anxi, the Wuyi mountains and Jian'ou are all put forward. What is on firmer ground is that under Japanese rule Qing Xin was one of four old strains recommended to Taiwan's tea farmers, and that it later served as a parent for new cultivars.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1855 story marked as legend; four recommended strains quoted from the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-41B40A9C02D5AC9BF1475EE8",
-          "EVIDENCE-C577487DEF2084B39769AD25",
-          "EVIDENCE-A4ED251FC20614EEBACB0A55"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:plant",
-    "pageId": "qing-xin",
-    "sectionKey": "plant",
-    "label": "A delicate bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Growth habit and where growers plant it",
-    "text": "Growers put up with a good deal for Qing Xin. It is a sensitive plant that sickens easily, above all low down, and its leaves are long and narrow, with side veins that leave the midrib at a slant. It does well in cold air, which is why it fills the high mountain gardens. It is not tied to them: one organic grower in Nantou has it thriving on a hill of 400 metres.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "global-tea-hut-2018-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Growth habit and where growers plant it",
-        "text": "Growers put up with a good deal for Qing Xin. It is a sensitive plant that sickens easily, above all low down, and its leaves are long and narrow, with side veins that leave the midrib at a slant. It does well in cold air, which is why it fills the high mountain gardens. It is not tied to them: one organic grower in Nantou has it thriving on a hill of 400 metres.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Weakness at low altitude and the 400 metre garden both read in the articles",
-        "evidenceIds": [
-          "EVIDENCE-27CD46CD567ECB0785F4E816",
-          "EVIDENCE-D195CC29243A2818A0877032"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:relatives",
-    "pageId": "qing-xin",
-    "sectionKey": "relatives",
-    "label": "Names that look alike",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "青心大冇",
-        "pinyin": "qing xin da mao",
-        "gloss": "the Oriental Beauty bush"
-      },
-      {
-        "original": "青心柑仔",
-        "pinyin": "qing xin gan zi",
-        "gloss": "the Sanxia green tea bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lookalike names and relatives",
-    "text": "Three Taiwan bushes begin with the words Qing Xin and are different plants: this one, Qing Xin Da Mao of Oriental Beauty, and Qing Xin Gan Zi of Sanxia green tea. A closer relative goes by another name. In DNA tests Si Ji Chun sits much nearer to Qing Xin than Taiwan's teas usually sit to each other. Qing Xin is also the father of TTES 19 and TTES 20, two oolong cultivars released in 2004.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lookalike names and relatives",
-        "text": "Three Taiwan bushes begin with the words Qing Xin and are different plants: this one, Qing Xin Da Mao of Oriental Beauty, and Qing Xin Gan Zi of Sanxia green tea. A closer relative goes by another name. In DNA tests Si Ji Chun sits much nearer to Qing Xin than Taiwan's teas usually sit to each other. Qing Xin is also the father of TTES 19 and TTES 20, two oolong cultivars released in 2004.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: DNA distance and both offspring opened in the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-B3D29134F0B6EC28C6D63BEF",
-          "EVIDENCE-3514942F9E8A81B8EBEBECE3"
         ]
       }
     ],

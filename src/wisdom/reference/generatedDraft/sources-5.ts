@@ -5,6 +5,96 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "trichome-white-2024",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "LC-MS and GC-MS based metabolomics analysis revealed the impact of tea trichomes on the chemical and flavor characteristics of white tea",
+    "author": "Liu X and others",
+    "publishedDate": "2024",
+    "url": "https://europepmc.org/article/MED/39059930"
+  },
+  {
+    "sourceId": "trichome-white-tea-2025",
+    "publisher": "Food Chemistry: X (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Volatile metabolomics highlights tea trichome's positive contribution to aroma and quality of white tea",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12397868/"
+  },
+  {
+    "sourceId": "triploid-leaf-2023",
+    "publisher": "PLOS ONE (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Study of Camellia sinensis diploid and triploid leaf development mechanism based on transcriptome and leaf characteristics",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937487/"
+  },
+  {
+    "sourceId": "two-ap-foods-review-2017",
+    "publisher": "Food Chemistry",
+    "publisherRoleLabel": "Peer-reviewed review",
+    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
+    "author": "",
+    "publishedDate": "2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
+  },
+  {
+    "sourceId": "two-ap-foods-review-2017-2026",
+    "publisher": "Food chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
+    "author": "Wei X, Handoko DD, Pather L, Methven L, Elmore JS",
+    "publishedDate": "2017",
+    "url": "https://europepmc.org/article/MED/28490108"
+  },
+  {
+    "sourceId": "unban-miang-2026",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Valorization and Functional Enhancement of Mature Assam Tea Leaves Through Indigenous Filamentous Fungi-Based Fermentation",
+    "author": "Unban K et al.",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13163280/"
+  },
+  {
+    "sourceId": "unpruned-tea-trees-yunnan-2022",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Unpruning improvement the quality of tea through increasing the levels of amino acids and reducing contents of flavonoids and caffeine",
+    "author": "",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558131/"
+  },
+  {
+    "sourceId": "vietnam-wild-ancient-teas-molecules-2023",
+    "publisher": "Molecules (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Characteristics and Relationships between Total Polyphenol and Flavonoid Contents, Antioxidant Capacities, and the Content of Caffeine, Gallic Acid, and Major Catechins in Wild/Ancient and Cultivated Teas in Vietnam (Nhu-Trang, Nguyen, Cong-Hau, Anh-Dao et al.)",
+    "author": "",
+    "publishedDate": "2023-04-14",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10142074/"
+  },
+  {
+    "sourceId": "wambulwa-africa-2017",
+    "publisher": "Scientific Reports",
+    "publisherRoleLabel": "Original research",
+    "title": "Multiple origins and a narrow genepool characterise the African tea germplasm",
+    "author": "Wambulwa and others",
+    "publishedDate": "2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5481375/"
+  },
+  {
+    "sourceId": "wang-2020-longjing43-genome",
+    "publisher": "Nature Communications",
+    "publisherRoleLabel": "Original research",
+    "title": "Population sequencing enhances understanding of tea plant evolution",
+    "author": "Xinchao Wang et al.",
+    "publishedDate": "2020",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477583/"
+  },
+  {
     "sourceId": "wang-2021-huangdan-genome",
     "publisher": "Horticulture Research",
     "publisherRoleLabel": "Original research",
@@ -455,6 +545,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
   },
   {
+    "sourceId": "wikipedia-cho-ui",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Cho-ui",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Cho-ui"
+  },
+  {
+    "sourceId": "wikipedia-chong-yagyong",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Chŏng Yagyong",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Ch%C5%8Fng_Yagyong"
+  },
+  {
     "sourceId": "wikipedia-compressed-tea-2026",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -698,6 +806,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Genmaicha"
   },
   {
+    "sourceId": "wikipedia-gunpowder-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Gunpowder tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Gunpowder_tea"
+  },
+  {
     "sourceId": "wikipedia-gyokuro",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -786,122 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Ionone"
-  },
-  {
-    "sourceId": "wikipedia-james-taylor-ceylon",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "James Taylor (Ceylon)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/James_Taylor_(Ceylon)"
-  },
-  {
-    "sourceId": "wikipedia-jin-xuan-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jin Xuan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jin_Xuan_tea"
-  },
-  {
-    "sourceId": "wikipedia-kukicha",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kukicha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Kukicha"
-  },
-  {
-    "sourceId": "wikipedia-la-cumbre",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "La Cumbre, Valle del Cauca",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/La_Cumbre,_Valle_del_Cauca"
-  },
-  {
-    "sourceId": "wikipedia-lam-dong",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Lâm Đồng province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/L%C3%A2m_%C4%90%E1%BB%93ng_province"
-  },
-  {
-    "sourceId": "wikipedia-lao-cai-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Lao Cai province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/L%C3%A0o_Cai_province"
-  },
-  {
-    "sourceId": "wikipedia-longjing-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Longjing tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Longjing_tea"
-  },
-  {
-    "sourceId": "wikipedia-luan-guapian-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Lu'an Guapian",
-    "author": "",
-    "publishedDate": "2026-12",
-    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%AE%89%E7%93%9C%E7%89%87"
-  },
-  {
-    "sourceId": "wikipedia-matcha-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Matcha",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026-12",
-    "url": "https://en.wikipedia.org/wiki/Matcha"
-  },
-  {
-    "sourceId": "wikipedia-mengding-ganlu-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mengding Ganlu tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Mengding_Ganlu_tea"
-  },
-  {
-    "sourceId": "wikipedia-mengding-shan-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mengding Mountain",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-cn/%E8%92%99%E9%A1%B6%E5%B1%B1"
-  },
-  {
-    "sourceId": "wikipedia-moc-chau",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mộc Châu district",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/M%E1%BB%99c_Ch%C3%A2u_district"
-  },
-  {
-    "sourceId": "wikipedia-nilgiri-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Nilgiri tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Nilgiri_tea"
   }
 ];

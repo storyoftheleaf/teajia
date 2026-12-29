@@ -3,6 +3,244 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jinuo-mountain:history-history",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "history-history",
+    "label": "A fort, then rubber",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "思茅",
+        "pinyin": "Sīmáo",
+        "gloss": "Simao"
+      }
+    ],
+    "rev": 1,
+    "scope": "Political and farming history",
+    "text": "In 1729 the Qing court put an official on Youle with a brick wall and 500 soldiers. Rebellion and malaria drove the office back to Simao within about seven years. In the Republic, a quarrel with merchants over tea brought in troops, and the people fled. Rubber came with the state farms of the 1960s and took over many slopes. Then in 1979 the Jino were recognised as one of China's peoples and the mountain took their name, which left buyers unsure where Youle had gone.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p41",
+      "jino-people-zhwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinuo-mountain:known-for",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "known-for",
+    "label": "What Youle is known for",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "General reputation, not any lot",
+    "text": "Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. Manzhuan is called the strongest of the six as well, so the title is shared.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p35",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinuo-mountain:land",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "land",
+    "label": "Above the rubber",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙帕",
+        "pinyin": "Lóngpà",
+        "gloss": "Longpa village, Yanuo"
+      },
+      {
+        "original": "亚诺",
+        "pinyin": "Yànuò",
+        "gloss": "Yanuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where the old trees are",
+    "text": "The lower slopes are a patchwork of rubber and terraced tea, with some of the tea planted under the rubber. Old tea trees begin at about 1,200 metres. Most stand around Longpa, which the Jino call Yanuo, and Balai. Xiaopuxi is the highest of the tea grounds at 1,320 metres, and the Lude ground beyond it is protected old forest, where tea and tall trees grow together.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinuo-mountain:orchids-why",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "orchids-why",
+    "label": "Why orchids grow on old tea trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "附生植物",
+        "pinyin": "fùshēng zhíwù",
+        "gloss": "epiphytes"
+      },
+      {
+        "original": "兰科",
+        "pinyin": "lánkē",
+        "gloss": "the orchid family"
+      }
+    ],
+    "rev": 1,
+    "scope": "A survey of three old tea gardens, Jinuo among them",
+    "text": "Look up in an old garden on Jinuo and the tea trees are not alone. A survey published in 2024 searched three old tea gardens, on Jinuo Mountain, Jingmai Mountain and at Lao Banzhang, and counted 88 kinds of orchid across them. All but three were epiphytes, plants that perch on bark and take nothing from the tree. The gardens were more than a roof for them. Bees, flies and ants there pollinated the flowers, and seedlings of 26 kinds were found coming up. The authors put this down to gardens that kept their shade trees for hundreds of years, and argue that such places are worth protecting for the orchids alone. A clipped terrace in full sun gives an orchid little to hold on to.",
+    "sourceIds": [
+      "wu-tea-garden-orchids-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinuo-mountain:people",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "people",
+    "label": "The Jino and their tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "基诺族",
+        "pinyin": "Jīnuò zú",
+        "gloss": "the Jino people"
+      },
+      {
+        "original": "凉拌茶",
+        "pinyin": "liángbàn chá",
+        "gloss": "fresh tea leaf salad"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Jino people and tea",
+    "text": "The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p39",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinuo-mountain:where-it-is",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Youle, now Jinuo",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "基诺山",
+        "pinyin": "Jīnuò shān",
+        "gloss": "Jinuo Mountain"
+      },
+      {
+        "original": "攸乐山",
+        "pinyin": "Yōulè shān",
+        "gloss": "Youle Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mountain and its two names",
+    "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:guapian-ground",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "guapian-ground",
+    "label": "Core ground of Guapian",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六安瓜片",
+        "pinyin": "Lu'an Guapian",
+        "gloss": "Lu'an melon seed slices"
+      }
+    ],
+    "rev": 1,
+    "scope": "Place of Jinzhai in Guapian production.",
+    "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
+    "sourceIds": [
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:local-bushes-why",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "local-bushes-why",
+    "label": "Why the local bushes matter",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
+    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
+    "sourceIds": [
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jinzhai-county-lu-an:where-it-is",
     "pageId": "jinzhai-county-lu-an",
     "sectionKey": "where-it-is",
@@ -728,219 +966,6 @@ export const PART: readonly PublicClaim[] = [
       "netease-keemun-origins",
       "wiki-qihong-zh",
       "xinhua-keemun-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:leaf",
-    "pageId": "keemun",
-    "sectionKey": "leaf",
-    "label": "Many mountains and little sun",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
-    "sourceIds": [
-      "xinhua-keemun-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:making",
-    "pageId": "keemun",
-    "sectionKey": "making",
-    "label": "Why it is called gongfu",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "精制",
-        "pinyin": "jingzhi",
-        "gloss": "refining, the sorting and finishing"
-      },
-      {
-        "original": "毛茶",
-        "pinyin": "maocha",
-        "gloss": "rough tea before finishing"
-      }
-    ],
-    "rev": 1,
-    "scope": "Classic gongfu Keemun",
-    "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:shapes",
-    "pageId": "keemun",
-    "sectionKey": "shapes",
-    "label": "Congou, Hao Ya and the newer shapes",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毫芽",
-        "pinyin": "hao ya",
-        "gloss": "fine downy bud"
-      },
-      {
-        "original": "香螺",
-        "pinyin": "xiang luo",
-        "gloss": "fragrant snail"
-      },
-      {
-        "original": "金针",
-        "pinyin": "jin zhen",
-        "gloss": "golden needle"
-      }
-    ],
-    "rev": 1,
-    "scope": "Grades and styles sold as Keemun",
-    "text": "The classic strip is graded by number and name, with Hao Ya, fine bud Keemun, near the top and often split into A and B for export. Over the last three decades makers added three styles that do without the long finishing: Mao Feng, a slightly curled whole shoot, Xiang Luo, rolled into snails, and Jin Zhen, shaped into golden needles. All are Keemun by place and leaf, but they do not taste or look like the old export tea.",
-    "sourceIds": [
-      "xu-keemun-processing-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:shapes-why",
-    "pageId": "keemun",
-    "sectionKey": "shapes-why",
-    "label": "Same leaf, different scent",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Four Keemun styles from one study",
-    "text": "A 2023 study compared the four shapes, made from a bud and one leaf of the Zhuye Zhong bush with the same withering, rolling and oxidation, so that the difference lay mainly in shaping and finishing. The classic Congou gave the most volatile compounds in the cup, then the snail, the needle and Mao Feng. Geraniol, the rose note, hardly moved the overall picture, while beta ionone, a violet scent that comes from the leaf's orange pigments, changed sharply. It was strongest in the Congou, and the authors suspect that the long hot shaping of the snail and the needle drives some of it off.",
-    "sourceIds": [
-      "xu-keemun-processing-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kirari-31:definition",
-    "pageId": "kirari-31",
-    "sectionKey": "definition",
-    "label": "What Kirari 31 is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kirari-31"
-    },
-    "terms": [
-      {
-        "original": "きらり31",
-        "pinyin": "Kirari 31",
-        "gloss": "cultivar name; kirari suggests a glint"
-      },
-      {
-        "original": "さきみどり",
-        "pinyin": "Sakimidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Breeding, season, use and weakness",
-    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kirari-31:family",
-    "pageId": "kirari-31",
-    "sectionKey": "family",
-    "label": "Three generations of southern breeding",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kirari-31"
-    },
-    "terms": [
-      {
-        "original": "さえみどり",
-        "pinyin": "Saemidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      },
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pedigree of both parents",
-    "text": "Behind it stands a line of southern breeding. Saemidori, one parent, is a cross of Yabukita and Asatsuyu, registered in 1991, early to bud, rich in amino acids, and now third by planted area in Japan. Sakimidori, the other parent, came from two numbered breeding lines. So on one side Kirari 31 is a grandchild of Yabukita, the plant Japan measures its tea by, and of Asatsuyu, the plant called the natural gyokuro.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
     ],
     "reviewState": "approved"
   }

@@ -77,6 +77,15 @@
     "nativeName": "冻顶"
   },
   {
+    "id": "enshi-yulu",
+    "parent": "green",
+    "word": "Enshi Yulu",
+    "names": [
+      "Enshi Yulu"
+    ],
+    "nativeName": "恩施玉露"
+  },
+  {
     "id": "fujian-white",
     "parent": "white",
     "word": "Fujian white",
@@ -113,6 +122,16 @@
       "Ginseng oolong"
     ],
     "nativeName": "人参乌龙"
+  },
+  {
+    "id": "gunpowder",
+    "parent": "green",
+    "word": "Gunpowder",
+    "names": [
+      "Gunpowder",
+      "gunpowder"
+    ],
+    "nativeName": "珠茶"
   },
   {
     "id": "gyokuro",
@@ -182,6 +201,15 @@
     "nativeName": "祁门红茶"
   },
   {
+    "id": "korean-green-tea",
+    "parent": "green",
+    "word": "Korean green tea",
+    "names": [
+      "Korean green tea"
+    ],
+    "nativeName": "녹차"
+  },
+  {
     "id": "lapsang",
     "parent": "red",
     "word": "Lapsang",
@@ -230,6 +258,15 @@
       "Melon Seed"
     ],
     "nativeName": "六安瓜片"
+  },
+  {
+    "id": "lushan-yunwu",
+    "parent": "green",
+    "word": "Lushan cloud tea",
+    "names": [
+      "Lushan cloud tea"
+    ],
+    "nativeName": "庐山云雾"
   },
   {
     "id": "matcha",
@@ -426,6 +463,15 @@
       "Zhuangyuan Hong"
     ],
     "nativeName": "武夷岩茶"
+  },
+  {
+    "id": "yingde-red",
+    "parent": "red",
+    "word": "Yingde red",
+    "names": [
+      "Yingde red"
+    ],
+    "nativeName": "英德红茶"
   },
   {
     "id": "yunnan-white",

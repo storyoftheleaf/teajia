@@ -529,6 +529,44 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "gunpowder",
+    "slug": "gunpowder",
+    "kind": "tea_type",
+    "label": "Gunpowder",
+    "visibility": "public",
+    "nativeName": "珠茶",
+    "parentId": "green",
+    "madeIn": [
+      "zhejiang"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-gunpowder-tea",
+      "wikipedia-maghrebi-mint-tea"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What gunpowder tea is",
+        "sourceIds": [
+          "wikipedia-gunpowder-tea"
+        ]
+      },
+      {
+        "key": "dyed-green",
+        "label": "The men with blue hands",
+        "sourceIds": []
+      },
+      {
+        "key": "morocco",
+        "label": "How it came to Morocco",
+        "sourceIds": [
+          "wikipedia-maghrebi-mint-tea"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gushu",
     "slug": "gushu",
     "kind": "leaf_grade",

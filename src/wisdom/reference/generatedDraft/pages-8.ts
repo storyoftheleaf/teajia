@@ -61,6 +61,48 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "korean-green-tea",
+    "slug": "korean-green-tea",
+    "kind": "tea_type",
+    "label": "Korean green tea",
+    "visibility": "public",
+    "nativeName": "녹차",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27",
+      "wikipedia-cho-ui",
+      "wikipedia-chong-yagyong",
+      "wikipedia-korean-tea",
+      "wikipedia-korean-tea-ceremony"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Korean green tea is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p27"
+        ]
+      },
+      {
+        "key": "forgotten",
+        "label": "A tea a king did not know",
+        "sourceIds": [
+          "wikipedia-korean-tea",
+          "wikipedia-korean-tea-ceremony"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The man who begged for tea in a poem",
+        "sourceIds": [
+          "wikipedia-cho-ui",
+          "wikipedia-chong-yagyong"
+        ]
+      }
+    ]
+  },
+  {
     "id": "koshun",
     "slug": "koshun",
     "kind": "cultivar",
@@ -900,66 +942,6 @@ export const PART: readonly DraftReferencePage[] = [
           "longjing-altitude-2024",
           "longjing-peptides-2025"
         ]
-      }
-    ]
-  },
-  {
-    "id": "longjing",
-    "slug": "longjing",
-    "kind": "tea_type",
-    "label": "Longjing (Dragon Well)",
-    "visibility": "public",
-    "nativeName": "龙井",
-    "parentId": "green",
-    "madeIn": [
-      "west-lake-hangzhou"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2019-07-p49",
-      "longjing-flat-aroma-2024",
-      "wiki-longjing-zh",
-      "wiki-xihu-longjing-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Longjing is",
-        "sourceIds": [
-          "wiki-longjing-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "One pan, no rolling",
-        "sourceIds": [
-          "wiki-xihu-longjing-zh"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Temple tea to tribute",
-        "sourceIds": [
-          "global-tea-hut-2019-07-p49",
-          "wiki-longjing-zh"
-        ]
-      },
-      {
-        "key": "bushes",
-        "label": "Old seed bushes and Number 43",
-        "sourceIds": []
-      },
-      {
-        "key": "chestnut-why",
-        "label": "Where the chestnut smell comes from",
-        "sourceIds": [
-          "longjing-flat-aroma-2024"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

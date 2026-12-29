@@ -5,6 +5,189 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "white",
+    "slug": "white",
+    "kind": "tea_family",
+    "label": "White tea (bai cha)",
+    "visibility": "public",
+    "nativeName": "白茶",
+    "sourceIds": [
+      "wikipedia-fuding-dabai-2026",
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What white tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How white tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "grades",
+        "label": "The kinds of white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "fuding-and-zhenghe",
+        "label": "Fuding and Zhenghe",
+        "sourceIds": [
+          "wikipedia-fuding-dabai-2026",
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "pressing",
+        "label": "Pressed white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How white tea began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged white tea",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "white-needle-golden-lotus",
+    "slug": "white-needle-golden-lotus",
+    "kind": "leaf_grade",
+    "label": "White Needle Golden Lotus",
+    "visibility": "public",
+    "nativeName": "白针金莲",
+    "classOf": "shou",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2018-12-p19",
+      "li-pile-aroma-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the name means",
+        "sourceIds": []
+      },
+      {
+        "key": "two-names",
+        "label": "Two orders of the same words",
+        "sourceIds": []
+      },
+      {
+        "key": "lotus",
+        "label": "An older lotus",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "What a wet pile does to scent",
+        "sourceIds": [
+          "li-pile-aroma-2024"
+        ]
+      },
+      {
+        "key": "raw-question",
+        "label": "Why some old ripe tea is called raw",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "wild",
+    "slug": "wild",
+    "kind": "leaf_grade",
+    "label": "Wild",
+    "visibility": "public",
+    "nativeName": "野生",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What wild means on a tea",
+        "sourceIds": []
+      },
+      {
+        "key": "ye-fang",
+        "label": "Ye fang on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "wu-yi",
+    "slug": "wu-yi",
+    "kind": "cultivar",
+    "label": "Wu Yi",
+    "visibility": "public",
+    "nativeName": "武夷",
+    "growsIn": "pinglin-district-new-taipei",
+    "leaf": "oolong",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p7",
+      "hu-tea-germplasm-2014",
+      "lee-its2-2017",
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A Fujian name in Taiwan",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "gardens",
+        "label": "Where it turns up",
+        "sourceIds": [
+          "global-tea-hut-2014-08-p7",
+          "wikipedia-zh-taiwan-tea"
+        ]
+      },
+      {
+        "key": "relatives-why",
+        "label": "What the DNA says",
+        "sourceIds": [
+          "hu-tea-germplasm-2014",
+          "lee-its2-2017"
+        ]
+      }
+    ]
+  },
+  {
     "id": "wudong-mountain-chaozhou",
     "slug": "wudong-mountain-chaozhou",
     "kind": "tea_area",
@@ -792,142 +975,6 @@ export const PART: readonly DraftReferencePage[] = [
           "jingmai-ancient-teagardens-jee-2023",
           "jingmai-bulang-dai-jee-2023"
         ]
-      }
-    ]
-  },
-  {
-    "id": "y562",
-    "slug": "y562",
-    "kind": "named_tea",
-    "label": "Y562",
-    "visibility": "public",
-    "nativeName": "中茶吉幸Y562",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [
-      "china-tea-catalogue-y562",
-      "puer-magazine-export-cartons",
-      "puer-magazine-jixing-design"
-    ],
-    "sections": [
-      {
-        "key": "little-black-box",
-        "label": "Yunnan’s little black box",
-        "sourceIds": [
-          "china-tea-catalogue-y562",
-          "puer-magazine-jixing-design"
-        ]
-      },
-      {
-        "key": "export-trade",
-        "label": "The box was part of the tea’s story",
-        "sourceIds": [
-          "puer-magazine-export-cartons"
-        ]
-      },
-      {
-        "key": "designers",
-        "label": "A tiger and a hand-painted carton",
-        "sourceIds": [
-          "puer-magazine-export-cartons",
-          "puer-magazine-jixing-design"
-        ]
-      },
-      {
-        "key": "original-blend",
-        "label": "The tea behind the code",
-        "sourceIds": [
-          "puer-magazine-jixing-design"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ya-an",
-    "slug": "ya-an",
-    "kind": "major_region",
-    "label": "Ya'an",
-    "visibility": "public",
-    "nativeName": "雅安",
-    "leaf": "dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Ya'an is",
-        "sourceIds": []
-      },
-      {
-        "key": "climate",
-        "label": "Why tea grows well in Ya'an",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "The two teas Ya'an is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "mengding-shan",
-        "label": "Mengding Shan",
-        "sourceIds": []
-      },
-      {
-        "key": "tibet-trade",
-        "label": "Ya'an and the road to Tibet",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ya-bao",
-    "slug": "ya-bao",
-    "kind": "leaf_grade",
-    "label": "Ya Bao",
-    "visibility": "public",
-    "nativeName": "芽苞",
-    "classOf": "own",
-    "leaf": "sheng",
-    "sourceIds": [
-      "camellia-purine-alkaloids-foods-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Ya Bao is",
-        "sourceIds": []
-      },
-      {
-        "key": "how-made-and-sold",
-        "label": "Where it comes from and how it is made",
-        "sourceIds": []
-      },
-      {
-        "key": "which-plant",
-        "label": "Which plant it comes from",
-        "sourceIds": []
-      },
-      {
-        "key": "caffeine",
-        "label": "Caffeine",
-        "sourceIds": []
-      },
-      {
-        "key": "caffeine-why",
-        "label": "Caffeine in the bud and in the leaf",
-        "sourceIds": [
-          "camellia-purine-alkaloids-foods-2022"
-        ]
-      },
-      {
-        "key": "what-it-tells",
-        "label": "What the name does and does not tell you",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

@@ -5,6 +5,159 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "xu-keemun-processing-2023",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Manufacturing process differences give Keemun black teas their distinctive aromas",
+    "author": "Xu Yongquan et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10534231/"
+  },
+  {
+    "sourceId": "xu-rougui-2022",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Non-Targeted Metabolomics Analysis Revealed the Characteristic Non-Volatile and Volatile Metabolites in the Rougui Wuyi Rock Tea from Different Culturing Regions",
+    "author": "Kai Xu, Caiyun Tian et al.",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222269/"
+  },
+  {
+    "sourceId": "yabukita-snp-2019",
+    "publisher": "PLOS ONE",
+    "publisherRoleLabel": "Original research",
+    "title": "Analyses of single nucleotide polymorphisms identified by ddRAD-seq reveal genetic structure of tea germplasm and Japanese landraces for tea breeding",
+    "author": "",
+    "publishedDate": "2019",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6687169/"
+  },
+  {
+    "sourceId": "yan-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Dynamic changes of flavor during the processing of Jingyang Fu brick tea",
+    "author": "Yan F",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13863721/"
+  },
+  {
+    "sourceId": "yan-laomane-consecration-2023",
+    "publisher": "Journal of International Buddhist Studies",
+    "publisherRoleLabel": "Original research",
+    "title": "Tea Tree Consecration Ceremony of Bulang Tradition under the Theravada Buddhism in Laoman'e Village: An Empirical Study",
+    "author": "Wenen Yan",
+    "publishedDate": "2023-08",
+    "url": "https://doaj.org/article/aca6ee16c8334d8e9e37a5e14af2127d"
+  },
+  {
+    "sourceId": "yao-2022",
+    "publisher": "Processes (MDPI)",
+    "publisherRoleLabel": "Original research",
+    "title": "Effect of Aging Time on the Composition of the Volatile Components of An-tea",
+    "author": "Yao Ting, Wang Siqiang, She Xinsong, Zhou Di, Gan Zhuoting",
+    "publishedDate": "2022-02",
+    "url": "https://www.mdpi.com/2227-9717/10/3/437"
+  },
+  {
+    "sourceId": "yao-liupao-2025",
+    "publisher": "Guihaia",
+    "publisherRoleLabel": "Original research",
+    "title": "Chloroplast genome capture history and genetic diversity of Camellia sinensis var. sinensis 'Liupao'",
+    "author": "Yao Shuting et al.",
+    "publishedDate": "2025-03",
+    "url": "https://doaj.org/article/d6c83c7401744f32bbe30d0a9b583fd4"
+  },
+  {
+    "sourceId": "yashixiang-winter-2024",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Transcriptomic Insights into the Enhanced Aroma of Guangdong Oolong Dry Tea (Yashixiang Dancong) in Winter",
+    "author": "",
+    "publishedDate": "2024-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10778534/"
+  },
+  {
+    "sourceId": "ye-2025",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "Sensomics evaluation of sun drying for reducing the bitterness and astringency of crude Ancha tea",
+    "author": "Ye Zhibin, Huang Wenjing, Chen Zhenbin, Ning Jingming and others",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12334726/"
+  },
+  {
+    "sourceId": "ye-rock-zones-2024",
+    "publisher": "MDPI Agriculture",
+    "publisherRoleLabel": "Original research",
+    "title": "The Effects of Rock Zones and Tea Tree Varieties on the Growth and Quality of Wuyi Rock Tea",
+    "author": "Ye Jianghua et al.",
+    "publishedDate": "2024-04",
+    "url": "https://www.mdpi.com/2077-0472/14/4/573"
+  },
+  {
+    "sourceId": "yee-on-tea-company-history",
+    "publisher": "Yee On Tea Company",
+    "publisherRoleLabel": "Merchant, its own history",
+    "title": "Yee On’s cellar history",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://yeeonteaco.com/pages/about-us"
+  },
+  {
+    "sourceId": "yiwu-tribute-tea-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (Tribute tea)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "yu-2026",
+    "publisher": "LWT",
+    "publisherRoleLabel": "Original research",
+    "title": "Exogenous inoculation of Klebsiella and Saccharomyces enhances core community stability and tea quality in short-term piling fermentation of Tianjian dark tea",
+    "author": "Yu et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/AGR/IND609455143"
+  },
+  {
+    "sourceId": "yue-2023-wuyi-aroma",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Aroma characteristics of Wuyi rock tea prepared from 16 different tea plant varieties",
+    "author": "Chuan Yue et al.",
+    "publishedDate": "2023-03",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945420/"
+  },
+  {
+    "sourceId": "zh-wikipedia-luxi-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Luxi Township, Qimen County",
+    "author": "",
+    "publishedDate": "2026-01",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8A%A6%E6%BA%AA%E4%B9%A1_(%E7%A5%81%E9%97%A8%E5%8E%BF)"
+  },
+  {
+    "sourceId": "zh-wikipedia-yangloudong-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Yangloudong",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://zh.wikipedia.org/wiki/%E7%BE%8A%E6%A5%BC%E6%B4%9E"
+  },
+  {
+    "sourceId": "zhai-twelve-yellow-teas-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Metabolomics and electronic sensor technology across 12 representative yellow teas",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10805769/"
+  },
+  {
     "sourceId": "zhang-puerh-raw-material-2022",
     "publisher": "Foods (MDPI)",
     "publisherRoleLabel": "Original research",
