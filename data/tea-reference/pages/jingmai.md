@@ -10,6 +10,7 @@ visibility: public
 source_ids:
   - jingmai-ancient-teagardens-jee-2023
   - meng-forest-tea-arthropods-2021
+  - red-star-jingmai-2021
   - wang-jingmai-epiphytes-2017
   - wu-tea-garden-orchids-2024
   - zhwiki-jingmai-landscape-2026
@@ -23,9 +24,23 @@ Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu�
 
 The tea grows under the shade of the forest, with little pruning, and the trees are tall. The trade values Jingmai for this forest setting and for its old trees. It is sold as Pu’er, both raw and ripe, under the mountain’s name.
 
+## Big, dark and rough to look at {#leaf}
+
+The old leaf is big, dark and rough to look at. In the early 2000s buyers preferred the neater leaf of the terraces. [cite:red-star-jingmai-2021]
+
+## The inheritance {#story}
+
+The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.
+
+At Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up. [cite:red-star-jingmai-2021]
+
+## The elder who said stop {#nearly-lost}
+
+The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop. [cite:red-star-jingmai-2021]
+
 ## Who grew it and since when {#history}
 
-The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years. An oral story names an ancestor of the Bulang as the first to tend the wild tea, but it is a story, not a record.
+The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years.
 
 ## What people often notice {#common-impressions}
 

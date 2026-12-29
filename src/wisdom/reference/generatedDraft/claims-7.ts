@@ -5,6 +5,92 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bi-luo-chun:bushes-why",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "bushes-why",
+    "label": "The bushes are a crowd",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体小叶种",
+        "pinyin": "qunti xiaoye zhong",
+        "gloss": "mixed small leaf population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Resequencing of 95 Dongting plants",
+    "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Resequencing of 95 Dongting plants",
+        "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; plant count, groups and gene exchange confirmed",
+        "evidenceIds": [
+          "EVIDENCE-51B160F8100583D99E2979D2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bi-luo-chun:common-impressions",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Dongting style",
+    "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dongting style",
+        "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bi-luo-chun:definition",
     "pageId": "bi-luo-chun",
     "sectionKey": "definition",
@@ -492,9 +578,9 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "bingdao:old-trees",
     "pageId": "bingdao",
     "sectionKey": "old-trees",
-    "label": "Old trees and the seed garden",
+    "label": "The chief’s private garden",
     "axis": "place",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
@@ -513,10 +599,13 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "old village"
       }
     ],
-    "rev": 1,
-    "scope": "Bingdao old tea gardens; the planting account is as usually told",
-    "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
-    "sourceIds": [],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old trees here are Mengku large leaf, tall, with a very large, long, oval leaf. The usual account is that in 1485 the Dai chief of Mengmeng sent people to find good tea seed. They came back, by one telling from the Yiwu mountains, with more than two hundred seeds, and more than a hundred and fifty grew here. For the next few hundred years the garden was kept for the chief.\n\nSeed from it was carried across Mengku and to other parts of Lincang, and much of the tea there is said to descend from it. When people counted in 1980, more than thirty of the first trees were still alive. Where the seed came from is argued over, and so is whether tea already grew there. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+    "sourceIds": [
+      "china-newsweek-bingdao-2021",
+      "jiemian-lincang-tea"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
@@ -527,6 +616,18 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-23",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The 1485 planting and seed-source account is in the agreed list (point 6) and told as the usual account, with the disputed seed origin named as argued.",
         "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The old trees here are Mengku large leaf, tall, with a very large, long, oval leaf. The usual account is that in 1485 the Dai chief of Mengmeng sent people to find good tea seed. They came back, by one telling from the Yiwu mountains, with more than two hundred seeds, and more than a hundred and fifty grew here. For the next few hundred years the garden was kept for the chief.\n\nSeed from it was carried across Mengku and to other parts of Lincang, and much of the tea there is said to descend from it. When people counted in 1980, more than thirty of the first trees were still alive. Where the seed came from is argued over, and so is whether tea already grew there. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-5CBE3C09BEB2C44E0E07DC8E",
+          "EVIDENCE-B0773CC95B40EA9E60EAA9A3"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -613,6 +714,42 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-23",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: More tea sold as Bingdao than the village grows, with outside leaf processed there, is agreed item 8, the label covering Laozhai or any of the five villages rests on item 2, and the closing questions claim nothing about any lot.",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bingdao:village-move",
+    "pageId": "bingdao",
+    "sectionKey": "village-move",
+    "label": "The village that was told to move",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "As the price rose, houses crowded in among the trees. In 2020 the county decided to move the whole old village out, to protect the trees, it said. Some villagers doubted that was the reason. A reporter who went there in 2021 found diggers at work among houses waiting to come down, and sixteen of the sixty-three families had refused to sign.",
+    "sourceIds": [
+      "china-newsweek-bingdao-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "As the price rose, houses crowded in among the trees. In 2020 the county decided to move the whole old village out, to protect the trees, it said. Some villagers doubted that was the reason. A reporter who went there in 2021 found diggers at work among houses waiting to come down, and sixteen of the sixty-three families had refused to sign.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-AFA529B826D3DA2299A69B4E"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -836,122 +973,5 @@ export const PART: readonly DraftClaim[] = [
     "pendingText": "Despite the page type, this is not a leaf grade in the sense of Gong Ting or special grade. It does not say how fine the leaf is. The Blue Seal wrappers are marked with a class, usually written as grade A and grade B, but that class belongs to the wrapper and the batch, and the trade does not read it as a standard that holds across years. The colour tells a collector which wrapper is in hand, and nothing more.",
     "previousRevisions": [],
     "pageVisibility": "draft"
-  },
-  {
-    "claimId": "blue-seal-green-label:what-it-does-not-prove",
-    "pageId": "blue-seal-green-label",
-    "sectionKey": "what-it-does-not-prove",
-    "label": "What the label does not prove",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "blue-seal-green-label"
-    },
-    "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "The mark belongs to China National Tea Corporation, which was the trader and brand owner, so the label says who sold the tea and not which factory made it or which leaf went in. Teas under old colour names vary a great deal from one era and one maker to the next, and the name carries no promise of age, origin or quality. Wrappers are also copied and reused, so the same words on a cake are not proof that it is old. Age and authenticity come from the cake itself and from its record, never from the name alone.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "The mark belongs to China National Tea Corporation, which was the trader and brand owner, so the label says who sold the tea and not which factory made it or which leaf went in. Teas under old colour names vary a great deal from one era and one maker to the next, and the name carries no promise of age, origin or quality. Wrappers are also copied and reused, so the same words on a cake are not proof that it is old. Age and authenticity come from the cake itself and from its record, never from the name alone.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "bulang-mountain:history",
-    "pageId": "bulang-mountain",
-    "sectionKey": "history",
-    "label": "A newer famous mountain",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang is a pu’er area whose fame is recent. Its reputation grew with the rise of Banzhang, whose price pulled attention to the whole mountain.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "bulang-mountain",
-        "text": "Bulang is a pu’er area whose fame is recent. Its reputation grew with the rise of Banzhang, whose price pulled attention to the whole mountain.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bulang-mountain:in-ripe-pu-er",
-    "pageId": "bulang-mountain",
-    "sectionKey": "in-ripe-pu-er",
-    "label": "Bulang in ripe pu’er",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang leaf is also used for ripe pu’er, and ripe cakes and loose tea sold under the name Bulang Mountain are common. The raw tea is strong, so ripe tea made from it is described by sellers as thick and full. Sellers disagree on whether it stays bitter after piling, so ripe Bulang tea is better judged cup by cup than from the name.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "bulang-mountain",
-        "text": "Bulang leaf is also used for ripe pu’er, and ripe cakes and loose tea sold under the name Bulang Mountain are common. The raw tea is strong, so ripe tea made from it is described by sellers as thick and full. Sellers disagree on whether it stays bitter after piling, so ripe Bulang tea is better judged cup by cup than from the name.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bulang-mountain:known-for",
-    "pageId": "bulang-mountain",
-    "sectionKey": "known-for",
-    "label": "The tea it is known for",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang Mountain is known for raw pu’er from old tea gardens. The trade describes the tea as forceful: a strong, bitter start that turns sweet, thick liquor and a strong feel in the throat. It is often set against the softer, sweeter style of Yiwu. Villages differ a good deal. Lao Man’e is known for bitterness, and some other villages make sweeter tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "bulang-mountain",
-        "text": "Bulang Mountain is known for raw pu’er from old tea gardens. The trade describes the tea as forceful: a strong, bitter start that turns sweet, thick liquor and a strong feel in the throat. It is often set against the softer, sweeter style of Yiwu. Villages differ a good deal. Lao Man’e is known for bitterness, and some other villages make sweeter tea.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
   }
 ];

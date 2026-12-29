@@ -227,6 +227,7 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "red",
     "sourceIds": [
       "niu-three-black-teas-2022",
+      "sanlian-tongmu-red-2014",
       "wiki-jinjunmei-zh"
     ],
     "sections": [
@@ -239,8 +240,9 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "history",
-        "label": "A tea with a birth year",
+        "label": "One yuan more for a kilo",
         "sourceIds": [
+          "sanlian-tongmu-red-2014",
           "wiki-jinjunmei-zh"
         ]
       },
@@ -457,6 +459,7 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "jingmai-ancient-teagardens-jee-2023",
       "meng-forest-tea-arthropods-2021",
+      "red-star-jingmai-2021",
       "wang-jingmai-epiphytes-2017",
       "wu-tea-garden-orchids-2024",
       "zhwiki-jingmai-landscape-2026"
@@ -471,6 +474,27 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "forest-tea",
         "label": "Forest tea",
         "sourceIds": []
+      },
+      {
+        "key": "leaf",
+        "label": "Big, dark and rough to look at",
+        "sourceIds": [
+          "red-star-jingmai-2021"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "The inheritance",
+        "sourceIds": [
+          "red-star-jingmai-2021"
+        ]
+      },
+      {
+        "key": "nearly-lost",
+        "label": "The elder who said stop",
+        "sourceIds": [
+          "red-star-jingmai-2021"
+        ]
       },
       {
         "key": "history",
@@ -882,8 +906,10 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "global-tea-hut-2017-06-p3",
       "global-tea-hut-2017-06-p37",
+      "netease-keemun-origins",
       "wiki-keemun-en",
       "wiki-qihong-zh",
+      "xinhua-keemun-2023",
       "xu-keemun-processing-2023"
     ],
     "sections": [
@@ -895,18 +921,27 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
-        "key": "making",
-        "label": "Why it is called gongfu",
+        "key": "leaf",
+        "label": "Many mountains and little sun",
         "sourceIds": [
-          "global-tea-hut-2017-06-p3"
+          "xinhua-keemun-2023"
         ]
       },
       {
         "key": "history",
-        "label": "Who can claim its birth",
+        "label": "The two men behind Keemun",
         "sourceIds": [
           "global-tea-hut-2017-06-p37",
-          "wiki-qihong-zh"
+          "netease-keemun-origins",
+          "wiki-qihong-zh",
+          "xinhua-keemun-2023"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Why it is called gongfu",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p3"
         ]
       },
       {
@@ -927,35 +962,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "kirari-31",
-    "slug": "kirari-31",
-    "kind": "cultivar",
-    "label": "Kirari 31",
-    "visibility": "public",
-    "nativeName": "きらり31",
-    "growsIn": "miyazaki-prefecture",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Kirari 31 is",
-        "sourceIds": []
-      },
-      {
-        "key": "family",
-        "label": "Three generations of southern breeding",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
       }
     ]
   }

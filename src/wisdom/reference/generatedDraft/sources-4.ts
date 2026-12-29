@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "mengding-bud-yellow-aroma-2026",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "Key sweet-aroma compounds and formation mechanisms in Mengding bud yellow tea",
+    "author": "Xu Jingyi and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12966439/"
+  },
+  {
+    "sourceId": "mengding-bud-yellow-taste-2026",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "Comprehensive multi-omics analysis of Mengding bud yellow tea: insights into taste formation",
+    "author": "Xu Jingyi and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13619563/"
+  },
+  {
+    "sourceId": "mengding-green-aroma-2025",
+    "publisher": "Europe PMC (AGRICOLA record)",
+    "publisherRoleLabel": "Original research",
+    "title": "Characterization of key aroma-active compounds in MengDing green teas by sensory directed flavor analysis",
+    "author": "Zhang J, Zhang M, Qiu G, Zhao C, Tian H",
+    "publishedDate": "2025",
+    "url": "https://europepmc.org/article/AGR/IND609239646"
+  },
+  {
+    "sourceId": "menghai-factory-zhwiki",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Menghai Tea Factory",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8B%90%E6%B5%B7%E8%8C%B6%E5%8E%82"
+  },
+  {
     "sourceId": "menghai-factory-zhwiki-wetpile",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -50,6 +86,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://doaj.org/article/0156039430744bbc800697e40a96dc66"
   },
   {
+    "sourceId": "moa-red-oolong-2012",
+    "publisher": "Taiwan Ministry of Agriculture",
+    "publisherRoleLabel": "Government tea station",
+    "title": "Red oolong, a new Taiwan tea",
+    "author": "",
+    "publishedDate": "2012-01-17",
+    "url": "https://www.moa.gov.tw/ws.php?id=2444926"
+  },
+  {
     "sourceId": "mofcom-menghai-dayi-history",
     "publisher": "Menghai Tea Factory, published by the Ministry of Commerce",
     "publisherRoleLabel": "Factory history",
@@ -75,6 +120,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Joshua Morimoto and others",
     "publishedDate": "2019-10",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
+  },
+  {
+    "sourceId": "netease-keemun-origins",
+    "publisher": "NetEase",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The past and present of Keemun",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.163.com/dy/article/FV3DP03L0532B0PR.html"
   },
   {
     "sourceId": "niu-three-black-teas-2022",
@@ -167,6 +221,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://doaj.org/article/b6ba520b6db74b5da07494371c9f0a24"
   },
   {
+    "sourceId": "paper-dian-hong-war-2020",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "History feature",
+    "title": "Dian Hong, then and now, and its wartime story",
+    "author": "",
+    "publishedDate": "2020-12-22",
+    "url": "https://www.thepaper.cn/newsDetail_forward_10500451"
+  },
+  {
+    "sourceId": "paper-tongmu-park-2019",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "News report",
+    "title": "Between the national park and the tea gardens of Wuyi",
+    "author": "",
+    "publishedDate": "2019-09-23",
+    "url": "https://www.thepaper.cn/newsDetail_forward_4479417"
+  },
+  {
     "sourceId": "phoenix-mountain-wiki",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -201,6 +273,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2021-10",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8625003/"
+  },
+  {
+    "sourceId": "pts-red-oolong-2021",
+    "publisher": "Taiwan Public Television",
+    "publisherRoleLabel": "News report",
+    "title": "A patent claim worries the tea farmers of Luye",
+    "author": "",
+    "publishedDate": "2021-05-04",
+    "url": "https://news.pts.org.tw/article/524522"
   },
   {
     "sourceId": "pu-erh-microbiome-metabolites-2016",
@@ -365,6 +446,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898881/"
   },
   {
+    "sourceId": "red-star-jingmai-2021",
+    "publisher": "Red Star News",
+    "publisherRoleLabel": "News report",
+    "title": "Jingmai: people, tea and forest",
+    "author": "",
+    "publishedDate": "2021-10-15",
+    "url": "https://www.sohu.com/a/495183563_116237"
+  },
+  {
     "sourceId": "ren-altitude-2025",
     "publisher": "PubMed Central",
     "publisherRoleLabel": "Original research",
@@ -408,6 +498,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Sandasi et al.",
     "publishedDate": "2016",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273312"
+  },
+  {
+    "sourceId": "sanlian-tongmu-red-2014",
+    "publisher": "Sanlian Life Week, carried by CPPCC Daily",
+    "publisherRoleLabel": "Magazine report",
+    "title": "The mountain character of Chinese red tea",
+    "author": "",
+    "publishedDate": "2014-06-03",
+    "url": "https://www.rmzxw.com.cn/c/2014-06-03/332021_1.shtml"
   },
   {
     "sourceId": "scott-2020",
@@ -471,6 +570,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "sohu-yiwu-villages-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Seven villages and eight hamlets of Yiwu",
+    "author": "",
+    "publishedDate": "2016-09-02",
+    "url": "https://m.sohu.com/n/467373626/"
   },
   {
     "sourceId": "song-zhong-legend",
@@ -795,113 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Xinchao Wang et al.",
     "publishedDate": "2020",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477583/"
-  },
-  {
-    "sourceId": "wang-2021-huangdan-genome",
-    "publisher": "Horticulture Research",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic basis of high aroma and stress tolerance in the oolong tea cultivar genome",
-    "author": "Pengjie Wang et al.",
-    "publishedDate": "2021-05",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8087695/"
-  },
-  {
-    "sourceId": "wang-altitude-2024",
-    "publisher": "MDPI Agronomy",
-    "publisherRoleLabel": "Original research",
-    "title": "Widely Targeted Metabolomics Analysis Reveals the Effect of Cultivation Altitude on Tea Metabolites",
-    "author": "",
-    "publishedDate": "2024-04",
-    "url": "https://www.mdpi.com/2073-4395/14/4/812"
-  },
-  {
-    "sourceId": "wang-anxi-six-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Systematic Comparison of Aroma Profiles and Tea Polysaccharide In Vitro Antioxidant Activities Among Six Anxi Oolong Tea Cultivars",
-    "author": "Wang and others",
-    "publishedDate": "2026-09",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13664580/"
-  },
-  {
-    "sourceId": "wang-guangdong-black-2023",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of the Aroma Profiles of Guangdong Black Teas Using Non-Targeted Metabolomics",
-    "author": "Qiushuang Wang, Dandan Qin, Xiaohui Jiang",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10094627/"
-  },
-  {
-    "sourceId": "wang-jingmai-epiphytes-2017",
-    "publisher": "Global Ecology and Conservation",
-    "publisherRoleLabel": "Original research",
-    "title": "Tree size predicts vascular epiphytic richness of traditional cultivated tea plantations in Southwestern China",
-    "author": "Qing Wang and colleagues",
-    "publishedDate": "2017-04",
-    "url": "https://doaj.org/article/569625ebbd574e059c80c3542bd7f145"
-  },
-  {
-    "sourceId": "wang-lingtou-2022",
-    "publisher": "Metabolites",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of Key Odorants in Lingtou Dancong Oolong Tea and Their Differences Induced by Environmental Conditions from Different Altitudes",
-    "author": "Miao Wang et al.",
-    "publishedDate": "2022-11",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9695488/"
-  },
-  {
-    "sourceId": "wang-qianjiazhai-genes-2023",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic diversity of the wild ancient tea tree (Camellia taliensis) populations at different altitudes in Qianjiazhai",
-    "author": "F. Wang, X. Cheng and colleagues",
-    "publishedDate": "2023",
-    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283189"
-  },
-  {
-    "sourceId": "wang-snp-pedigree-2022",
-    "publisher": "Plants",
-    "publisherRoleLabel": "Original research",
-    "title": "Development of SNP Markers for Original Analysis and Germplasm Identification in Camellia sinensis",
-    "author": "Wang and others",
-    "publishedDate": "2022-12",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9824298/"
-  },
-  {
-    "sourceId": "wang-ssr-2016",
-    "publisher": "SpringerPlus",
-    "publisherRoleLabel": "Original research",
-    "title": "An efficient identification strategy of clonal tea cultivars using long-core motif SSR markers",
-    "author": "Wang Rang Jian et al.",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958088/"
-  },
-  {
-    "sourceId": "wang-tree-age-2026",
-    "publisher": "Journal of Food Quality",
-    "publisherRoleLabel": "Original research",
-    "title": "The Fragrance of Time and Terroir: How Tree Age and Cultivar Shape the Aroma Profile of Phoenix Dancong Tea",
-    "author": "Yanjun Wang et al.",
-    "publishedDate": "2026",
-    "url": "https://doaj.org/article/6f48a0be5bcd4afaa35389f10b0ec2cf"
-  },
-  {
-    "sourceId": "wang-xishuangbanna-metabolomics-2026",
-    "publisher": "Foods (MDPI)",
-    "publisherRoleLabel": "Original research",
-    "title": "Metabolomic Characterization of Sun-Dried Green Tea from Different Regions of Xishuangbanna",
-    "author": "Longhao Wang and others",
-    "publishedDate": "2026-07",
-    "url": "https://www.mdpi.com/2304-8158/15/14/2503"
-  },
-  {
-    "sourceId": "white2tea-ripe-puer",
-    "publisher": "white2tea",
-    "publisherRoleLabel": "Tea producer",
-    "title": "Ripe Puer Tea: A Beginner's Guide to Appreciating Shou",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://white2tea.com/blogs/blog/ripe-puer-tea-a-beginners-guide-to-appreciating-shou"
   }
 ];

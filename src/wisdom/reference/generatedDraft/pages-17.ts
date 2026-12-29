@@ -5,6 +5,84 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ya-shi-xiang",
+    "slug": "ya-shi-xiang",
+    "kind": "cultivar",
+    "label": "Ya Shi Xiang",
+    "visibility": "public",
+    "nativeName": "鸭屎香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "he-shaking-2026",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025",
+      "ma-rootstock-2026",
+      "wikipedia-zh-ya-shi-xiang",
+      "yashixiang-winter-2024",
+      "zheng-aroma-types-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "One bush with a rude name",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast",
+          "wikipedia-zh-ya-shi-xiang"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "From Lizaiping to Pingkengtou",
+        "sourceIds": [
+          "wikipedia-zh-ya-shi-xiang"
+        ]
+      },
+      {
+        "key": "name-history",
+        "label": "A new name, then a craze for the old one",
+        "sourceIds": [
+          "wikipedia-zh-ya-shi-xiang"
+        ]
+      },
+      {
+        "key": "family",
+        "label": "Where it is filed",
+        "sourceIds": [
+          "liu-isotope-2025",
+          "zheng-aroma-types-2024"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Why it can smell of honeysuckle",
+        "sourceIds": [
+          "he-shaking-2026",
+          "zheng-aroma-types-2024"
+        ]
+      },
+      {
+        "key": "winter-why",
+        "label": "What a cold season adds",
+        "sourceIds": [
+          "yashixiang-winter-2024"
+        ]
+      },
+      {
+        "key": "graft-why",
+        "label": "Why the roots under it matter",
+        "sourceIds": [
+          "ma-rootstock-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "yabukita",
     "slug": "yabukita",
     "kind": "cultivar",
@@ -901,81 +979,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "zhaoan-baxian-turning-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "zhejiang",
-    "slug": "zhejiang",
-    "kind": "major_region",
-    "label": "Zhejiang",
-    "visibility": "public",
-    "nativeName": "浙江",
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-en-anji-bai-cha-2026",
-      "wikipedia-en-zhejiang-2026",
-      "wikipedia-longjing-en",
-      "wikipedia-zh-zhejiang-2026",
-      "zisun-zhwiki"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Hills behind a long coast",
-        "sourceIds": [
-          "wikipedia-en-zhejiang-2026"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "A green tea province",
-        "sourceIds": [
-          "wikipedia-en-anji-bai-cha-2026",
-          "wikipedia-longjing-en"
-        ]
-      },
-      {
-        "key": "lu-yu-history",
-        "label": "Where the first book of tea was finished",
-        "sourceIds": [
-          "wikipedia-zh-zhejiang-2026",
-          "zisun-zhwiki"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhen-pin",
-    "slug": "zhen-pin",
-    "kind": "leaf_grade",
-    "label": "Zhen Pin",
-    "visibility": "draft",
-    "nativeName": "珍品",
-    "parentId": "tieguanyin",
-    "classOf": "tieguanyin",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhen Pin means",
-        "sourceIds": []
-      },
-      {
-        "key": "how-graded",
-        "label": "How Tieguanyin is graded",
-        "sourceIds": []
-      },
-      {
-        "key": "where-it-sits",
-        "label": "Where Zhen Pin sits",
-        "sourceIds": []
-      },
-      {
-        "key": "names-vary",
-        "label": "Grade names vary by seller",
-        "sourceIds": []
       }
     ]
   }

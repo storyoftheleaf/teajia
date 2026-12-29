@@ -5,6 +5,95 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "da-li-cha:plant",
+    "pageId": "da-li-cha",
+    "sectionKey": "plant",
+    "label": "How it is told from tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [
+      {
+        "original": "野生茶",
+        "pinyin": "ye sheng cha",
+        "gloss": "wild tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Telling Camellia taliensis from Camellia sinensis, including wild grown var. assamica",
+    "text": "The surest mark is inside the flower and fruit: Dali tea has five chambers in its ovary, the tea plant has three. Its end buds are usually bare or thinly haired, where ordinary tea buds carry silvery silky down. Bud hair is a guide and not a rule, since one 2024 study described a Dali tea sample with densely downy buds. A dry cake shows no ovary. A large leaf Assam tree that has grown wild in the forest is still the tea species, whatever its age.",
+    "sourceIds": [
+      "li-2024-two-camellia",
+      "liu-2012-taliensis",
+      "zhao-2014-taliensis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Telling Camellia taliensis from Camellia sinensis, including wild grown var. assamica",
+        "text": "The surest mark is inside the flower and fruit: Dali tea has five chambers in its ovary, the tea plant has three. Its end buds are usually bare or thinly haired, where ordinary tea buds carry silvery silky down. Bud hair is a guide and not a rule, since one 2024 study described a Dali tea sample with densely downy buds. A dry cake shows no ovary. A large leaf Assam tree that has grown wild in the forest is still the tea species, whatever its age.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ovary and bud marks read, with the exception stated",
+        "evidenceIds": [
+          "EVIDENCE-C734CE8EA601C1639DDCFDB0",
+          "EVIDENCE-57DB3DC32F2448518D4581EF",
+          "EVIDENCE-B0F66B12A127504100C78B46"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-li-cha:protection-history",
+    "pageId": "da-li-cha",
+    "sectionKey": "protection-history",
+    "label": "A protected plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [
+      {
+        "original": "国家重点保护野生植物名录",
+        "pinyin": "guo jia zhong dian bao hu ye sheng zhi wu ming lu",
+        "gloss": "list of nationally protected wild plants"
+      }
+    ],
+    "rev": 1,
+    "scope": "Legal protection and conservation",
+    "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
+    "sourceIds": [
+      "enwiki-taliensis",
+      "liu-2012-taliensis",
+      "zhwiki-protected-plants-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Legal protection and conservation",
+        "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Second class listing and both threat ratings read",
+        "evidenceIds": [
+          "EVIDENCE-E121F65AC28C8690B83C6A19",
+          "EVIDENCE-E8943BC5E0076627A83397BA",
+          "EVIDENCE-E6A1F984BC973406F72902B6",
+          "EVIDENCE-17B17DF12992BF3F70FF1468"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "da-wu-ye:ba-xian-story",
     "pageId": "da-wu-ye",
     "sectionKey": "ba-xian-story",
@@ -869,88 +958,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.",
         "approvedAt": "2026-12-15",
         "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Told as the tradition of Chinese medicine (nature judged by long use, not measured), never as a finding.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:aged-why",
-    "pageId": "dancong",
-    "sectionKey": "aged-why",
-    "label": "What the years change in the leaf",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What the years change in oolong leaf: the 2021 storage study.",
-    "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
-    "sourceIds": [
-      "oolong-storage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the years change in oolong leaf: the 2021 storage study.",
-        "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Molecules 2021 (Hong et al., PMC8658923) abstract: with storage time nongalloylated catechins, tannins, flavonols, amino acids declined; fatty and organic acids rose; galloylated catechins and caffeine stable.",
-        "evidenceIds": [
-          "EVIDENCE-8DF569B6E0A9823E2510894D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:ageing",
-    "pageId": "dancong",
-    "sectionKey": "ageing",
-    "label": "Keeping Dancong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
         "evidenceIds": []
       }
     ],

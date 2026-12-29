@@ -5,6 +5,246 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "kirari-31:definition",
+    "pageId": "kirari-31",
+    "sectionKey": "definition",
+    "label": "What Kirari 31 is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kirari-31"
+    },
+    "terms": [
+      {
+        "original": "きらり31",
+        "pinyin": "Kirari 31",
+        "gloss": "cultivar name; kirari suggests a glint"
+      },
+      {
+        "original": "さきみどり",
+        "pinyin": "Sakimidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Breeding, season, use and weakness",
+    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Breeding, season, use and weakness",
+        "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Breeders 2015 abstract read in search, two specialist pages agree",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kirari-31:family",
+    "pageId": "kirari-31",
+    "sectionKey": "family",
+    "label": "Three generations of southern breeding",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kirari-31"
+    },
+    "terms": [
+      {
+        "original": "さえみどり",
+        "pinyin": "Saemidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      },
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Pedigree of both parents",
+    "text": "Behind it stands a line of southern breeding. Saemidori, one parent, is a cross of Yabukita and Asatsuyu, registered in 1991, early to bud, rich in amino acids, and now third by planted area in Japan. Sakimidori, the other parent, came from two numbered breeding lines. So on one side Kirari 31 is a grandchild of Yabukita, the plant Japan measures its tea by, and of Asatsuyu, the plant called the natural gyokuro.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pedigree of both parents",
+        "text": "Behind it stands a line of southern breeding. Saemidori, one parent, is a cross of Yabukita and Asatsuyu, registered in 1991, early to bud, rich in amino acids, and now third by planted area in Japan. Sakimidori, the other parent, came from two numbered breeding lines. So on one side Kirari 31 is a grandchild of Yabukita, the plant Japan measures its tea by, and of Asatsuyu, the plant called the natural gyokuro.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Saemidori cross, year and share quoted from the review; Sakimidori lines from the study table",
+        "evidenceIds": [
+          "EVIDENCE-4EC1FFED5BD2C865FB22F739",
+          "EVIDENCE-64FE829AD01038493CACB0B1",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "komakage:definition",
+    "pageId": "komakage",
+    "sectionKey": "definition",
+    "label": "What Komakage is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "こまかげ",
+        "pinyin": "Komakage",
+        "gloss": "cultivar name; can be read as horse shadow"
+      },
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin, name and use",
+    "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin, name and use",
+        "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study table and Kyoto Prefecture papers agree on Uji selection",
+        "evidenceIds": [
+          "EVIDENCE-E30D3FBFFBD66C09D7B0185B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "komakage:kyoto-list-history",
+    "pageId": "komakage",
+    "sectionKey": "kyoto-list-history",
+    "label": "On the Kyoto list of 1954",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 1954 recommended list and what followed",
+    "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The 1954 recommended list and what followed",
+        "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: List and present tencha plants stated in several Kyoto Prefecture papers, seen in search",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "koshun:cherry-leaf",
+    "pageId": "koshun",
+    "sectionKey": "cherry-leaf",
+    "label": "A trace of cherry leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "koshun"
+    },
+    "terms": [
+      {
+        "original": "つゆひかり",
+        "pinyin": "Tsuyuhikari",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "静7132",
+        "pinyin": "Shizu-7132",
+        "gloss": "trial number; the first character stands for Shizuoka"
+      }
+    ],
+    "rev": 1,
+    "scope": "Coumarin in Koshun",
+    "text": "Part of its scent has been measured. A 2009 study found a sweet, herbal smell in green tea from Koshun, Tsuyuhikari and Shizu-7132, and found coumarin in all three, at levels above those of common green tea. Coumarin is the compound that scents the salted cherry leaves wrapped around spring sweets in Japan.",
+    "sourceIds": [
+      "coumarin-japan-green-tea-2009"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Coumarin in Koshun",
+        "text": "Part of its scent has been measured. A 2009 study found a sweet, herbal smell in green tea from Koshun, Tsuyuhikari and Shizu-7132, and found coumarin in all three, at levels above those of common green tea. Coumarin is the compound that scents the salted cherry leaves wrapped around spring sweets in Japan.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read; Koushun named and levels compared",
+        "evidenceIds": [
+          "EVIDENCE-C4BA1D34E819FBE6394A5320"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "koshun:definition",
     "pageId": "koshun",
     "sectionKey": "definition",
@@ -722,247 +962,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-222F93DEE27EA1D0E2587693",
           "EVIDENCE-42BAE89792B8D04E3F6CA10F"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:history",
-    "pageId": "lao-man-e",
-    "sectionKey": "history",
-    "label": "The village the others paid",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Settlement and land relations.",
-    "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Settlement and land relations.",
-        "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-8E9DFD82FC4EBBECDF4542F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:temple-and-trees",
-    "pageId": "lao-man-e",
-    "sectionKey": "temple-and-trees",
-    "label": "Temple and tea trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗",
-        "pinyin": "Bulang",
-        "gloss": "the people of the village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Religion and tea ritual in the village.",
-    "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27",
-      "yan-laomane-consecration-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Religion and tea ritual in the village.",
-        "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected: the auction pays for the village, not the temple, and no yearly auction is claimed.",
-        "evidenceIds": [
-          "EVIDENCE-15E48CEE7F882943F0815AB6",
-          "EVIDENCE-19ABD5C7A9777A87CA2C5D38"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:where-it-is",
-    "pageId": "lao-man-e",
-    "sectionKey": "where-it-is",
-    "label": "Where Lao Man'e is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老曼峨",
-        "pinyin": "Lao Man'e",
-        "gloss": "old Man'e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, administration and garden area.",
-    "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location, administration and garden area.",
-        "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Distance, area and committee checked in both articles; lower than Banzhang only, no figure.",
-        "evidenceIds": [
-          "EVIDENCE-419E9B584A7A00B9230994FA",
-          "EVIDENCE-8D58B5FD649D955759BE176E",
-          "EVIDENCE-2DEF71830C5E5A81FAB9BDE3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-xian-weng:definition",
-    "pageId": "lao-xian-weng",
-    "sectionKey": "definition",
-    "label": "The old immortal",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "lao-xian-weng"
-    },
-    "terms": [
-      {
-        "original": "老仙翁",
-        "pinyin": "lao xian weng",
-        "gloss": "old immortal"
-      }
-    ],
-    "rev": 2,
-    "scope": "Name, scent family and the mother tree",
-    "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, scent family and the mother tree",
-        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on name, scent family and the loss of the tree",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Name, scent family and the mother tree",
-        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reports conflict on the mother tree, so the page now says so; wording suggested by the reader",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-xian-weng:dna-why",
-    "pageId": "lao-xian-weng",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "lao-xian-weng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One sample in one chloroplast study",
-        "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lapsang:ageing",
-    "pageId": "lapsang",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Lapsang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

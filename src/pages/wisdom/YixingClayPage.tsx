@@ -18,7 +18,7 @@ import { YIXING_CLAY_WORDS } from '../../wisdom/yixingClayWords';
 import { YIXING_CLAYS, yixingClayById, yixingClayHref } from '../../wisdom/yixingClays';
 import { ClayFinder, ClayPairs, FiveClays } from './YixingClayGuide';
 import { ClayMuseum, ClaySources, ClayStorySections, ClayZoom, useClayStories } from './YixingClayStory';
-import { AXIS_INDENT, CELL, FACT, MEASURE, PAGE, SPACE, SectionHead, WisdomSubNav } from './wisdomShared';
+import { AXIS_INDENT, CELL, FACT, HoldingRow, IndexList, MEASURE, PAGE, SPACE, SectionHead, WisdomSubNav } from './wisdomShared';
 
 const YixingClayPage: React.FC = () => {
   const [params] = useSearchParams();
@@ -114,6 +114,13 @@ const YixingClayPage: React.FC = () => {
             </li>
           ))}
         </ul>}
+      </section>
+
+      <section aria-label="Old teapots" className={SPACE.section}>
+        <SectionHead label="Old teapots" />
+        <IndexList>
+          <HoldingRow to="/wisdom/yixing-pots" name="Old Yixing teapots" note="Where they were found, how far they traveled, who copied them, and what they sell for now." />
+        </IndexList>
       </section>
 
       {clay && <ClaySources clay={clay} stories={stories} />}

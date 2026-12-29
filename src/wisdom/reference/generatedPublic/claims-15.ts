@@ -3,6 +3,89 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "hong-yun:relatives",
+    "pageId": "hong-yun",
+    "sectionKey": "relatives",
+    "label": "Not the same as Ruby",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yun"
+    },
+    "terms": [
+      {
+        "original": "紅玉",
+        "pinyin": "hong yu",
+        "gloss": "red jade, number 18"
+      }
+    ],
+    "rev": 1,
+    "scope": "TTES 21 compared with TTES 18",
+    "text": "Hong Yun is easy to confuse with Hong Yu, number 18, which shares the first word of its name and is also a Taiwan black tea plant. Their families are different. Hong Yu crosses a Burmese large leaf tea with Taiwan's own wild mountain tea, while Hong Yun has no wild Taiwan parent at all: its two sides come from India and from Anhui.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hsinchu:hakka",
+    "pageId": "hsinchu",
+    "sectionKey": "hakka",
+    "label": "A Hakka tea country",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "客家",
+        "pinyin": "Kèjiā",
+        "gloss": "Hakka"
+      },
+      {
+        "original": "擂茶",
+        "pinyin": "léichá",
+        "gloss": "lei cha; ground tea with nuts and grains"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hakka character of Hsinchu tea making and Beipu lei cha; not a statement about any one tea.",
+    "text": "Tea in Hsinchu is largely a Hakka trade. Local Hakka families grow the leaf, make the tea and sell it, and many farms have passed down through generations, with family tea making reaching back to the Japanese period. Hakka tea culture here also includes lei cha, a ground tea drink with nuts and grains, which is associated with Beipu. Farm visits and tea trails are now part of how the county presents its tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hsinchu:on-a-label",
+    "pageId": "hsinchu",
+    "sectionKey": "on-a-label",
+    "label": "Hsinchu on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "新竹縣",
+        "pinyin": "Xīnzhú xiàn",
+        "gloss": "Hsinchu County"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Hsinchu on a label does and does not tell a buyer.",
+    "text": "Hsinchu on a label names the county, and it does not by itself say which township or what kind of tea. Oriental Beauty is not made only in Hsinchu, and accounts say that production has spread to nearby areas such as Miaoli and Taoyuan, so the county name is part of what a buyer is paying for. A county name with a township, such as Emei or Beipu, says more. Whether Hsinchu makes other teas in quantity, such as green or red tea, is not established here, though small amounts of Baozhong, high mountain oolong and black tea are served at local tea events.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "hsinchu:oriental-beauty-names",
     "pageId": "hsinchu",
     "sectionKey": "oriental-beauty-names",
@@ -860,102 +943,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "More named bushes belong here than to any other scent. Of twelve Dancong plants compared in a 2025 study, seven were of this family, among them Song Zhong, Da Wu Ye, Wu Ye, Dong Fang Hong and Ya Shi Xiang. So the famous duck shit tea is, by scent, a gardenia tea, and so are many of the old Song trees. Lao Xian Weng, Zong Suo Xie and Hai Di Lao Zhen are usually placed here as well.",
     "sourceIds": [
       "liu-isotope-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-maofeng:aroma-why",
-    "pageId": "huangshan-maofeng",
-    "sectionKey": "aroma-why",
-    "label": "What rises with the grade",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "maofeng",
-        "feng"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "对映体",
-        "pinyin": "dui ying ti",
-        "gloss": "mirror image molecules"
-      }
-    ],
-    "rev": 1,
-    "scope": "Volatile compounds in the samples of one study",
-    "text": "Many aroma molecules come in two mirror image forms, and the two can smell different. A 2025 study compared Huangshan Maofeng with baked green teas from Zhejiang and found that each had its own balance of mirror forms in linalool and jasmine lactone, among others. Within Maofeng, four readings climbed with the grade: hexanal, which smells of cut grass; a leafy green ester; geraniol, which smells of rose; and the share of one mirror form of terpineol. So the grade of these samples showed in their chemistry and not only in the look of the leaf.",
-    "sourceIds": [
-      "hsmf-volatiles-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-maofeng:common-impressions",
-    "pageId": "huangshan-maofeng",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "maofeng",
-        "feng"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas of this type, no one lot",
-    "text": "People often notice a clean, fresh smell with a light flowery or nutty side, a clear pale liquor and a sweet, mellow taste that lingers.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3",
-      "hsmf-volatiles-2025",
-      "wikipedia-huangshan-maofeng-zh-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-maofeng:definition",
-    "pageId": "huangshan-maofeng",
-    "sectionKey": "definition",
-    "label": "What Huangshan Maofeng is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "maofeng",
-        "feng"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毛峰",
-        "pinyin": "mao feng",
-        "gloss": "downy peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "The tea as a type",
-    "text": "Huangshan Maofeng is a baked green tea from the Yellow Mountain country of southern Anhui. Its name joins the fine down on the young shoot with the point of the leaf, which people also read as a mountain peak. The finished leaf is slender, a little flattened and curved, downy and sharp tipped, made from a spring bud with the young leaf beside it.",
-    "sourceIds": [
-      "wikipedia-huangshan-maofeng-en",
-      "wikipedia-huangshan-maofeng-zh-zh"
     ],
     "reviewState": "approved"
   }

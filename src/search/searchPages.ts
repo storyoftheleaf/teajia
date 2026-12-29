@@ -187,7 +187,7 @@ export const PLAIN_PAGES: readonly (Pick<SearchPage, 'title' | 'description' | '
 ];
 
 /** The doors the edge already names (DOOR_META); listed here for the site map. */
-const DOORS = ['/', '/shop', '/read', '/read/leaf-to-liquor', '/read/lessons', '/wisdom', '/tea-table', '/tea-houses', '/offerings', '/events', '/people'];
+const DOORS = ['/', '/shop', '/read', '/read/leaf-to-liquor', '/read/lessons', '/wisdom', '/wisdom/yixing-pots', '/tea-table', '/tea-houses', '/offerings', '/events', '/people'];
 
 function storyPage(spec: ConversationSpec): SearchPage {
   const url = `${SEARCH_SITE}${spec.path}`;

@@ -5,6 +5,110 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "basket-tea:making",
+    "pageId": "basket-tea",
+    "sectionKey": "making",
+    "label": "Steam, fill, press, rest",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Packing methods of Liu Bao and Liu An",
+    "text": "The leaf is steamed until soft, then tipped into the basket in layers, each pressed down before the next. For large Liu Bao baskets the aim is a firm outer wall and a slightly looser heart. The filled basket stands in a cool, airy place for about a week before it goes into storage. Liu An is pressed into small baskets lined with bamboo leaf, dried over hot coals, and tied together in blocks.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-12-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Packing methods of Liu Bao and Liu An",
+        "text": "The leaf is steamed until soft, then tipped into the basket in layers, each pressed down before the next. For large Liu Bao baskets the aim is a firm outer wall and a slightly looser heart. The filled basket stands in a cool, airy place for about a week before it goes into storage. Liu An is pressed into small baskets lined with bamboo leaf, dried over hot coals, and tied together in blocks.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-241EE9980F87FFB5D4BA6E43",
+          "EVIDENCE-9D09B14389A3319726DA3AFF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "basket-tea:notice",
+    "pageId": "basket-tea",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sensory and physical notes",
+    "text": "People often notice the scent of bamboo and lining leaf, leaf pressed in clumps that follow the weave, paper tickets tucked inside, and a mellow, woody character in old baskets that depends heavily on where they were stored.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sensory and physical notes",
+        "text": "People often notice the scent of bamboo and lining leaf, leaf pressed in clumps that follow the weave, paper tickets tucked inside, and a mellow, woody character in old baskets that depends heavily on where they were stored.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "basket-tea:sizes",
+    "pageId": "basket-tea",
+    "sectionKey": "sizes",
+    "label": "From sixty kilograms to a few hundred grams",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Basket sizes and the difference from cased cakes",
+    "text": "Sizes run very wide. Old Liu Bao baskets could take 40 or 50 kilograms, and some reach 60; one kilogram baskets came later because the big ones were awkward to move. Liu An has always been small, traditionally about 500 grams and now often 250, tied in pairs and rows. Pu'er cakes are not basket tea in this sense, though a full case of them was often bound in a loose bamboo basket with a label.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-12-p41",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Basket sizes and the difference from cased cakes",
+        "text": "Sizes run very wide. Old Liu Bao baskets could take 40 or 50 kilograms, and some reach 60; one kilogram baskets came later because the big ones were awkward to move. Liu An has always been small, traditionally about 500 grams and now often 250, tied in pairs and rows. Pu'er cakes are not basket tea in this sense, though a full case of them was often bound in a loose bamboo basket with a label.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-4914C66AA6FEA2D79B1CFF40",
+          "EVIDENCE-F6AB4666403DF4530220CB32",
+          "EVIDENCE-7AE65D6775C328D44BF10E14"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bei-dou:definition",
     "pageId": "bei-dou",
     "sectionKey": "definition",
@@ -844,92 +948,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-6D9A0990607C443579454B6B",
           "EVIDENCE-A107D3D9F97257773F77D813"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:bushes-why",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "bushes-why",
-    "label": "The bushes are a crowd",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "群体小叶种",
-        "pinyin": "qunti xiaoye zhong",
-        "gloss": "mixed small leaf population"
-      }
-    ],
-    "rev": 1,
-    "scope": "Resequencing of 95 Dongting plants",
-    "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Resequencing of 95 Dongting plants",
-        "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; plant count, groups and gene exchange confirmed",
-        "evidenceIds": [
-          "EVIDENCE-51B160F8100583D99E2979D2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:common-impressions",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dongting style",
-    "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dongting style",
-        "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

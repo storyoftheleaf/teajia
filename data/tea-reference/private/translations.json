@@ -11594,6 +11594,23 @@
               "section_key": "cakes-history"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9BDBBBC9789DF4401B8141AA",
+          "locator": {
+            "heading": "The Era of the Shiping Merchants",
+            "section": "The Era of the Shiping Merchants",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9bdbbbc9789df4401b8141aa3ffc76dd263b185fad51409b4649d6b7c33352d8",
+          "uses": [
+            {
+              "page_id": "mahei",
+              "section_key": "story"
+            }
+          ]
         }
       ]
     },
@@ -16658,6 +16675,40 @@
             {
               "page_id": "pasha",
               "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0ED24108B895685A9E8B3C1F",
+          "locator": {
+            "heading": "page 19",
+            "section": "page 19",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0ed24108b895685a9e8b3c1fb0f08b649f2d30650060d126fad3f0ba36b9bea1",
+          "uses": [
+            {
+              "page_id": "banzhang",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2963FC56E6A0B89AD0760C13",
+          "locator": {
+            "heading": "page 22, the bank",
+            "section": "page 22, the bank",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2963fc56e6a0b89ad0760c13e19dce4acca5286c773a0b6bdeddd4b108c2627b",
+          "uses": [
+            {
+              "page_id": "banzhang",
+              "section_key": "history"
             }
           ]
         }
@@ -42873,6 +42924,726 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "paper-tongmu-park-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "The Paper",
+        "publisher_role_label": "News report",
+        "title": "Between the national park and the tea gardens of Wuyi",
+        "url": "https://www.thepaper.cn/newsDetail_forward_4479417",
+        "published_date": "2019-09-23"
+      },
+      "original_title": "武夷山国家公园︱公园和茶园之间",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D3677E14FED08E2C7D8A76A4",
+          "locator": {
+            "heading": "Scattered tea trees",
+            "section": "Scattered tea trees",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d3677e14fed08e2c7d8a76a491d517ebafb954b9c9840b1104033245e34a13b9",
+          "uses": [
+            {
+              "page_id": "lapsang",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-357394DEDB59AB9906FE05DB",
+          "locator": {
+            "heading": "Pine under control",
+            "section": "Pine under control",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "357394dedb59ab9906fe05dbbe1d0dbdecdc32e3059d910bdda00ac494b58f60",
+          "uses": [
+            {
+              "page_id": "lapsang",
+              "section_key": "pine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sanlian-tongmu-red-2014",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sanlian Life Week, carried by CPPCC Daily",
+        "publisher_role_label": "Magazine report",
+        "title": "The mountain character of Chinese red tea",
+        "url": "https://www.rmzxw.com.cn/c/2014-06-03/332021_1.shtml",
+        "published_date": "2014-06-03"
+      },
+      "original_title": "中国红茶的“高山韵”",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2DAF9F4145439D89BFC9615F",
+          "locator": {
+            "heading": "The army in Tongmu",
+            "section": "The army in Tongmu",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2daf9f4145439d89bfc9615f645fff7265956eac5e2bfab46f415952ca078771",
+          "uses": [
+            {
+              "page_id": "lapsang",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2A4D7EE87F88A9029CCB9059",
+          "locator": {
+            "heading": "Weather in the tea season",
+            "section": "Weather in the tea season",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2a4d7ee87f88a9029ccb905957b0a258dc3ec33790cace1c0ae27f48fe605137",
+          "uses": [
+            {
+              "page_id": "lapsang",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AD86A77C661B8D42425D9281",
+          "locator": {
+            "heading": "Jiang Yuanxun resigns",
+            "section": "Jiang Yuanxun resigns",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ad86a77c661b8d42425d928117744f1aab12c7a9a001882d42d69385518b107c",
+          "uses": [
+            {
+              "page_id": "jin-jun-mei",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-368D19C763423B74A9F5A721",
+          "locator": {
+            "heading": "The unsold oolong",
+            "section": "The unsold oolong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "368d19c763423b74a9f5a7214722d568545cf1eedcdb3d271eeca95b1e717e30",
+          "uses": [
+            {
+              "page_id": "jin-jun-mei",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xinhua-keemun-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xinhua",
+        "publisher_role_label": "News report",
+        "title": "Keemun, the red tea known around the world",
+        "url": "https://www.news.cn/politics/2023-04/13/c_1129519309.htm",
+        "published_date": "2023-04-13"
+      },
+      "original_title": "中国故事｜祁门红茶香飘世界",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-893BB53AC35240851CBA0E92",
+          "locator": {
+            "heading": "Natural conditions",
+            "section": "Natural conditions",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "893bb53ac35240851cba0e92d7f11fb620fa33ee830e44841cda19d5259dc957",
+          "uses": [
+            {
+              "page_id": "keemun",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E1F3AE0E8DEA92474A0D853F",
+          "locator": {
+            "heading": "Hu Yuanlong",
+            "section": "Hu Yuanlong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e1f3ae0e8dea92474a0d853f6f9f0870cbeb02a6978010c217f893534e77581e",
+          "uses": [
+            {
+              "page_id": "keemun",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-keemun-origins",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "NetEase",
+        "publisher_role_label": "Tea writer",
+        "title": "The past and present of Keemun",
+        "url": "https://www.163.com/dy/article/FV3DP03L0532B0PR.html"
+      },
+      "original_title": "一篇文章带你看懂祁门红茶的前世今生",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-37AAF03A3168C8123DEB5F27",
+          "locator": {
+            "heading": "Yu Ganchen",
+            "section": "Yu Ganchen",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "37aaf03a3168c8123deb5f27ac3b456ed19b5dac6cc76d60be25956cec643f95",
+          "uses": [
+            {
+              "page_id": "keemun",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "paper-dian-hong-war-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "The Paper",
+        "publisher_role_label": "History feature",
+        "title": "Dian Hong, then and now, and its wartime story",
+        "url": "https://www.thepaper.cn/newsDetail_forward_10500451",
+        "published_date": "2020-12-22"
+      },
+      "original_title": "滇红的前世今生与抗战传奇",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-915887832555801D46D244A5",
+          "locator": {
+            "heading": "The leaf Feng found",
+            "section": "The leaf Feng found",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "915887832555801d46d244a5bc73b057b75cf23e31d9a349ef9a565a06cc7b56",
+          "uses": [
+            {
+              "page_id": "dian-hong",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D263BE5D5B4DE46982180E0E",
+          "locator": {
+            "heading": "A defence good",
+            "section": "A defence good",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d263be5d5b4de46982180e0eac9314e9e4690d223559ccf8ea727bfa8bb1d4ee",
+          "uses": [
+            {
+              "page_id": "dian-hong",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4F4D9FB9895C7C127993FBDB",
+          "locator": {
+            "heading": "The mule trains",
+            "section": "The mule trains",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4f4d9fb9895c7c127993fbdbdab231d0f30a596e25ed5c3aa4bb27ad6f266f30",
+          "uses": [
+            {
+              "page_id": "dian-hong",
+              "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3C53F3267AF1F0EE15D7A064",
+          "locator": {
+            "heading": "The first batch",
+            "section": "The first batch",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3c53f3267af1f0ee15d7a0642e48d090b4cb4c095bd28da0d23cfe37993b5643",
+          "uses": [
+            {
+              "page_id": "dian-hong",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "moa-red-oolong-2012",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Taiwan Ministry of Agriculture",
+        "publisher_role_label": "Government tea station",
+        "title": "Red oolong, a new Taiwan tea",
+        "url": "https://www.moa.gov.tw/ws.php?id=2444926",
+        "published_date": "2012-01-17"
+      },
+      "original_title": "台灣新興特色茶－紅烏龍介紹",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-17F68B0F138E38483309A505",
+          "locator": {
+            "heading": "The look and liquor",
+            "section": "The look and liquor",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "17f68b0f138e38483309a5051fd1fb138251061b83f7efab5a14c1eaf2c79a35",
+          "uses": [
+            {
+              "page_id": "red-oolong",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3610DA244AB5E159E21282B3",
+          "locator": {
+            "heading": "Oxidation",
+            "section": "Oxidation",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3610da244ab5e159e21282b3f1d77e9cae66d0d99f1801e07a9bb33c4fcd7173",
+          "uses": [
+            {
+              "page_id": "red-oolong",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2629946626F7147C51C87D3D",
+          "locator": {
+            "heading": "The taste",
+            "section": "The taste",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2629946626f7147c51c87d3dcf82c93a7486e8d63eeab6876bac5577af0fa492",
+          "uses": [
+            {
+              "page_id": "red-oolong",
+              "section_key": "common-impressions"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B7A9BE4664BADFA18DF57096",
+          "locator": {
+            "heading": "The decline of the Luye district",
+            "section": "The decline of the Luye district",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b7a9be4664badfa18df57096e595d7eaee508ab2a29cbbff2f13801acdc5abbf",
+          "uses": [
+            {
+              "page_id": "red-oolong",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "pts-red-oolong-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Taiwan Public Television",
+        "publisher_role_label": "News report",
+        "title": "A patent claim worries the tea farmers of Luye",
+        "url": "https://news.pts.org.tw/article/524522",
+        "published_date": "2021-05-04"
+      },
+      "original_title": "中國申請紅烏龍茶製作工藝專利 鹿野茶農擔心未來外銷受影響",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B5829C5D99EAB91F6CC46209",
+          "locator": {
+            "heading": "The patent",
+            "section": "The patent",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b5829c5d99eab91f6cc46209a7ecb0020897b610878d744a68de812635a4425d",
+          "uses": [
+            {
+              "page_id": "red-oolong",
+              "section_key": "patent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "business-weekly-red-oolong",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Business Weekly",
+        "publisher_role_label": "Producer feature",
+        "title": "A Luye maker and the first red oolong competition",
+        "url": "https://www.businessweekly.com.tw/style/indep/1005709"
+      },
+      "original_title": "博雅齋紅烏龍",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-30FCA743B2D3B3EDDE21FA6D",
+          "locator": {
+            "heading": "Honey and fruit",
+            "section": "Honey and fruit",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "30fca743b2d3b3edde21fa6d31a159c9a9922079ec6a01cdfcdeb727c825250c",
+          "uses": [
+            {
+              "page_id": "red-oolong",
+              "section_key": "common-impressions"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-14C851A9F2CAA361C1C1E1A6",
+          "locator": {
+            "heading": "The makers hold back",
+            "section": "The makers hold back",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "14c851a9f2caa361c1c1e1a6e8e9d73240243f55b536daaaad05c6f87b8bd7ed",
+          "uses": [
+            {
+              "page_id": "red-oolong",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "red-star-jingmai-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Red Star News",
+        "publisher_role_label": "News report",
+        "title": "Jingmai: people, tea and forest",
+        "url": "https://www.sohu.com/a/495183563_116237",
+        "published_date": "2021-10-15"
+      },
+      "original_title": "普洱景迈山：人、茶与自然，一叶千年",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-162236B0BE55E1174DED2D88",
+          "locator": {
+            "heading": "How the old leaf looks",
+            "section": "How the old leaf looks",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "162236b0be55e1174ded2d885360436c73d107afc88cdaf0afaae28495d188be",
+          "uses": [
+            {
+              "page_id": "jingmai",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-91DEAC326DD33B2DFC9FDE94",
+          "locator": {
+            "heading": "The leaf in the mouth",
+            "section": "The leaf in the mouth",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "91deac326dd33b2dfc9fde94ef6c682be571a1ab2467f0443e85b29935053c25",
+          "uses": [
+            {
+              "page_id": "jingmai",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A22CE43AB4C049CE1810735D",
+          "locator": {
+            "heading": "The ancestor’s last words",
+            "section": "The ancestor’s last words",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a22ce43ab4c049ce1810735db08b494000140275515370f29bd2745fa12b1529",
+          "uses": [
+            {
+              "page_id": "jingmai",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-98877FFBDD48CE86F555E7A3",
+          "locator": {
+            "heading": "Weeds higher than the tea",
+            "section": "Weeds higher than the tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "98877ffbdd48ce86f555e7a38ddee46ba4b2ac684d4c4dac55d099933dd46e92",
+          "uses": [
+            {
+              "page_id": "jingmai",
+              "section_key": "nearly-lost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "china-newsweek-bingdao-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China Newsweek",
+        "publisher_role_label": "News report",
+        "title": "Trouble in Bingdao",
+        "url": "https://www.chinanews.com.cn/cj/2021/05-13/9476134.shtml",
+        "published_date": "2021-05-13"
+      },
+      "original_title": "冰岛茶变局",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5CBE3C09BEB2C44E0E07DC8E",
+          "locator": {
+            "heading": "The chief’s garden",
+            "section": "The chief’s garden",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5cbe3c09beb2c44e0e07dc8ea219dfebc8a54f5e7a9bf15d085ba21120beb364",
+          "uses": [
+            {
+              "page_id": "bingdao",
+              "section_key": "old-trees"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AFA529B826D3DA2299A69B4E",
+          "locator": {
+            "heading": "The families who refused",
+            "section": "The families who refused",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "afa529b826d3da2299a69b4e851b0aa6a1640316881ac297ea876bf1da27f7f8",
+          "uses": [
+            {
+              "page_id": "bingdao",
+              "section_key": "village-move"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "jiemian-lincang-tea",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Jiemian",
+        "publisher_role_label": "Tea writer",
+        "title": "The tea country of Lincang",
+        "url": "https://www.jiemian.com/article/1880121.html"
+      },
+      "original_title": "普洱茶三大产区之临沧茶区",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B0773CC95B40EA9E60EAA9A3",
+          "locator": {
+            "heading": "The count of 1980",
+            "section": "The count of 1980",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b0773cc95b40ea9e60eaa9a30de769d01a3718d23b18db4795d984cba0e05db2",
+          "uses": [
+            {
+              "page_id": "bingdao",
+              "section_key": "old-trees"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-yiwu-villages-2016",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Seven villages and eight hamlets of Yiwu",
+        "url": "https://m.sohu.com/n/467373626/",
+        "published_date": "2016-09-02"
+      },
+      "original_title": "详解勐腊易武七村八寨",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2033B00AE6D879BFFA25E760",
+          "locator": {
+            "heading": "Mahei",
+            "section": "Mahei",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2033b00ae6d879bffa25e7600a2d06fd910ba7a9c66d5de9998adb6cf492230d",
+          "uses": [
+            {
+              "page_id": "mahei",
+              "section_key": "leaf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2019-03-p17",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Lao Banzhang: The Prince of Yunnan",
+        "url": "https://globalteahut.org",
+        "author": "Luo Yingyin",
+        "published_date": "2019-03"
+      },
+      "original_title": "Lao Banzhang: The Prince of Yunnan",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E3C0BB0B77B8D33052D3CA1A",
+          "locator": {
+            "heading": "page 23",
+            "section": "page 23",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e3c0bb0b77b8d33052d3ca1a659447bd09ec055771c1dffa1226113291ab6bd4",
+          "uses": [
+            {
+              "page_id": "banzhang",
+              "section_key": "leaf"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FECA06249D223249EC624001",
+          "locator": {
+            "heading": "page 20",
+            "section": "page 20",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "feca06249d223249ec6240018bad75c3085302d3d1afce43823918992c25bf9b",
+          "uses": [
+            {
+              "page_id": "banzhang",
+              "section_key": "story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C3140C41E10BCED1C28CA332",
+          "locator": {
+            "heading": "page 20, the price",
+            "section": "page 20, the price",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c3140c41e10bced1c28ca332b838e2eb226b7f2a912a0334415f12b4e25568cc",
+          "uses": [
+            {
+              "page_id": "banzhang",
+              "section_key": "history"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -48553,6 +49324,482 @@
       "translator": "Teajia research",
       "version": "1",
       "translated_date": "2026-12-25"
+    },
+    {
+      "evidence_id": "EVIDENCE-D3677E14FED08E2C7D8A76A4",
+      "source_id": "paper-tongmu-park-2019",
+      "locator": {
+        "heading": "Scattered tea trees",
+        "section": "Scattered tea trees",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "桐木村的茶树零星散落在山间，人们俗称它为“野茶”",
+      "english": "Tongmu's tea trees lie scattered over the mountains, and people call it wild tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-357394DEDB59AB9906FE05DB",
+      "source_id": "paper-tongmu-park-2019",
+      "locator": {
+        "heading": "Pine under control",
+        "section": "Pine under control",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "近些年为了控制松线虫病害，保护区内严格限制松木进区的数量，桐木人也因此担心会影响传统正山小种的传承。",
+      "english": "In recent years, to control pine wood nematode disease, the reserve strictly limits pine brought in, and Tongmu people worry about the future of traditional Zhengshan Xiaozhong.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2DAF9F4145439D89BFC9615F",
+      "source_id": "sanlian-tongmu-red-2014",
+      "locator": {
+        "heading": "The army in Tongmu",
+        "section": "The army in Tongmu",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "挑到45公里外的星村茶市贱卖，第二年竟有人以2～3倍的价格前来定制。",
+      "english": "They carried it to the Xingcun tea market 45 kilometres away and sold it cheaply; the next year someone came to order it at two or three times the price.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2A4D7EE87F88A9029CCB9059",
+      "source_id": "sanlian-tongmu-red-2014",
+      "locator": {
+        "heading": "Weather in the tea season",
+        "section": "Weather in the tea season",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有一年的茶季，1个月只有两个晴天",
+      "english": "One tea season, there were only two clear days in a month.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-AD86A77C661B8D42425D9281",
+      "source_id": "sanlian-tongmu-red-2014",
+      "locator": {
+        "heading": "Jiang Yuanxun resigns",
+        "section": "Jiang Yuanxun resigns",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "希望能将毛茶收购价从每公斤22元提到23元，只多1块钱，被拒绝后一怒之下辞职",
+      "english": "He hoped to raise the buying price of raw tea from 22 to 23 yuan a kilo, one yuan more; refused, he resigned in anger.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-368D19C763423B74A9F5A721",
+      "source_id": "sanlian-tongmu-red-2014",
+      "locator": {
+        "heading": "The unsold oolong",
+        "section": "The unsold oolong",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2001年大规模投入后，他的仓库里堆积了25吨有机乌龙茶，连员工工资都发不出来。",
+      "english": "After investing heavily in 2001 he had 25 tons of organic oolong piled in his warehouse and could not even pay wages.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-893BB53AC35240851CBA0E92",
+      "source_id": "xinhua-keemun-2023",
+      "locator": {
+        "heading": "Natural conditions",
+        "section": "Natural conditions",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当地山多、云多、雾多、阴雨多、直照日光少",
+      "english": "The area has many mountains, much cloud, mist and rain, and little direct sun.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E1F3AE0E8DEA92474A0D853F",
+      "source_id": "xinhua-keemun-2023",
+      "locator": {
+        "heading": "Hu Yuanlong",
+        "section": "Hu Yuanlong",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "光绪元年，祁门南乡贵溪人胡元龙筹建茶厂，用自产茶叶，请师傅试制红茶。",
+      "english": "In the first year of Guangxu, Hu Yuanlong of Guixi in southern Qimen set up a tea workshop, used his own leaf and hired a master to try making red tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-37AAF03A3168C8123DEB5F27",
+      "source_id": "netease-keemun-origins",
+      "locator": {
+        "heading": "Yu Ganchen",
+        "section": "Yu Ganchen",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "余干臣，黟县人，早年福建做官被罢，于是回乡仿制闽红。",
+      "english": "Yu Ganchen of Yi County was dismissed from office in Fujian, so he came home and copied Fujian red tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-915887832555801D46D244A5",
+      "source_id": "paper-dian-hong-war-2020",
+      "locator": {
+        "heading": "The leaf Feng found",
+        "section": "The leaf Feng found",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "顶芽长达寸许，成熟叶片大似枇杷叶",
+      "english": "The top buds were about an inch long and the grown leaves as big as loquat leaves.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-D263BE5D5B4DE46982180E0E",
+      "source_id": "paper-dian-hong-war-2020",
+      "locator": {
+        "heading": "A defence good",
+        "section": "A defence good",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶叶成了国防物品，它可以换取军需，赢得战机。",
+      "english": "Tea became a defence good; it could be traded for military supplies.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4F4D9FB9895C7C127993FBDB",
+      "source_id": "paper-dian-hong-war-2020",
+      "locator": {
+        "heading": "The mule trains",
+        "section": "The mule trains",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "必须在江边放下驮子，商人们乘竹筏而过，马自己凫水到对岸。",
+      "english": "At the river the loads had to be put down; the merchants crossed on bamboo rafts and the horses swam over.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-3C53F3267AF1F0EE15D7A064",
+      "source_id": "paper-dian-hong-war-2020",
+      "locator": {
+        "heading": "The first batch",
+        "section": "The first batch",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1939年，第一批滇红约500担终于试制成功了",
+      "english": "In 1939 the first batch of Dian Hong, about 500 dan, was finally made.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-17F68B0F138E38483309A505",
+      "source_id": "moa-red-oolong-2012",
+      "locator": {
+        "heading": "The look and liquor",
+        "section": "The look and liquor",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "外觀為球形烏黑亮麗，水色橙紅",
+      "english": "Round, black and glossy to look at, with an orange-red liquor.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-3610DA244AB5E159E21282B3",
+      "source_id": "moa-red-oolong-2012",
+      "locator": {
+        "heading": "Oxidation",
+        "section": "Oxidation",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "發酵程度可說是目前烏龍茶類中最高的",
+      "english": "Its oxidation can be called the highest of any oolong at present.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2629946626F7147C51C87D3D",
+      "source_id": "moa-red-oolong-2012",
+      "locator": {
+        "heading": "The taste",
+        "section": "The taste",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶質厚重具熟果香，滋味醇厚圓滑",
+      "english": "A weighty tea with a ripe fruit scent and a full, round taste.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B7A9BE4664BADFA18DF57096",
+      "source_id": "moa-red-oolong-2012",
+      "locator": {
+        "heading": "The decline of the Luye district",
+        "section": "The decline of the Luye district",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "製茶工廠由最盛的五、六十家，到目前的十餘家",
+      "english": "Tea factories went from fifty or sixty at the height to a dozen or so now.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-30FCA743B2D3B3EDDE21FA6D",
+      "source_id": "business-weekly-red-oolong",
+      "locator": {
+        "heading": "Honey and fruit",
+        "section": "Honey and fruit",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "帶有蜜花味與果香",
+      "english": "With a honey and flower taste and a fruit scent.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B5829C5D99EAB91F6CC46209",
+      "source_id": "pts-red-oolong-2021",
+      "locator": {
+        "heading": "The patent",
+        "section": "The patent",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "中國有人申請紅烏龍茶製作工藝的專利",
+      "english": "Someone in China applied for a patent on the craft of making red oolong.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-14C851A9F2CAA361C1C1E1A6",
+      "source_id": "business-weekly-red-oolong",
+      "locator": {
+        "heading": "The makers hold back",
+        "section": "The makers hold back",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "因為茶水是琥珀紅色，不清楚市場在哪裡，製茶師傅不願意製作。",
+      "english": "Because the liquor was amber red and nobody knew where the market was, tea makers were unwilling to make it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-162236B0BE55E1174DED2D88",
+      "source_id": "red-star-jingmai-2021",
+      "locator": {
+        "heading": "How the old leaf looks",
+        "section": "How the old leaf looks",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "由于古茶叶子又黑又大，显得比较粗糙，人们反而更倾心于外表更加俊俏的台地茶。",
+      "english": "Because the old tea leaf was dark and big and looked rather rough, people preferred the better looking terrace tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-91DEAC326DD33B2DFC9FDE94",
+      "source_id": "red-star-jingmai-2021",
+      "locator": {
+        "heading": "The leaf in the mouth",
+        "section": "The leaf in the mouth",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "无意间从树上摘下一片叶子含在嘴里慢慢就睡着了",
+      "english": "By chance he picked a leaf from a tree, held it in his mouth and slowly fell asleep.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A22CE43AB4C049CE1810735D",
+      "source_id": "red-star-jingmai-2021",
+      "locator": {
+        "heading": "The ancestor’s last words",
+        "section": "The ancestor’s last words",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "就给你们留下这片古茶园和这些茶树吧，让子孙后代取之不尽，用之不绝",
+      "english": "So I leave you this old tea garden and these tea trees, for your descendants to use without end.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-98877FFBDD48CE86F555E7A3",
+      "source_id": "red-star-jingmai-2021",
+      "locator": {
+        "heading": "Weeds higher than the tea",
+        "section": "Weeds higher than the tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "由于茶叶没有市场，古茶园长年缺乏维护，杂草比茶树还要高",
+      "english": "Because there was no market for the tea, the old gardens went untended for years and the weeds stood higher than the tea trees.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5CBE3C09BEB2C44E0E07DC8E",
+      "source_id": "china-newsweek-bingdao-2021",
+      "locator": {
+        "heading": "The chief’s garden",
+        "section": "The chief’s garden",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "勐勐土司派人从易武古茶区寻得200余粒古树茶籽，在冰岛培育成功了150余株；此后数百年间，冰岛古茶园一直是勐勐土司的御用茶园。",
+      "english": "The chief of Mengmeng sent people who found over 200 seeds in the old tea area of Yiwu and raised over 150 trees at Bingdao; for the next few hundred years the old garden was the chief’s own.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B0773CC95B40EA9E60EAA9A3",
+      "source_id": "jiemian-lincang-tea",
+      "locator": {
+        "heading": "The count of 1980",
+        "section": "The count of 1980",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1980年调查时尚存首批引种30余株",
+      "english": "When surveyed in 1980, over 30 of the first planting were still alive.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-AFA529B826D3DA2299A69B4E",
+      "source_id": "china-newsweek-bingdao-2021",
+      "locator": {
+        "heading": "The families who refused",
+        "section": "The families who refused",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "老寨实住村民共63户，自2月以来陆续签约，目前尚余16户拒绝搬迁。",
+      "english": "Sixty-three families live in the old village; they have been signing since February, and 16 still refuse to move.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2033B00AE6D879BFFA25E760",
+      "source_id": "sohu-yiwu-villages-2016",
+      "locator": {
+        "heading": "Mahei",
+        "section": "Mahei",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "麻黑所产茶叶叶面宽厚、墨绿，条索紧结、匀整，黑亮超群",
+      "english": "Mahei leaf is broad, thick and dark green, its strips tight, even and strikingly black and glossy.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
     }
   ]
 }

@@ -3,6 +3,100 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "gyokuro:history",
+    "pageId": "gyokuro",
+    "sectionKey": "history",
+    "label": "From frost cover to a named tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "gyokuro"
+      ]
+    },
+    "terms": [
+      {
+        "original": "山本嘉兵衛",
+        "pinyin": "Yamamoto Kahei",
+        "gloss": "tea merchant of Edo, sixth head of his house"
+      },
+      {
+        "original": "覆下栽培",
+        "pinyin": "oishita saibai",
+        "gloss": "growing under a roof"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin of shading and of the gyokuro name",
+    "text": "Covering tea came first, and gyokuro much later. Uji growers were already shading bushes by the 15th century, at first against frost, and the leaf went to powdered tea. The usual account dates gyokuro to 1835, when Yamamoto Kahei, a tea merchant of Edo, took up covered leaf made in the manner of sencha and found a ready market for it. The story is the house's own, and the name began as its product name.",
+    "sourceIds": [
+      "wikipedia-gyokuro",
+      "wikipedia-matcha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gyokuro:notice",
+    "pageId": "gyokuro",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "gyokuro"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general character of the type",
+    "text": "People often notice a deep savoury sweetness with little bitterness, a smell that recalls seaweed or green laver, very dark glossy needles and a small, dense, pale liquor.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gyokuro:shade-why",
+    "pageId": "gyokuro",
+    "sectionKey": "shade-why",
+    "label": "What the dark does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "gyokuro"
+      ]
+    },
+    "terms": [
+      {
+        "original": "覆い香",
+        "pinyin": "ooika",
+        "gloss": "covering aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "shading chemistry, measured values from one review",
+    "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
+    "sourceIds": [
+      "japan-green-tea-compounds-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ha-gu-lao:definition",
     "pageId": "ha-gu-lao",
     "sectionKey": "definition",
@@ -871,89 +965,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "hu-tea-germplasm-2014"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hong-yun:relatives",
-    "pageId": "hong-yun",
-    "sectionKey": "relatives",
-    "label": "Not the same as Ruby",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yun"
-    },
-    "terms": [
-      {
-        "original": "紅玉",
-        "pinyin": "hong yu",
-        "gloss": "red jade, number 18"
-      }
-    ],
-    "rev": 1,
-    "scope": "TTES 21 compared with TTES 18",
-    "text": "Hong Yun is easy to confuse with Hong Yu, number 18, which shares the first word of its name and is also a Taiwan black tea plant. Their families are different. Hong Yu crosses a Burmese large leaf tea with Taiwan's own wild mountain tea, while Hong Yun has no wild Taiwan parent at all: its two sides come from India and from Anhui.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hsinchu:hakka",
-    "pageId": "hsinchu",
-    "sectionKey": "hakka",
-    "label": "A Hakka tea country",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "hsinchu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "客家",
-        "pinyin": "Kèjiā",
-        "gloss": "Hakka"
-      },
-      {
-        "original": "擂茶",
-        "pinyin": "léichá",
-        "gloss": "lei cha; ground tea with nuts and grains"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hakka character of Hsinchu tea making and Beipu lei cha; not a statement about any one tea.",
-    "text": "Tea in Hsinchu is largely a Hakka trade. Local Hakka families grow the leaf, make the tea and sell it, and many farms have passed down through generations, with family tea making reaching back to the Japanese period. Hakka tea culture here also includes lei cha, a ground tea drink with nuts and grains, which is associated with Beipu. Farm visits and tea trails are now part of how the county presents its tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hsinchu:on-a-label",
-    "pageId": "hsinchu",
-    "sectionKey": "on-a-label",
-    "label": "Hsinchu on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hsinchu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "新竹縣",
-        "pinyin": "Xīnzhú xiàn",
-        "gloss": "Hsinchu County"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Hsinchu on a label does and does not tell a buyer.",
-    "text": "Hsinchu on a label names the county, and it does not by itself say which township or what kind of tea. Oriental Beauty is not made only in Hsinchu, and accounts say that production has spread to nearby areas such as Miaoli and Taoyuan, so the county name is part of what a buyer is paying for. A county name with a township, such as Emei or Beipu, says more. Whether Hsinchu makes other teas in quantity, such as green or red tea, is not established here, though small amounts of Baozhong, high mountain oolong and black tea are served at local tea events.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

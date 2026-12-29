@@ -1864,6 +1864,17 @@
       "cn": "红茶"
     },
     {
+      "id": "red-oolong",
+      "label": "Red oolong",
+      "kind": "tea_type",
+      "cn": "紅烏龍",
+      "leaf": "oolong-rolled",
+      "parent": "oolong",
+      "madeIn": [
+        "taiwan"
+      ]
+    },
+    {
       "id": "red-seal",
       "label": "Red Seal",
       "kind": "leaf_grade",

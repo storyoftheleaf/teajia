@@ -60,7 +60,10 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "班章",
     "parentId": "menghai-county",
     "leaf": "sheng",
-    "sourceIds": [],
+    "sourceIds": [
+      "global-tea-hut-2019-03-p17",
+      "global-tea-hut-2021-07-p17"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -68,9 +71,12 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
-        "key": "old-and-new",
-        "label": "Lao Banzhang and Xin Banzhang",
-        "sourceIds": []
+        "key": "leaf",
+        "label": "Trees along the village road",
+        "sourceIds": [
+          "global-tea-hut-2019-03-p17",
+          "global-tea-hut-2021-07-p17"
+        ]
       },
       {
         "key": "known-for",
@@ -78,8 +84,23 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "story",
+        "label": "Land that was given",
+        "sourceIds": [
+          "global-tea-hut-2019-03-p17"
+        ]
+      },
+      {
         "key": "history",
-        "label": "A price that rose fast",
+        "label": "From 8 yuan to 12,000",
+        "sourceIds": [
+          "global-tea-hut-2019-03-p17",
+          "global-tea-hut-2021-07-p17"
+        ]
+      },
+      {
+        "key": "old-and-new",
+        "label": "Lao Banzhang and Xin Banzhang",
         "sourceIds": []
       },
       {
@@ -487,7 +508,10 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "冰岛",
     "parentId": "lincang",
     "leaf": "sheng",
-    "sourceIds": [],
+    "sourceIds": [
+      "china-newsweek-bingdao-2021",
+      "jiemian-lincang-tea"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -497,16 +521,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "where-it-is-line",
         "label": "Bingdao in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "five-villages",
-        "label": "The five villages",
-        "sourceIds": []
-      },
-      {
-        "key": "five-villages-line",
-        "label": "Five villages in one line",
         "sourceIds": []
       },
       {
@@ -521,12 +535,32 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "old-trees",
-        "label": "Old trees and the seed garden",
-        "sourceIds": []
+        "label": "The chief’s private garden",
+        "sourceIds": [
+          "china-newsweek-bingdao-2021",
+          "jiemian-lincang-tea"
+        ]
       },
       {
         "key": "old-trees-line",
         "label": "Old trees in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "village-move",
+        "label": "The village that was told to move",
+        "sourceIds": [
+          "china-newsweek-bingdao-2021"
+        ]
+      },
+      {
+        "key": "five-villages",
+        "label": "The five villages",
+        "sourceIds": []
+      },
+      {
+        "key": "five-villages-line",
+        "label": "Five villages in one line",
         "sourceIds": []
       },
       {

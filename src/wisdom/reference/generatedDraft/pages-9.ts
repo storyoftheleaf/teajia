@@ -236,10 +236,26 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "greater-yiwu",
     "leaf": "sheng",
     "sourceIds": [
+      "global-tea-hut-2018-06-p43",
       "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring"
+      "mengla-mahei-spring",
+      "sohu-yiwu-villages-2016"
     ],
     "sections": [
+      {
+        "key": "leaf",
+        "label": "Yiwu at its clearest",
+        "sourceIds": [
+          "sohu-yiwu-villages-2016"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "The village that came from Shiping",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43"
+        ]
+      },
       {
         "key": "village-road-and-harvest",
         "label": "The road through Mahei",
