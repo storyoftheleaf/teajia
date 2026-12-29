@@ -3,6 +3,429 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jasmine-tea:two-homes",
+    "pageId": "jasmine-tea",
+    "sectionKey": "two-homes",
+    "label": "Fuzhou and Hengzhou",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jasmine-tea"
+    },
+    "terms": [
+      {
+        "original": "横州",
+        "pinyin": "Hengzhou",
+        "gloss": "city in Guangxi, formerly Heng County"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two centres and where base tea comes from",
+    "text": "Fuzhou lies in a river basin ringed by mountains, with jasmine planted near the rivers and tea on the slopes above. Most jasmine tea is now made farther southwest, in Hengzhou in Guangxi, which Chinese Wikipedia credits with about 80 percent of China's output. Hengzhou grows the flowers on a large scale and also scents tea brought in from other regions, so the garden that grew the leaf and the town that scented it can be far apart.",
+    "sourceIds": [
+      "hengzhou-zhwiki",
+      "wikipedia-en-jasmine-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jia-ji:blue-seal",
+    "pageId": "jia-ji",
+    "sectionKey": "blue-seal",
+    "label": "Grade A and B on early cakes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jia-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "grades on Blue Seal and Red Seal cakes",
+    "text": "The clearest case is the Blue Seal family of raw pu'er cakes of the 1950s, some printed grade A and some grade B. Buyers' prejudice between the two caused trouble, so the grades were stamped over with a dark blue block and the cakes sold mixed. Chen Zhitong, a long student of these cakes, finds little difference between them in the cup. Red Seal is another matter: the few cakes marked grade A he reads as blended with more buds. The same two words can mean almost nothing on one wrapper and something real on another.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43",
+      "global-tea-hut-2018-12-p53"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jia-ji:definition",
+    "pageId": "jia-ji",
+    "sectionKey": "definition",
+    "label": "What the words mean",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jia-ji"
+    },
+    "terms": [
+      {
+        "original": "甲级",
+        "pinyin": "jia ji",
+        "gloss": "grade A"
+      },
+      {
+        "original": "乙级",
+        "pinyin": "yi ji",
+        "gloss": "grade B, a different word from the yi ji that means first grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "meaning and use of the word",
+    "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with grade B below it. Grade B is also spelled yi ji, but it is a different word from the yi ji that means first grade. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jia-ji:tuo",
+    "pageId": "jia-ji",
+    "sectionKey": "tuo",
+    "label": "On the tuo from Xiaguan",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jia-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Xiaguan Jia Ji tuocha",
+    "text": "The name many drinkers meet it on is the Jia Ji tuo cha of the Xiaguan factory, a small bowl shaped cake of raw pu'er that has been made for decades. Here the grade has become part of a product's name, and it points to a recipe as much as to a sorting of leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jian-ou-city-fujian:beiyuan-history",
+    "pageId": "jian-ou-city-fujian",
+    "sectionKey": "beiyuan-history",
+    "label": "North Park, the Song tribute gardens",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jianou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "北苑",
+        "pinyin": "Bei Yuan",
+        "gloss": "North Park"
+      },
+      {
+        "original": "凤凰山",
+        "pinyin": "Feng Huang Shan",
+        "gloss": "Phoenix Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
+    "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jian-ou-city-fujian:end-of-cakes-history",
+    "pageId": "jian-ou-city-fujian",
+    "sectionKey": "end-of-cakes-history",
+    "label": "The order that ended the cakes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jianou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The 1391 decree.",
+    "text": "The end came from the Ming founder. In 1391 Zhu Yuanzhang ordered Jianning to stop making dragon rounds, whose kneading and pressing into silver moulds weighed heavily on the people, and to send whole buds instead. He named four kinds of bud tea and set aside five hundred tea households, freed from forced labour, to grow them. Whole leaf tea was already widely drunk by then, and the order put an end to the court's demand for pressed cakes.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jian-ou-city-fujian:where-it-is",
+    "pageId": "jian-ou-city-fujian",
+    "sectionKey": "where-it-is",
+    "label": "The old seat of northern Fujian",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jianou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "建州",
+        "pinyin": "Jianzhou",
+        "gloss": "the Tang prefecture"
+      },
+      {
+        "original": "建宁",
+        "pinyin": "Jianning",
+        "gloss": "the later prefecture name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position and old name.",
+    "text": "Jian'ou is a county level city of Nanping in northern Fujian, south east of the Wuyi range on the upper Min river. It was once Jianzhou, and the old name Jianning in court records points here too. It is the largest county level area in the province, with wide bamboo forest beside its tea and fruit.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wiki-jianou-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jiang-hua-xiang:definition",
+    "pageId": "jiang-hua-xiang",
+    "sectionKey": "definition",
+    "label": "The ginger flower scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jiang-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "姜花香",
+        "pinyin": "jiang hua xiang",
+        "gloss": "ginger flower fragrance"
+      },
+      {
+        "original": "姜母香",
+        "pinyin": "jiang mu xiang",
+        "gloss": "ginger root fragrance"
+      },
+      {
+        "original": "通天香",
+        "pinyin": "tong tian xiang",
+        "gloss": "fragrance that reaches the sky"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, meaning and the strain named for it",
+    "text": "Jiang Hua Xiang is the ginger flower scent of Phoenix Dancong, one of the ten the trade counts. The flower is the white ginger lily, not the kitchen root. Some lists call the same scent Jiang Mu Xiang, after mature ginger root, for the light warmth some people find in the liquor, while others keep the root and the flower apart as different bushes. Tong Tian Xiang, the scent that reaches the sky, is the strain most often named for it.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jiang-hua-xiang:strains",
+    "pageId": "jiang-hua-xiang",
+    "sectionKey": "strains",
+    "label": "Two plants behind one scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jiang-hua-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two strains in one isotope study",
+    "text": "A 2025 study compared twelve Dancong plants and placed two of them under ginger flower: Xia Pu Jiang Xiang and Nan Jiang Xiang. They fell into one group with the orchid plant Zhi Lan Xiang, apart from the gardenia bushes. The measure was the balance of light and heavy atoms in the leaf, which is used to tell where and how a tea grew, so it shows likeness and not family.",
+    "sourceIds": [
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jiangcheng:beside-yiwu",
+    "pageId": "jiangcheng",
+    "sectionKey": "beside-yiwu",
+    "label": "Next door to Yiwu",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jiangcheng"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Trade with neighbouring Yiwu",
+    "text": "Jiangcheng borders the old tea mountains of Xishuangbanna on their north side, and some of its leaf crosses that line. One writer on Yiwu noted that terrace tea brought in from Jiangcheng was cheap enough to keep down the price of Yiwu's own. So the two places meet in the market as well as on the map, though the old reputation belongs to Yiwu and its mountains and not to the county next door.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2018-06-p37"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jiangcheng:land",
+    "pageId": "jiangcheng",
+    "sectionKey": "land",
+    "label": "Warm, wet and mixed",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jiangcheng"
+      ]
+    },
+    "terms": [
+      {
+        "original": "整董",
+        "pinyin": "Zhěngdǒng",
+        "gloss": "Zhengdong town"
+      }
+    ],
+    "rev": 1,
+    "scope": "County-wide climate and crops",
+    "text": "The county lies at the tail end of the Wuliang mountains, falling from about 2,200 metres to river valleys not much above 300. It is warm and wet, near 19 degrees Celsius on average, with around 2,000 mm of rain a year and no frost. Tea is one crop among many here, beside rubber, coffee, rice, corn and bananas. Zhengdong, one of its towns, is home to a herd of about 44 wild Asian elephants.",
+    "sourceIds": [
+      "cao-jiangcheng-plants-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jiangcheng:places-why",
+    "pageId": "jiangcheng",
+    "sectionKey": "places-why",
+    "label": "How much can a county explain?",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jiangcheng"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One study of 26 mountains across Pu'er City; not a test of Jiangcheng",
+    "text": "Jiangcheng is a county, not a mountain, so what does a county's name tell you about a tea? A 2024 study asked something close to that. It took raw pu'er from 26 tea mountains across Pu'er City, all made with the same settings, and measured 225 aroma compounds. County turned out to matter more than latitude, longitude or height for the type of aroma a tea had. The authors suspect that is partly people: growers in one county tend their trees in similar ways. Yet all four factors together explained only about 37% of the differences in aroma. The rest has to come from somewhere closer to the leaf, such as the trees themselves and the garden they stand in.",
+    "sourceIds": [
+      "puer-mountain-aroma-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jiangcheng:where-it-is",
+    "pageId": "jiangcheng",
+    "sectionKey": "where-it-is",
+    "label": "Where Jiangcheng is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jiangcheng"
+      ]
+    },
+    "terms": [
+      {
+        "original": "江城",
+        "pinyin": "Jiāngchéng",
+        "gloss": "river town"
+      },
+      {
+        "original": "李仙江",
+        "pinyin": "Lǐxiān Jiāng",
+        "gloss": "Lixian River"
+      },
+      {
+        "original": "曼老江",
+        "pinyin": "Mànlǎo Jiāng",
+        "gloss": "Manlao River"
+      },
+      {
+        "original": "勐野江",
+        "pinyin": "Měngyě Jiāng",
+        "gloss": "Mengye River"
+      },
+      {
+        "original": "一城连三国",
+        "pinyin": "yī chéng lián sān guó",
+        "gloss": "one town joining three countries"
+      }
+    ],
+    "rev": 1,
+    "scope": "The county, its name and borders",
+    "text": "Jiangcheng, river town, is a county of Pu'er City in the far south of Yunnan. It takes its name from the three rivers around it, the Lixian, the Manlao and the Mengye. It is the only county in China that borders both Laos and Vietnam, so people call it one town joining three countries. The county was set up in 1929 from parts of Ning'er, Mojiang and Yuanjiang, and is now a Hani and Yi autonomous county.",
+    "sourceIds": [
+      "cao-jiangcheng-plants-2020",
+      "zhwiki-jiangcheng-county-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jianyang:hares-fur-why",
+    "pageId": "jianyang",
+    "sectionKey": "hares-fur-why",
+    "label": "Why the glaze grows fur",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jianyang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Jian ware glaze",
+    "text": "The lines are not painted. The potters used local clay rich in iron, and mixed the glaze from much the same clay with wood ash to make it melt. At about 1,300 degrees the molten glaze separates, excess iron is forced out of it, and the pattern called hare's fur appears. The glaze is also on the move: where a bowl stood tilted in the kiln, it ran down the side in drips and pooled, and stayed that way when it cooled. The kiln decided the pattern, which is why the effects fall at random and no potter could draw the same bowl twice.",
+    "sourceIds": [
+      "wikipedia-en-jian-ware-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jianyang:jian-ware",
+    "pageId": "jianyang",
+    "sectionKey": "jian-ware",
+    "label": "The black bowls of Shuiji",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jianyang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "水吉",
+        "pinyin": "Shuiji",
+        "gloss": "the town of the kilns"
+      },
+      {
+        "original": "建盏",
+        "pinyin": "jian zhan",
+        "gloss": "Jian tea bowl"
+      },
+      {
+        "original": "天目",
+        "pinyin": "tian mu",
+        "gloss": "tenmoku in Japanese"
+      }
+    ],
+    "rev": 1,
+    "scope": "Jian ware kilns at Shuiji",
+    "text": "At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls. In the Song dynasty people whisked tea and judged it in contests, and the experts at these contests were fond of the black bowls, with glazes lined like rabbit fur or spotted like oil. The court and high officials valued them too, and kilns all over Fujian began to imitate them. Pale froth shows up well against a dark glaze. Japan knows this family of wares as tenmoku. Since the 1990s potters near Shuiji have been making the bowls again from the original clay.",
+    "sourceIds": [
+      "global-tea-hut-2018-05-p25",
+      "wikipedia-en-jian-ware-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jianyang:shui-xian-home",
     "pageId": "jianyang",
     "sectionKey": "shui-xian-home",
@@ -541,420 +964,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2015-03-p3",
       "hu-taiwan-ssr-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinggu:aroma-why",
-    "pageId": "jinggu",
-    "sectionKey": "aroma-why",
-    "label": "Why Jinggu white smells of fruit and honey",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinggu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "white tea from Jinggu as sampled in one study",
-    "text": "A 2024 study set Jinggu white tea beside white teas from elsewhere in Yunnan and from Fujian. Its trained panel found the Jinggu teas fruitier and sweeter. The chemists picked out ten compounds that carried the smell, then added single compounds back to the tea to see which ones people could notice. Two led. Linalool, which smells of citrus and lily of the valley, drove the fruit. Benzeneacetaldehyde, which smells of honey, drove the sweetness. The balance between alcohols like the first and aldehydes like the second is what the authors think sets one white tea's scent apart from another. It is a finding about the teas they sampled, not a promise about every tea from the county.",
-    "sourceIds": [
-      "jinggu-white-aroma-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinggu:kuzhushan",
-    "pageId": "jinggu",
-    "sectionKey": "kuzhushan",
-    "label": "Kuzhushan and Xiaojinggu",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinggu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦竹山",
-        "pinyin": "Kuzhushan",
-        "gloss": "Bitter Bamboo Mountain"
-      },
-      {
-        "original": "小景谷",
-        "pinyin": "Xiaojinggu",
-        "gloss": "Little Jinggu"
-      }
-    ],
-    "rev": 1,
-    "scope": "Kuzhushan",
-    "text": "Inside the county, the name heard most for old gardens is Kuzhushan, Bitter Bamboo Mountain, in the Xiaojinggu area. Its old tea trees were planted by people and stand among mixed woodland. Accounts of their height and age do not agree. A tea that names Kuzhushan claims a single mountain, which is a narrower claim than Jinggu alone.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinggu:soil-mark",
-    "pageId": "jinggu",
-    "sectionKey": "soil-mark",
-    "label": "A mark in the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinggu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "leaf sampled from Jinggu gardens",
-    "text": "Where leaf grew can leave traces that a laboratory reads. A 2024 study compared pu'er leaf from Jinggu, Ning'er and Bangdong. The Jinggu leaf carried more iron, strontium and terbium, and more of the heavier form of nitrogen, than leaf from the other two. That is chemistry for tracing origin, and it says nothing about taste.",
-    "sourceIds": [
-      "puerh-origin-isotopes-foods-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinggu:where-it-is",
-    "pageId": "jinggu",
-    "sectionKey": "where-it-is",
-    "label": "Where Jinggu is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinggu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "景谷",
-        "pinyin": "Jinggu",
-        "gloss": "the county"
-      }
-    ],
-    "rev": 1,
-    "scope": "county location",
-    "text": "Jinggu is a county of Pu'er City in southern Yunnan. It lies in the basin of the Weiyuan River, which feeds the Lancang, the upper Mekong, and it takes in the south western end of the Wuliang range. The tea counties of Lincang are across the Lancang to the west. The county is large, more than 7,500 square kilometres, so a village or a mountain inside it says much more than Jinggu alone.",
-    "sourceIds": [
-      "wikipedia-zh-jinggu-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinggu:yang-ta-white",
-    "pageId": "jinggu",
-    "sectionKey": "yang-ta-white",
-    "label": "The big white bush of Yangta",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinggu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大白茶",
-        "pinyin": "da bai cha",
-        "gloss": "big white tea"
-      },
-      {
-        "original": "秧塔",
-        "pinyin": "Yangta",
-        "gloss": "the village"
-      },
-      {
-        "original": "民乐",
-        "pinyin": "Minle",
-        "gloss": "the township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Jinggu Da Bai Cha and Yang Ta village",
-    "text": "Jinggu has its own large-leaf bush, Jinggu Da Bai Cha, the big white tea. A 2024 study describes it as an assamica tea of the county, and the white tea made from it as silver haired on the backs of the leaves. Its home is given as Yangta, a village in Minle township, so the leaf is often sold under the village name. It is mostly met as white tea but goes into other Yunnan styles too, and the name of the bush does not say which.",
-    "sourceIds": [
-      "jinggu-white-aroma-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:common-impressions",
-    "pageId": "jingmai",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "jingmai",
-    "text": "Sellers and drinkers most often name a strong flower or fruit fragrance and a sweetness that comes early and lasts. Some find the bitterness light and the astringency stronger. Spring tea is said to carry more fragrance than summer or autumn tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:companions",
-    "pageId": "jingmai",
-    "sectionKey": "companions",
-    "label": "Plants that live on the tea trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "附生植物",
-        "pinyin": "fùshēng zhíwù",
-        "gloss": "epiphytes"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two botanical surveys; the orchid count covers three mountains",
-    "text": "The old tea trees carry gardens of their own. A survey of 343 trees at Jingmai found epiphytes, plants that perch on bark, on 27% of them, 19 species in all. The wider the canopy and the thicker the base of the trunk, the more it carried. A later search of three old tea gardens, at Jingmai, Jinuo and Lao Banzhang, counted 88 kinds of orchid across them.",
-    "sourceIds": [
-      "wang-jingmai-epiphytes-2017",
-      "wu-tea-garden-orchids-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:forest-tea",
-    "pageId": "jingmai",
-    "sectionKey": "forest-tea",
-    "label": "Forest tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "jingmai",
-    "text": "The tea grows under the shade of the forest, with little pruning, and the trees are tall. The trade values Jingmai for this forest setting and for its old trees. It is sold as Pu’er, both raw and ripe, under the mountain’s name.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:history",
-    "pageId": "jingmai",
-    "sectionKey": "history",
-    "label": "Who grew it and since when",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "jingmai",
-    "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years. An oral story names an ancestor of the Bulang as the first to tend the wild tea, but it is a story, not a record.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:keeping",
-    "pageId": "jingmai",
-    "sectionKey": "keeping",
-    "label": "How the forest gardens are tended",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Interview study of Jingmai growers, 2021 to 2022",
-    "text": "A study that interviewed 93 local people in 2021 and 2022 describes light work. Nearly all of the growers weed, about half prune, mostly side branches, and a third do some pest control, chiefly by taking off diseased branches. None use fertiliser or pesticide in the old gardens. The trees stand 1.5 to 7 metres apart in the shade, and a belt of old forest about 40 metres wide is left between the gardens and the villages.",
-    "sourceIds": [
-      "jingmai-ancient-teagardens-jee-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:listing",
-    "pageId": "jingmai",
-    "sectionKey": "listing",
-    "label": "The road to World Heritage",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古茶林",
-        "pinyin": "gǔ chálín",
-        "gloss": "old tea forest"
-      },
-      {
-        "original": "世界文化遗产",
-        "pinyin": "shìjiè wénhuà yíchǎn",
-        "gloss": "World Cultural Heritage"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dates and counts of the listing",
-    "text": "It took Jingmai thirteen years to be listed. In 2012 the old tea farming of Pu'er, Jingmai's gardens with it, was named a globally important agricultural heritage system. The mountain joined China's waiting list that same year and became a nationally protected monument in 2013. On 17 September 2023 it was inscribed, the first World Heritage site with tea as its subject. The old tea trees inside the listed ground are estimated at more than 1.2 million.",
-    "sourceIds": [
-      "jingmai-ancient-teagardens-jee-2023",
-      "zhwiki-jingmai-landscape-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:pests-why",
-    "pageId": "jingmai",
-    "sectionKey": "pests-why",
-    "label": "Why spiders matter in a tea forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小绿叶蝉",
-        "pinyin": "xiǎo lǜ yèchán",
-        "gloss": "tea green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "One interview study and one ecological comparison",
-    "text": "Growers at Jingmai leave spider webs alone on purpose, because the webs catch pests, and spiders are the animals seen most often on the old trees. A 2021 study shows why that can work. It compared tea grown for centuries among forest trees with tea planted as a single crop. The forest gardens had more kinds of plant eating insects, and more kinds of the hunters that eat them. The plantations had more insects altogether, because one pest, a small leafhopper, had multiplied there. Variety keeps any one creature from taking over. The published summary does not say which mountains were compared, so this explains the idea and does not measure Jingmai itself.",
-    "sourceIds": [
-      "jingmai-ancient-teagardens-jee-2023",
-      "meng-forest-tea-arthropods-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:villages",
-    "pageId": "jingmai",
-    "sectionKey": "villages",
-    "label": "Blang villages and Dai villages",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芒景",
-        "pinyin": "Mángjǐng",
-        "gloss": "Mangjing village"
-      },
-      {
-        "original": "布朗族",
-        "pinyin": "Bùlǎngzú",
-        "gloss": "Blang people"
-      },
-      {
-        "original": "傣族",
-        "pinyin": "Dǎizú",
-        "gloss": "Dai people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Communities and how they protect the forest",
-    "text": "Five of the listed old villages are Blang, also written Bulang, and four are Dai. The Dai live mainly around Jingmai and the Blang around Mangjing. Their forebears are said to have found wild tea when they reached the mountain, built their villages inside the forest and planted tea around them under the trees. Buddhist belief and village rules still shape how people treat the forest, its animals and its plants.",
-    "sourceIds": [
-      "jingmai-ancient-teagardens-jee-2023",
-      "zhwiki-jingmai-landscape-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:where",
-    "pageId": "jingmai",
-    "sectionKey": "where",
-    "label": "Where Jingmai is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "景迈山",
-        "pinyin": "jǐngmài shān",
-        "gloss": "Jingmai Mountain"
-      },
-      {
-        "original": "芒景",
-        "pinyin": "mángjǐng",
-        "gloss": "Mangjing, the neighbouring village"
-      }
-    ],
-    "rev": 1,
-    "scope": "jingmai",
-    "text": "Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu’er City, Yunnan. Its old tea forests and villages were listed together as a UNESCO World Heritage cultural landscape in 2023. The listing names five tea forests, nine villages and three protective forests, around the villages of Jingmai and Mangjing. Places give the height of the tea as about 1,000 to 1,600 metres.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinuo-mountain:history-history",
-    "pageId": "jinuo-mountain",
-    "sectionKey": "history-history",
-    "label": "A fort, then rubber",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "思茅",
-        "pinyin": "Sīmáo",
-        "gloss": "Simao"
-      }
-    ],
-    "rev": 1,
-    "scope": "Political and farming history",
-    "text": "In 1729 the Qing court put an official on Youle with a brick wall and 500 soldiers. Rebellion and malaria drove the office back to Simao within about seven years. In the Republic, a quarrel with merchants over tea brought in troops, and the people fled. Rubber came with the state farms of the 1960s and took over many slopes. Then in 1979 the Jino were recognised as one of China's peoples and the mountain took their name, which left buyers unsure where Youle had gone.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p41",
-      "jino-people-zhwiki"
     ],
     "reviewState": "approved"
   }

@@ -43,6 +43,7 @@ import { isPlantPage, plantPageId } from '../../lib/plantFacts';
 /** A tea_type page id and the recorded type its teas carry. */
 const TYPE_OF_PAGE: Record<string, string> = { shou: 'Shou', sheng: 'Sheng' };
 
+import StrainNames from './StrainNames';
 import WisdomCitedIn from './WisdomCitedIn';
 
 type ClaimPageKind = 'leaf_grade' | 'tea_type';
@@ -136,6 +137,7 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
             products={teas}
             reportIdentity={`${kindWord}: ${page.label}`}
             factDetail={factDetail}
+            afterFacts={kind === 'tea_type' ? <StrainNames typeId={page.id} /> : undefined}
           />
 
         </>

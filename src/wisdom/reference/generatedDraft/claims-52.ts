@@ -5,661 +5,438 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "sichuan-dark:tea-horse-road",
-    "pageId": "sichuan-dark",
-    "sectionKey": "tea-horse-road",
-    "label": "The Tea Horse Road",
-    "axis": "type",
+    "claimId": "shou:piling-history",
+    "pageId": "shou",
+    "sectionKey": "piling-history",
+    "label": "The first attempts at piling",
+    "axis": "process",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
+      "type": "Shou"
     },
-    "terms": [
-      {
-        "original": "茶马互市",
-        "pinyin": "chá mǎ hù shì",
-        "gloss": "the tea-for-horses trade"
-      },
-      {
-        "original": "康定",
-        "pinyin": "kāng dìng",
-        "gloss": "Kangding"
-      },
-      {
-        "original": "背夫",
-        "pinyin": "bèi fū",
-        "gloss": "porter"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "Tea from Ya'an went west for about a thousand years. Under the Tang and Song dynasties it was traded for Tibetan horses, and in the Song the state set up offices to run that trade. The Sichuan road ran from Ya'an to Kangding and on to Lhasa. Porters carried the bricks on their backs from Ya'an to Kangding, a walk of more than ten days, because the mountain track was too steep for loaded horses. At Kangding the tea was repacked and went on by mule and yak. Tibetans needed it every day, in a cold land where the diet is meat, butter and barley. Porters gave way to trucks in the middle of the twentieth century, when the highway to Tibet opened.",
+    "terms": [],
+    "rev": 2,
+    "scope": "Trade history before 1973",
+    "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "Tea from Ya'an went west for about a thousand years. Under the Tang and Song dynasties it was traded for Tibetan horses, and in the Song the state set up offices to run that trade. The Sichuan road ran from Ya'an to Kangding and on to Lhasa. Porters carried the bricks on their backs from Ya'an to Kangding, a walk of more than ten days, because the mountain track was too steep for loaded horses. At Kangding the tea was repacked and went on by mule and yak. Tibetans needed it every day, in a cold land where the diet is meat, butter and barley. Porters gave way to trucks in the middle of the twentieth century, when the highway to Tibet opened.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "scope": "Trade history before 1973",
+        "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup. Leaf was packed damp into bamboo baskets, the caravan journey could take a year, and merchants kept the tea for years more before selling it. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste, and the trade set out to hurry it. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too: dampening leaf for its pressed jin cha, and in 1958 a steam method at Xiaguan that cut fermentation to about fifteen days.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "single-bush:definition",
-    "pageId": "single-bush",
-    "sectionKey": "definition",
-    "label": "What single bush means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "single-bush"
-    },
-    "terms": [
-      {
-        "original": "单株",
-        "pinyin": "dānzhū",
-        "gloss": "single plant"
       },
       {
-        "original": "单丛",
-        "pinyin": "dāncóng",
-        "gloss": "single bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "What single bush means",
-    "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "What single bush means",
-        "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
+        "scope": "Trade history before 1973",
+        "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
         "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "single-bush:why-valued",
-    "pageId": "single-bush",
-    "sectionKey": "why-valued",
-    "label": "Why one bush stands apart",
-    "axis": "grade",
+    "claimId": "shou:piling-today",
+    "pageId": "shou",
+    "sectionKey": "piling-today",
+    "label": "Piling today",
+    "axis": "process",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "single-bush"
+      "type": "Shou"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Why one bush stands apart",
-    "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
+    "scope": "Current factory practice in general",
+    "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Why one bush stands apart",
-        "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+        "scope": "Current factory practice in general",
+        "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "small-yellow-mark:dating-why",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "dating-why",
-    "label": "Why a wrapper cannot date a cake",
-    "axis": "grade",
+    "claimId": "shou:rice-scent",
+    "pageId": "shou",
+    "sectionKey": "rice-scent",
+    "label": "A sticky rice scent",
+    "axis": "sensory_observation",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "small-yellow-mark"
+      "type": "Shou",
+      "grade": "sticky-rice"
     },
     "terms": [
       {
-        "original": "内飞",
-        "pinyin": "nei fei",
-        "gloss": "inner ticket pressed into the cake"
+        "original": "糯米香",
+        "pinyin": "nuòmǐ xiāng",
+        "gloss": "sticky rice scent"
       }
     ],
-    "rev": 1,
-    "scope": "Why packaging and codes do not date tea",
-    "text": "A wrapper dates a design, and designs outlived their first years. In factory recipe numbers the first two digits give the year a recipe was begun, not the year a cake was pressed, so a cake whose number begins with 75 could come from 2006. Collectors therefore read several things together: the fibre of the handmade paper, the colour of the ink, the form of the printed characters and the ticket pressed into the leaf. Some call this study wrapperology. Leaf that has come loose is harder still, because very few aged loose teas are pure and most are blends, some made up long after picking.",
+    "rev": 2,
+    "scope": "Shou (ripe pu’er)",
+    "text": "Some ripe pu’er smells of cooked sticky rice. Most often that comes from nuomi xiang, a Yunnan herb whose leaves are added to the tea. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the pile can bring a popcorn note of its own, though a clear sticky rice scent usually means the herb.",
     "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2014-09-p29"
+      "pu-erh-pile-microbiome-2025",
+      "wikipedia-puer"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Why packaging and codes do not date tea",
-        "text": "A wrapper dates a design, and designs outlived their first years. In factory recipe numbers the first two digits give the year a recipe was begun, not the year a cake was pressed, so a cake whose number begins with 75 could come from 2006. Collectors therefore read several things together: the fibre of the handmade paper, the colour of the ink, the form of the printed characters and the ticket pressed into the leaf. Some call this study wrapperology. Leaf that has come loose is harder still, because very few aged loose teas are pure and most are blends, some made up long after picking.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Recipe code, paper reading and loose blends all opened",
+        "scope": "Shou (ripe pu’er)",
+        "text": "A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the rice smell can come from the pile itself.",
+        "approvedAt": "2026-12-03",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every specific is in the research note: 2-AP as the scent of fragrant rice and pandan (agreed 4 of 4), its popcorn-like description from the 2-AP reviews, and the 2025 30-day pile study seeing it build up late as a main source of popcorn and roasted notes. The closing line only says the rice smell 'can' come from the pile, which is as far as the research goes, and 'with nothing added' keeps it apart from herb-scented sticky rice pu'er.",
         "evidenceIds": [
-          "EVIDENCE-20959E5CD5C6BC9E336AC30D",
-          "EVIDENCE-05DBBAECE52E1A188487AE13",
-          "EVIDENCE-0A41C6DD1CE29749930A1D49"
+          "EVIDENCE-E9ADAA567C30C6A67C96FD7C"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "small-yellow-mark:definition",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "definition",
-    "label": "What the name means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "small-yellow-mark"
-    },
-    "terms": [
-      {
-        "original": "小黄印",
-        "pinyin": "xiao huang yin",
-        "gloss": "small yellow mark"
       },
       {
-        "original": "印级茶",
-        "pinyin": "yin ji cha",
-        "gloss": "mark grade tea, the colour named cakes"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name",
-    "text": "Small Yellow Mark, xiao huang yin, is a collectors' name for a raw pu'er cake of the state factory years, told apart by a yellow print on the wrapper. The state tea company's emblem is a ring of characters with the character for tea in the middle. On the older mark cakes the colour of that middle character helped tell one family from another: red on the Red Mark, green on the cakes called Blue Mark. Yellow Mark is a wrapper name of the same sort. It does not tell you the mountain, the age of the trees or the grade of the leaf.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2018-12-p53"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "Meaning of the name",
-        "text": "Small Yellow Mark, xiao huang yin, is a collectors' name for a raw pu'er cake of the state factory years, told apart by a yellow print on the wrapper. The state tea company's emblem is a ring of characters with the character for tea in the middle. On the older mark cakes the colour of that middle character helped tell one family from another: red on the Red Mark, green on the cakes called Blue Mark. Yellow Mark is a wrapper name of the same sort. It does not tell you the mountain, the age of the trees or the grade of the leaf.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Emblem and colour of the middle character opened in two articles; yellow print agreed in three places",
+        "scope": "Shou (ripe pu’er)",
+        "text": "Some ripe pu’er smells of cooked sticky rice. Most often that comes from nuomi xiang, a Yunnan herb whose leaves are added to the tea. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the pile can bring a popcorn note of its own, though a clear sticky rice scent usually means the herb.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
         "evidenceIds": [
-          "EVIDENCE-9DB117A631E8F4BF82ADD376",
-          "EVIDENCE-4EBB68A2AA4770AE9B03ABA7"
+          "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
+          "EVIDENCE-482C4223F88E15A2B668F460"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "small-yellow-mark:history",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "history",
-    "label": "Between two eras",
-    "axis": "grade",
+    "claimId": "shou:rice-scent-why",
+    "pageId": "shou",
+    "sectionKey": "rice-scent-why",
+    "label": "Why it smells of sticky rice",
+    "axis": "sensory_observation",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "small-yellow-mark"
+      "type": "Shou",
+      "grade": "sticky-rice"
     },
     "terms": [
       {
-        "original": "印级茶",
-        "pinyin": "yin ji cha",
-        "gloss": "mark grade tea, the colour named cakes"
+        "original": "糯米香",
+        "pinyin": "nuòmǐ xiāng",
+        "gloss": "sticky rice scent"
+      }
+    ],
+    "rev": 2,
+    "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
+    "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. Rice makes it with its own enzymes as it grows. Heat forms it too, in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So a pile can build some of this scent by itself, while tea sold as sticky rice pu’er usually gets it from a herb.",
+    "sourceIds": [
+      "pu-erh-pile-microbiome-2025",
+      "two-ap-foods-review-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
+        "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. It forms in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars under heat. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So the rice scent can come from the pile with nothing added.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian said push, 2026-12-15 10:17 (thread Create a tea writing schema). The compound, its place in fragrant rice, pandan and popcorn, and its Maillard formation from proline- and ornithine-derived 1-pyrroline with sugar breakdown products are in the 2017 Food Chemistry review (PubMed 28490108); its late build-up in a 30-day ripe pile is in the 2025 Microorganisms study already cited on this page. The close says only 'can come from the pile'.",
+        "evidenceIds": [
+          "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
+          "EVIDENCE-20D8F057FA95571426728745"
+        ]
       },
       {
-        "original": "七子饼茶",
-        "pinyin": "qi zi bing cha",
-        "gloss": "seven sons cake tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Era placement of Yellow Mark cakes",
-    "text": "Collectors split the state years in two. The Masterpiece Era is the 1950s and 1960s, the time of the Red Mark and Blue Mark round cakes. The Seven Sons Era opens in 1972, when a new export company took charge. Era names like these were mostly coined by writers in the 1990s. Yellow Mark cakes belong to the second: one published example is dated to the middle or late 1970s. No record from the factory fixes the first or last year of the Small Yellow Mark.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2014-09-p49"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "Era placement of Yellow Mark cakes",
-        "text": "Collectors split the state years in two. The Masterpiece Era is the 1950s and 1960s, the time of the Red Mark and Blue Mark round cakes. The Seven Sons Era opens in 1972, when a new export company took charge. Era names like these were mostly coined by writers in the 1990s. Yellow Mark cakes belong to the second: one published example is dated to the middle or late 1970s. No record from the factory fixes the first or last year of the Small Yellow Mark.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Era dates and 1970s example opened; example is a Yellow Mark, not named Small",
+        "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
+        "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. Rice makes it with its own enzymes as it grows. Heat forms it too, in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So a pile can build some of this scent by itself, while tea sold as sticky rice pu’er usually gets it from a herb.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
         "evidenceIds": [
-          "EVIDENCE-A380215ABD034BC82488D774",
-          "EVIDENCE-EA38D513206B8C9615EF4C05"
+          "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
+          "EVIDENCE-20D8F057FA95571426728745",
+          "EVIDENCE-1CB32B784822A232FB6A9973"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "small-yellow-mark:raw-or-ripe",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "raw-or-ripe",
-    "label": "Raw by name",
-    "axis": "grade",
+    "claimId": "shou:wet-piling",
+    "pageId": "shou",
+    "sectionKey": "wet-piling",
+    "label": "Wet piling",
+    "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "small-yellow-mark"
+      "type": "Shou"
     },
     "terms": [
       {
-        "original": "生茶",
-        "pinyin": "sheng cha",
-        "gloss": "raw tea"
+        "original": "渥堆",
+        "pinyin": "wò duī",
+        "gloss": "wet piling"
       }
     ],
-    "rev": 1,
-    "scope": "Raw or ripe for 1970s tea",
-    "text": "The name is used for raw cakes. The years matter here, because ripe pu'er entered factory production in 1973, and much early ripe tea was only partly fermented. Such tea has been sold as raw to people who did not know the difference. A yellow mark on the paper is therefore a sign of what a cake was meant to be, and the leaf itself is the evidence of what was pressed.",
+    "rev": 2,
+    "scope": "The wet-pile process in general",
+    "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.",
     "sourceIds": [
-      "global-tea-hut-2014-09-p15"
+      "white2tea-ripe-puer"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Raw or ripe for 1970s tea",
-        "text": "The name is used for raw cakes. The years matter here, because ripe pu'er entered factory production in 1973, and much early ripe tea was only partly fermented. Such tea has been sold as raw to people who did not know the difference. A yellow mark on the paper is therefore a sign of what a cake was meant to be, and the leaf itself is the evidence of what was pressed.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1973 and partial fermentation opened; agrees with the live ripe pu-er page",
+        "scope": "Ripe pu’er",
+        "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved this general process passage for verified ripe pu’er types.",
         "evidenceIds": [
-          "EVIDENCE-37346D06EBD1E28AF88EBE87",
-          "EVIDENCE-EF941ED73B8686C7595AD52D"
+          "EVIDENCE-B4A4CF2B45A1A698E998DFED"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The wet-pile process in general",
+        "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": [
+          "EVIDENCE-B4A4CF2B45A1A698E998DFED"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "small-yellow-mark:small-and-large",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "small-and-large",
-    "label": "Small, large and the recipe numbers",
-    "axis": "grade",
+    "claimId": "shou:wet-piling-why",
+    "pageId": "shou",
+    "sectionKey": "wet-piling-why",
+    "label": "What happens in the pile",
+    "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "small-yellow-mark"
+      "type": "Shou"
     },
     "terms": [],
-    "rev": 1,
-    "scope": "Disagreement over Small and Large and the 7542 link",
-    "text": "Collectors also speak of a Large Yellow Mark, and they do not agree on what the two words measure: the size of the cake, the size of the printed character and the leaf are all offered. Some file the Small Yellow Mark as an early form of the Menghai factory's 7542 recipe, a number whose first two digits point to a blend begun in 1975. That link is not settled, and the name on its own proves neither a year nor a factory.",
+    "rev": 2,
+    "scope": "Who lives in the pile",
+    "text": "A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation.",
     "sourceIds": [
-      "global-tea-hut-2014-09-p29"
+      "pu-erh-microbiome-metabolites-2016",
+      "pu-erh-pile-multiomics-2025"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Disagreement over Small and Large and the 7542 link",
-        "text": "Collectors also speak of a Large Yellow Mark, and they do not agree on what the two words measure: the size of the cake, the size of the printed character and the leaf are all offered. Some file the Small Yellow Mark as an early form of the Menghai factory's 7542 recipe, a number whose first two digits point to a blend begun in 1975. That link is not settled, and the name on its own proves neither a year nor a factory.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Recipe digits opened; the disagreement is stated as open",
+        "scope": "Who lives in the pile",
+        "text": "The pile is a living mass, and researchers have counted who is in it. A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Six strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation. Ripe pu'er is the work of a changing community.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Microorganisms 2025-08-08, PLoS ONE 2016-06-23).",
         "evidenceIds": [
-          "EVIDENCE-C5C8185C1F1E038A737D6F5A"
+          "EVIDENCE-99884FA18BB2DBEDA0E5C319"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sofu:aroma-why",
-    "pageId": "sofu",
-    "sectionKey": "aroma-why",
-    "label": "A grape note in a green tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "sofu"
-    },
-    "terms": [
+      },
       {
-        "original": "そうふう",
-        "pinyin": "Sofu",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aroma compound and its source",
-    "text": "The signature of Sofu is methyl anthranilate, the compound that gives Concord grapes their smell. Japanese researchers named it as the thing that sets Sofu apart, and a later study linked it, together with methyl jasmonate, a jasmine-like compound, to the fruity and floral side of the tea. It was found in the father, Inzatsu 131, as well, and came down from the Assam side of the family. Nothing has to be added for a sencha to smell this way: the scent is in the plant.",
-    "sourceIds": [
-      "japan-volatiles-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "Aroma compound and its source",
-        "text": "The signature of Sofu is methyl anthranilate, the compound that gives Concord grapes their smell. Japanese researchers named it as the thing that sets Sofu apart, and a later study linked it, together with methyl jasmonate, a jasmine-like compound, to the fruity and floral side of the tea. It was found in the father, Inzatsu 131, as well, and came down from the Assam side of the family. Nothing has to be added for a sencha to smell this way: the scent is in the plant.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both compounds quoted from the 2026 paper; inheritance in the 2004 abstract",
+        "scope": "Who lives in the pile",
+        "text": "A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
         "evidenceIds": [
-          "EVIDENCE-B144ACAA1D15282C8E4FB1E6",
-          "EVIDENCE-97DCCBBAA76B51774BE33748"
+          "EVIDENCE-99884FA18BB2DBEDA0E5C319"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "sofu:definition",
-    "pageId": "sofu",
+    "claimId": "shui-jin-gui:definition",
+    "pageId": "shui-jin-gui",
     "sectionKey": "definition",
-    "label": "What Sofu is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "sofu"
-    },
-    "terms": [
-      {
-        "original": "そうふう",
-        "pinyin": "Sofu",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, use, season, aroma",
-    "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, use, season, aroma",
-        "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: National institute, breeding abstract and specialist pages agree",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sofu:parentage-why",
-    "pageId": "sofu",
-    "sectionKey": "parentage-why",
-    "label": "An Assam grandparent",
+    "label": "The Golden Water Turtle",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "sofu"
+      "cultivar": "shui-jin-gui"
     },
     "terms": [
       {
-        "original": "印雑",
-        "pinyin": "inzatsu",
-        "gloss": "Indian hybrid"
+        "original": "水金龟",
+        "pinyin": "shuǐ jīnguī",
+        "gloss": "Shui Jin Gui, golden water turtle"
       },
       {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
+        "original": "磊石寺",
+        "pinyin": "Lěishí Sì",
+        "gloss": "Leishi temple"
       }
     ],
     "rev": 1,
-    "scope": "Parentage and test",
-    "text": "Sofu is Yabukita crossed with Shizu Inzatsu 131. The father’s name tells its history: inzatsu means Indian hybrid, and the plant was selected in Shizuoka from the seedlings of a tea brought from India. A 2021 DNA study confirmed both parents of Sofu, and its chloroplast DNA, which follows the mother alone, matched Yabukita. So a quarter or so of its inheritance reaches back to the large leaf teas of northeast India, in a country whose green tea plants are otherwise close kin to one another.",
+    "scope": "The Wuyi cultivar, the oolong made from it and its name",
+    "text": "Shui Jin Gui, the Golden Water Turtle, is one of Wuyi's four famous bushes, grown from cuttings and made into rock oolong. Two explanations of the name are told. In the local legend, an abbot of Leishi temple found the bush beside a ditch after heavy rain, close to a pool, and from a distance its crossing branches looked like a great golden turtle. In the other, the name comes from its dense leaves, which shine like a turtle's golden back.",
     "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "japan-volatiles-2026",
-      "seimei-genome-2024"
+      "global-tea-hut-2019-09-p45",
+      "wikipedia-zh-shuijingui"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Parentage and test",
-        "text": "Sofu is Yabukita crossed with Shizu Inzatsu 131. The father’s name tells its history: inzatsu means Indian hybrid, and the plant was selected in Shizuoka from the seedlings of a tea brought from India. A 2021 DNA study confirmed both parents of Sofu, and its chloroplast DNA, which follows the mother alone, matched Yabukita. So a quarter or so of its inheritance reaches back to the large leaf teas of northeast India, in a country whose green tea plants are otherwise close kin to one another.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both parents and maternity confirmed in opened text; genome grouping opened",
-        "evidenceIds": [
-          "EVIDENCE-7B1747E2C1E4F5FAA93CC45D",
-          "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
-          "EVIDENCE-CD8E7DCDA5BAA76B774518C0",
-          "EVIDENCE-430E2412FB683530B5A88C88"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "song-zhong:definition",
-    "pageId": "song-zhong",
-    "sectionKey": "definition",
-    "label": "The Song variety",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "song-zhong"
-    },
-    "terms": [
-      {
-        "original": "宋种",
-        "pinyin": "song zhong",
-        "gloss": "Song variety"
-      },
-      {
-        "original": "宋茶",
-        "pinyin": "song cha",
-        "gloss": "Song tea"
-      },
-      {
-        "original": "黄枝香",
-        "pinyin": "huang zhi xiang",
-        "gloss": "yellow sprig aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the name covers",
-    "text": "Song Zhong, Song variety, is the name on Phoenix Mountain for its oldest line of tea trees and for the bushes grown from them. It covers a lineage rather than one registered plant: several old trees carry it, each with its own character, and many belong to the scent group Huang Zhi Xiang. Some of the trees are claimed to be nearly a thousand years old, though none of those ages has been proven. Most tea sold as Song Zhong comes from later grafts and cuttings, so the name speaks of descent and not of the age of the bush.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p2"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the name covers",
-        "text": "Song Zhong, Song variety, is the name on Phoenix Mountain for its oldest line of tea trees and for the bushes grown from them. It covers a lineage rather than one registered plant: several old trees carry it, each with its own character, and many belong to the scent group Huang Zhi Xiang. Some of the trees are claimed to be nearly a thousand years old, though none of those ages has been proven. Most tea sold as Song Zhong comes from later grafts and cuttings, so the name speaks of descent and not of the age of the bush.",
+        "scope": "The Wuyi cultivar, the oolong made from it and its name",
+        "text": "Shui Jin Gui, the Golden Water Turtle, is one of Wuyi's four famous bushes, grown from cuttings and made into rock oolong. Two explanations of the name are told. In the local legend, an abbot of Leishi temple found the bush beside a ditch after heavy rain, close to a pool, and from a distance its crossing branches looked like a great golden turtle. In the other, the name comes from its dense leaves, which shine like a turtle's golden back.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; age kept as a claim, as on the live Phoenix Mountain page",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both name stories opened in the Chinese encyclopedia; temple legend carried here in place of the court case",
         "evidenceIds": [
-          "EVIDENCE-7F4E64F2B8794E9BDE37642D",
-          "EVIDENCE-408DE7A73664CCDAFC77193F"
+          "EVIDENCE-A110325CDCD0491930A01C32",
+          "EVIDENCE-5B9A13247BA8076BCB6D513C",
+          "EVIDENCE-6C1977932A79E08998460A39"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "song-zhong:huang-zhi-xiang",
-    "pageId": "song-zhong",
-    "sectionKey": "huang-zhi-xiang",
-    "label": "Huang Zhi Xiang, the gardenia scent",
+    "claimId": "shui-jin-gui:leaf-why",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "leaf-why",
+    "label": "A lively leaf on paper",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "song-zhong"
+      "cultivar": "shui-jin-gui"
     },
     "terms": [
       {
-        "original": "黄枝香",
-        "pinyin": "huang zhi xiang",
-        "gloss": "yellow sprig aroma"
+        "original": "可可碱",
+        "pinyin": "kěkě jiǎn",
+        "gloss": "theobromine"
       },
       {
-        "original": "黄栀",
-        "pinyin": "huang zhi",
-        "gloss": "gardenia"
-      },
-      {
-        "original": "东方红",
-        "pinyin": "dong fang hong",
-        "gloss": "the East is Red"
+        "original": "茶氨酸",
+        "pinyin": "chá ānsuān",
+        "gloss": "theanine"
       }
     ],
     "rev": 1,
-    "scope": "The scent name and its tie to Song Zhong",
-    "text": "Huang Zhi Xiang is usually written as yellow sprig. Said aloud it is the same as the scent of huang zhi, the gardenia, and that is how a scholar of the mountain writes it. It is a scent group with many strains: one 2025 study files seven under it, Song Zhong, Dong Fang Hong and Ya Shi among them. So a tea marked Huang Zhi Xiang without the words Song Zhong claims the scent, and says nothing about an old tree or its line.",
+    "scope": "Fresh leaf of the cultivar as measured in one study",
+    "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
     "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-isotope-2025"
+      "chen-2018-wuyi-metabolites"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The scent name and its tie to Song Zhong",
-        "text": "Huang Zhi Xiang is usually written as yellow sprig. Said aloud it is the same as the scent of huang zhi, the gardenia, and that is how a scholar of the mountain writes it. It is a scent group with many strains: one 2025 study files seven under it, Song Zhong, Dong Fang Hong and Ya Shi among them. So a tea marked Huang Zhi Xiang without the words Song Zhong claims the scent, and says nothing about an old tree or its line.",
+        "scope": "Fresh leaf of the cultivar as measured in one study",
+        "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Gardenia spelling read in the article; seven strains counted in the study",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened and table read; several times corrected to more than twice",
         "evidenceIds": [
-          "EVIDENCE-B06F278B9D1DA8419F7AE477",
-          "EVIDENCE-34A25F731315C9439E096B1E"
+          "EVIDENCE-6330B8057AE56134BDAB96C4",
+          "EVIDENCE-69E8556664146CAAF696FA24",
+          "EVIDENCE-7460B5E3B5F0015950499039"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "song-zhong:notice",
-    "pageId": "song-zhong",
+    "claimId": "shui-jin-gui:notice",
+    "pageId": "shui-jin-gui",
     "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "song-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of Song Zhong and Huang Zhi Xiang, not of one lot",
-    "text": "Gardenia with ripe stone fruit, honey, sometimes baked sweet potato, a smooth and rich liquor, and a sweetness that lingers.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of Song Zhong and Huang Zhi Xiang, not of one lot",
-        "text": "Gardenia with ripe stone fruit, honey, sometimes baked sweet potato, a smooth and rich liquor, and a sweetness that lingers.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three of five places agree",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "song-zhong:old-trees-why",
-    "pageId": "song-zhong",
-    "sectionKey": "old-trees-why",
-    "label": "What great age does to the scent",
-    "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "song-zhong"
+      "cultivar": "shui-jin-gui"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Tree age in Dancong generally",
-    "text": "People on the mountain value these trees for depth, and there is now a measurement behind the word. A 2026 study compared Dancong from trees in five age bands, from 10 to 400 years, and across eleven scent types. The older the tree, the more aroma compounds the tea had, in amount and in variety. Trees of 200 years and more were richer in sesquiterpenes, which are large, slow, woody molecules, and in relatives of indole, a compound found in jasmine. The authors describe the result as a deep woody and floral base under the lighter notes. Age does not replace the plant, though. Each strain kept a few marker compounds of its own.",
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
     "sourceIds": [
-      "wang-tree-age-2026"
+      "global-tea-hut-2019-09-p45"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Tree age in Dancong generally",
-        "text": "People on the mountain value these trees for depth, and there is now a measurement behind the word. A 2026 study compared Dancong from trees in five age bands, from 10 to 400 years, and across eleven scent types. The older the tree, the more aroma compounds the tea had, in amount and in variety. Trees of 200 years and more were richer in sesquiterpenes, which are large, slow, woody molecules, and in relatives of indole, a compound found in jasmine. The authors describe the result as a deep woody and floral base under the lighter notes. Age does not replace the plant, though. Each strain kept a few marker compounds of its own.",
+        "scope": "Common impressions of the style, never one lot",
+        "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Abstract opened on DOAJ, quote matched; address changed from the closed one",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; matches word for sense",
         "evidenceIds": [
-          "EVIDENCE-50E37329CBABFEC8553FC0EC",
-          "EVIDENCE-3A5E818AF1C02079738631E1"
+          "EVIDENCE-487BC212D47BF71224B4778F"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "song-zhong:origin",
-    "pageId": "song-zhong",
-    "sectionKey": "origin",
-    "label": "Brought down, or born here",
+    "claimId": "shui-jin-gui:parentage-why",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "parentage-why",
+    "label": "What the DNA says about its family",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "song-zhong"
+      "cultivar": "shui-jin-gui"
     },
     "terms": [
       {
-        "original": "红茵",
-        "pinyin": "hong yin",
-        "gloss": "an early tea of the mountain"
+        "original": "武夷菜茶",
+        "pinyin": "Wǔyí càichá",
+        "gloss": "Wuyi Cai Cha, vegetable tea"
       },
       {
-        "original": "鸟嘴茶",
-        "pinyin": "niao zui cha",
-        "gloss": "bird beak tea"
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
       }
     ],
     "rev": 1,
-    "scope": "Competing accounts of origin",
-    "text": "Where these trees first came from is not settled. Some historians say the first tea was carried south from Wuyi in Fujian, others that wild trees were found on the mountain itself. The local scholar Huang Bai Zi takes the second side: he derives the mountain’s Shuixian from an older local tea called Hongyin, by way of the leaf once known as Bird Beak. DNA leaves both doors open. In a 2022 study the chloroplast genomes of Dancong and Fujian oolong plants lay very close together, which fits a shared past but does not show which way the trees travelled.",
+    "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
+    "text": "Shui Jin Gui has no recorded parents. It was selected from Wuyi Cai Cha, the seed-grown tea of these mountains, where each plant is a new mix. A 2022 comparison of chloroplast DNA, which passes down the mother's side only, placed it beside Shui Xian. The two stood somewhat apart from the other oolongs compared, among the lines that branched off early. That points to an old shared mother line. It does not show that either bush came from the other, and it says nothing about the pollen side.",
     "sourceIds": [
-      "global-tea-hut-2018-07-p4",
-      "global-tea-hut-2022-06-p23",
+      "jiang-2024-fujian-snp",
       "liu-2022-oolong-chloroplast"
     ],
     "reviewState": "approved",
@@ -667,309 +444,501 @@ export const PART: readonly DraftClaim[] = [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Competing accounts of origin",
-        "text": "Where these trees first came from is not settled. Some historians say the first tea was carried south from Wuyi in Fujian, others that wild trees were found on the mountain itself. The local scholar Huang Bai Zi takes the second side: he derives the mountain’s Shuixian from an older local tea called Hongyin, by way of the leaf once known as Bird Beak. DNA leaves both doors open. In a 2022 study the chloroplast genomes of Dancong and Fujian oolong plants lay very close together, which fits a shared past but does not show which way the trees travelled.",
+        "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
+        "text": "Shui Jin Gui has no recorded parents. It was selected from Wuyi Cai Cha, the seed-grown tea of these mountains, where each plant is a new mix. A 2022 comparison of chloroplast DNA, which passes down the mother's side only, placed it beside Shui Xian. The two stood somewhat apart from the other oolongs compared, among the lines that branched off early. That points to an old shared mother line. It does not show that either bush came from the other, and it says nothing about the pollen side.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both accounts read in full; chloroplast finding opened",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened; quotes matched",
         "evidenceIds": [
-          "EVIDENCE-614E5B0E39809ADB1303F01D",
-          "EVIDENCE-C03E6AA82953E9A12D0A09FB",
-          "EVIDENCE-421658FE3FACB4D0F370C1B6"
+          "EVIDENCE-05EF2A623CF38A3EA2CFADCE",
+          "EVIDENCE-15AB7F748FCC7D80D0482B45",
+          "EVIDENCE-87DDD2648B24A77951B84F31"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "sticky-rice:common-impressions",
-    "pageId": "sticky-rice",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
+    "claimId": "shui-jin-gui:plant",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "plant",
+    "label": "The bush and where it grows",
+    "axis": "plant",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "sticky-rice"
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "社葛寨",
+        "pinyin": "Shègé Zhài",
+        "gloss": "Shegezhai peak"
+      },
+      {
+        "original": "牛栏坑",
+        "pinyin": "Niúlán Kēng",
+        "gloss": "cattle pen ravine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin site and habit of the cultivar",
+    "text": "The first site named is below Shegezhai Peak in Niulan Keng, one of the ravines of the rock core, and most of the bushes are still in the inner mountains. Shui Jin Gui is a medium-sized bush with dense branches and dark, oval leaves that have a raised surface, slightly wavy edges, tiny sharp teeth and a way of folding inward. The buds are green and purple. It gives a middling crop.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin site and habit of the cultivar",
+        "text": "The first site named is below Shegezhai Peak in Niulan Keng, one of the ravines of the rock core, and most of the bushes are still in the inner mountains. Shui Jin Gui is a medium-sized bush with dense branches and dark, oval leaves that have a raised surface, slightly wavy edges, tiny sharp teeth and a way of folding inward. The buds are green and purple. It gives a middling crop.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; peak name corrected to Shegezhai, which the Chinese encyclopedia also gives",
+        "evidenceIds": [
+          "EVIDENCE-2FDCE4BA9F7B6914783FD9E9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-xian:definition",
+    "pageId": "shui-xian",
+    "sectionKey": "definition",
+    "label": "A big-leafed bush from northern Fujian",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      },
+      {
+        "original": "建阳",
+        "pinyin": "Jiànyáng",
+        "gloss": "Jianyang, a district of northern Fujian"
+      },
+      {
+        "original": "建瓯",
+        "pinyin": "Jiàn'ōu",
+        "gloss": "Jian'ou, a city of northern Fujian"
+      },
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, home and use of the cultivar",
+    "text": "Shui Xian is a tea cultivar from northern Fujian, from the country around Jianyang and Jian'ou, just south of Wuyi. Its name is written with the characters for water immortal, which are also the Chinese word for the narcissus, but it has nothing to do with that flower. In Wuyi it became, with Rou Gui, one of the two bushes that stand for rock tea.",
+    "sourceIds": [
+      "wiki-shuixian-zh",
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, home and use of the cultivar",
+        "text": "Shui Xian is a tea cultivar from northern Fujian, from the country around Jianyang and Jian'ou, just south of Wuyi. Its name is written with the characters for water immortal, which are also the Chinese word for the narcissus, but it has nothing to do with that flower. In Wuyi it became, with Rou Gui, one of the two bushes that stand for rock tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia and 2024 study opened; home agrees with the live rock tea page",
+        "evidenceIds": [
+          "EVIDENCE-82097825E3DD31C77BBC2C69",
+          "EVIDENCE-BDA529E416EA3FE58411D97A",
+          "EVIDENCE-EBB18A437C2447A68AE9BBCB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-xian:history",
+    "pageId": "shui-xian",
+    "sectionKey": "history",
+    "label": "The tree by the temple",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "建阳",
+        "pinyin": "Jiànyáng",
+        "gloss": "Jianyang, a district of northern Fujian"
+      },
+      {
+        "original": "祝仙洞",
+        "pinyin": "zhù xiān dòng",
+        "gloss": "Zhu Xian cave"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin stories of the first bush",
+    "text": "How the bush was found is told as legend. In one telling a Fujian man came on a large tea tree beside a temple, in the reign of the emperor Kangxi, its branches squeezed into twisted shapes by the temple wall, and he dug it out and planted it at home. In another a farmer found it at the mouth of a cave near Dahu village in Jianyang, and the cave's name slid in local speech into Shui Xian. The dates differ, but the second story and the first both belong to Fujian under the Qing.",
+    "sourceIds": [
+      "wiki-shuixian-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin stories of the first bush",
+        "text": "How the bush was found is told as legend. In one telling a Fujian man came on a large tea tree beside a temple, in the reign of the emperor Kangxi, its branches squeezed into twisted shapes by the temple wall, and he dug it out and planted it at home. In another a farmer found it at the mouth of a cave near Dahu village in Jianyang, and the cave's name slid in local speech into Shui Xian. The dates differ, but the second story and the first both belong to Fujian under the Qing.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Temple telling opened; cave telling in three or more Chinese accounts; conflicting dates left out",
+        "evidenceIds": [
+          "EVIDENCE-D61C156DF3CB94D3799AC383"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-xian:lookalikes",
+    "pageId": "shui-xian",
+    "sectionKey": "lookalikes",
+    "label": "Phoenix Shui Xian is another plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "凤凰水仙",
+        "pinyin": "Fènghuáng shuǐ xiān",
+        "gloss": "Phoenix Shui Xian"
+      },
+      {
+        "original": "漳平水仙",
+        "pinyin": "Zhāngpíng shuǐ xiān",
+        "gloss": "Zhangping Shui Xian, pressed squares"
+      }
+    ],
+    "rev": 1,
+    "scope": "Confusable names",
+    "text": "Phoenix Shui Xian, on Phoenix Mountain in Guangdong, shares the name but is a separate local population. It is the stock from which farmers picked out the Dancong strains over generations, so it is not the Fujian bush moved south. Zhangping Shui Xian is different again: there the name points to the pressed square cake.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Confusable names",
+        "text": "Phoenix Shui Xian, on Phoenix Mountain in Guangdong, shares the name but is a separate local population. It is the stock from which farmers picked out the Dancong strains over generations, so it is not the Fujian bush moved south. Zhangping Shui Xian is different again: there the name points to the pressed square cake.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened for the Dancong stock; separate population agreed by 4 of 6",
+        "evidenceIds": [
+          "EVIDENCE-81D283FAA37A650962D2A850"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-xian:made-into",
+    "pageId": "shui-xian",
+    "sectionKey": "made-into",
+    "label": "One bush, several teas",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "菜茶",
+        "pinyin": "càichá",
+        "gloss": "Cai Cha, vegetable tea"
+      },
+      {
+        "original": "漳平水仙",
+        "pinyin": "Zhāngpíng shuǐ xiān",
+        "gloss": "Zhangping Shui Xian, pressed squares"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made from the cultivar",
+    "text": "In Wuyi it becomes rock oolong, and in the later twentieth century Shui Xian and Cai Cha, the old mixed seedling bushes, were the two main materials of the mountain. In Zhangping, in the south west of Fujian, the rolled leaf is pressed in a square wooden mould into small cakes, a craft that is now on China's national heritage list.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p55",
+      "wiki-shuixian-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made from the cultivar",
+        "text": "In Wuyi it becomes rock oolong, and in the later twentieth century Shui Xian and Cai Cha, the old mixed seedling bushes, were the two main materials of the mountain. In Zhangping, in the south west of Fujian, the rolled leaf is pressed in a square wooden mould into small cakes, a craft that is now on China's national heritage list.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources opened; Guangdong line cut because it blurs with Phoenix Shui Xian",
+        "evidenceIds": [
+          "EVIDENCE-2483CF3D291773D829DEFE72",
+          "EVIDENCE-E08E6B17D1868E5E51C26007",
+          "EVIDENCE-202BACC2AD342B20C894DB4B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-xian:notice",
+    "pageId": "shui-xian",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Sticky rice",
-    "text": "In sticky rice ripe pu’er, almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
-    "sourceIds": [],
+    "scope": "General impressions across teas of the cultivar",
+    "text": "People often notice an orchid scent, a smooth, thick, soft liquor with lasting sweetness, and more weight in the mouth than lift in the nose. Old-bush teas add wood and a hint of bamboo leaf or rice.",
+    "sourceIds": [
+      "zheng-laocong-2025"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Sticky rice",
-        "text": "In sticky rice ripe pu’er, almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Each claim matches the research note's drinking list: the cooked sticky rice smell (8 of 8), soft and sweet (5 of 8), creamy with coconut milk, pandan or vanilla (4 of 8), and the split on staying power (4 for, 3 against, 3 that it covers the tea). The wording says how many people notice each one without overclaiming. It talks only about ripe pu'er, so it gives no ripe taste to the green or raw teas the research says also carry the herb. It has no em dashes or superlatives and follows the house voice.",
-        "evidenceIds": []
+        "scope": "General impressions across teas of the cultivar",
+        "text": "People often notice an orchid scent, a smooth, thick, soft liquor with lasting sweetness, and more weight in the mouth than lift in the nose. Old-bush teas add wood and a hint of bamboo leaf or rice.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study introduction opened for orchid, wood and bamboo leaf; body agreed by 4 of 6",
+        "evidenceIds": [
+          "EVIDENCE-E67683B6AF3A1B449B90B3FB"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "sticky-rice:definition",
-    "pageId": "sticky-rice",
-    "sectionKey": "definition",
-    "label": "What sticky rice means on a tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "sticky-rice"
-    },
-    "terms": [
-      {
-        "original": "糯米香",
-        "pinyin": "nuò mǐ xiāng",
-        "gloss": "sticky rice scent, the herb"
-      }
-    ],
-    "rev": 2,
-    "scope": "Sticky rice",
-    "text": "Sticky rice on a tea’s name usually means the dried leaf of a southern Yunnan herb has been mixed in, though a ripe pu’er can carry some of the scent with nothing added. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sticky rice",
-        "text": "Sticky rice on a tea’s name means the dried leaf of a southern Yunnan herb has been mixed in. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea: the scent comes from the leaf.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Each claim is in the research note's agreed list: the scent comes from a herb leaf and not from rice (6 of 8 sources), the herb grows in southern Yunnan (5 of 8), it smells of sticky rice when dried (5 of 8), and it is blended into the tea (5 of 8). The section also does not tie the word to ripe pu'er, which matches the research's finding that it is used across types (class: any).",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Sticky rice",
-        "text": "Sticky rice on a tea’s name usually means the dried leaf of a southern Yunnan herb has been mixed in, though a ripe pu’er can carry some of the scent with nothing added. The herb is called nuo mi xiang, sticky rice scent, because its leaf smells of cooked glutinous rice once dried. There is no rice in the tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sticky-rice:the-herb",
-    "pageId": "sticky-rice",
-    "sectionKey": "the-herb",
-    "label": "The herb",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "sticky-rice"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sticky rice",
-    "text": "Nuo mi xiang is a plant of the acanthus family that grows in the forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea, and only a small share of herb goes in.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sticky rice",
-        "text": "Nuo mi xiang is a plant of the acanthus family that grows in the forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea, and only a small share of herb goes in.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim in the section is in the research note's agreed list: the acanthus family, the forest around Mengla in Xishuangbanna, the seller name Semnostachya menglaensis filed by Kew under Strobilanthes tonkinensis, the Dai habit of adding the leaf to tea, and the small share of herb in the blend. It also never ties the herb to one type of tea, which fits the research placing it as class any.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "suan-gan-cha:common-impressions",
-    "pageId": "suan-gan-cha",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "grade",
-    "basis": "trade_knowledge",
+    "claimId": "shui-xian:old-bush-why",
+    "pageId": "shui-xian",
+    "sectionKey": "old-bush-why",
+    "label": "What the old bushes smell of",
+    "axis": "plant",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "suan-gan-cha"
+      "cultivar": "shui-xian"
     },
     "terms": [
       {
-        "original": "酸柑茶",
-        "pinyin": "suān gān chá",
-        "gloss": "sour citrus tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
-    "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
-        "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together. To drink it, a piece is broken off the hard fruit and brewed with hot water.",
-        "approvedAt": "2026-11-30",
-        "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
-        "evidenceIds": []
+        "original": "老丛",
+        "pinyin": "lǎo cóng",
+        "gloss": "old bush"
       },
       {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
-        "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
-        "approvedAt": "2026-11-30",
-        "reason": "Brewing line taken out: tea pages carry no brewing (Adrian, 2026-11-30)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "suan-gan-cha:definition",
-    "pageId": "suan-gan-cha",
-    "sectionKey": "definition",
-    "label": "What Suan Gan Cha is",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "suan-gan-cha"
-    },
-    "terms": [
-      {
-        "original": "酸柑茶",
-        "pinyin": "suān gān chá",
-        "gloss": "sour citrus tea"
-      }
-    ],
-    "rev": 3,
-    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
-    "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own. It is not a pu’er: the leaf inside is Taiwanese tea, today most often oolong or red tea, and in the old farmhouse way it was the broken leaf left over from making the year’s tea. It is often compared with pu’er only because it is pressed hard and keeps for many years.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
-        "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own: tea leaf is one of its ingredients, but it is not a dark tea, a pu’er or any of the six families, and it is made in a way none of them is.",
-        "approvedAt": "2026-11-30",
-        "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
-        "text": "Suan gan cha, sour citrus tea, is pu’er made inside a whole citrus fruit, a Hakka way of keeping tea from Taiwan. The pu’er is packed into the emptied fruit with its flesh and herbs, and the two are cured together until they are one hard piece.",
-        "approvedAt": "2026-11-30",
-        "reason": "Adrian 2026-11-30: sour citrus is pu'er in orange",
-        "evidenceIds": []
-      },
-      {
-        "rev": 3,
-        "origin": "approved",
-        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
-        "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own. It is not a pu’er: the leaf inside is Taiwanese tea, today most often oolong or red tea, and in the old farmhouse way it was the broken leaf left over from making the year’s tea. It is often compared with pu’er only because it is pressed hard and keeps for many years.",
-        "approvedAt": "2026-11-30",
-        "reason": "Research 2026-11-30: Taiwanese oolong, red tea or leftover tea, not pu'er (Hakka Affairs Council, Taiwan Panorama, Epoch Times, Ho Shiuan, Leafhopper, yong-cha)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "suan-gan-cha:how-made",
-    "pageId": "suan-gan-cha",
-    "sectionKey": "how-made",
-    "label": "How it is made",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "suan-gan-cha"
-    },
-    "terms": [
-      {
-        "original": "酸柑茶",
-        "pinyin": "suān gān chá",
-        "gloss": "sour citrus tea"
+        "original": "丛味",
+        "pinyin": "cóng wèi",
+        "gloss": "cong flavour, old-bush flavour"
       }
     ],
     "rev": 1,
-    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: how-made",
-    "text": "It starts with the tiger head citrus, a big, thick-skinned fruit far too sour to eat. The top is cut open and the flesh scooped out, then mixed back with tea leaf and herbs, most often perilla and liquorice, and packed into the empty skin. The fruit is then steamed, pressed, roasted and dried in the sun over and over, for about half a year, until it is as hard as a stone. It is made in the Hakka hill country of Hsinchu and Miaoli, and sellers call it Taiwan’s own pressed tea.",
-    "sourceIds": [],
+    "scope": "Aroma chemistry of old-bush Wuyi Shui Xian",
+    "text": "The scent people look for in old-bush Shui Xian is called cong flavour. A 2025 study had a trained panel taste 12 such Wuyi teas, and they described it as woody, like the leaf that wraps rice dumplings, and like sticky rice. Earlier papers also speak of moss, but this panel found none. When the compounds were smelled one at a time, none was the flavour on its own. Theaspirone and delta-decalactone gave the woody side and 2-acetylpyrrole the rice. The paper calls the flavour especially typical of Shui Xian over 50 years old, without showing what age does to make it.",
+    "sourceIds": [
+      "zheng-laocong-2025"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: how-made",
-        "text": "It starts with the tiger head citrus, a big, thick-skinned fruit far too sour to eat. The top is cut open and the flesh scooped out, then mixed back with tea leaf and herbs, most often perilla and liquorice, and packed into the empty skin. The fruit is then steamed, pressed, roasted and dried in the sun over and over, for about half a year, until it is as hard as a stone. It is made in the Hakka hill country of Hsinchu and Miaoli, and sellers call it Taiwan’s own pressed tea.",
-        "approvedAt": "2026-11-30",
-        "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
-        "evidenceIds": []
+        "scope": "Aroma chemistry of old-bush Wuyi Shui Xian",
+        "text": "The scent people look for in old-bush Shui Xian is called cong flavour. A 2025 study had a trained panel taste 12 such Wuyi teas, and they described it as woody, like the leaf that wraps rice dumplings, and like sticky rice. Earlier papers also speak of moss, but this panel found none. When the compounds were smelled one at a time, none was the flavour on its own. Theaspirone and delta-decalactone gave the woody side and 2-acetylpyrrole the rice. The paper calls the flavour especially typical of Shui Xian over 50 years old, without showing what age does to make it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: panel, 12 samples, no moss, compounds and 50 years checked",
+        "evidenceIds": [
+          "EVIDENCE-4F4BD8FD10242CC73A356CDC"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "suan-gan-cha:what-it-tells",
-    "pageId": "suan-gan-cha",
-    "sectionKey": "what-it-tells",
-    "label": "What the name does and does not tell you",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
+    "claimId": "shui-xian:parentage-why",
+    "pageId": "shui-xian",
+    "sectionKey": "parentage-why",
+    "label": "Three sets of chromosomes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "suan-gan-cha"
+      "cultivar": "shui-xian"
     },
     "terms": [
       {
-        "original": "酸柑茶",
-        "pinyin": "suān gān chá",
-        "gloss": "sour citrus tea"
+        "original": "三倍体",
+        "pinyin": "sān bèi tǐ",
+        "gloss": "triploid"
       }
     ],
-    "rev": 3,
-    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
-    "text": "Sour citrus tea tells you the tea was cured inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
-    "sourceIds": [],
+    "rev": 1,
+    "scope": "Genetic make-up and ancestry",
+    "text": "Most tea plants carry two sets of chromosomes. Shui Xian is a natural triploid, with three. A 2021 study read its chloroplast DNA, which passes down the mother's side, and found it very close to ordinary small-leaf Chinese tea, so the mother's line is Camellia sinensis. Yet it lacked a stretch of 335 letters that none of 292 other tea cultivars lacked, while four other Camellia species lacked it too. The authors concluded that the bush arose from a cross between two parental species, with some exchange between camellias along the way. Which plants they were is still unknown.",
+    "sourceIds": [
+      "li-cp-2021"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
-        "text": "Sour citrus tea tells you the tea was made inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
-        "approvedAt": "2026-11-30",
-        "reason": "Tea hierarchy audit, 2026-11-30 (Adrian: research every tea before writing): the Aged Sour Citrus Tea was written up as a dark tea. Sources read: Hakka Affairs Council (webc.hakka.gov.tw), Hao Shi Tea and Yushi Tea listings on Pinkoi, Ho Shiuan Tea",
-        "evidenceIds": []
-      },
+        "scope": "Genetic make-up and ancestry",
+        "text": "Most tea plants carry two sets of chromosomes. Shui Xian is a natural triploid, with three. A 2021 study read its chloroplast DNA, which passes down the mother's side, and found it very close to ordinary small-leaf Chinese tea, so the mother's line is Camellia sinensis. Yet it lacked a stretch of 335 letters that none of 292 other tea cultivars lacked, while four other Camellia species lacked it too. The authors concluded that the bush arose from a cross between two parental species, with some exchange between camellias along the way. Which plants they were is still unknown.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: 292 cultivars, 335 letters, two parental species",
+        "evidenceIds": [
+          "EVIDENCE-7A2A1E52978BAAA77F468F43"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-xian:plant",
+    "pageId": "shui-xian",
+    "sectionKey": "plant",
+    "label": "A small tree left unpruned",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
       {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
-        "text": "Sour citrus tea tells you the pu’er was cured inside a tiger head citrus with its flesh. It does not tell you which pu’er went in, which herbs, or who made it.",
-        "approvedAt": "2026-11-30",
-        "reason": "Adrian 2026-11-30: sour citrus is pu'er in orange",
-        "evidenceIds": []
-      },
+        "original": "小乔木",
+        "pinyin": "xiǎo qiáo mù",
+        "gloss": "small tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Growth habit, season and propagation",
+    "text": "Shui Xian grows as a small tree with large leaves, and it buds late in spring. In Wuyi it is by custom never pruned, so the bushes often reach about 2 metres, well above the low shrubs around them. It was registered as a national variety in 1985, and it is multiplied only from cuttings, so every bush is genetically the same plant.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p55",
+      "li-cp-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
       {
-        "rev": 3,
+        "rev": 1,
         "origin": "approved",
-        "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
-        "text": "Sour citrus tea tells you the tea was cured inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
-        "approvedAt": "2026-11-30",
-        "reason": "Research 2026-11-30: Taiwanese oolong, red tea or leftover tea, not pu'er (Hakka Affairs Council, Taiwan Panorama, Epoch Times, Ho Shiuan, Leafhopper, yong-cha)",
-        "evidenceIds": []
+        "scope": "Growth habit, season and propagation",
+        "text": "Shui Xian grows as a small tree with large leaves, and it buds late in spring. In Wuyi it is by custom never pruned, so the bushes often reach about 2 metres, well above the low shrubs around them. It was registered as a national variety in 1985, and it is multiplied only from cuttings, so every bush is genetically the same plant.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2021 study opened for height and registration GS13009-1985",
+        "evidenceIds": [
+          "EVIDENCE-A62611912A72F933782F4752",
+          "EVIDENCE-ECEFF13E952C3ACDD9BF95BC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "si-ji-chun:definition",
+    "pageId": "si-ji-chun",
+    "sectionKey": "definition",
+    "label": "What Si Ji Chun is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "si-ji-chun"
+    },
+    "terms": [
+      {
+        "original": "四季春",
+        "pinyin": "si ji chun",
+        "gloss": "four seasons spring"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Si Ji Chun, four seasons spring, is a small-leaf bush that no breeding station made, so it has no Taiwan Tea number. The name means that it keeps flushing through the year as other bushes do in spring, with at least four harvests. It is one of the three most planted teas in Taiwan. Most of it grows in the low hills of Nantou.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity and name",
+        "text": "Si Ji Chun, four seasons spring, is a small-leaf bush that no breeding station made, so it has no Taiwan Tea number. The name means that it keeps flushing through the year as other bushes do in spring, with at least four harvests. It is one of the three most planted teas in Taiwan. Most of it grows in the low hills of Nantou.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: No number, harvests and acreage opened in two sources",
+        "evidenceIds": [
+          "EVIDENCE-301588FD931FFE86FB3A8074",
+          "EVIDENCE-EEF5D7B77B83D4631DCF1B62"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "si-ji-chun:dna-why",
+    "pageId": "si-ji-chun",
+    "sectionKey": "dna-why",
+    "label": "Why DNA points to Qing Xin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "si-ji-chun"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "tie guan yin",
+        "gloss": "the Muzha and Anxi cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "DNA evidence and the Tieguanyin account",
+    "text": "A bush hands its chloroplast and mitochondrial DNA down through the seed parent, so matching markers there point to a shared mother's line. A 2014 study found Si Ji Chun and Qing Xin identical on all ten such markers it used, and only 0.21 apart overall, on a scale where Taiwan's teas averaged 0.49. The authors conclude that Si Ji Chun came from Qing Xin. An older account says it was born of Tieguanyin, the bush its home hills are known for. The same study placed Tieguanyin on a different branch, which does not support that.",
+    "sourceIds": [
+      "global-tea-hut-2019-11-p4",
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "DNA evidence and the Tieguanyin account",
+        "text": "A bush hands its chloroplast and mitochondrial DNA down through the seed parent, so matching markers there point to a shared mother's line. A 2014 study found Si Ji Chun and Qing Xin identical on all ten such markers it used, and only 0.21 apart overall, on a scale where Taiwan's teas averaged 0.49. The authors conclude that Si Ji Chun came from Qing Xin. An older account says it was born of Tieguanyin, the bush its home hills are known for. The same study placed Tieguanyin on a different branch, which does not support that.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Distances, ten markers and branches checked in the study; the older account quoted",
+        "evidenceIds": [
+          "EVIDENCE-B34183971C6513EE5FE522E9",
+          "EVIDENCE-14AC1B91A7495F534AEA4B6C"
+        ]
       }
     ],
     "pageVisibility": "public"

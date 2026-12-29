@@ -55804,6 +55804,1240 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "da-wu-ye:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "da-wu-ye"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "大乌叶",
+          "pinyin": "da wu ye",
+          "gloss": "big dark leaf"
+        },
+        {
+          "original": "白叶",
+          "pinyin": "bai ye",
+          "gloss": "white leaf"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name, leaf and scent family",
+          "text": "Da Wu Ye, big dark leaf, is one of the everyday working bushes of Phoenix Mountain, grown on a good part of its slopes. The old Phoenix Shuixian bushes are mostly classed by leaf, the dark ones as wu ye and the pale ones as bai ye, and this is a dark one with a broad blade. By scent it belongs to the gardenia family, Huang Zhi Xiang. More than one bush on the mountain has been called by the name.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the dark and pale classes read in the Phoenix Mountain article; scent family matched in the isotope study",
+          "evidence_ids": [
+            "EVIDENCE-B06F278B9D1DA8419F7AE477",
+            "EVIDENCE-727C7A1C08F0B55CD9B6C6EF"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "da-wu-ye:ba-xian-story",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "da-wu-ye"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "八仙",
+          "pinyin": "ba xian",
+          "gloss": "eight immortals"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "A name story, told as a story",
+          "text": "The story of Ba Xian, eight immortals, begins with a Da Wu Ye. As it is told, cuttings were taken from an old tree of that name late in the Qing dynasty, eight of them took root, and the eight became a tea of their own. A cutting is a copy of the tree it came from, yet Ba Xian is now counted an orchid tea and Da Wu Ye a gardenia one. The old tree may have been a different dark leaf from the one grown under the name today, or two close teas may simply have been sorted apart by the nose.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; told as a story and the mismatch of scent is stated",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "da-wu-ye:dna-why",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "da-wu-ye"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "One sample in one chloroplast study",
+          "text": "Da Wu Ye was one of 30 Dancong kinds in a 2022 study of the chloroplast, the part of the leaf cell whose DNA comes down from the seed parent alone. Its closest partner was Tuo Fu Hou, another gardenia bush. It did not pair with Ba Xian, whose neighbour was Lei Kou Chai, although the story says Ba Xian grew from Da Wu Ye cuttings. The genomes of all these teas are very alike, and the bush sampled need not be the old tree in the story, so the study neither proves the story nor ends it.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+          "evidence_ids": [
+            "EVIDENCE-A7649D68E928E2824AAE3FC2"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:strain-names",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "娘仔伞",
+          "pinyin": "niang zai san",
+          "gloss": "a bride's umbrella, a tree name"
+        },
+        {
+          "original": "竹叶",
+          "pinyin": "zhu ye",
+          "gloss": "bamboo leaf"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "How Dancong strains are named",
+          "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Huang Bai Zi article opened; all three counts read on pages 27 and 29",
+          "evidence_ids": [
+            "EVIDENCE-C8EEAF024ABDFE4ECDA551EF",
+            "EVIDENCE-C51A02282F2BE9C8F22F2EE5",
+            "EVIDENCE-56E03F8FCF6D7AB1ED346D10"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:strain-count",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Counts of names and trees",
+          "text": "There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Huang Bai Zi article opened; 136, 5,120 and 123 read on page 29",
+          "evidence_ids": [
+            "EVIDENCE-5D09CA704EB7CF21A4941D8A",
+            "EVIDENCE-425FF499630169C9866201B0",
+            "EVIDENCE-A8951866111F9477714D3B21",
+            "EVIDENCE-E1C426B79471C85C9F19C240"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dong-fang-hong:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "dong-fang-hong"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "东方红",
+          "pinyin": "dong fang hong",
+          "gloss": "the East is red"
+        },
+        {
+          "original": "宋种1号",
+          "pinyin": "song zhong yi hao",
+          "gloss": "Song variety number one"
+        },
+        {
+          "original": "李仔坪",
+          "pinyin": "li zai ping",
+          "gloss": "a village on Wudong"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Identity, place and name",
+          "text": "Dong Fang Hong, the East is Red, is the later name of one of the old Song trees of Phoenix Mountain, also called Song Zhong number one. The tree stood at Li Zai Ping village on Wudong and was a gardenia tea. The name is the title of a song in praise of Mao that was sung all over China in those years, and the tree was given it in that period; accounts differ on the year. Tea sold under it now comes from bushes grown from the old tree.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; scent family matched in the isotope study",
+          "evidence_ids": [
+            "EVIDENCE-B06F278B9D1DA8419F7AE477"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dong-fang-hong:tree",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "dong-fang-hong"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The fate of the mother tree",
+          "text": "The old tree is gone. Accounts from the mountain say it was damaged with an axe in the 1980s, was nursed along behind a fence for some thirty years, and died in 2016. Cuttings and grafts had been taken long before, so the line goes on in younger bushes.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent accounts agree on both events; no document opened",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dong-fang-hong:dna-why",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "dong-fang-hong"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "One sample in one chloroplast study",
+          "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds. That DNA passes down from the seed parent, so it follows the mother line. Dong Fang Hong paired most closely with another bush, You Hua Xiang, and not with the sample called Song Zhong. That name covers several old trees that need not be close kin, and the result fits with that. The genomes were very alike across all 30, so the pairing is a hint and not a proof.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+          "evidence_ids": [
+            "EVIDENCE-A7649D68E928E2824AAE3FC2"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ha-gu-lao:definition",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "ha-gu-lao"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "蛤古捞",
+          "pinyin": "ha gu lao",
+          "gloss": "toad, in local speech"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name and what is not agreed",
+          "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the toad; the reasons and scents differ and the page says so",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "hai-di-lao-zhen:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "hai-di-lao-zhen"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "海底捞针",
+          "pinyin": "hai di lao zhen",
+          "gloss": "to fish a needle from the bottom of the sea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name story and scent family",
+          "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the name read in the Phoenix Mountain article",
+          "evidence_ids": [
+            "EVIDENCE-FB241E2B910BB28657B02639"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "huang-zhi-xiang:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "huang-zhi-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "黄枝香",
+          "pinyin": "huang zhi xiang",
+          "gloss": "yellow branch fragrance"
+        },
+        {
+          "original": "黄栀香",
+          "pinyin": "huang zhi xiang",
+          "gloss": "gardenia fragrance"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name, meaning and what the group covers",
+          "text": "Huang Zhi Xiang is the gardenia scent of Phoenix Dancong, one of the ten the trade counts. Huang zhi is the mountain's name for the gardenia bush, and written with other characters it reads as yellow sprig, the English name it often goes by. It is a family of plants and not one plant: the bushes in it differ in leaf, in season and in strength of scent, and a tea usually carries the bush or the village first and Huang Zhi Xiang after.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; subtypes read in the Phoenix Mountain article",
+          "evidence_ids": [
+            "EVIDENCE-8EB750BE0B89EB6C350F36E7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "huang-zhi-xiang:strains",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "huang-zhi-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "宋种",
+          "pinyin": "song zhong",
+          "gloss": "Song variety"
+        },
+        {
+          "original": "大乌叶",
+          "pinyin": "da wu ye",
+          "gloss": "big dark leaf"
+        },
+        {
+          "original": "乌叶",
+          "pinyin": "wu ye",
+          "gloss": "dark leaf"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Which strains are placed in the group",
+          "text": "More named bushes belong here than to any other scent. Of twelve Dancong plants compared in a 2025 study, seven were of this family, among them Song Zhong, Da Wu Ye, Wu Ye, Dong Fang Hong and Ya Shi Xiang. So the famous duck dung tea is, by scent, a gardenia tea, and so are many of the old Song trees. Lao Xian Weng, Zong Suo Xie and Hai Di Lao Zhen are usually placed here as well.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Isotope study opened, seven of twelve matched; the abbreviations were matched to the strain names in its methods",
+          "evidence_ids": [
+            "EVIDENCE-B06F278B9D1DA8419F7AE477"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jiang-hua-xiang:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "jiang-hua-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "姜花香",
+          "pinyin": "jiang hua xiang",
+          "gloss": "ginger flower fragrance"
+        },
+        {
+          "original": "姜母香",
+          "pinyin": "jiang mu xiang",
+          "gloss": "ginger root fragrance"
+        },
+        {
+          "original": "通天香",
+          "pinyin": "tong tian xiang",
+          "gloss": "fragrance that reaches the sky"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name, meaning and the strain named for it",
+          "text": "Jiang Hua Xiang is the ginger flower scent of Phoenix Dancong, one of the ten the trade counts. The flower is the white ginger lily, not the kitchen root. Some lists call the same scent Jiang Mu Xiang, after mature ginger root, for the light warmth some people find in the liquor, while others keep the root and the flower apart as different bushes. Tong Tian Xiang, the scent that reaches the sky, is the strain most often named for it.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; ginger lily read in the Phoenix Mountain article",
+          "evidence_ids": [
+            "EVIDENCE-8EB750BE0B89EB6C350F36E7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jiang-hua-xiang:strains",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "jiang-hua-xiang"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Two strains in one isotope study",
+          "text": "A 2025 study compared twelve Dancong plants and placed two of them under ginger flower: Xia Pu Jiang Xiang and Nan Jiang Xiang. They fell into one group with the orchid plant Zhi Lan Xiang, apart from the gardenia bushes. The measure was the balance of light and heavy atoms in the leaf, which is used to tell where and how a tea grew, so it shows likeness and not family.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Isotope study opened; both ginger strains and their cluster matched",
+          "evidence_ids": [
+            "EVIDENCE-90E53BC7CBF38A1C1F4E721B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lao-xian-weng:definition",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "lao-xian-weng"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "老仙翁",
+          "pinyin": "lao xian weng",
+          "gloss": "old immortal"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name, scent family and the mother tree",
+          "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on name, scent family and the loss of the tree",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lao-xian-weng:dna-why",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "lao-xian-weng"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "One sample in one chloroplast study",
+          "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+          "evidence_ids": [
+            "EVIDENCE-A7649D68E928E2824AAE3FC2"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lei-kou-chai:definition",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "lei-kou-chai"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "雷扣柴",
+          "pinyin": "lei kou chai",
+          "gloss": "wood struck by lightning"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name story and scent family",
+          "text": "Lei Kou Chai means wood struck by lightning. Its mother tree on Phoenix Mountain was hit in a storm and lived, and the bushes grown from it carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the lightning; both scent placings are given because lists differ",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lei-kou-chai:dna-why",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "lei-kou-chai"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "One sample in one chloroplast study",
+          "text": "A 2022 study compared the chloroplast genomes of 30 Dancong kinds, DNA that comes down from the seed parent. Lei Kou Chai paired most closely with Ba Xian, eight immortals, a well known orchid tea. Lists disagree on whether Lei Kou Chai smells of orchid or of ginger flower, and this does not decide it, since bushes from different scent families paired in the same study. The genomes were very alike across all the teas and the pollen side is unseen, so the pairing is a hint of kinship and no more.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+          "evidence_ids": [
+            "EVIDENCE-A7649D68E928E2824AAE3FC2"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ling-tou-dancong:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "ling-tou-dancong"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "岭头单丛",
+          "pinyin": "ling tou dan cong",
+          "gloss": "the single bush of Ling Tou village"
+        },
+        {
+          "original": "白叶",
+          "pinyin": "bai ye",
+          "gloss": "white leaf"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Identity, origin and use",
+          "text": "Ling Tou Dancong is also called Bai Ye, white leaf, because its leaf is a paler, yellower green than that of the dark leafed bushes. It was picked out of Phoenix Shuixian at Ling Tou village in Raoping, the county beside Phoenix Mountain, and is now a national variety. Much of what is sold as Mi Lan Xiang, honey orchid, is made from it, and its own scent is honey.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on origin and pale leaf; the pale class read in the Phoenix Mountain article; matches the live Mi Lan Xiang page",
+          "evidence_ids": [
+            "EVIDENCE-727C7A1C08F0B55CD9B6C6EF"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mo-li-xiang-dancong:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "mo-li-xiang-dancong"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茉莉香",
+          "pinyin": "mo li xiang",
+          "gloss": "jasmine fragrance"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name and how it differs from jasmine tea",
+          "text": "Mo Li Xiang is the jasmine scent of Phoenix Dancong. It is easy to mistake for jasmine tea, but the two are made in different ways: jasmine tea is laid with fresh blossoms until it takes their smell, and this is an oolong whose own leaf recalls the flower. It is the tenth in most lists of the ten scents, and it is a small family, with a couple of named bushes.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the ten read in the Phoenix Mountain article",
+          "evidence_ids": [
+            "EVIDENCE-8EB750BE0B89EB6C350F36E7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "phoenix-shui-xian:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "phoenix-shui-xian"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "凤凰水仙",
+          "pinyin": "feng huang shui xian",
+          "gloss": "phoenix narcissus"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Identity and relation to Dancong",
+          "text": "Phoenix Shui Xian is the old seed grown tea of Phoenix Mountain, and every Dancong strain was picked out of it by growers. It is a whole population and not one plant: leaves differ in shape and colour from bush to bush, and so does the time they are ready to pick. It is not the Shui Xian of Fujian, which only shares the name. When the leaf is not good enough to be kept apart as a single bush tea, it is still sold plainly as Shui Xian.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Both sources opened; origin of the strains and the mixed population matched",
+          "evidence_ids": [
+            "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
+            "EVIDENCE-26E5914A3C40B1AEC1D18E74"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "phoenix-shui-xian:name",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "phoenix-shui-xian"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "鸟嘴茶",
+          "pinyin": "niao zui cha",
+          "gloss": "bird beak tea"
+        },
+        {
+          "original": "红茵",
+          "pinyin": "hong yin",
+          "gloss": "an older local tea bush"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Names through time",
+          "text": "The mountain people called it Niao Zui, bird beak, after the hooked tip of the leaf. The name Shui Xian, narcissus, is said to have been in use as early as 1915, and tea officials made it the formal one in 1956. In 1985 it was certified as a national variety of China. A local scholar describes an older ancestor, a local bush called Hong Yin, from which growers raised the bird beak tea.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Huang Bai Zi article opened; 1915, 1956, 1985 and Hong Yin read there",
+          "evidence_ids": [
+            "EVIDENCE-9403BED1E3E8E5A80EC43E24",
+            "EVIDENCE-5DCE1FAD22A4A76A7265FC38",
+            "EVIDENCE-ACB417C7AEAE281A2259D784",
+            "EVIDENCE-49984DD0EE3E63A8512A919B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "phoenix-shui-xian:classes",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "phoenix-shui-xian"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "乌叶",
+          "pinyin": "wu ye",
+          "gloss": "dark leaf"
+        },
+        {
+          "original": "白叶",
+          "pinyin": "bai ye",
+          "gloss": "pale leaf"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The 1964 sorting",
+          "text": "In 1964 China's Tea Research Institute sorted Phoenix Shui Xian into thirteen kinds, and most were classed as either wu ye, dark leaf, or bai ye, pale leaf. The same words still run through Dancong names today, in Da Wu Ye, big dark leaf, and in Bai Ye, the pale bush behind much honey orchid tea.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Huang Bai Zi article opened; 1964 and thirteen categories read there",
+          "evidence_ids": [
+            "EVIDENCE-073146D40709B8ACC03F09B4",
+            "EVIDENCE-28325009004D3D51A7A43E25"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "po-tou:definition",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "po-tou"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "陂头",
+          "pinyin": "po tou",
+          "gloss": "a place name"
+        },
+        {
+          "original": "夜来香",
+          "pinyin": "ye lai xiang",
+          "gloss": "fragrance that comes at night"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name and scent family",
+          "text": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the place name and the night flower scent",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "po-tou:dna-why",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "po-tou"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "One sample in one chloroplast study",
+          "text": "Po Tou was one of 30 Dancong kinds whose chloroplast genomes were read in a 2022 study. This DNA follows the seed parent. Its closest partner was Zhu Ye, the bamboo leaf bush, which is usually an orchid tea. Two bushes near each other on the mother's side can thus end up in different scent families. The genomes were very alike across all 30, so the pair is a hint of kinship and no more.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+          "evidence_ids": [
+            "EVIDENCE-A7649D68E928E2824AAE3FC2"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "rou-gui-xiang:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "rou-gui-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "肉桂香",
+          "pinyin": "rou gui xiang",
+          "gloss": "cinnamon fragrance"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name and how it differs from Wuyi Rou Gui",
+          "text": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; Chinese cinnamon read in the Phoenix Mountain article",
+          "evidence_ids": [
+            "EVIDENCE-8EB750BE0B89EB6C350F36E7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "rou-gui-xiang:dna-why",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "rou-gui-xiang"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "One sample in one chloroplast study",
+          "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds and set seven Fujian oolongs beside them, Wuyi Rou Gui among them. Chloroplast DNA comes down from the seed parent alone. The Phoenix cinnamon tea paired with Lao Xian Weng, another Phoenix bush. Wuyi Rou Gui had a different neighbour, the Phoenix plant called Bai Yin. The two cinnamons, then, do not share a near mother line, at least in the samples that were read. The chloroplast genomes of all these teas are very alike, and the pollen parent stays unseen, so this is a hint about descent and not a family tree.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+          "evidence_ids": [
+            "EVIDENCE-A7649D68E928E2824AAE3FC2",
+            "EVIDENCE-BBBB13EF09C055C63C44FCA4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shan-qie-ye:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "shan-qie-ye"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "山茄叶",
+          "pinyin": "shan qie ye",
+          "gloss": "mountain eggplant leaf"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name and scent families",
+          "text": "Shan Qie Ye, mountain eggplant leaf, is a Dancong bush named for a leaf that looked to growers like that of a wild eggplant. A local scholar counts it among about twenty-five Phoenix strains named for their leaves, along with pomelo leaf, persimmon leaf and bamboo leaf. The name fixes the leaf and not the scent: different lists put it with cinnamon, with ginger flower, and in a class of its own.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Leaf naming read in the Phoenix Mountain article; the lists differ on scent and the page says so",
+          "evidence_ids": [
+            "EVIDENCE-C51A02282F2BE9C8F22F2EE5"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tuo-fu-hou:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "tuo-fu-hou"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "塌堀后",
+          "pinyin": "ta ku hou",
+          "gloss": "behind the hollow, the place name"
+        },
+        {
+          "original": "凹富后",
+          "pinyin": "ao fu hou",
+          "gloss": "the same name in kinder characters"
+        },
+        {
+          "original": "丹湖",
+          "pinyin": "dan hu",
+          "gloss": "a village on Phoenix Mountain"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name, place and spellings",
+          "text": "Tuo Fu Hou is a gardenia bush of Phoenix Mountain, named for the spot where its mother tree grew: behind a hollow in the ground, near Dan Hu village. The local word for the hollow has no settled spelling, so the same tea is written with several sets of characters, some of them chosen because they contain the word for wealth. Ao Fu Hou is this tea too. A 2025 study lists a gardenia bush as Tuo Fu Xiang, which appears to be this one.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; gardenia placing matched in the isotope study",
+          "evidence_ids": [
+            "EVIDENCE-B06F278B9D1DA8419F7AE477"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tuo-fu-hou:dna-why",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "tuo-fu-hou"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "One sample in one chloroplast study",
+          "text": "In a 2022 study that read the chloroplast genome of 30 Dancong kinds, Tuo Fu Hou came out beside Da Wu Ye, the big dark leaf. Both are gardenia teas, so for once the nose and the mother line point the same way. The chloroplast carries only the seed parent's side, and the genomes of all 30 teas were very alike, so this is a hint of kinship and does not say which bush came first.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+          "evidence_ids": [
+            "EVIDENCE-A7649D68E928E2824AAE3FC2"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "xiong-di-zai:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "xiong-di-zai"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "兄弟仔",
+          "pinyin": "xiong di zai",
+          "gloss": "the brothers"
+        },
+        {
+          "original": "兄弟茶",
+          "pinyin": "xiong di cha",
+          "gloss": "brothers tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name story, place and scent families",
+          "text": "Xiong Di Zai, the brothers, is a Phoenix Mountain tea that began as two trees and not one. They grew close together at Li Zai Ping on Wudong, with leaves so alike that growers picked and made them as a single tea. One of the pair has since died, and the tea on sale is grown from cuttings. A Phoenix Mountain scholar counts it among the few strains with a name of their own kind, taken from neither scent nor leaf. Lists place it under gardenia or under orchid.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the name read in the Phoenix Mountain article; both scent placings are given because lists differ",
+          "evidence_ids": [
+            "EVIDENCE-FB241E2B910BB28657B02639"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ye-lai-xiang:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "ye-lai-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "夜来香",
+          "pinyin": "ye lai xiang",
+          "gloss": "fragrance that comes at night"
+        },
+        {
+          "original": "陂头",
+          "pinyin": "po tou",
+          "gloss": "a place name"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name, meaning and the bush named for it",
+          "text": "Ye Lai Xiang is the night flower scent of Phoenix Dancong, one of the ten the trade counts. The name means the fragrance that comes at night, and it is given to flowers that open their scent after dark, tuberose among them. The bush named most often for it grew at Po Tou, so its tea is sold as Po Tou Ye Lai Xiang. The family is small.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; tuberose read in the Phoenix Mountain article",
+          "evidence_ids": [
+            "EVIDENCE-8EB750BE0B89EB6C350F36E7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yu-lan-xiang:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "yu-lan-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "玉兰香",
+          "pinyin": "yu lan xiang",
+          "gloss": "magnolia fragrance"
+        },
+        {
+          "original": "官目石",
+          "pinyin": "guan mu shi",
+          "gloss": "a place name on the mountain"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name, meaning and size of the group",
+          "text": "Yu Lan Xiang is the magnolia scent of Phoenix Dancong, one of the ten the trade counts. The flower meant is the white magnolia grown around houses and temples in the south, which has a sweet, high scent. Nothing is added to the leaf. It is one of the smaller families, with only a few named bushes, and the one named most is Guan Mu Shi, called after the place on the mountain where its old tree stood.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the ten read in the Phoenix Mountain article",
+          "evidence_ids": [
+            "EVIDENCE-8EB750BE0B89EB6C350F36E7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zhu-ye-dancong:definition",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "zhu-ye-dancong"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "竹叶",
+          "pinyin": "zhu ye",
+          "gloss": "bamboo leaf"
+        },
+        {
+          "original": "芝兰香",
+          "pinyin": "zhi lan xiang",
+          "gloss": "orchid fragrance"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name, leaf and scent",
+          "text": "Zhu Ye, bamboo leaf, is a Dancong bush named for its long, narrow leaf. It is one of about twenty-five Phoenix strains a local scholar counts as named for how the leaf looks. By scent it is most often an orchid tea, and is then sold as Zhu Ye Zhi Lan Xiang. It has nothing to do with Zhu Ye Qing, the green tea of Sichuan, or with real bamboo leaf.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the orchid scent; leaf naming read in the Phoenix Mountain article",
+          "evidence_ids": [
+            "EVIDENCE-C51A02282F2BE9C8F22F2EE5"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zhu-ye-dancong:dna-why",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "zhu-ye-dancong"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "One sample in one chloroplast study",
+          "text": "In a 2022 study of 30 Dancong kinds, Zhu Ye paired most closely with Po Tou, the bush known for a night flower scent, and not with the orchid teas it is usually sold beside. The study read the chloroplast, whose DNA passes down from the seed parent alone. All the genomes were very alike, and the authors say that nuclear DNA is needed to settle how the bushes are related, so this is a hint about the mother's side only.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+          "evidence_ids": [
+            "EVIDENCE-A7649D68E928E2824AAE3FC2",
+            "EVIDENCE-2DA15C47C047A50388D83739"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zong-suo-xie:definition",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "zong-suo-xie"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "棕蓑挟",
+          "pinyin": "zong suo xie",
+          "gloss": "carried under the palm cape"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Name story and scent family",
+          "text": "Zong Suo Xie is an old named bush of Phoenix Mountain. A zong suo is the rain cape once worn by farmers, woven from palm fibre, and xie is to carry something under the arm. The story goes that a grower was caught in heavy rain with the leaf just picked, wrapped it in the cape, and hurried home; the tea turned out well and the tree kept the name. Most lists place it in the gardenia family, Huang Zhi Xiang, and some with orchid.",
+          "approved_at": "2026-12-29",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; lists differ on the scent family and the page says so",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

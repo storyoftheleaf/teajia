@@ -19,6 +19,7 @@ import {
   WisdomSubNav,
 } from './wisdomShared';
 import ReferenceFactSections from './ReferenceFactSections';
+import StrainNames from './StrainNames';
 import WisdomCitedIn from './WisdomCitedIn';
 import { previewPlaceLevel } from './previewOriginMetadata';
 import { ClaimPage } from './GradePage';
@@ -107,6 +108,7 @@ const TeaTypePage: React.FC = () => {
             sources={catalogue?.sources ?? []}
             products={products.filter(product => type.productIds.includes(product.id))}
             reportIdentity={`Tea type: ${type.name}`}
+            afterFacts={<StrainNames typeId={type.id} />}
             referencePage={catalogue?.pages.find(page => page.kind === 'tea_type' && page.id === type.id)}
           />
         </>

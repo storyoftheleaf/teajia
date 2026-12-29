@@ -1,0 +1,29 @@
+{
+  "id": "ha-gu-lao",
+  "name": "Ha Gu Lao",
+  "chineseName": "蛤古捞",
+  "altNames": [
+    "Lao Ha Ma",
+    "老哈蟆"
+  ],
+  "originCountry": "China",
+  "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+  "developedYear": null,
+  "parentage": null,
+  "description": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
+  "expressions": {
+    "Dan Cong Oolong": {}
+  },
+  "sensory": null,
+  "authorshipRung": "drafted",
+  "holding": "cultivars",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

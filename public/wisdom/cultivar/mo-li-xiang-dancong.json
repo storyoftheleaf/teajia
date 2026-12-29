@@ -1,0 +1,28 @@
+{
+  "id": "mo-li-xiang-dancong",
+  "name": "Mo Li Xiang Dancong",
+  "chineseName": "茉莉香单丛",
+  "altNames": [
+    "Jasmine Dan Cong"
+  ],
+  "originCountry": "China",
+  "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+  "developedYear": null,
+  "parentage": null,
+  "description": "Mo Li Xiang is the jasmine scent of Phoenix Dancong. It is easy to mistake for jasmine tea, but the two are made in different ways: jasmine tea is laid with fresh blossoms until it takes their smell, and this is an oolong whose own leaf recalls the flower. It is the tenth in most lists of the ten scents, and it is a small family, with a couple of named bushes.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
+  "expressions": {
+    "Dan Cong Oolong": {}
+  },
+  "sensory": null,
+  "authorshipRung": "drafted",
+  "holding": "cultivars",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

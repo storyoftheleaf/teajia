@@ -5,6 +5,86 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "gong-ting",
+    "slug": "gong-ting",
+    "kind": "leaf_grade",
+    "label": "Gong Ting",
+    "visibility": "public",
+    "nativeName": "宫廷",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [
+      "food-science-puer-reference-grades-2008"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Gong Ting means",
+        "sourceIds": []
+      },
+      {
+        "key": "appearance",
+        "label": "Reading the leaf",
+        "sourceIds": []
+      },
+      {
+        "key": "grade-and-quality",
+        "label": "Grade is not quality",
+        "sourceIds": []
+      },
+      {
+        "key": "name-on-the-label",
+        "label": "A grade, and a selling word",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "other-names",
+        "label": "Other names and other teas",
+        "sourceIds": []
+      },
+      {
+        "key": "reference-samples-2004-history",
+        "label": "How two fine grades were compared",
+        "sourceIds": [
+          "food-science-puer-reference-grades-2008"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gongjian",
+    "slug": "gongjian",
+    "kind": "leaf_grade",
+    "label": "Gongjian",
+    "visibility": "public",
+    "nativeName": "贡尖",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Gongjian means",
+        "sourceIds": []
+      },
+      {
+        "key": "among-three-tips",
+        "label": "Where it sits among the three tips",
+        "sourceIds": []
+      },
+      {
+        "key": "on-an-cha",
+        "label": "Gongjian on An Cha",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "greater-yiwu",
     "slug": "greater-yiwu",
     "kind": "tea_area",
@@ -452,6 +532,46 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "ha-gu-lao",
+    "slug": "ha-gu-lao",
+    "kind": "cultivar",
+    "label": "Ha Gu Lao",
+    "visibility": "public",
+    "nativeName": "蛤古捞",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The toad",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "hai-di-lao-zhen",
+    "slug": "hai-di-lao-zhen",
+    "kind": "cultivar",
+    "label": "Hai Di Lao Zhen",
+    "visibility": "public",
+    "nativeName": "海底捞针",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A needle from the sea",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
     "id": "hekai",
     "slug": "hekai",
     "kind": "tea_area",
@@ -815,150 +935,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Not the same as Ruby",
         "sourceIds": [
           "hu-tea-germplasm-2014"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hsinchu",
-    "slug": "hsinchu",
-    "kind": "major_region",
-    "label": "Hsinchu",
-    "visibility": "public",
-    "nativeName": "新竹",
-    "parentId": "taiwan",
-    "leaf": "oolong-tippy",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Hsinchu is",
-        "sourceIds": []
-      },
-      {
-        "key": "why-people-value-it",
-        "label": "Why people value Hsinchu tea",
-        "sourceIds": []
-      },
-      {
-        "key": "tea-townships",
-        "label": "The tea townships",
-        "sourceIds": []
-      },
-      {
-        "key": "hakka",
-        "label": "A Hakka tea country",
-        "sourceIds": []
-      },
-      {
-        "key": "summer-leafhopper",
-        "label": "The summer leafhopper",
-        "sourceIds": []
-      },
-      {
-        "key": "oriental-beauty-names",
-        "label": "Oriental Beauty and its names",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Hsinchu on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "hua-juan",
-    "slug": "hua-juan",
-    "kind": "leaf_grade",
-    "label": "Hua juan, the Anhua rolled logs",
-    "visibility": "public",
-    "nativeName": "花卷茶",
-    "parentId": "anhua-dark",
-    "classOf": "anhua-dark",
-    "sourceIds": [
-      "global-tea-hut-2019-04-p33",
-      "global-tea-hut-2019-04-p4",
-      "global-tea-hut-2019-04-p51",
-      "xia-aroma-2026",
-      "xia-taste-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What a hua juan is",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p33",
-          "xia-aroma-2026"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How a log is pressed",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p4"
-        ]
-      },
-      {
-        "key": "rolls-history",
-        "label": "Stopped and recovered",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p33",
-          "global-tea-hut-2019-04-p51"
-        ]
-      },
-      {
-        "key": "storage-why",
-        "label": "Why a log changes over the years",
-        "sourceIds": [
-          "xia-aroma-2026",
-          "xia-taste-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p4",
-          "xia-aroma-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hualien-county",
-    "slug": "hualien-county",
-    "kind": "tea_area",
-    "label": "Hualien",
-    "visibility": "public",
-    "nativeName": "花蓮",
-    "parentId": "taiwan",
-    "leaf": "red",
-    "sourceIds": [
-      "wikipedia-zh-hualien",
-      "wikipedia-zh-ruisui"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "The long east coast county",
-        "sourceIds": [
-          "wikipedia-zh-hualien",
-          "wikipedia-zh-ruisui"
-        ]
-      },
-      {
-        "key": "wuhe-history",
-        "label": "A tea terrace from 1973",
-        "sourceIds": [
-          "wikipedia-zh-ruisui"
-        ]
-      },
-      {
-        "key": "honey-red",
-        "label": "Honey scented red tea",
-        "sourceIds": [
-          "wikipedia-zh-ruisui"
         ]
       }
     ]

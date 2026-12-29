@@ -78,7 +78,7 @@ Where the words live: grade and mark words are the mark rows (`name`, `chineseNa
 src/wisdom/
   vocabulary.ts          the controlled words + dialect normalizer
   regions.ts             researched origins merged with the working list
-  cultivars.ts           79 plants, matching, lineage walking, story loading
+  cultivars.ts           104 plants, matching, lineage walking, story loading
   types.ts               the record shapes
   index.ts               resolveTea() — the one call every surface makes
   generated/             built by scripts/build-wisdom.mjs, never hand-edited
@@ -118,7 +118,7 @@ Returns the type, form, variety, cultivar, region, country and year it can estab
 | Holding | Count | Source |
 |---|---|---|
 | Tea varieties | 316 | Hand-built, powers capture autocomplete |
-| Cultivars | 79 | Research corpus, all with description, 65 with breeding lineage |
+| Cultivars | 104 | Research corpus, all with description, 44 with breeding lineage. Phoenix Dancong also holds every name its bushes go by, sorted by scent, in `data/tea-wisdom-source/dancong-names.json` (`StrainNames` on its type page) |
 | Growing regions | 98 researched + working list, 182 merged | Research corpus, grown from Adrian's own write-ups |
 | Producers | 10 | Factories, houses and brands read out of Adrian's write-ups |
 | Marks | 15 | Recipe numbers, seals and labels; 8 linked to a producer we hold |
