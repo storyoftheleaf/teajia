@@ -89,6 +89,7 @@ export function TeawareProductContent({
   const identity = { ...productIdentity(item),
     ...(privatePreview && item.teawareDetails?.is_yixing === true ? { typeLabel: 'Yixing' } : {}),
     onNavigateSource: () => navigate(`/admin/people?tab=sources&search=${encodeURIComponent(item.supplier ?? '')}`) };
+  const reading = teawareReading(item, store);
   if (card) {
     return <TeawareCard identity={identity} store={store} shareSheet={shareSheet} order={order} />;
   }
@@ -98,11 +99,12 @@ export function TeawareProductContent({
       identity={identity}
       gallery={productGallery(item, 'page')}
       actions={{ productId: item.id, label: 'Your teaware actions' }}
-      facts={teawareFacts(item)}
+      // The clay panel names the clay on this page, so the row does not say it twice.
+      facts={teawareFacts(item).filter(fact => fact.label !== 'Clay type' || !reading.yixing?.clay)}
       factsTitle="The Piece"
       order={publicHref === null || (privatePreview && !privatePreview.countKnown) ? undefined : order}
       privatePreview={Boolean(privatePreview)}
-      reading={teawareReading(item, store)}
+      reading={reading}
       teaOrder={ledge}
       soldOut={!units && (!privatePreview || privatePreview.countKnown)}
       modals={shareSheet}
@@ -122,7 +124,10 @@ function TeawareCard({ identity, store, order, shareSheet }: {
   const showFade = useScrollFade(scrollRef as React.RefObject<HTMLElement>);
   const [photo, setPhoto] = useState<string | null>(null);
   const facts = teawareFacts(item).filter(fact => fact.value?.trim() || fact.content);
-  const reading = teawareReading(item, store);
+  const full = teawareReading(item, store);
+  // The card draws no wheel, so a Yixing pot's clay history reads as a passage here.
+  const history = full.yixing?.history;
+  const reading = history ? { ...full, sections: [...full.sections, { label: 'Clay', paragraphs: [history] }] } : full;
   return (
     <AlcoveShell chineseCharacters="" scrollRef={scrollRef} showFade={showFade} commerceFooter={order}
       modals={<>{shareSheet}<ImageOverlayModal open={!!photo} expandedImageUrl={photo} itemName={item.name} onClose={() => setPhoto(null)} /></>}>
