@@ -7,6 +7,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft, Check, Send } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import { useTeajiaWhatsApp } from '../hooks/useTeajiaWhatsApp';
 import { api, getTokenClaims } from '../lib/api';
 import { TastingSession } from '../components/tasting/TastingSession';
 import { tastingNoteText } from '../components/tasting/tastingNoteText';
@@ -58,7 +59,6 @@ interface SessionData {
   my_verdicts: MyVerdict[];
 }
 
-const HOST_WHATSAPP = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) ?? '';
 
 function sessionTasting(row: MyVerdict | undefined): (TastingData & { wouldBuy?: boolean }) | undefined {
   if (!row) return undefined;
@@ -89,6 +89,7 @@ export default function SessionPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const hostWhatsApp = useTeajiaWhatsApp();
   const queryClient = useQueryClient();
   const [activeTeaId, setActiveTeaId] = useState<string | null>(null);
 
@@ -171,7 +172,7 @@ export default function SessionPage() {
       sessionTitle: session.title,
       picks,
     });
-    window.open(buildWhatsAppUrl(HOST_WHATSAPP, msg), '_blank');
+    window.open(buildWhatsAppUrl(hostWhatsApp, msg), '_blank');
   };
 
   return (
