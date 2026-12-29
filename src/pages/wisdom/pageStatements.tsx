@@ -7,6 +7,7 @@
 import React, { useCallback, useMemo } from 'react';
 import type { PublicReferenceStatement } from '../../wisdom/receiving/previewImporter';
 import type { DraftClaim, DraftReferencePage, PublicClaim, PublicTeaReferenceSource } from '../../wisdom/reference/claims';
+import { depthBase, depthOf } from '../../wisdom/reference/depths';
 import { FOOTNOTE, LABEL, MEASURE, QUIET_LINK } from './wisdomShared';
 import type { WisdomPilotData } from './wisdomPilotData';
 
@@ -69,8 +70,10 @@ export function usePageStatements(page: DraftReferencePage | undefined, data: Wi
     if (!page || !data) return [];
     // Keep the Markdown page's section order.
     const order = new Map(page.sections.map((section, index) => [section.key, index]));
+    // A one-line version is for tea pages; here its full paragraph already says it.
+    const isRepeat = (key: string) => depthOf(key) === 'line' && order.has(depthBase(key));
     return data.claims
-      .filter(claim => claim.pageId === page.id && claim.reviewState !== 'withdrawn' && claim.rev !== null)
+      .filter(claim => claim.pageId === page.id && !isRepeat(claim.sectionKey) && claim.reviewState !== 'withdrawn' && claim.rev !== null)
       .sort((left, right) => (order.get(left.sectionKey) ?? 99) - (order.get(right.sectionKey) ?? 99));
   }, [data, page]);
   const claimById = useMemo(() => new Map(claims.map(claim => [claim.claimId, claim])), [claims]);

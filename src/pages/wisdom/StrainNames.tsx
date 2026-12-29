@@ -11,6 +11,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
+import { useFoldedStory } from './FoldedStory';
 import NamesZoom, { type ZoomName } from '../../components/shared/NamesZoom';
 import { CELL_CLASS, FACT, MEASURE, NAME_CLASS, QUIET_LINK, RULE_FULL, SPACE } from './frame';
 import type PhoenixThreads from './PhoenixThreads';
@@ -61,14 +62,8 @@ const BushName: React.FC<{ entry: StrainName }> = ({ entry }) => (
   </span>
 );
 
-/** Only a much bigger story opens on its beginning, with Read more for the rest (Adrian, 2026-12-29). */
-const LONG_STORY_WORDS = 200;
-
 const StoryText: React.FC<{ entry: StrainStory }> = ({ entry }) => {
-  const [whole, setWhole] = useState(false);
-  const paragraphs = entry.story.split('\n\n');
-  const isLong = paragraphs.length > 1 && entry.story.split(/\s+/).length > LONG_STORY_WORDS;
-  const shown = isLong && !whole ? paragraphs.slice(0, 1) : paragraphs;
+  const { whole, story, readMore } = useFoldedStory(entry.story, entry.name);
   return (
     <div className={`${MEASURE} pb-5`}>
       {entry.leaf && <p className={`${FACT} m-0 mb-3`}>{entry.leaf}</p>}
@@ -77,15 +72,10 @@ const StoryText: React.FC<{ entry: StrainStory }> = ({ entry }) => {
           {entry.facts.map(([label, words]) => <Fact key={label} label={label}>{words}</Fact>)}
         </div>
       )}
-      {shown.map(paragraph => <p key={paragraph} className={`${FACT} m-0 [&+p]:mt-3`}>{paragraph}</p>)}
-      {(!isLong || whole) && <span className={`${CELL_CLASS} text-tea-text-sec block mt-2`}>From {entry.source}{entry.factsFrom && `. The leaf and the tree: ${entry.factsFrom}`}</span>}
+      {story}
+      {whole && <span className={`${CELL_CLASS} text-tea-text-sec block mt-2`}>From {entry.source}{entry.factsFrom && `. The leaf and the tree: ${entry.factsFrom}`}</span>}
       <div className="flex flex-wrap items-center gap-x-6">
-        {isLong && (
-          <button type="button" aria-expanded={whole} aria-label={`${whole ? 'Read less' : 'Read more'} about ${entry.name}`}
-            className={`${CELL_CLASS} ${QUIET_LINK} min-h-tap`} onClick={() => setWhole(value => !value)}>
-            {whole ? 'Read less' : 'Read more'}
-          </button>
-        )}
+        {readMore}
         {entry.plant && (
           <Link to={`/wisdom/cultivar/${entry.plant}`} className={`${CELL_CLASS} ${QUIET_LINK} min-h-tap inline-flex items-center`}>
             {entry.name}, the plant

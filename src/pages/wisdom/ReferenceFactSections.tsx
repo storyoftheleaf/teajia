@@ -7,10 +7,10 @@ import type { PublicProduct } from '../../types';
 import type { PublicReferenceStatement } from '../../wisdom/receiving/previewImporter';
 import type { PublicTeaReferenceSource } from '../../wisdom/reference/types';
 import type { TeaReferenceFlagPage } from '../../wisdom/reference/issues';
+import { useFoldedStory } from './FoldedStory';
 import FlagReferenceIssueSheet from './FlagReferenceIssueSheet';
 import {
   AXIS_INDENT,
-  FACT,
   FACT_CLASS,
   HoldingRow,
   IndexList,
@@ -78,6 +78,7 @@ const FactStatement: React.FC<{
   detail?: React.ReactNode;
 }> = ({ fact, detail }) => {
   const cited = linkedCitations(fact);
+  const { story, readMore } = useFoldedStory(fact.text, fact.label);
   const anchor = /^[a-z0-9-]+:([a-z0-9-]+)$/.exec(fact.id)?.[1];
   const row = useRef<HTMLLIElement>(null);
   const { hash } = useLocation();
@@ -86,7 +87,7 @@ const FactStatement: React.FC<{
   }, [anchor, hash]);
   return (
     <li ref={row} id={anchor} className={`${RULE_FULL} first:border-t-0 first:pt-0 py-3 min-w-0`}>
-      <p className={`${FACT} ${MEASURE} min-w-0 break-words`}>{fact.text}</p>
+      <div className={`${MEASURE} min-w-0`}>{story}{readMore}</div>
       {detail}
       {!detail && cited.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
