@@ -5,6 +5,124 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "mao-xie:standing",
+    "pageId": "mao-xie",
+    "sectionKey": "standing",
+    "label": "An everyday Anxi oolong",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Price, substitution and unknown parentage",
+    "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
+    "sourceIds": [
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Price, substitution and unknown parentage",
+        "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Price and substitution quoted from the 2022 study",
+        "evidenceIds": [
+          "EVIDENCE-06C767AC3A48ED3575ACA49D",
+          "EVIDENCE-695B5F83FA242A995574A5D7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mao-xie:trichomes-why",
+    "pageId": "mao-xie",
+    "sectionKey": "trichomes-why",
+    "label": "What is in the down",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mao-xie"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tea leaf hairs, measured on a different cultivar",
+    "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
+    "sourceIds": [
+      "cao-trichomes-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tea leaf hairs, measured on a different cultivar",
+        "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; caffeine 31.2 against 1.01 mg per g checked",
+        "evidenceIds": [
+          "EVIDENCE-035B194BD1A2D89E683F94A4",
+          "EVIDENCE-27BC215BE20A647A0CC741DA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "matcha:colour-why",
+    "pageId": "matcha",
+    "sectionKey": "colour-why",
+    "label": "Why one powder differs so much from another",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "matcha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "覆い香",
+        "pinyin": "ooika",
+        "gloss": "covering aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "theanine range and covering aroma",
+    "text": "Because the whole leaf is drunk, everything in it reaches the bowl, and the growing shows plainly. Shade and an early picking keep theanine, the savoury amino acid, in the leaf and keep catechins down. A 2026 review compared matcha sold in Japan: the three samples richest in theanine averaged about 41 mg per gram and the three poorest about 8.5, and the poorer ones had more of the main catechin. The authors point to later harvests and short shading. The smell that recalls seaweed comes largely from dimethyl sulfide, released from a substance in shaded leaf when it is heated.",
+    "sourceIds": [
+      "japan-green-tea-compounds-2026",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "theanine range and covering aroma",
+        "text": "Because the whole leaf is drunk, everything in it reaches the bowl, and the growing shows plainly. Shade and an early picking keep theanine, the savoury amino acid, in the leaf and keep catechins down. A 2026 review compared matcha sold in Japan: the three samples richest in theanine averaged about 41 mg per gram and the three poorest about 8.5, and the poorer ones had more of the main catechin. The authors point to later harvests and short shading. The smell that recalls seaweed comes largely from dimethyl sulfide, released from a substance in shaded leaf when it is heated.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Table 2 read: 41.4 against 8.5 theanine, EGCG 57 against 80",
+        "evidenceIds": [
+          "EVIDENCE-CD411F469ACFCA8E3B7619AB",
+          "EVIDENCE-874EE700FC04639DBD43A408"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "matcha:definition",
     "pageId": "matcha",
     "sectionKey": "definition",
@@ -817,138 +935,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-D9B4EE2D6B2A916E4CB405A6",
           "EVIDENCE-E00B0EC9A47B909E9B0AE9AC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-huangya:history",
-    "pageId": "mengding-huangya",
-    "sectionKey": "history",
-    "label": "From tribute to the Republic",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "mengding"
-      ],
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tribute, early Republic and heritage listing",
-    "text": "Tea from Mengding was sent to the court from the Tang, and a yellow tea is counted among it, though the name alone does not show how the leaf was made then. Among the mountain's many teas, yellow buds came to the front in the early years of the Republic, when they were the main thing made and stood for Mengding tea as a whole. The traditional craft is now listed as intangible heritage of Sichuan province.",
-    "sourceIds": [
-      "mengding-bud-yellow-aroma-2026",
-      "mengding-bud-yellow-taste-2026",
-      "wiki-mengding-huangya-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tribute, early Republic and heritage listing",
-        "text": "Tea from Mengding was sent to the court from the Tang, and a yellow tea is counted among it, though the name alone does not show how the leaf was made then. Among the mountain's many teas, yellow buds came to the front in the early years of the Republic, when they were the main thing made and stood for Mengding tea as a whole. The traditional craft is now listed as intangible heritage of Sichuan province.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute, Republic and heritage lines each opened; caution matches yellow page",
-        "evidenceIds": [
-          "EVIDENCE-C738F0579AAFE87087FC9387",
-          "EVIDENCE-6699B93D4AA5CE4896146CF5",
-          "EVIDENCE-2D7CDE88EE024C99689D9188"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-huangya:making",
-    "pageId": "mengding-huangya",
-    "sectionKey": "making",
-    "label": "Three yellowings, three fryings",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "mengding"
-      ],
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "三炒三黄",
-        "pinyin": "san chao san huang",
-        "gloss": "three fryings and three yellowings"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional processing",
-    "text": "The traditional method is called three yellowings and three fryings. The buds are fixed with heat, then the two steps take turns: a warm rest wrapped in paper to yellow, then a spell in the pan, until each has been done three times. A long drying at low heat ends the work.",
-    "sourceIds": [
-      "mengding-bud-yellow-aroma-2026",
-      "mengding-bud-yellow-taste-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Traditional processing",
-        "text": "The traditional method is called three yellowings and three fryings. The buds are fixed with heat, then the two steps take turns: a warm rest wrapped in paper to yellow, then a spell in the pan, until each has been done three times. A long drying at low heat ends the work.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Sequence and paper wrapping quoted from both studies",
-        "evidenceIds": [
-          "EVIDENCE-72770143D843873F25E5F4FD",
-          "EVIDENCE-3C3F14DBFA80A3537EE15BFB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-huangya:notice",
-    "pageId": "mengding-huangya",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "mengding"
-      ],
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sensory panel findings",
-    "text": "People often notice a sweet, mellow and savoury cup, a bright yellow liquor and a tender, sweet smell that can recall fresh corn.",
-    "sourceIds": [
-      "mengding-bud-yellow-aroma-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sensory panel findings",
-        "text": "People often notice a sweet, mellow and savoury cup, a bright yellow liquor and a tender, sweet smell that can recall fresh corn.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Panel words in the aroma study; corn note also on yellow page",
-        "evidenceIds": [
-          "EVIDENCE-921E1B5FA0B8BAA6F36F3B26"
         ]
       }
     ],

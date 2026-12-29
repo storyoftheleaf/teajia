@@ -890,9 +890,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "toad, in local speech"
       }
     ],
-    "rev": 2,
+    "rev": 3,
     "scope": "Name and what is not agreed",
-    "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+    "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
     "sourceIds": [],
     "reviewState": "approved"
   },

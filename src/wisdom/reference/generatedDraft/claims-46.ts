@@ -5,6 +5,174 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "qi-men-zhong:relatives",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "relatives",
+    "label": "Not the only Keemun bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "other material and names used for Keemun",
+    "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3",
+      "keemun-process-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "other material and names used for Keemun",
+        "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Magazine and study abstract read; the clone name nobody could cite was removed",
+        "evidenceIds": [
+          "EVIDENCE-25BEB57BC94B6B2A84FCA7A2",
+          "EVIDENCE-F4BCD5FF720A7EFBED14373C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-men-zhong:uses",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "uses",
+    "label": "One leaf, three teas",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "六安茶",
+        "pinyin": "Liu An cha",
+        "gloss": "basket-aged dark tea of Luxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "teas made from Qimen leaf",
+    "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "teas made from Qimen leaf",
+        "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; order of picking and volumes are in it",
+        "evidenceIds": [
+          "EVIDENCE-BE82BA7D54A89BBA87E964BC",
+          "EVIDENCE-910FD2423653ADEC009D1065"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-zi-bing:definition",
+    "pageId": "qi-zi-bing",
+    "sectionKey": "definition",
+    "label": "Seven cakes, one name",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "qi-zi-bing"
+    },
+    "terms": [
+      {
+        "original": "七子饼",
+        "pinyin": "qi zi bing",
+        "gloss": "seven son cake"
+      },
+      {
+        "original": "圆茶",
+        "pinyin": "yuan cha",
+        "gloss": "round tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The cake and its name, any pu'er",
+    "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
+    "sourceIds": [
+      "wikipedia-puer",
+      "wikipedia-zh-puer",
+      "wikipedia-zh-qizi-bing"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The cake and its name, any pu'er",
+        "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-4B12820DEC53CFAFD4C1FB81",
+          "EVIDENCE-73246770A3E026DA26B9A96D",
+          "EVIDENCE-3B5486A87F88C0B4B2D2485C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-zi-bing:history",
+    "pageId": "qi-zi-bing",
+    "sectionKey": "history",
+    "label": "From round tea to seven sons",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "qi-zi-bing"
+    },
+    "terms": [
+      {
+        "original": "雍正",
+        "pinyin": "Yongzheng",
+        "gloss": "emperor who reigned 1722 to 1735"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and bundle history; dates as told",
+    "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
+    "sourceIds": [
+      "global-tea-hut-2020-05-p5",
+      "wikipedia-zh-qizi-bing"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and bundle history; dates as told",
+        "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-3A47D5C9A6F0BF00772F368B",
+          "EVIDENCE-82CB637772F5361B99B7E6FC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "qi-zi-bing:papers",
     "pageId": "qi-zi-bing",
     "sectionKey": "papers",
@@ -772,173 +940,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-7FE1D8ECB6BFE7143AC55C22",
           "EVIDENCE-457C1C8A2704167B696769F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:made-into",
-    "pageId": "qing-xin",
-    "sectionKey": "made-into",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gao shan cha",
-        "gloss": "high mountain tea"
-      },
-      {
-        "original": "文山包种",
-        "pinyin": "Wenshan baozhong",
-        "gloss": "lightly oxidised strip oolong of the north"
-      },
-      {
-        "original": "冻顶",
-        "pinyin": "Dong Ding",
-        "gloss": "the mountain in Lugu and its oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Qing Xin is the usual bush behind Taiwan's high mountain oolong. It is also made into Wenshan Baozhong and Dong Ding oolong, some Oriental Beauty, and a small-leaf black tea. People value it for a flowery aroma, often likened to orchid, and a cool sweetness that lingers after the sip.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made from this cultivar",
-        "text": "Qing Xin is the usual bush behind Taiwan's high mountain oolong. It is also made into Wenshan Baozhong and Dong Ding oolong, some Oriental Beauty, and a small-leaf black tea. People value it for a flowery aroma, often likened to orchid, and a cool sweetness that lingers after the sip.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Teas checked against the table of the 2026 study; aroma agreed in the note",
-        "evidenceIds": [
-          "EVIDENCE-54B9D39C8FFCCD1AC2D3A006",
-          "EVIDENCE-81D0A3885D08491CAA178F9B",
-          "EVIDENCE-2C5EAB13CE835543AA693E31"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:notice",
-    "pageId": "qing-xin",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of light oolong from this bush",
-    "text": "Light oolong from Qing Xin is noted for orchid and other white flowers, a clear pale liquor, and a cool sweetness that comes back on the breath. More oxidation or roast brings rounder fruit and toast.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of light oolong from this bush",
-        "text": "Light oolong from Qing Xin is noted for orchid and other white flowers, a clear pale liquor, and a cool sweetness that comes back on the breath. More oxidation or roast brings rounder fruit and toast.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: General impressions agreed in three or more places in the note",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:origin-history",
-    "pageId": "qing-xin",
-    "sectionKey": "origin-history",
-    "label": "How it reached Taiwan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "林凤池",
-        "pinyin": "Lin Fengchi",
-        "gloss": "the man of the Dong Ding story"
-      },
-      {
-        "original": "矮脚乌龙",
-        "pinyin": "ai jiao wu long",
-        "gloss": "short-foot oolong, the Fujian bush it is linked to"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival and early spread",
-    "text": "A legend told in Lugu has Lin Fengchi bringing plants from Fujian in 1855 and setting them on Dong Ding mountain. Where in Fujian the bush came from is unsettled: Anxi, the Wuyi mountains and Jian'ou are all put forward. What is on firmer ground is that under Japanese rule Qing Xin was one of four old strains recommended to Taiwan's tea farmers, and that it later served as a parent for new cultivars.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Arrival and early spread",
-        "text": "A legend told in Lugu has Lin Fengchi bringing plants from Fujian in 1855 and setting them on Dong Ding mountain. Where in Fujian the bush came from is unsettled: Anxi, the Wuyi mountains and Jian'ou are all put forward. What is on firmer ground is that under Japanese rule Qing Xin was one of four old strains recommended to Taiwan's tea farmers, and that it later served as a parent for new cultivars.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1855 story marked as legend; four recommended strains quoted from the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-41B40A9C02D5AC9BF1475EE8",
-          "EVIDENCE-C577487DEF2084B39769AD25",
-          "EVIDENCE-A4ED251FC20614EEBACB0A55"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qing-xin:plant",
-    "pageId": "qing-xin",
-    "sectionKey": "plant",
-    "label": "A delicate bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Growth habit and where growers plant it",
-    "text": "Growers put up with a good deal for Qing Xin. It is a sensitive plant that sickens easily, above all low down, and its leaves are long and narrow, with side veins that leave the midrib at a slant. It does well in cold air, which is why it fills the high mountain gardens. It is not tied to them: one organic grower in Nantou has it thriving on a hill of 400 metres.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "global-tea-hut-2018-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Growth habit and where growers plant it",
-        "text": "Growers put up with a good deal for Qing Xin. It is a sensitive plant that sickens easily, above all low down, and its leaves are long and narrow, with side veins that leave the midrib at a slant. It does well in cold air, which is why it fills the high mountain gardens. It is not tied to them: one organic grower in Nantou has it thriving on a hill of 400 metres.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Weakness at low altitude and the 400 metre garden both read in the articles",
-        "evidenceIds": [
-          "EVIDENCE-27CD46CD567ECB0785F4E816",
-          "EVIDENCE-D195CC29243A2818A0877032"
         ]
       }
     ],

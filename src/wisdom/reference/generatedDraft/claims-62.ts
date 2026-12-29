@@ -5,6 +5,135 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "wudong-mountain-chaozhou:weather",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "weather",
+    "label": "Cloud, rain and frost",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大坪",
+        "pinyin": "Daping",
+        "gloss": "a village with more sun"
+      }
+    ],
+    "rev": 1,
+    "scope": "Local climate",
+    "text": "Sea winds rise against the range, cool and drop their water, and every 100 metres of height takes nearly half a degree off the temperature. In April, in the middle of the spring harvest, about eight days in ten on Wudong are overcast and wet. A local saying has it that Daping village is good for sun-drying tea, while Wudong village never sees the sun. Winter can bite too. In December 1999 the lake near the summit froze more than 30 centimetres thick, branches snapped, and young plants and grafts died.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Local climate",
+        "text": "Sea winds rise against the range, cool and drop their water, and every 100 metres of height takes nearly half a degree off the temperature. In April, in the middle of the spring harvest, about eight days in ten on Wudong are overcast and wet. A local saying has it that Daping village is good for sun-drying tea, while Wudong village never sees the sun. Winter can bite too. In December 1999 the lake near the summit froze more than 30 centimetres thick, branches snapped, and young plants and grafts died.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; April share, temperature step and 1999 freeze all matched",
+        "evidenceIds": [
+          "EVIDENCE-A495E703B508FF6430748E0E",
+          "EVIDENCE-DE34CE51AEF607E3E3BCBE53",
+          "EVIDENCE-69693C21CBB1229B69405A69"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wudong-mountain-chaozhou:where-it-is",
+    "pageId": "wudong-mountain-chaozhou",
+    "sectionKey": "where-it-is",
+    "label": "A peak inside Phoenix Mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "乌岽山",
+        "pinyin": "Wudong shan",
+        "gloss": "Wudong mountain"
+      },
+      {
+        "original": "天池",
+        "pinyin": "Tianchi",
+        "gloss": "Heavenly Lake"
+      },
+      {
+        "original": "鸟髻山",
+        "pinyin": "Niaoji shan",
+        "gloss": "Bird Topknot, the highest peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position within the range",
+    "text": "Wudong is one peak of the Phoenix range, above Fenghuang town in Chaozhou. It is not the whole mountain, nor its highest point. It rises to about 1,391 metres, second to Niaoji, the Bird Topknot, at about 1,498. Just below its summit lies Tianchi, Heavenly Lake, in the crater of an old volcano, with the tea gardens and hamlets on the slopes beneath. A tea marked Wudong claims this part of the range and no other.",
+    "sourceIds": [
+      "phoenix-mountain-wiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Position within the range",
+        "text": "Wudong is one peak of the Phoenix range, above Fenghuang town in Chaozhou. It is not the whole mountain, nor its highest point. It rises to about 1,391 metres, second to Niaoji, the Bird Topknot, at about 1,498. Just below its summit lies Tianchi, Heavenly Lake, in the crater of an old volcano, with the tea gardens and hamlets on the slopes beneath. A tea marked Wudong claims this part of the range and no other.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Heights and crater lake matched in the opened entry; lake height agrees with a second source",
+        "evidenceIds": [
+          "EVIDENCE-36815970F1E1D906963D0596",
+          "EVIDENCE-12368EC610A8E7ADDB849544"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuliang-mountain:common-impressions",
+    "pageId": "wuliang-mountain",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuliang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What sellers and writers most often note in the cup across the whole range; general, not any one lot",
+    "text": "Sellers and tea writers most often describe a fragrant tea, with floral notes such as orchid, and a soft, fairly gentle cup with little bitterness. Some describe a fuller, sweeter body, and some find the tea thin. Reports differ because the range is so large and the teas come from different parts of it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What sellers and writers most often note in the cup across the whole range; general, not any one lot",
+        "text": "Sellers and tea writers most often describe a fragrant tea, with floral notes such as orchid, and a soft, fairly gentle cup with little bitterness. Some describe a fuller, sweeter body, and some find the tea thin. Reports differ because the range is so large and the teas come from different parts of it.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "wuliang-mountain:land-and-climate",
     "pageId": "wuliang-mountain",
     "sectionKey": "land-and-climate",
@@ -828,116 +957,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-937E596FF5303547B3C5B1BD"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:who",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "who",
-    "label": "Who the maker is",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [
-      {
-        "original": "三鹤",
-        "pinyin": "san he",
-        "gloss": "Three Cranes"
-      }
-    ],
-    "rev": 2,
-    "scope": "the factory, not Liu Bao as a whole",
-    "text": "Wuzhou Tea Factory is a Liu Bao maker in the river city of Wuzhou, Guangxi, known by its Three Cranes brand. It is where much of Liu Bao moved from small family workshops to factory production. It is one maker among many: a survey by the city's agricultural bureau, published in 2016, counted 24 Liu Bao producers in the area.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p21",
-      "global-tea-hut-2016-12-p43"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The factory as one maker: opened 1953 in Wuzhou, state or cooperative owned, sells under San He (Three Cranes). Not a statement about all Liu Bao.",
-        "text": "Wuzhou Tea Factory is a state-run Liu Bao factory in the city of Wuzhou, Guangxi, opened in 1953 as a tea works under the national tea company. It has stayed under state or cooperative ownership since, and was reorganised as a company in the 2020s. It is the best known single maker of Liu Bao, and it sells its tea under the San He brand, Three Cranes in English. Its own page covers the factory, not Liu Bao as a whole: farms in Cangwu and other makers in Wuzhou also make Liu Bao.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "the factory, not Liu Bao as a whole",
-        "text": "Wuzhou Tea Factory is a Liu Bao maker in the river city of Wuzhou, Guangxi, known by its Three Cranes brand. It is where much of Liu Bao moved from small family workshops to factory production. It is one maker among many: a survey by the city's agricultural bureau, published in 2016, counted 24 Liu Bao producers in the area.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: both articles opened; founding year left out because no openable source gives it",
-        "evidenceIds": [
-          "EVIDENCE-5F0FAEE4C6482F9DA1BE39C9",
-          "EVIDENCE-98D48C894263C24BBC6A114B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuzhou:history",
-    "pageId": "wuzhou",
-    "sectionKey": "history",
-    "label": "How the trade fell and came back",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuzhou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      },
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu County"
-      },
-      {
-        "original": "西江",
-        "pinyin": "Xījiāng",
-        "gloss": "Xi River"
-      }
-    ],
-    "rev": 1,
-    "scope": "Decline and revival of Liu Bao trade centred on Wuzhou, not exact output figures",
-    "text": "Liu Bao sales were strong in the 1930s, then fell sharply after war reached the south in 1937 and the sea trade was cut. Later the planned economy and farmers leaving tea for other crops pushed output very low, and by the end of the 1980s very little was being made. Since the 1990s, and above all in the last fifteen years, Wuzhou has rebuilt the tea as a large local industry, with the city government backing it, new plantings, and a regional brand. Figures for output differ from one report to the next, so the size of the industry today is not settled here.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Decline and revival of Liu Bao trade centred on Wuzhou, not exact output figures",
-        "text": "Liu Bao sales were strong in the 1930s, then fell sharply after war reached the south in 1937 and the sea trade was cut. Later the planned economy and farmers leaving tea for other crops pushed output very low, and by the end of the 1980s very little was being made. Since the 1990s, and above all in the last fifteen years, Wuzhou has rebuilt the tea as a large local industry, with the city government backing it, new plantings, and a regional brand. Figures for output differ from one report to the next, so the size of the industry today is not settled here.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

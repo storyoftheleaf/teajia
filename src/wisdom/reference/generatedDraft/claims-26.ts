@@ -5,6 +5,88 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jiangcheng:beside-yiwu",
+    "pageId": "jiangcheng",
+    "sectionKey": "beside-yiwu",
+    "label": "Next door to Yiwu",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jiangcheng"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Trade with neighbouring Yiwu",
+    "text": "Jiangcheng borders the old tea mountains of Xishuangbanna on their north side, and some of its leaf crosses that line. One writer on Yiwu noted that terrace tea brought in from Jiangcheng was cheap enough to keep down the price of Yiwu's own. So the two places meet in the market as well as on the map, though the old reputation belongs to Yiwu and its mountains and not to the county next door.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2018-06-p37"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Trade with neighbouring Yiwu",
+        "text": "Jiangcheng borders the old tea mountains of Xishuangbanna on their north side, and some of its leaf crosses that line. One writer on Yiwu noted that terrace tea brought in from Jiangcheng was cheap enough to keep down the price of Yiwu's own. So the two places meet in the market as well as on the map, though the old reputation belongs to Yiwu and its mountains and not to the county next door.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both quotes checked in opened articles; buying advice removed",
+        "evidenceIds": [
+          "EVIDENCE-0360595E2C2725BA7CBFF5F4",
+          "EVIDENCE-BA7BE8A89C638A6D0193ED3A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jiangcheng:land",
+    "pageId": "jiangcheng",
+    "sectionKey": "land",
+    "label": "Warm, wet and mixed",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jiangcheng"
+      ]
+    },
+    "terms": [
+      {
+        "original": "整董",
+        "pinyin": "Zhěngdǒng",
+        "gloss": "Zhengdong town"
+      }
+    ],
+    "rev": 1,
+    "scope": "County-wide climate and crops",
+    "text": "The county lies at the tail end of the Wuliang mountains, falling from about 2,200 metres to river valleys not much above 300. It is warm and wet, near 19 degrees Celsius on average, with around 2,000 mm of rain a year and no frost. Tea is one crop among many here, beside rubber, coffee, rice, corn and bananas. Zhengdong, one of its towns, is home to a herd of about 44 wild Asian elephants.",
+    "sourceIds": [
+      "cao-jiangcheng-plants-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "County-wide climate and crops",
+        "text": "The county lies at the tail end of the Wuliang mountains, falling from about 2,200 metres to river valleys not much above 300. It is warm and wet, near 19 degrees Celsius on average, with around 2,000 mm of rain a year and no frost. Tea is one crop among many here, beside rubber, coffee, rice, corn and bananas. Zhengdong, one of its towns, is home to a herd of about 44 wild Asian elephants.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Numbers checked in the opened study; rainfall figures differ so rounded",
+        "evidenceIds": [
+          "EVIDENCE-F7192786A1489BC3385CC0AF",
+          "EVIDENCE-8AA95C7FD4C8240222B7BD29",
+          "EVIDENCE-EC59778205DA0D11C57CA7F3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jiangcheng:places-why",
     "pageId": "jiangcheng",
     "sectionKey": "places-why",
@@ -875,83 +957,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-75CA5A3B52759BA97913A95D",
           "EVIDENCE-18F9FA4B14779ED7DC884523",
           "EVIDENCE-B0EDE6B8F6C79EC6E0DBB802"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jin-xuan:made-into",
-    "pageId": "jin-xuan",
-    "sectionKey": "made-into",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Most Jin Xuan becomes rolled, lightly oxidised oolong, from low gardens such as Ming Jian in Nantou up into the high mountain country. It is also made into Wenshan Baozhong, Dong Ding and red oolong. Farmers keep it for its yield and its ease in the garden as much as for its scent.",
-    "sourceIds": [
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made from this cultivar",
-        "text": "Most Jin Xuan becomes rolled, lightly oxidised oolong, from low gardens such as Ming Jian in Nantou up into the high mountain country. It is also made into Wenshan Baozhong, Dong Ding and red oolong. Farmers keep it for its yield and its ease in the garden as much as for its scent.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Teas checked against the table of the 2026 study; bottled drink claim removed",
-        "evidenceIds": [
-          "EVIDENCE-0C0ED16C7187290ECA5486F8",
-          "EVIDENCE-69717C9647A1EE66C3A17B36"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jin-xuan:milk",
-    "pageId": "jin-xuan",
-    "sectionKey": "milk",
-    "label": "The milk note",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [
-      {
-        "original": "奶香",
-        "pinyin": "nai xiang",
-        "gloss": "milk fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "The milky aroma and flavoured imitations",
-    "text": "The note people look for in Jin Xuan is a soft, creamy, milky scent, clear in some teas and faint in others. It belongs to the leaf, and no milk goes near it. In the unflavoured tea it is only a subtle hint in the aftertaste. Teas with milk flavouring added are also sold as milk oolong, and their scent is louder. Which compounds carry the natural note is not settled.",
-    "sourceIds": [
-      "global-tea-hut-2015-03-p3",
-      "wikipedia-jin-xuan-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The milky aroma and flavoured imitations",
-        "text": "The note people look for in Jin Xuan is a soft, creamy, milky scent, clear in some teas and faint in others. It belongs to the leaf, and no milk goes near it. In the unflavoured tea it is only a subtle hint in the aftertaste. Teas with milk flavouring added are also sold as milk oolong, and their scent is louder. Which compounds carry the natural note is not settled.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Natural trait and subtle hint quoted from two opened sources",
-        "evidenceIds": [
-          "EVIDENCE-7E1E1CFD9D63CFAE1B5DAE51",
-          "EVIDENCE-B931CF496B243AE0B82D3FAA"
         ]
       }
     ],

@@ -5,6 +5,175 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "zhu-ye-dancong:definition",
+    "pageId": "zhu-ye-dancong",
+    "sectionKey": "definition",
+    "label": "A leaf like bamboo",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhu-ye-dancong"
+    },
+    "terms": [
+      {
+        "original": "竹叶",
+        "pinyin": "zhu ye",
+        "gloss": "bamboo leaf"
+      },
+      {
+        "original": "芝兰香",
+        "pinyin": "zhi lan xiang",
+        "gloss": "orchid fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, leaf and scent",
+    "text": "Zhu Ye, bamboo leaf, is a Dancong bush named for its long, narrow leaf. It is one of about twenty-five Phoenix strains a local scholar counts as named for how the leaf looks. By scent it is most often an orchid tea, and is then sold as Zhu Ye Zhi Lan Xiang. It has nothing to do with Zhu Ye Qing, the green tea of Sichuan, or with real bamboo leaf.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, leaf and scent",
+        "text": "Zhu Ye, bamboo leaf, is a Dancong bush named for its long, narrow leaf. It is one of about twenty-five Phoenix strains a local scholar counts as named for how the leaf looks. By scent it is most often an orchid tea, and is then sold as Zhu Ye Zhi Lan Xiang. It has nothing to do with Zhu Ye Qing, the green tea of Sichuan, or with real bamboo leaf.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the orchid scent; leaf naming read in the Phoenix Mountain article",
+        "evidenceIds": [
+          "EVIDENCE-C51A02282F2BE9C8F22F2EE5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhu-ye-dancong:dna-why",
+    "pageId": "zhu-ye-dancong",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhu-ye-dancong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "In a 2022 study of 30 Dancong kinds, Zhu Ye paired most closely with Po Tou, the bush known for a night flower scent, and not with the orchid teas it is usually sold beside. The study read the chloroplast, whose DNA passes down from the seed parent alone. All the genomes were very alike, and the authors say that nuclear DNA is needed to settle how the bushes are related, so this is a hint about the mother's side only.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample in one chloroplast study",
+        "text": "In a 2022 study of 30 Dancong kinds, Zhu Ye paired most closely with Po Tou, the bush known for a night flower scent, and not with the orchid teas it is usually sold beside. The study read the chloroplast, whose DNA passes down from the seed parent alone. All the genomes were very alike, and the authors say that nuclear DNA is needed to settle how the bushes are related, so this is a hint about the mother's side only.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+        "evidenceIds": [
+          "EVIDENCE-A7649D68E928E2824AAE3FC2",
+          "EVIDENCE-2DA15C47C047A50388D83739"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhuangyuan-hong:definition",
+    "pageId": "zhuangyuan-hong",
+    "sectionKey": "definition",
+    "label": "What Zhuangyuan Hong is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhuangyuan-hong"
+    },
+    "terms": [
+      {
+        "original": "状元红",
+        "pinyin": "zhuang yuan hong",
+        "gloss": "top scholar red"
+      },
+      {
+        "original": "名丛",
+        "pinyin": "ming cong",
+        "gloss": "named bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wuyi named bush, its name and its namesakes",
+    "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
+    "sourceIds": [
+      "global-tea-hut-2021-12-p20",
+      "wikipedia-zh-zhuangyuanhong"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Wuyi named bush, its name and its namesakes",
+        "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four places list it as a Wuyi named bush; examination title and namesakes opened",
+        "evidenceIds": [
+          "EVIDENCE-D41F75398A7C099704C06ACE",
+          "EVIDENCE-716E0F238F460D971C65BE27",
+          "EVIDENCE-729FF756B9377C45C5899278"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhuangyuan-hong:name-why",
+    "pageId": "zhuangyuan-hong",
+    "sectionKey": "name-why",
+    "label": "Why one bush can have a name of its own",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhuangyuan-hong"
+    },
+    "terms": [
+      {
+        "original": "名丛",
+        "pinyin": "ming cong",
+        "gloss": "named bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Wuyi named bushes arise",
+    "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How Wuyi named bushes arise",
+        "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; count corrected to more than 830",
+        "evidenceIds": [
+          "EVIDENCE-2E9DB9BE4906CCCACB7087F0",
+          "EVIDENCE-38C4AA34BA8766258946DD91"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "zhudong:in-oriental-beauty",
     "pageId": "zhudong",
     "sectionKey": "in-oriental-beauty",

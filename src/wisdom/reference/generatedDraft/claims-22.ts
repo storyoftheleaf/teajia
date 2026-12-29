@@ -5,6 +5,53 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "hong-yu:definition",
+    "pageId": "hong-yu",
+    "sectionKey": "definition",
+    "label": "What Hong Yu is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yu"
+    },
+    "terms": [
+      {
+        "original": "红玉",
+        "pinyin": "hong yu",
+        "gloss": "red jade, ruby"
+      },
+      {
+        "original": "台茶18号",
+        "pinyin": "tai cha shi ba hao",
+        "gloss": "Taiwan Tea No. 18"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity",
+    "text": "Hong Yu, also called Ruby or Red Jade, is TTES 18, a large-leaf cultivar bred for black tea at the Yuchi station beside Sun Moon Lake and named in 1999. It is a cross of Burmese large-leaf tea with Taiwan's own wild mountain tea.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-ttes-18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity",
+        "text": "Hong Yu, also called Ruby or Red Jade, is TTES 18, a large-leaf cultivar bred for black tea at the Yuchi station beside Sun Moon Lake and named in 1999. It is a cross of Burmese large-leaf tea with Taiwan's own wild mountain tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Station, year and cross agree in two opened sources and on the live Yuchi page",
+        "evidenceIds": [
+          "EVIDENCE-C5161DE50A018FC757D3E190",
+          "EVIDENCE-1FAADEA35C178746CD0FC7B8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "hong-yu:history",
     "pageId": "hong-yu",
     "sectionKey": "history",
@@ -927,54 +974,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-C604E48C699BB893BD7FC18C",
           "EVIDENCE-2316AA1BFD26A7D4A2D4B607"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hualien-county:wuhe-history",
-    "pageId": "hualien-county",
-    "sectionKey": "wuhe-history",
-    "label": "A tea terrace from 1973",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hualien"
-      ]
-    },
-    "terms": [
-      {
-        "original": "天鶴茶",
-        "pinyin": "tian he cha",
-        "gloss": "Tianhe tea, heavenly crane"
-      },
-      {
-        "original": "錢天鶴",
-        "pinyin": "qian tian he",
-        "gloss": "Qian Tianhe, a researcher"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wuhe terrace tea history",
-    "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
-    "sourceIds": [
-      "wikipedia-zh-ruisui"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wuhe terrace tea history",
-        "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates, agencies and naming read in the Ruisui article",
-        "evidenceIds": [
-          "EVIDENCE-B30D536613293A80B5130683",
-          "EVIDENCE-294088DE7D7AE56C3A8F5C0A"
         ]
       }
     ],

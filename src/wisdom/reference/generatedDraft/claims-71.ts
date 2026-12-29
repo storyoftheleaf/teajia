@@ -5,6 +5,140 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "zhenghe-da-bai:white-tea-why",
+    "pageId": "zhenghe-da-bai",
+    "sectionKey": "white-tea-why",
+    "label": "Why its white tea runs darker",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhenghe-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "cultivar comparison in white tea, one study",
+    "text": "In 2024 researchers made white tea from four Fujian bushes at three picking grades, all by the usual local method. Zhenghe Da Bai gave an orange to dark yellow liquor where the two Fuding bushes stayed pale. Its tea was lower in simple catechins and showed more signs of oxidation. It also had much more manganese and iron, and the authors offer a reason: those metals serve the enzymes that brown a leaf, and the soil of Zhenghe is rich in them, so the leaf may oxidise further as it withers. They did not test that link. One season of tea cannot separate the bush from its ground either.",
+    "sourceIds": [
+      "fujian-white-cultivars-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "cultivar comparison in white tea, one study",
+        "text": "In 2024 researchers made white tea from four Fujian bushes at three picking grades, all by the usual local method. Zhenghe Da Bai gave an orange to dark yellow liquor where the two Fuding bushes stayed pale. Its tea was lower in simple catechins and showed more signs of oxidation. It also had much more manganese and iron, and the authors offer a reason: those metals serve the enzymes that brown a leaf, and the soil of Zhenghe is rich in them, so the leaf may oxidise further as it withers. They did not test that link. One season of tea cannot separate the bush from its ground either.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Open study read; mineral link is reported as the authors' suggestion",
+        "evidenceIds": [
+          "EVIDENCE-B18425928362AA0990C2BE4E",
+          "EVIDENCE-51BADF3DAC469E903FCEDAFE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhenghe:history",
+    "pageId": "zhenghe",
+    "sectionKey": "history",
+    "label": "How Zhenghe's tea story is told",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      }
+    ],
+    "rev": 2,
+    "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
+    "text": "Zhenghe is an old tea county, and its name is part of the story. In 1115, under the Song, the county was given the name of the reign, Zhenghe. The usual telling adds that the emperor did it because he liked its tea, and that part is a story. The later history is better supported: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
+    "sourceIds": [
+      "wikipedia-zh-zhenghe-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
+        "text": "Zhenghe is an old tea county, and its name is part of the story. The usual telling says the emperor of the Song period renamed it after his reign title because he liked its tea. The tale is widely repeated, but it is copied from one page to the next and not checked against a record, so it is a story and not a fact on this page. What is better supported is the later one: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
+        "text": "Zhenghe is an old tea county, and its name is part of the story. In 1115, under the Song, the county was given the name of the reign, Zhenghe. The usual telling adds that the emperor did it because he liked its tea, and that part is a story. The later history is better supported: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-8CF82DB21426ECA6AF01BDF0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhenghe:known-for",
+    "pageId": "zhenghe",
+    "sectionKey": "known-for",
+    "label": "What Zhenghe is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      },
+      {
+        "original": "政和大白茶",
+        "pinyin": "Zhènghé Dàbáichá",
+        "gloss": "Zhenghe Da Bai (Zhenghe big white tea)"
+      },
+      {
+        "original": "铁山",
+        "pinyin": "Tiěshān",
+        "gloss": "Tieshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
+    "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
+        "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "zhenghe:where-it-is",
     "pageId": "zhenghe",
     "sectionKey": "where-it-is",
@@ -800,175 +934,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhu-ye-dancong:definition",
-    "pageId": "zhu-ye-dancong",
-    "sectionKey": "definition",
-    "label": "A leaf like bamboo",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhu-ye-dancong"
-    },
-    "terms": [
-      {
-        "original": "竹叶",
-        "pinyin": "zhu ye",
-        "gloss": "bamboo leaf"
-      },
-      {
-        "original": "芝兰香",
-        "pinyin": "zhi lan xiang",
-        "gloss": "orchid fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, leaf and scent",
-    "text": "Zhu Ye, bamboo leaf, is a Dancong bush named for its long, narrow leaf. It is one of about twenty-five Phoenix strains a local scholar counts as named for how the leaf looks. By scent it is most often an orchid tea, and is then sold as Zhu Ye Zhi Lan Xiang. It has nothing to do with Zhu Ye Qing, the green tea of Sichuan, or with real bamboo leaf.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, leaf and scent",
-        "text": "Zhu Ye, bamboo leaf, is a Dancong bush named for its long, narrow leaf. It is one of about twenty-five Phoenix strains a local scholar counts as named for how the leaf looks. By scent it is most often an orchid tea, and is then sold as Zhu Ye Zhi Lan Xiang. It has nothing to do with Zhu Ye Qing, the green tea of Sichuan, or with real bamboo leaf.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the orchid scent; leaf naming read in the Phoenix Mountain article",
-        "evidenceIds": [
-          "EVIDENCE-C51A02282F2BE9C8F22F2EE5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhu-ye-dancong:dna-why",
-    "pageId": "zhu-ye-dancong",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhu-ye-dancong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "In a 2022 study of 30 Dancong kinds, Zhu Ye paired most closely with Po Tou, the bush known for a night flower scent, and not with the orchid teas it is usually sold beside. The study read the chloroplast, whose DNA passes down from the seed parent alone. All the genomes were very alike, and the authors say that nuclear DNA is needed to settle how the bushes are related, so this is a hint about the mother's side only.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One sample in one chloroplast study",
-        "text": "In a 2022 study of 30 Dancong kinds, Zhu Ye paired most closely with Po Tou, the bush known for a night flower scent, and not with the orchid teas it is usually sold beside. The study read the chloroplast, whose DNA passes down from the seed parent alone. All the genomes were very alike, and the authors say that nuclear DNA is needed to settle how the bushes are related, so this is a hint about the mother's side only.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2",
-          "EVIDENCE-2DA15C47C047A50388D83739"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhuangyuan-hong:definition",
-    "pageId": "zhuangyuan-hong",
-    "sectionKey": "definition",
-    "label": "What Zhuangyuan Hong is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhuangyuan-hong"
-    },
-    "terms": [
-      {
-        "original": "状元红",
-        "pinyin": "zhuang yuan hong",
-        "gloss": "top scholar red"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wuyi named bush, its name and its namesakes",
-    "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-12-p20",
-      "wikipedia-zh-zhuangyuanhong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Wuyi named bush, its name and its namesakes",
-        "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four places list it as a Wuyi named bush; examination title and namesakes opened",
-        "evidenceIds": [
-          "EVIDENCE-D41F75398A7C099704C06ACE",
-          "EVIDENCE-716E0F238F460D971C65BE27",
-          "EVIDENCE-729FF756B9377C45C5899278"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhuangyuan-hong:name-why",
-    "pageId": "zhuangyuan-hong",
-    "sectionKey": "name-why",
-    "label": "Why one bush can have a name of its own",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhuangyuan-hong"
-    },
-    "terms": [
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Wuyi named bushes arise",
-    "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Wuyi named bushes arise",
-        "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; count corrected to more than 830",
-        "evidenceIds": [
-          "EVIDENCE-2E9DB9BE4906CCCACB7087F0",
-          "EVIDENCE-38C4AA34BA8766258946DD91"
-        ]
       }
     ],
     "pageVisibility": "public"

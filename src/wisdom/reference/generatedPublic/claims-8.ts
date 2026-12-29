@@ -754,7 +754,7 @@ export const PART: readonly PublicClaim[] = [
       {
         "original": "鸭屎香",
         "pinyin": "yā shǐ xiāng",
-        "gloss": "duck dung aroma"
+        "gloss": "duck shit aroma"
       },
       {
         "original": "银花香",
@@ -762,9 +762,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "silver flower aroma"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "Phoenix Dancong style kit",
-    "text": "Ya Shi Xiang, duck dung aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck dung soil, and that duck droppings lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
+    "text": "Ya Shi Xiang, duck shit aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck shit soil, and that duck shit lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
     "sourceIds": [],
     "reviewState": "approved"
   },

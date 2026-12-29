@@ -37,6 +37,10 @@ Write it the way a knowledgeable tea person talks to someone who cares about tea
 
 *Adrian's notes:* "This is a simple." Then: "Just because you're making it easier to understand, you don't have to dumb it down."
 
+Say a name as it is, too (Adrian, 2026-12-29). 鸭屎香 is duck shit aroma, the name tea people use, never "duck dung". A blunt or rude name is translated bluntly, and nothing about a tea is toned down.
+
+*Adrian's note:* "It's called duck shit, not duck dung. Anyone would know that, please make sure you're not toning things down. We need the normal information."
+
 ### 4. Brewing is gongfu, and it is good advice (Adrian, 2026-11-29)
 
 A style's brewing section teaches a small gaiwan or clay pot and many short infusions, and nothing else: no larger pot, mug, Western, cold-brew or simmering method. It gives what a person needs for a good session: leaf per 100 ml, water temperature, the rinse, the first steep and how it lengthens, about how many infusions, one fix when a cup goes wrong, and, where the style ages, how aged leaf is brewed differently and why. Every number is one at least three independent sources agree on, read in full; the sources for the current sections are listed in the project's `gongfu-brewing/research/_sources-read.md`.

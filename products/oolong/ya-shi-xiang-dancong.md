@@ -16,7 +16,7 @@ tastingNotes:
   - "bright acidity"
 ---
 
-Ya Shi Xiang (Duck Shit Aroma) dancong from Phoenix Mountain in Guangdong. The name was coined by a farmer who told curious neighbors his soil smelled of duck droppings, hoping to keep them from stealing cuttings of his exceptionally fragrant bushes.
+Ya Shi Xiang (Duck Shit Aroma) dancong from Phoenix Mountain in Guangdong. The name was coined by a farmer who told curious neighbors his soil smelled of duck shit, hoping to keep them from stealing cuttings of his exceptionally fragrant bushes.
 
 The ruse failed. The name stuck.
 
