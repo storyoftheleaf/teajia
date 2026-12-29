@@ -1,3 +1,5 @@
+import { HEIGHT, yOf } from './PhoenixMountain';
+import { placeWords } from './PhoenixThreads';
 import { describe, expect, it } from 'vitest';
 import groups from '../../../data/tea-wisdom-source/dancong-names.json';
 import threads from '../../../data/tea-wisdom-source/dancong-threads.json';
@@ -48,6 +50,22 @@ describe('the names of the Dancong bushes', () => {
     }
     expect(told.filter(entry => !entry.teaser).map(entry => entry.name)).toEqual([]);
     expect(Object.keys(mountain.trees).filter(name => !known.get(name)?.metres)).toEqual([]);
+  });
+
+  it('writes each part of a thread beside its tree, clear of the other words, on a laptop', () => {
+    const told = new Map(([...stories.common, ...stories.rarer] as Array<Name & { metres?: number }>).map(entry => [entry.name, entry]));
+    const places: Record<string, number> = mountain.trees;
+    for (const [wide, high] of [[1248, 420], [900, 420]]) {
+      for (const thread of threads) {
+        const at = Object.entries(thread.names as unknown as Record<string, string>).filter(([name]) => name in places)
+          .map(([name, words]) => ({ name, words, x: places[name] * wide, y: (yOf(told.get(name)!.metres!) / HEIGHT) * high })).sort((a, b) => a.x - b.x);
+        const put = placeWords(at, wide, high);
+        put.forEach((a, i) => put.slice(i + 1).forEach(b => {
+          const over = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 2 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 2;
+          expect(over, `${thread.name}: ${a.name} and ${b.name} at ${wide}`).toBe(false);
+        }));
+      }
+    }
   });
 
   it('gives each Dancong fact a label and words', () => {
