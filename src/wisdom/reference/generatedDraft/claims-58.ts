@@ -5,6 +5,140 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tieguanyin:notice-aged",
+    "pageId": "tieguanyin",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged Tieguanyin",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "A smoother, rounder, softer cup with the fire gone, a liquor turned orange-red or reddish-brown, and often a soft fruity sourness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "A smoother, rounder, softer cup with the fire gone, a liquor turned orange-red or reddish-brown, and often a soft fruity sourness.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tieguanyin:osmanthus",
+    "pageId": "tieguanyin",
+    "sectionKey": "osmanthus",
+    "label": "Osmanthus Tieguanyin",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "anxi"
+      ],
+      "name_includes": [
+        "osmanthus"
+      ]
+    },
+    "terms": [
+      {
+        "original": "桂花铁观音",
+        "pinyin": "guìhuā tiěguānyīn",
+        "gloss": "osmanthus Tieguanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tieguanyin:styles",
+    "pageId": "tieguanyin",
+    "sectionKey": "styles",
+    "label": "Light, roasted and aged",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "清香",
+        "pinyin": "qīngxiāng",
+        "gloss": "light fragrance"
+      },
+      {
+        "original": "浓香",
+        "pinyin": "nóngxiāng",
+        "gloss": "strong fragrance"
+      },
+      {
+        "original": "陈香",
+        "pinyin": "chénxiāng",
+        "gloss": "aged fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tong-tian-xiang:definition",
     "pageId": "tong-tian-xiang",
     "sectionKey": "definition",
@@ -831,139 +965,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-4E6B492DC641C28472DAA603",
           "EVIDENCE-73CB6CDEFD26BC610E2F30A2",
           "EVIDENCE-C98F546F24B16B2D5EE5AD7F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tribute-tea:song-history",
-    "pageId": "tribute-tea",
-    "sectionKey": "song-history",
-    "label": "The cakes of Beiyuan",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tribute-tea"
-    },
-    "terms": [
-      {
-        "original": "北苑",
-        "pinyin": "Bei Yuan",
-        "gloss": "North Park, the Song imperial tea gardens"
-      }
-    ],
-    "rev": 1,
-    "scope": "Northern Song tribute cakes from Beiyuan, Fujian",
-    "text": "The Song court's tribute is tied to Beiyuan, the North Park gardens in northern Fujian, which began as a gift of land to the King of Min in 933. Its tea was small buds, washed, pressed, worked into a paste and set in decorated moulds, a process of more than two weeks. The cakes were so costly that a later Ming tea manual repeats a saying that gold was easier to come by than a dragon cake.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Northern Song tribute cakes from Beiyuan, Fujian",
-        "text": "The Song court's tribute is tied to Beiyuan, the North Park gardens in northern Fujian, which began as a gift of land to the King of Min in 933. Its tea was small buds, washed, pressed, worked into a paste and set in decorated moulds, a process of more than two weeks. The cakes were so costly that a later Ming tea manual repeats a saying that gold was easier to come by than a dragon cake.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-EC0F8D6F30194236F68C3BC5",
-          "EVIDENCE-40959DCD498F9B2592D8E106"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tuo-cha:ageing",
-    "pageId": "tuo-cha",
-    "sectionKey": "ageing",
-    "label": "How the dome ages",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tuo-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Compression and ageing of pressed pu'er.",
-    "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "wikipedia-puer",
-      "xia-aroma-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Compression and ageing of pressed pu'er.",
-        "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened sources agree on slower ageing; the small-ages-fast point on the live sheng page is reconciled",
-        "evidenceIds": [
-          "EVIDENCE-AC21893F933DA8D06BBAE7CB",
-          "EVIDENCE-AF851E9425CB8F0FA28A3073",
-          "EVIDENCE-D31AC69F0D475F09FB9FCC1D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tuo-cha:definition",
-    "pageId": "tuo-cha",
-    "sectionKey": "definition",
-    "label": "What a tuo cha is",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tuo-cha"
-    },
-    "terms": [
-      {
-        "original": "沱茶",
-        "pinyin": "tuo cha",
-        "gloss": "nest-shaped tea"
-      },
-      {
-        "original": "小沱茶",
-        "pinyin": "xiao tuo cha",
-        "gloss": "mini tuo"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shape, sizes and makers.",
-    "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "liu-2019",
-      "luo-2025",
-      "wikipedia-compressed-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Shape, sizes and makers.",
-        "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All four sources opened; sizes match; class changed to any because Chongqing tuo is not pu'er",
-        "evidenceIds": [
-          "EVIDENCE-7A3237FD71B19CAFE5D4EE70",
-          "EVIDENCE-9A8E1B115C91709DDE224E47",
-          "EVIDENCE-E87E26A82789637CF7E8EF94",
-          "EVIDENCE-109075A8936A9FBEA78B77F1",
-          "EVIDENCE-E298AC2A2F28E6AE201C7CD2",
-          "EVIDENCE-E2248F7C67B5C901448A7B30"
         ]
       }
     ],

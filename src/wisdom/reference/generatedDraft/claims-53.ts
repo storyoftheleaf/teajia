@@ -5,6 +5,132 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "shui-xian:plant",
+    "pageId": "shui-xian",
+    "sectionKey": "plant",
+    "label": "A small tree left unpruned",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "小乔木",
+        "pinyin": "xiǎo qiáo mù",
+        "gloss": "small tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Growth habit, season and propagation",
+    "text": "Shui Xian grows as a small tree with large leaves, and it buds late in spring. In Wuyi it is by custom never pruned, so the bushes often reach about 2 metres, well above the low shrubs around them. It was registered as a national variety in 1985, and it is multiplied only from cuttings, so every bush is genetically the same plant.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p55",
+      "li-cp-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Growth habit, season and propagation",
+        "text": "Shui Xian grows as a small tree with large leaves, and it buds late in spring. In Wuyi it is by custom never pruned, so the bushes often reach about 2 metres, well above the low shrubs around them. It was registered as a national variety in 1985, and it is multiplied only from cuttings, so every bush is genetically the same plant.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2021 study opened for height and registration GS13009-1985",
+        "evidenceIds": [
+          "EVIDENCE-A62611912A72F933782F4752",
+          "EVIDENCE-ECEFF13E952C3ACDD9BF95BC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "si-ji-chun:definition",
+    "pageId": "si-ji-chun",
+    "sectionKey": "definition",
+    "label": "What Si Ji Chun is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "si-ji-chun"
+    },
+    "terms": [
+      {
+        "original": "四季春",
+        "pinyin": "si ji chun",
+        "gloss": "four seasons spring"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Si Ji Chun, four seasons spring, is a small-leaf bush that no breeding station made, so it has no Taiwan Tea number. The name means that it keeps flushing through the year as other bushes do in spring, with at least four harvests. It is one of the three most planted teas in Taiwan. Most of it grows in the low hills of Nantou.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity and name",
+        "text": "Si Ji Chun, four seasons spring, is a small-leaf bush that no breeding station made, so it has no Taiwan Tea number. The name means that it keeps flushing through the year as other bushes do in spring, with at least four harvests. It is one of the three most planted teas in Taiwan. Most of it grows in the low hills of Nantou.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: No number, harvests and acreage opened in two sources",
+        "evidenceIds": [
+          "EVIDENCE-301588FD931FFE86FB3A8074",
+          "EVIDENCE-EEF5D7B77B83D4631DCF1B62"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "si-ji-chun:dna-why",
+    "pageId": "si-ji-chun",
+    "sectionKey": "dna-why",
+    "label": "Why DNA points to Qing Xin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "si-ji-chun"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "tie guan yin",
+        "gloss": "the Muzha and Anxi cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "DNA evidence and the Tieguanyin account",
+    "text": "A bush hands its chloroplast and mitochondrial DNA down through the seed parent, so matching markers there point to a shared mother's line. A 2014 study found Si Ji Chun and Qing Xin identical on all ten such markers it used, and only 0.21 apart overall, on a scale where Taiwan's teas averaged 0.49. The authors conclude that Si Ji Chun came from Qing Xin. An older account says it was born of Tieguanyin, the bush its home hills are known for. The same study placed Tieguanyin on a different branch, which does not support that.",
+    "sourceIds": [
+      "global-tea-hut-2019-11-p4",
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "DNA evidence and the Tieguanyin account",
+        "text": "A bush hands its chloroplast and mitochondrial DNA down through the seed parent, so matching markers there point to a shared mother's line. A 2014 study found Si Ji Chun and Qing Xin identical on all ten such markers it used, and only 0.21 apart overall, on a scale where Taiwan's teas averaged 0.49. The authors conclude that Si Ji Chun came from Qing Xin. An older account says it was born of Tieguanyin, the bush its home hills are known for. The same study placed Tieguanyin on a different branch, which does not support that.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Distances, ten markers and branches checked in the study; the older account quoted",
+        "evidenceIds": [
+          "EVIDENCE-B34183971C6513EE5FE522E9",
+          "EVIDENCE-14AC1B91A7495F534AEA4B6C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "si-ji-chun:first-bush",
     "pageId": "si-ji-chun",
     "sectionKey": "first-bush",
@@ -821,117 +947,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-37346D06EBD1E28AF88EBE87",
           "EVIDENCE-EF941ED73B8686C7595AD52D"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "small-yellow-mark:small-and-large",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "small-and-large",
-    "label": "Small, large and the recipe numbers",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "small-yellow-mark"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Disagreement over Small and Large and the 7542 link",
-    "text": "Collectors also speak of a Large Yellow Mark, and they do not agree on what the two words measure: the size of the cake, the size of the printed character and the leaf are all offered. Some file the Small Yellow Mark as an early form of the Menghai factory's 7542 recipe, a number whose first two digits point to a blend begun in 1975. That link is not settled, and the name on its own proves neither a year nor a factory.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Disagreement over Small and Large and the 7542 link",
-        "text": "Collectors also speak of a Large Yellow Mark, and they do not agree on what the two words measure: the size of the cake, the size of the printed character and the leaf are all offered. Some file the Small Yellow Mark as an early form of the Menghai factory's 7542 recipe, a number whose first two digits point to a blend begun in 1975. That link is not settled, and the name on its own proves neither a year nor a factory.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Recipe digits opened; the disagreement is stated as open",
-        "evidenceIds": [
-          "EVIDENCE-C5C8185C1F1E038A737D6F5A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sofu:aroma-why",
-    "pageId": "sofu",
-    "sectionKey": "aroma-why",
-    "label": "A grape note in a green tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "sofu"
-    },
-    "terms": [
-      {
-        "original": "そうふう",
-        "pinyin": "Sofu",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aroma compound and its source",
-    "text": "The signature of Sofu is methyl anthranilate, the compound that gives Concord grapes their smell. Japanese researchers named it as the thing that sets Sofu apart, and a later study linked it, together with methyl jasmonate, a jasmine-like compound, to the fruity and floral side of the tea. It was found in the father, Inzatsu 131, as well, and came down from the Assam side of the family. Nothing has to be added for a sencha to smell this way: the scent is in the plant.",
-    "sourceIds": [
-      "japan-volatiles-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aroma compound and its source",
-        "text": "The signature of Sofu is methyl anthranilate, the compound that gives Concord grapes their smell. Japanese researchers named it as the thing that sets Sofu apart, and a later study linked it, together with methyl jasmonate, a jasmine-like compound, to the fruity and floral side of the tea. It was found in the father, Inzatsu 131, as well, and came down from the Assam side of the family. Nothing has to be added for a sencha to smell this way: the scent is in the plant.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both compounds quoted from the 2026 paper; inheritance in the 2004 abstract",
-        "evidenceIds": [
-          "EVIDENCE-B144ACAA1D15282C8E4FB1E6",
-          "EVIDENCE-97DCCBBAA76B51774BE33748"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sofu:definition",
-    "pageId": "sofu",
-    "sectionKey": "definition",
-    "label": "What Sofu is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "sofu"
-    },
-    "terms": [
-      {
-        "original": "そうふう",
-        "pinyin": "Sofu",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, use, season, aroma",
-    "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, use, season, aroma",
-        "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: National institute, breeding abstract and specialist pages agree",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

@@ -5,6 +5,131 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "taiwanese-wild-tea:made-into",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "made-into",
+    "label": "Red tea, and Ruby",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [
+      {
+        "original": "红玉",
+        "pinyin": "Hong Yu",
+        "gloss": "Ruby"
+      }
+    ],
+    "rev": 1,
+    "scope": "uses of the leaf and breeding",
+    "text": "Some growers make the wild leaf into red tea from forest trees, and the oldest trees can pass ten metres in height. Its wider mark is through breeding. The Yuchi station crossed Taiwan's mountain tea with a large-leaf tea from Burma and released the result as TTES 18, known as Hong Yu or Ruby.",
+    "sourceIds": [
+      "global-tea-hut-2020-06-p3",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "uses of the leaf and breeding",
+        "text": "Some growers make the wild leaf into red tea from forest trees, and the oldest trees can pass ten metres in height. Its wider mark is through breeding. The Yuchi station crossed Taiwan's mountain tea with a large-leaf tea from Burma and released the result as TTES 18, known as Hong Yu or Ruby.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Burma cross and tree height read; heading made plainer",
+        "evidenceIds": [
+          "EVIDENCE-FB457F5D7C8AEBEA7D11960A",
+          "EVIDENCE-BEA23C826CBAC669C70CAF5A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "taiwanese-wild-tea:notice",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for the words mountain tea or wild tea beside Taiwan, a large leaf with a ridged midrib, and a smooth, hairless tip bud where one survives. The leaf is often made as red tea.",
+    "sourceIds": [
+      "global-tea-hut-2020-06-p3",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "recognition",
+        "text": "Look for the words mountain tea or wild tea beside Taiwan, a large leaf with a ridged midrib, and a smooth, hairless tip bud where one survives. The leaf is often made as red tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Trimmed to features read in the sources",
+        "evidenceIds": [
+          "EVIDENCE-FBF7C62B6828C56064CA21D3",
+          "EVIDENCE-D3BD1FFCC9CEC7619C5C4A75"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "taiwanese-wild-tea:taitung",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "taitung",
+    "label": "A Taitung branch",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [
+      {
+        "original": "永康山茶",
+        "pinyin": "Yongkang shancha",
+        "gloss": "Yongkang mountain tea"
+      },
+      {
+        "original": "台茶24号",
+        "pinyin": "Taicha ershisi hao",
+        "gloss": "TTES 24"
+      }
+    ],
+    "rev": 1,
+    "scope": "regional variety and diversity within the wild group",
+    "text": "Not every wild tree on the island looks alike. The population in Taitung, in the southeast, differs enough in its outward form to have been named a variety of its own, the Yongkang mountain tea. The government tea station has since bred a cultivar, TTES 24, from that population alone. Across the island the wild plants in the 2014 collection were closer to one another than the cultivated Chinese and Assam types were among themselves.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "regional variety and diversity within the wild group",
+        "text": "Not every wild tree on the island looks alike. The population in Taitung, in the southeast, differs enough in its outward form to have been named a variety of its own, the Yongkang mountain tea. The government tea station has since bred a cultivar, TTES 24, from that population alone. Across the island the wild plants in the 2014 collection were closer to one another than the cultivated Chinese and Assam types were among themselves.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yongkang variety, TTES 24 and distances read",
+        "evidenceIds": [
+          "EVIDENCE-1094F95341F720DD231BA4B1",
+          "EVIDENCE-3A341BD3766BDA9A67A401FB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "taiwanese-wild-tea:tell-apart",
     "pageId": "taiwanese-wild-tea",
     "sectionKey": "tell-apart",
@@ -846,128 +971,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-8DA9497B5D876813D2D37924",
           "EVIDENCE-DEE4FB03FACF4DE0895D1664",
           "EVIDENCE-C2D4F2EFEAF05E1B35EC2FDB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:definition",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "definition",
-    "label": "The bush behind the name",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "铁观音",
-        "pinyin": "tie guan yin",
-        "gloss": "iron Guanyin, the bodhisattva of mercy"
-      },
-      {
-        "original": "红心歪尾桃",
-        "pinyin": "hong xin wai wei tao",
-        "gloss": "red heart, crooked tail peach, a growers' nickname"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar, its home and its habit",
-    "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
-    "sourceIds": [
-      "guo-tieguanyin-benshan-2019",
-      "wikipedia-zh-tieguanyin-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The cultivar, its home and its habit",
-        "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: BMC Genomics 2019 gives habit and home; nickname quoted from encyclopedia; both opened",
-        "evidenceIds": [
-          "EVIDENCE-76EFFC1A9036BA0F8E608B01",
-          "EVIDENCE-B26EF303CBCCAAC8A53E388C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:lookalikes",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "lookalikes",
-    "label": "Its stand-ins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Substitution among Anxi cultivars",
-    "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
-    "sourceIds": [
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Substitution among Anxi cultivars",
-        "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Substitution and test result both opened in the 2022 study",
-        "evidenceIds": [
-          "EVIDENCE-06C767AC3A48ED3575ACA49D",
-          "EVIDENCE-41B8E32BD223D28BAF56396B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:notice",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "Guanyin yun",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Commonly noticed traits of the cultivar and its tea",
-    "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Commonly noticed traits of the cultivar and its tea",
-        "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fragrance and Guanyin rhyme quoted in the 2018 article; bush traits proven above",
-        "evidenceIds": [
-          "EVIDENCE-2BA93E5A8BDA9DDE63B2EC68"
         ]
       }
     ],

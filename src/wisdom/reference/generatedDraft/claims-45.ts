@@ -283,6 +283,83 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "qi-dan:aroma",
+    "pageId": "qi-dan",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit in the roast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [],
+    "rev": null,
+    "scope": "",
+    "text": "In a 2023 study one tea master made rock tea from 16 bushes, so that the hand was the same and only the plant changed. Qi Dan was one of six that scored high for both flowers and fruit, in company with modern bushes bred for their scent.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "draft",
+    "pendingText": "In a 2023 study one tea master made rock tea from 16 bushes, so that the hand was the same and only the plant changed. Qi Dan was one of six that scored high for both flowers and fruit, in company with modern bushes bred for their scent.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "qi-dan:definition",
+    "pageId": "qi-dan",
+    "sectionKey": "definition",
+    "label": "A bush that comes up red",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [
+      {
+        "original": "奇丹",
+        "pinyin": "qí dān",
+        "gloss": "rare red"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six bushes on the famous cliff.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six bushes on the famous cliff.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "qi-dan:story",
+    "pageId": "qi-dan",
+    "sectionKey": "story",
+    "label": "The stand-in for Da Hong Pao",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [
+      {
+        "original": "奇丹",
+        "pinyin": "qí dān",
+        "gloss": "rare red"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Da Hong Pao was so famous that visitors tore the leaves off it. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though in his telling that one was a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan, the stand-in. Tests reported in 2009 found it matched two of the six bushes on the cliff. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Da Hong Pao was so famous that visitors tore the leaves off it. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though in his telling that one was a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan, the stand-in. Tests reported in 2009 found it matched two of the six bushes on the cliff. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
     "claimId": "qi-lan:definition",
     "pageId": "qi-lan",
     "sectionKey": "definition",
@@ -876,105 +953,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-3A47D5C9A6F0BF00772F368B",
           "EVIDENCE-82CB637772F5361B99B7E6FC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:papers",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "papers",
-    "label": "What travels with a cake",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nei fei",
-        "gloss": "trademark ticket pressed into the cake"
-      },
-      {
-        "original": "内票",
-        "pinyin": "nei piao",
-        "gloss": "inner slip"
-      },
-      {
-        "original": "大票",
-        "pinyin": "da piao",
-        "gloss": "case label"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tickets and recipe numbers on factory cakes",
-    "text": "A cake may carry several kinds of paper. The nei fei is a small ticket pressed into the leaf, so it stays with the tea when the wrapper is lost. The nei piao is a loose slip between cake and wrapper. A case once carried a large label, the da piao, naming the batch and recipe. Factory recipe numbers such as 7542 name a blend, and their first two digits give the year the recipe began, not the year a particular cake was made.",
-    "sourceIds": [
-      "global-tea-hut-2020-05-p5"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tickets and recipe numbers on factory cakes",
-        "text": "A cake may carry several kinds of paper. The nei fei is a small ticket pressed into the leaf, so it stays with the tea when the wrapper is lost. The nei piao is a loose slip between cake and wrapper. A case once carried a large label, the da piao, naming the batch and recipe. Factory recipe numbers such as 7542 name a blend, and their first two digits give the year the recipe began, not the year a particular cake was made.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-2BB293A78EB49452EDEFD66A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:tong",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "tong",
-    "label": "The tong and the case",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "筒",
-        "pinyin": "tong",
-        "gloss": "a wrapped stack of seven cakes"
-      },
-      {
-        "original": "件",
-        "pinyin": "jian",
-        "gloss": "a case of twelve tong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wrapping and case units",
-    "text": "The stack of seven is a tong. It is wrapped in the papery sheath that bamboo sheds as it grows, often mistaken for leaves. Twelve tong usually make a jian, the traditional case of 84 cakes, though some factories count differently. The sheath does more than bundle the cakes: it shields them from too much humidity and from mould.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-05-p35",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wrapping and case units",
-        "text": "The stack of seven is a tong. It is wrapped in the papery sheath that bamboo sheds as it grows, often mistaken for leaves. Twelve tong usually make a jian, the traditional case of 84 cakes, though some factories count differently. The sheath does more than bundle the cakes: it shields them from too much humidity and from mould.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-13353C2B9E99B76723676407",
-          "EVIDENCE-48D356AF7A3F8834222E0DE9",
-          "EVIDENCE-8F759944DB6ACBA4DDF10B84"
         ]
       }
     ],

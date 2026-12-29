@@ -57225,6 +57225,177 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "rui-xiang:definition",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "rui-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "瑞香",
+          "pinyin": "ruì xiāng",
+          "gloss": "fragrance of good fortune"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "rui-xiang:story",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "rui-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "瑞香",
+          "pinyin": "ruì xiāng",
+          "gloss": "fragrance of good fortune"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "rui-xiang:aroma",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "rui-xiang"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jin-mu-dan:definition",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "jin-mu-dan"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "金牡丹",
+          "pinyin": "jīn mǔdān",
+          "gloss": "golden peony"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jin-mu-dan:story",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "jin-mu-dan"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "金牡丹",
+          "pinyin": "jīn mǔdān",
+          "gloss": "golden peony"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jin-mu-dan:aroma",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "jin-mu-dan"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "qi-dan:definition",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "qi-dan"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "奇丹",
+          "pinyin": "qí dān",
+          "gloss": "rare red"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "qi-dan:story",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "qi-dan"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "奇丹",
+          "pinyin": "qí dān",
+          "gloss": "rare red"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "qi-dan:aroma",
+      "basis": "sourced",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "qi-dan"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
     }
   ]
 }

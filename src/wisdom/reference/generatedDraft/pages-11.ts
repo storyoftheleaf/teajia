@@ -5,6 +5,58 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "old-tea-stems",
+    "slug": "old-tea-stems",
+    "kind": "leaf_grade",
+    "label": "Old tea stems",
+    "visibility": "public",
+    "nativeName": "老茶梗",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "fan-white-storage-2024",
+      "huang-stems-2024",
+      "liu-theanine-2017",
+      "wikipedia-kukicha",
+      "zhang-stems-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Stems as a tea of their own",
+        "sourceIds": [
+          "wikipedia-kukicha"
+        ]
+      },
+      {
+        "key": "sorting",
+        "label": "Where they come from",
+        "sourceIds": [
+          "huang-stems-2024",
+          "zhang-stems-2022"
+        ]
+      },
+      {
+        "key": "stems-why",
+        "label": "The sweet part of the shoot",
+        "sourceIds": [
+          "fan-white-storage-2024",
+          "huang-stems-2024",
+          "liu-theanine-2017",
+          "zhang-stems-2022"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "huang-stems-2024",
+          "zhang-stems-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "oolong",
     "slug": "oolong",
     "kind": "tea_family",
@@ -709,6 +761,38 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "qi-dan",
+    "slug": "qi-dan",
+    "kind": "cultivar",
+    "label": "Qi Dan",
+    "visibility": "draft",
+    "nativeName": "奇丹",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A bush that comes up red",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "The stand-in for Da Hong Pao",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma",
+        "label": "Flowers and fruit in the roast",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      }
+    ]
+  },
+  {
     "id": "qi-lan",
     "slug": "qi-lan",
     "kind": "cultivar",
@@ -842,106 +926,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2017-06-p3"
         ]
-      }
-    ]
-  },
-  {
-    "id": "qi-zi-bing",
-    "slug": "qi-zi-bing",
-    "kind": "leaf_grade",
-    "label": "Seven-son cake",
-    "visibility": "public",
-    "nativeName": "七子饼",
-    "classOf": "puer",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-05-p35",
-      "global-tea-hut-2020-05-p5",
-      "wikipedia-puer",
-      "wikipedia-zh-puer",
-      "wikipedia-zh-qizi-bing"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Seven cakes, one name",
-        "sourceIds": [
-          "wikipedia-puer",
-          "wikipedia-zh-puer",
-          "wikipedia-zh-qizi-bing"
-        ]
-      },
-      {
-        "key": "tong",
-        "label": "The tong and the case",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2017-05-p35",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From round tea to seven sons",
-        "sourceIds": [
-          "global-tea-hut-2020-05-p5",
-          "wikipedia-zh-qizi-bing"
-        ]
-      },
-      {
-        "key": "weight-why",
-        "label": "Why 357 grams",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p19",
-          "wikipedia-puer",
-          "wikipedia-zh-qizi-bing"
-        ]
-      },
-      {
-        "key": "papers",
-        "label": "What travels with a cake",
-        "sourceIds": [
-          "global-tea-hut-2020-05-p5"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "qimen",
-    "slug": "qimen",
-    "kind": "major_region",
-    "label": "Qimen",
-    "visibility": "public",
-    "nativeName": "祁门",
-    "parentId": "anhui",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Qimen is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "Why people know Qimen",
-        "sourceIds": []
-      },
-      {
-        "key": "how-keemun-began",
-        "label": "How Keemun began",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p21"
-        ]
-      },
-      {
-        "key": "on-a-label",
-        "label": "Keemun on a label",
-        "sourceIds": []
       }
     ]
   }

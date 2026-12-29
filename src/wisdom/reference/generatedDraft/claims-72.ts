@@ -5,6 +5,179 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "zhudong:in-oriental-beauty",
+    "pageId": "zhudong",
+    "sectionKey": "in-oriental-beauty",
+    "label": "Zhudong and Oriental Beauty",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白毫烏龍",
+        "pinyin": "bai hao wu long",
+        "gloss": "white tip oolong"
+      },
+      {
+        "original": "北埔",
+        "pinyin": "bei pu",
+        "gloss": "Beipu"
+      },
+      {
+        "original": "峨眉",
+        "pinyin": "e mei",
+        "gloss": "Emei"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oriental Beauty in Zhudong",
+    "text": "Zhudong is one of the Hsinchu townships that grow bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, and it is named with Beipu and Emei among the larger producers. Those two neighbours carry most of the fame. Zhudong on a label tells where the leaf grew; the insect, the summer and the maker decide the rest.",
+    "sourceIds": [
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oriental Beauty in Zhudong",
+        "text": "Zhudong is one of the Hsinchu townships that grow bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, and it is named with Beipu and Emei among the larger producers. Those two neighbours carry most of the fame. Zhudong on a label tells where the leaf grew; the insect, the summer and the maker decide the rest.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Township named in the opened Taiwan tea article",
+        "evidenceIds": [
+          "EVIDENCE-C8754396E1B9A1DDDA28EA3D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhudong:where-it-is",
+    "pageId": "zhudong",
+    "sectionKey": "where-it-is",
+    "label": "Where Zhudong is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "樹杞林",
+        "pinyin": "shu qi lin",
+        "gloss": "old name of Zhudong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhudong Township geography and past",
+    "text": "Zhudong is a township in central Hsinchu County, on the south bank of the Touqian River, next to Beipu. Most of it is low ground and terraced hills under 300 metres, falling from the mountain edge in the southeast to the river plain. Its old name, Shuqilin, means the grove of a forest shrub, and it first made its living from camphor, later from timber and industry.",
+    "sourceIds": [
+      "wikipedia-zh-zhudong"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Zhudong Township geography and past",
+        "text": "Zhudong is a township in central Hsinchu County, on the south bank of the Touqian River, next to Beipu. Most of it is low ground and terraced hills under 300 metres, falling from the mountain edge in the southeast to the river plain. Its old name, Shuqilin, means the grove of a forest shrub, and it first made its living from camphor, later from timber and industry.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Position, height and camphor read in the township article",
+        "evidenceIds": [
+          "EVIDENCE-9BCFF77F65666139EB624632",
+          "EVIDENCE-F3D91B6FFAA0A01E71E14616"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zi-juan:colour-why",
+    "pageId": "zi-juan",
+    "sectionKey": "colour-why",
+    "label": "Why it is purple",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zi-juan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetics and chemistry of the purple colour",
+    "text": "The colour is anthocyanin, the pigment family of blueberries. Ordinary tea has the machinery to make it and mostly leaves it idle. A 2016 study traced Zi Juan’s purple to a single switch, a gene called CsAN1 that turns on the late steps of the pigment pathway. The stretch of DNA that controls the gene carries fewer methyl tags, the chemical marks that keep a gene quiet. Cool air and long hours of light stripped off more of them and deepened the colour, while at 28°C the new leaves showed only a slight blush. The two main pigments were cyanidin and delphinidin, each tied to the sugar galactose. As a leaf matures the tags build up again, and by the time it is full grown the purple has almost gone.",
+    "sourceIds": [
+      "csan1-zijuan-scirep-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetics and chemistry of the purple colour",
+        "text": "The colour is anthocyanin, the pigment family of blueberries. Ordinary tea has the machinery to make it and mostly leaves it idle. A 2016 study traced Zi Juan’s purple to a single switch, a gene called CsAN1 that turns on the late steps of the pigment pathway. The stretch of DNA that controls the gene carries fewer methyl tags, the chemical marks that keep a gene quiet. Cool air and long hours of light stripped off more of them and deepened the colour, while at 28°C the new leaves showed only a slight blush. The two main pigments were cyanidin and delphinidin, each tied to the sugar galactose. As a leaf matures the tags build up again, and by the time it is full grown the purple has almost gone.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Paper opened; gene, tags, temperature test, pigments and fading all matched",
+        "evidenceIds": [
+          "EVIDENCE-8458F0BC86EBB103E32F3C94",
+          "EVIDENCE-9058979FA088B19C408DE1B2",
+          "EVIDENCE-B86CB808999AEAB66F0C506A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zi-juan:definition",
+    "pageId": "zi-juan",
+    "sectionKey": "definition",
+    "label": "What Zi Juan is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zi-juan"
+    },
+    "terms": [
+      {
+        "original": "紫娟",
+        "pinyin": "zi juan",
+        "gloss": "purple beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, type and registration",
+    "text": "Zi Juan, purple beauty, is a tea plant bred at the Yunnan tea research institute, and the first purple tea to be registered as a cultivar. It belongs to the large-leaf Assam variety, but its buds, young leaves and stems come up deep purple. The name is that of the plant and not of a way of making, so Zi Juan can be made into more than one kind of tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "zijuan-metabolites-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, type and registration",
+        "text": "Zi Juan, purple beauty, is a tea plant bred at the Yunnan tea research institute, and the first purple tea to be registered as a cultivar. It belongs to the large-leaf Assam variety, but its buds, young leaves and stems come up deep purple. The name is that of the plant and not of a way of making, so Zi Juan can be made into more than one kind of tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study says first registered purple cultivar; the 2005 protection date had only two places and is out",
+        "evidenceIds": [
+          "EVIDENCE-D16CA7CAC3C0FA46564E70D4",
+          "EVIDENCE-EE004A29A2FCBEE77A5EF0EA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "zi-juan:made-into",
     "pageId": "zi-juan",
     "sectionKey": "made-into",

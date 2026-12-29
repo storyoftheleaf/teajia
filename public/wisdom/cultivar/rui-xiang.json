@@ -1,0 +1,28 @@
+{
+  "id": "rui-xiang",
+  "name": "Rui Xiang",
+  "chineseName": "瑞香",
+  "altNames": [
+    "305"
+  ],
+  "originCountry": "China",
+  "originRegion": "Fujian",
+  "developedYear": 2003,
+  "parentage": "Huang Jin Gui (Huang Dan) seedling",
+  "description": "Rui Xiang is known less for how its leaf looks than for how forgiving it is. It makes good green tea, red tea or oolong, and it does not ask for much skill. As rock tea it smells of flowers and sweet fruit, and when it is made very well some people take it for Rou Gui. It is picked a week to ten days after its mother, Huang Dan.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
+  "expressions": {
+    "Wuyi Rock Oolong": {}
+  },
+  "sensory": null,
+  "authorshipRung": "drafted",
+  "holding": "cultivars",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

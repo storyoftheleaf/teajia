@@ -5,6 +5,91 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "shan-qie-ye",
+    "slug": "shan-qie-ye",
+    "kind": "cultivar",
+    "label": "Shan Qie Ye",
+    "visibility": "public",
+    "nativeName": "山茄叶",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A leaf like wild eggplant",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shen-xiang",
+    "slug": "shen-xiang",
+    "kind": "leaf_grade",
+    "label": "Ginseng aroma",
+    "visibility": "public",
+    "nativeName": "参香",
+    "classOf": "any",
+    "leaf": "shou",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p41",
+      "global-tea-hut-2017-05-p17",
+      "global-tea-hut-2017-11-p49",
+      "raw-puer-storage-volatiles-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What ginseng aroma means on a tea",
+        "sourceIds": []
+      },
+      {
+        "key": "where",
+        "label": "Where you meet it",
+        "sourceIds": []
+      },
+      {
+        "key": "taste",
+        "label": "In the cup",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p17"
+        ]
+      },
+      {
+        "key": "infusions",
+        "label": "Across the steeps",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p41"
+        ]
+      },
+      {
+        "key": "where-why",
+        "label": "How the scent of raw pu'er changes with age",
+        "sourceIds": [
+          "raw-puer-storage-volatiles-2025"
+        ]
+      },
+      {
+        "key": "where-history",
+        "label": "Hong Kong's ginseng teas",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p49"
+        ]
+      },
+      {
+        "key": "chen-1992-tasting-history",
+        "label": "A taster’s 1992 shou example",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p49"
+        ]
+      }
+    ]
+  },
+  {
     "id": "sheng",
     "slug": "sheng",
     "kind": "tea_type",
@@ -889,90 +974,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice",
         "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "sticky-rice",
-    "slug": "sticky-rice",
-    "kind": "leaf_grade",
-    "label": "Sticky rice",
-    "visibility": "public",
-    "nativeName": "糯米香",
-    "classOf": "any",
-    "leaf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What sticky rice means on a tea",
-        "sourceIds": []
-      },
-      {
-        "key": "the-herb",
-        "label": "The herb",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "suan-gan-cha",
-    "slug": "suan-gan-cha",
-    "kind": "leaf_grade",
-    "label": "Suan Gan Cha",
-    "visibility": "public",
-    "nativeName": "酸柑茶",
-    "classOf": "own",
-    "leaf": "oolong-dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Suan Gan Cha is",
-        "sourceIds": []
-      },
-      {
-        "key": "how-made",
-        "label": "How it is made",
-        "sourceIds": []
-      },
-      {
-        "key": "what-it-tells",
-        "label": "What the name does and does not tell you",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tai-di-cha",
-    "slug": "tai-di-cha",
-    "kind": "leaf_grade",
-    "label": "Garden bushes",
-    "visibility": "public",
-    "nativeName": "台地茶",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What garden bushes means",
-        "sourceIds": []
-      },
-      {
-        "key": "reading",
-        "label": "Reading the word",
         "sourceIds": []
       }
     ]
