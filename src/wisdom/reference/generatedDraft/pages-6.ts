@@ -5,6 +5,150 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "hsinchu",
+    "slug": "hsinchu",
+    "kind": "major_region",
+    "label": "Hsinchu",
+    "visibility": "public",
+    "nativeName": "新竹",
+    "parentId": "taiwan",
+    "leaf": "oolong-tippy",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Hsinchu is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-people-value-it",
+        "label": "Why people value Hsinchu tea",
+        "sourceIds": []
+      },
+      {
+        "key": "tea-townships",
+        "label": "The tea townships",
+        "sourceIds": []
+      },
+      {
+        "key": "hakka",
+        "label": "A Hakka tea country",
+        "sourceIds": []
+      },
+      {
+        "key": "summer-leafhopper",
+        "label": "The summer leafhopper",
+        "sourceIds": []
+      },
+      {
+        "key": "oriental-beauty-names",
+        "label": "Oriental Beauty and its names",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Hsinchu on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "hua-juan",
+    "slug": "hua-juan",
+    "kind": "leaf_grade",
+    "label": "Hua juan, the Anhua rolled logs",
+    "visibility": "public",
+    "nativeName": "花卷茶",
+    "parentId": "anhua-dark",
+    "classOf": "anhua-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p33",
+      "global-tea-hut-2019-04-p4",
+      "global-tea-hut-2019-04-p51",
+      "xia-aroma-2026",
+      "xia-taste-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What a hua juan is",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p33",
+          "xia-aroma-2026"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How a log is pressed",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "rolls-history",
+        "label": "Stopped and recovered",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p33",
+          "global-tea-hut-2019-04-p51"
+        ]
+      },
+      {
+        "key": "storage-why",
+        "label": "Why a log changes over the years",
+        "sourceIds": [
+          "xia-aroma-2026",
+          "xia-taste-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p4",
+          "xia-aroma-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hualien-county",
+    "slug": "hualien-county",
+    "kind": "tea_area",
+    "label": "Hualien",
+    "visibility": "public",
+    "nativeName": "花蓮",
+    "parentId": "taiwan",
+    "leaf": "red",
+    "sourceIds": [
+      "wikipedia-zh-hualien",
+      "wikipedia-zh-ruisui"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The long east coast county",
+        "sourceIds": [
+          "wikipedia-zh-hualien",
+          "wikipedia-zh-ruisui"
+        ]
+      },
+      {
+        "key": "wuhe-history",
+        "label": "A tea terrace from 1973",
+        "sourceIds": [
+          "wikipedia-zh-ruisui"
+        ]
+      },
+      {
+        "key": "honey-red",
+        "label": "Honey scented red tea",
+        "sourceIds": [
+          "wikipedia-zh-ruisui"
+        ]
+      }
+    ]
+  },
+  {
     "id": "huang-guan-yin",
     "slug": "huang-guan-yin",
     "kind": "cultivar",
@@ -172,6 +316,36 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "huang-zhi-xiang",
+    "slug": "huang-zhi-xiang",
+    "kind": "cultivar",
+    "label": "Huang Zhi Xiang",
+    "visibility": "public",
+    "nativeName": "黄枝香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The gardenia scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "The largest of the families",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
       }
     ]
   },
@@ -715,6 +889,36 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "jiang-hua-xiang",
+    "slug": "jiang-hua-xiang",
+    "kind": "cultivar",
+    "label": "Jiang Hua Xiang",
+    "visibility": "public",
+    "nativeName": "姜花香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The ginger flower scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "Two plants behind one scent",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jiangcheng",
     "slug": "jiangcheng",
     "kind": "tea_area",
@@ -760,221 +964,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "puer-mountain-aroma-2024"
         ]
-      }
-    ]
-  },
-  {
-    "id": "jianyang",
-    "slug": "jianyang",
-    "kind": "tea_area",
-    "label": "Jianyang",
-    "visibility": "public",
-    "nativeName": "建阳",
-    "parentId": "fujian",
-    "leaf": "white",
-    "sourceIds": [
-      "global-tea-hut-2018-05-p25",
-      "wikipedia-en-jian-ware-2026",
-      "wikipedia-zh-jianyang-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Jianyang is",
-        "sourceIds": [
-          "wikipedia-zh-jianyang-2026"
-        ]
-      },
-      {
-        "key": "shui-xian-home",
-        "label": "Home of Shui Xian",
-        "sourceIds": [
-          "wikipedia-zh-jianyang-2026"
-        ]
-      },
-      {
-        "key": "zhangdun-gong-mei",
-        "label": "Zhangdun and Gong Mei",
-        "sourceIds": [
-          "wikipedia-zh-jianyang-2026"
-        ]
-      },
-      {
-        "key": "jian-ware",
-        "label": "The black bowls of Shuiji",
-        "sourceIds": [
-          "global-tea-hut-2018-05-p25",
-          "wikipedia-en-jian-ware-2026"
-        ]
-      },
-      {
-        "key": "hares-fur-why",
-        "label": "Why the glaze grows fur",
-        "sourceIds": [
-          "wikipedia-en-jian-ware-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jilong-kan",
-    "slug": "jilong-kan",
-    "kind": "cultivar",
-    "label": "Jilong Kan",
-    "visibility": "public",
-    "nativeName": "鸡笼刊",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "An orchid strain named for its shape",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast",
-          "liu-isotope-2025"
-        ]
-      },
-      {
-        "key": "name",
-        "label": "A tree that looks like a coop",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "relatives-why",
-        "label": "Its nearest match on paper",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jin-jun-mei",
-    "slug": "jin-jun-mei",
-    "kind": "tea_type",
-    "label": "Jin Jun Mei",
-    "visibility": "public",
-    "nativeName": "金骏眉",
-    "parentId": "red",
-    "madeIn": [
-      "tongmu-village-wuyi"
-    ],
-    "leaf": "red",
-    "sourceIds": [
-      "niu-three-black-teas-2022",
-      "wiki-jinjunmei-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Jin Jun Mei is",
-        "sourceIds": [
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A tea with a birth year",
-        "sourceIds": [
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "buds",
-        "label": "One bud at a time",
-        "sourceIds": [
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "name-ruling",
-        "label": "When a brand became a kind of tea",
-        "sourceIds": [
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "What the buds smell of",
-        "sourceIds": [
-          "niu-three-black-teas-2022"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "jin-xuan",
-    "slug": "jin-xuan",
-    "kind": "cultivar",
-    "label": "Jin Xuan (TTES 12)",
-    "visibility": "public",
-    "nativeName": "金萱",
-    "growsIn": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2015-03-p3",
-      "hu-taiwan-ssr-2023",
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-jin-xuan-en",
-      "wikipedia-wu-zhenduo"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Jin Xuan is",
-        "sourceIds": [
-          "global-tea-hut-2015-03-p3",
-          "hu-tea-germplasm-2014",
-          "wikipedia-wu-zhenduo"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A grandchild of Qing Xin",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The bush",
-        "sourceIds": [
-          "global-tea-hut-2015-03-p3",
-          "hu-taiwan-ssr-2023"
-        ]
-      },
-      {
-        "key": "milk",
-        "label": "The milk note",
-        "sourceIds": [
-          "global-tea-hut-2015-03-p3",
-          "wikipedia-jin-xuan-en"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "What it is made into",
-        "sourceIds": [
-          "hung-taiwan-native-teas-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

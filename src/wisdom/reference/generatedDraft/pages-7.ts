@@ -5,6 +5,221 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "jianyang",
+    "slug": "jianyang",
+    "kind": "tea_area",
+    "label": "Jianyang",
+    "visibility": "public",
+    "nativeName": "建阳",
+    "parentId": "fujian",
+    "leaf": "white",
+    "sourceIds": [
+      "global-tea-hut-2018-05-p25",
+      "wikipedia-en-jian-ware-2026",
+      "wikipedia-zh-jianyang-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Jianyang is",
+        "sourceIds": [
+          "wikipedia-zh-jianyang-2026"
+        ]
+      },
+      {
+        "key": "shui-xian-home",
+        "label": "Home of Shui Xian",
+        "sourceIds": [
+          "wikipedia-zh-jianyang-2026"
+        ]
+      },
+      {
+        "key": "zhangdun-gong-mei",
+        "label": "Zhangdun and Gong Mei",
+        "sourceIds": [
+          "wikipedia-zh-jianyang-2026"
+        ]
+      },
+      {
+        "key": "jian-ware",
+        "label": "The black bowls of Shuiji",
+        "sourceIds": [
+          "global-tea-hut-2018-05-p25",
+          "wikipedia-en-jian-ware-2026"
+        ]
+      },
+      {
+        "key": "hares-fur-why",
+        "label": "Why the glaze grows fur",
+        "sourceIds": [
+          "wikipedia-en-jian-ware-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jilong-kan",
+    "slug": "jilong-kan",
+    "kind": "cultivar",
+    "label": "Jilong Kan",
+    "visibility": "public",
+    "nativeName": "鸡笼刊",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "An orchid strain named for its shape",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast",
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "name",
+        "label": "A tree that looks like a coop",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "relatives-why",
+        "label": "Its nearest match on paper",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jin-jun-mei",
+    "slug": "jin-jun-mei",
+    "kind": "tea_type",
+    "label": "Jin Jun Mei",
+    "visibility": "public",
+    "nativeName": "金骏眉",
+    "parentId": "red",
+    "madeIn": [
+      "tongmu-village-wuyi"
+    ],
+    "leaf": "red",
+    "sourceIds": [
+      "niu-three-black-teas-2022",
+      "wiki-jinjunmei-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Jin Jun Mei is",
+        "sourceIds": [
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A tea with a birth year",
+        "sourceIds": [
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "buds",
+        "label": "One bud at a time",
+        "sourceIds": [
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "name-ruling",
+        "label": "When a brand became a kind of tea",
+        "sourceIds": [
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "What the buds smell of",
+        "sourceIds": [
+          "niu-three-black-teas-2022"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "jin-xuan",
+    "slug": "jin-xuan",
+    "kind": "cultivar",
+    "label": "Jin Xuan (TTES 12)",
+    "visibility": "public",
+    "nativeName": "金萱",
+    "growsIn": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2015-03-p3",
+      "hu-taiwan-ssr-2023",
+      "hu-tea-germplasm-2014",
+      "hung-taiwan-native-teas-2026",
+      "wikipedia-jin-xuan-en",
+      "wikipedia-wu-zhenduo"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Jin Xuan is",
+        "sourceIds": [
+          "global-tea-hut-2015-03-p3",
+          "hu-tea-germplasm-2014",
+          "wikipedia-wu-zhenduo"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A grandchild of Qing Xin",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The bush",
+        "sourceIds": [
+          "global-tea-hut-2015-03-p3",
+          "hu-taiwan-ssr-2023"
+        ]
+      },
+      {
+        "key": "milk",
+        "label": "The milk note",
+        "sourceIds": [
+          "global-tea-hut-2015-03-p3",
+          "wikipedia-jin-xuan-en"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "What it is made into",
+        "sourceIds": [
+          "hung-taiwan-native-teas-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "jinggu",
     "slug": "jinggu",
     "kind": "tea_area",
@@ -762,181 +977,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "vietnam-wild-ancient-teas-molecules-2023"
         ]
-      }
-    ]
-  },
-  {
-    "id": "lao-man-e",
-    "slug": "lao-man-e",
-    "kind": "tea_area",
-    "label": "Lao Man'e",
-    "visibility": "public",
-    "nativeName": "老曼峨",
-    "parentId": "bulang-mountain",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p27",
-      "wang-xishuangbanna-metabolomics-2026",
-      "yan-laomane-consecration-2023",
-      "zhang-puerh-raw-material-2022"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Lao Man'e is",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p17",
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The village the others paid",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "temple-and-trees",
-        "label": "Temple and tea trees",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27",
-          "yan-laomane-consecration-2023"
-        ]
-      },
-      {
-        "key": "bitter-and-sweet",
-        "label": "Bitter tea and sweet tea",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "against-neighbours",
-        "label": "Beside Banzhang",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "bitterness-why",
-        "label": "What bitterness is made of",
-        "sourceIds": [
-          "wang-xishuangbanna-metabolomics-2026",
-          "zhang-puerh-raw-material-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lapsang",
-    "slug": "lapsang",
-    "kind": "tea_type",
-    "label": "Lapsang Souchong (Zhengshan Xiaozhong)",
-    "visibility": "public",
-    "nativeName": "正山小种",
-    "parentId": "red",
-    "madeIn": [
-      "wuyi-mountains"
-    ],
-    "leaf": "red-dark",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p33",
-      "souchong-smoking-stages-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Lapsang Souchong is",
-        "sourceIds": []
-      },
-      {
-        "key": "smoke",
-        "label": "Smoked and unsmoked",
-        "sourceIds": []
-      },
-      {
-        "key": "smoke-history",
-        "label": "Smoke by accident",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p33"
-        ]
-      },
-      {
-        "key": "smoke-why",
-        "label": "What the pine smoke leaves behind",
-        "sourceIds": [
-          "souchong-smoking-stages-2024"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How Lapsang is made",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Lapsang began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Lapsang",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Lapsang",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in Lapsang kept for years",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "li-shan",
-    "slug": "li-shan",
-    "kind": "tea_area",
-    "label": "Li Shan",
-    "visibility": "public",
-    "nativeName": "梨山",
-    "parentId": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Li Shan is",
-        "sourceIds": []
-      },
-      {
-        "key": "why-people-value-it",
-        "label": "Why people value Li Shan tea",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "From orchards to tea",
-        "sourceIds": []
-      },
-      {
-        "key": "taichung-or-nantou",
-        "label": "Taichung or Nantou",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Li Shan on a label",
-        "sourceIds": []
       }
     ]
   }

@@ -3,6 +3,426 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "junshan-yinzhen:yellow-why",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "yellow-why",
+    "label": "Where the green goes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Color chemistry of sealed yellowing, measured on Pingyang Huangtang",
+    "text": "The yellow is mostly what is left when the green goes. Fresh leaf carries green chlorophyll beside yellow carotenoids. In the warm, closed damp of yellowing, chlorophyll loses the magnesium at its centre and turns into pheophytin, a dull olive pigment, while the carotenoids barely change, so the yellow that was there all along begins to show. A 2025 study measured this in Pingyang Huangtang, a yellow tea from Zhejiang. It had less chlorophyll and more pheophytin than green tea, with nearly the same carotenoids, and hotter yellowing destroyed more of the green. The liquor is another matter: its color probably comes from catechins that have lightly oxidised into new pigments. The study did not include Junshan, but the closed, warm step is one that both teas share.",
+    "sourceIds": [
+      "pingyang-yellowing-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kagoshima-prefecture:cultivars",
+    "pageId": "kagoshima-prefecture",
+    "sectionKey": "cultivars",
+    "label": "Bushes chosen for the south",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "kagoshima"
+      ]
+    },
+    "terms": [
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "abundant green"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivars tied to Kagoshima by the sources",
+    "text": "Yabukita rules most of Japan, and the south has its own answer. Yutakamidori, selected from a seedling of Asatsuyu, buds earlier than Yabukita and is grown mainly here and in neighbouring Miyazaki. It is the second most planted tea cultivar in the country. Early budding suits a place with a mild spring, where the race is to be first.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kagoshima-prefecture:early-spring",
+    "pageId": "kagoshima-prefecture",
+    "sectionKey": "early-spring",
+    "label": "An early spring",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "kagoshima"
+      ]
+    },
+    "terms": [
+      {
+        "original": "新茶",
+        "pinyin": "shincha",
+        "gloss": "the new tea of spring"
+      }
+    ],
+    "rev": 1,
+    "scope": "Climate and harvest timing",
+    "text": "The south is warm. Kagoshima averages about 2 degrees more than Shizuoka over the year, so its growing season is longer and its first picking opens in the middle of April, around two weeks ahead. That is why some of the first new tea of the Japanese year, shincha, comes from here.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p13",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kagoshima-prefecture:where-it-is",
+    "pageId": "kagoshima-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Kagoshima is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "kagoshima"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "shaded leaf dried flat, ground into matcha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kagoshima Prefecture",
+    "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
+    "sourceIds": [
+      "wikipedia-en-kagoshima-prefecture-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kanayamidori:chloroplast-why",
+    "pageId": "kanayamidori",
+    "sectionKey": "chloroplast-why",
+    "label": "A test of which parent gives what",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Maternal inheritance of chloroplast DNA",
+    "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "tea-chloroplast-2011"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kanayamidori:definition",
+    "pageId": "kanayamidori",
+    "sectionKey": "definition",
+    "label": "What Kanayamidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "かなやみどり",
+        "pinyin": "Kanayamidori",
+        "gloss": "Kanaya green"
+      },
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, breeding, parents and season",
+    "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kanayamidori:offspring",
+    "pageId": "kanayamidori",
+    "sectionKey": "offspring",
+    "label": "What it passed on",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      },
+      {
+        "original": "はるみどり",
+        "pinyin": "Harumidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "くらさわ",
+        "pinyin": "Kurasawa",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivars descended from Kanayamidori",
+    "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kang-brick:definition",
+    "pageId": "kang-brick",
+    "sectionKey": "definition",
+    "label": "What a Kang brick is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "kang-brick"
+    },
+    "terms": [
+      {
+        "original": "康砖",
+        "pinyin": "kang zhuan",
+        "gloss": "Kang brick"
+      },
+      {
+        "original": "红苔",
+        "pinyin": "hong tai",
+        "gloss": "reddish stem, literally red moss"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named brick within Sichuan border tea.",
+    "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
+    "sourceIds": [
+      "kangzhuan-theabrownins-2022",
+      "wikipedia-zh-tibetan-tea-2026",
+      "xie-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kang-brick:old-leaf-why",
+    "pageId": "kang-brick",
+    "sectionKey": "old-leaf-why",
+    "label": "What old leaf stores",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "kang-brick"
+    },
+    "terms": [
+      {
+        "original": "边销茶",
+        "pinyin": "bianxiao cha",
+        "gloss": "border-sale tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fluorine in border bricks from old leaf, sampled in the 1990s in Hunan and Sichuan, not Kang brick alone.",
+    "text": "Choosing mature leaf decides more than the look of a brick. A tea plant draws fluorine from the soil and stores it in its leaves, and the longer a leaf lives the more it gathers. A 1998 study measured this in two kinds of brick: pu'er brick tea from Yunnan, made from tender leaf, and border brick tea from Hunan and Sichuan, made from old, tough leaf. Water-soluble fluorine averaged 77 milligrams per kilogram in the first and 441 in the second, almost six times as much. The authors put the difference down to the age of the leaf. They sampled border bricks as a group, so the figure is not one for the Kang brick alone.",
+    "sourceIds": [
+      "cao-1998"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:common-impressions",
+    "pageId": "keemun",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Classic Keemun",
+    "text": "People often notice a scent of orchid, honey and fruit, sometimes a little pine or smoke, a cocoa or malt depth, a smooth sweet cup with gentle grip, and a bright red liquor.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:definition",
+    "pageId": "keemun",
+    "sectionKey": "definition",
+    "label": "What Keemun is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "祁门红茶",
+        "pinyin": "Qimen hongcha",
+        "gloss": "Qimen red tea"
+      },
+      {
+        "original": "工夫红茶",
+        "pinyin": "gongfu hongcha",
+        "gloss": "red tea made with skill and labour"
+      }
+    ],
+    "rev": 1,
+    "scope": "The type and its names",
+    "text": "Keemun is the red tea of Qimen county in southern Anhui, in its classic form a gongfu red tea: whole young leaf rolled into thin, tight, dark strips and then sorted with great patience. Gongfu here means skill and labour, not the small pot way of making tea, and the older English trade word congou comes from it. The English spelling Keemun is an old rendering of Qimen. The same craft is practised in neighbouring counties, and newer shapes now sit beside the classic one.",
+    "sourceIds": [
+      "wiki-keemun-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:history",
+    "pageId": "keemun",
+    "sectionKey": "history",
+    "label": "Who can claim its birth",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "池州",
+        "pinyin": "Chizhou",
+        "gloss": "a neighbouring city of southern Anhui"
+      }
+    ],
+    "rev": 1,
+    "scope": "Founding dispute and export history",
+    "text": "The red tea dates from the Guangxu reign, around 1875, but even the home is argued: some Chinese accounts give it to Qimen, and others to neighbouring Chizhou. What followed is clearer. It went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama exposition of 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p37",
+      "wiki-qihong-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:making",
+    "pageId": "keemun",
+    "sectionKey": "making",
+    "label": "Why it is called gongfu",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "精制",
+        "pinyin": "jingzhi",
+        "gloss": "refining, the sorting and finishing"
+      },
+      {
+        "original": "毛茶",
+        "pinyin": "maocha",
+        "gloss": "rough tea before finishing"
+      }
+    ],
+    "rev": 1,
+    "scope": "Classic gongfu Keemun",
+    "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "keemun:shapes",
     "pageId": "keemun",
     "sectionKey": "shapes",
@@ -541,414 +961,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2017-11-p23",
       "wikipedia-zh-kunming-factory-2026"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kunming-tea-factory:who-first",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "who-first",
-    "label": "Who was first, and why people argue",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the claim of invention",
-    "text": "Kunming is often named as the inventor of ripe pu'er, and the record does not go that far. Wet piling came from Guangdong, and Menghai had been running trials of its own in the 1960s. Ho King Shing, a Hong Kong merchant, recalls that Xiaguan got a pile right before Kunming did and chose not to go into production, which is why the credit went to Kunming. What is agreed is that Kunming was early in turning the lesson into ripe tea that shipped.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p19",
-      "global-tea-hut-2017-11-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lam-dong-province:bao-loc",
-    "pageId": "lam-dong-province",
-    "sectionKey": "bao-loc",
-    "label": "Bao Loc and the name B'Lao",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lam dong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Bao Loc's tea name and the province's crops",
-    "text": "Bao Loc, on its own plateau, was called B'Lao, from a word in the K'ho language for land of the mu oil tree. The old name lives on in tea: B'lao tea is a registered trademark there. Tea is one of the province's main crops beside coffee and vegetables.",
-    "sourceIds": [
-      "wikipedia-bao-loc",
-      "wikipedia-lam-dong"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lam-dong-province:green-and-oolong",
-    "pageId": "lam-dong-province",
-    "sectionKey": "green-and-oolong",
-    "label": "Green tea and Taiwanese oolong",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lam dong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Samples in one study from Da Lat and Lam Ha",
-    "text": "The province grows more than one sort of bush. Around Da Lat, a small-leaf midland variety is made into green tea, while Taiwanese varieties are grown in Lam Ha and Da Lat for oolong. A 2023 study of Vietnamese teas measured both and found less total polyphenol in the oolongs than in the green teas. It also found no clear split between oolongs from its two sites, although they differed in height and farming.",
-    "sourceIds": [
-      "vietnam-wild-ancient-teas-molecules-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lam-dong-province:where-it-is",
-    "pageId": "lam-dong-province",
-    "sectionKey": "where-it-is",
-    "label": "Where Lam Dong is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lam dong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Location, 2025 merger and the tea plateaus",
-    "text": "Lam Dong is a highland province in the south of Vietnam's Central Highlands, with Da Lat as its main upland city. The provincial mergers of 2025 widened it, so it now reaches the sea. Its tea country is the older upland core, on the Lam Vien, Di Linh and Bao Loc plateaus.",
-    "sourceIds": [
-      "wikipedia-lam-dong"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:against-neighbours",
-    "pageId": "lao-man-e",
-    "sectionKey": "against-neighbours",
-    "label": "Beside Banzhang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Comparison with Lao Banzhang.",
-    "text": "Lao Man'e and Lao Banzhang are read as one family of tea, grown from the same kind of tree a short way apart. Set side by side, Lao Man'e is the stronger of the two, and slightly more bitter and astringent. That is why the smaller name is the one people use when they talk about bitterness on Bulang.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:bitter-and-sweet",
-    "pageId": "lao-man-e",
-    "sectionKey": "bitter-and-sweet",
-    "label": "Bitter tea and sweet tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦茶",
-        "pinyin": "ku cha",
-        "gloss": "bitter tea"
-      },
-      {
-        "original": "甜茶",
-        "pinyin": "tian cha",
-        "gloss": "sweet tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two local categories of old garden tea.",
-    "text": "The old gardens give two kinds of tea, which villagers keep apart. One is the bitter tea the village is known for. The rest is called sweet tea, and the word is relative: beside the other it is sweet, but a visitor may still find it firmly bitter. The bitter leaf is often used in blends, where it gives a cake its foundation.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:bitterness-why",
-    "pageId": "lao-man-e",
-    "sectionKey": "bitterness-why",
-    "label": "What bitterness is made of",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦茶碱",
-        "pinyin": "kucha jian",
-        "gloss": "theacrine, the bitter tea alkaloid"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bitter compounds and two studies that sampled Lao Man'e.",
-    "text": "Caffeine is one source of bitterness in tea and catechins are another. Some Yunnan teas carry a third, theacrine, a close chemical relative of caffeine that tastes more bitter and marks the teas called kucha. A 2022 study found more of it in raw pu'er from five ancient gardens, Lao Man'e among them, than in terrace tea. In a 2026 study of 13 village teas, the Lao Man'e sample had the least total aroma, and tasters found it mellow and astringent with a sweet aftertaste. Whether theacrine is what makes the village's bitter trees bitter has not been shown.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026",
-      "zhang-puerh-raw-material-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:history",
-    "pageId": "lao-man-e",
-    "sectionKey": "history",
-    "label": "The village the others paid",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Settlement and land relations.",
-    "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:temple-and-trees",
-    "pageId": "lao-man-e",
-    "sectionKey": "temple-and-trees",
-    "label": "Temple and tea trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗",
-        "pinyin": "Bulang",
-        "gloss": "the people of the village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Religion and tea ritual in the village.",
-    "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27",
-      "yan-laomane-consecration-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:where-it-is",
-    "pageId": "lao-man-e",
-    "sectionKey": "where-it-is",
-    "label": "Where Lao Man'e is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老曼峨",
-        "pinyin": "Lao Man'e",
-        "gloss": "old Man'e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, administration and garden area.",
-    "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lapsang:ageing",
-    "pageId": "lapsang",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Lapsang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lapsang:brewing",
-    "pageId": "lapsang",
-    "sectionKey": "brewing",
-    "label": "Brewing Lapsang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lapsang:common-impressions",
-    "pageId": "lapsang",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "In the smoked tea: pine and pine resin, longan or dried longan, campfire or woodsmoke, dried fruit and a sweet aftertaste. In the unsmoked tea: honey, longan and fruit or flowers.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lapsang:definition",
-    "pageId": "lapsang",
-    "sectionKey": "definition",
-    "label": "What Lapsang Souchong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Red",
-      "name_any": [
-        "lapsang",
-        "zhengshan",
-        "souchong",
-        "xiaozhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正山小种",
-        "pinyin": "zhèngshān xiǎozhǒng",
-        "gloss": "true mountain small kind"
-      },
-      {
-        "original": "桐木",
-        "pinyin": "tóngmù",
-        "gloss": "Tongmu"
-      },
-      {
-        "original": "外山",
-        "pinyin": "wàishān",
-        "gloss": "outer mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Zhengshan Xiaozhong is the red tea of Tongmu, in the Wuyi mountains of northern Fujian; its home villages and gardens lie inside the Wuyi mountains nature reserve. Zhengshan, true mountain, names the Tongmu core, and waishan, outer mountain, is tea made the same way outside it; how much that line says about quality is argued over. Lapsang Souchong is the Western name for it, taken from the Fuzhou dialect. In English the name now usually means the strongly smoked tea sold abroad, while in China Zhengshan Xiaozhong covers gentler and unsmoked tea too.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lapsang:history",
-    "pageId": "lapsang",
-    "sectionKey": "history",
-    "label": "How Lapsang began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Red",
-      "name_any": [
-        "lapsang",
-        "zhengshan",
-        "souchong",
-        "xiaozhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金骏眉",
-        "pinyin": "jīn jùn méi",
-        "gloss": "Jin Jun Mei"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, born in Tongmu; the dates given for it differ. The usual story is of soldiers camped among the picked leaf in the harvest season: the leaf spoiled, the villagers dried it over pine fire, and the smoky tea was sold to Dutch buyers. The story is told, not recorded. The tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

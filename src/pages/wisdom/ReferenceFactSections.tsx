@@ -184,10 +184,14 @@ export const ReferenceFactSections: React.FC<{
   referencePage?: TeaReferenceFlagPage;
   /** Optional lines under a statement, e.g. a claim's scope and its Chinese terms. */
   factDetail?: (fact: PublicReferenceStatement) => React.ReactNode;
-}> = ({ facts, products, reportIdentity, referencePage, factDetail }) => {
+  /** A section of the page's own, set between the statements and the teas. */
+  afterFacts?: React.ReactNode;
+}> = ({ facts, products, reportIdentity, referencePage, factDetail, afterFacts }) => {
   return (
     <>
       <ReferenceFacts facts={facts} factDetail={factDetail} />
+
+      {afterFacts}
 
       {referencePage && (
         <div className={`${AXIS_INDENT} ${SPACE.section}`}>

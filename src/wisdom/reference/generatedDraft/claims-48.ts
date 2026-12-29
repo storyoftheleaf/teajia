@@ -5,968 +5,928 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "sencha:steaming-why",
-    "pageId": "sencha",
-    "sectionKey": "steaming-why",
-    "label": "How long the steam runs",
+    "claimId": "rou-gui:aroma-why",
+    "pageId": "rou-gui",
+    "sectionKey": "aroma-why",
+    "label": "Where the cinnamon comes from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Aroma chemistry of the cultivar",
+    "text": "A 2026 study took real cinnamon as its reference and rebuilt Rou Gui's note from single compounds. Of the seven they tried, two did most of the work: benzenepropanal and alpha-terpineol. Linalool, a floral compound common in tea, worked against them. Added to the pair, it cut the rated cinnamon intensity from 5.83 to 2.00. How clearly a Rou Gui smells of spice therefore depends on balance: a strongly floral tea can mask its own cinnamon. A 2024 study of how the tea is made pointed to other contributors, dehydrocinnamyl alcohol among them, so the list is not closed.",
+    "sourceIds": [
+      "deng-rougui-2026",
+      "wu-rougui-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma chemistry of the cultivar",
+        "text": "A 2026 study took real cinnamon as its reference and rebuilt Rou Gui's note from single compounds. Of the seven they tried, two did most of the work: benzenepropanal and alpha-terpineol. Linalool, a floral compound common in tea, worked against them. Added to the pair, it cut the rated cinnamon intensity from 5.83 to 2.00. How clearly a Rou Gui smells of spice therefore depends on balance: a strongly floral tea can mask its own cinnamon. A 2024 study of how the tea is made pointed to other contributors, dehydrocinnamyl alcohol among them, so the list is not closed.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both abstracts opened; numbers match",
+        "evidenceIds": [
+          "EVIDENCE-7BB54942EC3278C56464016D",
+          "EVIDENCE-29ECB88649BE0D1520DA3E01"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:definition",
+    "pageId": "rou-gui",
+    "sectionKey": "definition",
+    "label": "A Wuyi bush named for a spice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and place among Wuyi teas",
+    "text": "Rou Gui is a Wuyi cultivar named with the Chinese word for cassia bark, the warm spice sold as Chinese cinnamon. The name points at a scent in the finished tea. Nothing is added: the note comes out of the leaf and its making. Once one named bush among hundreds on the mountain, it is now, with Shui Xian, one of the two that stand for Wuyi rock tea.",
+    "sourceIds": [
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and place among Wuyi teas",
+        "text": "Rou Gui is a Wuyi cultivar named with the Chinese word for cassia bark, the warm spice sold as Chinese cinnamon. The name points at a scent in the finished tea. Nothing is added: the note comes out of the leaf and its making. Once one named bush among hundreds on the mountain, it is now, with Shui Xian, one of the two that stand for Wuyi rock tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: the two most representative cultivars",
+        "evidenceIds": [
+          "EVIDENCE-82097825E3DD31C77BBC2C69"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:history",
+    "pageId": "rou-gui",
+    "sectionKey": "history",
+    "label": "From one rock to the whole mountain",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "慧苑",
+        "pinyin": "Huìyuàn",
+        "gloss": "Huiyuan, a rock and temple site"
+      },
+      {
+        "original": "马枕峰",
+        "pinyin": "Mǎzhěn Fēng",
+        "gloss": "Mazhen Peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin and spread",
+    "text": "Rou Gui is one of the older named bushes of Wuyi, traced back to the Qing dynasty. Accounts do not agree on which rock it came from: Huiyuan and Mazhen Peak are the two named most often. For a long time it was one bush among many, and it was planted widely only from the 1960s on.",
+    "sourceIds": [
+      "global-tea-hut-2013-09-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin and spread",
+        "text": "Rou Gui is one of the older named bushes of Wuyi, traced back to the Qing dynasty. Accounts do not agree on which rock it came from: Huiyuan and Mazhen Peak are the two named most often. For a long time it was one bush among many, and it was planted widely only from the 1960s on.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Qing date opened at Global Tea Hut; rocks and 1960s spread agreed by four Chinese places; poem and 1985 registration cut as unproven",
+        "evidenceIds": [
+          "EVIDENCE-50AA611BB19D275452155775"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:lookalikes",
+    "pageId": "rou-gui",
+    "sectionKey": "lookalikes",
+    "label": "Not to be confused with",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "肉桂香",
+        "pinyin": "ròu guì xiāng",
+        "gloss": "cinnamon fragrance, a Dancong"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Confusable names",
+    "text": "Rou Gui Xiang, cinnamon fragrance, shares the spice in its name but is a Phoenix Dancong from Guangdong, a different strain. In Wuyi the usual companion is Shui Xian, and scent tells the two apart. Tasted side by side in a 2024 study, Rou Gui was plainly fruity with little wood in it, while Shui Xian was plainly woody with almost no fruit.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast",
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Confusable names",
+        "text": "Rou Gui Xiang, cinnamon fragrance, shares the spice in its name but is a Phoenix Dancong from Guangdong, a different strain. In Wuyi the usual companion is Shui Xian, and scent tells the two apart. Tasted side by side in a 2024 study, Rou Gui was plainly fruity with little wood in it, while Shui Xian was plainly woody with almost no fruit.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Rou Gui Xiang in the Dancong sample list; fruit and wood scores opened",
+        "evidenceIds": [
+          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
+          "EVIDENCE-C0CBBEAE56794A9D1F52C260",
+          "EVIDENCE-ABBC85F4BF090C0AF1A06ED8",
+          "EVIDENCE-B4645811B94FC3F49AF0BAA7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:notice",
+    "pageId": "rou-gui",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "General impressions across teas of the cultivar",
+    "text": "People often notice a warm, sharp spice like cassia bark, with fruit and flowers around it, a full, mellow, heavy liquor and a long sweet aftertaste. The spice is clearer in some teas than in others.",
+    "sourceIds": [
+      "xu-rougui-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "General impressions across teas of the cultivar",
+        "text": "People often notice a warm, sharp spice like cassia bark, with fruit and flowers around it, a full, mellow, heavy liquor and a long sweet aftertaste. The spice is clearer in some teas than in others.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agreed by five of six places and by an opened study",
+        "evidenceIds": [
+          "EVIDENCE-1716670BC32CEFD80C521A89"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:parentage",
+    "pageId": "rou-gui",
+    "sectionKey": "parentage",
+    "label": "Parents unknown",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "大红袍",
+        "pinyin": "dà hóng páo",
+        "gloss": "Da Hong Pao, big red robe"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage",
+    "text": "Rou Gui's parents are not known. When five classic Wuyi bushes, Rou Gui among them, were compared by their chloroplast DNA, which follows the mother's line only, they did not group together. That suggests Wuyi's bushes parted ways early. In a second comparison Rou Gui's nearest match was Da Hong Pao, so the two may share an old mother line.",
+    "sourceIds": [
+      "fan-wuyi-cp-2022",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Parentage",
+        "text": "Rou Gui's parents are not known. When five classic Wuyi bushes, Rou Gui among them, were compared by their chloroplast DNA, which follows the mother's line only, they did not group together. That suggests Wuyi's bushes parted ways early. In a second comparison Rou Gui's nearest match was Da Hong Pao, so the two may share an old mother line.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two chloroplast studies opened; talk about searching removed",
+        "evidenceIds": [
+          "EVIDENCE-339B12CE22770552E72EF2AC",
+          "EVIDENCE-664F97632841D87F321DCB06"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:place-why",
+    "pageId": "rou-gui",
+    "sectionKey": "place-why",
+    "label": "The same bush on different ground",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "正岩",
+        "pinyin": "zhèng yán",
+        "gloss": "true rock, the core area"
+      },
+      {
+        "original": "马头岩",
+        "pinyin": "Mǎtóu Yán",
+        "gloss": "Matou Rock, horse head rock"
+      },
+      {
+        "original": "慧苑坑",
+        "pinyin": "Huìyuàn Kēng",
+        "gloss": "Huiyuan ravine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Effect of growing place on the cultivar",
+    "text": "The same bush gives a different tea on different ground. A 2022 study compared Rou Gui from Matou Rock, which is a peak, from the Huiyuan ravine, and from ordinary gardens in Xin Village. The peak tea showed the cinnamon note most clearly and for longest. The ravine tea was the most floral and fruity. The village tea had some of the spice, but less of it. In a 2024 study one maker worked leaf from four areas, and for both Rou Gui and Shui Xian the tea from Zhengyan, the rock core, came out first with the tasting panel. Both sets were small, so they show that ground can shift the tea and not what every peak or ravine will give.",
+    "sourceIds": [
+      "xu-rougui-2022",
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Effect of growing place on the cultivar",
+        "text": "The same bush gives a different tea on different ground. A 2022 study compared Rou Gui from Matou Rock, which is a peak, from the Huiyuan ravine, and from ordinary gardens in Xin Village. The peak tea showed the cinnamon note most clearly and for longest. The ravine tea was the most floral and fruity. The village tea had some of the spice, but less of it. In a 2024 study one maker worked leaf from four areas, and for both Rou Gui and Shui Xian the tea from Zhengyan, the rock core, came out first with the tasting panel. Both sets were small, so they show that ground can shift the tea and not what every peak or ravine will give.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Serious correction: the cinnamon tea came from the peak and the ravine tea was floral and fruity; both studies opened",
+        "evidenceIds": [
+          "EVIDENCE-4084273355AE3BB3279C2DD0",
+          "EVIDENCE-9363C8012942229F486468F4",
+          "EVIDENCE-343BD7C56DB183EA38EA1990"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rou-gui:plant",
+    "pageId": "rou-gui",
+    "sectionKey": "plant",
+    "label": "A late shrub",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Growth habit and season",
+    "text": "Rou Gui is a shrub with medium-sized leaves that buds late, so its spring picking comes after that of the early bushes. Shui Xian, its usual neighbour, is late too but grows as a small tree with large leaves. Rou Gui is planted widely because its character is distinct and stable.",
+    "sourceIds": [
+      "xu-rougui-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Growth habit and season",
+        "text": "Rou Gui is a shrub with medium-sized leaves that buds late, so its spring picking comes after that of the early bushes. Shui Xian, its usual neighbour, is late too but grows as a small tree with large leaves. Rou Gui is planted widely because its character is distinct and stable.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Habit agreed by four places; reason for planting quoted from an opened study; interpretation cut",
+        "evidenceIds": [
+          "EVIDENCE-D52E42222DCFBDDC19C487BE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ruicaokui:definition",
+    "pageId": "ruicaokui",
+    "sectionKey": "definition",
+    "label": "What Ruicaokui is",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "type": "Green",
       "origin_includes": [
-        "japan"
+        "anhui"
       ],
       "name_any": [
-        "sencha"
+        "ruicaokui",
+        "ruicao",
+        "rui"
       ]
     },
     "terms": [
       {
-        "original": "深蒸し",
-        "pinyin": "fukamushi",
-        "gloss": "deep steamed"
+        "original": "瑞草魁",
+        "pinyin": "rui cao kui",
+        "gloss": "chief of auspicious plants"
       },
       {
-        "original": "浅蒸し",
-        "pinyin": "asamushi",
-        "gloss": "lightly steamed"
+        "original": "鸦山",
+        "pinyin": "Ya shan",
+        "gloss": "Crow Mountain"
       }
     ],
     "rev": 1,
-    "scope": "effect of steaming time",
-    "text": "Steaming time is the maker's largest lever. An ordinary steam lasts under a minute, a deep steam, called fukamushi, up to about two. Longer steam softens the leaf so that rolling breaks it more, and broken cell walls give up their contents faster: the liquor turns deeper green and cloudier, the body richer, and the dry tea finer and more crumbled. Shorter steam keeps the needles whole, the liquor clear and the aroma stronger. Makers choose by the leaf in front of them: leaf that grew in strong sun and runs coarse or bitter is often given the longer steam.",
+    "scope": "The named tea and its county",
+    "text": "Ruicaokui is a green tea from Langxi county in the south east of Anhui, on the slopes of Ya Mountain where Anhui meets Zhejiang and Jiangsu. The name is an old literary one, the chief of auspicious plants. The dry leaf is straight and slim, tender green with some down. It remains a small local tea, far less known than Huangshan Maofeng or Taiping Houkui, and its full protected name is Yashan Ruicaokui.",
     "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p29"
+      "wiki-langxi-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "effect of steaming time",
-        "text": "Steaming time is the maker's largest lever. An ordinary steam lasts under a minute, a deep steam, called fukamushi, up to about two. Longer steam softens the leaf so that rolling breaks it more, and broken cell walls give up their contents faster: the liquor turns deeper green and cloudier, the body richer, and the dry tea finer and more crumbled. Shorter steam keeps the needles whole, the liquor clear and the aroma stronger. Makers choose by the leaf in front of them: leaf that grew in strong sun and runs coarse or bitter is often given the longer steam.",
+        "scope": "The named tea and its county",
+        "text": "Ruicaokui is a green tea from Langxi county in the south east of Anhui, on the slopes of Ya Mountain where Anhui meets Zhejiang and Jiangsu. The name is an old literary one, the chief of auspicious plants. The dry leaf is straight and slim, tender green with some down. It remains a small local tea, far less known than Huangshan Maofeng or Taiping Houkui, and its full protected name is Yashan Ruicaokui.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles read in full",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: County cited; mountain, look and name in four of five places",
         "evidenceIds": [
-          "EVIDENCE-EE9A63A9E5CF894BCC849AAD",
-          "EVIDENCE-29EA1F2103C9E8E1C1EB3303"
+          "EVIDENCE-BBE79A71CBB6E2E5424E0004"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shai-hong:ageing",
-    "pageId": "shai-hong",
-    "sectionKey": "ageing",
-    "label": "Keeping Shai Hong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "shai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Red tea from Yunnan sold as Shai Hong",
-    "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Red tea from Yunnan sold as Shai Hong",
-        "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
-        "approvedAt": "2026-11-30",
-        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shai-hong:definition",
-    "pageId": "shai-hong",
-    "sectionKey": "definition",
-    "label": "What Shai Hong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "shai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "晒红",
-        "pinyin": "shài hóng",
-        "gloss": "sun-dried red"
-      }
-    ],
-    "rev": 1,
-    "scope": "Red tea from Yunnan sold as Shai Hong",
-    "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Red tea from Yunnan sold as Shai Hong",
-        "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
-        "approvedAt": "2026-11-30",
-        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shai-hong:making",
-    "pageId": "shai-hong",
+    "claimId": "ruicaokui:making",
+    "pageId": "ruicaokui",
     "sectionKey": "making",
-    "label": "How Shai Hong is made",
+    "label": "The tea today",
     "axis": "process",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "yunnan"
+        "anhui"
       ],
-      "type": "Red",
       "name_any": [
-        "shai"
+        "ruicaokui",
+        "ruicao",
+        "rui"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "地理标志",
+        "pinyin": "dili biaozhi",
+        "gloss": "geographical indication"
+      }
+    ],
     "rev": 1,
-    "scope": "Red tea from Yunnan sold as Shai Hong",
-    "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
+    "scope": "Present day tea and its protected status",
+    "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Red tea from Yunnan sold as Shai Hong",
-        "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
-        "approvedAt": "2026-11-30",
-        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+        "scope": "Present day tea and its protected status",
+        "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rests on three independent places in the note, none opened by the researcher; plain facts only",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shan-lin-xi-nantou:altitude-why",
-    "pageId": "shan-lin-xi-nantou",
-    "sectionKey": "altitude-why",
-    "label": "What height does to the leaf",
-    "axis": "place",
+    "claimId": "ruicaokui:name-history",
+    "pageId": "ruicaokui",
+    "sectionKey": "name-history",
+    "label": "A name borrowed from a poem",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "shan lin xi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Altitude chemistry from trials outside Taiwan",
-    "text": "Two trials in China show what height changes in a tea leaf. In Fujian, a study of two cultivars grown at 86, 256 and 880 metres found flavonoids, catechins among them, falling as the gardens rose, while most amino acids climbed. The lowest garden's leaf had between two and 2.6 times as much of the compound catechin as the highest. A 2025 study of six oolong cultivars found more free amino acids in high grown leaf in five of them, while the separate catechins moved differently from one cultivar to the next. Catechins bring bitterness and amino acids a savoury sweetness, so height tends toward a softer tea, and the cultivar decides how far.",
-    "sourceIds": [
-      "plants-altitude-2025",
-      "wang-altitude-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Altitude chemistry from trials outside Taiwan",
-        "text": "Two trials in China show what height changes in a tea leaf. In Fujian, a study of two cultivars grown at 86, 256 and 880 metres found flavonoids, catechins among them, falling as the gardens rose, while most amino acids climbed. The lowest garden's leaf had between two and 2.6 times as much of the compound catechin as the highest. A 2025 study of six oolong cultivars found more free amino acids in high grown leaf in five of them, while the separate catechins moved differently from one cultivar to the next. Catechins bring bitterness and amino acids a savoury sweetness, so height tends toward a softer tea, and the cultivar decides how far.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes, the 2.63 and 2.02 ratios and the five of six result checked in both studies",
-        "evidenceIds": [
-          "EVIDENCE-6CB0901C0A8B26E115A05AF9",
-          "EVIDENCE-0B506B1746ED07B6E488FCE6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shan-lin-xi-nantou:definition",
-    "pageId": "shan-lin-xi-nantou",
-    "sectionKey": "definition",
-    "label": "The fir forest stream",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shan lin xi"
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
       ]
     },
     "terms": [
       {
-        "original": "杉林溪",
-        "pinyin": "Shan Lin Xi",
-        "gloss": "fir forest stream"
-      },
-      {
-        "original": "大鞍里",
-        "pinyin": "Da An Li",
-        "gloss": "Daan village of Zhushan"
+        "original": "横纹茶",
+        "pinyin": "heng wen cha",
+        "gloss": "cross marked tea"
       }
     ],
     "rev": 1,
-    "scope": "Name, location, park against tea area",
-    "text": "Shan Lin Xi reads as the stream of the fir forest. It is a high valley in Zhushan Township, at the far end of the mountain road that climbs past Xitou. The name is used both for a forest park at about 1,600 metres and for the wider tea area on the slopes around, so a tea labelled Shan Lin Xi need not come from inside the park. It is a place name and says nothing about cultivar or roast.",
+    "scope": "Origin of the name; the link to the poem is unproven",
+    "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
     "sourceIds": [
-      "wiki-slx-zh"
+      "wiki-langxi-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Name, location, park against tea area",
-        "text": "Shan Lin Xi reads as the stream of the fir forest. It is a high valley in Zhushan Township, at the far end of the mountain road that climbs past Xitou. The name is used both for a forest park at about 1,600 metres and for the wider tea area on the slopes around, so a tea labelled Shan Lin Xi need not come from inside the park. It is a place name and says nothing about cultivar or roast.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location and height quoted from the refetched entry; tea area agreed on the live Nantou page",
+        "scope": "Origin of the name; the link to the poem is unproven",
+        "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute claim cited and given as the county's; doubt over the poem stated once",
         "evidenceIds": [
-          "EVIDENCE-219337BDB2DD78F44F46F612",
-          "EVIDENCE-BCAB941435E46E17F38FE526"
+          "EVIDENCE-A83DC9CF63FF5295A0BCF354"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shan-lin-xi-nantou:history",
-    "pageId": "shan-lin-xi-nantou",
+    "claimId": "ruicaokui:old-record",
+    "pageId": "ruicaokui",
+    "sectionKey": "old-record",
+    "label": "Ya Mountain in the old books",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雅山",
+        "pinyin": "Ya shan",
+        "gloss": "the older writing of the mountain name"
+      },
+      {
+        "original": "建平",
+        "pinyin": "Jianping",
+        "gloss": "old name of Langxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "Historical mention of Yashan tea",
+    "text": "The mountain's tea is on record long before the present product. An essay on spring waters by Ye Qingchen of the Song dynasty, quoted in the 18th century continuation of Lu Yu's Classic of Tea, ranks Yashan tea first among the teas of Xuanzhou and Shezhou, and names it beside Mengding of Sichuan. The translators place that Yashan at Jianping, the old name for Langxi. The ranking shows the hills were known. It does not tell us how that tea was made or how it tasted.",
+    "sourceIds": [
+      "global-tea-hut-2019-11-p24"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Historical mention of Yashan tea",
+        "text": "The mountain's tea is on record long before the present product. An essay on spring waters by Ye Qingchen of the Song dynasty, quoted in the 18th century continuation of Lu Yu's Classic of Tea, ranks Yashan tea first among the teas of Xuanzhou and Shezhou, and names it beside Mengding of Sichuan. The translators place that Yashan at Jianping, the old name for Langxi. The ranking shows the hills were known. It does not tell us how that tea was made or how it tasted.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Passage and note 78 read in the source text; author of the essay added",
+        "evidenceIds": [
+          "EVIDENCE-8A534D1F81CAE68B048F2DDA",
+          "EVIDENCE-81EADB295673592CDE3041FC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ruicaokui:shape-why",
+    "pageId": "ruicaokui",
+    "sectionKey": "shape-why",
+    "label": "What straightening does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "A shaping trial on Zhejiang leaf, not this tea",
+    "text": "Shape is not only looks, since each way of shaping works the leaf against heat differently. A 2025 study made one batch of spring leaf from Shengzhou in Zhejiang into flat, straight, curled and phoenix tail green teas. They shared most of their 60 volatile compounds but in different amounts. The straight version was judged to have a plain, neutral tea smell, the flat one cooked chestnut and the curled one freshness. The study tested neither Langxi leaf nor this tea, so read it as a guide to why a straight green tea can smell quieter than a pan pressed one.",
+    "sourceIds": [
+      "tang-shaping-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A shaping trial on Zhejiang leaf, not this tea",
+        "text": "Shape is not only looks, since each way of shaping works the leaf against heat differently. A 2025 study made one batch of spring leaf from Shengzhou in Zhejiang into flat, straight, curled and phoenix tail green teas. They shared most of their 60 volatile compounds but in different amounts. The straight version was judged to have a plain, neutral tea smell, the flat one cooked chestnut and the curled one freshness. The study tested neither Langxi leaf nor this tea, so read it as a guide to why a straight green tea can smell quieter than a pan pressed one.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; limits stated",
+        "evidenceIds": [
+          "EVIDENCE-8497F1E81608BA0ADF377F93"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saemidori:definition",
+    "pageId": "saemidori",
+    "sectionKey": "definition",
+    "label": "What Saemidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "saemidori"
+    },
+    "terms": [
+      {
+        "original": "さえみどり",
+        "pinyin": "Saemidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, season, home, share",
+    "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
+    "sourceIds": [
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, season, home, share",
+        "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Year, share and most planted cross all quoted from the 2026 review",
+        "evidenceIds": [
+          "EVIDENCE-64FE829AD01038493CACB0B1",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
+          "EVIDENCE-A67BDA453205AF9DBFE0B5D8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saemidori:parentage-why",
+    "pageId": "saemidori",
+    "sectionKey": "parentage-why",
+    "label": "A cross that DNA confirms",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "saemidori"
+    },
+    "terms": [
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage test",
+    "text": "Saemidori is Yabukita crossed with Asatsuyu, and unlike some older pedigrees this one is sound. A 2021 study used it as a known case to test its DNA markers: at each marker the plant shared its copies with the two recorded parents. Its chloroplast DNA, which passes down through the mother alone, matched Yabukita. So its mother is Japan’s standard cultivar, and its father is Asatsuyu, the plant called the natural gyokuro for the sweet, savoury depth of its leaf. The child takes after its father in this: it is rich in the amino acids behind that sweetness, and buds early.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Parentage test",
+        "text": "Saemidori is Yabukita crossed with Asatsuyu, and unlike some older pedigrees this one is sound. A 2021 study used it as a known case to test its DNA markers: at each marker the plant shared its copies with the two recorded parents. Its chloroplast DNA, which passes down through the mother alone, matched Yabukita. So its mother is Japan’s standard cultivar, and its father is Asatsuyu, the plant called the natural gyokuro for the sweet, savoury depth of its leaf. The child takes after its father in this: it is rich in the amino acids behind that sweetness, and buds early.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened: known pedigree case, no incongruence, maternity confirmed",
+        "evidenceIds": [
+          "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
+          "EVIDENCE-CF6C330444A063A8B62EE9ED",
+          "EVIDENCE-D8E5C67D381D6BCD59165C62"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saemidori:plant",
+    "pageId": "saemidori",
+    "sectionKey": "plant",
+    "label": "Why growers take it up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "saemidori"
+    },
+    "terms": [
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Use to growers, lookalike name",
+    "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Use to growers, lookalike name",
+        "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Labour purpose and the Samidori origin both quoted",
+        "evidenceIds": [
+          "EVIDENCE-DB1157711512F4CDD607829C",
+          "EVIDENCE-5E36546363A7F9C2D8D9516A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saitama-prefecture:cold",
+    "pageId": "saitama-prefecture",
+    "sectionKey": "cold",
+    "label": "Tea near its northern edge",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "saitama"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and leaf of Sayama",
+    "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
+    "sourceIds": [
+      "wikipedia-en-sayama-tea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Climate and leaf of Sayama",
+        "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-3F1AC6D262B4A32C1F223785",
+          "EVIDENCE-0E8CFD08F9BB18665E3F62E7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "saitama-prefecture:history",
+    "pageId": "saitama-prefecture",
     "sectionKey": "history",
-    "label": "Loggers first",
+    "label": "Lost and revived",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shan lin xi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "How the valley opened",
-    "text": "Before it was a name on tea, Shan Lin Xi was worked for timber. The valley had a work shed of the northern logging section of the Alishan forest, and hikers crossing between Xitou and Alishan camped there. In 1973 a company leased state land, widened the forest track from Xitou into a two lane road, and opened the park in 1979. From the 1970s Taiwan's oolong gardens were also moving uphill.",
-    "sourceIds": [
-      "gth-mountain-pass-2019",
-      "wiki-slx-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the valley opened",
-        "text": "Before it was a name on tea, Shan Lin Xi was worked for timber. The valley had a work shed of the northern logging section of the Alishan forest, and hikers crossing between Xitou and Alishan camped there. In 1973 a company leased state land, widened the forest track from Xitou into a two lane road, and opened the park in 1979. From the 1970s Taiwan's oolong gardens were also moving uphill.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1973 and 1979 checked in the refetched entry",
-        "evidenceIds": [
-          "EVIDENCE-775887E8A185AD3EA61DA129",
-          "EVIDENCE-CA77A9A6CA6C47B2726BA27E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shan-lin-xi-nantou:land",
-    "pageId": "shan-lin-xi-nantou",
-    "sectionKey": "land",
-    "label": "Afternoon fog",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shan lin xi"
+        "saitama"
       ]
     },
     "terms": [
       {
-        "original": "高山茶",
-        "pinyin": "gao shan cha",
-        "gloss": "high mountain tea"
+        "original": "狭山火入れ",
+        "pinyin": "Sayama hiire",
+        "gloss": "the Sayama finishing fire"
+      },
+      {
+        "original": "吉川温恭",
+        "pinyin": "Yoshikawa Yoshizumi",
+        "gloss": "a reviver of Sayama tea"
       }
     ],
     "rev": 1,
-    "scope": "Landform and weather",
-    "text": "The valley is a small flat on the upper Jiazouliao stream, among cliffs of sandstone with waterfalls cut into the rock. The single road in runs deep into the mountains and often fogs over after midday. The gardens belong with Taiwan's high mountain tea, a name generally used for tea grown at 1,000 metres or above.",
+    "scope": "Sayama tea history",
+    "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
     "sourceIds": [
-      "wiki-slx-zh",
-      "wiki-taiwan-tea-en"
+      "wikipedia-en-sayama-tea-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Landform and weather",
-        "text": "The valley is a small flat on the upper Jiazouliao stream, among cliffs of sandstone with waterfalls cut into the rock. The single road in runs deep into the mountains and often fogs over after midday. The gardens belong with Taiwan's high mountain tea, a name generally used for tea grown at 1,000 metres or above.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fog, sandstone and the 1,000 metre line quoted",
+        "scope": "Sayama tea history",
+        "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; it cites the Iruma tea museum",
         "evidenceIds": [
-          "EVIDENCE-D1B654EBD80FB678CF00A1F2",
-          "EVIDENCE-9477C29AAE53B2E722292B01"
+          "EVIDENCE-DD61997629A1C9750E2AD9F8",
+          "EVIDENCE-9DF0A5273496FB2BF61CFF88"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shan-lin-xi-nantou:tea",
-    "pageId": "shan-lin-xi-nantou",
-    "sectionKey": "tea",
-    "label": "Qingxin at height",
+    "claimId": "saitama-prefecture:where-it-is",
+    "pageId": "saitama-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Sayama tea grows",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shan lin xi"
+        "saitama"
       ]
     },
     "terms": [
       {
-        "original": "青心乌龙",
-        "pinyin": "qing xin wu long",
-        "gloss": "green heart oolong"
+        "original": "狭山茶",
+        "pinyin": "Sayama-cha",
+        "gloss": "Sayama tea"
       }
     ],
     "rev": 1,
-    "scope": "Cultivar and making style usual here",
-    "text": "The bush most tied to high ground in Taiwan is Qing Xin, a delicate plant that falls sick easily in the lowlands. High gardens get less sun, and growers found that such leaf responds well to light oxidation. The making of Shan Lin Xi oolong came from its neighbour, the Dong Ding side of Nantou.",
+    "scope": "Sayama tea area",
+    "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
     "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "gth-mountain-pass-2019",
-      "gth-tw-history-2016"
+      "wikipedia-en-iruma-2026",
+      "wikipedia-en-sayama-tea-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Cultivar and making style usual here",
-        "text": "The bush most tied to high ground in Taiwan is Qing Xin, a delicate plant that falls sick easily in the lowlands. High gardens get less sun, and growers found that such leaf responds well to light oxidation. The making of Shan Lin Xi oolong came from its neighbour, the Dong Ding side of Nantou.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened articles; the link to Dong Ding making quoted",
+        "scope": "Sayama tea area",
+        "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
         "evidenceIds": [
-          "EVIDENCE-27CD46CD567ECB0785F4E816",
-          "EVIDENCE-E42BFECFAAB8827468262289",
-          "EVIDENCE-EA87FEDB903882605037D6F7"
+          "EVIDENCE-0AA1F72812BF2714A8321D8C",
+          "EVIDENCE-9D685DFE65945FB0CCE5686A"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shen-xiang:chen-1992-tasting-history",
-    "pageId": "shen-xiang",
-    "sectionKey": "chen-1992-tasting-history",
-    "label": "A taster’s 1992 shou example",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
-    "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p49"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
-        "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
-        "approvedAt": "2026-12-20",
-        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
-        "evidenceIds": [
-          "EVIDENCE-6D272391AFD21C2783F726CF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:definition",
-    "pageId": "shen-xiang",
+    "claimId": "samidori:definition",
+    "pageId": "samidori",
     "sectionKey": "definition",
-    "label": "What ginseng aroma means on a tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
+    "label": "What Samidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "shen-xiang"
+      "cultivar": "samidori"
     },
     "terms": [
       {
-        "original": "参香",
-        "pinyin": "shēn xiāng",
-        "gloss": "ginseng aroma"
-      }
-    ],
-    "rev": 2,
-    "scope": "What ginseng aroma means on a tea",
-    "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What ginseng aroma means on a tea",
-        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It names a scent, not an ingredient. No ginseng goes into the tea.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
-        "evidenceIds": []
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
       },
       {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What ginseng aroma means on a tea",
-        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:infusions",
-    "pageId": "shen-xiang",
-    "sectionKey": "infusions",
-    "label": "Across the steeps",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Across the steeps",
-    "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Across the steeps",
-        "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
-        "evidenceIds": [
-          "EVIDENCE-3982A7F6EA8D76DED7E7FC31",
-          "EVIDENCE-5ADB3C41B178E79D7ABC13A3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:taste",
-    "pageId": "shen-xiang",
-    "sectionKey": "taste",
-    "label": "In the cup",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "In the cup",
-    "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "In the cup",
-        "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
-        "evidenceIds": [
-          "EVIDENCE-D75CD715E4EF55C5AF85829E",
-          "EVIDENCE-D6C9A29779D98B88632E90D2",
-          "EVIDENCE-4EBF7A5E33245A1EFC9C64B3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:where",
-    "pageId": "shen-xiang",
-    "sectionKey": "where",
-    "label": "Where you meet it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Where you meet it",
-    "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where you meet it",
-        "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, and of Liu Bao kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
-        "evidenceIds": []
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
       },
       {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Where you meet it",
-        "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
-        "evidenceIds": []
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
       }
     ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:where-history",
-    "pageId": "shen-xiang",
-    "sectionKey": "where-history",
-    "label": "Hong Kong's ginseng teas",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
     "rev": 1,
-    "scope": "Hong Kong's ginseng teas",
-    "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
+    "scope": "Origin, use, share",
+    "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
     "sourceIds": [
-      "global-tea-hut-2017-11-p49"
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Hong Kong's ginseng teas",
-        "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "scope": "Origin, use, share",
+        "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Private selection and share quoted; breeder and 1954 from Kyoto Prefecture pages",
         "evidenceIds": [
-          "EVIDENCE-6D272391AFD21C2783F726CF",
-          "EVIDENCE-87B34ADDB34568CB04DCDEDE",
-          "EVIDENCE-2EF24952B7D7977B16590579"
+          "EVIDENCE-DBA8AEC50589F4AD4AEDA63C",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shen-xiang:where-why",
-    "pageId": "shen-xiang",
-    "sectionKey": "where-why",
-    "label": "How the scent of raw pu'er changes with age",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "What the years do to the scent",
-    "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on. No study yet names ginseng itself. What the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
-    "sourceIds": [
-      "raw-puer-storage-volatiles-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the years do to the scent",
-        "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on, and the researchers named the compounds behind each stage, among them methoxybenzenes such as 1,2,3-trimethoxybenzene for the later, fragrant scent. No study yet names ginseng itself; what the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
-        "evidenceIds": [
-          "EVIDENCE-27792F0886D3A1618D7BDB52",
-          "EVIDENCE-0A9C415FA0FA18689FEDBA13"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What the years do to the scent",
-        "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on. No study yet names ginseng itself. What the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-27792F0886D3A1618D7BDB52",
-          "EVIDENCE-0A9C415FA0FA18689FEDBA13"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:age-young",
-    "pageId": "sheng",
-    "sectionKey": "age-young",
-    "label": "Young raw pu’er",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Raw pu'er under about three to five years",
-    "text": "Under about three to five years a raw pu’er is young. Its cup is pale, yellow-green to pale gold, fresh and lean, with a bite of bitterness and astringency that is meant to turn sweet in the throat. Some drink it young for that liveliness; others treat it as a tea to put away.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er under about three to five years",
-        "text": "Under about three to five years a raw pu’er is young. Its cup is pale, yellow-green to pale gold, fresh and lean, with a bite of bitterness and astringency that is meant to turn sweet in the throat. Some drink it young for that liveliness; others treat it as a tea to put away.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:ageing",
-    "pageId": "sheng",
-    "sectionKey": "ageing",
-    "label": "Raw pu’er with age",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Raw pu'er past its first years",
-    "text": "With years, a well-kept raw pu’er turns from pale gold toward amber and then red in the cup, and its bitterness and astringency soften as it grows smoother and sweeter. How fast depends on how it is pressed and stored. The trade does not agree where aged begins: some say ten years, many wait for twenty or more.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er past its first years",
-        "text": "With years, a well-kept raw pu’er turns from pale gold toward amber and then red in the cup, and its bitterness and astringency soften as it grows smoother and sweeter. How fast depends on how it is pressed and stored. The trade does not agree where aged begins: some say ten years, many wait for twenty or more.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:ageing-tcm",
-    "pageId": "sheng",
-    "sectionKey": "ageing-tcm",
-    "label": "Cold when young, warm when old",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "From cold to warm",
-    "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "From cold to warm",
-        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-61BD2B0BE08E147F8A59453B"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "From cold to warm",
-        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-61BD2B0BE08E147F8A59453B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:aging",
-    "pageId": "sheng",
-    "sectionKey": "aging",
-    "label": "Change through storage",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Sheng is not given shou’s rapid fermentation. Its character instead changes gradually during storage, with leaf, liquor, aroma, and texture developing over years. Storage conditions therefore belong to the tea’s history, not as a guarantee of quality but as part of how any particular cake has evolved.",
-    "sourceIds": [
-      "marshaln-young-puer-2013"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Sheng is not given shou’s rapid fermentation. Its character instead changes gradually during storage, with leaf, liquor, aroma, and texture developing over years. Storage conditions therefore belong to the tea’s history, not as a guarantee of quality but as part of how any particular cake has evolved.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-E31C7DFEB22516770374C078"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:brewing",
-    "pageId": "sheng",
-    "sectionKey": "brewing",
-    "label": "Brewing raw pu’er",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:brewing-pressed",
-    "pageId": "sheng",
-    "sectionKey": "brewing-pressed",
-    "label": "Breaking a pressed cake",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:common-impressions",
-    "pageId": "sheng",
-    "sectionKey": "common-impressions",
+    "claimId": "samidori:notice",
+    "pageId": "samidori",
+    "sectionKey": "notice",
     "label": "What people often notice",
-    "axis": "sensory_observation",
+    "axis": "plant",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Sheng"
+      "cultivar": "samidori"
     },
-    "terms": [
-      {
-        "original": "回甘",
-        "pinyin": "huí gān",
-        "gloss": "returning sweetness"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.",
+    "scope": "Leaf colour and what people notice",
+    "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:common-impressions-mind",
-    "pageId": "sheng",
-    "sectionKey": "common-impressions-mind",
-    "label": "Three mouths",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Three mouths",
-    "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Three mouths",
-        "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-337B85578E607A076DBCB744"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:history",
-    "pageId": "sheng",
-    "sectionKey": "history",
-    "label": "How the trade grew",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "scope": "Leaf colour and what people notice",
+        "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kyoto institute and two specialist places agree",
         "evidenceIds": []
       }
     ],

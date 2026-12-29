@@ -5,6 +5,401 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "sheng",
+    "slug": "sheng",
+    "kind": "tea_type",
+    "label": "Sheng Pu’er",
+    "visibility": "public",
+    "nativeName": "生普洱",
+    "parentId": "puer",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p17",
+      "global-tea-hut-2021-07-p27",
+      "marshaln-young-puer-2013",
+      "teaguardian-raw-cooked-puer"
+    ],
+    "sections": [
+      {
+        "key": "identity",
+        "label": "What sheng means",
+        "sourceIds": [
+          "teaguardian-raw-cooked-puer"
+        ]
+      },
+      {
+        "key": "processing",
+        "label": "From maocha to finished tea",
+        "sourceIds": [
+          "teaguardian-raw-cooked-puer"
+        ]
+      },
+      {
+        "key": "aging",
+        "label": "Change through storage",
+        "sourceIds": [
+          "marshaln-young-puer-2013"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How raw pu’er is made",
+        "sourceIds": []
+      },
+      {
+        "key": "pressing",
+        "label": "Pressing",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How the trade grew",
+        "sourceIds": []
+      },
+      {
+        "key": "history-modern",
+        "label": "Collectors and mountains",
+        "sourceIds": []
+      },
+      {
+        "key": "storage",
+        "label": "Storage",
+        "sourceIds": []
+      },
+      {
+        "key": "age-young",
+        "label": "Young raw pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Raw pu’er with age",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing-tcm",
+        "label": "Cold when young, warm when old",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p17"
+        ]
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing raw pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing-pressed",
+        "label": "Breaking a pressed cake",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions-mind",
+        "label": "Three mouths",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p27"
+        ]
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged raw pu’er",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "shi-da-cha",
+    "slug": "shi-da-cha",
+    "kind": "cultivar",
+    "label": "Shi Da Cha (persimmon large leaf)",
+    "visibility": "public",
+    "nativeName": "柿大茶",
+    "growsIn": "taiping-county-anhui",
+    "leaf": "green",
+    "sourceIds": [
+      "zhou-2023-shidacha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Shi Da Cha is",
+        "sourceIds": [
+          "zhou-2023-shidacha"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "Named strains inside it",
+        "sourceIds": [
+          "zhou-2023-shidacha"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Where its flower comes from",
+        "sourceIds": [
+          "zhou-2023-shidacha"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shifeng-mountain-hangzhou",
+    "slug": "shifeng-mountain-hangzhou",
+    "kind": "tea_area",
+    "label": "Shifeng, Lion Peak",
+    "visibility": "public",
+    "nativeName": "狮峰",
+    "parentId": "west-lake-hangzhou",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2015-04-p9",
+      "wikipedia-longjing-en"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The peak above the Dragon Well",
+        "sourceIds": [
+          "global-tea-hut-2015-04-p9",
+          "wikipedia-longjing-en"
+        ]
+      },
+      {
+        "key": "dragon-king-history",
+        "label": "A drought and a dragon",
+        "sourceIds": [
+          "global-tea-hut-2015-04-p9"
+        ]
+      },
+      {
+        "key": "flat-leaf-history",
+        "label": "Leaves in the emperor's clothing",
+        "sourceIds": [
+          "global-tea-hut-2015-04-p9",
+          "wikipedia-longjing-en"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shizu-7132",
+    "slug": "shizu-7132",
+    "kind": "cultivar",
+    "label": "Shizu-7132",
+    "visibility": "public",
+    "nativeName": "静7132",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "coumarin-japan-green-tea-2009",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A cultivar with a number for a name",
+        "sourceIds": [
+          "coumarin-japan-green-tea-2009"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "The cherry leaf molecule",
+        "sourceIds": [
+          "coumarin-japan-green-tea-2009"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Its named daughter",
+        "sourceIds": [
+          "coumarin-japan-green-tea-2009",
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shizuoka",
+    "slug": "shizuoka",
+    "kind": "tea_area",
+    "label": "Shizuoka",
+    "visibility": "public",
+    "nativeName": "静岡県",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p13",
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en",
+      "yabukita-snp-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Shizuoka is",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "plants",
+        "label": "The home of Yabukita",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p13",
+          "yabukita-snp-2019"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Seeds, hand rolling and machines",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p29",
+          "yabukita-snp-2019"
+        ]
+      },
+      {
+        "key": "deep-steaming-why",
+        "label": "Why Shizuoka steams longer",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "global-tea-hut-2020-07-p29"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shou",
+    "slug": "shou",
+    "kind": "tea_type",
+    "label": "Shou (ripe pu’er)",
+    "visibility": "public",
+    "nativeName": "熟普洱",
+    "parentId": "puer",
+    "sourceIds": [
+      "flagstaff-puer-hong-kong-2022",
+      "mofcom-menghai-dayi-history",
+      "pu-erh-microbiome-metabolites-2016",
+      "pu-erh-pile-microbiome-2025",
+      "pu-erh-pile-multiomics-2025",
+      "two-ap-foods-review-2017",
+      "white2tea-ripe-puer",
+      "wikipedia-puer",
+      "yee-on-tea-company-history"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What ripe pu’er is",
+        "sourceIds": []
+      },
+      {
+        "key": "wet-piling",
+        "label": "Wet piling",
+        "sourceIds": [
+          "white2tea-ripe-puer"
+        ]
+      },
+      {
+        "key": "wet-piling-why",
+        "label": "What happens in the pile",
+        "sourceIds": [
+          "pu-erh-microbiome-metabolites-2016",
+          "pu-erh-pile-multiomics-2025"
+        ]
+      },
+      {
+        "key": "piling-history",
+        "label": "The first attempts at piling",
+        "sourceIds": []
+      },
+      {
+        "key": "piling-1973",
+        "label": "Yunnan learns the pile",
+        "sourceIds": []
+      },
+      {
+        "key": "piling-today",
+        "label": "Piling today",
+        "sourceIds": []
+      },
+      {
+        "key": "age-young",
+        "label": "Young ripe pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "age-settling",
+        "label": "Five to ten years",
+        "sourceIds": []
+      },
+      {
+        "key": "age-aged",
+        "label": "Ten years and more",
+        "sourceIds": []
+      },
+      {
+        "key": "rice-scent",
+        "label": "A sticky rice scent",
+        "sourceIds": [
+          "pu-erh-pile-microbiome-2025",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "rice-scent-why",
+        "label": "Why it smells of sticky rice",
+        "sourceIds": [
+          "pu-erh-pile-microbiome-2025",
+          "two-ap-foods-review-2017"
+        ]
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing ripe pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing-pressed",
+        "label": "Breaking a pressed tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged ripe pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "hong-kong-cellars-history",
+        "label": "Hong Kong tea houses and cellars",
+        "sourceIds": [
+          "flagstaff-puer-hong-kong-2022",
+          "yee-on-tea-company-history"
+        ]
+      },
+      {
+        "key": "menghai-factory-timeline-history",
+        "label": "Menghai’s factory timeline",
+        "sourceIds": [
+          "mofcom-menghai-dayi-history"
+        ]
+      }
+    ]
+  },
+  {
     "id": "shou-mei",
     "slug": "shou-mei",
     "kind": "tea_type",
@@ -578,393 +973,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "reading",
         "label": "Reading the word",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "taiping-county-anhui",
-    "slug": "taiping-county-anhui",
-    "kind": "tea_area",
-    "label": "Taiping",
-    "visibility": "public",
-    "nativeName": "太平县",
-    "parentId": "huangshan",
-    "leaf": "green",
-    "sourceIds": [
-      "wiki-huangshan-district-zh",
-      "wikipedia-taiping-houkui-zh"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A county that changed its name",
-        "sourceIds": [
-          "wiki-huangshan-district-zh"
-        ]
-      },
-      {
-        "key": "houkeng-villages",
-        "label": "Houkeng, Hougang and Yanjia",
-        "sourceIds": [
-          "wikipedia-taiping-houkui-zh"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "taiping-houkui",
-    "slug": "taiping-houkui",
-    "kind": "tea_type",
-    "label": "Taiping Houkui",
-    "visibility": "public",
-    "nativeName": "太平猴魁",
-    "parentId": "green",
-    "madeIn": [
-      "huangshan"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "houkui-floral-2026",
-      "taiping-houkui-regions-2024",
-      "wikipedia-taiping-houkui-en",
-      "wikipedia-taiping-houkui-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Taiping Houkui is",
-        "sourceIds": [
-          "taiping-houkui-regions-2024",
-          "wikipedia-taiping-houkui-zh"
-        ]
-      },
-      {
-        "key": "bush",
-        "label": "The persimmon large bush",
-        "sourceIds": [
-          "taiping-houkui-regions-2024",
-          "wikipedia-taiping-houkui-en"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Pressed, never rolled",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "From 1900, and a tale of monkeys",
-        "sourceIds": [
-          "wikipedia-taiping-houkui-en",
-          "wikipedia-taiping-houkui-zh"
-        ]
-      },
-      {
-        "key": "orchid-why",
-        "label": "Where the orchid comes from",
-        "sourceIds": [
-          "houkui-floral-2026",
-          "taiping-houkui-regions-2024"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "houkui-floral-2026",
-          "wikipedia-taiping-houkui-zh"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "taiwan",
-    "slug": "taiwan",
-    "kind": "major_region",
-    "label": "Taiwan",
-    "visibility": "public",
-    "nativeName": "台湾",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Taiwan is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Taiwan is known for in tea",
-        "sourceIds": []
-      },
-      {
-        "key": "areas",
-        "label": "How the tea areas sit on the island",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How tea came to Taiwan",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Taiwan on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "taiwan-oolong",
-    "slug": "taiwan-oolong",
-    "kind": "tea_type",
-    "label": "Taiwan oolong",
-    "visibility": "public",
-    "nativeName": "台灣烏龍茶",
-    "parentId": "oolong",
-    "madeIn": [
-      "taiwan"
-    ],
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Taiwan oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "high-mountain",
-        "label": "High mountain tea",
-        "sourceIds": []
-      },
-      {
-        "key": "dong-ding",
-        "label": "Dong Ding",
-        "sourceIds": []
-      },
-      {
-        "key": "baozhong",
-        "label": "Baozhong",
-        "sourceIds": []
-      },
-      {
-        "key": "oriental-beauty",
-        "label": "Oriental Beauty",
-        "sourceIds": []
-      },
-      {
-        "key": "muzha",
-        "label": "Muzha Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Taiwan oolong grew",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Taiwan oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Taiwan oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Taiwan oolong",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "taiwanese-wild-tea",
-    "slug": "taiwanese-wild-tea",
-    "kind": "cultivar",
-    "label": "Taiwanese wild tea",
-    "visibility": "public",
-    "nativeName": "台湾山茶",
-    "growsIn": "taiwan",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "genomic-barcodes-thea-2025",
-      "global-tea-hut-2020-06-p3",
-      "global-tea-hut-2022-12-p23",
-      "hu-tea-germplasm-2014",
-      "super-barcodes-thea-2024",
-      "wikipedia-zh-formosensis"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Taiwan's own mountain tea",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "dna-why",
-        "label": "Why DNA set it apart",
-        "sourceIds": [
-          "genomic-barcodes-thea-2025",
-          "hu-tea-germplasm-2014",
-          "super-barcodes-thea-2024",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "tell-apart",
-        "label": "Bare buds",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Picked before there were gardens",
-        "sourceIds": [
-          "global-tea-hut-2022-12-p23",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "taitung",
-        "label": "A Taitung branch",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Red tea, and Ruby",
-        "sourceIds": [
-          "global-tea-hut-2020-06-p3",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": [
-          "global-tea-hut-2020-06-p3",
-          "wikipedia-zh-formosensis"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "takachiho",
-    "slug": "takachiho",
-    "kind": "cultivar",
-    "label": "Takachiho",
-    "visibility": "public",
-    "nativeName": "高千穂",
-    "growsIn": "miyazaki-prefecture",
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Takachiho is",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p29"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "A parent of Unkai",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tea-heads",
-    "slug": "tea-heads",
-    "kind": "tea_type",
-    "label": "Tea heads",
-    "visibility": "public",
-    "nativeName": "老茶头",
-    "parentId": "puer",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What tea heads are",
-        "sourceIds": []
-      },
-      {
-        "key": "formation",
-        "label": "How they form",
-        "sourceIds": []
-      },
-      {
-        "key": "old",
-        "label": "Why \"old\"",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tender-bud",
-    "slug": "tender-bud",
-    "kind": "leaf_grade",
-    "label": "Tender bud",
-    "visibility": "public",
-    "nativeName": "嫩芽",
-    "classOf": "any",
-    "leaf": "shou",
-    "sourceIds": [
-      "cao-trichomes-2020",
-      "catechin-stages-2017",
-      "shoot-metabolism-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What tender bud means",
-        "sourceIds": []
-      },
-      {
-        "key": "why-bud-is-valued",
-        "label": "Why the trade values bud",
-        "sourceIds": [
-          "cao-trichomes-2020",
-          "catechin-stages-2017",
-          "shoot-metabolism-2026"
-        ]
-      },
-      {
-        "key": "on-pu-er",
-        "label": "What it means on pu'er",
-        "sourceIds": []
-      },
-      {
-        "key": "what-it-tells-you",
-        "label": "What the word does and does not tell you",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
         "sourceIds": []
       }
     ]

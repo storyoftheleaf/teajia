@@ -214,6 +214,20 @@
     "expressions": null,
     "sensory": null
   },
+  "da-wu-ye": {
+    "description": "Da Wu Ye, big dark leaf, is one of the everyday working bushes of Phoenix Mountain, grown on a good part of its slopes. The old Phoenix Shuixian bushes are mostly classed by leaf, the dark ones as wu ye and the pale ones as bai ye, and this is a dark one with a broad blade. By scent it belongs to the gardenia family, Huang Zhi Xiang. More than one bush on the mountain has been called by the name.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
   "da-ye-zhong": {
     "description": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
     "plantType": "",
@@ -241,6 +255,20 @@
     "expressions": {
       "Oolong Tea": {},
       "Green Tea": {}
+    },
+    "sensory": null
+  },
+  "dong-fang-hong": {
+    "description": "Dong Fang Hong, the East is Red, is the later name of one of the old Song trees of Phoenix Mountain, also called Song Zhong number one. The tree stood at Li Zai Ping village on Wudong and was a gardenia tea. The name is the title of a song in praise of Mao that was sung all over China in those years, and the tree was given it in that period; accounts differ on the year. Tea sold under it now comes from bushes grown from the old tree.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
     },
     "sensory": null
   },
@@ -287,6 +315,34 @@
   },
   "gui-hua-xiang": {
     "description": "Gui Hua Xiang, osmanthus fragrance, is a Phoenix Mountain Dancong named for the small gold blossom that scents autumn in southern China. It is one of the ten fragrances by which Dancong is usually sorted. The words work in two ways, as the name of bushes grown for that scent and as a description of what a finished tea recalls. No flower goes near the leaf, which sets it apart from oolong scented with real osmanthus.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
+  "ha-gu-lao": {
+    "description": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
+  "hai-di-lao-zhen": {
+    "description": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
     "plantType": "",
     "environment": "",
     "processing": "",
@@ -356,6 +412,20 @@
     },
     "sensory": null
   },
+  "huang-zhi-xiang": {
+    "description": "Huang Zhi Xiang is the gardenia scent of Phoenix Dancong, one of the ten the trade counts. Huang zhi is the mountain's name for the gardenia bush, and written with other characters it reads as yellow sprig, the English name it often goes by. It is a family of plants and not one plant: the bushes in it differ in leaf, in season and in strength of scent, and a tea usually carries the bush or the village first and Huang Zhi Xiang after.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
   "huangshan-qunti-zhong": {
     "description": "The Huangshan Qunti is the mixed stock of local tea bushes raised from seed in the hills of southern Anhui. Growers and researchers often write Huangshan Zhong, the Huangshan variety. It is one of the traditional sources of leaf for Huangshan Maofeng. Unlike the plants of a clone garden, its bushes are relatives that differ one from the next.",
     "plantType": "",
@@ -381,6 +451,20 @@
     "distribution": null,
     "expressions": {
       "Green Tea": {}
+    },
+    "sensory": null
+  },
+  "jiang-hua-xiang": {
+    "description": "Jiang Hua Xiang is the ginger flower scent of Phoenix Dancong, one of the ten the trade counts. The flower is the white ginger lily, not the kitchen root. Some lists call the same scent Jiang Mu Xiang, after mature ginger root, for the light warmth some people find in the liquor, while others keep the root and the flower apart as different bushes. Tong Tian Xiang, the scent that reaches the sky, is the strain most often named for it.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
     },
     "sensory": null
   },
@@ -476,6 +560,48 @@
     "distribution": null,
     "expressions": {
       "Green Tea": {}
+    },
+    "sensory": null
+  },
+  "lao-xian-weng": {
+    "description": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
+  "lei-kou-chai": {
+    "description": "Lei Kou Chai means wood struck by lightning. Its mother tree on Phoenix Mountain was hit in a storm and lived, and the bushes grown from it carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
+  "ling-tou-dancong": {
+    "description": "Ling Tou Dancong is also called Bai Ye, white leaf, because its leaf is a paler, yellower green than that of the dark leafed bushes. It was picked out of Phoenix Shuixian at Ling Tou village in Raoping, the county beside Phoenix Mountain, and is now a national variety. Much of what is sold as Mi Lan Xiang, honey orchid, is made from it, and its own scent is honey.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
     },
     "sensory": null
   },
@@ -617,6 +743,20 @@
     },
     "sensory": null
   },
+  "mo-li-xiang-dancong": {
+    "description": "Mo Li Xiang is the jasmine scent of Phoenix Dancong. It is easy to mistake for jasmine tea, but the two are made in different ways: jasmine tea is laid with fresh blossoms until it takes their smell, and this is an oolong whose own leaf recalls the flower. It is the tenth in most lists of the ten scents, and it is a small family, with a couple of named bushes.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
   "oku-yutaka": {
     "description": "Oku Yutaka is a Japanese green tea cultivar that comes into bud later than Yabukita, so it is picked some days after the main spring crop. Oku, at the front of a cultivar name, marks a late plant, and yutaka is taken from its parent Yutakamidori. It was bred at the Kanaya tea research station in Shizuoka and registered in 1983. It is a small planting, under 1% of the tea ground in Japan.",
     "plantType": "",
@@ -653,6 +793,34 @@
     "versatility": "",
     "distribution": null,
     "expressions": null,
+    "sensory": null
+  },
+  "phoenix-shui-xian": {
+    "description": "Phoenix Shui Xian is the old seed grown tea of Phoenix Mountain, and every Dancong strain was picked out of it by growers. It is a whole population and not one plant: leaves differ in shape and colour from bush to bush, and so does the time they are ready to pick. It is not the Shui Xian of Fujian, which only shares the name. When the leaf is not good enough to be kept apart as a single bush tea, it is still sold plainly as Shui Xian.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
+  "po-tou": {
+    "description": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
     "sensory": null
   },
   "qi-lan": {
@@ -768,6 +936,20 @@
     "expressions": null,
     "sensory": null
   },
+  "rou-gui-xiang": {
+    "description": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
   "saemidori": {
     "description": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
     "plantType": "",
@@ -790,6 +972,20 @@
     "versatility": "",
     "distribution": null,
     "expressions": null,
+    "sensory": null
+  },
+  "shan-qie-ye": {
+    "description": "Shan Qie Ye, mountain eggplant leaf, is a Dancong bush named for a leaf that looked to growers like that of a wild eggplant. A local scholar counts it among about twenty-five Phoenix strains named for their leaves, along with pomelo leaf, persimmon leaf and bamboo leaf. The name fixes the leaf and not the scent: different lists put it with cinnamon, with ginger flower, and in a class of its own.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
     "sensory": null
   },
   "shi-da-cha": {
@@ -962,6 +1158,20 @@
     },
     "sensory": null
   },
+  "tuo-fu-hou": {
+    "description": "Tuo Fu Hou is a gardenia bush of Phoenix Mountain, named for the spot where its mother tree grew: behind a hollow in the ground, near Dan Hu village. The local word for the hollow has no settled spelling, so the same tea is written with several sets of characters, some of them chosen because they contain the word for wealth. Ao Fu Hou is this tea too. A 2025 study lists a gardenia bush as Tuo Fu Xiang, which appears to be this one.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
   "ujihikari": {
     "description": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
     "plantType": "",
@@ -1028,6 +1238,20 @@
     },
     "sensory": null
   },
+  "xiong-di-zai": {
+    "description": "Xiong Di Zai, the brothers, is a Phoenix Mountain tea that began as two trees and not one. They grew close together at Li Zai Ping on Wudong, with leaves so alike that growers picked and made them as a single tea. One of the pair has since died, and the tea on sale is grown from cuttings. A Phoenix Mountain scholar counts it among the few strains with a name of their own kind, taken from neither scent nor leaf. Lists place it under gardenia or under orchid.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
   "ya-shi-xiang": {
     "description": "Ya Shi Xiang, duck dung aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
     "plantType": "",
@@ -1058,6 +1282,20 @@
     },
     "sensory": null
   },
+  "ye-lai-xiang": {
+    "description": "Ye Lai Xiang is the night flower scent of Phoenix Dancong, one of the ten the trade counts. The name means the fragrance that comes at night, and it is given to flowers that open their scent after dark, tuberose among them. The bush named most often for it grew at Po Tou, so its tea is sold as Po Tou Ye Lai Xiang. The family is small.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
   "ying-xiang": {
     "description": "Ying Xiang, welcoming fragrance, is number 20 from Taiwan's tea research station. It belongs to the Chinese small leaf type, was bred for Baozhong and oolong, and has been a protected variety since 2004. Number 19 was released with it that year, and the two share a father.",
     "plantType": "",
@@ -1083,6 +1321,20 @@
     "distribution": null,
     "expressions": {
       "Sheng (Raw) Pu'er": {}
+    },
+    "sensory": null
+  },
+  "yu-lan-xiang": {
+    "description": "Yu Lan Xiang is the magnolia scent of Phoenix Dancong, one of the ten the trade counts. The flower meant is the white magnolia grown around houses and temples in the south, which has a sweet, high scent. Nothing is added to the leaf. It is one of the smaller families, with only a few named bushes, and the one named most is Guan Mu Shi, called after the place on the mountain where its old tree stood.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
     },
     "sensory": null
   },
@@ -1141,6 +1393,20 @@
     },
     "sensory": null
   },
+  "zhu-ye-dancong": {
+    "description": "Zhu Ye, bamboo leaf, is a Dancong bush named for its long, narrow leaf. It is one of about twenty-five Phoenix strains a local scholar counts as named for how the leaf looks. By scent it is most often an orchid tea, and is then sold as Zhu Ye Zhi Lan Xiang. It has nothing to do with Zhu Ye Qing, the green tea of Sichuan, or with real bamboo leaf.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
+    },
+    "sensory": null
+  },
   "zhuangyuan-hong": {
     "description": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
     "plantType": "",
@@ -1166,6 +1432,20 @@
       "Green Tea": {},
       "Black Tea": {},
       "Pu'er Tea": {}
+    },
+    "sensory": null
+  },
+  "zong-suo-xie": {
+    "description": "Zong Suo Xie is an old named bush of Phoenix Mountain. A zong suo is the rain cape once worn by farmers, woven from palm fibre, and xie is to carry something under the arm. The story goes that a grower was caught in heavy rain with the leaf just picked, wrapped it in the cape, and hurried home; the tea turned out well and the tree kept the name. Most lists place it in the gardenia family, Huang Zhi Xiang, and some with orchid.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": {
+      "Dan Cong Oolong": {}
     },
     "sensory": null
   }

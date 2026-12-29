@@ -5,6 +5,119 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "dong-ding",
+    "slug": "dong-ding",
+    "kind": "tea_type",
+    "label": "Dong Ding",
+    "visibility": "public",
+    "nativeName": "冻顶",
+    "parentId": "oolong",
+    "madeIn": [
+      "lugu"
+    ],
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "dongding-aroma-2023",
+      "global-tea-hut-2016-01-p11",
+      "global-tea-hut-2016-09-p49",
+      "global-tea-hut-2022-12-p23",
+      "roast-volatiles-2023",
+      "wikipedia-zh-dongding"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A hill's oolong",
+        "sourceIds": [
+          "global-tea-hut-2022-12-p23",
+          "wikipedia-zh-dongding"
+        ]
+      },
+      {
+        "key": "name",
+        "label": "Frozen peak, or just the top",
+        "sourceIds": [
+          "global-tea-hut-2022-12-p23",
+          "wikipedia-zh-dongding"
+        ]
+      },
+      {
+        "key": "rolling",
+        "label": "Cloth rolling arrives from Anxi",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-dongding"
+        ]
+      },
+      {
+        "key": "competition-history",
+        "label": "The contest that set the taste",
+        "sourceIds": [
+          "global-tea-hut-2016-01-p11",
+          "global-tea-hut-2022-12-p23"
+        ]
+      },
+      {
+        "key": "roast-why",
+        "label": "What the roast adds",
+        "sourceIds": [
+          "dongding-aroma-2023",
+          "roast-volatiles-2023"
+        ]
+      },
+      {
+        "key": "after-quake",
+        "label": "A honeyed offshoot",
+        "sourceIds": [
+          "wikipedia-zh-dongding"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What to notice",
+        "sourceIds": [
+          "global-tea-hut-2016-01-p11",
+          "wikipedia-zh-dongding"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dong-fang-hong",
+    "slug": "dong-fang-hong",
+    "kind": "cultivar",
+    "label": "Dong Fang Hong",
+    "visibility": "public",
+    "nativeName": "东方红",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The Song tree with a modern name",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "tree",
+        "label": "What became of the tree",
+        "sourceIds": []
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
     "id": "dongting-mountains-suzhou",
     "slug": "dongting-mountains-suzhou",
     "kind": "major_region",
@@ -858,86 +971,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "not-established",
         "label": "What is not established",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gong-ting",
-    "slug": "gong-ting",
-    "kind": "leaf_grade",
-    "label": "Gong Ting",
-    "visibility": "public",
-    "nativeName": "宫廷",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [
-      "food-science-puer-reference-grades-2008"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Gong Ting means",
-        "sourceIds": []
-      },
-      {
-        "key": "appearance",
-        "label": "Reading the leaf",
-        "sourceIds": []
-      },
-      {
-        "key": "grade-and-quality",
-        "label": "Grade is not quality",
-        "sourceIds": []
-      },
-      {
-        "key": "name-on-the-label",
-        "label": "A grade, and a selling word",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "other-names",
-        "label": "Other names and other teas",
-        "sourceIds": []
-      },
-      {
-        "key": "reference-samples-2004-history",
-        "label": "How two fine grades were compared",
-        "sourceIds": [
-          "food-science-puer-reference-grades-2008"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gongjian",
-    "slug": "gongjian",
-    "kind": "leaf_grade",
-    "label": "Gongjian",
-    "visibility": "public",
-    "nativeName": "贡尖",
-    "classOf": "any",
-    "leaf": "dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Gongjian means",
-        "sourceIds": []
-      },
-      {
-        "key": "among-three-tips",
-        "label": "Where it sits among the three tips",
-        "sourceIds": []
-      },
-      {
-        "key": "on-an-cha",
-        "label": "Gongjian on An Cha",
         "sourceIds": []
       }
     ]

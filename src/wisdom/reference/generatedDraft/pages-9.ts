@@ -5,6 +5,229 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "malaysian-returned-liu-bao",
+    "slug": "malaysian-returned-liu-bao",
+    "kind": "named_tea",
+    "label": "Malaysian Returned Liu Bao",
+    "visibility": "public",
+    "nativeName": "马来回流六堡茶",
+    "classOf": "liu-bao",
+    "sourceIds": [
+      "cns-malaysia-liubao-trade",
+      "guangxi-archives-liubao",
+      "teajia-malaysian-returned"
+    ],
+    "sections": [
+      {
+        "key": "returned",
+        "label": "Why the tea is called “returned”",
+        "sourceIds": [
+          "cns-malaysia-liubao-trade",
+          "teajia-malaysian-returned"
+        ]
+      },
+      {
+        "key": "river-trade",
+        "label": "The river route to Malaya",
+        "sourceIds": [
+          "guangxi-archives-liubao"
+        ]
+      },
+      {
+        "key": "tea-came-back",
+        "label": "How older tea found its way back",
+        "sourceIds": [
+          "cns-malaysia-liubao-trade"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mansong",
+    "slug": "mansong",
+    "kind": "tea_area",
+    "label": "Mansong",
+    "visibility": "public",
+    "nativeName": "曼松",
+    "parentId": "yi-bang-village-yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31",
+      "huangshan-landraces-2025",
+      "leaf-size-gwas-2020"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A village on Yibang",
+        "sourceIds": []
+      },
+      {
+        "key": "tribute-history",
+        "label": "Tea for the court",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p25",
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "small-leaf",
+        "label": "The small leaf",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "Gentle, and much imitated",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "small-leaf-why",
+        "label": "Why a small leaf stays, and why it drifts",
+        "sourceIds": [
+          "huangshan-landraces-2025",
+          "leaf-size-gwas-2020"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manzhuan",
+    "slug": "manzhuan",
+    "kind": "tea_area",
+    "label": "Manzhuan",
+    "visibility": "public",
+    "nativeName": "蛮砖",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p35",
+      "global-tea-hut-2021-06-p41",
+      "global-tea-hut-2021-06-p9",
+      "unpruned-tea-trees-yunnan-2022"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Manzhuan is",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p35",
+          "global-tea-hut-2021-06-p9"
+        ]
+      },
+      {
+        "key": "history-history",
+        "label": "A rich mountain before the fires",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p25",
+          "global-tea-hut-2021-06-p35"
+        ]
+      },
+      {
+        "key": "gardens",
+        "label": "Manlin and the forest trees",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p35"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "What Manzhuan is known for",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p35",
+          "global-tea-hut-2021-06-p41"
+        ]
+      },
+      {
+        "key": "tree-shape-why",
+        "label": "What a tree left to grow does",
+        "sourceIds": [
+          "unpruned-tea-trees-yunnan-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mao-jian",
+    "slug": "mao-jian",
+    "kind": "leaf_grade",
+    "label": "Mao Jian, downy tips",
+    "visibility": "public",
+    "nativeName": "毛尖",
+    "classOf": "any",
+    "leaf": "green",
+    "sourceIds": [
+      "duyun-grades-2026",
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2018-12-p19",
+      "trichome-black-2024",
+      "trichome-white-2024",
+      "wikipedia-en-maojian",
+      "wikipedia-zh-maojian",
+      "wikipedia-zh-xinyang"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Down and point",
+        "sourceIds": [
+          "wikipedia-en-maojian",
+          "wikipedia-zh-maojian"
+        ]
+      },
+      {
+        "key": "greens",
+        "label": "Xinyang, Duyun and others",
+        "sourceIds": [
+          "duyun-grades-2026",
+          "wikipedia-zh-maojian",
+          "wikipedia-zh-xinyang"
+        ]
+      },
+      {
+        "key": "picking",
+        "label": "What actually gets picked",
+        "sourceIds": [
+          "duyun-grades-2026",
+          "wikipedia-zh-xinyang"
+        ]
+      },
+      {
+        "key": "as-a-grade",
+        "label": "As a rung on a grade ladder",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "global-tea-hut-2017-03-p35",
+          "global-tea-hut-2018-12-p19"
+        ]
+      },
+      {
+        "key": "xinyang-history",
+        "label": "When Xinyang took the name",
+        "sourceIds": [
+          "wikipedia-zh-xinyang"
+        ]
+      },
+      {
+        "key": "down-why",
+        "label": "What the down holds",
+        "sourceIds": [
+          "trichome-black-2024",
+          "trichome-white-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mao-xie",
     "slug": "mao-xie",
     "kind": "cultivar",
@@ -717,241 +940,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What height does to the leaf",
         "sourceIds": [
           "wang-xishuangbanna-metabolomics-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mi-lan-xiang",
-    "slug": "mi-lan-xiang",
-    "kind": "cultivar",
-    "label": "Mi Lan Xiang",
-    "visibility": "public",
-    "nativeName": "蜜兰香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2018-07-p4",
-      "global-tea-hut-2022-06-p23",
-      "he-shaking-2026",
-      "li-anthracnose-2026",
-      "ma-rootstock-2026",
-      "pruning-dancong-2021",
-      "wang-lingtou-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Honey orchid, and which plant",
-        "sourceIds": [
-          "wang-lingtou-2022"
-        ]
-      },
-      {
-        "key": "name",
-        "label": "Honey orchid or rice orchid",
-        "sourceIds": [
-          "global-tea-hut-2018-07-p4",
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "A vigorous bush with a weak spot",
-        "sourceIds": [
-          "li-anthracnose-2026",
-          "ma-rootstock-2026",
-          "wang-lingtou-2022"
-        ]
-      },
-      {
-        "key": "honey-why",
-        "label": "Where the honey comes from",
-        "sourceIds": [
-          "he-shaking-2026",
-          "wang-lingtou-2022"
-        ]
-      },
-      {
-        "key": "pruning-why",
-        "label": "What leaving it unpruned does",
-        "sourceIds": [
-          "pruning-dancong-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "miaoli-county",
-    "slug": "miaoli-county",
-    "kind": "tea_area",
-    "label": "Miaoli",
-    "visibility": "public",
-    "nativeName": "苗栗",
-    "parentId": "taiwan",
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p17",
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-miaoli",
-      "wikipedia-zh-taiwan-tea"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Hills between range and strait",
-        "sourceIds": [
-          "wikipedia-zh-miaoli"
-        ]
-      },
-      {
-        "key": "tea-townships",
-        "label": "The white tip townships",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p17",
-          "wikipedia-zh-taiwan-tea"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "One tea district with Taipei",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mie-prefecture",
-    "slug": "mie-prefecture",
-    "kind": "tea_area",
-    "label": "Mie",
-    "visibility": "public",
-    "nativeName": "三重県",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "wikipedia-en-sayama-tea-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-zh-uji-tea-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Mie is",
-        "sourceIds": [
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "kabusecha",
-        "label": "Covered tea",
-        "sourceIds": [
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "old-name-and-uji",
-        "label": "An old name, and a place inside Uji tea",
-        "sourceIds": [
-          "wikipedia-en-sayama-tea-2026",
-          "wikipedia-zh-uji-tea-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mingjian-township-nantou",
-    "slug": "mingjian-township-nantou",
-    "kind": "tea_area",
-    "label": "Mingjian",
-    "visibility": "public",
-    "nativeName": "名間",
-    "parentId": "nantou",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "global-tea-hut-2016-11-p03",
-      "global-tea-hut-2017-04-p03",
-      "global-tea-hut-2018-09-p61",
-      "wikipedia-zh-mingjian-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Mingjian is",
-        "sourceIds": [
-          "wikipedia-zh-mingjian-2026"
-        ]
-      },
-      {
-        "key": "working-tea-country",
-        "label": "Taiwan's working tea country",
-        "sourceIds": [
-          "global-tea-hut-2016-11-p03",
-          "global-tea-hut-2017-04-p03",
-          "global-tea-hut-2018-09-p61"
-        ]
-      },
-      {
-        "key": "songbai-history",
-        "label": "Older than the high mountains",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49"
-        ]
-      },
-      {
-        "key": "summer-leaf-why",
-        "label": "Why low summer leaf turns red and honeyed",
-        "sourceIds": [
-          "global-tea-hut-2016-11-p03"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "miyazaki-prefecture",
-    "slug": "miyazaki-prefecture",
-    "kind": "tea_area",
-    "label": "Miyazaki",
-    "visibility": "public",
-    "nativeName": "宮崎県",
-    "parentId": "japan",
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026",
-      "wikipedia-en-kamairicha-2026",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Miyazaki is",
-        "sourceIds": [
-          "wikipedia-en-kamairicha-2026",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "kamairicha",
-        "label": "Pan-fired tea",
-        "sourceIds": [
-          "wikipedia-en-kamairicha-2026",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "cultivars",
-        "label": "A southern cultivar",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
         ]
       }
     ]

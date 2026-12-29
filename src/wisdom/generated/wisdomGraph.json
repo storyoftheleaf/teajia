@@ -400,6 +400,14 @@
       "growsIn": "yunnan"
     },
     {
+      "id": "da-wu-ye",
+      "label": "Da Wu Ye",
+      "kind": "cultivar",
+      "cn": "大乌叶",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "da-xue-shan",
       "label": "Da Xue Shan",
       "kind": "tea_area",
@@ -484,6 +492,14 @@
       "madeIn": [
         "lugu"
       ]
+    },
+    {
+      "id": "dong-fang-hong",
+      "label": "Dong Fang Hong",
+      "kind": "cultivar",
+      "cn": "东方红",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
     },
     {
       "id": "dongting-mountains-suzhou",
@@ -721,6 +737,22 @@
       ]
     },
     {
+      "id": "ha-gu-lao",
+      "label": "Ha Gu Lao",
+      "kind": "cultivar",
+      "cn": "蛤古捞",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "hai-di-lao-zhen",
+      "label": "Hai Di Lao Zhen",
+      "kind": "cultivar",
+      "cn": "海底捞针",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "hekai",
       "label": "Hekai",
       "kind": "tea_area",
@@ -824,6 +856,14 @@
       "open": "any"
     },
     {
+      "id": "huang-zhi-xiang",
+      "label": "Huang Zhi Xiang",
+      "kind": "cultivar",
+      "cn": "黄枝香",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "huangshan",
       "label": "Huangshan",
       "kind": "tea_area",
@@ -916,6 +956,14 @@
       "cn": "建瓯市",
       "leaf": "oolong-twisted",
       "parent": "fujian"
+    },
+    {
+      "id": "jiang-hua-xiang",
+      "label": "Jiang Hua Xiang",
+      "kind": "cultivar",
+      "cn": "姜花香",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
     },
     {
       "id": "jiangcheng",
@@ -1107,6 +1155,14 @@
       "parent": "bulang-mountain"
     },
     {
+      "id": "lao-xian-weng",
+      "label": "Lao Xian Weng",
+      "kind": "cultivar",
+      "cn": "老仙翁",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "lapsang",
       "label": "Lapsang Souchong (Zhengshan Xiaozhong)",
       "kind": "tea_type",
@@ -1116,6 +1172,14 @@
       "madeIn": [
         "wuyi-mountains"
       ]
+    },
+    {
+      "id": "lei-kou-chai",
+      "label": "Lei Kou Chai",
+      "kind": "cultivar",
+      "cn": "雷扣柴",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
     },
     {
       "id": "li-shan",
@@ -1132,6 +1196,14 @@
       "cn": "临沧",
       "leaf": "sheng",
       "parent": "yunnan"
+    },
+    {
+      "id": "ling-tou-dancong",
+      "label": "Ling Tou Dancong",
+      "kind": "cultivar",
+      "cn": "岭头单丛",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
     },
     {
       "id": "liu-an",
@@ -1415,6 +1487,14 @@
       "parent": "japan"
     },
     {
+      "id": "mo-li-xiang-dancong",
+      "label": "Mo Li Xiang Dancong",
+      "kind": "cultivar",
+      "cn": "茉莉香单丛",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "moc-chau-son-la",
       "label": "Moc Chau",
       "kind": "tea_area",
@@ -1594,6 +1674,14 @@
       "parent": "guangdong"
     },
     {
+      "id": "phoenix-shui-xian",
+      "label": "Phoenix Shui Xian",
+      "kind": "cultivar",
+      "cn": "凤凰水仙",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "pinghe-county-fujian",
       "label": "Pinghe",
       "kind": "tea_area",
@@ -1608,6 +1696,14 @@
       "cn": "坪林",
       "leaf": "oolong-twisted",
       "parent": "taiwan"
+    },
+    {
+      "id": "po-tou",
+      "label": "Po Tou",
+      "kind": "cultivar",
+      "cn": "陂头",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
     },
     {
       "id": "pre-qingming",
@@ -1741,6 +1837,14 @@
       "growsIn": "wuyi-mountains"
     },
     {
+      "id": "rou-gui-xiang",
+      "label": "Rou Gui Xiang",
+      "kind": "cultivar",
+      "cn": "肉桂香",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "ruicaokui",
       "label": "Ruicaokui",
       "kind": "tea_type",
@@ -1807,6 +1911,14 @@
       "cn": "杉林溪",
       "leaf": "oolong-rolled",
       "parent": "nantou"
+    },
+    {
+      "id": "shan-qie-ye",
+      "label": "Shan Qie Ye",
+      "kind": "cultivar",
+      "cn": "山茄叶",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
     },
     {
       "id": "shen-xiang",
@@ -2135,6 +2247,14 @@
       "open": "any"
     },
     {
+      "id": "tuo-fu-hou",
+      "label": "Tuo Fu Hou",
+      "kind": "cultivar",
+      "cn": "托富后",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "uji",
       "label": "Uji",
       "kind": "tea_area",
@@ -2333,6 +2453,14 @@
       "parent": "green"
     },
     {
+      "id": "xiong-di-zai",
+      "label": "Xiong Di Zai",
+      "kind": "cultivar",
+      "cn": "兄弟仔",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "xishuangbanna-prefecture",
       "label": "Xishuangbanna",
       "kind": "tea_area",
@@ -2389,6 +2517,14 @@
       "madeIn": [
         "wuyi-mountains"
       ]
+    },
+    {
+      "id": "ye-lai-xiang",
+      "label": "Ye Lai Xiang",
+      "kind": "cultivar",
+      "cn": "夜来香",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
     },
     {
       "id": "yellow",
@@ -2453,6 +2589,14 @@
       "cn": "永德",
       "leaf": "sheng",
       "parent": "lincang"
+    },
+    {
+      "id": "yu-lan-xiang",
+      "label": "Yu Lan Xiang",
+      "kind": "cultivar",
+      "cn": "玉兰香",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
     },
     {
       "id": "yuchi",
@@ -2553,6 +2697,14 @@
       ]
     },
     {
+      "id": "zhu-ye-dancong",
+      "label": "Zhu Ye Dancong",
+      "kind": "cultivar",
+      "cn": "竹叶单丛",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
+    },
+    {
       "id": "zhuangyuan-hong",
       "label": "Zhuangyuan Hong",
       "kind": "cultivar",
@@ -2575,6 +2727,14 @@
       "cn": "紫娟",
       "leaf": "sheng",
       "growsIn": "yunnan"
+    },
+    {
+      "id": "zong-suo-xie",
+      "label": "Zong Suo Xie",
+      "kind": "cultivar",
+      "cn": "棕蓑挟",
+      "leaf": "oolong-dark",
+      "growsIn": "phoenix-mountain"
     }
   ],
   "teas": [

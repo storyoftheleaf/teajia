@@ -386,6 +386,43 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "da-wu-ye",
+    "slug": "da-wu-ye",
+    "kind": "cultivar",
+    "label": "Da Wu Ye",
+    "visibility": "public",
+    "nativeName": "大乌叶",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The big dark leaf",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23",
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "ba-xian-story",
+        "label": "The tree behind Ba Xian",
+        "sourceIds": []
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
     "id": "da-xue-shan",
     "slug": "da-xue-shan",
     "kind": "tea_area",
@@ -573,6 +610,7 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "dancong-aroma-2020",
       "global-tea-hut-2022-06-p11",
+      "global-tea-hut-2022-06-p23",
       "oolong-storage-2021",
       "phoenix-mountain-wiki",
       "song-zhong-legend"
@@ -686,6 +724,20 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
+      },
+      {
+        "key": "strain-names",
+        "label": "How the bushes got their names",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strain-count",
+        "label": "How many there are",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
       }
     ]
   },
@@ -895,84 +947,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "dong-ding",
-    "slug": "dong-ding",
-    "kind": "tea_type",
-    "label": "Dong Ding",
-    "visibility": "public",
-    "nativeName": "冻顶",
-    "parentId": "oolong",
-    "madeIn": [
-      "lugu"
-    ],
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "dongding-aroma-2023",
-      "global-tea-hut-2016-01-p11",
-      "global-tea-hut-2016-09-p49",
-      "global-tea-hut-2022-12-p23",
-      "roast-volatiles-2023",
-      "wikipedia-zh-dongding"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A hill's oolong",
-        "sourceIds": [
-          "global-tea-hut-2022-12-p23",
-          "wikipedia-zh-dongding"
-        ]
-      },
-      {
-        "key": "name",
-        "label": "Frozen peak, or just the top",
-        "sourceIds": [
-          "global-tea-hut-2022-12-p23",
-          "wikipedia-zh-dongding"
-        ]
-      },
-      {
-        "key": "rolling",
-        "label": "Cloth rolling arrives from Anxi",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-dongding"
-        ]
-      },
-      {
-        "key": "competition-history",
-        "label": "The contest that set the taste",
-        "sourceIds": [
-          "global-tea-hut-2016-01-p11",
-          "global-tea-hut-2022-12-p23"
-        ]
-      },
-      {
-        "key": "roast-why",
-        "label": "What the roast adds",
-        "sourceIds": [
-          "dongding-aroma-2023",
-          "roast-volatiles-2023"
-        ]
-      },
-      {
-        "key": "after-quake",
-        "label": "A honeyed offshoot",
-        "sourceIds": [
-          "wikipedia-zh-dongding"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": [
-          "global-tea-hut-2016-01-p11",
-          "wikipedia-zh-dongding"
-        ]
       }
     ]
   }

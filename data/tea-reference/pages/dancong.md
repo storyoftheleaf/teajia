@@ -10,11 +10,12 @@ made_in:
 leaf: oolong-dark
 visibility: public
 source_ids:
-  - global-tea-hut-2022-06-p11
   - dancong-aroma-2020
+  - global-tea-hut-2022-06-p11
+  - global-tea-hut-2022-06-p23
   - oolong-storage-2021
-  - song-zhong-legend
   - phoenix-mountain-wiki
+  - song-zhong-legend
 ---
 
 ## What Phoenix Dancong is {#definition}
@@ -96,3 +97,11 @@ Dancong is brewed the Chaozhou way, with plenty of leaf, very hot water and fast
 ## What people often notice {#common-impressions}
 
 Flowers above all, a sweetness that comes back after swallowing, a high scent that lasts, honey, often ripe fruit such as peach, and what the trade calls mountain rhyme, shan yun; a liquor from golden to orange-red or amber.
+
+## How the bushes got their names {#strain-names}
+
+Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next. [cite:global-tea-hut-2022-06-p23]
+
+## How many there are {#strain-count}
+
+There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. [cite:global-tea-hut-2022-06-p23] Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.
