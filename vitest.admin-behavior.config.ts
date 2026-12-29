@@ -12,5 +12,7 @@ export default defineConfig({
     // the longer limit still ends a test that hangs.
     maxWorkers: 2,
     testTimeout: 20_000,
+    // Setup starts a server and builds the stylesheet.
+    hookTimeout: 30_000,
   },
 });
