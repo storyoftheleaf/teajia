@@ -37,6 +37,9 @@ export const OLD_PRESSED_TEAS: ReadonlySet<string> = new Set([
   '5a356849-7aa1-469e-b36e-07806d92c9ef', // 7572 Menghai, 1999
   '15a8c483-c2d4-4192-9977-0273a3d538d8', // Tuo Cha, 1980
   'cf2eda17-a788-4f83-8800-37fcd8adb818', // Menghai Jia Ji Tuo, 1998
+  '4643e7ef-c25c-4941-aea4-a85ef4e66c44', // 1960 Liu Bao Tuan Cha
+  'c015f973-1e2e-4bef-bd04-85093fa7bfd5', // Menghai, 1996
+  'e6bc9c2f-d8e1-4082-bc00-e46ac347fd3c', // Menghai Gaoshan, 1998
 ]);
 
 type PressedTea = Pick<InventoryItem, 'id' | 'form' | 'pieceWeightG' | 'soldInWholeUnits' | 'stockUnknown'>;
