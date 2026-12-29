@@ -3,6 +3,116 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "rou-gui:history",
+    "pageId": "rou-gui",
+    "sectionKey": "history",
+    "label": "From one rock to the whole mountain",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "慧苑",
+        "pinyin": "Huìyuàn",
+        "gloss": "Huiyuan, a rock and temple site"
+      },
+      {
+        "original": "马枕峰",
+        "pinyin": "Mǎzhěn Fēng",
+        "gloss": "Mazhen Peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin and spread",
+    "text": "Rou Gui is one of the older named bushes of Wuyi, traced back to the Qing dynasty. Accounts do not agree on which rock it came from: Huiyuan and Mazhen Peak are the two named most often. For a long time it was one bush among many, and it was planted widely only from the 1960s on.",
+    "sourceIds": [
+      "global-tea-hut-2013-09-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui:lookalikes",
+    "pageId": "rou-gui",
+    "sectionKey": "lookalikes",
+    "label": "Not to be confused with",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "肉桂香",
+        "pinyin": "ròu guì xiāng",
+        "gloss": "cinnamon fragrance, a Dancong"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Confusable names",
+    "text": "Rou Gui Xiang, cinnamon fragrance, shares the spice in its name but is a Phoenix Dancong from Guangdong, a different strain. In Wuyi the usual companion is Shui Xian, and scent tells the two apart. Tasted side by side in a 2024 study, Rou Gui was plainly fruity with little wood in it, while Shui Xian was plainly woody with almost no fruit.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast",
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui:notice",
+    "pageId": "rou-gui",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "General impressions across teas of the cultivar",
+    "text": "People often notice a warm, sharp spice like cassia bark, with fruit and flowers around it, a full, mellow, heavy liquor and a long sweet aftertaste. The spice is clearer in some teas than in others.",
+    "sourceIds": [
+      "xu-rougui-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui:parentage",
+    "pageId": "rou-gui",
+    "sectionKey": "parentage",
+    "label": "Parents unknown",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "大红袍",
+        "pinyin": "dà hóng páo",
+        "gloss": "Da Hong Pao, big red robe"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage",
+    "text": "Rou Gui's parents are not known. When five classic Wuyi bushes, Rou Gui among them, were compared by their chloroplast DNA, which follows the mother's line only, they did not group together. That suggests Wuyi's bushes parted ways early. In a second comparison Rou Gui's nearest match was Da Hong Pao, so the two may share an old mother line.",
+    "sourceIds": [
+      "fan-wuyi-cp-2022",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "rou-gui:place-why",
     "pageId": "rou-gui",
     "sectionKey": "place-why",
@@ -836,107 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2016-05-p33",
       "global-tea-hut-2020-07-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shai-hong:ageing",
-    "pageId": "shai-hong",
-    "sectionKey": "ageing",
-    "label": "Keeping Shai Hong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "shai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Red tea from Yunnan sold as Shai Hong",
-    "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shai-hong:definition",
-    "pageId": "shai-hong",
-    "sectionKey": "definition",
-    "label": "What Shai Hong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "shai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "晒红",
-        "pinyin": "shài hóng",
-        "gloss": "sun-dried red"
-      }
-    ],
-    "rev": 1,
-    "scope": "Red tea from Yunnan sold as Shai Hong",
-    "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shai-hong:making",
-    "pageId": "shai-hong",
-    "sectionKey": "making",
-    "label": "How Shai Hong is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "shai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Red tea from Yunnan sold as Shai Hong",
-    "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shan-lin-xi-nantou:altitude-why",
-    "pageId": "shan-lin-xi-nantou",
-    "sectionKey": "altitude-why",
-    "label": "What height does to the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shan lin xi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Altitude chemistry from trials outside Taiwan",
-    "text": "Two trials in China show what height changes in a tea leaf. In Fujian, a study of two cultivars grown at 86, 256 and 880 metres found flavonoids, catechins among them, falling as the gardens rose, while most amino acids climbed. The lowest garden's leaf had between two and 2.6 times as much of the compound catechin as the highest. A 2025 study of six oolong cultivars found more free amino acids in high grown leaf in five of them, while the separate catechins moved differently from one cultivar to the next. Catechins bring bitterness and amino acids a savoury sweetness, so height tends toward a softer tea, and the cultivar decides how far.",
-    "sourceIds": [
-      "plants-altitude-2025",
-      "wang-altitude-2024"
     ],
     "reviewState": "approved"
   }

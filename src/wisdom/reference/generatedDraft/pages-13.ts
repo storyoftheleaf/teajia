@@ -5,6 +5,149 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "sencha",
+    "slug": "sencha",
+    "kind": "tea_type",
+    "label": "Sencha",
+    "visibility": "public",
+    "nativeName": "煎茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-sencha-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What sencha is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-sencha-en"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Steam, then needles",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p29"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A way of rolling from 1738",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p29"
+        ]
+      },
+      {
+        "key": "steaming-why",
+        "label": "How long the steam runs",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "global-tea-hut-2020-07-p29"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "shai-hong",
+    "slug": "shai-hong",
+    "kind": "tea_type",
+    "label": "Shai Hong (sun-dried red)",
+    "visibility": "public",
+    "nativeName": "晒红",
+    "parentId": "red",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Shai Hong is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Shai Hong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping Shai Hong",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "shan-lin-xi-nantou",
+    "slug": "shan-lin-xi-nantou",
+    "kind": "tea_area",
+    "label": "Shan Lin Xi",
+    "visibility": "public",
+    "nativeName": "杉林溪",
+    "parentId": "nantou",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "gth-mountain-pass-2019",
+      "gth-tw-history-2016",
+      "plants-altitude-2025",
+      "wang-altitude-2024",
+      "wiki-slx-zh",
+      "wiki-taiwan-tea-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The fir forest stream",
+        "sourceIds": [
+          "wiki-slx-zh"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Afternoon fog",
+        "sourceIds": [
+          "wiki-slx-zh",
+          "wiki-taiwan-tea-en"
+        ]
+      },
+      {
+        "key": "tea",
+        "label": "Qingxin at height",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p29",
+          "gth-mountain-pass-2019",
+          "gth-tw-history-2016"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Loggers first",
+        "sourceIds": [
+          "gth-mountain-pass-2019",
+          "wiki-slx-zh"
+        ]
+      },
+      {
+        "key": "altitude-why",
+        "label": "What height does to the leaf",
+        "sourceIds": [
+          "plants-altitude-2025",
+          "wang-altitude-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "shan-qie-ye",
     "slug": "shan-qie-ye",
     "kind": "cultivar",
@@ -825,155 +968,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "why-valued",
         "label": "Why one bush stands apart",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "small-yellow-mark",
-    "slug": "small-yellow-mark",
-    "kind": "leaf_grade",
-    "label": "Small Yellow Mark",
-    "visibility": "public",
-    "nativeName": "小黄印",
-    "classOf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2014-09-p49",
-      "global-tea-hut-2018-12-p53"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the name means",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2018-12-p53"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Between two eras",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2014-09-p49"
-        ]
-      },
-      {
-        "key": "small-and-large",
-        "label": "Small, large and the recipe numbers",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29"
-        ]
-      },
-      {
-        "key": "dating-why",
-        "label": "Why a wrapper cannot date a cake",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2014-09-p29"
-        ]
-      },
-      {
-        "key": "raw-or-ripe",
-        "label": "Raw by name",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "sofu",
-    "slug": "sofu",
-    "kind": "cultivar",
-    "label": "Sofu",
-    "visibility": "public",
-    "nativeName": "そうふう",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "japan-volatiles-2026",
-      "seimei-genome-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Sofu is",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage-why",
-        "label": "An Assam grandparent",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "japan-volatiles-2026",
-          "seimei-genome-2024"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "A grape note in a green tea",
-        "sourceIds": [
-          "japan-volatiles-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "song-zhong",
-    "slug": "song-zhong",
-    "kind": "cultivar",
-    "label": "Song Zhong",
-    "visibility": "public",
-    "nativeName": "宋种",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2018-07-p4",
-      "global-tea-hut-2022-06-p2",
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025",
-      "wang-tree-age-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The Song variety",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p2"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "Brought down, or born here",
-        "sourceIds": [
-          "global-tea-hut-2018-07-p4",
-          "global-tea-hut-2022-06-p23",
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "huang-zhi-xiang",
-        "label": "Huang Zhi Xiang, the gardenia scent",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23",
-          "liu-isotope-2025"
-        ]
-      },
-      {
-        "key": "old-trees-why",
-        "label": "What great age does to the scent",
-        "sourceIds": [
-          "wang-tree-age-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
         "sourceIds": []
       }
     ]

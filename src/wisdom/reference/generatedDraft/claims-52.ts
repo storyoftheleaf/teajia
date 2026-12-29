@@ -5,6 +5,314 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "shou-mei:ageing-why",
+    "pageId": "shou-mei",
+    "sectionKey": "ageing-why",
+    "label": "What the years change",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "shoumei",
+        "gongmei",
+        "mei",
+        "eyebrow"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two storage studies of Shou Mei; links to microbes are associations and the last sentence is interpretation",
+    "text": "Two studies from 2026 followed Shou Mei as it aged. The first took teas from five harvests between 2001 and 2017 and sampled them every year from 2018 to 2022. Grassy and floral notes fell, woody and stale ones rose, and the authors traced the aged smell to three compounds: two woody ones, dihydroactinidiolide and cedrol, and a musty one, trimethoxybenzene. They point to the breakdown of carotenoids and to microbes as likely causes. The second found that sweet aromas dipped and then came back over long ageing, while woody and herbal notes climbed steadily, as one group of fungi gave way to another. So the middle years may be the least sweet smelling, and a trace of mustiness belongs to the same chemistry as the wood.",
+    "sourceIds": [
+      "shoumei-microbes-2026",
+      "shoumei-storage-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two storage studies of Shou Mei; links to microbes are associations and the last sentence is interpretation",
+        "text": "Two studies from 2026 followed Shou Mei as it aged. The first took teas from five harvests between 2001 and 2017 and sampled them every year from 2018 to 2022. Grassy and floral notes fell, woody and stale ones rose, and the authors traced the aged smell to three compounds: two woody ones, dihydroactinidiolide and cedrol, and a musty one, trimethoxybenzene. They point to the breakdown of carotenoids and to microbes as likely causes. The second found that sweet aromas dipped and then came back over long ageing, while woody and herbal notes climbed steadily, as one group of fungi gave way to another. So the middle years may be the least sweet smelling, and a trace of mustiness belongs to the same chemistry as the wood.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both abstracts opened and read in full; years, compounds and the dip and return checked",
+        "evidenceIds": [
+          "EVIDENCE-2BF732A0E2160F1EED70F7E0",
+          "EVIDENCE-2FA556ECC68F3AE419B6F37C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou-mei:definition",
+    "pageId": "shou-mei",
+    "sectionKey": "definition",
+    "label": "The leafy white",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "shoumei",
+        "gongmei",
+        "mei",
+        "eyebrow"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [
+      {
+        "original": "寿眉",
+        "pinyin": "shou mei",
+        "gloss": "long life eyebrow"
+      }
+    ],
+    "rev": 1,
+    "scope": "Leaf standard, look and use in cakes",
+    "text": "Shou Mei, long life eyebrow, is the white tea of larger, more mature leaf, with open leaves and stems and few buds or none. It is plucked later than White Peony and tends to be darker, a loose mix of green, olive and brown with some red and black in the coarser grades. The making is the same slow wither and gentle drying as other white teas, so the difference lies in what was picked. Shou Mei is also the leaf behind most pressed white tea cakes.",
+    "sourceIds": [
+      "wikipedia-en-shoumei-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Leaf standard, look and use in cakes",
+        "text": "Shou Mei, long life eyebrow, is the white tea of larger, more mature leaf, with open leaves and stems and few buds or none. It is plucked later than White Peony and tends to be darker, a loose mix of green, olive and brown with some red and black in the coarser grades. The making is the same slow wither and gentle drying as other white teas, so the difference lies in what was picked. Shou Mei is also the leaf behind most pressed white tea cakes.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Opened entry for later picking and color; leaf standard and cakes agree with both live white pages",
+        "evidenceIds": [
+          "EVIDENCE-D6628D96B956FA420DEF76F4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou-mei:gong-mei",
+    "pageId": "shou-mei",
+    "sectionKey": "gong-mei",
+    "label": "Gong Mei, the sibling",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "shoumei",
+        "gongmei",
+        "mei",
+        "eyebrow"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [
+      {
+        "original": "贡眉",
+        "pinyin": "gong mei",
+        "gloss": "tribute eyebrow"
+      },
+      {
+        "original": "菜茶",
+        "pinyin": "cai cha",
+        "gloss": "seed grown local bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "Difference between the two names in the trade and in the national standard",
+    "text": "Gong Mei, tribute eyebrow, is used in two ways. In everyday trade it is a picking grade, a little finer than Shou Mei. China's national white tea standard divides them by the bush instead: Gong Mei is made from the young shoots of the local mixed bushes grown from seed, which growers call cai cha, while Shou Mei may come from the large white bushes, Shui Xian or the seed bushes, and may use leaf as well as shoots. The looser use is common even in the laboratory. A 2025 study of Gong Mei from Hangzhou made it from seven named varieties, Fuding Da Bai and Longjing 43 among them.",
+    "sourceIds": [
+      "hangzhou-gongmei-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Difference between the two names in the trade and in the national standard",
+        "text": "Gong Mei, tribute eyebrow, is used in two ways. In everyday trade it is a picking grade, a little finer than Shou Mei. China's national white tea standard divides them by the bush instead: Gong Mei is made from the young shoots of the local mixed bushes grown from seed, which growers call cai cha, while Shou Mei may come from the large white bushes, Shui Xian or the seed bushes, and may use leaf as well as shoots. The looser use is common even in the laboratory. A 2025 study of Gong Mei from Hangzhou made it from seven named varieties, Fuding Da Bai and Longjing 43 among them.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Definition seen in search results of published group standards quoting GB/T 22291-2017 clauses 3.3 and 3.4, standard itself not opened; Hangzhou study opened",
+        "evidenceIds": [
+          "EVIDENCE-103745C2C20DDBD0A963ED44"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou-mei:leaf-why",
+    "pageId": "shou-mei",
+    "sectionKey": "leaf-why",
+    "label": "Why mature leaf is not weak leaf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "shoumei",
+        "gongmei",
+        "mei",
+        "eyebrow"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Infusion yield in one study and grade chemistry in another",
+    "text": "It is easy to assume that coarse leaf makes a thin cup. A 2018 study measured what three Fuding white teas released into the water, looking at catechins, caffeine, theanine, amino acids and total extract, and Shou Mei and White Peony both yielded more of the main compounds than Silver Needle. What changes with maturity is the mix. In a 2026 study of Fujian white teas, a bud picked with three or four leaves had fewer amino acids and catechins than younger picks, and more flavonol glycosides and gallic acid. Tasters found more grip, less sweetness, and a scent that leaned herbal where the buds leaned floral. That herbal, sturdy side is what drinkers of Shou Mei tend to come for.",
+    "sourceIds": [
+      "fuding-white-infusions-2018",
+      "fujian-white-cultivars-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Infusion yield in one study and grade chemistry in another",
+        "text": "It is easy to assume that coarse leaf makes a thin cup. A 2018 study measured what three Fuding white teas released into the water, looking at catechins, caffeine, theanine, amino acids and total extract, and Shou Mei and White Peony both yielded more of the main compounds than Silver Needle. What changes with maturity is the mix. In a 2026 study of Fujian white teas, a bud picked with three or four leaves had fewer amino acids and catechins than younger picks, and more flavonol glycosides and gallic acid. Tasters found more grip, less sweetness, and a scent that leaned herbal where the buds leaned floral. That herbal, sturdy side is what drinkers of Shou Mei tend to come for.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2018 abstract and 2026 full text opened; both say this",
+        "evidenceIds": [
+          "EVIDENCE-2C199EC9D1F512DC94DCA475",
+          "EVIDENCE-F15396A5A216BF6BC8380E74"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou-mei:notice",
+    "pageId": "shou-mei",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "shoumei",
+        "gongmei",
+        "mei",
+        "eyebrow"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the kind",
+    "text": "In Shou Mei people often notice big leaves and twigs, a deeper colored liquor than the buddier whites, and a strong, round cup with dried fruit and herbs. Older tea leans toward jujube, honey and wood.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of the kind",
+        "text": "In Shou Mei people often notice big leaves and twigs, a deeper colored liquor than the buddier whites, and a strong, round cup with dried fruit and herbs. Older tea leans toward jujube, honey and wood.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common trade knowledge; same notes as the live white and Fujian white pages",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:age-aged",
+    "pageId": "shou",
+    "sectionKey": "age-aged",
+    "label": "Ten years and more",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [
+      {
+        "original": "陈香",
+        "pinyin": "chén xiāng",
+        "gloss": "aged aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ripe pu'er at ten years and more",
+    "text": "After ten years or more, a well-kept ripe pu’er grows smooth and deep, with woody, date-like or medicinal notes the trade calls aged aroma. The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as age: dry, clean storage keeps it bright, and damp storage leaves it musty.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ripe pu'er at ten years and more",
+        "text": "After ten years or more, a well-kept ripe pu’er grows smooth and deep, with woody, date-like or medicinal notes the trade calls aged aroma. The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as age: dry, clean storage keeps it bright, and damp storage leaves it musty.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:age-settling",
+    "pageId": "shou",
+    "sectionKey": "age-settling",
+    "label": "Five to ten years",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Ripe pu'er at about five to ten years",
+    "text": "Between about five and ten years the pile note has usually aired away. With it gone, the cup turns cleaner and rounder, and its sweetness comes forward.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ripe pu'er at about five to ten years",
+        "text": "Between about five and ten years the pile note has usually aired away. With it gone, the cup turns cleaner and rounder, and its sweetness comes forward.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "shou:age-young",
     "pageId": "shou",
     "sectionKey": "age-young",
@@ -635,328 +943,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-A110325CDCD0491930A01C32",
           "EVIDENCE-5B9A13247BA8076BCB6D513C",
           "EVIDENCE-6C1977932A79E08998460A39"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-jin-gui:leaf-why",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "leaf-why",
-    "label": "A lively leaf on paper",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "可可碱",
-        "pinyin": "kěkě jiǎn",
-        "gloss": "theobromine"
-      },
-      {
-        "original": "茶氨酸",
-        "pinyin": "chá ānsuān",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh leaf of the cultivar as measured in one study",
-    "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fresh leaf of the cultivar as measured in one study",
-        "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened and table read; several times corrected to more than twice",
-        "evidenceIds": [
-          "EVIDENCE-6330B8057AE56134BDAB96C4",
-          "EVIDENCE-69E8556664146CAAF696FA24",
-          "EVIDENCE-7460B5E3B5F0015950499039"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-jin-gui:notice",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the style, never one lot",
-    "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of the style, never one lot",
-        "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; matches word for sense",
-        "evidenceIds": [
-          "EVIDENCE-487BC212D47BF71224B4778F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-jin-gui:parentage-why",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "parentage-why",
-    "label": "What the DNA says about its family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
-    "text": "Shui Jin Gui has no recorded parents. It was selected from Wuyi Cai Cha, the seed-grown tea of these mountains, where each plant is a new mix. A 2022 comparison of chloroplast DNA, which passes down the mother's side only, placed it beside Shui Xian. The two stood somewhat apart from the other oolongs compared, among the lines that branched off early. That points to an old shared mother line. It does not show that either bush came from the other, and it says nothing about the pollen side.",
-    "sourceIds": [
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
-        "text": "Shui Jin Gui has no recorded parents. It was selected from Wuyi Cai Cha, the seed-grown tea of these mountains, where each plant is a new mix. A 2022 comparison of chloroplast DNA, which passes down the mother's side only, placed it beside Shui Xian. The two stood somewhat apart from the other oolongs compared, among the lines that branched off early. That points to an old shared mother line. It does not show that either bush came from the other, and it says nothing about the pollen side.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened; quotes matched",
-        "evidenceIds": [
-          "EVIDENCE-05EF2A623CF38A3EA2CFADCE",
-          "EVIDENCE-15AB7F748FCC7D80D0482B45",
-          "EVIDENCE-87DDD2648B24A77951B84F31"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-jin-gui:plant",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "plant",
-    "label": "The bush and where it grows",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "社葛寨",
-        "pinyin": "Shègé Zhài",
-        "gloss": "Shegezhai peak"
-      },
-      {
-        "original": "牛栏坑",
-        "pinyin": "Niúlán Kēng",
-        "gloss": "cattle pen ravine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin site and habit of the cultivar",
-    "text": "The first site named is below Shegezhai Peak in Niulan Keng, one of the ravines of the rock core, and most of the bushes are still in the inner mountains. Shui Jin Gui is a medium-sized bush with dense branches and dark, oval leaves that have a raised surface, slightly wavy edges, tiny sharp teeth and a way of folding inward. The buds are green and purple. It gives a middling crop.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin site and habit of the cultivar",
-        "text": "The first site named is below Shegezhai Peak in Niulan Keng, one of the ravines of the rock core, and most of the bushes are still in the inner mountains. Shui Jin Gui is a medium-sized bush with dense branches and dark, oval leaves that have a raised surface, slightly wavy edges, tiny sharp teeth and a way of folding inward. The buds are green and purple. It gives a middling crop.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; peak name corrected to Shegezhai, which the Chinese encyclopedia also gives",
-        "evidenceIds": [
-          "EVIDENCE-2FDCE4BA9F7B6914783FD9E9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:definition",
-    "pageId": "shui-xian",
-    "sectionKey": "definition",
-    "label": "A big-leafed bush from northern Fujian",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      },
-      {
-        "original": "建阳",
-        "pinyin": "Jiànyáng",
-        "gloss": "Jianyang, a district of northern Fujian"
-      },
-      {
-        "original": "建瓯",
-        "pinyin": "Jiàn'ōu",
-        "gloss": "Jian'ou, a city of northern Fujian"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home and use of the cultivar",
-    "text": "Shui Xian is a tea cultivar from northern Fujian, from the country around Jianyang and Jian'ou, just south of Wuyi. Its name is written with the characters for water immortal, which are also the Chinese word for the narcissus, but it has nothing to do with that flower. In Wuyi it became, with Rou Gui, one of the two bushes that stand for rock tea.",
-    "sourceIds": [
-      "wiki-shuixian-zh",
-      "zhang-wuyi-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, home and use of the cultivar",
-        "text": "Shui Xian is a tea cultivar from northern Fujian, from the country around Jianyang and Jian'ou, just south of Wuyi. Its name is written with the characters for water immortal, which are also the Chinese word for the narcissus, but it has nothing to do with that flower. In Wuyi it became, with Rou Gui, one of the two bushes that stand for rock tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia and 2024 study opened; home agrees with the live rock tea page",
-        "evidenceIds": [
-          "EVIDENCE-82097825E3DD31C77BBC2C69",
-          "EVIDENCE-BDA529E416EA3FE58411D97A",
-          "EVIDENCE-EBB18A437C2447A68AE9BBCB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:history",
-    "pageId": "shui-xian",
-    "sectionKey": "history",
-    "label": "The tree by the temple",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "建阳",
-        "pinyin": "Jiànyáng",
-        "gloss": "Jianyang, a district of northern Fujian"
-      },
-      {
-        "original": "祝仙洞",
-        "pinyin": "zhù xiān dòng",
-        "gloss": "Zhu Xian cave"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin stories of the first bush",
-    "text": "How the bush was found is told as legend. In one telling a Fujian man came on a large tea tree beside a temple, in the reign of the emperor Kangxi, its branches squeezed into twisted shapes by the temple wall, and he dug it out and planted it at home. In another a farmer found it at the mouth of a cave near Dahu village in Jianyang, and the cave's name slid in local speech into Shui Xian. The dates differ, but the second story and the first both belong to Fujian under the Qing.",
-    "sourceIds": [
-      "wiki-shuixian-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin stories of the first bush",
-        "text": "How the bush was found is told as legend. In one telling a Fujian man came on a large tea tree beside a temple, in the reign of the emperor Kangxi, its branches squeezed into twisted shapes by the temple wall, and he dug it out and planted it at home. In another a farmer found it at the mouth of a cave near Dahu village in Jianyang, and the cave's name slid in local speech into Shui Xian. The dates differ, but the second story and the first both belong to Fujian under the Qing.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Temple telling opened; cave telling in three or more Chinese accounts; conflicting dates left out",
-        "evidenceIds": [
-          "EVIDENCE-D61C156DF3CB94D3799AC383"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shui-xian:lookalikes",
-    "pageId": "shui-xian",
-    "sectionKey": "lookalikes",
-    "label": "Phoenix Shui Xian is another plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-xian"
-    },
-    "terms": [
-      {
-        "original": "凤凰水仙",
-        "pinyin": "Fènghuáng shuǐ xiān",
-        "gloss": "Phoenix Shui Xian"
-      },
-      {
-        "original": "漳平水仙",
-        "pinyin": "Zhāngpíng shuǐ xiān",
-        "gloss": "Zhangping Shui Xian, pressed squares"
-      }
-    ],
-    "rev": 1,
-    "scope": "Confusable names",
-    "text": "Phoenix Shui Xian, on Phoenix Mountain in Guangdong, shares the name but is a separate local population. It is the stock from which farmers picked out the Dancong strains over generations, so it is not the Fujian bush moved south. Zhangping Shui Xian is different again: there the name points to the pressed square cake.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Confusable names",
-        "text": "Phoenix Shui Xian, on Phoenix Mountain in Guangdong, shares the name but is a separate local population. It is the stock from which farmers picked out the Dancong strains over generations, so it is not the Fujian bush moved south. Zhangping Shui Xian is different again: there the name points to the pressed square cake.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened for the Dancong stock; separate population agreed by 4 of 6",
-        "evidenceIds": [
-          "EVIDENCE-81D283FAA37A650962D2A850"
         ]
       }
     ],

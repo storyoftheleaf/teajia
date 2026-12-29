@@ -3,6 +3,109 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "kunlu-mountain:tribute-history",
+    "pageId": "kunlu-mountain",
+    "sectionKey": "tribute-history",
+    "label": "Tribute tea",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "kunlu mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "kunlu-mountain",
+    "text": "In the Qing period, tea from Kunlu was made as tribute tea and carried to Beijing by horse caravan, about two months along the Tea Horse Road. Making Pu’er tribute tea in Ning’er is now listed as national intangible cultural heritage. Many sellers call the mountain an imperial tea garden, but the date and the details of that role are not settled.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kunlu-mountain:where",
+    "pageId": "kunlu-mountain",
+    "sectionKey": "where",
+    "label": "Where Kunlu Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "kunlu mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "困鹿山",
+        "pinyin": "kùnlù shān",
+        "gloss": "Kunlu Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "kunlu-mountain",
+    "text": "Kunlu Mountain is a spur of the Wuliang Mountains in Ning’er Hani and Yi Autonomous County, Pu’er City, Yunnan. The name is also written with other characters in older writing. Its old tea trees cover a little over 10,000 mu, about 667 hectares, and places give its height as about 1,410 to 2,271 metres.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kunming-tea-factory:maker-history",
+    "pageId": "kunming-tea-factory",
+    "sectionKey": "maker-history",
+    "label": "A city factory that is gone",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "kunming"
+      ]
+    },
+    "terms": [
+      {
+        "original": "复兴茶厂",
+        "pinyin": "fuxing chachang",
+        "gloss": "revival tea factory"
+      }
+    ],
+    "rev": 1,
+    "scope": "the factory from founding to closure",
+    "text": "Kunming Tea Factory began in 1938 as the Fuxing Tea Factory and was named the Kunming factory in 1960, under the Yunnan branch of the state tea company. It made brick tea for northern Yunnan and some Tibetan areas, and later ripe bricks for export. It stopped production in 1992 and closed for good in 1994, once its stock was cleared.",
+    "sourceIds": [
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kunming-tea-factory:piling-why",
+    "pageId": "kunming-tea-factory",
+    "sectionKey": "piling-why",
+    "label": "Why copying Guangzhou was not enough",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "kunming"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "climate and method",
+    "text": "A ripe pile is a living fermentation. Water wakes the microbes, their work makes heat, and the maker has to manage both. Guangzhou is low, warm and humid, while Kunming sits on a high plateau in cooler, drier air, so a pile there loses warmth and water faster. The Yunnan factories had learned the technique, but they had to adjust it to their own temperature and moisture by experiment. The Chinese encyclopedia describes Xiaguan working out a first stage of ripening and Kunming finishing the method with added moisture and warmth. The lesson was shared, and the working recipe had to be found again in each place.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p23",
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "kunming-tea-factory:reading-the-name",
     "pageId": "kunming-tea-factory",
     "sectionKey": "reading-the-name",
@@ -836,115 +939,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Li Shan as a tea area in central Taiwan and the altitude its gardens are quoted at",
     "text": "Li Shan, which means Pear Mountain, is a high mountain area in the middle of Taiwan, on the Central Cross-Island Highway. It is a tea area and also a town, with orchards of pears, peaches and apples around it. The tea gardens are among the highest in Taiwan, at roughly 1,800 to 2,500 metres, though places quote the range differently and some start as low as about 1,450. On a tea record the name covers the whole area, and a garden or sub-area inside it, such as Hua Gang, is the finer place.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "li-shan:why-people-value-it",
-    "pageId": "li-shan",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Li Shan tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
-      },
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The high mountain oolong style and conditions of Li Shan, as sellers and growers describe it",
-    "text": "Li Shan is valued for cold. At this height the nights are cool, mist and cloud sit on the slopes, there is little direct sun, and frost or snow can reach the gardens in winter. Leaves grow slowly, come out thick and soft, and are said to carry more sweetness and less bitterness. The usual tea is a lightly oxidised, ball-rolled high mountain oolong, most often from the Qing Xin cultivar. Sellers describe it as sweet, thick in the mouth and clean, with a fresh green finish. The cold also limits how often it can be picked: spring and autumn crops are usual, and the coldest gardens may give only two or three harvests a year or skip winter. That, with the cost of working steep ground at this height, is why it is priced high.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lincang:common-character",
-    "pageId": "lincang",
-    "sectionKey": "common-character",
-    "label": "A broad regional tendency",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "attribution": {
-      "sourceId": "teadb-lincang",
-      "sourceRole": "specialist_editorial",
-      "sample": "Regional convention reported in specialist writing about Lincang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lincang",
-    "text": "Young single-origin Lincang sheng is often described as green, firm, and bitter. This reputation is useful as a starting point only: Lincang is a large prefecture, and material from its counties, mountains, and villages should not be collapsed into one tasting profile.",
-    "sourceIds": [
-      "teadb-lincang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lincang:common-character-why",
-    "pageId": "lincang",
-    "sectionKey": "common-character-why",
-    "label": "Does origin leave a mark?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Does origin leave a mark?",
-    "text": "Lincang is a large place, and its origin does leave a mark. A 2024 study in Foods looked at 53 pu'er leaf samples from three Yunnan areas, Jinggu, Ning'er and Bangdong in Lincang, at three tree ages. Stable carbon and nitrogen isotopes and 25 elements differed with origin, and the area could be told apart every time using just six of them. Tree age mattered less. It measured chemistry, not taste, so it shows that origin is real, not what the tea tastes like.",
-    "sourceIds": [
-      "puerh-origin-isotopes-foods-2024",
-      "puerh-origin-isotopes-sites-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lincang:history",
-    "pageId": "lincang",
-    "sectionKey": "history",
-    "label": "History beyond single origins",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Lincang",
-    "text": "Lincang has a smaller public archive of famous aged single-origin teas than Yiwu or Menghai. Older blended productions, especially those associated with Xiaguan, nevertheless provide a historical thread, even when the exact origin of their base material cannot be reconstructed.",
-    "sourceIds": [
-      "teadb-lincang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lincang:scope",
-    "pageId": "lincang",
-    "sectionKey": "scope",
-    "label": "Northern Pu’er country",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Lincang",
-    "text": "Lincang lies north of Pu’er Prefecture and against Myanmar to the west. Its tea geography includes Mengku, Yongde, Fengqing, Bangdong, Bingdao, and Xigui, with repeated place names such as Daxueshan making precise labels especially important.",
-    "sourceIds": [
-      "teadb-lincang"
-    ],
     "reviewState": "approved"
   }
 ];

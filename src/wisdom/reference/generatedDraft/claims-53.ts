@@ -5,6 +5,328 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "shui-jin-gui:leaf-why",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "leaf-why",
+    "label": "A lively leaf on paper",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "可可碱",
+        "pinyin": "kěkě jiǎn",
+        "gloss": "theobromine"
+      },
+      {
+        "original": "茶氨酸",
+        "pinyin": "chá ānsuān",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh leaf of the cultivar as measured in one study",
+    "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh leaf of the cultivar as measured in one study",
+        "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened and table read; several times corrected to more than twice",
+        "evidenceIds": [
+          "EVIDENCE-6330B8057AE56134BDAB96C4",
+          "EVIDENCE-69E8556664146CAAF696FA24",
+          "EVIDENCE-7460B5E3B5F0015950499039"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-jin-gui:notice",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of the style, never one lot",
+        "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; matches word for sense",
+        "evidenceIds": [
+          "EVIDENCE-487BC212D47BF71224B4778F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-jin-gui:parentage-why",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "parentage-why",
+    "label": "What the DNA says about its family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "武夷菜茶",
+        "pinyin": "Wǔyí càichá",
+        "gloss": "Wuyi Cai Cha, vegetable tea"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
+    "text": "Shui Jin Gui has no recorded parents. It was selected from Wuyi Cai Cha, the seed-grown tea of these mountains, where each plant is a new mix. A 2022 comparison of chloroplast DNA, which passes down the mother's side only, placed it beside Shui Xian. The two stood somewhat apart from the other oolongs compared, among the lines that branched off early. That points to an old shared mother line. It does not show that either bush came from the other, and it says nothing about the pollen side.",
+    "sourceIds": [
+      "jiang-2024-fujian-snp",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
+        "text": "Shui Jin Gui has no recorded parents. It was selected from Wuyi Cai Cha, the seed-grown tea of these mountains, where each plant is a new mix. A 2022 comparison of chloroplast DNA, which passes down the mother's side only, placed it beside Shui Xian. The two stood somewhat apart from the other oolongs compared, among the lines that branched off early. That points to an old shared mother line. It does not show that either bush came from the other, and it says nothing about the pollen side.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened; quotes matched",
+        "evidenceIds": [
+          "EVIDENCE-05EF2A623CF38A3EA2CFADCE",
+          "EVIDENCE-15AB7F748FCC7D80D0482B45",
+          "EVIDENCE-87DDD2648B24A77951B84F31"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-jin-gui:plant",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "plant",
+    "label": "The bush and where it grows",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "社葛寨",
+        "pinyin": "Shègé Zhài",
+        "gloss": "Shegezhai peak"
+      },
+      {
+        "original": "牛栏坑",
+        "pinyin": "Niúlán Kēng",
+        "gloss": "cattle pen ravine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin site and habit of the cultivar",
+    "text": "The first site named is below Shegezhai Peak in Niulan Keng, one of the ravines of the rock core, and most of the bushes are still in the inner mountains. Shui Jin Gui is a medium-sized bush with dense branches and dark, oval leaves that have a raised surface, slightly wavy edges, tiny sharp teeth and a way of folding inward. The buds are green and purple. It gives a middling crop.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin site and habit of the cultivar",
+        "text": "The first site named is below Shegezhai Peak in Niulan Keng, one of the ravines of the rock core, and most of the bushes are still in the inner mountains. Shui Jin Gui is a medium-sized bush with dense branches and dark, oval leaves that have a raised surface, slightly wavy edges, tiny sharp teeth and a way of folding inward. The buds are green and purple. It gives a middling crop.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; peak name corrected to Shegezhai, which the Chinese encyclopedia also gives",
+        "evidenceIds": [
+          "EVIDENCE-2FDCE4BA9F7B6914783FD9E9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-xian:definition",
+    "pageId": "shui-xian",
+    "sectionKey": "definition",
+    "label": "A big-leafed bush from northern Fujian",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      },
+      {
+        "original": "建阳",
+        "pinyin": "Jiànyáng",
+        "gloss": "Jianyang, a district of northern Fujian"
+      },
+      {
+        "original": "建瓯",
+        "pinyin": "Jiàn'ōu",
+        "gloss": "Jian'ou, a city of northern Fujian"
+      },
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, home and use of the cultivar",
+    "text": "Shui Xian is a tea cultivar from northern Fujian, from the country around Jianyang and Jian'ou, just south of Wuyi. Its name is written with the characters for water immortal, which are also the Chinese word for the narcissus, but it has nothing to do with that flower. In Wuyi it became, with Rou Gui, one of the two bushes that stand for rock tea.",
+    "sourceIds": [
+      "wiki-shuixian-zh",
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, home and use of the cultivar",
+        "text": "Shui Xian is a tea cultivar from northern Fujian, from the country around Jianyang and Jian'ou, just south of Wuyi. Its name is written with the characters for water immortal, which are also the Chinese word for the narcissus, but it has nothing to do with that flower. In Wuyi it became, with Rou Gui, one of the two bushes that stand for rock tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia and 2024 study opened; home agrees with the live rock tea page",
+        "evidenceIds": [
+          "EVIDENCE-82097825E3DD31C77BBC2C69",
+          "EVIDENCE-BDA529E416EA3FE58411D97A",
+          "EVIDENCE-EBB18A437C2447A68AE9BBCB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-xian:history",
+    "pageId": "shui-xian",
+    "sectionKey": "history",
+    "label": "The tree by the temple",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "建阳",
+        "pinyin": "Jiànyáng",
+        "gloss": "Jianyang, a district of northern Fujian"
+      },
+      {
+        "original": "祝仙洞",
+        "pinyin": "zhù xiān dòng",
+        "gloss": "Zhu Xian cave"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin stories of the first bush",
+    "text": "How the bush was found is told as legend. In one telling a Fujian man came on a large tea tree beside a temple, in the reign of the emperor Kangxi, its branches squeezed into twisted shapes by the temple wall, and he dug it out and planted it at home. In another a farmer found it at the mouth of a cave near Dahu village in Jianyang, and the cave's name slid in local speech into Shui Xian. The dates differ, but the second story and the first both belong to Fujian under the Qing.",
+    "sourceIds": [
+      "wiki-shuixian-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin stories of the first bush",
+        "text": "How the bush was found is told as legend. In one telling a Fujian man came on a large tea tree beside a temple, in the reign of the emperor Kangxi, its branches squeezed into twisted shapes by the temple wall, and he dug it out and planted it at home. In another a farmer found it at the mouth of a cave near Dahu village in Jianyang, and the cave's name slid in local speech into Shui Xian. The dates differ, but the second story and the first both belong to Fujian under the Qing.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Temple telling opened; cave telling in three or more Chinese accounts; conflicting dates left out",
+        "evidenceIds": [
+          "EVIDENCE-D61C156DF3CB94D3799AC383"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-xian:lookalikes",
+    "pageId": "shui-xian",
+    "sectionKey": "lookalikes",
+    "label": "Phoenix Shui Xian is another plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "凤凰水仙",
+        "pinyin": "Fènghuáng shuǐ xiān",
+        "gloss": "Phoenix Shui Xian"
+      },
+      {
+        "original": "漳平水仙",
+        "pinyin": "Zhāngpíng shuǐ xiān",
+        "gloss": "Zhangping Shui Xian, pressed squares"
+      }
+    ],
+    "rev": 1,
+    "scope": "Confusable names",
+    "text": "Phoenix Shui Xian, on Phoenix Mountain in Guangdong, shares the name but is a separate local population. It is the stock from which farmers picked out the Dancong strains over generations, so it is not the Fujian bush moved south. Zhangping Shui Xian is different again: there the name points to the pressed square cake.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Confusable names",
+        "text": "Phoenix Shui Xian, on Phoenix Mountain in Guangdong, shares the name but is a separate local population. It is the stock from which farmers picked out the Dancong strains over generations, so it is not the Fujian bush moved south. Zhangping Shui Xian is different again: there the name points to the pressed square cake.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened for the Dancong stock; separate population agreed by 4 of 6",
+        "evidenceIds": [
+          "EVIDENCE-81D283FAA37A650962D2A850"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "shui-xian:made-into",
     "pageId": "shui-xian",
     "sectionKey": "made-into",
@@ -645,296 +967,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Sichuan border tea is a dark tea made around Ya'an in western Sichuan and pressed into dense bricks for the Tibetan highlands. The trade has called it southern-route border tea, border-sale tea and, today, Ya'an Tibetan tea. It is made from mature leaf and red moss, the reddish stem and shoot pieces that come with the leaf, not from young buds. Coarse leaf was the choice for a tea that had to survive months on the road and then be boiled for hours. Two brick styles are sold today, Kangzhuan and Jinjian.",
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sichuan-dark:kangzhuan-jinjian",
-    "pageId": "sichuan-dark",
-    "sectionKey": "kangzhuan-jinjian",
-    "label": "Kangzhuan and Jinjian",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "康砖",
-        "pinyin": "kāng zhuān",
-        "gloss": "Kang brick"
-      },
-      {
-        "original": "金尖",
-        "pinyin": "jīn jiān",
-        "gloss": "Jinjian"
-      },
-      {
-        "original": "康尖",
-        "pinyin": "kāng jiān",
-        "gloss": "Kangjian"
-      },
-      {
-        "original": "红苔",
-        "pinyin": "hóng tái",
-        "gloss": "red moss"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "Kangzhuan and Jinjian are the two bricks sold today, and some Chinese pages list a third, Kangjian. Both use mature leaf and red moss, and the usual way to tell them apart is the blend. Kangzhuan carries more leaf, and Jinjian carries more red moss and stem. The two names are for the blend, so they say nothing by themselves about where a brick was made or how old it is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "Kangzhuan and Jinjian are the two bricks sold today, and some Chinese pages list a third, Kangjian. Both use mature leaf and red moss, and the usual way to tell them apart is the blend. Kangzhuan carries more leaf, and Jinjian carries more red moss and stem. The two names are for the blend, so they say nothing by themselves about where a brick was made or how old it is.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sichuan-dark:making",
-    "pageId": "sichuan-dark",
-    "sectionKey": "making",
-    "label": "How Sichuan border tea is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "渥堆",
-        "pinyin": "wò duī",
-        "gloss": "wet piling"
-      },
-      {
-        "original": "拼配",
-        "pinyin": "pīn pèi",
-        "gloss": "blending"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "The making has two stages. First comes rough tea. The mature leaf is heated to stop its own enzymes, then steamed, rolled and piled in repeated rounds, so that warmth, moisture and microbes darken and mellow it. Accounts count the steps differently, from about 18 to more than 30. Then comes the brick. The rough tea is sorted and blended for the style, steamed, pressed and dried, and rested in a pile so that it keeps changing around the pressing. Accounts differ on whether the rest comes before or after the press. The steam softens the coarse leaf so that it holds together as a brick, and the blend is how the maker sets how much leaf and how much red moss go in.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "The making has two stages. First comes rough tea. The mature leaf is heated to stop its own enzymes, then steamed, rolled and piled in repeated rounds, so that warmth, moisture and microbes darken and mellow it. Accounts count the steps differently, from about 18 to more than 30. Then comes the brick. The rough tea is sorted and blended for the style, steamed, pressed and dried, and rested in a pile so that it keeps changing around the pressing. Accounts differ on whether the rest comes before or after the press. The steam softens the coarse leaf so that it holds together as a brick, and the blend is how the maker sets how much leaf and how much red moss go in.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sichuan-dark:notice-aged",
-    "pageId": "sichuan-dark",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in Sichuan border tea kept for years",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "A redder, browner liquor, a rounder body and a medicinal edge, often with wood and a dark sweetness.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "A redder, browner liquor, a rounder body and a medicinal edge, often with wood and a dark sweetness.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sichuan-dark:packing",
-    "pageId": "sichuan-dark",
-    "sectionKey": "packing",
-    "label": "Strip packs and yak hide",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "条包",
-        "pinyin": "tiáo bāo",
-        "gloss": "strip pack"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "The bricks did not travel loose. They were bound into long packs of woven bamboo strips, called strip packs, and several were tied together for the road. At Kangding, tea going far into Tibet was sewn into yak hide. The hide was soaked, sewn around the load and hardened as it dried, which kept the tea dry and tight on a long journey.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "The bricks did not travel loose. They were bound into long packs of woven bamboo strips, called strip packs, and several were tied together for the road. At Kangding, tea going far into Tibet was sewn into yak hide. The hide was soaked, sewn around the load and hardened as it dried, which kept the tea dry and tight on a long journey.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sichuan-dark:tea-horse-road",
-    "pageId": "sichuan-dark",
-    "sectionKey": "tea-horse-road",
-    "label": "The Tea Horse Road",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶马互市",
-        "pinyin": "chá mǎ hù shì",
-        "gloss": "the tea-for-horses trade"
-      },
-      {
-        "original": "康定",
-        "pinyin": "kāng dìng",
-        "gloss": "Kangding"
-      },
-      {
-        "original": "背夫",
-        "pinyin": "bèi fū",
-        "gloss": "porter"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sichuan border tea style kit",
-    "text": "Tea from Ya'an went west for about a thousand years. Under the Tang and Song dynasties it was traded for Tibetan horses, and in the Song the state set up offices to run that trade. The Sichuan road ran from Ya'an to Kangding and on to Lhasa. Porters carried the bricks on their backs from Ya'an to Kangding, a walk of more than ten days, because the mountain track was too steep for loaded horses. At Kangding the tea was repacked and went on by mule and yak. Tibetans needed it every day, in a cold land where the diet is meat, butter and barley. Porters gave way to trucks in the middle of the twentieth century, when the highway to Tibet opened.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sichuan border tea style kit",
-        "text": "Tea from Ya'an went west for about a thousand years. Under the Tang and Song dynasties it was traded for Tibetan horses, and in the Song the state set up offices to run that trade. The Sichuan road ran from Ya'an to Kangding and on to Lhasa. Porters carried the bricks on their backs from Ya'an to Kangding, a walk of more than ten days, because the mountain track was too steep for loaded horses. At Kangding the tea was repacked and went on by mule and yak. Tibetans needed it every day, in a cold land where the diet is meat, butter and barley. Porters gave way to trucks in the middle of the twentieth century, when the highway to Tibet opened.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "single-bush:definition",
-    "pageId": "single-bush",
-    "sectionKey": "definition",
-    "label": "What single bush means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "single-bush"
-    },
-    "terms": [
-      {
-        "original": "单株",
-        "pinyin": "dānzhū",
-        "gloss": "single plant"
-      },
-      {
-        "original": "单丛",
-        "pinyin": "dāncóng",
-        "gloss": "single bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "What single bush means",
-    "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What single bush means",
-        "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "single-bush:why-valued",
-    "pageId": "single-bush",
-    "sectionKey": "why-valued",
-    "label": "Why one bush stands apart",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "single-bush"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Why one bush stands apart",
-    "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why one bush stands apart",
-        "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
         "evidenceIds": []
       }
     ],

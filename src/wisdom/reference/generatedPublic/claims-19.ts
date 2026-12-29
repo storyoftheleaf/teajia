@@ -3,6 +3,109 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "junshan-yinzhen:definition",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "definition",
+    "label": "Buds from one island",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "君山",
+        "pinyin": "Junshan",
+        "gloss": "the island in Dongting Lake"
+      },
+      {
+        "original": "银针",
+        "pinyin": "yinzhen",
+        "gloss": "silver needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-yinzhen:making",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "making",
+    "label": "Wrapped twice in paper",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "初包",
+        "pinyin": "chu bao",
+        "gloss": "first wrapping"
+      },
+      {
+        "original": "复包",
+        "pinyin": "fu bao",
+        "gloss": "second wrapping"
+      }
+    ],
+    "rev": 1,
+    "scope": "The eight steps and the two wrappings; the last sentence is interpretation",
+    "text": "The craft has eight steps, and the paper matters most. After the first heat and a rest, the buds are dried to about half, wrapped in kraft paper and closed in a box until they begin to turn. They are dried again to about eight tenths, cooled, and wrapped a second time until the buds are golden and the scent is full. A slow fire then dries them through. Splitting the yellowing in two gives the maker a chance to look, and to stop before it goes too far.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-yinzhen:notice",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Appearance in the glass",
+    "text": "In Junshan Yinzhen people often notice the buds first, standing upright in the glass and drifting up and down, then a yellow liquor. The buds are tender enough to eat afterwards.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "junshan-yinzhen:picking",
     "pageId": "junshan-yinzhen",
     "sectionKey": "picking",
@@ -859,109 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "kunlu-mountain",
     "text": "The trees are tall and mostly unpruned. Wild, transitional and planted types grow together, with large, medium and small leaves mixed. The trade knows the mountain for these old trees.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kunlu-mountain:tribute-history",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "tribute-history",
-    "label": "Tribute tea",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "In the Qing period, tea from Kunlu was made as tribute tea and carried to Beijing by horse caravan, about two months along the Tea Horse Road. Making Pu’er tribute tea in Ning’er is now listed as national intangible cultural heritage. Many sellers call the mountain an imperial tea garden, but the date and the details of that role are not settled.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kunlu-mountain:where",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "where",
-    "label": "Where Kunlu Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "困鹿山",
-        "pinyin": "kùnlù shān",
-        "gloss": "Kunlu Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "Kunlu Mountain is a spur of the Wuliang Mountains in Ning’er Hani and Yi Autonomous County, Pu’er City, Yunnan. The name is also written with other characters in older writing. Its old tea trees cover a little over 10,000 mu, about 667 hectares, and places give its height as about 1,410 to 2,271 metres.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kunming-tea-factory:maker-history",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "maker-history",
-    "label": "A city factory that is gone",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [
-      {
-        "original": "复兴茶厂",
-        "pinyin": "fuxing chachang",
-        "gloss": "revival tea factory"
-      }
-    ],
-    "rev": 1,
-    "scope": "the factory from founding to closure",
-    "text": "Kunming Tea Factory began in 1938 as the Fuxing Tea Factory and was named the Kunming factory in 1960, under the Yunnan branch of the state tea company. It made brick tea for northern Yunnan and some Tibetan areas, and later ripe bricks for export. It stopped production in 1992 and closed for good in 1994, once its stock was cleared.",
-    "sourceIds": [
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kunming-tea-factory:piling-why",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "piling-why",
-    "label": "Why copying Guangzhou was not enough",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "climate and method",
-    "text": "A ripe pile is a living fermentation. Water wakes the microbes, their work makes heat, and the maker has to manage both. Guangzhou is low, warm and humid, while Kunming sits on a high plateau in cooler, drier air, so a pile there loses warmth and water faster. The Yunnan factories had learned the technique, but they had to adjust it to their own temperature and moisture by experiment. The Chinese encyclopedia describes Xiaguan working out a first stage of ripening and Kunming finishing the method with added moisture and warmth. The lesson was shared, and the working recipe had to be found again in each place.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p23",
-      "wikipedia-zh-kunming-factory-2026"
-    ],
     "reviewState": "approved"
   }
 ];

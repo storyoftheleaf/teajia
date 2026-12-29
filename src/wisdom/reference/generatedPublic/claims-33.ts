@@ -3,6 +3,107 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "shai-hong:ageing",
+    "pageId": "shai-hong",
+    "sectionKey": "ageing",
+    "label": "Keeping Shai Hong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "shai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Red tea from Yunnan sold as Shai Hong",
+    "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shai-hong:definition",
+    "pageId": "shai-hong",
+    "sectionKey": "definition",
+    "label": "What Shai Hong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "shai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
+      }
+    ],
+    "rev": 1,
+    "scope": "Red tea from Yunnan sold as Shai Hong",
+    "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shai-hong:making",
+    "pageId": "shai-hong",
+    "sectionKey": "making",
+    "label": "How Shai Hong is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "shai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Red tea from Yunnan sold as Shai Hong",
+    "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shan-lin-xi-nantou:altitude-why",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "altitude-why",
+    "label": "What height does to the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shan lin xi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Altitude chemistry from trials outside Taiwan",
+    "text": "Two trials in China show what height changes in a tea leaf. In Fujian, a study of two cultivars grown at 86, 256 and 880 metres found flavonoids, catechins among them, falling as the gardens rose, while most amino acids climbed. The lowest garden's leaf had between two and 2.6 times as much of the compound catechin as the highest. A 2025 study of six oolong cultivars found more free amino acids in high grown leaf in five of them, while the separate catechins moved differently from one cultivar to the next. Catechins bring bitterness and amino acids a savoury sweetness, so height tends toward a softer tea, and the cultivar decides how far.",
+    "sourceIds": [
+      "plants-altitude-2025",
+      "wang-altitude-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "shan-lin-xi-nantou:definition",
     "pageId": "shan-lin-xi-nantou",
     "sectionKey": "definition",
@@ -837,119 +938,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.",
     "sourceIds": [
       "coumarin-japan-green-tea-2009"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shizu-7132:relatives",
-    "pageId": "shizu-7132",
-    "sectionKey": "relatives",
-    "label": "Its named daughter",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shizu-7132"
-    },
-    "terms": [
-      {
-        "original": "つゆひかり",
-        "pinyin": "Tsuyuhikari",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Offspring",
-    "text": "Shizu-7132 has a child with a proper name. Tsuyuhikari, a Shizuoka cultivar, was crossed in 1970 with Shizu-7132 as the mother and Asatsuyu as the father, and registered in 2003. The sweet, herbal scent has been found in it as well.",
-    "sourceIds": [
-      "coumarin-japan-green-tea-2009",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shizuoka:deep-steaming-why",
-    "pageId": "shizuoka",
-    "sectionKey": "deep-steaming-why",
-    "label": "Why Shizuoka steams longer",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shizuoka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "深蒸し",
-        "pinyin": "fukamushi",
-        "gloss": "deep steaming"
-      }
-    ],
-    "rev": 1,
-    "scope": "Deep steaming as practised around Shizuoka",
-    "text": "Much Shizuoka sencha is deep-steamed, called fukamushi. The reason given is sun: leaf that takes plenty of light through the day turns coarse and bitter more easily, and an ordinary steaming of about 20 to 40 seconds is not enough to make it pleasant. Deep steaming runs from about 40 seconds to two minutes. The longer heat makes the leaf soft and fragile, so rolling breaks its cells more thoroughly and leaves it in small pieces. Those fragments give up their flavour quickly. The liquor comes out cloudier, deeper in colour and fuller in body, and some of the high aroma of a short steam is given up for it.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shizuoka:history",
-    "pageId": "shizuoka",
-    "sectionKey": "history",
-    "label": "Seeds, hand rolling and machines",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shizuoka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Shizuoka tea history",
-    "text": "By tradition, Buddhist priests brought tea seed from China to Shizuoka in the 13th century. Its firmer mark on history is in the making. In 1905 the many schools of hand rolling were drawn together here into one standard method, with a national certificate for those who mastered it, and that method later shaped the design of the rolling machines. The first tea-rolling machine, developed by Takabayashi Kenzo in 1896, was mass-produced and marketed from Shizuoka.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29",
-      "yabukita-snp-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shizuoka:plants",
-    "pageId": "shizuoka",
-    "sectionKey": "plants",
-    "label": "The home of Yabukita",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shizuoka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tea plants of Shizuoka",
-    "text": "Shizuoka gave Japan its ruling tea bush. Sugiyama Hikosaburo found Yabukita there, and between 1975 and 1980 the prefecture's gardens largely changed over to it from seed-grown bushes. The old Shizuoka seed teas form genetic groups of their own, apart from those of Uji. Yabukita and its descendants sit apart from both, so the Shizuoka bush everyone knows is not typical of the old Shizuoka gardens.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p13",
-      "yabukita-snp-2019"
     ],
     "reviewState": "approved"
   }

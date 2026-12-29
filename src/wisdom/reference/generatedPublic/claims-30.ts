@@ -3,6 +3,129 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "puer:modern-family",
+    "pageId": "puer",
+    "sectionKey": "modern-family",
+    "label": "The modern family",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:colour-why",
+    "pageId": "purple-bud",
+    "sectionKey": "colour-why",
+    "label": "Sunscreen in the leaf",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫娟",
+        "pinyin": "zi juan",
+        "gloss": "purple beauty cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Pigment chemistry, light, and born against stress colour",
+    "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
+    "sourceIds": [
+      "csan1-zijuan-scirep-2016",
+      "global-tea-hut-2017-08-p3",
+      "purple-leaf-multiomics-2024",
+      "ziyan-uv-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:definition",
+    "pageId": "purple-bud",
+    "sectionKey": "definition",
+    "label": "What purple bud means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫芽",
+        "pinyin": "zi ya",
+        "gloss": "purple bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the term",
+    "text": "Zi ya, purple bud, describes the leaf: young shoots that come up purple instead of green. It is a word about the plant, not a kind of tea and not one cultivar, and purple leaf turns up in most families of tea. In Yunnan it appears wherever trees are raised from seed and so left free to vary. On most such trees the purple buds slowly turn green as they open into mature leaves.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:history",
+    "pageId": "purple-bud",
+    "sectionKey": "history",
+    "label": "From nuisance to name",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫者上",
+        "pinyin": "zi zhe shang",
+        "gloss": "purple ones are superior"
+      },
+      {
+        "original": "紫笋",
+        "pinyin": "zi sun",
+        "gloss": "purple bamboo shoot, a Zhejiang green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Changing value of purple leaf and the Lu Yu line",
+    "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "zisun-zhwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:notice",
+    "pageId": "purple-bud",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of purple bud teas",
+    "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "purple-bud:picking",
     "pageId": "purple-bud",
     "sectionKey": "picking",
@@ -836,108 +959,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "hu-tea-germplasm-2014",
       "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin-da-mao:relatives",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "relatives",
-    "label": "Not a form of Qing Xin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic position and offspring",
-    "text": "The shared opening words suggest a sister of Qing Xin oolong, but DNA does not bear that out. A 2014 study of 55 Taiwan teas placed Qing Xin on one branch of the Chinese-variety family, and Qing Xin Da Mao on another, together with Da Ye Oolong, Ying Zhi Hong Xin and the Sanxia green tea bush. Qing Xin Da Mao has also been a mother in breeding: TTES 1 is a cross of it with Kyang, a large-leaf tea from India.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin-gan-zhi:amino-why",
-    "pageId": "qing-xin-gan-zhi",
-    "sectionKey": "amino-why",
-    "label": "Full of the savoury acids",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-gan-zhi"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chemistry of green stage samples of this cultivar in one 2026 study",
-    "text": "A green tea tastes brothy and sweet largely through its free amino acids. In a 2026 study, makers at Taiwan's tea research station produced nine Taiwanese teas to the national standard and measured the leaf at each stage. When all nine were compared before any oxidation, the Sanxia Bi Luo Chun leaf, all of it from this bush, had the most free amino acids in total, though a small leaf black tea made from Qing Xin had more theanine. The authors read the total as likely a trait of the plant. Picking, leaf age and height differed between the teas too, so the bush is not the only possible cause.",
-    "sourceIds": [
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin-gan-zhi:definition",
-    "pageId": "qing-xin-gan-zhi",
-    "sectionKey": "definition",
-    "label": "The green tea bush of Sanxia",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-gan-zhi"
-    },
-    "terms": [
-      {
-        "original": "青心柑仔",
-        "pinyin": "qing xin gan zai",
-        "gloss": "green heart mandarin"
-      }
-    ],
-    "rev": 1,
-    "scope": "The landrace Qing Xin Gan Zi",
-    "text": "Qing Xin Gan Zi, green heart mandarin, is a local Taiwan bush of the Chinese small leaf type, grown in New Taipei and above all in Sanxia. You will also see it as Gan Zai. Most of the island's well known bushes go to oolong, and this one is listed for green tea alone. Despite the shared opening words it is not a kind of Qing Xin: a 2014 study placed its DNA on another branch, with Qing Xin Da Mao and Da Ye Oolong.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin-gan-zhi:sanxia-history",
-    "pageId": "qing-xin-gan-zhi",
-    "sectionKey": "sanxia-history",
-    "label": "How Sanxia turned it green",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-gan-zhi"
-    },
-    "terms": [
-      {
-        "original": "三峽",
-        "pinyin": "san xia",
-        "gloss": "Sanxia, a district of New Taipei"
-      },
-      {
-        "original": "王清松",
-        "pinyin": "wang qing song",
-        "gloss": "promotion head of the Sanxia farmers' association"
-      },
-      {
-        "original": "蜜香紅茶",
-        "pinyin": "mi xiang hong cha",
-        "gloss": "honey scented red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green and red tea from this plant in Sanxia",
-    "text": "By the 1980s the export trade that had fed Sanxia was gone, and its tea land had shrunk from more than 1,000 hectares to little over 100. Wang Qingsong, who ran promotion for the farmers' association, proposed a green Bi Luo Chun made with the skills of Baozhong, and the new tea brought the gardens back. Summer leaf bitten by the small green leafhopper found a use of its own: since 2008 it has gone into a honey scented red tea.",
-    "sourceIds": [
-      "wikipedia-zh-sanxia"
     ],
     "reviewState": "approved"
   }

@@ -3396,6 +3396,30 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "fu-an-da-bai",
+      "slug": "fu-an-da-bai",
+      "kind": "cultivar",
+      "label": "Fu’an Da Bai",
+      "nativeName": "福安大白茶",
+      "growsIn": "fu-an-city-fujian",
+      "leaf": "white",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Few buds, and fat ones",
+          "text": "The leaf is deep green with an oily shine, and it folds inward along the middle. The plant puts out fewer buds than most, and each one is fat: a hundred young shoots can weigh from 98 to 134 grams. It comes early, in the first days of March. Its white tea is a shade darker than Fuding’s, sweet and full in the cup.",
+          "sourceIds": []
+        },
+        {
+          "key": "story",
+          "label": "Once called emperor tea",
+          "text": "People called it Huangdi Cha, emperor tea. We found no record of which emperor, or why. It comes from a mountain village in Fu’an, and there are two accounts of how it got there. In one, the grandfather of a man named Lin Xiuzhu picked it out from among wild tea plants. In the other, it was brought in from the country around Zhenghe and Jianyang. In 1973 it was given the plain name it has now. Zhenghe’s silver needles are made from it too, beside Zhenghe’s own big white.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "fu-brick",
       "slug": "fu-brick",
       "kind": "leaf_grade",
@@ -3573,6 +3597,34 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "fujian-white-cultivars-2026"
           ]
+        }
+      ]
+    },
+    {
+      "id": "fuding-da-hao",
+      "slug": "fuding-da-hao",
+      "kind": "cultivar",
+      "label": "Fuding Da Hao",
+      "nativeName": "福鼎大毫茶",
+      "growsIn": "fuding",
+      "leaf": "white",
+      "sourceIds": [
+        "fddh-genome-2026"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The bigger of Fuding’s two bushes",
+          "text": "This is the bigger of Fuding’s two white tea bushes. The leaf is long, deep green and glossy, and the buds are fat and silver with hair. A hundred young shoots, each a bud with three leaves, weigh about 104 grams, against 63 for Fuding Da Bai. One reason may be inside. Most tea plants carry two sets of chromosomes, and when its genome was read in 2026 this one had three. Older Chinese books count two.",
+          "sourceIds": [
+            "fddh-genome-2026"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "Big, or downy",
+          "text": "The county’s own record passes on a finder and a year. It is said that in 1880 Lin Shengsong, from the village of Wangjiayang, came on a tea plant at Wupuling, at the foot of Taimu Mountain, and moved it home. It gave more tea than the others and better, and it spread from garden to garden.\n\nPeople called it da hao bai mao cha, the big-size white-hair tea. In that name hao means size. Today the name is written with another character that sounds almost the same and means fine down. Perhaps that is how the big one became the downy one. Both are true.",
+          "sourceIds": []
         }
       ]
     },
@@ -6389,6 +6441,30 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "puerh-origin-isotopes-foods-2024"
           ]
+        }
+      ]
+    },
+    {
+      "id": "jinggu-da-bai",
+      "slug": "jinggu-da-bai",
+      "kind": "cultivar",
+      "label": "Jinggu Da Bai",
+      "nativeName": "景谷大白茶",
+      "growsIn": "jinggu",
+      "leaf": "white",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Night on one side, moon on the other",
+          "text": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
+          "sourceIds": []
+        },
+        {
+          "key": "story",
+          "label": "One family’s trees",
+          "text": "The big white tea comes from Yangta, a village in the hills of Jinggu, and the village gives its trees to one family, the Chens.\n\nIn one telling, Chen Liujiu was on his way home from trading when he came to a grove of tea and picked some of its fruit to plant. In another it was 1840, and the seeds came from the tea country of Mengku, a few dozen of them, hidden in a hollow bamboo carrying pole. When they sprouted, one plant had yellow shoots, unlike the rest. It was moved to the garden beside the house, and the big white tea is said to come from it. Not everyone in the village counts that way. Some of the trees are said to be more than 500 years old.\n\nThey say the tea was rare and prized. It was made in the shape of an ear of grain and handed to the local chieftain, and he sent it on to the emperor under the name White Dragon’s Beard.\n\nMoonlight White is the name of the tea, not the tree. Some say it is for the leaf, dark above and pale below. The other story is that young women picked it and dried it by the light of the moon, with no sun ever touching it.",
+          "sourceIds": []
         }
       ]
     },

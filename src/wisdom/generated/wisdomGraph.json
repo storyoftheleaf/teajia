@@ -534,6 +534,14 @@
       "parent": "fujian"
     },
     {
+      "id": "fu-an-da-bai",
+      "label": "Fu’an Da Bai",
+      "kind": "cultivar",
+      "cn": "福安大白茶",
+      "leaf": "white",
+      "growsIn": "fu-an-city-fujian"
+    },
+    {
       "id": "fu-brick",
       "label": "Fu brick",
       "kind": "leaf_grade",
@@ -554,6 +562,14 @@
       "label": "Fuding Da Bai",
       "kind": "cultivar",
       "cn": "福鼎大白茶",
+      "leaf": "white",
+      "growsIn": "fuding"
+    },
+    {
+      "id": "fuding-da-hao",
+      "label": "Fuding Da Hao",
+      "kind": "cultivar",
+      "cn": "福鼎大毫茶",
       "leaf": "white",
       "growsIn": "fuding"
     },
@@ -1027,6 +1043,14 @@
       "cn": "景谷",
       "leaf": "sheng",
       "parent": "yunnan"
+    },
+    {
+      "id": "jinggu-da-bai",
+      "label": "Jinggu Da Bai",
+      "kind": "cultivar",
+      "cn": "景谷大白茶",
+      "leaf": "white",
+      "growsIn": "jinggu"
     },
     {
       "id": "jingmai",

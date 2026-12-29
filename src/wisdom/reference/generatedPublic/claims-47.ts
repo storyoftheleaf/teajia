@@ -3,6 +3,102 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "zhi-lan-xiang:orchid-why",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "orchid-why",
+    "label": "What makes the orchid",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Compounds reported in Zhi Lan samples",
+    "text": "There is no single orchid molecule. A 2026 study that compared three Dancong plants found its Zhi Lan tea defined mostly by myrcene and ocimene, which smell fresh, green and sweet, by linalool, the note of lily of the valley, and by methyl salicylate, the cool note of wintergreen. An earlier study, from 2020, compared nine scent types. Ocimene stood out in its Zhi Lan too, while nerolidol, a heavier, woody flower note, was the lowest of all nine. The two studies used different leaf and different methods, so the numbers cannot be laid side by side. What they share is a scent built from light molecules that rise quickly from the cup.",
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "he-shaking-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhi-lan-xiang:relatives-why",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "relatives-why",
+    "label": "What the DNA does and does not show",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chloroplast study of 30 Dancong kinds",
+    "text": "If Zhi Lan were one family, its strains should sit together on a family tree. A 2022 study read the whole chloroplast genome of 30 Dancong kinds, and the closest pairs cut across the scent names: Ba Xian paired with Lei Kou Chai, and Jilong Kan with a strain called Lan Ren Xiang. Neither paired with the other, or with the bush sampled as Zhi Lan Xiang. This is thin evidence on its own. Chloroplast DNA passes down the mother’s side only and changes very slowly, all 30 genomes were nearly the same, and the authors ask for nuclear DNA before the tree is drawn for good. But nothing in it points to a single orchid line. The scent is something several bushes arrived at.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhi-lan-xiang:strains",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "strains",
+    "label": "The strains behind it",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "八仙",
+        "pinyin": "ba xian",
+        "gloss": "eight immortals"
+      },
+      {
+        "original": "鸡笼刊",
+        "pinyin": "ji long kan",
+        "gloss": "chicken coop"
+      }
+    ],
+    "rev": 1,
+    "scope": "Strains that carry the scent",
+    "text": "Ba Xian, eight immortals, is the strain most often tied to the name. Jilong Kan, chicken coop, is another. A 2025 study of twelve Dancong strains files both under Zhi Lan Xiang, and lists a bush known simply as Zhi Lan Xiang beside them as a third. Chaozhou naming puts the strain first and the scent after it, as in Jilong Kan Zhi Lan Xiang, so that two orchid teas from different bushes can be told apart.",
+    "sourceIds": [
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhong-cha-pai:definition",
+    "pageId": "zhong-cha-pai",
+    "sectionKey": "definition",
+    "label": "What Zhong Cha Pai means on a cake",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhong-cha-pai"
+    },
+    "terms": [
+      {
+        "original": "中茶牌",
+        "pinyin": "zhōngchápái",
+        "gloss": "Zhong Cha brand; the trademark of the China National Tea Corporation"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the Zhong Cha Pai name means: a brand of the China National Tea Corporation, not a leaf grade. Applies to any tea sold under the mark.",
+    "text": "Zhong Cha Pai means “Zhong Cha brand”. It is the name pu’er drinkers give to tea sold under the mark of the China National Tea Corporation, and it appears on ripe cakes, bricks and loose tea alike. It is a brand, not a grade of leaf: it says nothing about how fine or coarse the tea is, and it is not one of the leaf sorts that ripe pu’er is graded by. The company and its mark are covered on the China National Tea Corporation page.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "zhong-cha-pai:era",
     "pageId": "zhong-cha-pai",
     "sectionKey": "era",

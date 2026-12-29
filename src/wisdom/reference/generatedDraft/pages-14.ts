@@ -5,6 +5,155 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "small-yellow-mark",
+    "slug": "small-yellow-mark",
+    "kind": "leaf_grade",
+    "label": "Small Yellow Mark",
+    "visibility": "public",
+    "nativeName": "小黄印",
+    "classOf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2014-09-p49",
+      "global-tea-hut-2018-12-p53"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the name means",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2018-12-p53"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Between two eras",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2014-09-p49"
+        ]
+      },
+      {
+        "key": "small-and-large",
+        "label": "Small, large and the recipe numbers",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29"
+        ]
+      },
+      {
+        "key": "dating-why",
+        "label": "Why a wrapper cannot date a cake",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "global-tea-hut-2014-09-p29"
+        ]
+      },
+      {
+        "key": "raw-or-ripe",
+        "label": "Raw by name",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sofu",
+    "slug": "sofu",
+    "kind": "cultivar",
+    "label": "Sofu",
+    "visibility": "public",
+    "nativeName": "そうふう",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "japan-volatiles-2026",
+      "seimei-genome-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Sofu is",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage-why",
+        "label": "An Assam grandparent",
+        "sourceIds": [
+          "japan-ssr-parentage-2021",
+          "japan-volatiles-2026",
+          "seimei-genome-2024"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "A grape note in a green tea",
+        "sourceIds": [
+          "japan-volatiles-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "song-zhong",
+    "slug": "song-zhong",
+    "kind": "cultivar",
+    "label": "Song Zhong",
+    "visibility": "public",
+    "nativeName": "宋种",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2018-07-p4",
+      "global-tea-hut-2022-06-p2",
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025",
+      "wang-tree-age-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The Song variety",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p2"
+        ]
+      },
+      {
+        "key": "origin",
+        "label": "Brought down, or born here",
+        "sourceIds": [
+          "global-tea-hut-2018-07-p4",
+          "global-tea-hut-2022-06-p23",
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "huang-zhi-xiang",
+        "label": "Huang Zhi Xiang, the gardenia scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23",
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "old-trees-why",
+        "label": "What great age does to the scent",
+        "sourceIds": [
+          "wang-tree-age-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "sticky-rice",
     "slug": "sticky-rice",
     "kind": "leaf_grade",
@@ -807,159 +956,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice-aged",
         "label": "What people often notice in aged Tieguanyin",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tong-tian-xiang",
-    "slug": "tong-tian-xiang",
-    "kind": "cultivar",
-    "label": "Tong Tian Xiang",
-    "visibility": "public",
-    "nativeName": "通天香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Tong Tian Xiang is",
-        "sourceIds": []
-      },
-      {
-        "key": "family",
-        "label": "Ginger among the ten scents",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "A scent that goes up",
-        "sourceIds": []
-      },
-      {
-        "key": "lookalikes",
-        "label": "Jiang Mu Xiang, its near namesake",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23",
-          "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tongmu-village-wuyi",
-    "slug": "tongmu-village-wuyi",
-    "kind": "tea_area",
-    "label": "Tongmu",
-    "visibility": "public",
-    "nativeName": "桐木",
-    "parentId": "wuyi-mountains",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p33",
-      "lapsang-enwiki",
-      "liu-2022-wuyi-snp",
-      "wiki-wuyi-en",
-      "wiki-xiaozhong-zh"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Tongmu is",
-        "sourceIds": [
-          "wiki-wuyi-en",
-          "wiki-xiaozhong-zh"
-        ]
-      },
-      {
-        "key": "weather",
-        "label": "Cold, wet and short of sun",
-        "sourceIds": [
-          "wiki-xiaozhong-zh"
-        ]
-      },
-      {
-        "key": "forest",
-        "label": "Tea inside a reserve",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p33",
-          "wiki-wuyi-en"
-        ]
-      },
-      {
-        "key": "new-tea",
-        "label": "A village that changed its tea",
-        "sourceIds": [
-          "lapsang-enwiki"
-        ]
-      },
-      {
-        "key": "bushes-why",
-        "label": "What the DNA of the old bushes shows",
-        "sourceIds": [
-          "liu-2022-wuyi-snp"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tongqinghao",
-    "slug": "tongqinghao",
-    "kind": "producer",
-    "label": "Tongqinghao",
-    "visibility": "public",
-    "nativeName": "同慶號",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "global-tea-hut-2018-06-p43",
-      "wikipedia-tongqinghao-zh"
-    ],
-    "sections": [
-      {
-        "key": "who",
-        "label": "A Yiwu house of the Liu family",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "wikipedia-tongqinghao-zh"
-        ]
-      },
-      {
-        "key": "cakes-history",
-        "label": "Loose pressing, a white horse and two lions",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "wikipedia-tongqinghao-zh"
-        ]
-      },
-      {
-        "key": "old-and-new",
-        "label": "The old house and the name today",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p19",
-          "wikipedia-tongqinghao-zh"
-        ]
-      },
-      {
-        "key": "antique-cakes",
-        "label": "Antique cakes and the price of the name",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p19",
-          "global-tea-hut-2018-06-p43"
-        ]
-      },
-      {
-        "key": "who-holds-the-name",
-        "label": "When the name is on a label",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "wikipedia-tongqinghao-zh"
-        ]
       }
     ]
   }

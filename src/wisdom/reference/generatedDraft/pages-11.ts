@@ -5,6 +5,192 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nishio-city-aichi",
+    "slug": "nishio-city-aichi",
+    "kind": "tea_area",
+    "label": "Nishio",
+    "visibility": "public",
+    "nativeName": "西尾市",
+    "parentId": "japan",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p41",
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-en-nishio-2026",
+      "wikipedia-tencha-en"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nishio is",
+        "sourceIds": [
+          "wikipedia-en-nishio-2026"
+        ]
+      },
+      {
+        "key": "matcha",
+        "label": "A matcha town",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "wikipedia-en-nishio-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "tencha-why",
+        "label": "Why the leaf is left flat",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "global-tea-hut-2020-07-p29",
+          "wikipedia-tencha-en"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "northern-vietnam-highlands",
+    "slug": "northern-vietnam-highlands",
+    "kind": "major_region",
+    "label": "Northern Vietnam highlands",
+    "visibility": "public",
+    "leaf": "sheng",
+    "sourceIds": [
+      "wikipedia-ha-giang-2026",
+      "wikipedia-lao-cai-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where the northern highlands are",
+        "sourceIds": [
+          "wikipedia-ha-giang-2026",
+          "wikipedia-lao-cai-2026"
+        ]
+      },
+      {
+        "key": "old-trees",
+        "label": "Shan Tuyet old trees",
+        "sourceIds": []
+      },
+      {
+        "key": "beside-yunnan",
+        "label": "Why it is set beside Yunnan",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-tea",
+        "label": "Ripe tea from the highlands",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "The pu'er name on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "oku-yutaka",
+    "slug": "oku-yutaka",
+    "kind": "cultivar",
+    "label": "Oku Yutaka",
+    "visibility": "public",
+    "nativeName": "おくゆたか",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Oku Yutaka is",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage",
+        "label": "An early mother, a late child",
+        "sourceIds": []
+      },
+      {
+        "key": "uses",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "okuhikari",
+    "slug": "okuhikari",
+    "kind": "cultivar",
+    "label": "Okuhikari",
+    "visibility": "public",
+    "nativeName": "おくひかり",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Okuhikari is",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage",
+        "label": "A Japanese mother, a Chinese father",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "In the garden",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "okumidori",
+    "slug": "okumidori",
+    "kind": "cultivar",
+    "label": "Okumidori",
+    "visibility": "public",
+    "nativeName": "おくみどり",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Okumidori is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A father on paper",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "uses",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "old-tea-stems",
     "slug": "old-tea-stems",
     "kind": "leaf_grade",
@@ -788,143 +974,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Flowers and fruit in the roast",
         "sourceIds": [
           "yue-2023-wuyi-aroma"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "qi-lan",
-    "slug": "qi-lan",
-    "kind": "cultivar",
-    "label": "Qi Lan",
-    "visibility": "public",
-    "nativeName": "奇兰",
-    "growsIn": "fujian",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "global-tea-hut-2018-08-p23",
-      "minnan-varieties-2026",
-      "plants-altitude-2025",
-      "qilan-wuyi-hainan-2026",
-      "wikipedia-qilan",
-      "wikipedia-zh-pinghe"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A southern Fujian orchid",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "wikipedia-zh-pinghe"
-        ]
-      },
-      {
-        "key": "white-bud",
-        "label": "The white-budded Pinghe one",
-        "sourceIds": [
-          "baiyaqilan-grades-2026",
-          "minnan-varieties-2026"
-        ]
-      },
-      {
-        "key": "travels",
-        "label": "Up into Wuyi and south to Hainan",
-        "sourceIds": [
-          "qilan-wuyi-hainan-2026",
-          "wikipedia-qilan"
-        ]
-      },
-      {
-        "key": "place-why",
-        "label": "The same bush, higher up",
-        "sourceIds": [
-          "plants-altitude-2025",
-          "qilan-wuyi-hainan-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": [
-          "baiyaqilan-grades-2026",
-          "wikipedia-qilan"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "qi-men-zhong",
-    "slug": "qi-men-zhong",
-    "kind": "cultivar",
-    "label": "Qimen Zhong",
-    "visibility": "public",
-    "nativeName": "祁门种",
-    "growsIn": "qimen",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21",
-      "global-tea-hut-2017-06-p3",
-      "global-tea-hut-2017-06-p37",
-      "huangshan-landraces-2025",
-      "keemun-drying-2026",
-      "keemun-process-2023"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the Qimen bush is",
-        "sourceIds": []
-      },
-      {
-        "key": "origin-history",
-        "label": "Older than the red tea",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p21",
-          "global-tea-hut-2017-06-p37"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "What the DNA says",
-        "sourceIds": [
-          "huangshan-landraces-2025"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The leaf",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p3"
-        ]
-      },
-      {
-        "key": "uses",
-        "label": "One leaf, three teas",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p21"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not the only Keemun bush",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p3",
-          "keemun-process-2023"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "What makes the Keemun scent",
-        "sourceIds": [
-          "keemun-drying-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p3"
         ]
       }
     ]

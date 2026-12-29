@@ -7,7 +7,7 @@
     "homepage": "https://teajia.com",
     "contact": "hello@teajia.com",
     "counts": {
-      "cultivars": 107,
+      "cultivars": 110,
       "regions": 203,
       "teaVarieties": 316,
       "producers": 10,
@@ -2361,6 +2361,32 @@
       "authorshipRung": "drafted"
     },
     {
+      "id": "fu-an-da-bai",
+      "name": "Fu'an Da Bai",
+      "chineseName": "福安大白茶",
+      "altNames": [
+        "Huangdi Cha"
+      ],
+      "originCountry": "China",
+      "originRegion": "Fujian",
+      "developedYear": null,
+      "parentage": null,
+      "description": "The leaf is deep green with an oily shine, and it folds inward along the middle. The plant puts out fewer buds than most, and each one is fat: a hundred young shoots can weigh from 98 to 134 grams. It comes early, in the first days of March. Its white tea is a shade darker than Fuding’s, sweet and full in the cup.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "White Tea": {},
+        "Black Tea": {}
+      },
+      "sensory": null,
+      "authorshipRung": "drafted"
+    },
+    {
       "id": "fuding-da-bai",
       "name": "Fuding Da Bai",
       "chineseName": "福鼎大白茶",
@@ -2373,6 +2399,30 @@
       "developedYear": null,
       "parentage": null,
       "description": "Fuding Da Bai, the big white tea of Fuding, is a cultivar from the north-east corner of Fujian, named for the white down on its large buds. It is a clone, every bush raised from a cutting of another. Its home is Bailiu village in Diantou, and it was approved as a national cultivar in 1985, among the first clonal tea bushes in China to be recognised at that level. It is now planted more widely than any other tea cultivar in the country.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "White Tea": {},
+        "Black Tea": {}
+      },
+      "sensory": null,
+      "authorshipRung": "drafted"
+    },
+    {
+      "id": "fuding-da-hao",
+      "name": "Fuding Da Hao",
+      "chineseName": "福鼎大毫茶",
+      "altNames": [],
+      "originCountry": "China",
+      "originRegion": "Fujian",
+      "developedYear": null,
+      "parentage": null,
+      "description": "This is the bigger of Fuding’s two white tea bushes. The leaf is long, deep green and glossy, and the buds are fat and silver with hair. A hundred young shoots, each a bud with three leaves, weigh about 104 grams, against 63 for Fuding Da Bai. One reason may be inside. Most tea plants carry two sets of chromosomes, and when its genome was read in 2026 this one had three. Older Chinese books count two.",
       "plantType": null,
       "environment": null,
       "processing": null,
@@ -2768,6 +2818,30 @@
       "distribution": null,
       "expressions": {
         "Oolong Tea": {},
+        "Black Tea": {}
+      },
+      "sensory": null,
+      "authorshipRung": "drafted"
+    },
+    {
+      "id": "jinggu-da-bai",
+      "name": "Jinggu Da Bai",
+      "chineseName": "景谷大白茶",
+      "altNames": [],
+      "originCountry": "China",
+      "originRegion": "Yunnan",
+      "developedYear": null,
+      "parentage": null,
+      "description": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "White Tea": {},
         "Black Tea": {}
       },
       "sensory": null,
