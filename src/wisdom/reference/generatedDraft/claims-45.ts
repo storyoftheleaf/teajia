@@ -5,6 +5,168 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "pu-er-city-yunnan:old-trees-why",
+    "pageId": "pu-er-city-yunnan",
+    "sectionKey": "old-trees-why",
+    "label": "Why its old trees matter to geneticists",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "puer city"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetics of sampled ancient trees from the Pu'er area",
+    "text": "Where is the variety in old Yunnan tea? A 2024 study read 16 DNA markers in ancient trees of the large-leaf variety from three areas, and those from Pu'er had the highest gene diversity, a little above Xishuangbanna and Lincang. The authors treat Pu'er as one of three gene pools in which this tea was domesticated separately, parted from the other two by the Lancang River. Trade along the old tea roads, which moved seed and plants about, may help explain the mixture.",
+    "sourceIds": [
+      "li-ancient-tea-trees-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetics of sampled ancient trees from the Pu'er area",
+        "text": "Where is the variety in old Yunnan tea? A 2024 study read 16 DNA markers in ancient trees of the large-leaf variety from three areas, and those from Pu'er had the highest gene diversity, a little above Xishuangbanna and Lincang. The authors treat Pu'er as one of three gene pools in which this tea was domesticated separately, parted from the other two by the Lancang River. Trade along the old tea roads, which moved seed and plants about, may help explain the mixture.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; diversity 0.673 against 0.625 and 0.617",
+        "evidenceIds": [
+          "EVIDENCE-163E5CEA69F86B994DF9034C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pu-er-city-yunnan:where-it-is",
+    "pageId": "pu-er-city-yunnan",
+    "sectionKey": "where-it-is",
+    "label": "Where Pu'er City is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "puer city"
+      ]
+    },
+    "terms": [
+      {
+        "original": "澜沧江",
+        "pinyin": "lan cang jiang",
+        "gloss": "the upper Mekong"
+      },
+      {
+        "original": "景谷",
+        "pinyin": "jing gu",
+        "gloss": "Jinggu"
+      },
+      {
+        "original": "江城",
+        "pinyin": "jiang cheng",
+        "gloss": "Jiangcheng"
+      },
+      {
+        "original": "镇沅",
+        "pinyin": "zhen yuan",
+        "gloss": "Zhenyuan"
+      },
+      {
+        "original": "临沧",
+        "pinyin": "lin cang",
+        "gloss": "Lincang"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location, terrain, borders, seat and counties",
+    "text": "Pu'er City is a large prefecture of southern Yunnan, a city in name and mountain country in fact: mountains cover about 98% of it. The Lancang, the upper Mekong, runs through it from north to south. Lincang lies to the west and Xishuangbanna to the south, and it borders Myanmar, Laos and Vietnam. Its urban centre is Simao District, and its counties take in Jinggu, Jiangcheng, Zhenyuan and Lancang.",
+    "sourceIds": [
+      "wikipedia-en-puer-city-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location, terrain, borders, seat and counties",
+        "text": "Pu'er City is a large prefecture of southern Yunnan, a city in name and mountain country in fact: mountains cover about 98% of it. The Lancang, the upper Mekong, runs through it from north to south. Lincang lies to the west and Xishuangbanna to the south, and it borders Myanmar, Laos and Vietnam. Its urban centre is Simao District, and its counties take in Jinggu, Jiangcheng, Zhenyuan and Lancang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Terrain and borders read in the city article",
+        "evidenceIds": [
+          "EVIDENCE-BDC88DADB0237AA71393AEF2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "puer:history",
+    "pageId": "puer",
+    "sectionKey": "history",
+    "label": "Trade and continuity",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pu’er",
+        "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-5829FD880D9AD20B72092E01"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "puer:identity",
+    "pageId": "puer",
+    "sectionKey": "identity",
+    "label": "A tea rooted in Yunnan",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Pu’er belongs to Yunnan’s long tea history. The name now gathers a family of teas whose identity is tied not only to manufacture, but also to material, place, and the traditions that developed around them.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pu’er",
+        "text": "Pu’er belongs to Yunnan’s long tea history. The name now gathers a family of teas whose identity is tied not only to manufacture, but also to material, place, and the traditions that developed around them.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-5B1AC33CAC9C5C015CA7CA80"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "puer:modern-family",
     "pageId": "puer",
     "sectionKey": "modern-family",
@@ -278,6 +440,112 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-043F0ACC29844DFF2A562A8A",
           "EVIDENCE-3189A43612190A5F04F77ABD"
         ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-dan:aroma",
+    "pageId": "qi-dan",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit in the roast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One comparison of finished teas",
+        "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": [
+          "EVIDENCE-D34E1BFAEF4C615B3311C954"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-dan:definition",
+    "pageId": "qi-dan",
+    "sectionKey": "definition",
+    "label": "A bush that comes up red",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [
+      {
+        "original": "奇丹",
+        "pinyin": "qí dān",
+        "gloss": "rare red"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the spring shoots look, and its tie to Da Hong Pao",
+    "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the spring shoots look, and its tie to Da Hong Pao",
+        "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-dan:story",
+    "pageId": "qi-dan",
+    "sectionKey": "story",
+    "label": "The stand-in for Da Hong Pao",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [
+      {
+        "original": "奇丹",
+        "pinyin": "qí dān",
+        "gloss": "rare red"
+      }
+    ],
+    "rev": 1,
+    "scope": "Accounts of the temple, Lin Fuquan and Zhang Tianfu; they differ and the page says so",
+    "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Accounts of the temple, Lin Fuquan and Zhang Tianfu; they differ and the page says so",
+        "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
@@ -673,308 +941,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-C48174F5FCEC1822610E6E87",
           "EVIDENCE-3DA36B697EFBDC75129A15F8",
           "EVIDENCE-D90BF4C66576F1D3645C224B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:plant",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "plant",
-    "label": "The leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "leaf form and seed propagation",
-    "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "leaf form and seed propagation",
-        "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; explains the small-leaf wording on the live Qimen page",
-        "evidenceIds": [
-          "EVIDENCE-B3F9705F2695DFE578CB8A5A",
-          "EVIDENCE-E3DB3058D593F2EAC06558A2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:relatives",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "relatives",
-    "label": "Not the only Keemun bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "other material and names used for Keemun",
-    "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3",
-      "keemun-process-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "other material and names used for Keemun",
-        "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Magazine and study abstract read; the clone name nobody could cite was removed",
-        "evidenceIds": [
-          "EVIDENCE-25BEB57BC94B6B2A84FCA7A2",
-          "EVIDENCE-F4BCD5FF720A7EFBED14373C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:uses",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "uses",
-    "label": "One leaf, three teas",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "六安茶",
-        "pinyin": "Liu An cha",
-        "gloss": "basket-aged dark tea of Luxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "teas made from Qimen leaf",
-    "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "teas made from Qimen leaf",
-        "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; order of picking and volumes are in it",
-        "evidenceIds": [
-          "EVIDENCE-BE82BA7D54A89BBA87E964BC",
-          "EVIDENCE-910FD2423653ADEC009D1065"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:definition",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "definition",
-    "label": "Seven cakes, one name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "七子饼",
-        "pinyin": "qi zi bing",
-        "gloss": "seven son cake"
-      },
-      {
-        "original": "圆茶",
-        "pinyin": "yuan cha",
-        "gloss": "round tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cake and its name, any pu'er",
-    "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
-    "sourceIds": [
-      "wikipedia-puer",
-      "wikipedia-zh-puer",
-      "wikipedia-zh-qizi-bing"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The cake and its name, any pu'er",
-        "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-4B12820DEC53CFAFD4C1FB81",
-          "EVIDENCE-73246770A3E026DA26B9A96D",
-          "EVIDENCE-3B5486A87F88C0B4B2D2485C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:history",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "history",
-    "label": "From round tea to seven sons",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "雍正",
-        "pinyin": "Yongzheng",
-        "gloss": "emperor who reigned 1722 to 1735"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and bundle history; dates as told",
-    "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
-    "sourceIds": [
-      "global-tea-hut-2020-05-p5",
-      "wikipedia-zh-qizi-bing"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and bundle history; dates as told",
-        "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-3A47D5C9A6F0BF00772F368B",
-          "EVIDENCE-82CB637772F5361B99B7E6FC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:papers",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "papers",
-    "label": "What travels with a cake",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nei fei",
-        "gloss": "trademark ticket pressed into the cake"
-      },
-      {
-        "original": "内票",
-        "pinyin": "nei piao",
-        "gloss": "inner slip"
-      },
-      {
-        "original": "大票",
-        "pinyin": "da piao",
-        "gloss": "case label"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tickets and recipe numbers on factory cakes",
-    "text": "A cake may carry several kinds of paper. The nei fei is a small ticket pressed into the leaf, so it stays with the tea when the wrapper is lost. The nei piao is a loose slip between cake and wrapper. A case once carried a large label, the da piao, naming the batch and recipe. Factory recipe numbers such as 7542 name a blend, and their first two digits give the year the recipe began, not the year a particular cake was made.",
-    "sourceIds": [
-      "global-tea-hut-2020-05-p5"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tickets and recipe numbers on factory cakes",
-        "text": "A cake may carry several kinds of paper. The nei fei is a small ticket pressed into the leaf, so it stays with the tea when the wrapper is lost. The nei piao is a loose slip between cake and wrapper. A case once carried a large label, the da piao, naming the batch and recipe. Factory recipe numbers such as 7542 name a blend, and their first two digits give the year the recipe began, not the year a particular cake was made.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-2BB293A78EB49452EDEFD66A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:tong",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "tong",
-    "label": "The tong and the case",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "筒",
-        "pinyin": "tong",
-        "gloss": "a wrapped stack of seven cakes"
-      },
-      {
-        "original": "件",
-        "pinyin": "jian",
-        "gloss": "a case of twelve tong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wrapping and case units",
-    "text": "The stack of seven is a tong. It is wrapped in the papery sheath that bamboo sheds as it grows, often mistaken for leaves. Twelve tong usually make a jian, the traditional case of 84 cakes, though some factories count differently. The sheath does more than bundle the cakes: it shields them from too much humidity and from mould.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-05-p35",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wrapping and case units",
-        "text": "The stack of seven is a tong. It is wrapped in the papery sheath that bamboo sheds as it grows, often mistaken for leaves. Twelve tong usually make a jian, the traditional case of 84 cakes, though some factories count differently. The sheath does more than bundle the cakes: it shields them from too much humidity and from mould.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-13353C2B9E99B76723676407",
-          "EVIDENCE-48D356AF7A3F8834222E0DE9",
-          "EVIDENCE-8F759944DB6ACBA4DDF10B84"
         ]
       }
     ],

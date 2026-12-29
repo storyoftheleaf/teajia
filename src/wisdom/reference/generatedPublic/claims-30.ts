@@ -3,6 +3,153 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "purple-bud:picking",
+    "pageId": "purple-bud",
+    "sectionKey": "picking",
+    "label": "A few shoots to a tree",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Scarcity and picking of natural purple shoots",
+    "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:relatives",
+    "pageId": "purple-bud",
+    "sectionKey": "relatives",
+    "label": "Three purples",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫娟",
+        "pinyin": "zi juan",
+        "gloss": "purple beauty cultivar"
+      },
+      {
+        "original": "野生紫",
+        "pinyin": "ye sheng zi",
+        "gloss": "wild purple"
+      }
+    ],
+    "rev": 1,
+    "scope": "Purple bud against Zi Juan and wild purple",
+    "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "global-tea-hut-2017-08-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-dan:aroma",
+    "pageId": "qi-dan",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit in the roast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-dan:definition",
+    "pageId": "qi-dan",
+    "sectionKey": "definition",
+    "label": "A bush that comes up red",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [
+      {
+        "original": "奇丹",
+        "pinyin": "qí dān",
+        "gloss": "rare red"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the spring shoots look, and its tie to Da Hong Pao",
+    "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-dan:story",
+    "pageId": "qi-dan",
+    "sectionKey": "story",
+    "label": "The stand-in for Da Hong Pao",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [
+      {
+        "original": "奇丹",
+        "pinyin": "qí dān",
+        "gloss": "rare red"
+      }
+    ],
+    "rev": 1,
+    "scope": "Accounts of the temple, Lin Fuquan and Zhang Tianfu; they differ and the page says so",
+    "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-lan:definition",
+    "pageId": "qi-lan",
+    "sectionKey": "definition",
+    "label": "A southern Fujian orchid",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [
+      {
+        "original": "奇兰",
+        "pinyin": "qilan",
+        "gloss": "wondrous orchid"
+      }
+    ],
+    "rev": 1,
+    "scope": "identity, name and home",
+    "text": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "wikipedia-zh-pinghe"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "qi-lan:notice",
     "pageId": "qi-lan",
     "sectionKey": "notice",
@@ -791,172 +938,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "By the 1980s the export trade that had fed Sanxia was gone, and its tea land had shrunk from more than 1,000 hectares to little over 100. Wang Qingsong, who ran promotion for the farmers' association, proposed a green Bi Luo Chun made with the skills of Baozhong, and the new tea brought the gardens back. Summer leaf bitten by the small green leafhopper found a use of its own: since 2008 it has gone into a honey scented red tea.",
     "sourceIds": [
       "wikipedia-zh-sanxia"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin:altitude-why",
-    "pageId": "qing-xin",
-    "sectionKey": "altitude-why",
-    "label": "Why the cold matters",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "多酚氧化酶",
-        "pinyin": "duo fen yang hua mei",
-        "gloss": "polyphenol oxidase"
-      }
-    ],
-    "rev": 1,
-    "scope": "Measured gene expression in fresh leaf",
-    "text": "Polyphenol oxidase is the enzyme that browns a bruised leaf, the engine of oxidation when tea is made. A 2022 study compared four Taiwan cultivars and found that Qing Xin switched on the gene for it most strongly, in young leaves and old. It also picked Qing Xin leaves from gardens at 700, 1000 and 1300 metres in Nantou: the higher the garden, the less the gene was expressed. Summer leaf showed more than winter leaf. The activity of the enzyme itself was the same across the four cultivars, so the gene is only one piece of why the same bush behaves differently high and low.",
-    "sourceIds": [
-      "chen-tea-ppo-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin:definition",
-    "pageId": "qing-xin",
-    "sectionKey": "definition",
-    "label": "What Qing Xin is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "青心乌龙",
-        "pinyin": "qing xin wu long",
-        "gloss": "green heart oolong"
-      },
-      {
-        "original": "软枝乌龙",
-        "pinyin": "ruan zhi wu long",
-        "gloss": "soft stem oolong, another name"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar as grown in Taiwan",
-    "text": "Qing Xin, green heart, is the Qing Xin oolong bush, also written Chin Shin or Chin Hsin. It is a small-leaf plant of the Chinese variety, an old strain that came to Taiwan from the mainland and was not crossed on a research station. The tree is small and spreading, buds late, and has thick, dark, glossy leaves. In 2011 it covered an estimated 57% of Taiwan's tea land, far ahead of any other cultivar.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin:made-into",
-    "pageId": "qing-xin",
-    "sectionKey": "made-into",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gao shan cha",
-        "gloss": "high mountain tea"
-      },
-      {
-        "original": "文山包种",
-        "pinyin": "Wenshan baozhong",
-        "gloss": "lightly oxidised strip oolong of the north"
-      },
-      {
-        "original": "冻顶",
-        "pinyin": "Dong Ding",
-        "gloss": "the mountain in Lugu and its oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Qing Xin is the usual bush behind Taiwan's high mountain oolong. It is also made into Wenshan Baozhong and Dong Ding oolong, some Oriental Beauty, and a small-leaf black tea. People value it for a flowery aroma, often likened to orchid, and a cool sweetness that lingers after the sip.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin:notice",
-    "pageId": "qing-xin",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of light oolong from this bush",
-    "text": "Light oolong from Qing Xin is noted for orchid and other white flowers, a clear pale liquor, and a cool sweetness that comes back on the breath. More oxidation or roast brings rounder fruit and toast.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin:origin-history",
-    "pageId": "qing-xin",
-    "sectionKey": "origin-history",
-    "label": "How it reached Taiwan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "林凤池",
-        "pinyin": "Lin Fengchi",
-        "gloss": "the man of the Dong Ding story"
-      },
-      {
-        "original": "矮脚乌龙",
-        "pinyin": "ai jiao wu long",
-        "gloss": "short-foot oolong, the Fujian bush it is linked to"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival and early spread",
-    "text": "A legend told in Lugu has Lin Fengchi bringing plants from Fujian in 1855 and setting them on Dong Ding mountain. Where in Fujian the bush came from is unsettled: Anxi, the Wuyi mountains and Jian'ou are all put forward. What is on firmer ground is that under Japanese rule Qing Xin was one of four old strains recommended to Taiwan's tea farmers, and that it later served as a parent for new cultivars.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin:plant",
-    "pageId": "qing-xin",
-    "sectionKey": "plant",
-    "label": "A delicate bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Growth habit and where growers plant it",
-    "text": "Growers put up with a good deal for Qing Xin. It is a sensitive plant that sickens easily, above all low down, and its leaves are long and narrow, with side veins that leave the midrib at a slant. It does well in cold air, which is why it fills the high mountain gardens. It is not tied to them: one organic grower in Nantou has it thriving on a hill of 400 metres.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "global-tea-hut-2018-09-p45"
     ],
     "reviewState": "approved"
   }

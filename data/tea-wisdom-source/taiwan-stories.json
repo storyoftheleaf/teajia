@@ -1,0 +1,55 @@
+{
+  "common": [
+    {
+      "name": "Qing Xin",
+      "native": "青心",
+      "meaning": "green heart",
+      "named": "leaf",
+      "leaf": "This is the bush of the high mountains. The leaf is long, narrow, dark and thick, and the plant is small, late and easily sick. It does badly in the warm lowlands and well in cold air, which is why it fills Taiwan’s high gardens. In 2011 more than half of the island’s tea land was planted with it.",
+      "story": "Lin Fengchi was a schoolteacher in Lugu with little money. In 1855 his own old teacher told him to cross the sea to Fujian and sit the imperial examination. The village paid for the journey.\n\nHe passed, ninetieth on the list. The story goes that while he was there he met people of his own clan, and one of them gave him 36 young plants from Wuyi to take home, green heart oolong. He planted twelve himself. The other twenty-four he gave to the people who had paid his way. One telling has twelve of the plants going up a small mountain by the Qilin pond, called Dong Ding, and that is where they say Dong Ding oolong begins.\n\nThe man is real. He raised a militia during the uprising of 1862, was called to Beijing for a post, and died on the way, in Tianjin, in 1867. His tomb is still in Lugu.\n\nThe plants are less certain. The Su family of Dong Ding say that they were growing tea on that mountain in the 1700s, long before him, and they have a family book to show for it. And nobody has settled whether green heart came from Wuyi, from Anxi or from Jian’ou. The name itself is explained in more than one way: some say it is for the tenderness of the fresh leaf, others for how delicate the plant is.",
+      "source": "Chinese Wikipedia on Lin Fengchi and on Dong Ding oolong. The leaf: the Tea Wisdom page on Qing Xin. The name: Global Tea Hut, August 2019",
+      "plant": "qing-xin"
+    },
+    {
+      "name": "Jin Xuan",
+      "native": "金萱",
+      "meaning": "golden daylily",
+      "named": "story",
+      "leaf": "The leaf is oval, thick and rounder than Qing Xin’s, with a yellowish cast you can see across a whole field. It gives 20 to 50 percent more tea than the older bushes. What people remember is the scent, which can be soft and creamy, like milk sweets. That is the leaf itself, and it is faint. A tea that smells strongly of milk has had flavouring added.",
+      "story": "Jin Xuan was a grandmother.\n\nHer grandson, Wu Zhenduo, was born in Fu’an, in Fujian, in 1918. He worked at a tea factory in Wuyi and crossed to Taiwan in 1947. At the tea station there he spent years among seedlings from old crosses, some going back to the 1930s, looking for one that was strong, gave plenty and tasted good. Two were left at the end. They had numbers, 2027 and 2029, and farmers called them just that, twenty-seven and twenty-nine. Many still do.\n\nIn 1981 they were given names. Twenty-seven became Jin Xuan, for his grandmother. Twenty-nine became Cui Yu, for his mother. Some tell it the other way round.",
+      "source": "Chinese Wikipedia on Wu Zhenduo and on Taiwan tea number 12",
+      "plant": "jin-xuan"
+    },
+    {
+      "name": "Cui Yu",
+      "native": "翠玉",
+      "meaning": "kingfisher jade",
+      "named": "story",
+      "leaf": "The leaf is long and pointed like an arrowhead, with side veins that leave the middle almost straight. Stand back from a field of it and the green turns bluish, like a kingfisher’s feathers. It does not like cold, so it grows low, mostly in Nantou.",
+      "story": "Cui Yu was the mother of the man who bred it, Wu Zhenduo. He named two new bushes in 1981, this one for his mother and Jin Xuan for his grandmother. Some people tell it the other way round, with the mother as Jin Xuan.\n\nThe two bushes are half sisters. They share one parent, an old Taiwan bush called hard stem, red heart.",
+      "source": "Chinese Wikipedia on Wu Zhenduo and on Dong Ding oolong, and the Tea Wisdom page on Cui Yu. The leaf: Global Tea Hut, August 2019",
+      "plant": "cui-yu"
+    },
+    {
+      "name": "Si Ji Chun",
+      "native": "四季春",
+      "meaning": "four seasons of spring",
+      "named": "story",
+      "leaf": "The leaf is round and light green, and the new buds often come up reddish. It goes on sprouting through the year the way other bushes do in spring, with at least four harvests, and it is hardier than the bushes that were bred on purpose.",
+      "story": "Nobody made this one. It turned up by itself in Muzha, in the hills of Taipei. The account usually told is that a grower there, Zhang Wenhui, noticed a single plant putting out shoots when the bushes around it did not, and took cuttings.\n\nMuzha is Tie Guan Yin country, so people took it for a child of Tie Guan Yin. The DNA points elsewhere. In 2014 it matched Qing Xin on every marker that comes down from the mother’s side.",
+      "source": "the Tea Wisdom page on Si Ji Chun, which rests on a 2014 DNA study. The leaf: Global Tea Hut, August 2019",
+      "plant": "si-ji-chun"
+    },
+    {
+      "name": "Qing Xin Da Mao",
+      "native": "青心大冇",
+      "meaning": "green heart, large and hollow",
+      "named": "leaf",
+      "leaf": "This is the bush most tied to Oriental Beauty, and its best leaf is damaged leaf. In early summer a tiny green leafhopper drinks from the young shoots. The plant answers with scents that turn to honey and ripe fruit when the tea is made. The last word of the name means hollow, not solid. It is often misprinted. The name sounds like a sister of Qing Xin, and it is not.",
+      "story": "The story goes that a farmer in the northwest of Taiwan found his garden ruined by insects. He could not bear to lose the whole crop, so he made tea of it anyway and carried it to town. A foreign trading house bought every leaf, at a good price. At home he told his neighbours, and they said he was blowing himself up. Pengfeng, in their speech, is to brag. So it became braggart’s tea.\n\nThe prettier name comes with a queen. An English merchant gave some to Queen Victoria, who watched the leaves open in a glass like a dancer and called it Oriental Beauty. Or it was Elizabeth, around 1960, after it took a silver medal in Britain. The two queens are more than fifty years apart, which says something about the story.\n\nIt has had other names. Around 1983 it was fortune and long life tea, a name given by a vice president of Taiwan, and it is also white tip oolong, for the down on its buds. In Beipu many still sell it as braggart’s tea.",
+      "source": "Chinese Wikipedia on Oriental Beauty. The leaf: the Tea Wisdom pages on this bush and on Oriental Beauty",
+      "plant": "qing-xin-da-mao"
+    }
+  ],
+  "rarer": []
+}

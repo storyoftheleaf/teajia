@@ -156,6 +156,42 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "jin-mu-dan",
+    "slug": "jin-mu-dan",
+    "kind": "cultivar",
+    "label": "Jin Mu Dan",
+    "visibility": "public",
+    "nativeName": "金牡丹",
+    "growsIn": "wuyi-mountains",
+    "bredFrom": [
+      "tie-guan-yin",
+      "huang-jin-gui"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A glossy leaf with a purple bud",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "The flower that refused an empress",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma",
+        "label": "Flowers and fruit over the roast",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jin-xuan",
     "slug": "jin-xuan",
     "kind": "cultivar",
@@ -938,44 +974,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2014-09-p29",
           "wikipedia-zh-kunming-factory-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lam-dong-province",
-    "slug": "lam-dong-province",
-    "kind": "major_region",
-    "label": "Lam Dong",
-    "visibility": "public",
-    "nativeName": "林同省",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "vietnam-wild-ancient-teas-molecules-2023",
-      "wikipedia-bao-loc",
-      "wikipedia-lam-dong"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Lam Dong is",
-        "sourceIds": [
-          "wikipedia-lam-dong"
-        ]
-      },
-      {
-        "key": "bao-loc",
-        "label": "Bao Loc and the name B'Lao",
-        "sourceIds": [
-          "wikipedia-bao-loc",
-          "wikipedia-lam-dong"
-        ]
-      },
-      {
-        "key": "green-and-oolong",
-        "label": "Green tea and Taiwanese oolong",
-        "sourceIds": [
-          "vietnam-wild-ancient-teas-molecules-2023"
         ]
       }
     ]

@@ -26,7 +26,7 @@ Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southe
 
 ## Two first bushes {#origin}
 
-Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. [cite:global-tea-hut-2018-08-p23] Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment. [cite:guo-tieguanyin-benshan-2019]
+Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. [cite:global-tea-hut-2018-08-p23] Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment. [cite:guo-tieguanyin-benshan-2019]
 
 ## Known children, unknown parents {#parentage-why}
 

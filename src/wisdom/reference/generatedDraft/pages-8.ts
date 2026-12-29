@@ -5,6 +5,44 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "lam-dong-province",
+    "slug": "lam-dong-province",
+    "kind": "major_region",
+    "label": "Lam Dong",
+    "visibility": "public",
+    "nativeName": "林同省",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "vietnam-wild-ancient-teas-molecules-2023",
+      "wikipedia-bao-loc",
+      "wikipedia-lam-dong"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Lam Dong is",
+        "sourceIds": [
+          "wikipedia-lam-dong"
+        ]
+      },
+      {
+        "key": "bao-loc",
+        "label": "Bao Loc and the name B'Lao",
+        "sourceIds": [
+          "wikipedia-bao-loc",
+          "wikipedia-lam-dong"
+        ]
+      },
+      {
+        "key": "green-and-oolong",
+        "label": "Green tea and Taiwanese oolong",
+        "sourceIds": [
+          "vietnam-wild-ancient-teas-molecules-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "lao-man-e",
     "slug": "lao-man-e",
     "kind": "tea_area",
@@ -937,30 +975,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-doi-mae-salong",
           "wikipedia-santikhiri"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mahei",
-    "slug": "mahei",
-    "kind": "tea_area",
-    "label": "Mahei",
-    "visibility": "public",
-    "nativeName": "麻黑",
-    "parentId": "greater-yiwu",
-    "leaf": "sheng",
-    "sourceIds": [
-      "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring"
-    ],
-    "sections": [
-      {
-        "key": "village-road-and-harvest",
-        "label": "The road through Mahei",
-        "sourceIds": [
-          "ma-zhefeng-mahei-road",
-          "mengla-mahei-spring"
         ]
       }
     ]

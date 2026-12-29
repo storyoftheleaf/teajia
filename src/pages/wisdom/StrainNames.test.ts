@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import groups from '../../../data/tea-wisdom-source/dancong-names.json';
 import stories from '../../../data/tea-wisdom-source/dancong-stories.json';
+import baicha from '../../../data/tea-wisdom-source/baicha-stories.json';
+import minnan from '../../../data/tea-wisdom-source/minnan-stories.json';
+import taiwan from '../../../data/tea-wisdom-source/taiwan-stories.json';
+import yancha from '../../../data/tea-wisdom-source/yancha-stories.json';
 import { findCultivarById } from '../../wisdom';
 
 interface Name { name: string; native?: string; plant?: string }
@@ -28,6 +32,19 @@ describe('the names of the Dancong bushes', () => {
       expect(entry.story.length, entry.name).toBeGreaterThan(40);
       expect(entry.source, entry.name).toBeTruthy();
       expect(['scent', 'leaf', 'tree', 'place', 'story'], entry.name).toContain(entry.named);
+      if (entry.plant) expect(findCultivarById(entry.plant), entry.name).toBeTruthy();
+    }
+  });
+
+  it('opens each rock tea, white tea and oolong bush with its leaf, then its story', () => {
+    interface Told extends Name { leaf?: string; story: string; source: string }
+    const told: Told[] = [yancha, baicha, minnan, taiwan].flatMap(list => [...list.common, ...list.rarer] as Told[]);
+    expect(new Set(told.map(entry => entry.native)).size).toBe(told.length);
+    for (const entry of told) {
+      expect(entry.leaf?.length, entry.name).toBeGreaterThan(40);
+      expect(entry.story.length, entry.name).toBeGreaterThan(40);
+      expect(entry.source, entry.name).toBeTruthy();
+      expect(`${entry.leaf} ${entry.story}`, entry.name).not.toContain('\u2014');
       if (entry.plant) expect(findCultivarById(entry.plant), entry.name).toBeTruthy();
     }
   });

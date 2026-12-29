@@ -1,9 +1,10 @@
 /**
  * The plants a tea type is picked from, near the top of its page: the ones a person is likely to meet,
  * widest made first, each name opening its story in place; then the rarer ones and every name on
- * record, folded under them. A much bigger story opens on its beginning, with Read more for the rest.
- * Only Phoenix Dancong has such lists (data/tea-wisdom-source/dancong-stories.json and
- * dancong-names.json); any other type shows nothing. A bush with its own page links to it.
+ * record, folded under them. Each opens with the leaf, shown whole, then the story; a much bigger story
+ * opens on its beginning, with Read more for the rest. The lists live in data/tea-wisdom-source/
+ * (*-stories.json, and dancong-names.json); a type without one shows nothing. A bush with its own
+ * page links to it.
  */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -13,9 +14,10 @@ import { SectionHead } from './wisdomShared';
 
 interface StrainName { name: string; native?: string; meaning?: string; plant?: string }
 interface StrainGroup { id: string; label: string; native: string; meaning?: string; names: StrainName[] }
-interface StrainStory extends StrainName { named: string; story: string; source: string }
-/** `word` is what the plants are called on the page: trees, bushes. */
-interface StrainLists { word: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[] }
+/** `leaf` is what is unique about the plant itself. */
+interface StrainStory extends StrainName { leaf?: string; story: string; source: string }
+/** `word` is what the plants are called on the page: trees, bushes. `heading` replaces "The bushes you will meet". */
+interface StrainLists { word: string; heading?: string; common: StrainStory[]; rarer?: StrainStory[]; groups?: StrainGroup[] }
 
 const LISTS: Record<string, () => Promise<StrainLists>> = {
   dancong: async () => {
@@ -25,6 +27,11 @@ const LISTS: Record<string, () => Promise<StrainLists>> = {
     ]);
     return { word: 'trees', ...stories.default, groups: names.default };
   },
+  yancha: async () => ({ word: 'bushes', ...(await import('../../../data/tea-wisdom-source/yancha-stories.json')).default }),
+  'fujian-white': async () => ({ word: 'bushes', common: (await import('../../../data/tea-wisdom-source/baicha-stories.json')).default.common }),
+  'yunnan-white': async () => ({ word: 'trees', heading: 'The tree it comes from', common: (await import('../../../data/tea-wisdom-source/baicha-stories.json')).default.rarer }),
+  tieguanyin: async () => ({ word: 'bushes', heading: 'Tie Guan Yin and its neighbours', ...(await import('../../../data/tea-wisdom-source/minnan-stories.json')).default }),
+  'taiwan-oolong': async () => ({ word: 'bushes', ...(await import('../../../data/tea-wisdom-source/taiwan-stories.json')).default }),
 };
 
 const FOLD = 'min-h-tap py-2.5 flex items-baseline gap-3 cursor-pointer list-none group [&::-webkit-details-marker]:hidden';
@@ -52,6 +59,7 @@ const StoryText: React.FC<{ entry: StrainStory }> = ({ entry }) => {
   const shown = isLong && !whole ? paragraphs.slice(0, 1) : paragraphs;
   return (
     <div className={`${MEASURE} pb-5`}>
+      {entry.leaf && <p className={`${FACT} m-0 mb-3`}>{entry.leaf}</p>}
       {shown.map(paragraph => <p key={paragraph} className={`${FACT} m-0 [&+p]:mt-3`}>{paragraph}</p>)}
       {(!isLong || whole) && <span className={`${CELL_CLASS} text-tea-text-sec block mt-2`}>From {entry.source}</span>}
       <div className="flex flex-wrap items-center gap-x-6">
@@ -108,11 +116,11 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
     return () => { live = false; };
   }, [typeId]);
   if (!lists) return null;
-  const { word, common, rarer = [], groups = [] } = lists;
+  const { word, heading, common, rarer = [], groups = [] } = lists;
 
   return (
     <section id="bushes" className={SPACE.section} aria-labelledby="bushes-heading">
-      <SectionHead id="bushes-heading" label={`The ${word} you will meet`} count={common.length} />
+      <SectionHead id="bushes-heading" label={heading ?? `The ${word} you will meet`} count={common.length} />
       <StoryFolds entries={common} />
       {rarer.length > 0 && (
         <details id="rarer-bushes" className={`${RULE_FULL} group/more mt-6`}>

@@ -2466,5 +2466,81 @@
         "Dan Cong Oolong": {}
       }
     }
+  },
+  "rui-xiang": {
+    "why": "New plant record with its sourced page, 2026-12-29.",
+    "chineseName": "瑞香",
+    "altNames": [
+      "305"
+    ],
+    "originCountry": "China",
+    "originRegion": "Fujian",
+    "developedYear": 2003,
+    "parentage": "Huang Jin Gui (Huang Dan) seedling",
+    "meaning": "Fragrance of Good Fortune",
+    "story": {
+      "description": "What stands out about Rui Xiang is how forgiving it is. Chen Rongbing, who bred it, says it makes good green tea, red tea or oolong and does not ask for much skill. As rock tea it smells of flowers and sweet fruit, and he says that at its best some people take it for Rou Gui. It is picked a week to ten days after its mother, Huang Dan, the Anxi bush also sold as Huang Jin Gui.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Wuyi Rock Oolong": {}
+      },
+      "sensory": null
+    }
+  },
+  "jin-mu-dan": {
+    "why": "New plant record with its sourced page, 2026-12-29.",
+    "chineseName": "金牡丹",
+    "altNames": [
+      "Golden Peony"
+    ],
+    "originCountry": "China",
+    "originRegion": "Fujian",
+    "developedYear": null,
+    "parentage": "Tie Guan Yin x Huang Jin Gui (Huang Dan)",
+    "meaning": "Golden Peony",
+    "story": {
+      "description": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Wuyi Rock Oolong": {}
+      },
+      "sensory": null
+    }
+  },
+  "qi-dan": {
+    "why": "New plant record with its sourced page, 2026-12-29.",
+    "chineseName": "奇丹",
+    "altNames": [],
+    "originCountry": "China",
+    "originRegion": "Wuyi Mountains (Fujian)",
+    "developedYear": null,
+    "parentage": null,
+    "meaning": "Rare Red",
+    "story": {
+      "description": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": {
+        "Wuyi Rock Oolong": {}
+      },
+      "sensory": null
+    }
   }
 }
