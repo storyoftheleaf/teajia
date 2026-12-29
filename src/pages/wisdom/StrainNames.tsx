@@ -170,15 +170,17 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
   }, [lists, shown]);
   if (!lists) return null;
   const { word, heading, common, rarer = [], groups = [] } = lists;
+  // One or two names leave nothing to give way, so they stay a list.
+  const few = common.length + rarer.length < 3;
 
   return (
     <section id="bushes" className={SPACE.section} aria-labelledby="bushes-heading">
       <SectionHead id="bushes-heading" label={heading ?? `The ${word} you will meet`} count={common.length} />
-      {asList ? <StoryFolds entries={shown} /> : (
-        <NamesZoom items={items} kin={kin} label={heading ?? `The ${word} you will meet`} onMissing={() => { if (rarer.length) setWithRarer(true); }}
+      {asList || few ? <StoryFolds entries={shown} /> : (
+        <NamesZoom items={items} kin={kin} label={heading ?? `The ${word} you will meet`} onMissing={id => { const known = !withRarer && rarer.some(entry => idOf(entry) === id); if (known) setWithRarer(true); return known; }}
           page={(id, go) => strainPage(shown.find(entry => idOf(entry) === id) ?? shown[0], lists, go)} />
       )}
-      <div className={`${RULE_FULL} flex flex-wrap items-center gap-x-6`}>
+      {!few && <div className={`${RULE_FULL} flex flex-wrap items-center gap-x-6`}>
         {rarer.length > 0 && (
           <button type="button" id="rarer-bushes" aria-expanded={withRarer} className={`${CELL_CLASS} ${QUIET_LINK} min-h-tap`} onClick={() => setWithRarer(value => !value)}>
             {withRarer ? `Hide the rarer ${word}` : `Show ${rarer.length} rarer ${word}`}
@@ -187,7 +189,7 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
         <button type="button" aria-pressed={asList} className={`${CELL_CLASS} ${QUIET_LINK} min-h-tap`} onClick={() => setAsList(value => !value)}>
           {asList ? 'Zoom into them' : 'Read them as a list'}
         </button>
-      </div>
+      </div>}
       {groups.length > 0 && (
         <details id="names" className={`${RULE_FULL} group/more`}>
           <summary className={FOLD}>

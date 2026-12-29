@@ -24,8 +24,8 @@ export interface NamesZoomProps {
   /** Names tied to this one: they give way last. */
   kin?: (id: string) => string[];
   label: string;
-  /** Asked for a name that is not in `items` yet: add it, so it can open. */
-  onMissing?: (id: string) => void;
+  /** Asked for a name that is not in `items`: add it so it can open and answer true, or answer false. */
+  onMissing?: (id: string) => boolean;
 }
 
 const NO_KIN: ReadonlySet<number> = new Set();
@@ -77,7 +77,7 @@ const NamesZoom: React.FC<NamesZoomProps> = ({ items, page, kin, label, onMissin
     const id = wanted.current;
     if (!id) return;
     const index = latest.current.items.findIndex(item => item.id === id);
-    if (index < 0) { latest.current.onMissing?.(id); return; }
+    if (index < 0) { if (!latest.current.onMissing?.(id)) { wanted.current = null; latest.current.setOpen(null, { refine: true }); } return; }
     wanted.current = null;
     queueMicrotask(() => engine.current?.open(index, undefined, true));
   }, [key]);

@@ -15,7 +15,7 @@ export interface StageHooks {
   kinOf: (index: number) => ReadonlySet<number>;
 }
 
-const HEAD_REST = 44, HEAD_DEEP = 84, TEASER_ROOM = 104, PHONE = 820, FOLLOW = 22, HOVER = 11, DIVE_MS = 620;
+const HEAD_REST = 44, HEAD_DEEP = 84, TEASER_ROOM = 104, SMALL = '(max-width: 819px), (max-height: 499px)', FOLLOW = 22, HOVER = 11, DIVE_MS = 620;
 
 export class NamesZoomStage {
   private rows: Row[] = [];
@@ -79,7 +79,8 @@ export class NamesZoomStage {
     this.run();
   }
 
-  private get phone() { return window.innerWidth < PHONE; }
+  /** Too small to show a page whole: it is one column that scrolls. A phone, held either way, or a small window. */
+  private get phone() { return window.matchMedia(SMALL).matches; }
   private full(): Box { return { x: 0, y: 0, w: document.documentElement.clientWidth, h: window.innerHeight }; }
   private rest(): Box { const r = this.hold.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
 
@@ -130,6 +131,7 @@ export class NamesZoomStage {
       if (now - this.outAt < INERTIA_MS) { event.preventDefault(); this.outAt = now; }
       return;
     }
+    if (this.phone && this.seen >= 1 && !event.ctrlKey) return;
     event.preventDefault();
     this.move(wheelStep(event), event.clientX, event.clientY);
   }
