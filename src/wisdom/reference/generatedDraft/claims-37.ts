@@ -5,6 +5,48 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "mengding-huangya:sweetness-why",
+    "pageId": "mengding-huangya",
+    "sectionKey": "sweetness-why",
+    "label": "Which round does the work",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "mengding"
+      ],
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Taste, colour and aroma through processing, Fuxuan 9 buds",
+    "text": "Two 2026 studies from Sichuan followed this tea from fresh bud to finish. The taste went from grassy and astringent to sweet and mellow. Sweetness and savour rose clearly after the second yellowing, and by the third they had stopped changing much. The colour turned most visibly between the first and second. The sweet smell kept climbing through all three rounds, while the clean, fresh note slipped a little. The chemists named beta ionone, linalool and a handful of aldehydes among the main compounds behind the aroma. The taste study used buds of one modern cultivar, Fuxuan 9, so other bushes may behave differently.",
+    "sourceIds": [
+      "mengding-bud-yellow-aroma-2026",
+      "mengding-bud-yellow-taste-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Taste, colour and aroma through processing, Fuxuan 9 buds",
+        "text": "Two 2026 studies from Sichuan followed this tea from fresh bud to finish. The taste went from grassy and astringent to sweet and mellow. Sweetness and savour rose clearly after the second yellowing, and by the third they had stopped changing much. The colour turned most visibly between the first and second. The sweet smell kept climbing through all three rounds, while the clean, fresh note slipped a little. The chemists named beta ionone, linalool and a handful of aldehydes among the main compounds behind the aroma. The taste study used buds of one modern cultivar, Fuxuan 9, so other bushes may behave differently.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each stage claim read in the results of the two studies; third round claim narrowed to taste",
+        "evidenceIds": [
+          "EVIDENCE-30FE294896581C498820235A",
+          "EVIDENCE-7E4EA78576F55C4D5BD02586"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mengding-mountain-ya-an:cloud-why",
     "pageId": "mengding-mountain-ya-an",
     "sectionKey": "cloud-why",
@@ -930,38 +972,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": [
           "EVIDENCE-17B9BF842F4540ED9693D09D"
-        ]
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "menghai-tea-mountain-circuit:reading-the-circuit",
-    "pageId": "menghai-tea-mountain-circuit",
-    "sectionKey": "reading-the-circuit",
-    "label": "Reading the circuit",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Menghai Tea Mountain Circuit",
-    "text": "The published circuit begins at Nannuo and ends at Lao Man’e over roughly 78.5 kilometres, passing tea gardens and communities associated with Hani, Lahu, and Bulang peoples. Those route details support travel context; they do not prove that every tea sold under a stop name came from that place.",
-    "sourceIds": [
-      "ctma-menghai-seven-mountains-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Menghai Tea Mountain Circuit",
-        "text": "The published circuit begins at Nannuo and ends at Lao Man’e over roughly 78.5 kilometres, passing tea gardens and communities associated with Hani, Lahu, and Bulang peoples. Those route details support travel context; they do not prove that every tea sold under a stop name came from that place.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-4FD67B451554ADAAE0FEBF68"
         ]
       }
     ],

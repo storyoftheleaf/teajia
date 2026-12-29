@@ -502,7 +502,7 @@ export const PART: readonly PublicClaim[] = [
       {
         "original": "鸭屎香",
         "pinyin": "ya shi xiang",
-        "gloss": "duck dung aroma"
+        "gloss": "duck shit aroma"
       }
     ],
     "rev": 1,

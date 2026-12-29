@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "[Ya Shi Xiang](dancong:ya-shi-xiang) (鸭屎香), named for duck dung, is the market name for one line of [Phoenix Dancong](dancong:definition), the [oolong](oolong:definition) of Phoenix Mountain. The line is traced to Pingkengtou village. Three stories explain the name, and all are told only as stories: that it was chosen to keep thieves away from the bush, that it comes from the yellow local earth called duck dung soil, and that duck droppings lay on the bush. A second name, Yinhua Xiang, silver flower, was put forward in 2014, though many sellers keep the old one."
+        "text": "[Ya Shi Xiang](dancong:ya-shi-xiang) (鸭屎香), named for duck shit, is the market name for one line of [Phoenix Dancong](dancong:definition), the [oolong](oolong:definition) of Phoenix Mountain. The line is traced to Pingkengtou village. Three stories explain the name, and all are told only as stories: that it was chosen to keep thieves away from the bush, that it comes from the yellow local earth called duck shit soil, and that duck shit lay on the bush. A second name, Yinhua Xiang, silver flower, was put forward in 2014, though many sellers keep the old one."
       },
       {
         "layer": "place",
@@ -44,7 +44,7 @@
   "claimUses": [
     {
       "claimId": "dancong:ya-shi-xiang",
-      "rev": 1
+      "rev": 2
     },
     {
       "claimId": "dancong:definition",
