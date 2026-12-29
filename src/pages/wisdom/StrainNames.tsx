@@ -175,6 +175,11 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
     const name = shown.find(entry => idOf(entry) === id)?.name;
     return name ? (lists?.threads ?? []).filter(thread => name in thread.names).flatMap(thread => Object.keys(thread.names)).filter(other => other !== name).map(other => idOf({ name: other })) : [];
   }, [lists, shown]);
+  // The names arrive after the page, so a link to them lands once they are here.
+  useEffect(() => {
+    const target = decodeURIComponent(window.location.hash.slice(1));
+    if (lists && ['bushes', 'names', 'threads'].includes(target)) document.getElementById(target)?.scrollIntoView();
+  }, [lists]);
   if (!lists) return null;
   const { word, heading, common, rarer = [], groups = [] } = lists;
   // One or two names leave nothing to give way, so they stay a list.
@@ -191,7 +196,7 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
 
   return (
     <>
-    <section id="bushes" className={SPACE.section} aria-labelledby="bushes-heading">
+    <section id="bushes" className={`${SPACE.section} scroll-mt-20`} aria-labelledby="bushes-heading">
       <SectionHead id="bushes-heading" label={heading ?? `The ${word} you will meet`} count={common.length} />
       {asList || few ? <StoryFolds entries={shown} /> : (
         <NamesZoom items={items} kin={kin} label={heading ?? `The ${word} you will meet`} onMissing={id => { const known = !withRarer && rarer.some(entry => idOf(entry) === id); if (known) setWithRarer(true); return known; }}

@@ -60,7 +60,7 @@ const PhoenixThreads: React.FC<{ threads: MountainThread[]; trees: MountainTree[
   const pick = (index: number) => { setChosen(index); if (!roomy || (frame.current?.getBoundingClientRect().top ?? 0) < 0) frame.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
 
   return (
-    <section id="threads" className={SPACE.section} aria-labelledby="threads-heading">
+    <section id="threads" className={`${SPACE.section} scroll-mt-20`} aria-labelledby="threads-heading">
       <SectionHead id="threads-heading" label="What ties them together" />
       <div className="phoenix-threads">
         <div aria-live="polite">
