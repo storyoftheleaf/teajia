@@ -4,7 +4,7 @@ kg:
   id: teajia:whatsapp-orders
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Website order confirmations from the existing Teajia WhatsApp

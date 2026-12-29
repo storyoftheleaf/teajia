@@ -4,7 +4,7 @@ kg:
   id: teajia:payment-notices
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["teajia:us-shipping"]
 ---

@@ -1,5 +1,6 @@
 {
   "project": "teajia",
+  "readBoundary": "public",
   "neighbours": ["ar-create"],
   "pages": [
     "docs/*.md",

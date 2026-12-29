@@ -4,7 +4,7 @@ kg:
   id: teajia:australia-launch
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Australia Launch Playbook

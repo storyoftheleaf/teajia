@@ -4,7 +4,7 @@ kg:
   id: teajia:opening-stock
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Opening Stock CSV Guide

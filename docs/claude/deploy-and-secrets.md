@@ -4,7 +4,7 @@ kg:
   id: teajia:deploy-rules
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Deploy, migrations and secrets

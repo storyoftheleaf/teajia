@@ -4,7 +4,7 @@ kg:
   id: teajia:launch-evidence
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["teajia:direction"]
 ---

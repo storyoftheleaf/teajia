@@ -4,7 +4,7 @@ kg:
   id: teajia:ar-create-handoff
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["teajia:ar-create-connection", "teajia:ar-create-link"]
 ---

@@ -4,7 +4,7 @@ kg:
   id: teajia:speed-rules
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Speed: the front page is there the moment you type teajia.com

@@ -4,7 +4,7 @@ kg:
   id: teajia:layout-rules
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Layout: bottom nav, InventoryView height chain, desktop/mobile, buttons

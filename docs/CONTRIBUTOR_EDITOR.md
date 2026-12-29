@@ -4,7 +4,7 @@ kg:
   id: teajia:contributor-editor
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # The contributor editor

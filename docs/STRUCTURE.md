@@ -4,7 +4,7 @@ kg:
   id: teajia:file-map
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Where things live

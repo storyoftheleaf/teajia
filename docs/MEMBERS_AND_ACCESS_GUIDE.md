@@ -4,7 +4,7 @@ kg:
   id: teajia:members-and-access
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Members and Access Guide

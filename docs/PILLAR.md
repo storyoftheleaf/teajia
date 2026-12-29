@@ -4,7 +4,7 @@ kg:
   id: teajia:pillar
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Teajia

@@ -4,7 +4,7 @@ kg:
   id: teajia:releases
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Worker-first releases

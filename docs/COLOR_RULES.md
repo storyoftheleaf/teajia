@@ -4,7 +4,7 @@ kg:
   id: teajia:color-rules
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # COLOR_RULES.md: Teajia Structural Color & Styling Rules
