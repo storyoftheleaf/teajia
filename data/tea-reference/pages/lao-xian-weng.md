@@ -14,7 +14,7 @@ source_ids:
 
 ## The old immortal {#definition}
 
-Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants.
+Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.
 
 ## What the mother line says {#dna-why}
 

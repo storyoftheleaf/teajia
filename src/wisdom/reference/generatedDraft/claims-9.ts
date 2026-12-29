@@ -5,6 +5,42 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "cha-wang-shu:definition-line",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "definition-line",
+    "label": "What it is, in one line",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "cha-wang-shu"
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Line: what the words name",
+    "text": "A tea king tree, cha wang shu, is the one old tree a village or tea mountain names above its others.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Line: what the words name",
+        "text": "A tea king tree, cha wang shu, is the one old tree a village or tea mountain names above its others.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The line says only what agreed point 1 gives, the one old tree a village or tea mountain holds above its others, in one whole sentence under 25 words.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "cha-wang-shu:definition-why",
     "pageId": "cha-wang-shu",
     "sectionKey": "definition-why",
@@ -902,66 +938,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-51BF753D5B8142E5D28113BB",
           "EVIDENCE-D8A3DF053BF067521864E32E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "china-national-tea-corporation:today",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "today",
-    "label": "Where the company stands now",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
-    },
-    "terms": [
-      {
-        "original": "海堤",
-        "pinyin": "hai di",
-        "gloss": "Sea Dyke"
-      },
-      {
-        "original": "猴王",
-        "pinyin": "hou wang",
-        "gloss": "Monkey King"
-      }
-    ],
-    "rev": 2,
-    "scope": "ownership at the time of reading",
-    "text": "The company belongs to COFCO, the state grain and food group. Zhong Cha is one of several tea brands it owns, beside Butterfly, Sea Dyke and Monkey King. The mark on a cake today is a company brand, and it no longer means one of the old Yunnan state factories.",
-    "sourceIds": [
-      "wikipedia-zh-chinatea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Present ownership by COFCO and the brand's current use",
-        "text": "The company is now part of COFCO, the state grain and food group, and it still sells tea, pu’er among it, under the Zhong Cha name. The sources differ on when it became a COFCO subsidiary, with dates in the mid 2000s given, and one account says the brand was briefly set aside and then brought back. That brief gap is reported by only a few places, so it is not stated as settled.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "ownership at the time of reading",
-        "text": "The company belongs to COFCO, the state grain and food group. Zhong Cha is one of several tea brands it owns, beside Butterfly, Sea Dyke and Monkey King. The mark on a cake today is a company brand, and it no longer means one of the old Yunnan state factories.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: quote opened under the entry's present address",
-        "evidenceIds": [
-          "EVIDENCE-06F96B578691D6EB4C841BB5"
         ]
       }
     ],

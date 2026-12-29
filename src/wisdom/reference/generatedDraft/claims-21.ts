@@ -5,6 +5,86 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "hekai:people",
+    "pageId": "hekai",
+    "sectionKey": "people",
+    "label": "The Lahu and an older planting",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "拉祜",
+        "pinyin": "Lahu",
+        "gloss": "a mountain people of southwest Yunnan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Planting history and Lahu tea.",
+    "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p39",
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Planting history and Lahu tea.",
+        "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources read and the wording follows them.",
+        "evidenceIds": [
+          "EVIDENCE-1A74A89C13C7856054872C33",
+          "EVIDENCE-B7A9B52EBDD2552F242420C8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:umbrella-trees",
+    "pageId": "hekai",
+    "sectionKey": "umbrella-trees",
+    "label": "Trees shaped by their pickers",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The form of Hekai's old trees.",
+    "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The form of Hekai's old trees.",
+        "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut, which gives the picking as the likely cause.",
+        "evidenceIds": [
+          "EVIDENCE-7A244E736BB93994C21395D2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "hekai:where-it-is",
     "pageId": "hekai",
     "sectionKey": "where-it-is",
@@ -887,89 +967,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-C5161DE50A018FC757D3E190",
           "EVIDENCE-1FAADEA35C178746CD0FC7B8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hong-yu:history",
-    "pageId": "hong-yu",
-    "sectionKey": "history",
-    "label": "Half a century to a name",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Breeding and naming",
-    "text": "In 1925, under Japanese rule, Assam tea was brought to Taiwan and planted around Yuchi, where a station was set up to work on black tea. The crosses that led to Hong Yu were made there after the war, and the plant was only named as a cultivar in 1999, about half a century later. The name Ruby was chosen in 2003 through an open call to tea drinkers.",
-    "sourceIds": [
-      "global-tea-hut-2016-03-p3",
-      "wikipedia-ttes-18"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Breeding and naming",
-        "text": "In 1925, under Japanese rule, Assam tea was brought to Taiwan and planted around Yuchi, where a station was set up to work on black tea. The crosses that led to Hong Yu were made there after the war, and the plant was only named as a cultivar in 1999, about half a century later. The name Ruby was chosen in 2003 through an open call to tea drinkers.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1925, 1999 and 2003 each opened",
-        "evidenceIds": [
-          "EVIDENCE-2E998CC8E086004C2A8A5FC7",
-          "EVIDENCE-D414C18991E9CF2FAFAD3513"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hong-yu:leaf-why",
-    "pageId": "hong-yu",
-    "sectionKey": "leaf-why",
-    "label": "Why the colour runs deep",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yu"
-    },
-    "terms": [
-      {
-        "original": "茶黄素",
-        "pinyin": "cha huang su",
-        "gloss": "theaflavins, the orange pigments of black tea"
-      },
-      {
-        "original": "水杨酸甲酯",
-        "pinyin": "shui yang suan jia zhi",
-        "gloss": "methyl salicylate"
-      }
-    ],
-    "rev": 1,
-    "scope": "Leaf chemistry, and what is not yet measured",
-    "text": "The deep colour of black tea comes from catechins in the fresh leaf, which oxidise into orange pigments called theaflavins and then darken further. Hong Yu starts with more catechins than Qing Xin. In a 2025 study the two were made into black tea the same way, and Hong Yu formed more theaflavins and gave a deeper orange liquor, although the oxidising enzyme was equally active in both. The mint is less settled. In black teas from Guangdong, minty notes are traced to methyl salicylate, the wintergreen compound, or to citral. Whether the same compounds give Hong Yu its mint is not yet shown.",
-    "sourceIds": [
-      "chen-tea-colour-2025",
-      "wang-guangdong-black-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf chemistry, and what is not yet measured",
-        "text": "The deep colour of black tea comes from catechins in the fresh leaf, which oxidise into orange pigments called theaflavins and then darken further. Hong Yu starts with more catechins than Qing Xin. In a 2025 study the two were made into black tea the same way, and Hong Yu formed more theaflavins and gave a deeper orange liquor, although the oxidising enzyme was equally active in both. The mint is less settled. In black teas from Guangdong, minty notes are traced to methyl salicylate, the wintergreen compound, or to citral. Whether the same compounds give Hong Yu its mint is not yet shown.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Colour, theaflavins and equal enzyme activity checked in the 2025 study; mint limited to what was measured",
-        "evidenceIds": [
-          "EVIDENCE-C836E1515172C7927D917B1E",
-          "EVIDENCE-F857A6B9C27A69369C0B23F0"
         ]
       }
     ],

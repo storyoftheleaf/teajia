@@ -704,6 +704,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "story",
+          "label": "Eight cuttings that lived",
+          "text": "The story most often told begins in 1898, when a grower from Li Zai Ping, on Wudong, took cuttings from an old dark leafed tree and eight of them lived. They were planted in different gardens and grew into different shapes, yet the tea from all eight was as good as the mother tree's. In 1958 visitors came to see them and were reminded of the eight immortals, each crossing the sea in their own way. Accounts differ on who the visitors were.",
+          "sourceIds": []
+        },
+        {
           "key": "plant",
           "label": "One name, many bushes",
           "text": "Cuttings and grafts carry a bush forward unchanged in its genes, which is how a few famous trees become a strain. Dancong growers have long done this with admired trees, and some of the second and third generation plants are now old themselves. So Ba Xian on a packet usually means a descendant of the early bushes, grown elsewhere on the mountain or below it. It does not mean leaf from those first trees, and it says nothing about the age of the bush.",
@@ -4641,7 +4647,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "The toad",
-          "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+          "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
           "sourceIds": []
         }
       ]
@@ -7190,7 +7196,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "The old immortal",
-          "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants.",
+          "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
           "sourceIds": []
         },
         {
@@ -7300,7 +7306,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "The tree that was struck",
-          "text": "Lei Kou Chai means wood struck by lightning. Its mother tree on Phoenix Mountain was hit in a storm and lived, and the bushes grown from it carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower.",
+          "text": "Lei Kou Chai means wood struck by lightning. The story told of its mother tree on Phoenix Mountain is that lightning struck it and it slowly died, but cuttings were taken in time, and the bushes grown from them carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower.",
           "sourceIds": []
         },
         {
@@ -7423,6 +7429,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2022-06-p23"
           ]
+        },
+        {
+          "key": "story",
+          "label": "Picked out at Ling Tou",
+          "text": "The bush was picked out at Ling Tou around 1961, by most accounts, because it budded early and its young leaf was so yellow a green. Accounts differ on who first found it. It is recorded as a provincial variety in 1988 and a national one in 2002.",
+          "sourceIds": []
         }
       ]
     },
@@ -9175,6 +9187,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2018-07-p4",
             "global-tea-hut-2022-06-p23"
           ]
+        },
+        {
+          "key": "sweet-potato-tree",
+          "label": "The sweet potato tree",
+          "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
+          "sourceIds": []
         },
         {
           "key": "plant",
@@ -14010,6 +14028,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "story",
+          "label": "A scent that goes up",
+          "text": "In some accounts this tea is also called Jiang Mu Xiang, ginger root, for a light ginger warmth in the cup. The grander name comes with a story: when the tea was being made, its scent rose so strongly that it seemed to go on up to the sky. The two names are not always given to the same bush.",
+          "sourceIds": []
+        },
+        {
           "key": "lookalikes",
           "label": "Jiang Mu Xiang, its near namesake",
           "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
@@ -16183,6 +16207,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2022-06-p23"
           ]
+        },
+        {
+          "key": "story",
+          "label": "Why the night",
+          "text": "Two reasons are given for the name. One is the flower: the finished tea recalls a blossom that opens its scent after dark. The other comes from the workroom. Dancong leaf is picked by day and shaken by night, and some growers say that with this one the fragrance rises through the small hours, stronger after each round, until the leaf goes into the hot pan.",
+          "sourceIds": []
         }
       ]
     },

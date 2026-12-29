@@ -5,6 +5,78 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "darjeeling:flushes",
+    "pageId": "darjeeling",
+    "sectionKey": "flushes",
+    "label": "Four flushes and the muscatel",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "darjeeling"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The seasonal pluckings as usually described",
+    "text": "The year runs from March to November in four pluckings, called flushes. The first, after winter dormancy, is light, floral and a little astringent. The second, in May and June, follows attacks by a leafhopper and a small moth, and carries the muscatel note that Darjeeling is known for. Monsoon leaf grows fast, is milder in flavour and often goes into blends. The autumn flush echoes the second more quietly.",
+    "sourceIds": [
+      "wikipedia-darjeeling-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The seasonal pluckings as usually described",
+        "text": "The year runs from March to November in four pluckings, called flushes. The first, after winter dormancy, is light, floral and a little astringent. The second, in May and June, follows attacks by a leafhopper and a small moth, and carries the muscatel note that Darjeeling is known for. Monsoon leaf grows fast, is milder in flavour and often goes into blends. The autumn flush echoes the second more quietly.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Flushes and insects read in the tea article",
+        "evidenceIds": [
+          "EVIDENCE-02957EA7EE0E898DCB8041A9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "darjeeling:history",
+    "pageId": "darjeeling",
+    "sectionKey": "history",
+    "label": "China bushes on a Himalayan slope",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "darjeeling"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Founding of the gardens and the planting stock",
+    "text": "Archibald Campbell, an East India Company officer developing the district as a hill station, planted Chinese tea there in 1841. Both Chinese and Assam plants were tried, and the small-leaf Chinese kind took to the cool slopes while Assam tea wanted more warmth and rain. Commercial gardens followed in the 1850s, worked largely by Gorkha and Lepcha people who came from Nepal and Sikkim. Newer plantings mostly come from cuttings of a few selected bushes and less from seed.",
+    "sourceIds": [
+      "wikipedia-darjeeling-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Founding of the gardens and the planting stock",
+        "text": "Archibald Campbell, an East India Company officer developing the district as a hill station, planted Chinese tea there in 1841. Both Chinese and Assam plants were tried, and the small-leaf Chinese kind took to the cool slopes while Assam tea wanted more warmth and rain. Commercial gardens followed in the 1850s, worked largely by Gorkha and Lepcha people who came from Nepal and Sikkim. Newer plantings mostly come from cuttings of a few selected bushes and less from seed.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1841, plant types and workers read in the tea article",
+        "evidenceIds": [
+          "EVIDENCE-F5C87DCFCD7FCA62894EF109"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "darjeeling:season-why",
     "pageId": "darjeeling",
     "sectionKey": "season-why",
@@ -858,102 +930,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-24",
         "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dong-ding:after-quake",
-    "pageId": "dong-ding",
-    "sectionKey": "after-quake",
-    "label": "A honeyed offshoot",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贵妃茶",
-        "pinyin": "guifei cha",
-        "gloss": "consort tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Guifei style",
-    "text": "After the 1999 earthquake and a 2001 typhoon battered Lugu, growers let leafhoppers bite the summer leaf and worked it with Dong Ding methods, giving a style with lychee and honey scents called Guifei, or consort, tea. It gave a new use to summer leaf, which had been slipping out of the market as a cheap grade.",
-    "sourceIds": [
-      "wikipedia-zh-dongding"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Guifei style",
-        "text": "After the 1999 earthquake and a 2001 typhoon battered Lugu, growers let leafhoppers bite the summer leaf and worked it with Dong Ding methods, giving a style with lychee and honey scents called Guifei, or consort, tea. It gave a new use to summer leaf, which had been slipping out of the market as a cheap grade.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the encyclopedia",
-        "evidenceIds": [
-          "EVIDENCE-037A4A19AB5585779913CB33"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dong-ding:competition-history",
-    "pageId": "dong-ding",
-    "sectionKey": "competition-history",
-    "label": "The contest that set the taste",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "红水",
-        "pinyin": "hongshui",
-        "gloss": "red water"
-      }
-    ],
-    "rev": 1,
-    "scope": "competitions and changing style",
-    "text": "Lugu's farmers' cooperative ran its first tea competition in 1976, and by 1986 it drew more than 3,000 entries. The first judge, Wu Zhenduo, gave top place to a tea that joined the flower scent of light Baozhong with the fuller body of Tieguanyin. One account traces the island's swing toward lighter, greener oolong to that choice. Traditional makers kept the darker style, and many dislike calling it red water, a phrase they used for a roast gone wrong.",
-    "sourceIds": [
-      "global-tea-hut-2016-01-p11",
-      "global-tea-hut-2022-12-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "competitions and changing style",
-        "text": "Lugu's farmers' cooperative ran its first tea competition in 1976, and by 1986 it drew more than 3,000 entries. The first judge, Wu Zhenduo, gave top place to a tea that joined the flower scent of light Baozhong with the fuller body of Tieguanyin. One account traces the island's swing toward lighter, greener oolong to that choice. Traditional makers kept the darker style, and many dislike calling it red water, a phrase they used for a roast gone wrong.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1976, 1986 and first judge read in two GTH articles",
-        "evidenceIds": [
-          "EVIDENCE-775A862BDCEFDCAFB98508A3",
-          "EVIDENCE-783424438C396BC90279EF9A"
-        ]
       }
     ],
     "pageVisibility": "public"

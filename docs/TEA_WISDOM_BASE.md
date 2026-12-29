@@ -118,7 +118,7 @@ Returns the type, form, variety, cultivar, region, country and year it can estab
 | Holding | Count | Source |
 |---|---|---|
 | Tea varieties | 316 | Hand-built, powers capture autocomplete |
-| Cultivars | 104 | Research corpus, all with description, 44 with breeding lineage. Phoenix Dancong also holds every name its bushes go by, sorted by scent, in `data/tea-wisdom-source/dancong-names.json` (`StrainNames` on its type page) |
+| Cultivars | 104 | Research corpus, all with description, 44 with breeding lineage. Phoenix Dancong also holds every name its bushes go by, sorted by scent, in `data/tea-wisdom-source/dancong-names.json`, and the common and rarer bushes with the story of each name in `dancong-stories.json` beside it (`StrainNames` on its type page) |
 | Growing regions | 98 researched + working list, 182 merged | Research corpus, grown from Adrian's own write-ups |
 | Producers | 10 | Factories, houses and brands read out of Adrian's write-ups |
 | Marks | 15 | Recipe numbers, seals and labels; 8 linked to a producer we hold |

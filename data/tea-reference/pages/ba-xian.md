@@ -24,6 +24,10 @@ Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountai
 
 The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. [cite:global-tea-hut-2022-06-p23] In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.
 
+## Eight cuttings that lived {#story}
+
+The story most often told begins in 1898, when a grower from Li Zai Ping, on Wudong, took cuttings from an old dark leafed tree and eight of them lived. They were planted in different gardens and grew into different shapes, yet the tea from all eight was as good as the mother tree's. In 1958 visitors came to see them and were reminded of the eight immortals, each crossing the sea in their own way. Accounts differ on who the visitors were.
+
 ## One name, many bushes {#plant}
 
 Cuttings and grafts carry a bush forward unchanged in its genes, which is how a few famous trees become a strain. Dancong growers have long done this with admired trees, and some of the second and third generation plants are now old themselves. [cite:global-tea-hut-2018-07-p4] So Ba Xian on a packet usually means a descendant of the early bushes, grown elsewhere on the mountain or below it. It does not mean leaf from those first trees, and it says nothing about the age of the bush.

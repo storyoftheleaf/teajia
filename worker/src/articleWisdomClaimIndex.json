@@ -793,6 +793,17 @@
     ]
   },
   {
+    "id": "ba-xian:story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The story most often told begins in 1898, when a grower from Li Zai Ping, on Wudong, took cuttings from an old dark leafed tree and eight of them lived. They were planted in different gardens and grew into different shapes, yet the tea from all eight was as good as the mother tree's. In 1958 visitors came to see them and were reminded of the eight immortals, each crossing the sea in their own way. Accounts differ on who the visitors were."
+      }
+    ]
+  },
+  {
     "id": "bai-hao-yin-zhen:definition",
     "public": true,
     "withdrawn": false,
@@ -5017,6 +5028,10 @@
       {
         "rev": 1,
         "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name."
+      },
+      {
+        "rev": 2,
+        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name."
       }
     ]
   },
@@ -7353,6 +7368,10 @@
       {
         "rev": 1,
         "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants."
+      },
+      {
+        "rev": 2,
+        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants."
       }
     ]
   },
@@ -7489,6 +7508,10 @@
       {
         "rev": 1,
         "text": "Lei Kou Chai means wood struck by lightning. Its mother tree on Phoenix Mountain was hit in a storm and lived, and the bushes grown from it carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower."
+      },
+      {
+        "rev": 2,
+        "text": "Lei Kou Chai means wood struck by lightning. The story told of its mother tree on Phoenix Mountain is that lightning struck it and it slowly died, but cuttings were taken in time, and the bushes grown from them carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower."
       }
     ]
   },
@@ -7614,6 +7637,17 @@
       {
         "rev": 1,
         "text": "Ling Tou Dancong is also called Bai Ye, white leaf, because its leaf is a paler, yellower green than that of the dark leafed bushes. It was picked out of Phoenix Shuixian at Ling Tou village in Raoping, the county beside Phoenix Mountain, and is now a national variety. Much of what is sold as Mi Lan Xiang, honey orchid, is made from it, and its own scent is honey."
+      }
+    ]
+  },
+  {
+    "id": "ling-tou-dancong:story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The bush was picked out at Ling Tou around 1961, by most accounts, because it budded early and its young leaf was so yellow a green. Accounts differ on who first found it. It is recorded as a provincial variety in 1988 and a national one in 2002."
       }
     ]
   },
@@ -9451,6 +9485,17 @@
       {
         "rev": 1,
         "text": "Dancong growers traditionally let the bushes grow without clipping. In recent years some gardens have begun to prune every year to make production more efficient. A 2021 study set the two side by side in one garden in Lingtou village, on bushes all 32 years old. The clipped ones were kept at 80 to 90 centimetres. The ones never pruned stood over 260. Leaf from the tall bushes had more free amino acids, the savoury and sweet side of tea, more of the flower and honey aroma compounds, and fewer of the catechins that bring bitterness. Twenty trained tasters, who did not know which was which, scored the oolong from the unpruned bushes higher for both aroma and taste."
+      }
+    ]
+  },
+  {
+    "id": "mi-lan-xiang:sweet-potato-tree",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line."
       }
     ]
   },
@@ -14435,6 +14480,17 @@
     ]
   },
   {
+    "id": "tong-tian-xiang:story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In some accounts this tea is also called Jiang Mu Xiang, ginger root, for a light ginger warmth in the cup. The grander name comes with a story: when the tea was being made, its scent rose so strongly that it seemed to go on up to the sky. The two names are not always given to the same bush."
+      }
+    ]
+  },
+  {
     "id": "tongmu-village-wuyi:bushes-why",
     "public": true,
     "withdrawn": false,
@@ -16703,6 +16759,17 @@
       {
         "rev": 1,
         "text": "Ye Lai Xiang is the night flower scent of Phoenix Dancong, one of the ten the trade counts. The name means the fragrance that comes at night, and it is given to flowers that open their scent after dark, tuberose among them. The bush named most often for it grew at Po Tou, so its tea is sold as Po Tou Ye Lai Xiang. The family is small."
+      }
+    ]
+  },
+  {
+    "id": "ye-lai-xiang:story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Two reasons are given for the name. One is the flower: the finished tea recalls a blossom that opens its scent after dark. The other comes from the workroom. Dancong leaf is picked by day and shaken by night, and some growers say that with this one the fragrance rises through the small hours, stronger after each round, until the leaf goes into the hot pan."
       }
     ]
   },

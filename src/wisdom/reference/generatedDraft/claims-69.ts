@@ -5,6 +5,44 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "yuchi:assam-planting",
+    "pageId": "yuchi",
+    "sectionKey": "assam-planting",
+    "label": "The Assam planting",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yuchi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "紅茶",
+        "pinyin": "hóngchá",
+        "gloss": "red tea (black tea in English)"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Assam planting at Yuchi. No year is stated. Does not cover other Taiwanese red tea regions.",
+    "text": "Under Japanese rule, the colonial government wanted red tea for export and brought in large leaf Assam tea seeds from India. Trial plantings went in at several sites, and Yuchi was the one that did well. Sources give different years for the seeds and the first plantings, so no single date is safe to quote. The Assam type is the root of Yuchi red tea, and plantings of that type are still called Assam red tea here.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Assam planting at Yuchi. No year is stated. Does not cover other Taiwanese red tea regions.",
+        "text": "Under Japanese rule, the colonial government wanted red tea for export and brought in large leaf Assam tea seeds from India. Trial plantings went in at several sites, and Yuchi was the one that did well. Sources give different years for the seeds and the first plantings, so no single date is safe to quote. The Assam type is the root of Yuchi red tea, and plantings of that type are still called Assam red tea here.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "yuchi:decline-and-return",
     "pageId": "yuchi",
     "sectionKey": "decline-and-return",
@@ -932,42 +970,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-869D709D9E6B9B18DD509AE6",
           "EVIDENCE-8593468A9FEFEA3B40D8E44E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zairai:seed-why",
-    "pageId": "zairai",
-    "sectionKey": "seed-why",
-    "label": "Why no two bushes match",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zairai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Outcrossing",
-    "text": "A tea bush usually cannot set seed with its own pollen, so every seed has two different parents and draws its own mix from them. Sisters from one bush differ from each other and from their mother. That is the charm and the trouble of a seed garden: its yield shifts from year to year, and its taste is hard to keep to a standard. A grower who wants more of one good bush cannot sow it. The only way to keep it as it is, is to take cuttings, and that is how a zairai garden gives birth to a cultivar.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Outcrossing",
-        "text": "A tea bush usually cannot set seed with its own pollen, so every seed has two different parents and draws its own mix from them. Sisters from one bush differ from each other and from their mother. That is the charm and the trouble of a seed garden: its yield shifts from year to year, and its taste is hard to keep to a standard. A grower who wants more of one good bush cannot sow it. The only way to keep it as it is, is to take cuttings, and that is how a zairai garden gives birth to a cultivar.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Self-incompatibility quoted from the study; yield and taste from Global Tea Hut",
-        "evidenceIds": [
-          "EVIDENCE-6F1CB8DF67BA832C21AF32D5",
-          "EVIDENCE-75C1708B5258BD3F0362F65B"
         ]
       }
     ],

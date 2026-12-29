@@ -110,6 +110,30 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "ba-xian:story",
+    "pageId": "ba-xian",
+    "sectionKey": "story",
+    "label": "Eight cuttings that lived",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "八仙过海",
+        "pinyin": "ba xian guo hai",
+        "gloss": "eight immortals crossing the sea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The name story, told as a story; accounts differ",
+    "text": "The story most often told begins in 1898, when a grower from Li Zai Ping, on Wudong, took cuttings from an old dark leafed tree and eight of them lived. They were planted in different gardens and grew into different shapes, yet the tea from all eight was as good as the mother tree's. In 1958 visitors came to see them and were reminded of the eight immortals, each crossing the sea in their own way. Accounts differ on who the visitors were.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bai-hao-yin-zhen:definition",
     "pageId": "bai-hao-yin-zhen",
     "sectionKey": "definition",
@@ -925,33 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Among fourteen Wuyi cultivars grown in the same area under the same care, Ban Tian Yao stood apart in one measure. A 2018 study found it richest in a methylated catechin called EGCG3″Me, at 12.05 mg per gram of leaf. Three others, Tie Luo Han, Bai Ji Guan and Jin Feng Huang, had 6 to 7 mg, and Bei Dou and Que She had next to none. A methylated catechin is the familiar green tea compound EGCG with one small carbon group added. Since the ground and the farming were shared, the authors put differences like this down mostly to the plant itself. They measured fresh leaf, before any making or roasting.",
     "sourceIds": [
       "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ban-tian-yao:origin",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "origin",
-    "label": "Out of the seed gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [
-      {
-        "original": "菜茶",
-        "pinyin": "cai cha",
-        "gloss": "vegetable tea, the seed grown mix"
-      }
-    ],
-    "rev": 1,
-    "scope": "Selection from Wuyi Cai Cha; period of Wuyi naming.",
-    "text": "Like many Wuyi names it was lifted out of Cai Cha, the mixed seed grown tea of the mountains, where each bush differs from the next. In the late Qing and early Republic, makers picked out bushes with a character of their own and gave them names that would catch the eye. Nobody recorded its parents.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "jiang-2024-fujian-snp"
     ],
     "reviewState": "approved"
   }

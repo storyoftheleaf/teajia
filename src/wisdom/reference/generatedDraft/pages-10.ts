@@ -39,6 +39,11 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
+        "key": "sweet-potato-tree",
+        "label": "The sweet potato tree",
+        "sourceIds": []
+      },
+      {
         "key": "plant",
         "label": "A vigorous bush with a weak spot",
         "sourceIds": [
