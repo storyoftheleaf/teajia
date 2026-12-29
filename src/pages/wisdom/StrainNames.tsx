@@ -9,7 +9,7 @@
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import NamesZoom, { type ZoomName } from '../../components/shared/NamesZoom';
 import { CELL_CLASS, FACT, MEASURE, NAME_CLASS, QUIET_LINK, RULE_FULL, SPACE } from './frame';
@@ -175,11 +175,14 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
     const name = shown.find(entry => idOf(entry) === id)?.name;
     return name ? (lists?.threads ?? []).filter(thread => name in thread.names).flatMap(thread => Object.keys(thread.names)).filter(other => other !== name).map(other => idOf({ name: other })) : [];
   }, [lists, shown]);
-  // The names arrive after the page, so a link to them lands once they are here.
+  // The names arrive after the page, so a link to them lands once they are here. Back and
+  // Forward keep the place the reader left (useRouteScroll); a first load is a POP keyed 'default'.
+  const navigationType = useNavigationType(), { key: entryKey } = useLocation();
+  const returning = navigationType === 'POP' && entryKey !== 'default';
   useEffect(() => {
-    const target = decodeURIComponent(window.location.hash.slice(1));
-    if (lists && ['bushes', 'names', 'threads'].includes(target)) document.getElementById(target)?.scrollIntoView();
-  }, [lists]);
+    const target = window.location.hash.slice(1);
+    if (lists && !returning && ['bushes', 'names', 'threads'].includes(target)) document.getElementById(target)?.scrollIntoView();
+  }, [lists]); // eslint-disable-line react-hooks/exhaustive-deps -- once per arrival of the names
   if (!lists) return null;
   const { word, heading, common, rarer = [], groups = [] } = lists;
   // One or two names leave nothing to give way, so they stay a list.
@@ -213,7 +216,7 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
         </button>
       </div>}
       {groups.length > 0 && (
-        <details id="names" className={`${RULE_FULL} group/more`}>
+        <details id="names" className={`${RULE_FULL} group/more scroll-mt-20`}>
           <summary className={FOLD}>
             <span className={FOLD_NAME}>Every name, by scent</span>
             <span className={`${CELL_CLASS} text-tea-text-sec figures-tab ml-auto`}>{groups.reduce((sum, group) => sum + group.names.length, 0)}</span>
