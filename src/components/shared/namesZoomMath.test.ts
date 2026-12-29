@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { frameAt, rowHeights, wheelStep } from './namesZoomMath';
+import { frameAt, rowHeights, stillCoasting, wheelStep } from './namesZoomMath';
 
 const base = { count: 17, height: 800, open: 150, aim: { y: 210, part: 0.4 } };
 const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
@@ -49,5 +49,20 @@ describe('the movement of the zooming names', () => {
     const rest = { x: 200, y: 300, w: 700, h: 600 }, full = { x: 0, y: 0, w: 1400, h: 800 };
     expect(frameAt(rest, full, 0)).toEqual(rest);
     expect(frameAt(rest, full, 1)).toEqual(full);
+  });
+
+  it('holds a dying flick after coming out, and lets a new push or a long scroll move the page', () => {
+    const start = { since: 0, first: 0, at: 0, size: Infinity };
+    const dying = stillCoasting(start, 40, 16);
+    expect(dying).not.toBeNull();
+    expect(stillCoasting(dying, 30, 32)).not.toBeNull();
+    expect(stillCoasting(dying, 90, 32)).toBeNull();
+    expect(stillCoasting(dying, 30, 400)).toBeNull();
+    let flick: ReturnType<typeof stillCoasting> = start;
+    for (let time = 16; time < 1500; time += 16) flick = stillCoasting(flick, 60 * 0.96 ** (time / 16), time);
+    expect(flick).not.toBeNull();
+    let steady: ReturnType<typeof stillCoasting> = start, at = 0;
+    while (steady && at < 3000) { at += 16; steady = stillCoasting(steady, 40, at); }
+    expect(at).toBeLessThan(800);
   });
 });
