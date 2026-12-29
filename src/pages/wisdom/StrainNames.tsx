@@ -119,7 +119,6 @@ const StoryFolds: React.FC<{ entries: StrainStory[] }> = ({ entries }) => {
 };
 
 const idOf = (entry: StrainName) => entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const firstSentence = (words: string) => words.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? words;
 
 /** One bush's whole page inside the zoom: the leaf and the plant on the left, the story and its ties beside them. */
 const strainPage = (entry: StrainStory, lists: StrainLists, go: (id: string) => void): [React.ReactNode, React.ReactNode] => {
@@ -127,7 +126,7 @@ const strainPage = (entry: StrainStory, lists: StrainLists, go: (id: string) => 
   const ties = (lists.threads ?? []).filter(thread => entry.name in thread.names);
   return [
     <>
-      <p className={`${FACT} text-tea-text m-0`}>{entry.teaser ?? firstSentence(entry.story)}</p>
+      {entry.teaser && <p className={`${FACT} text-tea-text m-0`}>{entry.teaser}</p>}
       {entry.leaf && <p className={`${FACT} m-0 mt-3`}>{entry.leaf}</p>}
       {entry.facts?.map(([label, words], index) => <div key={label} className={index ? undefined : 'mt-3'}><Fact label={label}>{words}</Fact></div>)}
       {Mountain && metres && <Mountain name={entry.name} metres={metres} />}

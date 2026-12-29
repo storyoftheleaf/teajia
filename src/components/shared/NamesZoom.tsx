@@ -85,20 +85,27 @@ const NamesZoom: React.FC<NamesZoomProps> = ({ items, page, kin, label, onMissin
   const before = useRef(open);
   useEffect(() => {
     if (before.current && !open && engine.current?.isIn) { pushed.current = false; engine.current.close(); }
-    if (!before.current && open && !engine.current?.isIn) queueMicrotask(() => go(open));
+    // Forward: the page without the name is still beneath, so closing walks back to it.
+    if (!before.current && open && !engine.current?.isIn) { pushed.current = true; queueMicrotask(() => go(open)); }
     before.current = open;
   }, [open, go]);
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (!engine.current?.isIn) return;
     if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); engine.current.close(); }
+    // Tab goes round what is open, never to the page hidden behind it.
+    if (event.key === 'Tab') {
+      const stops = [...event.currentTarget.querySelectorAll<HTMLElement>('button, a[href]')].filter(one => getComputedStyle(one).visibility === 'visible');
+      const at = stops.indexOf(document.activeElement as HTMLElement), next = event.shiftKey ? (at <= 0 ? stops.length - 1 : at - 1) : (at + 1) % stops.length;
+      event.preventDefault(); stops[next]?.focus();
+    }
     // The page underneath stays where it was left.
     if ([' ', 'PageDown', 'PageUp', 'Home', 'End', 'ArrowDown', 'ArrowUp'].includes(event.key) && !(event.target as HTMLElement).closest('button, a')) event.preventDefault();
   };
 
   return (
     <div ref={hold} className="names-zoom-hold relative" style={{ ['--rows' as string]: items.length }}>
-      <div ref={stage} className="names-zoom" role="group" aria-label={label} onKeyDown={onKeyDown}>
+      <div ref={stage} className="names-zoom" tabIndex={-1} role="group" aria-label={label} onKeyDown={onKeyDown}>
         <button type="button" className="names-zoom-close icon-button tap-target text-tea-text-sec hover:text-tea-text" aria-label="Close" onClick={() => engine.current?.close()}>
           <X size={20} aria-hidden="true" />
         </button>

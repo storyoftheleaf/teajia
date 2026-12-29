@@ -1,6 +1,7 @@
 /* The zooming names (NamesZoom). At rest it is a list in the page; open, it is the window. */
 .names-zoom-hold { block-size: max(calc(var(--rows) * var(--tap-min)), calc(var(--rows) * 30px + 150px)); }
 .names-zoom { position: absolute; inset: 0; overflow: hidden; background: var(--tea-bg); color: var(--tea-text); font-family: var(--font-display); font-size: var(--fs-ui-17); }
+.names-zoom:focus { outline: none; }
 .names-zoom[data-in] { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; max-width: none; max-height: none; z-index: 60; overscroll-behavior: contain; }
 .names-zoom-row { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; border-top: 1px solid var(--tea-border); cursor: pointer; will-change: transform, height; }
 .names-zoom-row::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--tea-gold-rgb) / 0.12), rgb(var(--tea-gold-rgb) / 0.02)); opacity: calc(var(--zoom-lit, 0) * (1 - 0.8 * var(--zoom-deep, 0))); pointer-events: none; }

@@ -52,13 +52,19 @@ export class NamesZoomStage {
     this.paint();
   }
 
-  destroy() { cancelAnimationFrame(this.frame); this.off.abort(); this.leaveWindow(); }
+  destroy() {
+    cancelAnimationFrame(this.frame); this.off.abort(); this.leaveWindow();
+    // The rows outlive this stage when the list changes, so the marks go with it.
+    this.rows.forEach(row => { row.root.removeAttribute('data-kin'); row.root.removeAttribute('data-open'); });
+  }
 
   get isIn() { return this.depth > 0 || this.seen > 0; }
 
   /** Open one name all the way, from wherever it is now. */
   open(index: number, clientY?: number, at_once = false) {
     const moved = index !== this.active;
+    // A tie leaves with its page and a click on a row focuses nothing: hold the keys here so Escape works.
+    if (document.activeElement !== this.rows[index].head) this.stage.focus({ preventScroll: true });
     if (moved) this.pick(index);
     if (!this.isIn || !this.aim) this.aimAt(index, clientY);
     if (at_once || this.still) { this.depth = this.seen = 1; this.dive = null; } else if (this.seen < 1) this.dive = { from: this.seen, to: 1, at: performance.now() };
@@ -67,6 +73,8 @@ export class NamesZoomStage {
 
   close(at_once = false) {
     if (!this.isIn) return;
+    // The X, a tie or a link is about to be hidden: hand the keys back to the name.
+    if (this.active !== null && this.stage.contains(document.activeElement)) this.rows[this.active].head.focus({ preventScroll: true });
     if (at_once || this.still) { this.depth = this.seen = 0; this.dive = null; } else this.dive = { from: this.seen, to: 0, at: performance.now() };
     this.run();
   }
