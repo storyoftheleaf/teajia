@@ -1,0 +1,2333 @@
+{
+ "clays": {
+  "zi-ni": {
+   "hook": "A strange monk walked the villages shouting that he had wealth for sale. Everyone laughed.",
+   "color": "Iron, about 5 to 9 parts in 100. With air in the kiln it turns to red iron oxide, the red of rust, and the clay goes purple-brown.",
+   "known": [
+    [
+     "Look for",
+     "A dry, fine-grained surface, and tiny glints when you turn it in the light. The glints are mica. They are natural, and say nothing about quality. A pot that looks greyish and sounds dull was not fired hot enough. Blisters and a warped line mean it was fired too hot."
+    ],
+    [
+     "Mistaken for",
+     "Di Cao Qing. Sellers call almost any clean purple by that name, because it fetches more."
+    ],
+    [
+     "You may hear",
+     "That it is volcanic. The rock is old river and lake mud."
+    ]
+   ],
+   "names": [
+    [
+     "Zi sha",
+     "紫砂",
+     "Purple sand. The everyday word for all Yixing teapot clay, and for this one too"
+    ],
+    [
+     "Hei zi ni",
+     "黑紫泥",
+     "Black-purple. What many collectors call it"
+    ],
+    [
+     "Lao zi ni",
+     "老紫泥",
+     "Old purple clay, meaning stored for years. Easy to say and hard to check"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "iron",
+     "label": "Iron in it",
+     "value": "5 to 9 parts in 100",
+     "note": "Iron is what colors the pot.",
+     "from": "Measured in a lab",
+     "draw": [
+      7
+     ]
+    },
+    {
+     "kind": "heat",
+     "label": "Heat of the kiln",
+     "value": "1070 to 1170°C",
+     "note": "Read from 11 old pieces dug up at one Yixing kiln.",
+     "from": "Measured in a lab",
+     "draw": [
+      1070,
+      1170
+     ]
+    },
+    {
+     "kind": "pore",
+     "label": "Tiny holes in the wall",
+     "value": "8 to 13 parts in 100",
+     "note": "Porcelain has about 2. Ordinary pottery has about 17.",
+     "from": "Measured in a lab",
+     "draw": [
+      11
+     ]
+    },
+    {
+     "kind": "shrink",
+     "label": "Shrinks",
+     "value": "8 to 10 parts in 100",
+     "note": "One lab measured about 8. Yixing makers say up to 10. The dashed line is the wet clay.",
+     "from": "One lab and several Chinese sources",
+     "draw": [
+      9
+     ]
+    },
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Yellow Dragon Hill",
+     "note": "The museum’s rock is from its Taixi mine.",
+     "from": "Museum label",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "The story of how the clay was found was already old when Zhou Gaoqi wrote it down in the 1640s. A strange monk came walking through the villages calling out, “Riches and rank for sale!” The people laughed at him. He called back that if they had no use for rank, how about buying the riches?",
+    "Then he led some of the old men up the mountain and pointed at a place where the ground opened, and he walked away. They dug there. The earth came out in five colors, bright as brocade.",
+    "In the version told today the monk turns into a yellow dragon as he leaves, which is how Yellow Dragon Hill got its name. There is a sculpture of him in a park beside the old mine, still selling.",
+    "The potters themselves did not call it purple clay. Well into the 1960s the word in the trade was qing ni, dark clay. “Purple sand,” the name the whole world now uses, was for customers."
+   ],
+   "more": [
+    {
+     "title": "The food of the living, the work of the dead",
+     "text": [
+      "Until the 1950s this clay came out of the hill by hand. Miners looked at the foot of the yellow rock for what they called an eye, and followed the clay inward from there. The pit took the name of whoever opened it.",
+      "The tunnel was about a meter wide. In narrow places a man went through sideways, in low ones he crawled. Every meter or two they built an arch of stone so the roof would hold. They set a bean oil lamp at least every three meters, and carried the clay up in baskets, on slopes steeper than thirty degrees. A man who knew the hill would tap the roof and listen for the sound that meant it was coming down.",
+      "Sometimes it did. They had a saying for the job: you eat the food of the living and do the work of the dead.",
+      "Later miners would sometimes break into loose earth and find it was a tunnel from long before."
+     ]
+    },
+    {
+     "title": "The scientist who took a hammer to it",
+     "text": [
+      "Chen Xiqing grew up in Yixing and spent a working life studying rivers and the sand they carry. In 2025 Chen took a lump of purple rock that had been lying in the open for twenty years and tried to make clay from it by hand, with a hammer and a steel sieve. Even after twenty years it was still a rock.",
+      "It took pounding, sieving and pounding again to get 668 grams, enough for two or three pots. In the hand it was sandier than wheat dough and less sticky. It felt, Chen wrote, like the rice dough at home before New Year, when a small child was allowed to help."
+     ]
+    },
+    {
+     "title": "The servant who watched the monk",
+     "text": [
+      "The first potter with a name was a servant boy. Gong Chun had come to the Golden Sand Temple with his master, who was studying for his examinations. A monk there spent his free time with the jar makers and had worked out how to refine their clay and build small pots from it.",
+      "In the hours when he was not needed, the boy secretly copied him. He hollowed the clay with a teaspoon and pressed it from inside and out with his fingers. Zhou Gaoqi says that on his pots you could still find the whorls of his fingertips."
+     ]
+    },
+    {
+     "title": "Eight men, one bedroom and a hole seven floors deep",
+     "text": [
+      "All digging stopped at the start of 2004 and the hill is now protected. In 2018 eight men rented a house beside it. Inside one room they dug a shaft 21 meters down, working from eight at night until five in the morning, until they broke through into the old mine.",
+      "They were coal miners from another province, paid 400 yuan a day. What they found was a hall of tunnels held up by props so rotten that a finger went through the wood. When the police came, just before midnight, the men below would not come up. In the end someone from their own province climbed down and talked them out."
+     ]
+    },
+    {
+     "title": "What 187 broken pots showed",
+     "text": [
+      "At the old Shushan kiln people dug up broken pots from five hundred years. When 187 pieces were laid out by age, the earliest came in a handful of colors, all close together. The later ones spread out, paler and darker both. The potters had learned to sort and mix their clay with more and more care."
+     ]
+    },
+    {
+     "title": "What is in it",
+     "text": [
+      "The rock is a little over 300 million years old. It was laid down as sand and mud by rivers and lakes near a shore, not by a volcano, as shops sometimes say.",
+      "What colors the pot is iron. Guangzhou Daily gives it as a ladder: with under 1 part of iron in 100 a clay fires white, at about 3 pale yellow, at 5 to 6 pale red, at 8 to 9 red, and above 10 deep red. Give the kiln plenty of air and the iron goes red. Starve it and the same clay turns purple or black."
+     ]
+    },
+    {
+     "title": "What a pot does to tea",
+     "text": [
+      "In a 2024 tasting the same teas were brewed in sets of different materials. Purple clay came first for oolong and dark tea, tin did best for green and white, and porcelain for black. One study is not the last word, but it lands close to what tea people had been saying.",
+      "The same clay makes the little boy who pees when you pour hot water on his head. In 2016 a physicist worked out that how far he shoots really does tell you how hot the water is, and wondered if such toys were the first thermometers."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Wu and others, 31 old Yixing pieces tested, Ceramics International, 2013",
+     "href": "https://doi.org/10.1016/j.ceramint.2012.09.021"
+    },
+    {
+     "name": "Hou and others, on purple clay from Yellow Dragon Hill, Journal of Ceramics, 2016"
+    },
+    {
+     "name": "Gao and others, 187 pieces from the Shushan kiln, Archaeological and Anthropological Sciences, 2025",
+     "href": "https://doi.org/10.1007/s12520-025-02335-y"
+    },
+    {
+     "name": "Five teas in five materials, the journal Plants, 2024",
+     "href": "https://www.mdpi.com/2223-7747/13/5/669"
+    },
+    {
+     "name": "Li Xuan and others, oolong in three Yixing clays, Zhejiang University, 2021",
+     "href": "https://doi.org/10.3785/j.issn.1008-9209.2020.11.261"
+    },
+    {
+     "name": "Scientific Reports, 2016",
+     "href": "https://doi.org/10.1038/srep28609"
+    },
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "ScienceNet, a geologist on the rock of Huanglong Hill",
+     "href": "https://blog.sciencenet.cn/blog-39242-1487437.html"
+    },
+    {
+     "name": "Zisha Home, on how much purple, red and green clay shrink",
+     "href": "https://www.zisha.com/knowledge/1230.shtml"
+    },
+    {
+     "name": "Sina Collection, on the common Yixing clays, 2016",
+     "href": "http://collection.sina.com.cn/zisha/2016-10-20/doc-ifxwztru6620807.shtml"
+    },
+    {
+     "name": "Chenpot, Yixing, on purple clay",
+     "href": "https://chenpot.com/zi-ni.html"
+    },
+    {
+     "name": "Zisha Dream Factory, on the mines of Yellow Dragon Hill, on 163.com",
+     "href": "https://www.163.com/dy/article/FMJ543UL0533HDLF.html"
+    },
+    {
+     "name": "Inside the Yixing clay mines, Sina, 2017",
+     "href": "https://k.sina.cn/article_6188787282_170e16652001002nd1.html"
+    },
+    {
+     "name": "Chen Xiqing, on making clay from the rock himself, ScienceNet, 2025",
+     "href": "https://blog.sciencenet.cn/blog-39242-1487021.html"
+    },
+    {
+     "name": "A Yixing potter on the ores, with samples tested at Chongqing Normal University",
+     "href": "https://m.51pot.com"
+    },
+    {
+     "name": "An essay from the Yixing trade on tianqing and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/TianQing-ShiHuang"
+    },
+    {
+     "name": "China News, 19 October 2018",
+     "href": "https://www.chinanews.com.cn/sh/2018/10-19/8653970.shtml"
+    },
+    {
+     "name": "Chenpot, Yixing, on how the clay was dug",
+     "href": "https://chenpot.com/zsn-kai-cai.html"
+    },
+    {
+     "name": "Guangzhou Daily by way of China News, 2011",
+     "href": "https://www.chinanews.com.cn/cj/2011/02-12/2838449.shtml"
+    },
+    {
+     "name": "People's Daily, 2 January 2026",
+     "href": "https://paper.people.com.cn/rmrb/pc/content/202601/02/content_30128931.html"
+    },
+    {
+     "name": "Chenpot, Yixing, on how charcoal firing blackens iron",
+     "href": "https://chenpot.com/wu-hui.html"
+    }
+   ]
+  },
+  "di-cao-qing": {
+   "hook": "Potters once thought of it as second best. Now almost every purple pot is said to be made of it.",
+   "color": "Iron, and more of it than in plain purple clay, so it leans further to purple. The pale specks are grains of the green spots in the rock, which fire yellow.",
+   "known": [
+    [
+     "Look for",
+     "A surface puckered like the skin of a pear, most of all inside the lid where the potter smooths it least. The color alone tells you nothing."
+    ],
+    [
+     "Mistaken for",
+     "Ordinary purple clay, or a blend of the two."
+    ],
+    [
+     "You may hear",
+     "That every good purple pot is made of it. The name sells, and you cannot check it by looking."
+    ],
+    [
+     "Not settled",
+     "Which clay deserves the name. Some keep it for the bottom layer of one mine. Others use it for the bottom of any purple seam."
+    ]
+   ],
+   "names": [
+    [
+     "Di cao qing",
+     "底槽清",
+     "The same sound, written with the word for clear"
+    ],
+    [
+     "Di zao qing",
+     "底皂青",
+     "Written with the word for soap-dark"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "iron",
+     "label": "Iron in it",
+     "value": "10 to 12 parts in 100",
+     "note": "More than plain purple clay, and the deeper the seam, the more there is.",
+     "from": "A potter’s samples, lab tested",
+     "draw": [
+      11
+     ]
+    },
+    {
+     "kind": "heat",
+     "label": "Heat of the kiln",
+     "value": "1180°C",
+     "note": "The heat one laboratory fired it at.",
+     "from": "Measured in a lab",
+     "draw": [
+      1180,
+      1180
+     ]
+    },
+    {
+     "kind": "pore",
+     "label": "Tiny holes in the wall",
+     "value": "More than porcelain",
+     "note": "And fewer than ordinary pottery. They are spread evenly.",
+     "from": "Measured in a lab",
+     "draw": [
+      11,
+      "x"
+     ]
+    },
+    {
+     "kind": "shrink",
+     "label": "Shrinks",
+     "value": "About 10 parts in 100",
+     "note": "Much the same as plain purple clay. The dashed line is the wet clay.",
+     "from": "Several Chinese sources",
+     "draw": [
+      10
+     ]
+    },
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Yellow Dragon Hill",
+     "note": "The name means the bottom of the seam.",
+     "from": "Museum label",
+     "draw": "low"
+    }
+   ],
+   "story": [
+    "The name is three words, and one of them is a mistake that stayed. Di means bottom, for where it lies. Qing is dark. But cao, a trough, probably has nothing to do with it. The rock is the color of the grey-black roof bricks used all over the south, called soap-dark, zao qing. In the local speech zao and cao sound the same. The miners said one, somebody wrote down the other.",
+    "For a long time nobody fought over it. It was hard to shape and hard to fire, and potters treated it as the lesser stuff. Its fame came in the 1980s, when pots began to sell. Some say the clay makers talked it up. Others say it was an article claiming that Gu Jingzhou, the most admired potter of the century, loved it above all others.",
+    "Since then the name has meant a higher price. One Taiwanese collector calls it the honest lie of the trade: ask what any nice purple pot is made of and you will hear dicaoqing, often from someone who truly believes it."
+   ],
+   "more": [
+    {
+     "title": "Under the microscope",
+     "text": [
+      "A 2021 laboratory study put fired dicaoqing beside porcelain and ordinary pottery and looked at how they are built inside. It sat between the two. The holes in its wall are far too small to see, and they are spread evenly. The scientists count that as part of why people like tea from it."
+     ]
+    },
+    {
+     "title": "The one that is not",
+     "text": [
+      "A clay sold under the same name comes from Hufu, south of the town. The rock has pale red, yellow and dark red spots instead of green ones. It comes out a dull, single pink-purple with black specks, says the same collector."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Yang and others, dicaoqing beside porcelain and pottery, Ceramics International, 2021",
+     "href": "https://doi.org/10.1016/j.ceramint.2020.12.178"
+    },
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Sina Collection, on the common Yixing clays, 2016",
+     "href": "http://collection.sina.com.cn/zisha/2016-10-20/doc-ifxwztru6620807.shtml"
+    },
+    {
+     "name": "A Yixing potter on the ores, with samples tested at Chongqing Normal University",
+     "href": "https://m.51pot.com"
+    },
+    {
+     "name": "Teaport, Taiwan, on dicaoqing",
+     "href": "https://classic-blog.udn.com/teaport/5954030"
+    },
+    {
+     "name": "Chenpot, Yixing, on dicaoqing",
+     "href": "https://chenpot.com/xi-shuo-dcq.html"
+    }
+   ]
+  },
+  "qing-shui-ni": {
+   "hook": "The plain one, with nothing added. That turned out to be the hard part.",
+   "color": "Iron, and nothing added. One plain purple rock, with no second clay to lighten or darken it.",
+   "known": [
+    [
+     "Look for",
+     "A plain, even red-purple with nothing sparkling or spotted in it. It should be the least showy pot on the shelf."
+    ],
+    [
+     "Mistaken for",
+     "Any reddish purple clay. In the trade it is also just called red-purple clay."
+    ],
+    [
+     "You may hear",
+     "The name itself. It promises one ore and nothing added, and you cannot check that by looking."
+    ]
+   ],
+   "names": [
+    [
+     "Pu ni",
+     "普泥",
+     "Common clay. What potters call it"
+    ],
+    [
+     "Hong zi ni",
+     "红紫泥",
+     "Red-purple clay. What collectors call it"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "pore",
+     "label": "Tiny holes in the wall",
+     "value": "One of the more open",
+     "note": "Of four Yixing clays tested in 2025, this was among the two with the most.",
+     "from": "Measured in a lab",
+     "draw": [
+      13,
+      "x"
+     ]
+    }
+   ],
+   "story": [
+    "Potters in Yixing also just call it pu ni, common clay. It is what most old pots were made of. Teapots were everyday goods, and a family of potters used what was near and cheap.",
+    "Blending is as old as the craft. Four hundred years ago Zhou Gaoqi wrote that every house had its own way of mixing its clays, and none would tell. Today most clay is a blend. This name is kept for the clay that was not touched: one ore, one vein.",
+    "Why clear water? One Yixing list says it is for its plain old look, which only gets better with long use. No old book gives a reason. What the list also says is that the good of it is rare and dear, and the poor of it is everywhere."
+   ],
+   "more": [
+    {
+     "title": "Burying the clay",
+     "text": [
+      "Zhou describes the potters digging a pit outside the door, sifting and pounding the colored earth, then shutting it away in the dark. They called it feeding the earth.",
+      "They still do. Damp clay is kept for a year or more, and the good lots for decades. The water spreads evenly, what was alive in it breaks down, and it bends without cracking. The makers say older is better."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Wang and Zhu, four Yixing clays compared, Journal of Ceramic Science and Technology, 2025",
+     "href": "https://doi.org/10.4416/jcst2024-00031"
+    },
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "Clays of Yixing, a collector’s list",
+     "href": "https://www.yixing-teapot.org/clays"
+    },
+    {
+     "name": "Global Tea Hut, September 2017",
+     "href": "https://www.globalteahut.org"
+    },
+    {
+     "name": "Chenpot, Yixing, on how charcoal firing blackens iron",
+     "href": "https://chenpot.com/wu-hui.html"
+    }
+   ]
+  },
+  "hong-ni": {
+   "hook": "The best potter of his age stopped on his way home after rainstorms, to pick red lumps out of the mud.",
+   "color": "Iron, and a lot of it. With air in the kiln the iron goes red.",
+   "known": [
+    [
+     "Look for",
+     "A bright red with some orange still in it. Withered yellow means too little fire. Black iron spots or a sagging line mean too much."
+    ],
+    [
+     "Mistaken for",
+     "Zhu Ni. They are one family. Some red ore from Yellow Dragon Hill sits right between the two, sandier, hardly wrinkling, and good for bigger pots."
+    ],
+    [
+     "You may hear",
+     "A red so loud it looks painted. That is usually iron powder."
+    ]
+   ],
+   "names": [
+    [
+     "Da hong ni",
+     "大红泥",
+     "The hard red kind, from Yellow Dragon Hill"
+    ],
+    [
+     "Xiao hong ni",
+     "小红泥",
+     "The small red kind, from Zhaozhuang"
+    ],
+    [
+     "Zhu sha ni",
+     "朱砂泥",
+     "Cinnabar clay, in Gu Jingzhou’s teaching notes"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "heat",
+     "label": "Heat of the kiln",
+     "value": "1100 to 1180°C",
+     "note": "The lower end is for red clay from Zhaozhuang, the upper for Yellow Dragon Hill.",
+     "from": "A potter’s own tests",
+     "draw": [
+      1100,
+      1180
+     ]
+    },
+    {
+     "kind": "shrink",
+     "label": "Shrinks",
+     "value": "13 to 15 parts in 100",
+     "note": "About half as much again as purple clay. The dashed line is the wet clay.",
+     "from": "Several Chinese sources",
+     "draw": [
+      14
+     ]
+    },
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Yellow Dragon Hill and Hufu",
+     "note": "Two rocks in the museum carry this name.",
+     "from": "Museum label",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "By the 1980s red ore had almost run out. In those years Gu Jingzhou, who had spent his life making some of the finest pots of the century, walked to and from work past a factory yard where soft yellow clay was spread out to dry.",
+    "Real red ore hides at the bottom of that soft clay, in flat lumps that will not dissolve in water. So he waited for the weather. After a day of hard sun and then a downpour, the soft clay washed down and the red lumps stood out. He would go in and pick them up, one at a time. It took him until he had two buckets.",
+    "Someone in the trade who knew him wrote that down in an essay about lost clays, and added what Gu had put in his teaching notes in April 1980: red clay lies under the soft clay, in sheets, and does not melt in water. The notes and the buckets are the same piece of knowledge."
+   ],
+   "more": [
+    {
+     "title": "Named for what it becomes",
+     "text": [
+      "Purple clay is purple in the ground, and green clay is green. The red clays usually come out of the hill yellow or rusty. It is the one family named for the pot and not for the rock, so someone shown the raw lump for the first time will usually guess wrong."
+     ]
+    },
+    {
+     "title": "Red pots that sailed to Europe",
+     "text": [
+      "Small red teapots went out to Europe on the Dutch ships that carried the tea, in the 1600s. Nobody there could make anything like them. In 1678 a pottery in Delft announced that it was making red teapots, and Ary de Milde in the same town stamped his with his own mark.",
+      "Two brothers named Elers found a red clay in Staffordshire and made copies there with false Chinese seals on the bottom. Then Johann Böttger, an alchemist in Saxony who was supposed to be making gold, made a hard red stoneware instead. It went on sale in 1710, before the white porcelain that made Meissen famous."
+     ]
+    },
+    {
+     "title": "Three ways to miss",
+     "text": [
+      "Take it out of the fire too soon and it is a withered yellow-orange that looks thirsty even when wet. Leave it in a little too long and it sags, or the iron melts out in black spots. A writer from the clay town says you know you hit it when the red is bright and there is still a little orange in it."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Li Xuan and others, oolong in three Yixing clays, Zhejiang University, 2021",
+     "href": "https://doi.org/10.3785/j.issn.1008-9209.2020.11.261"
+    },
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Weng Huidong, Chaozhou Tea Classic, 1957",
+     "href": "https://www.sohu.com/a/125495080_488574"
+    },
+    {
+     "name": "Zisha Home, on how much purple, red and green clay shrink",
+     "href": "https://www.zisha.com/knowledge/1230.shtml"
+    },
+    {
+     "name": "The newspaper of China’s political advisory conference, on red clay, 2017"
+    },
+    {
+     "name": "Chen Xiqing, on reading the ore book, ScienceNet, 2025",
+     "href": "https://blog.sciencenet.cn/blog-39242-1488861.html"
+    },
+    {
+     "name": "A Yixing potter on the ores, with samples tested at Chongqing Normal University",
+     "href": "https://m.51pot.com"
+    },
+    {
+     "name": "An essay from the Yixing trade on tianqing and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/TianQing-ShiHuang"
+    },
+    {
+     "name": "A Yixing maker on the red clays",
+     "href": "https://www.jianshu.com/p/e423b1159b03"
+    },
+    {
+     "name": "Wikipedia, Yixing clay teapot, Elers brothers and Redware",
+     "href": "https://en.wikipedia.org/wiki/Yixing_clay_teapot"
+    },
+    {
+     "name": "Chenpot, Yixing, on red clay",
+     "href": "https://chenpot.com/hong-ni.html"
+    },
+    {
+     "name": "Chenpot, Yixing, on how charcoal firing blackens iron",
+     "href": "https://chenpot.com/wu-hui.html"
+    }
+   ]
+  },
+  "zhu-ni": {
+   "hook": "It starts as a yellow lump and comes out of the fire red.",
+   "color": "Iron, about 18 parts in 100. The lump is yellow in the ground, and the fire turns its iron red.",
+   "known": [
+    [
+     "Look for",
+     "A small pot, tight and smooth, with a high clear ring. The red leans to orange or to purple and has some depth."
+    ],
+    [
+     "Mistaken for",
+     "The small red clay of Zhaozhuang, which is grainier."
+    ],
+    [
+     "You may hear",
+     "“No wrinkles, no zhuni.” Many old ones are smooth, and heavy wrinkles are often put there on purpose. A ring can be faked as well, with waterglass."
+    ],
+    [
+     "Not settled",
+     "How much it shrinks. Claims run from 7 to 37 parts in 100. Some of that gap is probably people counting different things, only the kiln, or the drying as well. Everyone agrees it is more than any other Yixing clay."
+    ]
+   ],
+   "names": [
+    [
+     "Da hong pao",
+     "大红袍",
+     "Some shops use it for their best zhuni. It has its own page here"
+    ],
+    [
+     "Huang jin zhu ni",
+     "黄金朱泥",
+     "Golden zhuni, a shop name"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "iron",
+     "label": "Iron in it",
+     "value": "About 18 parts in 100",
+     "note": "More than twice as much as in purple clay.",
+     "from": "Measured in a lab",
+     "draw": [
+      18
+     ]
+    },
+    {
+     "kind": "heat",
+     "label": "Heat of the kiln",
+     "value": "1180°C",
+     "note": "The heat one laboratory fired it at.",
+     "from": "Measured in a lab",
+     "draw": [
+      1180,
+      1180
+     ]
+    },
+    {
+     "kind": "pore",
+     "label": "Tiny holes in the wall",
+     "value": "About 3 parts in 100",
+     "note": "So tight that water could not get through.",
+     "from": "Measured in a lab",
+     "draw": [
+      3
+     ]
+    },
+    {
+     "kind": "shrink",
+     "label": "Shrinks",
+     "value": "More than any other",
+     "note": "Most sources say 18 to 30 parts in 100. Nobody shows how they measured it. The dashed line is the wet clay.",
+     "from": "Agreed on the order, not the number",
+     "draw": [
+      18,
+      30
+     ]
+    },
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Zhaozhuang",
+     "note": "The lab’s clay came from Yellow Dragon Hill, near the surface.",
+     "from": "Museum label",
+     "draw": "under"
+    }
+   ],
+   "story": [
+    "For most of its history nobody called it that. Zhou Gaoqi knew it as stone yellow clay, and described it as the bone of the rock, which has never met the wind or the sun. Some later books do say vermilion clay. Potters just said red clay.",
+    "The word zhuni spread in the 1990s, and it came from Taiwan. Dealers and collectors there wanted a way to tell the dazzling ones from the ordinary, so they gave the best red its own name, vermilion, the red of a painter’s seal. The market in Yixing took it up and it stuck.",
+    "It went to people’s heads for a while. A story ran around Taiwan that this clay was used to insulate the inside of spacecraft, and pots were sold as space shuttle clay. It was only a story."
+   ],
+   "more": [
+    {
+     "title": "Must it wrinkle?",
+     "text": [
+      "There is a saying: ten zhuni pots, nine wrinkled. It is half true. The clay pulls in so hard that the skin can crease while it dries and fires, and on old pots you see it. But fine sieving and careful drying can leave it smooth, and wrinkles can be made on purpose. They do not prove anything.",
+      "What is true is the risk. One maker wrote of watching a friend open a kiln with three finished pots in it, carved and all. Every one had split."
+     ]
+    },
+    {
+     "title": "Red that came from a bag",
+     "text": [
+      "When the ore got scarce, ordinary clay was turned red with iron powder and given its ring with waterglass. One potter from the town wrote that you could see it in the villages: water the color of blood running in the ditches."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Lin and others, a study of zhu clay from Yellow Dragon Hill, 2021",
+     "href": "https://doi.org/10.4416/jcst2021-00004"
+    },
+    {
+     "name": "Liao and others, Journal of the Science of Food and Agriculture, 2018",
+     "href": "https://doi.org/10.1002/jsfa.8522"
+    },
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "Weng Huidong, Chaozhou Tea Classic, 1957",
+     "href": "https://www.sohu.com/a/125495080_488574"
+    },
+    {
+     "name": "Sohu, on why vermilion clay wrinkles, 2026",
+     "href": "https://www.sohu.com/a/1110664989_121299059"
+    },
+    {
+     "name": "An essay from the Yixing trade on tianqing and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/TianQing-ShiHuang"
+    },
+    {
+     "name": "A Yixing maker on the red clays",
+     "href": "https://www.jianshu.com/p/e423b1159b03"
+    },
+    {
+     "name": "Sina, on whether zhuni must wrinkle",
+     "href": "https://k.sina.cn/article_5946227231_1626c3a1f001002gf6.html"
+    },
+    {
+     "name": "Chenpot, Yixing, on zhuni and da hong pao",
+     "href": "https://chenpot.com/zzzn-xmyzn.html"
+    },
+    {
+     "name": "Chenpot, Yixing, on how charcoal firing blackens iron",
+     "href": "https://chenpot.com/wu-hui.html"
+    }
+   ]
+  },
+  "duan-ni": {
+   "hook": "The pale one, and nobody can agree how to write its name.",
+   "color": "Little iron. The more purple clay there is in the piece, the closer it comes to honey and brown.",
+   "known": [
+    [
+     "Look for",
+     "Life in the color. The ground shifts a little from place to place and darker grains show through. The surface is soft and dull, not glassy."
+    ],
+    [
+     "Mistaken for",
+     "Dyed clay, which is one flat yellow all over. A glassy shine points to clay from outside Yixing."
+    ],
+    [
+     "You may hear",
+     "That black patches are a sign of age or good use. They mean the pot was fired too low."
+    ],
+    [
+     "Not settled",
+     "The name, and what belongs under it. The museum puts it on 12 of the 32 rocks photographed there, from chalk white to almost black."
+    ]
+   ],
+   "names": [
+    [
+     "Tuan ni",
+     "团泥",
+     "The same clay. In Yixing the two words sound alike"
+    ],
+    [
+     "Duan ni",
+     "缎泥",
+     "Satin clay, the same sound again"
+    ],
+    [
+     "Lao ni",
+     "老泥",
+     "Old clay, its name in the book of the 1640s"
+    ],
+    [
+     "Huang jin duan",
+     "黄金段",
+     "Golden duanni, the bright yellow kind"
+    ],
+    [
+     "Lao duan ni",
+     "老段泥",
+     "The browner kind, with more purple clay in it"
+    ],
+    [
+     "Qing duan",
+     "青段",
+     "The blue-grey kind"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Yellow Dragon Hill",
+     "note": "Also the Baoshan mine and the Great Pool, close by.",
+     "from": "Museum label",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "Say it aloud in the clay town and you cannot tell which word you are saying. Tuan and duan sound the same there. So people have been writing it down in different ways, and each spelling comes with its own story.",
+    "If it is tuan, it is named for Tuanshan, Round Hill, where Zhou Gaoqi says old clay came from, full of white sand like pearls. Or tuan means a cluster, because several clays sit in it together. If it is duan, then it comes in short sections, never one long seam. And one more way of writing it means satin, because of how the fired pot shines.",
+    "The museum in Yixing has settled the matter in its own way. Its labels write the first word, and the English underneath says brocade."
+   ],
+   "more": [
+    {
+     "title": "Spitting black",
+     "text": [
+      "Potters fear one thing with this clay. A pot comes out of the kiln pale and perfect, and then with use dark stains creep up through the wall. They call it spitting black. It means the fire never got all the way in.",
+      "So many makers fire it twice, or more, going up a little each time until the color comes right. Push too far and it cracks open instead."
+     ]
+    },
+    {
+     "title": "One rock, three colors",
+     "text": [
+      "A mix of green and purple clay shows better than any other what heat does. Fired low it is cream. In the middle it goes brown-yellow. At the top it turns to something like old bronze. Nothing in the clay has changed, only the fire."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Li Xuan and others, oolong in three Yixing clays, Zhejiang University, 2021",
+     "href": "https://doi.org/10.3785/j.issn.1008-9209.2020.11.261"
+    },
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "Chenpot, Yixing, on tuanni and duanni",
+     "href": "https://chenpot.com/duan-tuan.html"
+    },
+    {
+     "name": "People's Political Consultative Daily and Chenpot on duanni",
+     "href": "https://chenpot.com/dn-zhong-te.html"
+    },
+    {
+     "name": "Guangzhou Daily by way of China News, 2011",
+     "href": "https://www.chinanews.com.cn/cj/2011/02-12/2838449.shtml"
+    },
+    {
+     "name": "Chenpot, Yixing, on green clay and cobalt",
+     "href": "https://chenpot.com/mln-mgn.html"
+    }
+   ]
+  },
+  "zhi-ma-duan": {
+   "hook": "Wait for the sesame. It only shows when the fire is right.",
+   "color": "The pale ground has little iron in it. The dark specks come up in the last stretch of the fire, and are said to be iron.",
+   "known": [
+    [
+     "Look for",
+     "A pale, slightly dim ground with many small dark grains standing out sharply, and very few white ones."
+    ],
+    [
+     "Mistaken for",
+     "A mix of purple and green clay stirred together. Its purple spots are larger and plainer, and the whole looks busy."
+    ],
+    [
+     "You may hear",
+     "That it is easy to find. Most of it goes into decorating pots of other clays."
+    ]
+   ],
+   "names": [
+    [
+     "Ben shan zhi ma duan",
+     "本山芝麻段",
+     "The same, from Yellow Dragon Hill"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "heat",
+     "label": "Heat of the kiln",
+     "value": "1120 to 1160°C",
+     "note": "The specks appear at the top.",
+     "from": "A potter’s own tests",
+     "draw": [
+      1120,
+      1160
+     ]
+    }
+   ],
+   "story": [
+    "A potter in the town, Yan Chunlei, once set down exactly what happens to it, step by step. At 1120°C it is whitish and dull. Twenty degrees more and yellow comes into the white. Twenty more, at 1160, and the white starts turning a faint green, and all at once the specks are there. That, he says, is where you stop.",
+    "He gives each step twice, once in degrees and once in potters’ numbers: 1.85, 2, and 2 and a half. The numbers are for the little cones of clay they stand in the kiln, which bend when it is hot enough. A cone does not measure the air. It feels the heat the way the pot does.",
+    "There is not much of it. Mostly it is kept for decorating pots of other clays, and few are made of it all the way through."
+   ],
+   "more": [
+    {
+     "title": "Telling it from a mix",
+     "text": [
+      "It is easy to imitate by stirring purple grains into green clay. The mixed one looks busier, the purple spots plain to see. In the real one the dark grains are many and the white ones few, and the ground behind them is pale and a little dim."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Yan Chunlei, Yixing, on sesame duanni"
+    }
+   ]
+  },
+  "ben-shan-lu-ni": {
+   "hook": "Green in the hill, pale gold out of the fire. Potters painted with it.",
+   "color": "Hardly any iron, about 1 part in 100 by one potter’s tests. So it comes out of the kiln a clear, pale yellow.",
+   "known": [
+    [
+     "Look for",
+     "Cream to soft goose yellow, fine and quiet."
+    ],
+    [
+     "Mistaken for",
+     "Duan Ni, which has some of the same clay in it. After firing the two are hard to tell apart, and yellow duanni is often sold under this name."
+    ],
+    [
+     "You may hear",
+     "A strong green. The usual way to get one is white clay with chrome."
+    ],
+    [
+     "Not settled",
+     "Where it lies. It is often told as a filling inside the purple clay. A potter who works with it says it is a layer of its own."
+    ]
+   ],
+   "names": [
+    [
+     "Lü ni",
+     "绿泥",
+     "Green clay. Shops also use it for clay colored green"
+    ],
+    [
+     "Lü dou sha",
+     "绿豆砂",
+     "Mung bean sand, a pet name"
+    ],
+    [
+     "Long jin",
+     "龙筋",
+     "Dragon sinew, a miner’s name for the thin seam"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "iron",
+     "label": "Iron in it",
+     "value": "About 1 part in 100",
+     "note": "Too little to turn the clay red, so it fires yellow.",
+     "from": "A potter’s samples, lab tested",
+     "draw": [
+      1
+     ]
+    },
+    {
+     "kind": "shrink",
+     "label": "Shrinks",
+     "value": "11 to 14 parts in 100",
+     "note": "A little more than purple clay. The dashed line is the wet clay.",
+     "from": "Several Chinese sources",
+     "draw": [
+      12
+     ]
+    },
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Yellow Dragon Hill",
+     "note": "The hill the name calls “our own.”",
+     "from": "Museum label",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "Our own hill is how you say it when there is only one hill that counts, and that is Huanglong. The miners called the hard yellow rock on top the dragon’s bone, and some of the green lay pressed right under it.",
+    "There was never enough to make many pots.",
+    "So for generations it was makeup. Potters thinned it with water and brushed it over a plain pot to give it a fine pale face. The full name is young. One writer went asking and found it first in a magazine about twenty years ago. When he showed it to an old hand at the factory, the man shrugged and said that is just duanni."
+   ],
+   "more": [
+    {
+     "title": "A green that lasts is a warning",
+     "text": [
+      "Since the raw clay is called green, people expect a green pot. Most of the bright green ones are colored with metal oxides such as chrome. The honest one is the color of cream."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Sina Collection, on the common Yixing clays, 2016",
+     "href": "http://collection.sina.com.cn/zisha/2016-10-20/doc-ifxwztru6620807.shtml"
+    },
+    {
+     "name": "A Yixing potter on the ores, with samples tested at Chongqing Normal University",
+     "href": "https://m.51pot.com"
+    },
+    {
+     "name": "Yu Chunli, Yixing, on benshan green clay",
+     "href": "https://www.yuchunli.cn/post/1050.html"
+    },
+    {
+     "name": "Green clay, Yixing Teapot collection",
+     "href": "https://www.yixing-teapot.org/clays/green-clay"
+    },
+    {
+     "name": "Chenpot, Yixing, on green clay and cobalt",
+     "href": "https://chenpot.com/mln-mgn.html"
+    }
+   ]
+  },
+  "jiang-po-ni": {
+   "hook": "Road workers cut through a hill, and carried the pretty stones to a potter in old sacks.",
+   "color": "Purple, red and yellow clay lying in one lump. The parts rich in iron go orange-red, and the yellow parts stay as gold grains.",
+   "known": [
+    [
+     "Look for",
+     "In the rock, long pale green stripes. In the pot, an orange-red with small yellow and gold grains all through it."
+    ],
+    [
+     "Mistaken for",
+     "Di Cao Qing, while it is still rock. There the green is in round spots. Here it is in stripes, and the rock is a little redder."
+    ],
+    [
+     "You may hear",
+     "“From the road cutting.” Nobody can show which pieces were."
+    ],
+    [
+     "Not settled",
+     "Where it can come from. The museum’s piece is from a mine beside the hill, not from the road."
+    ]
+   ],
+   "names": [
+    [
+     "Hong jiang po",
+     "红降坡",
+     "The redder kind"
+    ],
+    [
+     "Huang jiang po",
+     "黄降坡",
+     "The yellower kind"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "The Baoshan mine",
+     "note": "Beside Yellow Dragon Hill.",
+     "from": "Museum label",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "In the early 1990s the town was building a road to the city, Taodu Road. It had to cross the dip where Yellow Dragon Hill meets Green Dragon Hill, and the slope was too steep, so they cut it down.",
+    "The men with the shovels came from other provinces, but they had been around the clay town long enough to know that some stones were worth something. They filled woven sacks with the best-looking ones and took them to a potter who was known to be good.",
+    "He made a pot from it, fired it and looked. He had been at it for decades, he said, with dozens of clays, and had never seen one this beautiful. He told the workers to bring him everything. Word got out, and soon others were digging at the cutting too.",
+    "Then the road was finished. It was named the way people talk: the clay from where they lowered the slope. The road now runs over it, with a park and workshops on either side."
+   ],
+   "more": [
+    {
+     "title": "Is there any left?",
+     "text": [
+      "That depends on who you ask. One Yixing account is that what the road gave was all there was. Another writer says the same kind of ore turns up in pockets around the two hills, like eggs in a hen’s nest, here and then not there. The ceramics museum shows a lump labelled red clay from the lowered slope, from the Baoshan mine close by."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Chenpot, Yixing, on the road that found a clay",
+     "href": "https://chenpot.com/jpn-hao-ma.html"
+    },
+    {
+     "name": "Zisha Stories, Sohu",
+     "href": "https://www.sohu.com/a/220045760_578521"
+    }
+   ]
+  },
+  "pin-zi": {
+   "hook": "The factory tried to bring back a lost clay. It failed, and people fell in love with the failure.",
+   "color": "Iron with a little manganese stirred in by hand. The manganese pulls the brown toward black.",
+   "known": [
+    [
+     "Look for",
+     "A dark, even purple with fine black dots spread through it."
+    ],
+    [
+     "Mistaken for",
+     "Hei Xing Tu, black star, a name buyers in Taiwan gave to this very clay."
+    ],
+    [
+     "You may hear",
+     "Two opposite things: that it is a chemical clay, and that nothing was added. The factory ground manganese into purple clay."
+    ],
+    [
+     "Not settled",
+     "Whether it was one clay or two. Some collectors split the lighter pots with yellow grains from the darker ones. Others say it is all the same."
+    ]
+   ],
+   "names": [
+    [
+     "Jia zi ni",
+     "甲子泥",
+     "For the year 1984, when the factory sold so much of it"
+    ],
+    [
+     "Hei xin tu",
+     "黑心土",
+     "Black-heart earth, for its black dots"
+    ]
+   ],
+   "facts": [],
+   "story": [
+    "In the 1970s the potters at Factory No. 1 wanted back a clay that no one alive had worked with, tianqing, which had been lost for a century. They could not dig it, so they tried to build it from other clays. It never came out right, except now and then, by luck.",
+    "What they had instead was a handsome dark purple. Then the buyers arrived. Dealers from Hong Kong, Taiwan and Korea wanted dark pots, and the factory’s director, Gao Haigeng, worked the recipe up with his teacher, Gu Jingzhou. There was an ordinary grade and a special one, which only the leading potters were allowed to use.",
+    "The factory made so many in 1984 that the pots were named for it. That was a jiazi year, the first in the old count of sixty, so in Taiwan people asked for jiazi clay. Others called it black star, for the dots. Neither was ever its name at the factory."
+   ],
+   "more": [
+    {
+     "title": "Is it wrong to add something?",
+     "text": [
+      "People still argue about it. Some say manganese has always been in old dark clays and this only copied nature. Others say an additive is an additive. One writer on black pots says you have to judge it by its own time: if Gu Jingzhou had believed it could hurt anyone, he would not have touched it."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "An essay from the Yixing trade on tianqing and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/TianQing-ShiHuang"
+    },
+    {
+     "name": "Chenpot, Yixing, on Factory No. 1 pots",
+     "href": "https://chenpot.com/chang-ban-sph.html"
+    },
+    {
+     "name": "Sohu, on the three ways to a black pot",
+     "href": "https://www.sohu.com/a/286946854_120049079"
+    },
+    {
+     "name": "Yu Chunli, Yixing, on the factory’s blended purple",
+     "href": "https://www.yuchunli.cn/post/12792.html"
+    }
+   ]
+  },
+  "tiao-sha": {
+   "hook": "He smashed finished pots, ground them up and put them in his new ones.",
+   "color": "The clay gives the brown. The pale dots are grains of clay that had already been fired, crushed and mixed back in.",
+   "known": [
+    [
+     "Look for",
+     "Grains that sit in the wall as if they grew there, some proud of the surface. Run a finger over it."
+    ],
+    [
+     "Mistaken for",
+     "Pear skin clay. A rough skin with pale dots is often called pear skin, though that name belongs to a yellow clay from the Great Pool."
+    ],
+    [
+     "You may hear",
+     "“Wrinkled pear skin zhuni.” Much of it is red clay with sand mixed in."
+    ]
+   ],
+   "facts": [],
+   "story": [
+    "Shi Dabin was already known for large pots when he went travelling, around four hundred years ago, and sat with a circle of scholars near Suzhou, listening to them talk about tea and how it should be served. He went home and made his pots small.",
+    "Small pots have thin walls, and the fine clay everyone used pulled in so much that they warped and split. His answer was to smash something. He took coarse pottery that had already been fired, broke it, pounded it into grains and worked it into the raw clay.",
+    "It could have looked like a repair. He left it showing, grain and all, and people wrote that the sand was coarse and the feeling was ancient.",
+    "His student Xu Youquan went the other way, with refined shapes and eleven colors of clay. As an old man he used to sigh: my finest never came up to his coarsest."
+   ],
+   "more": [
+    {
+     "title": "How Xu Youquan became a potter",
+     "text": [
+      "Xu was not from a potter’s family. His father loved Shi Dabin’s work and had him to stay. One day the boy begged Shi to model him a clay ox. Shi said no. The boy grabbed the lump of clay and ran out of the gate.",
+      "Under a tree lay an ox, just getting up, with one leg still folded. He looked hard at it and shaped it as it was. When he brought it back Shi was astonished. A mind like yours, he said, will pass me one day."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "Sohu, on why Shi Dabin put sand in his clay",
+     "href": "https://www.sohu.com/a/1116937672_121299059"
+    }
+   ]
+  },
+  "hong-pi-long": {
+   "hook": "It has red in its name and fires red. Most clay writers still count it as purple.",
+   "color": "Iron, and how hot it gets. The same clay is orange-red in a cooler fire, brick in a warmer one, and dark brown-red at the top.",
+   "known": [
+    [
+     "Look for",
+     "A sandy red-brown with some life in it, rougher than red clay of the same color."
+    ],
+    [
+     "Mistaken for",
+     "Hong Ni. The color alone will not settle it. Look for the coarser, more open skin."
+    ],
+    [
+     "Not settled",
+     "Whether to call it a red clay or a purple one. The museum gives it its own label."
+    ]
+   ],
+   "names": [
+    [
+     "Ye shan hong ni",
+     "野山红泥",
+     "Wild-hill red clay, the older name"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Yellow Dragon Hill",
+     "from": "Museum label",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "The name reads like a legend, but one clay writer explains it as directions to a miner. Red is the color. Skin means it lies close to the surface. Dragon is the way the seam winds through the hill.",
+    "It had a plainer name before that: wild-hill red clay. Under either name it causes the same argument. It is red and shrinks like a red clay, so is it one? Two articles from the trade answer no. They call it a purple clay, and one of the best rocks for making qing shui ni."
+   ],
+   "more": [],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "A clay writer on hong pi long, NetEase",
+     "href": "https://m.163.com/dy/article/DT2ECOK40521W5GN.html"
+    }
+   ]
+  },
+  "hei-ni": {
+   "hook": "Ask what made it black. There are three answers, and only one of them is a rock.",
+   "color": "Manganese. The old black rock had plenty of it, along with iron. In nearly every black pot today it is powder, mixed in by hand.",
+   "known": [
+    [
+     "Look for",
+     "Ask whether the black was mixed in or fired in. Clay with manganese is flat and even. A pot blackened in the fire has grey and blue moving in it."
+    ],
+    [
+     "Mistaken for",
+     "Wu Hui, the pot fired twice. A magnet sticks to that one."
+    ],
+    [
+     "You may hear",
+     "“Natural black ore.” It existed, but it is rare, and manganese is the usual reason."
+    ]
+   ],
+   "names": [
+    [
+     "Wu ni",
+     "乌泥",
+     "Crow-black clay, the old name"
+    ],
+    [
+     "Hei liao",
+     "黑料",
+     "Black mix, what potters say"
+    ],
+    [
+     "Hei zhu ni",
+     "黑朱泥",
+     "Black zhuni, a name made up by dealers"
+    ],
+    [
+     "Hei jin sha",
+     "黑金砂",
+     "Black gold sand, another shop name for clay with manganese"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "The Tuanshan mine",
+     "note": "This is the black rock. It fires brown.",
+     "from": "Museum label",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "A friend showed a clay writer a black pot and asked what made it black. Manganese, he said. A pot dealer would not have it. The black came from a second firing in ash, she said, and to prove it she posted pictures of one of her own black pots with a magnet hanging on it.",
+    "He used the argument to explain the whole subject. Her pot and this one were two different blacks. A little manganese in purple clay gives the dark factory purple, pin zi. More of the same gives black. And a finished red pot, fired again without air, turns black with nothing added at all. That last one is wu hui."
+   ],
+   "more": [
+    {
+     "title": "The black rock that fires brown",
+     "text": [
+      "The museum in Yixing has a rock from the Tuanshan mine labelled wu ni, black clay. It is dark and shot with yellow. The fired piece beside it is a warm sandy brown. In Yixing a name can belong to the rock or to the pot, and you have to ask which."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Sohu, on the three ways to a black pot",
+     "href": "https://www.sohu.com/a/286946854_120049079"
+    },
+    {
+     "name": "Old black clay and modern black clay",
+     "href": "https://www.yixing-teapot.org/clays/历史上的乌泥与现代黑泥的区别"
+    },
+    {
+     "name": "Chenpot, Yixing, on black clay",
+     "href": "https://chenpot.com/hei-ni.html"
+    }
+   ]
+  },
+  "tian-qing-ni": {
+   "hook": "The most wanted clay of all, and the pit it came from is under water.",
+   "rarer": true,
+   "color": "Iron, as in other purple clay, and a very hot fire that takes it down to dark liver. The name is a dyers’ word for near black. There is no blue in it.",
+   "known": [
+    [
+     "Look for",
+     "A dark liver brown. If a pot sold by this name is green or blue, it is something else."
+    ],
+    [
+     "Mistaken for",
+     "Qing Hui Ni, from the same pit, which many think is the same clay."
+    ],
+    [
+     "You may hear",
+     "That you can buy a new one. New pots are sold under this name, and nobody can show where their clay came from."
+    ],
+    [
+     "Not settled",
+     "What it looked like at its best. The old book says dark liver. The museum’s fired pieces are nearly black, with a little purple."
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "The Great Pool",
+     "note": "A flooded pit beside Yellow Dragon Hill.",
+     "from": "Museum label",
+     "draw": "pool"
+    }
+   ],
+   "story": [
+    "For three hundred years this was the one potters wanted. Ordinary clay was for ordinary pots. This was kept back for the best hands and the best pieces, and never wasted on a flower pot.",
+    "It came from one pit. The men followed the layer down until they broke through into an underground stream. The water rose and the pit became a lake, which is why the place is called the Great Pool. There is a public park around it now.",
+    "The name has been fooling people ever since. Tianqing is the color of the sky after rain in porcelain, a pale blue-green. So shops are full of green pots sold as tianqing. But the dyers of old China used the same word for something else: a black so deep it has a little red in it. That is the color of this rock. The name came from cloth, not from the sky."
+   ],
+   "more": [
+    {
+     "title": "Two small bubbles",
+     "text": [
+      "A pot by Shao Daheng, made around two hundred years ago, is held up as what this clay can do. If you look very closely there are two tiny bubbles in the wall. They mean the kiln had reached the last degree the clay could bear. A little more and the bubbles would have swelled, and the pot would have been thrown away. A little less and the color would not have come.",
+      "They had a saying for it at the kilns: seeking your fortune in the fire."
+     ]
+    },
+    {
+     "title": "Can you still buy it?",
+     "text": [
+      "Pots said to be made of clay a grandfather hid away turn up all the time. The essay these facts come from is polite about it: such claims go a little far. The museum in Yixing keeps some lumps of the ore, labelled with the name of the pool."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "An essay from the Yixing trade on tianqing and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/TianQing-ShiHuang"
+    },
+    {
+     "name": "The seam of tianqing and its neighbors",
+     "href": "https://www.yixing-teapot.org/clays/DouBiNi"
+    },
+    {
+     "name": "Liu Hao, Yixing potter, on tianqing and black star",
+     "href": "https://www.yixing-teapot.org/clays/tianqing-and-black-dotted-clay"
+    },
+    {
+     "name": "Chenpot, Yixing, on how charcoal firing blackens iron",
+     "href": "https://chenpot.com/wu-hui.html"
+    }
+   ]
+  },
+  "da-hong-pao": {
+   "hook": "Why were only his pots that red? He was using what was left from a magistrate’s order.",
+   "rarer": true,
+   "color": "Iron, at its reddest. People disagree on where it came from: a rare hard red rock, or red clay with stone yellow in it, which is iron ore. Much of what is sold today is red from iron powder.",
+   "known": [
+    [
+     "Look for",
+     "A deep red that is calm, not loud, and turns brighter when hot water runs over it."
+    ],
+    [
+     "Mistaken for",
+     "Red clay with iron powder in it, which is a harder, flatter red."
+    ],
+    [
+     "You may hear",
+     "“Original ore,” or a pot from a family’s old store. Nobody can show it."
+    ],
+    [
+     "Not settled",
+     "Whether it was ever a clay at all. One specialist says it is a way of working, two red clays put together."
+    ]
+   ],
+   "names": [
+    [
+     "Da hong ni",
+     "大红泥",
+     "The hard red clay. One book says the two are the same"
+    ],
+    [
+     "Zhu ni da hong pao",
+     "朱泥大红袍",
+     "Picked zhuni sold under the robe’s name"
+    ]
+   ],
+   "facts": [],
+   "story": [
+    "In the showroom of the factory there used to be a red teapot by Yu Guoliang that everyone agreed was the finest red in Yixing. The strange thing was that no other potter of his time had a red like it. They worked in the same town with the same clay.",
+    "The answer was a man called Zhong Jingcheng, the county magistrate. He wanted red teapots to give as presents, and he chose Yu to make them. But he did not leave the clay to chance. He had it prepared himself, and had each pot stamped on the bottom: a gift from Zhong Jingcheng.",
+    "When the order was done there was clay left over, and Yu was told to keep it. That is why only his pots were that red. The others were feeding families, says the potter who wrote this down. They could not have paid for clay like that."
+   ],
+   "more": [
+    {
+     "title": "The case for a rock",
+     "text": [
+      "A Chinese book on Yixing ores lists the hard red clay of Yellow Dragon Hill, da hong ni, and gives da hong pao as its other name. Gu Jingzhou, the best potter of his century, looked at Yu Guoliang’s famous four-sided pot and wrote that it was made from the finest hard red clay.",
+      "The hard red rock does not dissolve in water, and zhuni mostly does. So on this view the robe is not a kind of zhuni at all, though plenty of shops say it is."
+     ]
+    },
+    {
+     "title": "The other story",
+     "text": [
+      "Dealers tell an older one: that there was a natural clay called da hong pao which ran out in the 1800s, and that Yu himself said he was only imitating it. His four-sided pot won first prize at a provincial fair in 1917. The recipe was lost in the war. Both stories agree on one thing, that nobody has the clay now."
+     ]
+    },
+    {
+     "title": "Fifteen years to bring it back",
+     "text": [
+      "Wu Junjie went into the clay trade at seventeen, and was more interested in mud than in pots. From 2004 he spent what he had on old ore and tried again and again to get the red. It took him fifteen years. “The ancients have stopped making it,” he told a reporter. “If I don’t do it, that’s the end.”"
+     ]
+    },
+    {
+     "title": "Whose robe?",
+     "text": [
+      "Nobody knows. One writer says the seam was as thin as a robe. Some say it borrows the name of the famous rock tea, because the pot and the tea were the same red. Others say it is what you see when you pour hot water over it: someone putting on a red robe."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "An essay from the Yixing trade on tianqing and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/TianQing-ShiHuang"
+    },
+    {
+     "name": "Sina, on Wu Junjie and the red robe, 2019",
+     "href": "https://k.sina.cn/article_5423413372_14342b87c00100hg2t.html"
+    },
+    {
+     "name": "Chenpot, Yixing, on zhuni and da hong pao",
+     "href": "https://chenpot.com/zzzn-xmyzn.html"
+    },
+    {
+     "name": "A clay writer on what da hong pao is, 2017",
+     "href": "https://m.163.com/dy/article/EKV96N2205349JQI.html"
+    },
+    {
+     "name": "Sohu, on zhuni and da hong pao, 2019",
+     "href": "https://www.sohu.com/a/336126292_182897"
+    },
+    {
+     "name": "Shu Jun, a materials specialist, speaking at a Rongbaozhai tea gathering"
+    },
+    {
+     "name": "Chenpot, Yixing, on how charcoal firing blackens iron",
+     "href": "https://chenpot.com/wu-hui.html"
+    }
+   ]
+  },
+  "xiao-mei-yao-zhu-ni": {
+   "hook": "They were digging for coal. The red clay was what got in the way.",
+   "rarer": true,
+   "color": "Iron. The lump is pale yellow, and the fire turns it orange, then orange-red, then dark red.",
+   "known": [
+    [
+     "Look for",
+     "A small orange-red pot with fine lines in the wall when you turn it to the light."
+    ],
+    [
+     "Mistaken for",
+     "Zhuni from Zhaozhuang. By eye they are very close."
+    ],
+    [
+     "You may hear",
+     "A big pot of nothing but this clay."
+    ],
+    [
+     "Not settled",
+     "How much it shrinks. Accounts disagree by three times."
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "A small coal mine",
+     "note": "At Hongwei village.",
+     "from": "Museum label",
+     "draw": "mine"
+    }
+   ],
+   "story": [
+    "There were a few small coal pits a short walk from Yellow Dragon Hill. From the 1950s the men working them kept hitting lumps of yellow clay squeezed between the coal and the sandstone. There was never much of it.",
+    "And nobody made pots of it. It was too sticky and too wild. It went to the clay makers, who used it like glue, a little at a time, to help ordinary purple clay hold together. Many plain brown pots have some of it inside. That is why you hardly ever see an old pot made only of this.",
+    "In early 1997 the pit was closed to protect what was left. They filled it in and planted trees. There is a wood standing on it now."
+   ],
+   "more": [
+    {
+     "title": "A mine, or a kiln?",
+     "text": [
+      "The name can be read two ways. Most writers say the clay came from a small coal mine, and the museum’s label calls it a mine as well. But one Yixing list says the little coal kilns were kilns, a few of them, burning coal to make bricks and jars, and that people went on using the name for the place long after they had gone."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "A Yixing maker on the red clays",
+     "href": "https://www.jianshu.com/p/e423b1159b03"
+    },
+    {
+     "name": "Chenpot, Yixing, on zhuni and da hong pao",
+     "href": "https://chenpot.com/zzzn-xmyzn.html"
+    },
+    {
+     "name": "Clays of Yixing, a collector’s list",
+     "href": "https://www.yixing-teapot.org/clays"
+    },
+    {
+     "name": "Sina, on whether zhuni must wrinkle",
+     "href": "https://k.sina.cn/article_5946227231_1626c3a1f001002gf6.html"
+    }
+   ]
+  },
+  "dou-bi-ni": {
+   "hook": "One line in an old book says it fires the green of mung beans.",
+   "rarer": true,
+   "color": "Nobody has shown. The old book says only that a light yellow clay comes out bean green.",
+   "known": [
+    [
+     "Look for",
+     "A quiet blue-green that seems to come from inside the clay."
+    ],
+    [
+     "Mistaken for",
+     "Green duanni from other parts of the hill."
+    ],
+    [
+     "You may hear",
+     "Bright green pots. Those are colored."
+    ],
+    [
+     "Not settled",
+     "When the green comes. One collector writes that the clay is purplish at 1180°C and green at 1200°C. Nobody else has shown it."
+    ]
+   ],
+   "names": [
+    [
+     "Dou qing",
+     "豆青",
+     "Bean green, often said of other green duanni as well"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Lishu",
+     "note": "A thin seam beside tianqing.",
+     "from": "Old book, the 1640s",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "Around 1640 Zhou Gaoqi wrote a list of the Yixing clays. In the part on the thin seams that run beside tianqing there is a light yellow clay which, he says, comes out of the fire bean green. These are the veins of the mountain’s spirit, he wrote, changed by the fire and still giving off strange lights.",
+    "A pot thought to be by Shi Dabin, shaped like an official’s seal wrapped in a cloth, is said to be made of it."
+   ],
+   "more": [],
+   "sources": [
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "The seam of tianqing and its neighbors",
+     "href": "https://www.yixing-teapot.org/clays/DouBiNi"
+    }
+   ]
+  },
+  "li-pi-ni": {
+   "hook": "Named twice for a pear, and the second pear is a riddle.",
+   "rarer": true,
+   "color": "It fires pale, the way clays with little iron do. The museum’s piece is a clear, light yellow. Nobody we found has measured it.",
+   "known": [
+    [
+     "Look for",
+     "A clear, soft yellow."
+    ],
+    [
+     "Mistaken for",
+     "Any clay with a bumpy skin. In shops “pear skin” usually means the feel of the surface. In the old book it is this clay, and the color it fires to."
+    ],
+    [
+     "Not settled",
+     "Which clay it was. At least one Yixing writer says it is just the old name for benshan green clay. The museum shows it as a clay of its own, from the Great Pool."
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "The Great Pool",
+     "note": "The old book puts it beside tianqing too.",
+     "from": "Museum label",
+     "draw": "pool"
+    }
+   ],
+   "story": [
+    "Zhou Gaoqi wrote in the 1640s that this clay comes out of the fire the color of li dong. Li is pear. Dong is where it gets interesting, because it can mean frozen, and it can mean jelly. Most people read it as frozen. In the north of China pears are left outside in winter until they go soft and black, then thawed and sipped as much as eaten. But a frozen pear is dark, and the fired pieces beside the rock in the museum are a clear, pale yellow. That looks a lot more like jelly.",
+    "It was one of his kitchen garden of colors. The seams beside tianqing, he wrote, come out as pear, pine flower, bean green and light ochre. Mix pear skin with white sand and you get pale ink. These were not poetry to him. They were how you told a potter what you wanted."
+   ],
+   "more": [
+    {
+     "title": "Eleven colors",
+     "text": [
+      "Xu Youquan, the boy who stole the clay to make an ox, became the great colorist of his time. Zhou lists the names of his clays: crabapple red, cinnabar purple, Ding kiln white, cold gold, pale ink, agarwood, water green, pomegranate skin, sunflower yellow, flashing, and pear skin. How he mixed them he did not write down, and nor did Zhou."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "The seam of tianqing and its neighbors",
+     "href": "https://www.yixing-teapot.org/clays/DouBiNi"
+    },
+    {
+     "name": "Sina, on whether zhuni must wrinkle",
+     "href": "https://k.sina.cn/article_5946227231_1626c3a1f001002gf6.html"
+    },
+    {
+     "name": "Yan Chunlei, Yixing, on sesame duanni"
+    }
+   ]
+  },
+  "shi-huang-ni": {
+   "hook": "The old book’s yellow stone that fires vermilion.",
+   "rarer": true,
+   "color": "Iron. It is yellow in the ground and vermilion after the fire.",
+   "known": [
+    [
+     "Look for",
+     "A cinnabar red. One account says the wall drinks, so the red darkens as high as the water stands."
+    ],
+    [
+     "Mistaken for",
+     "Shi Huang, the lump of iron ore. One extra word, and a completely different thing."
+    ],
+    [
+     "You may hear",
+     "That it is a different, rarer clay than zhuni."
+    ],
+    [
+     "Not settled",
+     "Whether it is zhuni. In the oldest book they are one clay. Many makers now treat them as two."
+    ]
+   ],
+   "names": [
+    [
+     "Lan huang shi",
+     "烂黄石",
+     "Rotten yellow stone, a local name"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Zhaozhuang",
+     "note": "“The bone of the stone that has never met wind or sun.”",
+     "from": "Old book, the 1640s",
+     "draw": "under"
+    }
+   ],
+   "story": [
+    "A book on Yixing pots from 1937 tells of a red one that changed color. It sounds like a tale, but a Yixing writer says pots of this clay do it. The wall is so thirsty that as you pour, the red darkens from the bottom up, exactly as high as the water has come. Empty it and the color goes back down.",
+    "Its name comes with one of the best lines in Zhou Gaoqi. He calls it the bone of the stone that has never met the wind or the sun. Everything softer around it had been touched by weather. This had not.",
+    "It has one bad habit. It takes in everything else as well, and a pot made of it alone soon looks grubby. So potters mostly mixed it with other red clays, where it brought out the best in them."
+   ],
+   "more": [],
+   "sources": [
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "On stone yellow clay and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/石黄石黄泥是指的同一种矿料"
+    }
+   ]
+  },
+  "shi-huang": {
+   "hook": "Miners threw it away. Then someone looked inside and saw an egg yolk.",
+   "rarer": true,
+   "color": "Iron, so much of it that it does not stop at red. It goes black.",
+   "known": [
+    [
+     "Look for",
+     "A dark shell and a soft, bright yellow heart."
+    ],
+    [
+     "Mistaken for",
+     "Shi Huang Ni, the red-firing clay from Zhaozhuang."
+    ],
+    [
+     "You may hear",
+     "A pot of pure stone yellow. On its own it cannot be shaped."
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Yellow Dragon Hill",
+     "from": "Museum label",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "These black eggs caused a stir some years ago. Magazines said the legendary stone yellow had been found again, the source of the great reds. One man in the trade was not impressed. He had already asked Gu Jingzhou about such stones in 1982, and got a short answer. That is a tobacco pouch.",
+    "Older men used to carry their tobacco in a small leather bag and pinch it out with their fingers. After years of oily hands the bag was black and shiny, and inside it was yellow shred. Crack one of these stones and there it is. So that is what the miners called them, and since they fire black, they tossed them aside.",
+    "They were not useless, though. For as long as anyone remembers, when a flower or a bird on a pot had to be red, the painter ground stone yellow with water and picked it up with a brush."
+   ],
+   "more": [],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "An essay from the Yixing trade on tianqing and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/TianQing-ShiHuang"
+    },
+    {
+     "name": "On stone yellow clay and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/石黄石黄泥是指的同一种矿料"
+    }
+   ]
+  },
+  "hei-xing-tu": {
+   "hook": "A clay that no one will say they have seen.",
+   "rarer": true,
+   "color": "Iron makes the brown, and small spots of iron and manganese make the stars. In most of what is sold today the manganese was added.",
+   "known": [
+    [
+     "Look for",
+     "Fine black melted points, very close together, on a brown body."
+    ],
+    [
+     "Mistaken for",
+     "Pin Zi. The factory’s blend has carried this name since the 1980s."
+    ],
+    [
+     "You may hear",
+     "New pots of natural black star. Manganese is the usual reason for the dots."
+    ]
+   ],
+   "names": [
+    [
+     "Hei xing sha",
+     "黑星砂",
+     "Black star sand"
+    ]
+   ],
+   "facts": [],
+   "story": [
+    "Everybody who writes about Yixing clay has heard of black star ore. They are careful to say it existed once, in tiny amounts. It is hard to find anyone who says they have held it.",
+    "What they have are pots. One collector owns a brown teapot marked by Yang Pengnian, the great potter of the early 1800s, with black points all over it. It matches one in the Shanghai Museum. The only black-dotted clay anyone can explain was invented by Factory No. 1 in the 1970s. If the pot is as old as it looks, the owner reasons, then the ore must have been real.",
+    "It may be so. The name itself is no help. It was given to the factory’s clay first, by buyers in Taiwan, and only later pinned on the legend."
+   ],
+   "more": [],
+   "sources": [
+    {
+     "name": "Black dotted clay, Yixing Teapot collection",
+     "href": "https://www.yixing-teapot.org/clays/black-dotted-clay"
+    },
+    {
+     "name": "Chenpot, Yixing, on Factory No. 1 pots",
+     "href": "https://chenpot.com/chang-ban-sph.html"
+    },
+    {
+     "name": "Clays of Yixing, a collector’s list",
+     "href": "https://www.yixing-teapot.org/clays"
+    },
+    {
+     "name": "Liu Hao, Yixing potter, on tianqing and black star",
+     "href": "https://www.yixing-teapot.org/clays/tianqing-and-black-dotted-clay"
+    }
+   ]
+  },
+  "wu-hui": {
+   "hook": "The pot came out blotched. So they buried it and burned it again.",
+   "rarer": true,
+   "color": "No air. The pot is fired again, buried in husks or charcoal. That takes oxygen out of the red iron and leaves black iron. Break one open and it can still be red inside.",
+   "known": [
+    [
+     "Look for",
+     "A black that is soft and uneven, with grey and blue in it."
+    ],
+    [
+     "Mistaken for",
+     "Black-dyed clay, which is flat and shines on top."
+    ],
+    [
+     "Not settled",
+     "What turns it black. One account says the smoke leaves carbon in the wall. Another says the iron itself changes. A magnet pulls on it, which speaks for the iron."
+    ]
+   ],
+   "names": [
+    [
+     "Wu hui",
+     "焐灰",
+     "The same sound, written with the word for keeping warm"
+    ]
+   ],
+   "facts": [],
+   "story": [
+    "It began as a rescue. In the old dragon kilns, long tunnels climbing a hillside, the flame did not reach every pot alike. Some came out stained or two-colored. You could not sell them.",
+    "So they went back in. Each was buried in rice husk inside a clay box and set near the mouth of the kiln, where the heat comes up slowly. The husks caught, and burned up the little air there was. Then they wanted more, and took it out of the pot itself. Red iron gave up its oxygen and turned into black iron, the kind that pulls a magnet.",
+    "Cheng Shouzhen, one of the famous names of a hundred years ago, is said to have saved many pots this way. Now people do it on purpose, because the black shines so beautifully with use. The dragon kilns went cold in 1973, when a modern tunnel kiln took over."
+   ],
+   "more": [
+    {
+     "title": "Two blacks",
+     "text": [
+      "There is a cheaper way, which is to put manganese or black stain in the clay. Side by side you can tell. The smothered pot has grey and blue moving in it. The stained one is flat, and shines on top like a wet road."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Sohu, on the three ways to a black pot",
+     "href": "https://www.sohu.com/a/286946854_120049079"
+    },
+    {
+     "name": "Old black clay and modern black clay",
+     "href": "https://www.yixing-teapot.org/clays/历史上的乌泥与现代黑泥的区别"
+    },
+    {
+     "name": "Chenpot, Yixing, on how charcoal firing blackens iron",
+     "href": "https://chenpot.com/wu-hui.html"
+    }
+   ]
+  },
+  "mo-lu-ni": {
+   "hook": "A dark green rock that fires yellow, and a dark green pot that was never that rock.",
+   "rarer": true,
+   "color": "The rock is dark green and has little iron, so it fires pale yellow.",
+   "known": [
+    [
+     "Look for",
+     "On an old pot, a dark green that feels dry. One collector was fooled by the color and saved by the touch: the fake was oily and too smooth."
+    ],
+    [
+     "Mistaken for",
+     "Newer green pots, colored more strongly."
+    ],
+    [
+     "You may hear",
+     "“Natural ink green ore,” for a pot that is green. The museum’s rock fires pale yellow."
+    ]
+   ],
+   "names": [
+    [
+     "Min guo lü",
+     "民国绿",
+     "Republic green, for the green pots of the 1920s to 1940s"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Baoshan and Taixi",
+     "note": "Two mines at Yellow Dragon Hill.",
+     "from": "Museum label",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "In the years after the last emperor, potters in Yixing began putting a little cobalt, the blue that porcelain painters use, into pale green clay. It fired to a dark, cool green, and it became the fashion. Wang Baogen and Li Baozhen made famous pots of it. Collectors call it Republic green, and it is often forged. One of them bought a pretty one and knew it was wrong the moment he touched it: too smooth, too oily.",
+    "It left a puzzle behind. An essay by someone in the trade says flatly that nobody has ever seen dark green ore dug in Yixing. Yet two trays in the ceramics museum hold just that, both labelled dark green clay. The answer seems to be lying next to the rock. The fired discs beside it are yellow.",
+    "So there is a green stone after all. It just never made a green pot."
+   ],
+   "more": [],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Republic green clay, real and false",
+     "href": "https://www.yixing-teapot.org/clays/republic-green-clay-real-vs-fake"
+    },
+    {
+     "name": "An essay from the Yixing trade on tianqing and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/TianQing-ShiHuang"
+    },
+    {
+     "name": "Chenpot, Yixing, on green clay and cobalt",
+     "href": "https://chenpot.com/mln-mgn.html"
+    }
+   ]
+  },
+  "wu-se-tu": {
+   "hook": "Five clays in one stone, no wider than your thumb.",
+   "rarer": true,
+   "color": "Several clays in one stone. Each kind keeps its own color in the fire: red and brown where there is iron, cream and gold where there is little.",
+   "known": [
+    [
+     "Look for",
+     "Grains of several colors at once, unevenly spread, on a coarse surface."
+    ],
+    [
+     "Mistaken for",
+     "Grains of different clays mixed by hand, which is what Shi Dabin is said to have done when the natural stone ran short."
+    ],
+    [
+     "You may hear",
+     "That old pots by Shi Dabin are mostly made of it. It is a favorite belief of its admirers."
+    ]
+   ],
+   "names": [
+    [
+     "Wu cai",
+     "五彩",
+     "Five colors, on the museum’s label"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "The Hufu mine",
+     "note": "South of the town.",
+     "from": "Museum label",
+     "draw": "all"
+    }
+   ],
+   "story": [
+    "Five colors is what the villagers dug up when the monk sent them to the hole in the mountain, bright as brocade. Ever since, people in Yixing have called their clay five-colored earth. Mostly it is a manner of speaking. There are more than five, or fewer, depending on who counts.",
+    "But sometimes the hill does it in a single stone. The admirers of Shi Dabin believe that was his secret: that he did not only put sand back into his clay but looked for these mixed stones, and ground them coarsely so that nothing was lost. How he worked such a rough clay into a thin wall, or fired five clays that all want different heat, no one wrote down. Slowly it died out.",
+    "Potters today keep trying to find it again."
+   ],
+   "more": [
+    {
+     "title": "The miner who kept the stones",
+     "text": [
+      "Li Hongyuan’s father was a miner on Yellow Dragon Hill, and as a boy Li carried bits of ore home in his school bag. Then he went down himself, first in the No. 2 mine and then the No. 4. When he found a stone he had not seen before, he kept it. The others laughed. The ground was full of clay, so why save it?",
+      "He kept at it for more than forty years. A visitor wrote of more than three hundred and fifty kinds on his shelves. He fires a sample of each to see what color it becomes. The stones he loves most are these, with several clays in one.",
+      "A businessman once offered ten million yuan for all of it. Li said no. The hill the stones came from is a sheet of water now."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Five teas in five materials, the journal Plants, 2024",
+     "href": "https://www.mdpi.com/2223-7747/13/5/669"
+    },
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "A visit to the miner Li Hongyuan, Zisha Home",
+     "href": "https://www.zisha.com/news/8105.shtml"
+    },
+    {
+     "name": "Chenpot, Yixing, on how charcoal firing blackens iron",
+     "href": "https://chenpot.com/wu-hui.html"
+    },
+    {
+     "name": "Chenpot, Yixing, on green clay and cobalt",
+     "href": "https://chenpot.com/mln-mgn.html"
+    }
+   ]
+  },
+  "nen-ni": {
+   "hook": "It never made a famous pot. Without it there would be no famous pots.",
+   "rarer": true,
+   "color": "It is yellow as it is dug. It is mixed into other clays to make them hold, and never made into a pot alone.",
+   "known": [
+    [
+     "Look for",
+     "You will not see it. It is in the pot, not on it."
+    ],
+    [
+     "Mistaken for",
+     "Zhuni ore, which lies right under it and is also yellow. The ore is harder and comes in lumps."
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "Zhaozhuang",
+     "note": "Soft clay from near the surface.",
+     "from": "Old book, the 1640s",
+     "draw": "soft"
+    }
+   ],
+   "story": [
+    "When Zhou Gaoqi set out to list the clays of Yixing, he did not begin with the most precious one. He began here. Tender clay, he wrote, is mixed with every color of earth to make it sticky enough to build with. It is the chief minister of the teapot.",
+    "He chose the word with care. A chief minister does not sit on the throne. He stands beside it, and the kingdom runs.",
+    "It was used for coarse jars too, for the same reason, and it kept its secret well. The red ore that everyone wanted lay just beneath it."
+   ],
+   "more": [],
+   "sources": [
+    {
+     "name": "Zhou Gaoqi, Yangxian Teapots, 1640s",
+     "href": "https://zh.wikisource.org/wiki/%E9%99%BD%E7%BE%A8%E8%8C%97%E5%A3%BA%E7%B3%BB"
+    },
+    {
+     "name": "An essay from the Yixing trade on tianqing and stone yellow",
+     "href": "https://www.yixing-teapot.org/clays/TianQing-ShiHuang"
+    }
+   ]
+  },
+  "qing-hui-ni": {
+   "hook": "Collectors call its surface shark skin.",
+   "rarer": true,
+   "color": "Iron in a dark grey-purple rock.",
+   "known": [
+    [
+     "Look for",
+     "Dark purple-grey, and close-set hard grains you can feel. Collectors call it shark skin."
+    ],
+    [
+     "Mistaken for",
+     "Tian Qing Ni."
+    ],
+    [
+     "Not settled",
+     "Whether the two are one clay. One list says potters used this name and scholars used the other. The museum gives each its own label."
+    ]
+   ],
+   "names": [
+    [
+     "Sha yu pi",
+     "鲨鱼皮",
+     "Shark skin, for the feel"
+    ]
+   ],
+   "facts": [
+    {
+     "kind": "dug",
+     "label": "Dug from",
+     "value": "The Great Pool",
+     "note": "The same flooded pit as tianqing.",
+     "from": "Museum label",
+     "draw": "pool"
+    }
+   ],
+   "story": [
+    "People like to say it is only another name for tianqing. They came from the same water, both are dark, and both are gone. One list says so outright: what potters called blue-grey, scholars called sky-dark.",
+    "The museum in Yixing keeps them apart. It has two trays from the Great Pool, one with each name. Side by side the rocks do look like brothers.",
+    "The rest has not been written down. It went under with the pit."
+   ],
+   "more": [],
+   "sources": [
+    {
+     "name": "Labels at the China Yixing Ceramics Museum, seen in May 2025"
+    },
+    {
+     "name": "Clays of Yixing, a collector’s list",
+     "href": "https://www.yixing-teapot.org/clays"
+    }
+   ]
+  },
+  "zi-qie-ni": {
+   "hook": "It is the color of an eggplant. That is all anyone knows for sure.",
+   "rarer": true,
+   "color": "Nobody has shown. It may be ordinary purple clay that met just the right heat and air in the kiln.",
+   "known": [
+    [
+     "Look for",
+     "A clean violet, without black dots."
+    ],
+    [
+     "Mistaken for",
+     "Pin Zi, which is darker and dotted."
+    ],
+    [
+     "You may hear",
+     "“Noble” and “rare.” Nobody says where it was dug."
+    ]
+   ],
+   "facts": [],
+   "story": [
+    "Some of the clays on this list have three stories each. This one has none. Collectors use the name, sellers praise it as noble, and nobody says which mine it came from or who first held a pot up and thought of an eggplant.",
+    "It may be that it was never a clay of its own, just ordinary purple clay on a lucky day in the kiln, when the air and the heat met in the right place. That does happen. It would explain why no one can find the seam."
+   ],
+   "more": [],
+   "sources": [
+    {
+     "name": "Clays of Yixing, a collector’s list",
+     "href": "https://www.yixing-teapot.org/clays"
+    }
+   ]
+  }
+ },
+ "threads": [
+  {
+   "name": "Found by accident",
+   "names": {
+    "zi-ni": "A monk nobody believed pointed at a hole in the hill",
+    "jiang-po-ni": "Road workers cut into it in the 1990s",
+    "xiao-mei-yao-zhu-ni": "Coal miners kept hitting it on the way to the coal",
+    "wu-se-tu": "The five colors the villagers dug up after the monk had gone"
+   }
+  },
+  {
+   "name": "The mine is gone",
+   "names": {
+    "tian-qing-ni": "The pit it came from is a lake now",
+    "li-pi-ni": "Lay beside tianqing, and went under with it",
+    "qing-hui-ni": "From the same flooded pit",
+    "jiang-po-ni": "A road and a park lie on top of it",
+    "xiao-mei-yao-zhu-ni": "Filled in and planted with trees in 1997",
+    "ben-shan-lu-ni": "Never more than a thin layer, and the mines are closed"
+   }
+  },
+  {
+   "name": "Gu Jingzhou had a hand in it",
+   "names": {
+    "hong-ni": "He picked the red lumps out of the mud after rain",
+    "pin-zi": "He helped work out the blend",
+    "di-cao-qing": "Its fame rests on the claim that he loved it",
+    "shi-huang": "He gave its real name: a tobacco pouch"
+   }
+  },
+  {
+   "name": "Shi Dabin worked it",
+   "names": {
+    "tiao-sha": "He ground up fired pots and mixed them in",
+    "dou-bi-ni": "A pot shaped like a wrapped seal is said to be his",
+    "wu-se-tu": "Admirers think it was the secret of his clay"
+   }
+  },
+  {
+   "name": "The fire turns it into another color",
+   "names": {
+    "dou-bi-ni": "Light yellow in the ground, bean green after the fire, says the old book",
+    "zhi-ma-duan": "White until the last stretch of the fire, then the specks come",
+    "duan-ni": "Cream, then honey, then bronze as the heat goes up",
+    "wu-hui": "Red goes in, black comes out",
+    "zhu-ni": "A yellow rock that fires vermilion",
+    "mo-lu-ni": "A dark green rock that fires pale yellow",
+    "shi-huang": "Bright yellow inside, and black after the fire"
+   }
+  },
+  {
+   "name": "Made by people, not by the hill",
+   "names": {
+    "pin-zi": "Purple clay with manganese, from Factory No. 1",
+    "da-hong-pao": "A magistrate paid to have the clay prepared",
+    "tiao-sha": "The potter puts fired grains back in",
+    "mo-lu-ni": "The dark green pots got their color from cobalt",
+    "hei-ni": "Purple clay with manganese stirred in",
+    "wu-hui": "The black is a second firing"
+   }
+  },
+  {
+   "name": "The name is not what it says",
+   "names": {
+    "duan-ni": "Two words that sound the same, and nobody knows which is right",
+    "di-cao-qing": "Cao was written for zao, soap-dark, which sounds the same",
+    "tian-qing-ni": "Not sky blue: the word was a dyer’s name for near black",
+    "hei-xing-tu": "Buyers in Taiwan gave the name to a different clay first"
+   }
+  },
+  {
+   "name": "Red from iron",
+   "names": {
+    "hong-ni": "The plain red, from flat lumps under the soft clay",
+    "zhu-ni": "The reddest and tightest of them",
+    "shi-huang-ni": "The old book’s name for the ore of the great reds",
+    "da-hong-pao": "Red clay with the most stone yellow in it",
+    "xiao-mei-yao-zhu-ni": "The same kind of red, out of a coal mine",
+    "shi-huang": "Ground up, it painted every red flower on a pot"
+   }
+  },
+  {
+   "name": "Once thrown away or looked down on",
+   "names": {
+    "shi-huang": "Miners tossed it aside because it fires black",
+    "di-cao-qing": "Potters used to count it as second best",
+    "wu-hui": "It began as a way to save spoiled pots",
+    "ben-shan-lu-ni": "For generations it was only makeup for plainer pots"
+   }
+  },
+  {
+   "name": "Named out of the kitchen",
+   "names": {
+    "li-pi-ni": "The skin of a pear, and then frozen pear or pear jelly",
+    "zhi-ma-duan": "Sesame seeds on dough",
+    "dou-bi-ni": "The green of mung beans",
+    "zi-qie-ni": "An eggplant"
+   }
+  },
+  {
+   "name": "Collectors in Taiwan gave it its fame",
+   "names": {
+    "zhu-ni": "They made vermilion the word for the best red",
+    "pin-zi": "They named it for the year 1984, jiazi",
+    "hei-xing-tu": "They came up with black star"
+   }
+  },
+  {
+   "name": "It helps other clays",
+   "names": {
+    "nen-ni": "Mixed into every clay to make it hold",
+    "xiao-mei-yao-zhu-ni": "Used as glue for ordinary purple clay",
+    "ben-shan-lu-ni": "Brushed on as a fine pale skin",
+    "shi-huang-ni": "Mixed into other reds to improve them"
+   }
+  },
+  {
+   "name": "Hard to tell apart",
+   "names": {
+    "pin-zi": "Its black dots are the only sure sign",
+    "zi-qie-ni": "More violet, and without the dots",
+    "hei-xing-tu": "Looks like the factory blend, and may be much older"
+   }
+  },
+  {
+   "name": "Sold under each other’s names",
+   "names": {
+    "ben-shan-lu-ni": "Fired, it is hard to tell from duanni",
+    "duan-ni": "The yellow kind is often sold as green clay from our own hill"
+   }
+  },
+  {
+   "name": "Green spots or green stripes",
+   "names": {
+    "di-cao-qing": "In the rock, the green sits in round spots",
+    "jiang-po-ni": "In the rock, the green runs in stripes"
+   }
+  },
+  {
+   "name": "One pit, maybe one clay",
+   "names": {
+    "tian-qing-ni": "The famous name from the Great Pool",
+    "qing-hui-ni": "Many think it is the same clay"
+   }
+  },
+  {
+   "name": "Between red and vermilion",
+   "names": {
+    "hong-ni": "Some of its ore sits right between the two",
+    "zhu-ni": "Finer, tighter, and it wrinkles more"
+   }
+  },
+  {
+   "name": "Three ways to black",
+   "names": {
+    "hei-ni": "Manganese in the clay",
+    "wu-hui": "A second fire, without air",
+    "shi-huang": "A lump of iron ore that turns black by itself"
+   }
+  },
+  {
+   "name": "Red by name",
+   "names": {
+    "hong-pi-long": "Fires red, and is mostly counted as purple",
+    "qing-shui-ni": "Some of it is said to be made from that same red-skinned rock",
+    "da-hong-pao": "One book says it is simply the hard red rock",
+    "hong-ni": "The hard red rock belongs here"
+   }
+  },
+  {
+   "name": "A plain start",
+   "names": {
+    "qing-shui-ni": "Purple clay with nothing mixed in",
+    "zi-ni": "The purple clay that Qing Shui Ni is, left alone"
+   }
+  },
+  {
+   "name": "Skin you can feel",
+   "names": {
+    "tiao-sha": "Grains stand up in the wall",
+    "qing-hui-ni": "Rough as a shark",
+    "di-cao-qing": "Like a pear",
+    "wu-se-tu": "Left coarse so every color shows"
+   }
+  }
+ ]
+}

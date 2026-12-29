@@ -70,6 +70,30 @@ export * from './frame';
 export * from './catalogue';
 
 /** The one address corrections arrive at. Governance is one editor with an inbox. */
+/** A name or heading that opens in place: the summary row of a `<details>`, its name, and its mark. */
+export const FOLD = 'min-h-tap py-2.5 flex items-baseline gap-3 cursor-pointer list-none group [&::-webkit-details-marker]:hidden';
+export const FOLD_NAME = `${NAME_CLASS} text-tea-text group-hover:text-tea-gold-lt transition-colors`;
+
+export const FoldMark: React.FC<{ className: string }> = ({ className }) => (
+  <ChevronDown aria-hidden="true" size={16} className={`self-center shrink-0 text-tea-text-dim transition-transform motion-reduce:transition-none ${className}`} />
+);
+
+/** Inside a `NamesZoom` page: one thread this name belongs to, and the other names on it, each a way there. */
+export const ZoomThread: React.FC<{
+  title: string; name: string; part: string; mark: ',' | ':';
+  others: { name: string; part: string; go: () => void }[];
+}> = ({ title, name, part, mark, others }) => (
+  <div className="break-inside-avoid mt-3">
+    <h4 className={`${NAME_CLASS} text-tea-text m-0`}>{title}</h4>
+    <p className={`${CELL_CLASS} text-tea-text-sec m-0`}>
+      {name}{mark} {part}.{' '}
+      {others.map(other => (
+        <React.Fragment key={other.name}><span className="whitespace-nowrap"><button type="button" className="names-zoom-tie" onClick={other.go}>{other.name}</button>{mark}</span> {other.part}. </React.Fragment>
+      ))}
+    </p>
+  </div>
+);
+
 export const WISDOM_INBOX = 'hello@teajia.com';
 
 export const mailtoWisdom = (subject?: string): string =>
