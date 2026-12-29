@@ -5,6 +5,87 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jin-xuan:notice",
+    "pageId": "jin-xuan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-xuan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of light Jin Xuan oolong",
+    "text": "Light Jin Xuan oolong is noted for a creamy or milky scent, light flowers sometimes likened to osmanthus, a thick, smooth liquor, and a mild, sweet finish.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of light Jin Xuan oolong",
+        "text": "Light Jin Xuan oolong is noted for a creamy or milky scent, light flowers sometimes likened to osmanthus, a thick, smooth liquor, and a mild, sweet finish.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: General impressions agreed in three or more places in the note",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jin-xuan:parentage-why",
+    "pageId": "jin-xuan",
+    "sectionKey": "parentage-why",
+    "label": "A grandchild of Qing Xin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-xuan"
+    },
+    "terms": [
+      {
+        "original": "硬枝红心",
+        "pinyin": "ying zhi hong xin",
+        "gloss": "hard-stem red heart, the father"
+      },
+      {
+        "original": "黄柑",
+        "pinyin": "huang gan",
+        "gloss": "an old Taiwan strain, a grandparent"
+      },
+      {
+        "original": "台农8号",
+        "pinyin": "tai nong ba hao",
+        "gloss": "the mother line"
+      }
+    ],
+    "rev": 1,
+    "scope": "Breeding record and DNA grouping",
+    "text": "Jin Xuan's mother was a breeding line called Tai Nong 8, and its father the old strain Ying Zhi Hong Xin. Tai Nong 8 was itself a cross of Huang Gan with Qing Xin, so Jin Xuan is a grandchild of Taiwan's main oolong bush. DNA does not simply follow the family tree. In a 2014 comparison of Taiwan teas, Jin Xuan fell on the branch with Huang Gan, its other grandparent, and apart from Qing Xin. Each seedling receives its own mix from its parents, so a grandchild can sit closer to one side of the family than the other.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Breeding record and DNA grouping",
+        "text": "Jin Xuan's mother was a breeding line called Tai Nong 8, and its father the old strain Ying Zhi Hong Xin. Tai Nong 8 was itself a cross of Huang Gan with Qing Xin, so Jin Xuan is a grandchild of Taiwan's main oolong bush. DNA does not simply follow the family tree. In a 2014 comparison of Taiwan teas, Jin Xuan fell on the branch with Huang Gan, its other grandparent, and apart from Qing Xin. Each seedling receives its own mix from its parents, so a grandchild can sit closer to one side of the family than the other.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cross, grandparents and branches checked in the 2014 table and tree",
+        "evidenceIds": [
+          "EVIDENCE-74AC8EA817282BE694C22CAE",
+          "EVIDENCE-8B5502B6DA6E57CF7FB97269"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jin-xuan:plant",
     "pageId": "jin-xuan",
     "sectionKey": "plant",
@@ -894,87 +975,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-401B5D3E58159FD025637BEB",
           "EVIDENCE-396B2E836B74DF69CB27EF84",
           "EVIDENCE-4F3320A8A8DD3F188B9CC9A7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:guapian-ground",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "guapian-ground",
-    "label": "Core ground of Guapian",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六安瓜片",
-        "pinyin": "Lu'an Guapian",
-        "gloss": "Lu'an melon seed slices"
-      }
-    ],
-    "rev": 1,
-    "scope": "Place of Jinzhai in Guapian production.",
-    "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
-    "sourceIds": [
-      "guapian-germplasm-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Place of Jinzhai in Guapian production.",
-        "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; the three areas are named in it",
-        "evidenceIds": [
-          "EVIDENCE-033575E16C44B371CCCE2E03",
-          "EVIDENCE-0C4C7493E66F54771B288604"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:local-bushes-why",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "local-bushes-why",
-    "label": "Why the local bushes matter",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
-    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
-    "sourceIds": [
-      "guapian-germplasm-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
-        "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; count corrected, 15 of the 217 plants are from Yunnan",
-        "evidenceIds": [
-          "EVIDENCE-BA35EF702D21599780B2AB7E",
-          "EVIDENCE-0847AF00654521AD50854E60",
-          "EVIDENCE-66F6B30D66BDA03793AFDFC1"
         ]
       }
     ],

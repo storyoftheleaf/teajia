@@ -5,6 +5,78 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "india:two-teas-why",
+    "pageId": "india",
+    "sectionKey": "two-teas-why",
+    "label": "Two teas domesticated apart",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "DNA of sampled cultivated tea in China and India",
+    "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
+    "sourceIds": [
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "DNA of sampled cultivated tea in China and India",
+        "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened: 23 markers, 392 samples, three groups",
+        "evidenceIds": [
+          "EVIDENCE-74E54CE907E55BACE5679B0A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "india:where-it-is",
+    "pageId": "india",
+    "sectionKey": "where-it-is",
+    "label": "Where India's tea grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "States and regions that grow tea",
+    "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
+    "sourceIds": [
+      "wikipedia-history-tea-india"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "States and regions that grow tea",
+        "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: States and Tea Board read in the history article",
+        "evidenceIds": [
+          "EVIDENCE-7634D4D96DC15BBEC1D2DF05"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "inzatsu-131:aroma-why",
     "pageId": "inzatsu-131",
     "sectionKey": "aroma-why",
@@ -883,88 +955,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Isotope study opened; both ginger strains and their cluster matched",
         "evidenceIds": [
           "EVIDENCE-90E53BC7CBF38A1C1F4E721B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jiangcheng:beside-yiwu",
-    "pageId": "jiangcheng",
-    "sectionKey": "beside-yiwu",
-    "label": "Next door to Yiwu",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Trade with neighbouring Yiwu",
-    "text": "Jiangcheng borders the old tea mountains of Xishuangbanna on their north side, and some of its leaf crosses that line. One writer on Yiwu noted that terrace tea brought in from Jiangcheng was cheap enough to keep down the price of Yiwu's own. So the two places meet in the market as well as on the map, though the old reputation belongs to Yiwu and its mountains and not to the county next door.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Trade with neighbouring Yiwu",
-        "text": "Jiangcheng borders the old tea mountains of Xishuangbanna on their north side, and some of its leaf crosses that line. One writer on Yiwu noted that terrace tea brought in from Jiangcheng was cheap enough to keep down the price of Yiwu's own. So the two places meet in the market as well as on the map, though the old reputation belongs to Yiwu and its mountains and not to the county next door.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both quotes checked in opened articles; buying advice removed",
-        "evidenceIds": [
-          "EVIDENCE-0360595E2C2725BA7CBFF5F4",
-          "EVIDENCE-BA7BE8A89C638A6D0193ED3A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jiangcheng:land",
-    "pageId": "jiangcheng",
-    "sectionKey": "land",
-    "label": "Warm, wet and mixed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "整董",
-        "pinyin": "Zhěngdǒng",
-        "gloss": "Zhengdong town"
-      }
-    ],
-    "rev": 1,
-    "scope": "County-wide climate and crops",
-    "text": "The county lies at the tail end of the Wuliang mountains, falling from about 2,200 metres to river valleys not much above 300. It is warm and wet, near 19 degrees Celsius on average, with around 2,000 mm of rain a year and no frost. Tea is one crop among many here, beside rubber, coffee, rice, corn and bananas. Zhengdong, one of its towns, is home to a herd of about 44 wild Asian elephants.",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "County-wide climate and crops",
-        "text": "The county lies at the tail end of the Wuliang mountains, falling from about 2,200 metres to river valleys not much above 300. It is warm and wet, near 19 degrees Celsius on average, with around 2,000 mm of rain a year and no frost. Tea is one crop among many here, beside rubber, coffee, rice, corn and bananas. Zhengdong, one of its towns, is home to a herd of about 44 wild Asian elephants.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Numbers checked in the opened study; rainfall figures differ so rounded",
-        "evidenceIds": [
-          "EVIDENCE-F7192786A1489BC3385CC0AF",
-          "EVIDENCE-8AA95C7FD4C8240222B7BD29",
-          "EVIDENCE-EC59778205DA0D11C57CA7F3"
         ]
       }
     ],

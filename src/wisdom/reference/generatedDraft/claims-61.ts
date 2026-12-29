@@ -671,7 +671,7 @@ export const PART: readonly DraftClaim[] = [
       {
         "original": "鸭屎香",
         "pinyin": "ya shi xiang",
-        "gloss": "duck dung aroma"
+        "gloss": "duck shit aroma"
       }
     ],
     "rev": 1,

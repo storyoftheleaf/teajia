@@ -827,7 +827,7 @@ export const PART: readonly DraftClaim[] = [
       {
         "original": "鸭屎香",
         "pinyin": "ya shi xiang",
-        "gloss": "duck dung aroma"
+        "gloss": "duck shit aroma"
       },
       {
         "original": "银花香",
@@ -835,9 +835,9 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "silver flower, honeysuckle aroma"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "What Ya Shi Xiang is as a plant",
-    "text": "Ya Shi Xiang, duck dung aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
+    "text": "Ya Shi Xiang, duck shit aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
     "sourceIds": [
       "liu-2022-oolong-chloroplast",
       "wikipedia-zh-ya-shi-xiang"
@@ -851,6 +851,18 @@ export const PART: readonly DraftClaim[] = [
         "text": "Ya Shi Xiang, duck dung aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
         "approvedAt": "2026-12-24",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Heliyon study and encyclopedia opened; both quotes matched",
+        "evidenceIds": [
+          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
+          "EVIDENCE-EBF34E42A00F514B3A722692"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "What Ya Shi Xiang is as a plant",
+        "text": "Ya Shi Xiang, duck shit aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian's correction, 2026-12-29: the name is duck shit, not duck dung. Only that word changed.",
         "evidenceIds": [
           "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
           "EVIDENCE-EBF34E42A00F514B3A722692"

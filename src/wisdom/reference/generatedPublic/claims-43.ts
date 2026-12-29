@@ -158,7 +158,7 @@ export const PART: readonly PublicClaim[] = [
       {
         "original": "鸭屎香",
         "pinyin": "ya shi xiang",
-        "gloss": "duck dung aroma"
+        "gloss": "duck shit aroma"
       },
       {
         "original": "银花香",
@@ -166,9 +166,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "silver flower, honeysuckle aroma"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "What Ya Shi Xiang is as a plant",
-    "text": "Ya Shi Xiang, duck dung aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
+    "text": "Ya Shi Xiang, duck shit aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
     "sourceIds": [
       "liu-2022-oolong-chloroplast",
       "wikipedia-zh-ya-shi-xiang"
@@ -301,12 +301,12 @@ export const PART: readonly PublicClaim[] = [
       {
         "original": "鸭屎土",
         "pinyin": "ya shi tu",
-        "gloss": "duck dung soil, a local yellow earth"
+        "gloss": "duck shit soil, a local yellow earth"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "Where the mother bush came from and one account of its name",
-    "text": "The mother bush grows at about 900 metres in Pingkengtou village, in the Fengxi part of Fenghuang town, but it did not start there. It was brought down in the 1920s from Lizaiping, a village above 1,000 metres on Wudong. The most detailed account of the name begins with its new ground, a yellow earth that local people call duck dung soil. The grower used the ugly name on purpose, so that nobody would want to steal cuttings of a bush that smelled so good. It spread all the same.",
+    "text": "The mother bush grows at about 900 metres in Pingkengtou village, in the Fengxi part of Fenghuang town, but it did not start there. It was brought down in the 1920s from Lizaiping, a village above 1,000 metres on Wudong. The most detailed account of the name begins with its new ground, a yellow earth that local people call duck shit soil. The grower used the ugly name on purpose, so that nobody would want to steal cuttings of a bush that smelled so good. It spread all the same.",
     "sourceIds": [
       "wikipedia-zh-ya-shi-xiang"
     ],
