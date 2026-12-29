@@ -38,7 +38,7 @@ import {
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
 import { LineageTree, isCultivar, nameOf, readLineage } from './LineageTree';
 import { EntryResearchSection } from './EntryResearchSection';
-import { ReferenceFacts, ReferenceTeas } from './ReferenceFactSections';
+import { ReferenceFacts, ReferenceTeas, useOpening } from './ReferenceFactSections';
 import { usePageStatements } from './pageStatements';
 import { publicWisdomData } from './wisdomPilotData';
 import { useWebData } from './WisdomWeb';
@@ -222,6 +222,7 @@ const CultivarPage: React.FC = () => {
   const data = publicWisdomData();
   const sourced = data.pages.find(page => page.kind === 'cultivar' && page.id === cultivar?.id);
   const { statements, factDetail } = usePageStatements(sourced, data);
+  const { line, story: opening, rest } = useOpening(sourced?.id, statements, factDetail);
   // What search and link previews are told matches the page: a researched plant drops the old record prose.
   const prose = sourced ? null : story;
   const lead = sourced ? statements[0]?.text : story?.description;
@@ -331,6 +332,8 @@ const CultivarPage: React.FC = () => {
           aka={cultivar.altNames.length > 0 ? `Also written ${cultivar.altNames.join(', ')}` : undefined}
           rungFor={cultivar.id}
           at={cultivar.id}
+          line={line}
+          story={opening}
         />
         {!sourced && (
           <p className={`${CELL_CLASS} text-tea-text-dim figures-tab ${AXIS_INDENT} mt-4`}>
@@ -357,7 +360,7 @@ const CultivarPage: React.FC = () => {
           {!web.N.get(cultivar.id)?.parent && cultivar.originRegion && (
             <div className="mt-8"><Fact label="Place">{[cultivar.originRegion, cultivar.originCountry].filter(Boolean).join(', ')}</Fact></div>
           )}
-          <ReferenceFacts facts={statements} factDetail={factDetail} />
+          <ReferenceFacts facts={rest} factDetail={factDetail} />
         </>
       ) : (
         <RecordProse cultivar={cultivar} place={place} story={story} loading={loading} />

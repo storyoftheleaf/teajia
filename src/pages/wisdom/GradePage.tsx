@@ -21,8 +21,8 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   AXIS_INDENT,
   FOOTNOTE,
-  Fact,
   HoldingNotFound,
+  InBrief,
   MEASURE,
   PREVIEW_PAGE,
   PageHead,
@@ -31,7 +31,7 @@ import {
   SPACE,
   WisdomSubNav,
 } from './wisdomShared';
-import ReferenceFactSections from './ReferenceFactSections';
+import ReferenceFactSections, { useOpening } from './ReferenceFactSections';
 import { usePageStatements } from './pageStatements';
 import { wisdomDestinations } from './articleClaimUses';
 import { useWisdomPilotData } from './wisdomPilotData';
@@ -76,6 +76,7 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
 
   const page = data?.pages.find(candidate => candidate.id === id && candidate.kind === kind);
   const { statements, factDetail } = usePageStatements(page, data);
+  const { line, story, brief, rest } = useOpening(page?.id, statements, factDetail);
 
   const parentType = useMemo(() => {
     if (!page?.parentId || !data) return undefined;
@@ -109,7 +110,7 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
       </Helmet>
       <WisdomSubNav active={copy.nav} />
       <div className="mt-7">
-        <PageHead kind={kindWord} title={page?.label ?? copy.label} chineseName={page?.nativeName} at={page?.id} />
+        <PageHead kind={kindWord} title={page?.label ?? copy.label} chineseName={page?.nativeName} at={page?.id} line={line} story={story} />
         {page?.visibility === 'draft' && (
           <p className={`${FOOTNOTE} mt-3 ${MEASURE}`} data-wisdom-draft-notice>
             Draft. Shown in preview only{data?.usesFixtures ? ', from pilot fixtures' : ''}.
@@ -121,24 +122,22 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
 
       {page && data && (
         <>
-          <div className="mt-8">
-            {parentType && (
-              <Fact label="Tea type">
-                <Link to={parentType.href} className={`${QUIET_LINK} tap-target`}>{parentType.label}</Link>
-              </Fact>
-            )}
-          </div>
+          <InBrief rows={[
+            ['Tea type', parentType && <Link to={parentType.href} className={`${QUIET_LINK} tap-target`}>{parentType.label}</Link>],
+            ...brief,
+          ]} />
 
           {kind === 'tea_type' && <StrainNames typeId={page.id} />}
-          <WisdomCitedIn pageId={page.id} always />
 
           <ReferenceFactSections
-            facts={statements}
+            facts={rest}
             sources={data.sources}
             products={teas}
             reportIdentity={`${kindWord}: ${page.label}`}
             factDetail={factDetail}
-          />
+          >
+            <WisdomCitedIn pageId={page.id} always />
+          </ReferenceFactSections>
 
         </>
       )}

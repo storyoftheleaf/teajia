@@ -8,7 +8,7 @@ import type { PhotoVal } from '../read/storyEdit';
 import { useSaveWisdomPhoto } from './wisdomPhotos';
 
 /** The plate's own shape, so what is framed is what shows. */
-const PLATE_ASPECT = 5 / 6;
+const PLATE_ASPECT = 7 / 5;
 
 const WisdomPhotoButton: React.FC<{ pageId: string; photo?: PhotoVal }> = ({ pageId, photo }) => {
   const input = useRef<HTMLInputElement>(null);

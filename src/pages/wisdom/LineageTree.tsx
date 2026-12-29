@@ -15,7 +15,6 @@ import {
   CELL,
   CELL_CLASS,
   FACT,
-  FACT_CLASS,
   LABEL,
   MEASURE,
   NAME_CLASS,

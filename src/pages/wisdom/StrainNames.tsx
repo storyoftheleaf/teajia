@@ -17,6 +17,7 @@ import type PhoenixThreads from './PhoenixThreads';
 import type { MountainThread } from './PhoenixThreads';
 import { FOLD, FOLD_NAME, Fact, FoldMark, SectionHead, ZoomThread } from './wisdomShared';
 import { useStepParam } from '../../hooks/useStepParam';
+import { BUSH_FILES, bushId } from '../../wisdom/reference/bushStories';
 
 interface StrainName { name: string; native?: string; meaning?: string; plant?: string }
 interface StrainGroup { id: string; label: string; native: string; meaning?: string; names: StrainName[] }
@@ -31,19 +32,19 @@ const told = (file: Pick<StrainLists, 'common' | 'rarer'> & { threads: unknown }
 const LISTS: Record<string, () => Promise<StrainLists>> = {
   dancong: async () => {
     const [stories, names, threads, mountain, drawn] = await Promise.all([
-      import('../../../data/tea-wisdom-source/dancong-stories.json'),
+      BUSH_FILES.dancong(),
       import('../../../data/tea-wisdom-source/dancong-names.json'),
       import('../../../data/tea-wisdom-source/dancong-threads.json'),
       import('./PhoenixMountain'),
       import('./PhoenixThreads'),
     ]);
-    return { word: 'trees', ...stories.default, groups: names.default, threads: threads.default as unknown as MountainThread[], Mountain: mountain.default, Threads: drawn.default };
+    return { word: 'trees', ...stories, groups: names.default, threads: threads.default as unknown as MountainThread[], Mountain: mountain.default, Threads: drawn.default };
   },
-  yancha: async () => ({ word: 'bushes', ...told((await import('../../../data/tea-wisdom-source/yancha-stories.json')).default) }),
-  'fujian-white': async () => ({ word: 'bushes', ...told((await import('../../../data/tea-wisdom-source/baicha-stories.json')).default), rarer: undefined }),
-  'yunnan-white': async () => ({ word: 'trees', heading: 'The tree it comes from', common: (await import('../../../data/tea-wisdom-source/baicha-stories.json')).default.rarer }),
-  tieguanyin: async () => ({ word: 'bushes', heading: 'Tie Guan Yin and its neighbours', ...told((await import('../../../data/tea-wisdom-source/minnan-stories.json')).default) }),
-  'taiwan-oolong': async () => ({ word: 'bushes', ...told((await import('../../../data/tea-wisdom-source/taiwan-stories.json')).default) }),
+  yancha: async () => ({ word: 'bushes', ...told(await BUSH_FILES.yancha()) }),
+  'fujian-white': async () => ({ word: 'bushes', ...told(await BUSH_FILES['fujian-white']()) }),
+  'yunnan-white': async () => ({ word: 'trees', heading: 'The tree it comes from', ...await BUSH_FILES['yunnan-white']() }),
+  tieguanyin: async () => ({ word: 'bushes', heading: 'Tie Guan Yin and its neighbours', ...told(await BUSH_FILES.tieguanyin()) }),
+  'taiwan-oolong': async () => ({ word: 'bushes', ...told(await BUSH_FILES['taiwan-oolong']()) }),
 };
 
 const BushName: React.FC<{ entry: StrainName }> = ({ entry }) => (
@@ -106,7 +107,7 @@ const StoryFolds: React.FC<{ entries: StrainStory[] }> = ({ entries }) => {
   );
 };
 
-const idOf = (entry: StrainName) => entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const idOf = (entry: StrainName) => bushId(entry.name);
 
 /** One bush's whole page inside the zoom: the leaf and the plant on the left, the story and its ties beside them. */
 const strainPage = (entry: StrainStory, lists: StrainLists, go: (id: string) => void): [React.ReactNode, React.ReactNode] => {

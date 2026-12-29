@@ -165,12 +165,11 @@
   --fs-letter-body: clamp(17px, 1.35vw, 19px);  /* and the words under them */
   --letter-cover-h: clamp(420px, 62vh, 560px);  /* its cover photograph on a phone */
   --letter-cover-desk-h: clamp(600px, 94vh, 880px);
-  --fs-wisdom-brush: 120px;                       /* a Wisdom plate's brush characters */
-  --fs-wisdom-brush-long: 64px;
-  --fs-wisdom-brush-phone: 84px;
+  --fs-wisdom-brush-phone: 84px;                  /* the brush characters on the map's plate */
   --fs-wisdom-brush-long-phone: 52px;
-  --fs-wisdom-title: 56px;                        /* a Wisdom plate's name */
-  --fs-wisdom-title-phone: 40px;
+  --fs-wisdom-title-phone: 40px;                  /* the name on the map's plate */
+  --fs-wisdom-name: 46px;                         /* the name on a Wisdom page, over its picture */
+  --fs-wisdom-name-phone: 38px;
   --fs-wisdom-map-title: 46px;                    /* the map's name of the page you stand on */
   --fs-wisdom-family: 150px;                      /* the faint family characters in the whole web */
   --fs-wisdom-tiny: 10px;                         /* small caps and notes inside the drawn web */
@@ -263,9 +262,19 @@
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.4);
   --wisdom-shadow-hero: 0 30px 60px -20px rgb(0 0 0 / 0.65);
+  --wisdom-shadow-field: inset 0 2px 7px rgb(0 0 0 / 0.35);
   --wisdom-shadow-brush: 0 4px 30px rgb(0 0 0 / 0.9);
-  --wisdom-plate-hero-h: 560px;
-  --wisdom-plate-hero-h-phone: 420px;
+  --wisdom-pic-w: 520px;                         /* the picture a Wisdom page opens on */
+  --wisdom-pic-h: 372px;
+  --wisdom-pic-h-phone: 226px;
+  --wisdom-cover-w: 720px;                       /* the front page's one picture, faded at its edge */
+  --wisdom-cover-h: 420px;
+  --wisdom-cover-h-phone: 292px;
+  --wisdom-find-w: 520px;                        /* its search field, closed and open */
+  --wisdom-find-h: 46px;
+  --wisdom-find-h-open: 52px;
+  --wisdom-tile: 56px;                           /* a found tea's leaf, and the gap between columns */
+  --wisdom-ties-w: 300px;
   --wisdom-panel-w: 560px;                       /* the plate beside the full-screen web */
   --wisdom-panel-hero-h: 340px;
   --wisdom-search-w: 240px;

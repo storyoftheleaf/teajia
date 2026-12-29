@@ -1,0 +1,175 @@
+/**
+ * What a Wisdom page opens on (Adrian, 2026-12-29, "the way in"): the one story that
+ * sits right under its name, one line in italics over it, and a tea type's facts in brief.
+ *
+ * `lead` names the section to open on; without it the page opens on its own legend or
+ * history, and a page with neither on its first section. A tea family opens on what it
+ * is, for the person who arrives knowing nothing. `line` is a sentence off the
+ * page itself, or a plant's teaser from data/tea-wisdom-source/*-stories.json, never
+ * written here. `facts` are [label, words] pairs, the words again the page's own.
+ * pageLeads.test.ts holds all three to the text.
+ */
+import type { PublicReferenceStatement } from '../receiving/previewImporter';
+
+export interface PageLead {
+  lead?: string;
+  line?: string;
+  facts?: [label: string, words: string][];
+}
+
+/** The section keys that tell a story, the first kind found leading. */
+const STORY_KEYS = [/(^|-)(legend|story)$/, /^history$/, /-history$/, /^names?$/, /-name$/];
+const isStory = (key: string) => STORY_KEYS.some(pattern => pattern.test(key));
+
+/** The section a page opens on, from its keys in page order. */
+export function leadKey(pageId: string, keys: readonly string[]): string | undefined {
+  const chosen = PAGE_LEADS[pageId]?.lead;
+  if (chosen && keys.includes(chosen)) return chosen;
+  for (const pattern of STORY_KEYS) {
+    const key = keys.find(candidate => pattern.test(candidate));
+    if (key) return key;
+  }
+  return keys[0];
+}
+
+const keyOf = (fact: Pick<PublicReferenceStatement, 'id'>) => fact.id.slice(fact.id.indexOf(':') + 1);
+
+/** A page's statements as the one it opens on, then the rest with its other stories first. */
+export function splitLead<T extends Pick<PublicReferenceStatement, 'id'>>(pageId: string, facts: readonly T[]): { lead: T | undefined; rest: T[] } {
+  const key = leadKey(pageId, facts.map(keyOf));
+  const lead = facts.find(fact => keyOf(fact) === key);
+  const others = facts.filter(fact => fact !== lead);
+  return { lead, rest: [...others.filter(fact => isStory(keyOf(fact))), ...others.filter(fact => !isStory(keyOf(fact)))] };
+}
+
+export const PAGE_LEADS: Record<string, PageLead> = {
+  'anhua-dark': { facts: [['Home', 'Anhua County'], ['River', 'The Zi river'], ['Became an official tea', 'In 1595']] },
+  'ba-xian': { line: 'Eight immortals, one sea, and a paper donkey.' },
+  'bai-hao-yin-zhen': { facts: [['Picked as', 'The unopened leaf bud'], ['Bush', 'The Da Bai family'], ['Home', 'Fuding and Zhenghe']] },
+  'bai-ji-guan': { line: 'The legend of a white pheasant who fought an eagle for her chicks.' },
+  'bai-mu-dan': { facts: [['Picked as', 'A bud together with the one or two young leaves below it'], ['Bushes', 'Fuding Da Bai']] },
+  'bai-wen': { line: 'The name is the white egret of the paddy fields.' },
+  'ban-tian-yao': { line: 'The legend of a hawk who dropped a shining stone halfway up a cliff.' },
+  banzhang: { line: 'Not long ago the tea was worth very little.' },
+  'bei-dou': { line: 'A scientist sent to grow rice, who is said to have climbed the peak three times to save a bush.' },
+  'ben-shan': { line: '“It grew on this very hill,” the villagers said, and that became its name.' },
+  'bi-luo-chun': { facts: [['Home', 'The Dongting hills'], ['Leaf', 'Tight little spirals'], ['The name reads as', 'Green snail spring']] },
+  'bulang-mountain': { line: 'Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.' },
+  'cui-yu': { line: "Bush number 2029, usually said to be named for the breeder's mother." },
+  'da-hong-pao': { line: "They say a sick student was cured with this tea, and came back in the top scholar's red robe to thank the bush." },
+  'da-wu-ye': { line: 'The plain one nearly every family drinks, and an older namesake that may be another tea.' },
+  dancong: { lead: 'mother-tree-history', line: 'The old tea of the mountain was called bird-beak tea, and later Shuixian.', facts: [['Home', 'Phoenix Mountain'], ['Best known peak', 'Wudong'], ['Leaf', 'A long strip, twisted tight, dark and glossy']] },
+  dark: { lead: 'definition' },
+  'dian-hong': { facts: [['Home', 'Fengqing County'], ['Trees', 'The province’s large-leaf tea trees'], ['Mark of the style', 'Golden buds']] },
+  'dong-ding': { lead: 'name', facts: [['Home', 'Lugu in Nantou'], ['Classic bush', 'Green Heart oolong'], ['Leaf', 'Tight, partly rounded pellets']] },
+  'dong-fang-hong': { line: "A love song that became Mao's anthem, and a tree that took the name." },
+  'enshi-yulu': { line: 'Yu lü became yu lu, jade dew.' },
+  'fo-shou': { line: 'The tale of a monk who set a shoot of tea into a citron tree.' },
+  'fu-an-da-bai': { line: 'People called it emperor tea, and we found no record of which emperor.' },
+  'fuding-da-bai': { line: 'The legend of an indigo girl who saved the children of the villages, and became a goddess.' },
+  'fuding-da-hao': { line: 'Its name first meant the big one. Now it means the downy one, and both are true.' },
+  'fujian-white': { facts: [['Leading counties', 'Fuding and Zhenghe'], ['Mountain', 'Taimu Mountain']] },
+  gaba: { facts: [['Began in', 'Japan'], ['Made as', 'Green, oolong or red tea']] },
+  genmaicha: { facts: [['Made of', 'Japanese green tea blended with roasted rice'], ['Leaf', 'Bancha or sencha']] },
+  'ginseng-oolong': { facts: [['Leaf', 'A ball rolled oolong wearing a coating'], ['Also called', 'Lan Gui Ren']] },
+  green: { lead: 'definition' },
+  'gui-hua-xiang': { line: 'They say a man on the moon has been chopping at the same tree for over a thousand years.' },
+  gunpowder: { lead: 'dyed-green', line: 'The people there did not colour the tea they drank themselves.' },
+  gyokuro: { facts: [['Shaded for', 'About three weeks'], ['Home', 'Yame in Fukuoka'], ['Name', 'Jade dew']] },
+  'ha-gu-lao': { line: 'Some say she swallowed the medicine against death, and turned into a toad.' },
+  'hai-di-lao-zhen': { line: "The Monkey King's needle, and a tea that was nearly lost like one." },
+  hojicha: { facts: [['Began', 'Kyoto around 1920'], ['Base', 'Bancha'], ['Liquor', 'Reddish brown']] },
+  'huang-guan-yin': { line: 'No legend of its own, but two parents who each have one.' },
+  'huang-jin-gui': { line: 'A bride is said to have carried it to her new home, tied with red thread.' },
+  'huang-zhi-xiang': { line: "The fruit of this flower once coloured the emperor's robes." },
+  'huangshan-maofeng': { facts: [['Home', 'The Yellow Mountain country of southern Anhui'], ['Picked as', 'A spring bud with the young leaf beside it']] },
+  'huoshan-huangya': { facts: [['Home', 'Huoshan county in western Anhui'], ['Picked', 'Early April']] },
+  'jiang-hua-xiang': { line: 'Women carried secret messages through a war inside this flower.' },
+  'jilong-kan': { line: 'A tree that grew in the shape of a chicken coop.' },
+  'jin-jun-mei': { facts: [['Home', 'Tongmu in the Wuyi mountains'], ['Picked as', 'Buds alone'], ['Dried', 'Without pine smoke']] },
+  'jin-mu-dan': { line: 'In the legend an empress orders every flower to bloom in winter, and the peony will not.' },
+  'jin-xuan': { line: "Bush number 2027, usually said to be named for the breeder's grandmother." },
+  'jinggu-da-bai': { line: 'Seeds said to have been carried home hidden in a bamboo pole.' },
+  jingmai: { line: 'So I leave you tea trees, and your children’s children will never use them up.' },
+  'jinuo-mountain': { line: 'He gave them a handful of tea seed to live on.' },
+  'ju-duo-zai': { line: 'A cut hand, a blade of grass, and the legend of the first saw.' },
+  'junshan-island-hunan': { line: 'When news came that he had died, their tears mottled the bamboo, and they died of grief.' },
+  'junshan-yinzhen': { line: 'There is never much of it.', facts: [['Home', 'An island in Dongting Lake'], ['Picked as', 'Buds that have not yet opened']] },
+  keemun: { facts: [['Home', 'Qimen county'], ['Leaf', 'Thin, tight, dark strips']] },
+  'korean-green-tea': { line: 'He only wants the tea, and Choui is behind on it.' },
+  'lao-xian-weng': { line: 'A boy was to die at nineteen. Two old men were playing a board game.' },
+  lapsang: { line: 'A smoky tea scents whatever is near it.', facts: [['Home', 'Tongmu, in the Wuyi mountains'], ['Dried over', 'A fire of local pine'], ['Unsmoked beside it', 'From about 2005']] },
+  'lei-kou-chai': { line: 'The thunder god is said to strike at something hiding in the tree.' },
+  'ling-tou-dancong': { line: 'The odd one out on a hillside, the tea it became, and a mother tree that went missing.' },
+  'liu-an': { lead: 'southern-trade', facts: [['Home', 'Qimen County'], ['Bush', 'The local small-leaf Qimen bush'], ['Packed in', 'Small bamboo baskets']] },
+  'liu-bao': { lead: 'nanyang-trade-history', line: "Their thirst for it is what built Liu Bao's export trade.", facts: [['Home', 'The town of Liubao'], ['Went to', 'The tin mines of Malaysia']] },
+  longjing: { facts: [['Home', 'The hills round West Lake'], ['Leaf', 'Straight, smooth, flat blades'], ['Name', 'Dragon Well']] },
+  'luan-guapian': { facts: [['Home', "The hills of Lu'an in western Anhui"], ['Picked as', 'Single leaves, with neither bud nor stem'], ['Name', 'Melon seed pieces']] },
+  'lushan-yunwu': { lead: 'monks', line: 'Birds are said to have brought the first seeds and dropped them among the rocks.' },
+  manzhuan: { line: 'There is a saying about it: half of a Yiwu cake is Manzhuan tea.' },
+  'mao-xie': { line: 'A man went out to buy cloth and came home with a hundred tea plants.' },
+  matcha: { facts: [['Ground from', 'Tencha'], ['Old names for it', 'Uji near Kyoto and Nishio in Aichi']] },
+  'mei-zhan': { line: 'They say a man was asked for a name he did not know, and read one off the door.' },
+  'mengding-ganlu-green': { facts: [['Home', "Meng Mountain at Ya'an in Sichuan"], ['Name', 'Sweet dew of Mengding'], ['Leaf', 'Small, curled and thick with down']] },
+  'mengding-huangya': { facts: [['Home', "Meng Mountain at Ya'an in Sichuan"], ['Picked as', 'Single buds'], ['Leaf', 'Flat and even']] },
+  'mi-lan-xiang': { line: 'It was called sweet potato tea first. The finer name may be a slip of the brush.' },
+  'mo-li-xiang-dancong': { line: 'A folk song about a girl who decides not to pick the flower.' },
+  naka: { line: 'On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.' },
+  'nannuo-mountain': { line: 'For the Hani, tea belongs to the whole of life.' },
+  oolong: { lead: 'definition' },
+  'oriental-beauty': { facts: [['Home', 'Hsinchu and Miaoli'], ['Picked as', 'A bud with two leaves'], ['Bitten by', 'A small leafhopper']] },
+  'po-tou': { line: 'A name that keeps its secret.' },
+  puer: { lead: 'identity' },
+  'qi-dan': { line: 'The bush the monks are said to have shown visitors, to keep the real Da Hong Pao safe.' },
+  'qi-lan': { line: 'A bush beside a village well, with pale shoots and a smell of orchids.' },
+  'qing-xin': { line: 'A village paid for its schoolteacher to cross the sea, and they say he came home with 36 plants.' },
+  'qing-xin-da-mao': { line: 'They say a farmer sold his insect-bitten tea at a good price, and the neighbours said he was bragging.' },
+  'qing-zhuan': { facts: [['Home', 'Chibi, in the south of the province'], ['Leaf', 'Pile fermented before it is pressed']] },
+  'que-she': { line: "A leaf like a sparrow's tongue, and the tale of a bush that slept through spring." },
+  red: { lead: 'definition' },
+  'red-oolong': { line: 'Many tea makers did not want it.', facts: [['Home', 'Taitung'], ['Leaf', 'Round, glossy, nearly black balls'], ['Liquor', 'Orange-red']] },
+  'rou-gui': { line: 'They say someone wanted to call it Coiled Dragon, and a scholar said to name it for what is in the cup.' },
+  'rou-gui-xiang': { line: 'The man who lived on cinnamon and kept changing colour.' },
+  'rui-xiang': { line: 'An old book tells of a monk asleep on a rock, woken by a flower in his dream.' },
+  ruicaokui: { facts: [['Home', 'The slopes of Ya Mountain'], ['Leaf', 'Straight and slim'], ['Name', 'The chief of auspicious plants']] },
+  sencha: { facts: [['Leaf', 'Thin straight needles'], ['Grown', 'In the open, or shaded only briefly']] },
+  'shai-hong': { facts: [['Trees', 'Yunnan’s large-leaf trees'], ['Dried', 'In the sun']] },
+  'shan-qie-ye': { line: 'An emperor is said to have loved eggplant so much that he gave it a title.' },
+  shou: { facts: [['Made by', 'A warm, damp pile'], ['In the pile', 'One to two months']] },
+  'shou-mei': { facts: [['Picked as', 'Larger, more mature leaf'], ['Name', 'Long life eyebrow']] },
+  'shui-jin-gui': { line: 'One bush slid down a cliff in the rain, and two owners went to court over it.' },
+  'shui-xian': { line: 'They say it was found by a cave named for an immortal, and a fallen wall showed people how to grow more.' },
+  'si-ji-chun': { line: 'Nobody bred it. It turned up in a garden and would not stop sprouting.' },
+  'sichuan-dark': { lead: 'tea-horse-road', facts: [['Home', "Ya'an in western Sichuan"], ['Pressed for', 'The Tibetan highlands'], ['Bricks', 'Kangzhuan and Jinjian']] },
+  'song-zhong': { line: 'The legend of a boy emperor on the run, a cave, and a spider who hid him.' },
+  'taiping-houkui': { facts: [['Home', 'The Huangshan District of Anhui'], ['Leaf', 'Long, flat and straight']] },
+  'taiwan-oolong': { facts: [['Main cultivar', 'Qingxin oolong'], ['Styles', 'High mountain tea, Dong Ding from Lugu in Nantou, Baozhong from the north, and Oriental Beauty from Hsinchu and Miaoli']] },
+  'tea-heads': { lead: 'old', facts: [['Made of', 'Dense clumps of leaf'], ['Share of a batch', '0.8 to 1.5 percent']] },
+  'tie-guan-yin': { line: "A farmer's dream or a scholar's garden: two stories, and a bush for each." },
+  'tie-luo-han': { line: 'The legend of an arhat who flew home drunk from a feast and dropped a branch of tea.' },
+  tieguanyin: { facts: [['Home', 'Anxi County in southern Fujian'], ['Leaf', 'Tight balls that open slowly in the cup'], ['Name', 'Iron and Guanyin, the bodhisattva of mercy']] },
+  'tong-tian-xiang': { line: 'How people spoke to heaven before there was incense.' },
+  'tuo-fu-hou': { line: "A tree's plain address, turned into a blessing by a pun." },
+  'wangong-and-bohetang': { line: 'If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.' },
+  'wenshan-baozhong': { facts: [['Home', 'The hills south and east of Taipei'], ['Oxidation', 'Only 7 to 13 percent'], ['Leaf', 'Long twisted leaves']] },
+  white: { lead: 'definition' },
+  'wudong-mountain-chaozhou': { line: 'Near the top stand trees that are centuries old, grown tall.' },
+  'xiaguan-tea-factory': { line: 'The tuo is older than the factory.' },
+  'xing-ren-xiang': { line: 'The legend of a doctor who took his fee in apricot trees, with tigers to guard them.' },
+  'xinyang-maojian': { facts: [['Home', 'Xinyang in the south of Henan'], ['Leaf', 'Thin, tight, round, straight strips']] },
+  'xiong-di-zai': { line: 'Three brothers agreed to cut a tree in three. By morning it was dead.' },
+  'ya-shi-xiang': { line: 'A grower afraid of losing his bush said it just smelled of duck shit.' },
+  yabukita: { line: 'Every bush is a cutting of the same first plant.' },
+  yancha: { lead: 'history-history', facts: [['Home', 'The Wuyi mountains'], ['Leaf', 'Long thin strips'], ['Finished with', 'A long charcoal roast']] },
+  'ye-lai-xiang': { line: 'A singer faced death as a traitor. By her own account, a doll saved her.' },
+  yellow: { lead: 'definition' },
+  'yi-bang-village-yunnan': { line: 'War, disease and closed trade routes then emptied it.' },
+  'yingde-red': { line: 'Many doubted it, because nobody had yet made it pay.' },
+  'yu-lan-xiang': { line: 'The old women of Shanghai who sell a scent you wear on a button.' },
+  'yunnan-white': { facts: [['Plants', 'Yunnan’s large-leaf tea plants'], ['Picked', 'Mostly picked in spring'], ['Buds', 'Large and silver-haired']] },
+  'zhenghe-da-bai': { line: 'A wall fell on one tree, they say, and a farmer found he had dozens.' },
+  'zhi-lan-xiang': { line: 'The legend of Confucius, turned away by every ruler, who stopped his carriage for a flower.' },
+  'zhu-ye-dancong': { line: 'A poet who could live without meat, but not without bamboo.' },
+  'zhuangyuan-hong': { line: 'The red a man wore when he came first in the whole empire.' },
+  'zong-suo-xie': { line: 'A third daughter, a rainstorm, and the cape she took off.' },
+};

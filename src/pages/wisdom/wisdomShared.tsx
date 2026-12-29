@@ -14,10 +14,10 @@
  * imports no data so `App.tsx` can render it in the first frame. This module
  * re-exports the lot, so a page still imports from one place.
  */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { filterPublicWisdomEntries, type PublicWisdomNodeState } from './publicIndexVisibility';
-import { WisdomPlate } from './WisdomPlate';
+import { WisdomPagePlate } from './WisdomPlate';
 import { Helmet } from 'react-helmet-async';
 import { ChevronDown, Search } from 'lucide-react';
 import {
@@ -40,7 +40,6 @@ import { TEA_REFERENCE_PREVIEW_ENABLED } from '../../wisdom/reference/previewMod
 import {
   AXIS,
   AXIS_INDENT,
-  CELL,
   CELL_CLASS,
   FACT,
   FACT_CLASS,
@@ -56,11 +55,12 @@ import {
   ROW_AXIS,
   ROW_RULE,
   RULE_FULL,
-  RULE_SHORT,
   RULE_UNDER,
   SPACE,
+  SPLIT_SECTION,
   TITLE_CLASS,
   WISDOM_SECTIONS,
+  WisdomSectionsFoot,
   WisdomSubNav,
   isMicroCapsLabel,
   switchMark,
@@ -102,14 +102,8 @@ export const mailtoWisdom = (subject?: string): string =>
 // ─── Section head ────────────────────────────────────────────────────────────
 
 /**
- * A tracked-capitals label, and 40px of bronze under it that stops dead.
- *
- * What went was a serif glyph, a full-measure hairline running out to the right
- * of the label, and the panel the section's content used to sit in. The
- * hairline was the defect: a rule that runs the full measure is a divider, and
- * a divider drawn directly under a heading tells the reader the heading has
- * been cut off from what follows it. The short rule cannot be read as a
- * divider, so it reads as what it is, a mark belonging to the head above it.
+ * A tracked-capitals label in soft gold, with nothing drawn under it (Adrian,
+ * 2026-12-29, the tea page he approved).
  *
  * The 3:1 space does the rest. 48px above the head, 16px under it, which is
  * why this carries `SPACE.head` and the caller carries `SPACE.section`.
@@ -124,11 +118,10 @@ export const SectionHead: React.FC<{
   return (
     <div className={SPACE.head}>
       <Heading id={id} className="flex items-baseline gap-2.5">
-        <span className={`${LABEL} min-w-0 break-words text-balance`}>{label}</span>
+        <span className={`${LABEL_CLASS} font-medium tracking-[0.14em] text-tea-gold-lt min-w-0 break-words text-balance`}>{label}</span>
         {/* A 1 beside a heading reads as a stray mark, so a count shows from two. */}
         {count != null && count > 1 && <span className={`${CELL_CLASS} text-tea-text-dim figures-tab`}>{count}</span>}
       </Heading>
-      <span aria-hidden className={`${RULE_SHORT} mt-2`} />
     </div>
   );
 };
@@ -163,16 +156,18 @@ export const PageHead: React.FC<{
   rungFor?: string;
   /** Its place in the Wisdom web. Given, the head is the plate (WisdomPlate.tsx). */
   at?: string;
-}> = ({ kind, title, chineseName, note, aka, at }) => {
-  if (!at) return <PlainHead kind={kind} title={title} chineseName={chineseName} note={note} aka={aka} />;
-  // The note and alternative names follow the plate in either state.
-  const plain = <PlainHead kind={kind} title={title} chineseName={chineseName} />;
+  /** One line off the page, in italics under the name. */
+  line?: string;
+  /** The story the page opens on, before its ties and everything else. */
+  story?: React.ReactNode;
+}> = ({ kind, title, chineseName, note, aka, at, line, story }) => {
+  if (!at && !story) return <PlainHead kind={kind} title={title} chineseName={chineseName} note={note} aka={aka} />;
   return (
-    <>
-      <WisdomPlate at={at} kind={kind === 'Holding' ? 'Reference section' : kind} title={title} chineseName={chineseName} fallback={plain} />
-      {aka && <p className={`${CELL_CLASS} text-tea-text-dim mt-3 min-w-0 break-words`}>{aka}</p>}
+    <div className={aka || note || !story ? 'pb-6' : ''}>
+      <WisdomPagePlate at={at} kind={kind} title={title} chineseName={chineseName} line={line} story={story} />
+      {aka && <p className={`${CELL_CLASS} text-tea-text-dim mt-3 mb-5 min-w-0 break-words`}>{aka}</p>}
       {note && <p className={`${FACT} ${MEASURE} ${AXIS_INDENT} mt-4 min-w-0 break-words`}>{note}</p>}
-    </>
+    </div>
   );
 };
 
@@ -223,6 +218,7 @@ export const HoldingAuthorship: React.FC<{ noun: string; className?: string }> =
  * other label, and the address sits on the value axis with everything else.
  */
 export const Invitation: React.FC<{ subject?: string }> = ({ subject }) => (
+  <>
   <div role="note" className={`${SPACE.section} pt-6 ${RULE_FULL} ${AXIS}`}>
     <p className={`${LABEL} mb-1 sm:mb-0`}>Corrections</p>
     <p className={`${FACT_CLASS} text-tea-text ${MEASURE}`}>
@@ -233,6 +229,8 @@ export const Invitation: React.FC<{ subject?: string }> = ({ subject }) => (
       . It helps us improve the reference for everyone.
     </p>
   </div>
+  <WisdomSectionsFoot />
+  </>
 );
 
 // ─── The toolbar ─────────────────────────────────────────────────────────────
@@ -675,10 +673,10 @@ const ROW_HOVER = 'hover:bg-tea-accent-sub';
  * the row with `after:inset-0`, which leaves a piece of metadata free to be its
  * own link without an anchor ever nesting inside another.
  *
- * `note` exists for the front door only, where a handful of rows each need a
- * sentence saying what a holding is. It is set as prose, in sentence case, and
- * stays under the name rather than moving out to the metadata track: it is a
- * sentence, and a sentence in a column of two-word facts is not a fact.
+ * `note` is for a list whose few rows each need a sentence. It is set as prose,
+ * in sentence case, and stays under the name rather than moving out to the
+ * metadata track: it is a sentence, and a sentence in a column of two-word
+ * facts is not a fact.
  */
 export const HoldingRow: React.FC<{
   to: string;
@@ -850,6 +848,25 @@ export const Fact: React.FC<{ label: string; children?: React.ReactNode }> = ({ 
         {children}
       </span>
     </div>
+  );
+};
+
+/** A page's short facts side by side, after its story: "In brief". A row with nothing to say is left out. */
+export const InBrief: React.FC<{ rows: Array<readonly [label: string, words: React.ReactNode]>; atLeast?: number }> = ({ rows, atLeast = 1 }) => {
+  const held = rows.filter(([, words]) => Boolean(words));
+  if (held.length < atLeast) return null;
+  return (
+    <section aria-label="In brief" className={SPLIT_SECTION}>
+      <div className="hidden lg:block"><SectionHead label="In brief" /></div>
+      <dl className="m-0 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5">
+        {held.map(([label, words]) => (
+          <div key={label} className="min-w-0">
+            <dt className={LABEL}>{label}</dt>
+            <dd className="m-0 mt-1 font-body text-ui-16 leading-[1.4] text-tea-text break-words">{words}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 };
 
