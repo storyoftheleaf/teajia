@@ -84,11 +84,19 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
   } | null>(null);
   const queryClient = useQueryClient();
   const busy = useRef<typeof scope | null>(null);
+  // A Keep they press while the opening keep is still on its way waits for it,
+  // and goes ahead as their own Keep when opening did not keep the invoice.
+  const openingBusy = useRef(false);
+  const pressed = useRef<{ scope: typeof scope; requestedTea: string | null | undefined; preserve: readonly string[] } | null>(null);
   // `opened` is the keep made by itself on opening: nothing they did asked for
   // it, so a refusal or a line that cannot be kept says nothing, and the next
   // Keep they press tries again in the ordinary way.
   const run = (requestedTea: string | null | undefined, preserve: readonly string[], opened: boolean) => {
-    if (!token || !signedIn || yoursToSend || busy.current === scope) return;
+    if (!token || !signedIn || yoursToSend) return;
+    if (busy.current === scope) {
+      if (!opened && openingBusy.current) pressed.current = { scope, requestedTea, preserve };
+      return;
+    }
     // A signed-out Keep returns here before the tea has been saved. Save only
     // that line, independently of the invoice. A retry must respect later removals.
     const state = useAppStore.getState();
@@ -99,18 +107,22 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
     if (kept) return;
     const beforeKeep = [...new Set([...preserve, ...useAppStore.getState().favoriteTeas])];
     busy.current = scope;
+    openingBusy.current = opened;
+    pressed.current = null;
+    let saved = false;
     setNotice(null);
     void keepPayInvoice(slug, token, opened)
       .then(result => {
         const current = useAppStore.getState();
         if (busy.current !== scope || !userId || current.activeUserId !== userId || current.activeAccountId !== accountId) return;
+        saved = true;
         // Keeping the invoice grants receipt access. Queue its teas through the same
         // table-scoped save as the shop, respecting removals while the reply was in flight.
         const handled = new Set([...beforeKeep, ...current.favoriteTeas, ...pendingFavorites({ userId, accountId }).map(edit => edit.id)]);
         for (const tea of result.teas) {
           if (!handled.has(tea.product_id)) current.setFavoriteTea(tea.product_id, true);
         }
-        if (result.not_kept.length && !opened) setNotice({ scope, text: notKeptLine(result.not_kept) });
+        if (result.not_kept.length && (!opened || pressed.current?.scope === scope)) setNotice({ scope, text: notKeptLine(result.not_kept) });
         // A new account with no name took the first name on the invoice: greet them by it now.
         const person = useAppStore.getState().authUser;
         if (result.name && person && !person.name) useAppStore.getState().setAuthUser({ ...person, name: result.name });
@@ -129,7 +141,13 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
           retry: retry ? beforeKeep : undefined,
         });
       })
-      .finally(() => { if (busy.current === scope) busy.current = null; });
+      .finally(() => {
+        if (busy.current !== scope) return;
+        busy.current = null;
+        const waiting = pressed.current;
+        pressed.current = null;
+        if (opened && !saved && waiting?.scope === scope) run(waiting.requestedTea, waiting.preserve, false);
+      });
   };
   const keep = (requestedTea?: string | null, preserve: readonly string[] = []) => run(requestedTea, preserve, false);
   // Back from joining with the marker: finish the keep, once.

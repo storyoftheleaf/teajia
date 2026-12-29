@@ -341,6 +341,10 @@ describe('release_invoice_keep gives a saved invoice back', () => {
     await release(own, { invoice_number: 'TJB-00007', confirm: again.confirmation_token });
     expect((await as(own, 'sam-user', KEEP, { token: TOKEN })).status).toBe(200);
     expect(keptBy(own)).toEqual({ user_id: 'sam-user' });
+    // Kept again by their own Keep, opening it answers as already theirs.
+    const reopenedOwn = await as(own, 'sam-user', KEEP, { token: TOKEN, opened: true });
+    expect(reopenedOwn.status).toBe(200);
+    expect(await reopenedOwn.json()).toMatchObject({ ok: true, already: true });
   });
 
   it('leaves the named customer and its independently verified link intact on release', async () => {

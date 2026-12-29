@@ -42,9 +42,10 @@ export async function savedInvoiceHolder(env: Db, accountId: string, invoiceId: 
  * their own Keep on the page does.
  */
 export async function keepGivenBackFrom(env: Db, accountId: string, invoiceId: string, userId: string): Promise<boolean> {
+  // Read through the view the keep grants use: its details are always valid JSON.
   const row = await env.DB.prepare(
-    `SELECT 1 FROM platform_audit_log
-      WHERE account_id = ? AND target_id = ? AND action = 'pay_invoice.released' AND target_type = 'invoice'
+    `SELECT 1 FROM pay_invoice_audit_events
+      WHERE account_id = ? AND invoice_id = ? AND action = 'pay_invoice.released'
         AND json_extract(details, '$.released_user_id') = ?
       LIMIT 1`
   ).bind(accountId, invoiceId, userId).first();
@@ -66,9 +67,6 @@ export async function keepInvoiceForUser(
   contributorUserId?: string | null,
   opened = false,
 ): Promise<KeepInvoiceResult> {
-  if (opened && await keepGivenBackFrom(env, accountId, invoiceId, user.userId)) {
-    return { ok: false, status: 409, code: 'given_back', error: 'This invoice was given back, so opening it does not save it again.' };
-  }
   const lease = await claimInvoiceLinkLease(env, accountId, invoiceId);
   if (!lease) {
     const invoice = await env.DB.prepare('SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND deleted_at IS NULL')
@@ -91,6 +89,10 @@ export async function keepInvoiceForUser(
     const buyerEmail = buyer?.email?.trim().toLowerCase();
     if (buyerEmail && buyerEmail !== user.email?.trim().toLowerCase()) {
       return { ok: false, status: 403, code: 'not_your_invoice', error: 'This invoice is for another email. Sign in with the email the shop has for you.' };
+    }
+    // Only a new save is held back: someone who holds it again by their own Keep is answered as already kept.
+    if (opened && await keepGivenBackFrom(env, accountId, invoiceId, user.userId)) {
+      return { ok: false, status: 409, code: 'given_back', error: 'This invoice was given back, so opening it does not save it again.' };
     }
 
     const keepId = crypto.randomUUID();
