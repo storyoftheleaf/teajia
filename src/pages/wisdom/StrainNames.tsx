@@ -30,8 +30,8 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
       <SectionHead id="strain-names-heading" label="Every name, by scent" count={groups.reduce((sum, group) => sum + group.names.length, 0)} />
       <div className={AXIS_INDENT}>
         {groups.map(group => (
-          <details key={group.id} className={`${RULE_FULL} group`}>
-            <summary className="min-h-tap py-2.5 flex items-baseline gap-3 flex-wrap cursor-pointer list-none">
+          <details key={group.id} className={RULE_FULL}>
+            <summary className="min-h-tap py-2.5 flex items-baseline gap-3 flex-wrap cursor-pointer list-none group [&::-webkit-details-marker]:hidden">
               <span className={`${NAME_CLASS} text-tea-text group-hover:text-tea-gold-lt transition-colors`}>{group.label}</span>
               <span className={`${NAME_CLASS} text-tea-text-dim`}>{group.native}</span>
               {group.meaning && <span className={`${CELL_CLASS} text-tea-text-sec`}>{group.meaning}</span>}
