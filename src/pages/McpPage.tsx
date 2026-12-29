@@ -208,8 +208,8 @@ export default function McpPage() {
             </p>
           </div>
           <blockquote className="rounded-xl border border-tea-border bg-tea-surface p-5 text-ui-15 leading-[1.7] text-tea-text md:p-6">
-            &ldquo;Max took 100 g of the Shuixian Dancong that&rsquo;s coming in, a 100 g box of the 1993 Y562 that was
-            outside counted stock, six cups at $12 and a Heart Sutra teapot for $200. Make the invoice.&rdquo;
+            &ldquo;Mei took 50 g of the Rou Gui that&rsquo;s coming in, one old box that was outside counted stock, two
+            cups at $10 and a teapot for $90. Make the invoice.&rdquo;
           </blockquote>
         </section>
 

@@ -8677,7 +8677,7 @@ const handleUpdateInvoiceDetails: Handler = async (request, env, params) => {
   if (!plan.ok) return restError(400, plan.message, plan.error);
   if (plan.sets.length === 0) return json({ success: true, changed: [] });
   // A name fixed on the invoice is fixed on the customer too (Adrian,
-  // 2026-11-28, "Her name is Tiya"), when the customer was called what the
+  // 2026-11-28), when the customer was called what the
   // invoice was: a customer named differently on purpose is left alone.
   const newName = typeof body.customer_name === 'string' ? body.customer_name.trim() : '';
   const customer = newName && invoice.customer_id ? await env.DB.prepare(
@@ -10251,7 +10251,7 @@ interface PersonCollectionRow {
  * The person's collection: the destination the profile's tea section points
  * at. A collection this user curated (created or named as curator), still
  * active, published to this person's own page (target_id is their
- * contributor row). A link the person sent to someone else (Daniel's
+ * contributor row). A link the person sent to someone else (a customer's
  * samples, a "send my saved teas" link) is also a 'person' publication but
  * names no page of theirs, so it is never their page's collection, and its
  * teas are never rewritten from their favorites. Newest publication wins. `live` keeps only

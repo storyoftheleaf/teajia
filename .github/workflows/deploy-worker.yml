@@ -297,6 +297,8 @@ jobs:
       # way a buyer's phone does and stops the run red if it does not.
       - name: Check a real invoice link still opens
         if: github.event_name != 'push' || steps.push_guard.outputs.action == 'deploy'
+        env:
+          SMOKE_INVOICE_LINKS: ${{ secrets.SMOKE_INVOICE_LINKS }}
         run: node scripts/smoke-invoice-links.mjs
 
       - name: Save Worker proof

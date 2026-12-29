@@ -1,4 +1,4 @@
-// The short invoice link, teajia.com/i/TJB-00007-c6c1e92016bf (Adrian, 2026-11-27).
+// The short invoice link, teajia.com/i/TJB-00007-0a1b2c3d4e5f (Adrian, 2026-11-27).
 //
 // Asks the Worker which long pay link the code stands for and redirects there,
 // so the customer lands on the same pay page an old long link opens. The amount
