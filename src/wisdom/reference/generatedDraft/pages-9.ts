@@ -5,6 +5,98 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "liu-bao",
+    "slug": "liu-bao",
+    "kind": "tea_type",
+    "label": "Liu Bao",
+    "visibility": "public",
+    "nativeName": "六堡茶",
+    "parentId": "dark",
+    "madeIn": [
+      "cangwu"
+    ],
+    "sourceIds": [
+      "global-tea-hut-2017-12-p29",
+      "liupao-piling-du-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Liu Bao is",
+        "sourceIds": []
+      },
+      {
+        "key": "nanyang-trade",
+        "label": "Who drank it, and why",
+        "sourceIds": []
+      },
+      {
+        "key": "nanyang-trade-history",
+        "label": "Tea for the tin mines",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p29"
+        ]
+      },
+      {
+        "key": "making-traditional",
+        "label": "The farmhouse way",
+        "sourceIds": []
+      },
+      {
+        "key": "making-factory",
+        "label": "The factory way",
+        "sourceIds": []
+      },
+      {
+        "key": "making-factory-why",
+        "label": "What piling does to the taste",
+        "sourceIds": [
+          "liupao-piling-du-2022"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How the trade fell and returned",
+        "sourceIds": []
+      },
+      {
+        "key": "age-young",
+        "label": "Young Liu Bao",
+        "sourceIds": []
+      },
+      {
+        "key": "age-settling",
+        "label": "Five to ten years",
+        "sourceIds": []
+      },
+      {
+        "key": "age-aged",
+        "label": "Ten years and more",
+        "sourceIds": []
+      },
+      {
+        "key": "old-stock",
+        "label": "Old stock",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Liu Bao",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Liu Bao",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "liubao-town",
     "slug": "liubao-town",
     "kind": "tea_area",
@@ -587,7 +679,9 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2021-06-p25",
       "global-tea-hut-2021-06-p31",
       "huangshan-landraces-2025",
-      "leaf-size-gwas-2020"
+      "leaf-size-gwas-2020",
+      "sina-mansong-tears-2017",
+      "sina-mansong-village-2018"
     ],
     "sections": [
       {
@@ -601,6 +695,14 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2021-06-p25",
           "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "burned-garden-story",
+        "label": "The village that burned its own tea",
+        "sourceIds": [
+          "sina-mansong-tears-2017",
+          "sina-mansong-village-2018"
         ]
       },
       {
@@ -835,129 +937,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What people often notice",
         "sourceIds": [
           "global-tea-hut-2018-08-p4"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "matcha",
-    "slug": "matcha",
-    "kind": "tea_type",
-    "label": "Matcha",
-    "visibility": "public",
-    "nativeName": "抹茶",
-    "parentId": "green",
-    "madeIn": [
-      "uji",
-      "nishio-city-aichi"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "japan-green-tea-compounds-2026",
-      "wikipedia-matcha-en",
-      "wikipedia-tencha-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What matcha is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p41",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "From covered bush to stone mill",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p41",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A Song habit that stayed in Japan",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p41",
-          "wikipedia-matcha-en"
-        ]
-      },
-      {
-        "key": "colour-why",
-        "label": "Why one powder differs so much from another",
-        "sourceIds": [
-          "japan-green-tea-compounds-2026",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mei-zhan",
-    "slug": "mei-zhan",
-    "kind": "cultivar",
-    "label": "Mei Zhan",
-    "visibility": "public",
-    "nativeName": "梅占",
-    "growsIn": "anxi",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4",
-      "he-suitability-2022",
-      "lin-meizhan-2022",
-      "ou-meizhan-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "One bush, many teas",
-        "sourceIds": [
-          "he-suitability-2022"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A name read off a doorway",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "global-tea-hut-2018-08-p4"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "Upright, with long joints",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Where it shows up",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "lin-meizhan-2022"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "A scent that follows the bush",
-        "sourceIds": [
-          "he-suitability-2022",
-          "ou-meizhan-2025"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "ou-meizhan-2025"
         ]
       }
     ]

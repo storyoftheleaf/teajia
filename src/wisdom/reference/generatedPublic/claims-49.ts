@@ -3,6 +3,436 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "zhenghe-da-bai:relatives",
+    "pageId": "zhenghe-da-bai",
+    "sectionKey": "relatives",
+    "label": "Not to be confused with",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhenghe-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福安大白茶",
+        "pinyin": "Fu'an Da Bai Cha",
+        "gloss": "Fu'an big white tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "neighbouring big white cultivars",
+    "text": "Several Fujian bushes are called big white. The name describes the pale down on the buds and does not make them one family. Fuding Da Bai has smaller leaves and buds early. Fuding Da Hao is early too, but like Zhenghe Da Bai it has three sets of chromosomes. Fu'an Da Bai is a fourth white tea bush, and its white tea comes out dark in the cup as Zhenghe's does. A label that says only big white leaves the bush unnamed.",
+    "sourceIds": [
+      "fddh-genome-2026",
+      "fujian-white-cultivars-2026",
+      "wikipedia-fuding-dabai-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe-da-bai:triploid-why",
+    "pageId": "zhenghe-da-bai",
+    "sectionKey": "triploid-why",
+    "label": "Three sets of chromosomes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhenghe-da-bai"
+    },
+    "terms": [
+      {
+        "original": "三倍体",
+        "pinyin": "san bei ti",
+        "gloss": "triploid"
+      }
+    ],
+    "rev": 1,
+    "scope": "what a third set of chromosomes does",
+    "text": "Most tea plants have two sets of chromosomes, 30 in all. Zhenghe Da Bai is counted as a natural triploid, with three sets and 45. Three sets cannot be shared out evenly when a plant makes pollen and egg cells, which is why the bush flowers but sets little or no seed, and why growers raise it from cuttings and layers. An extra set also tends to build bigger parts. A 2023 study compared a tea bush with a triploid made from its seed by radiation, and the triploid leaf was 59.81% larger, with pores that were bigger and half as crowded. That was a different pair of plants, but it shows what a third set can do to a tea leaf.",
+    "sourceIds": [
+      "triploid-leaf-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe-da-bai:white-tea-why",
+    "pageId": "zhenghe-da-bai",
+    "sectionKey": "white-tea-why",
+    "label": "Why its white tea runs darker",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhenghe-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "cultivar comparison in white tea, one study",
+    "text": "In 2024 researchers made white tea from four Fujian bushes at three picking grades, all by the usual local method. Zhenghe Da Bai gave an orange to dark yellow liquor where the two Fuding bushes stayed pale. Its tea was lower in simple catechins and showed more signs of oxidation. It also had much more manganese and iron, and the authors offer a reason: those metals serve the enzymes that brown a leaf, and the soil of Zhenghe is rich in them, so the leaf may oxidise further as it withers. They did not test that link. One season of tea cannot separate the bush from its ground either.",
+    "sourceIds": [
+      "fujian-white-cultivars-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe:history",
+    "pageId": "zhenghe",
+    "sectionKey": "history",
+    "label": "How Zhenghe's tea story is told",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      }
+    ],
+    "rev": 2,
+    "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
+    "text": "Zhenghe is an old tea county, and its name is part of the story. In 1115, under the Song, the county was given the name of the reign, Zhenghe. The usual telling adds that the emperor did it because he liked its tea, and that part is a story. The later history is better supported: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
+    "sourceIds": [
+      "wikipedia-zh-zhenghe-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe:known-for",
+    "pageId": "zhenghe",
+    "sectionKey": "known-for",
+    "label": "What Zhenghe is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      },
+      {
+        "original": "政和大白茶",
+        "pinyin": "Zhènghé Dàbáichá",
+        "gloss": "Zhenghe Da Bai (Zhenghe big white tea)"
+      },
+      {
+        "original": "铁山",
+        "pinyin": "Tiěshān",
+        "gloss": "Tieshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
+    "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe:where-it-is",
+    "pageId": "zhenghe",
+    "sectionKey": "where-it-is",
+    "label": "Where Zhenghe is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      },
+      {
+        "original": "铁山",
+        "pinyin": "Tiěshān",
+        "gloss": "Tieshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhenghe County in Nanping, northern Fujian: location and mountain setting. Altitude not stated.",
+    "text": "Zhenghe is a county in the city of Nanping, in the north of Fujian. It is an inland mountain county, set back from the coast and covered in forest, with mist, cooler air and wider swings between day and night than the coastal tea hills. The trade points to that mountain setting when it explains why Zhenghe tea tastes the way it does. Altitude is quoted differently from place to place, so no single figure is given here. Tieshan is the township most often named in its tea story.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe:zhenghe-and-fuding",
+    "pageId": "zhenghe",
+    "sectionKey": "zhenghe-and-fuding",
+    "label": "Zhenghe and Fuding",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      },
+      {
+        "original": "福鼎",
+        "pinyin": "Fúdǐng",
+        "gloss": "Fuding"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trade's general contrast between Zhenghe and Fuding white tea. A guide, not a rule for a single tea.",
+    "text": "The trade sets Zhenghe against Fuding. Fuding is called the lighter, fresher, more floral style, and Zhenghe the fuller, rounder and mellower one, with a thicker liquor. Because Zhenghe leaf comes later in a rainy season, much of it is withered indoors, and some makers pile it longer, which adds to the deeper cup. This is the trade's comparison of two places and not a rule. Gardens, picking, processing and storage change a cup more than the county name does, and a few sellers reject the contrast altogether.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhenghe:zhenghe-gongfu",
+    "pageId": "zhenghe",
+    "sectionKey": "zhenghe-gongfu",
+    "label": "Zhenghe Gongfu",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和工夫",
+        "pinyin": "Zhènghé Gōngfū",
+        "gloss": "Zhenghe gongfu black tea"
+      },
+      {
+        "original": "闽红",
+        "pinyin": "Mǐnhóng",
+        "gloss": "Fujian black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhenghe Gongfu black tea as a style from the county. Dates and export history not covered.",
+    "text": "Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named for the county, and it is made from the same Da Bai bush as the white tea. It is counted among the classic Fujian black teas, alongside Bailin and Tanyang. It is described as a full, smooth, mellow cup with a sweet finish, and some sellers call it winey. The date it began and how widely it was exported are told differently from place to place and are not settled here.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhengyan-area-wuyi:definition",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "definition",
+    "label": "What Zhengyan means",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "正岩",
+        "pinyin": "zhèng yán",
+        "gloss": "true rock, the core area"
+      },
+      {
+        "original": "半岩",
+        "pinyin": "bàn yán",
+        "gloss": "half rock"
+      },
+      {
+        "original": "洲茶",
+        "pinyin": "zhōu chá",
+        "gloss": "river flat tea"
+      },
+      {
+        "original": "外山",
+        "pinyin": "wài shān",
+        "gloss": "outer mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The meaning of the word",
+    "text": "Zheng yan, true rock, is the name for the rocky heart of the Wuyi scenic area and for the tea grown there, among cliffs, ravines and stream beds. It sets that ground apart from ban yan, the half rock ring around it, from the river flats, and from the hills outside. It is a word about where the bush stands, so it does not say which cultivar was picked or how the tea was roasted. The difference shows in the price: a 2024 study puts tea from the core at 5 to 10 times the price of half rock tea.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37",
+      "ye-rock-zones-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhengyan-area-wuyi:pits-and-gullies",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "pits-and-gullies",
+    "label": "Three pits and two streams",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "三坑两涧",
+        "pinyin": "sān kēng liǎng jiàn",
+        "gloss": "three pits and two streams"
+      },
+      {
+        "original": "慧苑坑",
+        "pinyin": "Huìyuàn Kēng",
+        "gloss": "Huiyuan ravine"
+      },
+      {
+        "original": "牛栏坑",
+        "pinyin": "Niúlán Kēng",
+        "gloss": "cattle pen ravine"
+      },
+      {
+        "original": "倒水坑",
+        "pinyin": "Dàoshuǐ Kēng",
+        "gloss": "pouring water ravine"
+      },
+      {
+        "original": "流香涧",
+        "pinyin": "Liúxiāng Jiàn",
+        "gloss": "flowing fragrance stream"
+      },
+      {
+        "original": "悟源涧",
+        "pinyin": "Wùyuán Jiàn",
+        "gloss": "awakening to the source stream"
+      },
+      {
+        "original": "竹窠",
+        "pinyin": "Zhú Kē",
+        "gloss": "bamboo hollow"
+      },
+      {
+        "original": "九龙窠",
+        "pinyin": "Jiǔlóng Kē",
+        "gloss": "Jiulongke, nine dragons hollow"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named sites inside the core",
+    "text": "The names most often given for the heart of the core are the three pits and two streams. A keng is a narrow ravine, and a jian is a gully with a stream in it. The pits are Huiyuan Keng, Niulan Keng and Daoshui Keng, and the streams are Liuxiang Jian and Wuyuan Jian. Zhu Ke and Jiulongke are often named beside them, and the six old Da Hong Pao bushes stand at Jiulongke.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p19",
+      "global-tea-hut-2019-09-p37"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhengyan-area-wuyi:same-hand-why",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "same-hand-why",
+    "label": "The same maker, four places",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "One study of two cultivars across four areas",
+    "text": "To separate the ground from the hand, a 2024 study had one tea maker work Rou Gui and Shui Xian leaf from four areas: the core, the half rock ring, high gardens at about 1,000 metres, and the outer hills. The tasting panel put the core teas first, then half rock, then the high gardens, then the outer hills. The core teas were also the thickest in the mouth. The study counted 680 aroma compounds, and what changed from place to place was mainly how much of each there was. In other words, the ground turned the volume up or down more than it added new notes.",
+    "sourceIds": [
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhengyan-area-wuyi:soil-why",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "soil-why",
+    "label": "What the soil studies find",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Soil and leaf chemistry by zone",
+    "text": "Three recent studies compared the core, the half rock ring and the flats outside, and all of them found leaf of higher quality in the core. They do not agree on why. A 2024 study found more organic matter and potassium in core soil, and more nitrogen and phosphorus outside it. A 2025 study found nearly the reverse: the core had the most available nitrogen and phosphorus, and the outer zone the most organic matter. A 2026 study of 180 gardens pointed instead to how well the roots take up manganese, phosphorus and sulfur and move them to the leaf, and a test in water culture backed it, with phosphorus having the strongest effect. No single soil figure explains the core.",
+    "sourceIds": [
+      "jia-rhizosphere-2025",
+      "lin-elements-2026",
+      "ye-rock-zones-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhengyan-area-wuyi:the-ground",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "the-ground",
+    "label": "Cliffs, gravel and shade",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "坑",
+        "pinyin": "keng",
+        "gloss": "ravine"
+      },
+      {
+        "original": "涧",
+        "pinyin": "jian",
+        "gloss": "gully stream"
+      }
+    ],
+    "rev": 1,
+    "scope": "Landform, soil, light and water of the core",
+    "text": "What people value here is how the land looks after a bush. The soil is so loose and gravelly that many gardens had to be built up on rock terraces. The cliffs shield the bushes from wind and hard sun, keep mist in the ravines, and give back the day's warmth through the night. Water running down the rock on both sides carries minerals to the roots and keeps the soil open.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p19",
+      "global-tea-hut-2019-09-p37"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "zhengyan-area-wuyi:the-line",
     "pageId": "zhengyan-area-wuyi",
     "sectionKey": "the-line",
@@ -198,6 +628,37 @@ export const PART: readonly PublicClaim[] = [
     "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
     "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
     "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhong-cha-pai:one-character-story",
+    "pageId": "zhong-cha-pai",
+    "sectionKey": "one-character-story",
+    "label": "A company that changed one character",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "zhong-cha-pai"
+    },
+    "terms": [
+      {
+        "original": "茶叶",
+        "pinyin": "cháyè",
+        "gloss": "tea leaf"
+      },
+      {
+        "original": "茶业",
+        "pinyin": "cháyè",
+        "gloss": "the tea trade"
+      }
+    ],
+    "rev": 1,
+    "scope": "The company’s first years, told by Xinhua.",
+    "text": "The mark on the wrapper is a green tea in a ring of red. It is meant to be read as a picture: eight times the character zhong, for China, around the character cha, for tea, so the tea goes out in every direction.\n\nThe company behind it began in November 1949, when the new People's Republic was a few weeks old. Its first manager was Wu Juenong, whom many tea people still call the tea sage of modern times. It was approved as the China Tea Leaf Company. But it was going to run everything, from planting and buying to making and selling, and leaf seemed too small a word. In Chinese, leaf and trade are both pronounced ye. So one character on the sign was changed, and it opened as the China Tea Trade Company.\n\nThe mark came in 1951, the first tea trademark of the new country. In about ten years the tea sold abroad under it had earned 140 million US dollars.",
+    "sourceIds": [
+      "xinhua-zhongcha-75-2024"
+    ],
     "reviewState": "approved"
   },
   {
@@ -500,114 +961,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2017-08-p15",
       "zijuan-metabolites-2021"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zi-juan:notice",
-    "pageId": "zi-juan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Commonly repeated impressions of Zi Juan teas",
-    "text": "In teas made from Zi Juan, a dark purple-black leaf, a purplish or dusky liquor, and a bitterness and astringency that show early.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zi-juan:origin",
-    "pageId": "zi-juan",
-    "sectionKey": "origin",
-    "label": "One plant among 600,000",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "南糯山",
-        "pinyin": "Nannuo shan",
-        "gloss": "Nannuo Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Discovery and selection",
-    "text": "Researchers had noticed purple shoots among the tea on Nannuo Mountain and let them be. Then, as the story is usually told, in 1985 they came upon a single tree in a large-leaf plantation of 600,000 whose buds, leaves and stems were purple all over, and from the next year they began to raise more from it. Some writers suggest it was a cross with a purple bush from Wuyi. The genetic papers describe something simpler: a mutant that arose on a Yunnan large-leaf plant and was selected from it.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zi-juan:relatives",
-    "pageId": "zi-juan",
-    "sectionKey": "relatives",
-    "label": "Not every purple tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "紫芽",
-        "pinyin": "zi ya",
-        "gloss": "purple bud"
-      },
-      {
-        "original": "野生紫",
-        "pinyin": "ye sheng zi",
-        "gloss": "wild purple"
-      },
-      {
-        "original": "福鼎大白",
-        "pinyin": "Fuding Da Bai",
-        "gloss": "a green-leaved Fujian plant"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zi Juan against purple bud and wild purple",
-    "text": "Zi Juan is often taken for the same thing as purple bud, zi ya. Purple bud is a trait that turns up here and there on old seed-grown trees, usually on a few shoots. Zi Juan is one selected plant, purple from bud to stem, grown as whole gardens. Yunnan’s wild purple, ye sheng zi, from Dehong, is a third thing, a type of forest tree. Zi Juan passes its colour on, but unevenly: crossed with the green Fuding Da Bai, its seedlings ranged from yellow-green to dark purple.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3",
-      "zijuan-f1-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zong-suo-xie:definition",
-    "pageId": "zong-suo-xie",
-    "sectionKey": "definition",
-    "label": "Carried home under a rain cape",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zong-suo-xie"
-    },
-    "terms": [
-      {
-        "original": "棕蓑挟",
-        "pinyin": "zong suo xie",
-        "gloss": "carried under the palm cape"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name story and scent family",
-    "text": "Zong Suo Xie is an old named bush of Phoenix Mountain. A zong suo is the rain cape once worn by farmers, woven from palm fibre, and xie is to carry something under the arm. The story goes that a grower was caught in heavy rain with the leaf just picked, wrapped it in the cape, and hurried home; the tea turned out well and the tree kept the name. Most lists place it in the gardenia family, Huang Zhi Xiang, and some with orchid.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "liupao-aspergillus-cristatus-wang-2022",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Multiplex PCR Identification of Aspergillus cristatus and Aspergillus chevalieri in Liupao Tea Based on Orphan Genes",
+    "author": "",
+    "publishedDate": "2022-07",
+    "url": "https://www.mdpi.com/2304-8158/11/15/2217"
+  },
+  {
+    "sourceId": "liupao-golden-flower-wu-2023",
+    "publisher": "Shipin Kexue (Food Science)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Identification of “Golden Flower” Fungi and Quality Changes of Fermented Liupao Tea Inoculated with Them",
+    "author": "",
+    "publishedDate": "2023-11",
+    "url": "https://www.spkx.net.cn/fileup/1002-6630/PDF/2023-44-22-030.pdf"
+  },
+  {
+    "sourceId": "liupao-piling-du-2022",
+    "publisher": "Science and Technology of Food Industry",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Quality Component Analysis and Antioxidant Function of Theabrownins from Liupao Tea during Fermentation Process",
+    "author": "",
+    "publishedDate": "2022-03-15 (vol. 43, no. 6, pp. 50-55; doi 10.13386/j.issn1002-0306.2021070198)",
+    "url": "https://www.spgykj.com/cn/article/doi/10.13386/j.issn1002-0306.2021070198"
+  },
+  {
     "sourceId": "longjing-altitude-2024",
     "publisher": "Europe PMC abstract",
     "publisherRoleLabel": "Original research",
@@ -228,6 +255,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2012-01-17",
     "url": "https://www.moa.gov.tw/ws.php?id=2444926"
+  },
+  {
+    "sourceId": "moa-suan-gan-cha-2014",
+    "publisher": "Ministry of Agriculture, Taiwan",
+    "publisherRoleLabel": "Government knowledge site",
+    "title": "Taiwan’s only pressed tea, Hakka suan gan cha",
+    "author": "Wu Deliang",
+    "publishedDate": "2014-07-15",
+    "url": "https://kmweb.moa.gov.tw/theme_data.php?theme=news&sub_theme=variety&id=54073"
   },
   {
     "sourceId": "mofcom-menghai-dayi-history",
@@ -788,6 +824,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
   },
   {
+    "sourceId": "sina-mansong-tears-2017",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Prince Mountain at Mansong, the sweetness of tears",
+    "author": "",
+    "publishedDate": "2017-06-28",
+    "url": "https://blog.sina.com.cn/s/blog_65bee3750102x76q.html"
+  },
+  {
+    "sourceId": "sina-mansong-village-2018",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Interview",
+    "title": "The head of Mansong village talks about its tea",
+    "author": "",
+    "publishedDate": "2018-03-21",
+    "url": "https://k.sina.cn/article_6442675747_180036e230010074rd.html"
+  },
+  {
     "sourceId": "sina-menghai-factory-history",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -804,6 +858,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
+  },
+  {
+    "sourceId": "sina-pasha-visit-2011",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "A visit to Middle Pasha",
+    "author": "",
+    "publishedDate": "2011-10-31",
+    "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
   },
   {
     "sourceId": "sina-zhen-chun-ya",
@@ -840,68 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
-  },
-  {
-    "sourceId": "sohu-fengqing-tree-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "News report",
-    "title": "The 3,200 year old tea king",
-    "author": "",
-    "publishedDate": "2016-09-29",
-    "url": "https://m.sohu.com/n/469374250/"
-  },
-  {
-    "sourceId": "sohu-four-factories-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Yunnan’s four state tea factories",
-    "author": "",
-    "publishedDate": "2016-11-08",
-    "url": "https://m.sohu.com/n/472610334/"
-  },
-  {
-    "sourceId": "sohu-fuyuanchang-auction-2",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Auction report",
-    "title": "A century-old pu’er at 26.32 million Hong Kong dollars",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.sohu.com/a/1091661665_122520816"
-  },
-  {
-    "sourceId": "sohu-fuyuanchang-auction-2019",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Auction report",
-    "title": "The dearest king of pu’er",
-    "author": "",
-    "publishedDate": "2019",
-    "url": "https://www.sohu.com/a/317354412_816901"
-  },
-  {
-    "sourceId": "sohu-gedeng-2018",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Gedeng tea mountain in three minutes",
-    "author": "",
-    "publishedDate": "2018-06-27",
-    "url": "https://www.sohu.com/a/238057485_250209"
-  },
-  {
-    "sourceId": "sohu-gedeng-kongming-2026",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Travel writer",
-    "title": "Gedeng, the Kongming legend and its tea",
-    "author": "",
-    "publishedDate": "2026-10-21",
-    "url": "https://www.sohu.com/a/1090789547_121123844"
-  },
-  {
-    "sourceId": "sohu-li-guzhuang-2022",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea producer",
-    "title": "1900, the year Li Ji Gu Zhuang began",
-    "author": "",
-    "publishedDate": "2022-08-03",
-    "url": "https://www.sohu.com/a/570444880_120671058"
   }
 ];

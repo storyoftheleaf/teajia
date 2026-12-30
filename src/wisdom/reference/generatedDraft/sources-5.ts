@@ -5,6 +5,123 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sohu-chuncheng-factory-2024",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea producer",
+    "title": "Kunming’s Chuncheng Tea Factory, founded in 1988",
+    "author": "",
+    "publishedDate": "2024-10-23",
+    "url": "https://m.sohu.com/a/819359003_120516263"
+  },
+  {
+    "sourceId": "sohu-fengqing-tree-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "News report",
+    "title": "The 3,200 year old tea king",
+    "author": "",
+    "publishedDate": "2016-09-29",
+    "url": "https://m.sohu.com/n/469374250/"
+  },
+  {
+    "sourceId": "sohu-four-factories-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Yunnan’s four state tea factories",
+    "author": "",
+    "publishedDate": "2016-11-08",
+    "url": "https://m.sohu.com/n/472610334/"
+  },
+  {
+    "sourceId": "sohu-fuyuanchang-auction-2",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Auction report",
+    "title": "A century-old pu’er at 26.32 million Hong Kong dollars",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.sohu.com/a/1091661665_122520816"
+  },
+  {
+    "sourceId": "sohu-fuyuanchang-auction-2019",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Auction report",
+    "title": "The dearest king of pu’er",
+    "author": "",
+    "publishedDate": "2019",
+    "url": "https://www.sohu.com/a/317354412_816901"
+  },
+  {
+    "sourceId": "sohu-gedeng-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Gedeng tea mountain in three minutes",
+    "author": "",
+    "publishedDate": "2018-06-27",
+    "url": "https://www.sohu.com/a/238057485_250209"
+  },
+  {
+    "sourceId": "sohu-gedeng-kongming-2026",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Travel writer",
+    "title": "Gedeng, the Kongming legend and its tea",
+    "author": "",
+    "publishedDate": "2026-10-21",
+    "url": "https://www.sohu.com/a/1090789547_121123844"
+  },
+  {
+    "sourceId": "sohu-kunming-ripe-tea-2025",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The first ripe tea, a taste from Kunming",
+    "author": "",
+    "publishedDate": "2025-03-04",
+    "url": "https://m.sohu.com/a/866519030_121124791/"
+  },
+  {
+    "sourceId": "sohu-li-guzhuang-2022",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea producer",
+    "title": "1900, the year Li Ji Gu Zhuang began",
+    "author": "",
+    "publishedDate": "2022-08-03",
+    "url": "https://www.sohu.com/a/570444880_120671058"
+  },
+  {
+    "sourceId": "sohu-pasha-2019",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The Pasha tea mountain",
+    "author": "",
+    "publishedDate": "2019-10-19",
+    "url": "https://www.sohu.com/a/348173654_275941"
+  },
+  {
+    "sourceId": "sohu-sticky-rice-herb-2017",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The sticky rice scented herb",
+    "author": "",
+    "publishedDate": "2017-12-08",
+    "url": "https://www.sohu.com/a/209016070_100075945"
+  },
+  {
+    "sourceId": "sohu-terrace-tea-2017",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Where terrace tea came from",
+    "author": "",
+    "publishedDate": "2017-07-19",
+    "url": "https://www.sohu.com/a/158445345_259312"
+  },
+  {
+    "sourceId": "sohu-wuliang-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Wuliang Mountain and its old tea trees",
+    "author": "",
+    "publishedDate": "2016-01-22",
+    "url": "https://m.sohu.com/n/435524222/"
+  },
+  {
     "sourceId": "sohu-xigui-tuancha-2017",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea merchant",
@@ -246,6 +363,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
+  },
+  {
+    "sourceId": "thepaper-tea-mountains-2022",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "News report",
+    "title": "Looking for roots in the tea mountains",
+    "author": "",
+    "publishedDate": "2022-06-13",
+    "url": "https://m.thepaper.cn/newsDetail_forward_18549566"
+  },
+  {
+    "sourceId": "thepaper-zijuan-ctss-2021",
+    "publisher": "China Tea Science Society, on The Paper",
+    "publisherRoleLabel": "Tea science society",
+    "title": "Zi Juan, a tea plant found only in Yunnan",
+    "author": "",
+    "publishedDate": "2021-07-06",
+    "url": "https://www.thepaper.cn/newsDetail_forward_13473198"
   },
   {
     "sourceId": "three-domestications-plos-2016",
@@ -768,140 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wikipedia contributors",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E8%AF%8F%E5%AE%89%E5%8E%BF"
-  },
-  {
-    "sourceId": "wikipedia-assam",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Assam tea",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Assam_tea"
-  },
-  {
-    "sourceId": "wikipedia-bai-jiguan",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Bai Jiguan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Bai_Jiguan_tea"
-  },
-  {
-    "sourceId": "wikipedia-bao-loc",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Bảo Lộc",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/B%E1%BA%A3o_L%E1%BB%99c"
-  },
-  {
-    "sourceId": "wikipedia-camphor-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Camphor",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Camphor"
-  },
-  {
-    "sourceId": "wikipedia-chiang-rai-province",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Chiang Rai province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Chiang_Rai_province"
-  },
-  {
-    "sourceId": "wikipedia-chicoral",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Chicoral, Valle del Cauca",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
-  },
-  {
-    "sourceId": "wikipedia-cho-ui",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Cho-ui",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Cho-ui"
-  },
-  {
-    "sourceId": "wikipedia-chong-yagyong",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Chŏng Yagyong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Ch%C5%8Fng_Yagyong"
-  },
-  {
-    "sourceId": "wikipedia-compressed-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Compressed tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Compressed_tea"
-  },
-  {
-    "sourceId": "wikipedia-darjeeling-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Darjeeling tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Darjeeling_tea"
-  },
-  {
-    "sourceId": "wikipedia-dark-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Dark tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Dark_tea"
-  },
-  {
-    "sourceId": "wikipedia-doi-mae-salong",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Doi Mae Salong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Doi_Mae_Salong"
-  },
-  {
-    "sourceId": "wikipedia-dongfang-meiren-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Dongfang meiren",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Dongfang_meiren"
-  },
-  {
-    "sourceId": "wikipedia-en-anji-bai-cha-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Anji bai cha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Anji_bai_cha"
-  },
-  {
-    "sourceId": "wikipedia-en-baihao-yinzhen-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Baihao Yinzhen",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Baihao_Yinzhen"
   }
 ];

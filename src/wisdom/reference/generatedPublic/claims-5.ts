@@ -3,6 +3,26 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bi-luo-chun-qunti:spread-why",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "spread-why",
+    "label": "How far apart the bushes are",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bi-luo-chun-qunti"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "95 sampled plants in one study.",
+    "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bi-luo-chun:bushes-why",
     "pageId": "bi-luo-chun",
     "sectionKey": "bushes-why",
@@ -925,29 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Pressed tea starts with leaf steamed just enough to turn soft. It is gathered in cloth, turned and shaped into a ball, pressed, unwrapped and set out to dry. A pearl stops near that first ball. A tuo goes on under weight and comes out with a hollow beneath.",
     "sourceIds": [
       "global-tea-hut-2014-09-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bullet-tuo:shape-why",
-    "pageId": "bullet-tuo",
-    "sectionKey": "shape-why",
-    "label": "Pressure, surface and time",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bullet-tuo"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Effect of compression and size on ageing",
-    "text": "Two things pull against each other. A small piece has more surface for its weight, and more surface lets tea age faster. Pressure works the other way. Tuo are usually pressed tighter than cakes and so age more slowly, and one long account of storing pu'er calls the pace of hard pressed tuo unbearably slow. Size alone therefore does not tell you how far a little tuo has come. Pressing leaves its own mark too. A 2025 study by Lin and colleagues pressed one white tea in several ways and found that taste and aroma differed with the method.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2014-09-p49",
-      "lin-compression-2025",
-      "wikipedia-puer"
     ],
     "reviewState": "approved"
   }

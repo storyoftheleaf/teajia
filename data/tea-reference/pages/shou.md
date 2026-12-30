@@ -8,6 +8,7 @@ parent: puer
 visibility: public
 source_ids:
   - flagstaff-puer-hong-kong-2022
+  - ifeng-guangdong-puer-2015
   - mofcom-menghai-dayi-history
   - pu-erh-microbiome-metabolites-2016
   - pu-erh-pile-microbiome-2025
@@ -33,6 +34,18 @@ A 2025 study in Microorganisms followed a pu'er pile across 15 time points and f
 ## The first attempts at piling {#piling-history}
 
 Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.
+
+## The tea that dried in the trade fair hall {#fair-hall-story}
+
+Good ripe pu'er pours a deep, bright red. It smells old in a pleasant way, and it is thick and sweet to swallow. In Guangzhou older people called it longevity tea.
+
+Yunnan is where people look for its beginnings, but in 1955 the state tea company in Guangzhou put three people on the job. One of them was Zhang Cheng. Local merchants already knew how to darken tea with water, each in his own workshop, and they wouldn't show him. Private traders were under suspicion then, and nobody wanted to be blamed for a spoiled batch. So the three worked it out by trying. The hard part was heat. When a pile reached 40 or 50°C it had to be opened up, or the leaf burned.
+
+In the spring of 1957 a batch had to be spread out at once and the drying room had a leaking roof. Across town the first Canton Fair was packing up. They carried the wet tea into the fair's hall, laid it on bamboo mats and set big fans around it.
+
+By the 1980s Guangdong was making so much that it was stored in old air raid tunnels. When the tunnels were too dry, workers covered the heaps with sacks and sprayed them.
+
+Zhang Cheng was about eighty when pu'er became a craze, and he kept reading that it was all Yunnan's doing. His asthma was so bad that he couldn't leave the house. At night, when he remembered something, he sent it as a text message to Gui Pufang, who had worked with him. The next day she typed it up. The book came out in 2006. It has 49 pages. [cite:ifeng-guangdong-puer-2015]
 
 ## Yunnan learns the pile {#piling-1973}
 

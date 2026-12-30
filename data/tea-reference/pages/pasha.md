@@ -10,6 +10,8 @@ visibility: public
 source_ids:
   - global-tea-hut-2021-07-p17
   - global-tea-hut-2021-07-p41
+  - sina-pasha-visit-2011
+  - sohu-pasha-2019
   - wang-xishuangbanna-metabolomics-2026
 ---
 
@@ -24,6 +26,18 @@ Pasha stands high for Menghai. Much of its tea grows from about 1600 to 1800 met
 ## Hani gardens around the villages {#gardens-and-people}
 
 The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.
+
+## They tied the branches down {#tied-branches-story}
+
+The old tea trees on Pasha are strikingly tall, with branches that shoot high into the air. They look like trees nobody ever touched. It was the other way round.
+
+The Hani here never cut a tea tree to keep it low. They bent the top branches over and tied them to the branches underneath, so that the tree grew downwards. After 1949 people stopped doing it. The ties came off, and the branches sprang back up and kept going.
+
+The village has grown in its own way too. When a Hani village reached about a hundred houses, some of the families left and began a new one. Seven or eight villages have come out of Old Pasha like that. One of them is Lao Banzhang, whose tea is now far more famous than Pasha's.
+
+The tea runs on between them. From Old Pasha you can walk the old path toward Hekai for two hours and still be among tea trees.
+
+In 2011 a visitor found one of the old trees lying dead beside the road. Somebody had already bought it, to decorate a tea shop. [cite:sohu-pasha-2019] [cite:sina-pasha-visit-2011]
 
 ## The quieter neighbour {#against-neighbours}
 

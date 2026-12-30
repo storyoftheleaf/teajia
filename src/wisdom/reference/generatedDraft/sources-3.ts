@@ -410,6 +410,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787839/"
   },
   {
+    "sourceId": "ifeng-guangdong-puer-2015",
+    "publisher": "Phoenix News",
+    "publisherRoleLabel": "News report",
+    "title": "The forgotten past of Guangdong pu’er",
+    "author": "",
+    "publishedDate": "2015-07-01",
+    "url": "https://news.ifeng.com/c/7fqFf7ACqLz"
+  },
+  {
     "sourceId": "ihchina-enshi-yulu",
     "publisher": "China Intangible Cultural Heritage",
     "publisherRoleLabel": "National list of living heritage",
@@ -509,6 +518,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.jianshu.com/p/039920f9df2f"
   },
   {
+    "sourceId": "jiemian-lincang-2017",
+    "publisher": "Jiemian News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Lincang beyond Bingdao and Xigui",
+    "author": "",
+    "publishedDate": "2017-04-21",
+    "url": "https://www.jiemian.com/article/1263239.html"
+  },
+  {
     "sourceId": "jiemian-lincang-tea",
     "publisher": "Jiemian",
     "publisherRoleLabel": "Tea writer",
@@ -516,6 +534,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.jiemian.com/article/1880121.html"
+  },
+  {
+    "sourceId": "jiemian-tea-heads-2017",
+    "publisher": "Jiemian News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "What tea heads really are",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.jiemian.com/article/1803139.html"
   },
   {
     "sourceId": "jingdong-market-plants-2025",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6"
-  },
-  {
-    "sourceId": "liupao-aspergillus-cristatus-wang-2022",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Multiplex PCR Identification of Aspergillus cristatus and Aspergillus chevalieri in Liupao Tea Based on Orphan Genes",
-    "author": "",
-    "publishedDate": "2022-07",
-    "url": "https://www.mdpi.com/2304-8158/11/15/2217"
-  },
-  {
-    "sourceId": "liupao-golden-flower-wu-2023",
-    "publisher": "Shipin Kexue (Food Science)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Identification of “Golden Flower” Fungi and Quality Changes of Fermented Liupao Tea Inoculated with Them",
-    "author": "",
-    "publishedDate": "2023-11",
-    "url": "https://www.spkx.net.cn/fileup/1002-6630/PDF/2023-44-22-030.pdf"
-  },
-  {
-    "sourceId": "liupao-piling-du-2022",
-    "publisher": "Science and Technology of Food Industry",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Quality Component Analysis and Antioxidant Function of Theabrownins from Liupao Tea during Fermentation Process",
-    "author": "",
-    "publishedDate": "2022-03-15 (vol. 43, no. 6, pp. 50-55; doi 10.13386/j.issn1002-0306.2021070198)",
-    "url": "https://www.spgykj.com/cn/article/doi/10.13386/j.issn1002-0306.2021070198"
   }
 ];

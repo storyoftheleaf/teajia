@@ -5,6 +5,51 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "anji-county-zhejiang:mother-bush",
+    "pageId": "anji-county-zhejiang",
+    "sectionKey": "mother-bush",
+    "label": "The old bush above Daxi",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白茶祖",
+        "pinyin": "bai cha zu",
+        "gloss": "the white tea ancestor"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mother plant of the county white leaf tea; age disputed.",
+    "text": "Anji Baicha, the pale leaved green tea that carries the county name, is traced to a single mother bush in the Daxi hills, about 800 metres up. Tea travellers make the climb to drink beneath it. Local people give it more than a thousand years, while a Chinese account gives it about 150, so its age is better left open. The Anji Baicha grown today descends from that one plant.",
+    "sourceIds": [
+      "global-tea-hut-2019-07-p31",
+      "wiki-anji-county-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The mother plant of the county white leaf tea; age disputed.",
+        "text": "Anji Baicha, the pale leaved green tea that carries the county name, is traced to a single mother bush in the Daxi hills, about 800 metres up. Tea travellers make the climb to drink beneath it. Local people give it more than a thousand years, while a Chinese account gives it about 150, so its age is better left open. The Anji Baicha grown today descends from that one plant.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height and 150 years in the county article, 1000 year claim and descent in the magazine",
+        "evidenceIds": [
+          "EVIDENCE-6904B935DF3F657B126F61E6",
+          "EVIDENCE-E006D03C6612019BF24726B6",
+          "EVIDENCE-A2594533686D8B6459BB6FEF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anji-county-zhejiang:where-it-is",
     "pageId": "anji-county-zhejiang",
     "sectionKey": "where-it-is",
@@ -894,82 +939,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Strain and orchid group agree with the live Zhi Lan Xiang and Dancong pages",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ba-xian:name",
-    "pageId": "ba-xian",
-    "sectionKey": "name",
-    "label": "Eight crossing the sea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "八仙过海",
-        "pinyin": "ba xian guo hai",
-        "gloss": "Eight Immortals Crossing the Sea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name",
-    "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the name",
-        "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Long name read in GTH; unsupported reason for it removed",
-        "evidenceIds": [
-          "EVIDENCE-449B9D4E987088EE3D256B2C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ba-xian:notice",
-    "pageId": "ba-xian",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "山韵",
-        "pinyin": "shan yun",
-        "gloss": "mountain rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ba Xian Dancong in general",
-    "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ba Xian Dancong in general",
-        "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common description in three places",
         "evidenceIds": []
       }
     ],

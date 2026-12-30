@@ -3,6 +3,26 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "7572:before-numbers-story",
+    "pageId": "7572",
+    "sectionKey": "before-numbers-story",
+    "label": "Before the numbers",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "7572"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Blending before and after the numbered recipes.",
+    "text": "A cake of 7572 should taste like the last one: dark, smooth and sweet. That sounds ordinary now. Before the numbers it was unusual.\n\nIn the years of Red Seal, the blend changed with whoever was ordering. Hong Kong's old merchants remembered that a buyer's wishes could decide what went into a cake. One order was made to taste like Blue Label Song Pin, an old private brand. Two cakes in the same wrapper could be full of buds or full of big leaves.\n\nIn the middle of the 1970s the factories began to write their recipes down and give them numbers. 7572 was one of the first, with the raw cakes 7532 and 7542. From then on you could ask for a tea by its number and expect to know what you would get.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "7572:definition",
     "pageId": "7572",
     "sectionKey": "definition",
@@ -936,32 +956,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Anhua County's climate, soil, forest and local large-leaf tea, and why the trade ties dark tea character to the place",
     "text": "People value Anhua first as the home of Chinese dark tea, and then for the ground the tea grows in. The county is warm and very wet, with four clear seasons, a short cold spell, and cloud and mist on the high mountains such as Yuntai. The slopes on both sides of the river are deep, loose, slightly acidic soil weathered from shale, which drains well. A large share of the county is forest, and the tea sits among it, not on cleared plains. The local large-leaf tea, best known from Yuntai Mountain, has thick, soft leaf that suits dark tea making. In Anhua the same wet, warm air that helps the tea grow is also the air the tea is piled, pressed and aged in, which is why the trade ties the character of the finished tea to the place and not only to the method.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhui:keemun",
-    "pageId": "anhui",
-    "sectionKey": "keemun",
-    "label": "Keemun and the red tea of Qimen",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qímén Hóngchá",
-        "gloss": "Qimen red tea, Keemun"
-      }
-    ],
-    "rev": 1,
-    "scope": "Keemun as the tea of Qimen County; its origin in the late nineteenth century",
-    "text": "Keemun began in Qimen County in the late nineteenth century, when red tea making was brought into Anhui, which until then was known for green tea. It was sold abroad early and became a base for English blends. The trade describes it as a light, smooth red tea with a floral scent and little bitterness. Keemun in this sense is the tea of Qimen County and the hills around it, and the name does not cover other teas that are called Keemun style.",
     "sourceIds": [],
     "reviewState": "approved"
   }

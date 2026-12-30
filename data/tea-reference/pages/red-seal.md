@@ -26,6 +26,14 @@ Writers do not agree on the dates. One line, resting on the memoirs of a founder
 
 The wrappers were printed by hand from carved wooden blocks, in red ink on handmade cotton or long fibre paper. A carved edge wears. The more sheets a block had printed, the more the ink feathered around the strokes, and after a time the block had to be trimmed, which left the characters thinner. So collectors sort the cakes by stroke width: the broader the red characters, the earlier the cake. A few carry two more characters below the ring, Grade A. Chen Zhitong finds those blended with more buds than the ordinary Red Seal. [cite:global-tea-hut-2018-12-p43] These are readings of surviving wrappers and cakes, and no factory record is offered to confirm them.
 
+## The words somebody cut out {#grade-a-story}
+
+The best Red Seal is packed with buds. It is thick and strong, with a scent of orchid. When it was new it was so harsh that Hong Kong drinkers didn't want it.
+
+Two small words were printed on those wrappers, under the ring: Grade A. You would think that helped to sell them. But old Hong Kong tea house owners remember cakes where the seller had cut the two words out and pasted plain white paper over the hole. Perhaps the tea wouldn't sell, or it was going to a different buyer.
+
+The patched cakes and the whole ones went into the same bamboo tubes. Today a case of twelve tubes may have ten or fifteen cakes with the words still there. It is the same tea inside, but those are the ones that cost the most, and their owners don't like to let them go. [cite:global-tea-hut-2018-12-p43]
+
 ## Red Seal on a label {#reading-the-name}
 
 Some original cakes no longer have a label at all: Hong Kong merchants stripped the paper off for storage and sale, and these are known as paperless Red Seal. [cite:wikipedia-zh-yinji] The originals are scarce. [cite:global-tea-hut-2018-12-p43] The ring of red characters has been printed on other cakes since, so the words on a wrapper do not by themselves give a year, a maker or a source of leaf.

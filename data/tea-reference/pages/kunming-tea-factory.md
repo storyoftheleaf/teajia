@@ -11,6 +11,8 @@ source_ids:
   - global-tea-hut-2014-09-p29
   - global-tea-hut-2017-11-p19
   - global-tea-hut-2017-11-p23
+  - sohu-chuncheng-factory-2024
+  - sohu-kunming-ripe-tea-2025
   - wikipedia-zh-kunming-factory-2026
 ---
 
@@ -21,6 +23,20 @@ Kunming Tea Factory began in 1938 as the Fuxing Tea Factory and was named the Ku
 ## Ripe pu'er at Kunming {#ripe-pu-er}
 
 Yunnan's wet piled tea was learned in Guangdong, by the usual account in 1973. [cite:global-tea-hut-2017-11-p23] Kunming, Menghai and Xiaguan all sent people, among them Wu Qiying of Kunming and Zou Bingliang of Menghai. [cite:wikipedia-zh-kunming-factory-2026] Each factory then had to make the method work at home. Kunming became the first in Yunnan to produce and export ripe bricks. [cite:global-tea-hut-2017-11-p19]
+
+## The man they left off the list {#chen-peiren-story}
+
+People who drink a lot of ripe pu'er talk about two old tastes, Menghai's and Kunming's. Kunming's first tonne was made by a man who wasn't allowed to go and learn how.
+
+Chen Peiren grew up in his father's tea shop in Kunming. In the 1940s they noticed another shop selling a strange red tea that the city's Cantonese loved. It looked like tea that had been rained on. The Chens bought some, decided somebody had done it on purpose, and worked out how to make it themselves. But they had nobody to sell it to.
+
+In 1956 the shop was folded into the state factory. The father went to the warehouse and the son to the tasting room.
+
+In 1973 the province chose people to go to Guangdong and learn wet piling. The Kunming factory put Chen on its list. The company crossed him off, because his family had owned a shop and that made him a capitalist.
+
+So he asked the factory for a tonne of old, coarse leaf that had gone damp in storage, and he did what he had done as a young man. It worked, and the tea was sold to Hong Kong. The people who had made the trip came home and failed several times, until they changed the warm water for cold.
+
+The story of the list comes from a later Kunming factory where Chen was chief tea maker. A second account agrees that he went first, and that the group went to Guangdong because one man's tonne wasn't enough. [cite:sohu-chuncheng-factory-2024] [cite:sohu-kunming-ripe-tea-2025]
 
 ## Who was first, and why people argue {#who-first}
 
