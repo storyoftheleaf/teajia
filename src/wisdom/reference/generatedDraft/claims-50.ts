@@ -5,6 +5,97 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "meiryoku:plant",
+    "pageId": "meiryoku",
+    "sectionKey": "plant",
+    "label": "What growers see in it",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "meiryoku"
+    },
+    "terms": [
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yield, disease, cold",
+    "text": "Growers value Meiryoku for vigorous growth and a heavy yield, and for taking less harm from anthracnose, the fungus that troubles Yabukita. Its weak point is a particular kind of winter damage, the frost that splits the bark at the foot of the bush.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yield, disease, cold",
+        "text": "Growers value Meiryoku for vigorous growth and a heavy yield, and for taking less harm from anthracnose, the fungus that troubles Yabukita. Its weak point is a particular kind of winter damage, the frost that splits the bark at the foot of the bush.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yield, anthracnose and bark split frost agree in prefectural papers and cultivar pages",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "meitan-cuiya:definition",
+    "pageId": "meitan-cuiya",
+    "sectionKey": "definition",
+    "label": "Like a sunflower seed",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "meitan",
+        "guizhou",
+        "zunyi"
+      ],
+      "name_any": [
+        "meitan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "湄潭翠芽",
+        "pinyin": "méitán cuìyá",
+        "gloss": "Meitan Cuiya"
+      },
+      {
+        "original": "翠芽",
+        "pinyin": "cuì yá",
+        "gloss": "kingfisher green buds"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Each leaf is flat, smooth and full, the size and shape of a sunflower seed. It’s bright green. In hot water it smells of chestnuts and flowers. Cui ya means kingfisher green buds, and Meitan is a county in the north of Guizhou.\n\nIf it makes you think of Longjing, that’s no accident.",
+    "sourceIds": [
+      "paper-guizhou-teas-2019",
+      "sohu-meitan-chen-yingsong-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Each leaf is flat, smooth and full, the size and shape of a sunflower seed. It’s bright green. In hot water it smells of chestnuts and flowers. Cui ya means kingfisher green buds, and Meitan is a county in the north of Guizhou.\n\nIf it makes you think of Longjing, that’s no accident.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-F0AAAAE351C48093B11AFAC4",
+          "EVIDENCE-5ADDDD5CB896286885FF337F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "meitan-cuiya:university-story",
     "pageId": "meitan-cuiya",
     "sectionKey": "university-story",
@@ -858,99 +949,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "menghai-county:history",
-    "pageId": "menghai-county",
-    "sectionKey": "history",
-    "label": "Why the name is so well known",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 2,
-    "scope": "Menghai County",
-    "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
-    "sourceIds": [
-      "teadb-menghai-county"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Menghai County",
-        "text": "The establishment of Menghai Tea Factory and the post-1950 shift toward large-scale production made the county central to twentieth-century Pu’er. Regional leaf increasingly entered factory blends, connecting Menghai with many benchmark raw and ripe productions.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-FEBD2174326734F21F2CFF3B"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Menghai County",
-        "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-FEBD2174326734F21F2CFF3B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "menghai-county:mengsong-naka",
-    "pageId": "menghai-county",
-    "sectionKey": "mengsong-naka",
-    "label": "Mengsong and Naka",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
-      ],
-      "name_includes": [
-        "naka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "勐宋",
-        "pinyin": "Měngsòng",
-        "gloss": "Mengsong township"
-      },
-      {
-        "original": "那卡",
-        "pinyin": "Nàkǎ",
-        "gloss": "Naka village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Naka village in Mengsong, Menghai County",
-    "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
-    "sourceIds": [
-      "teadb-menghai-county"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Naka village in Mengsong, Menghai County",
-        "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the listing wording and requested that the verified place lead.",
-        "evidenceIds": [
-          "EVIDENCE-44D0521EB5689FC6FA0D2B95"
-        ]
       }
     ],
     "pageVisibility": "public"

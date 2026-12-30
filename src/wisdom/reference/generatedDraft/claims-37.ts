@@ -5,6 +5,191 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jingmai:pests-why",
+    "pageId": "jingmai",
+    "sectionKey": "pests-why",
+    "label": "Why spiders matter in a tea forest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小绿叶蝉",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "tea green leafhopper"
+      }
+    ],
+    "rev": 1,
+    "scope": "One interview study and one ecological comparison",
+    "text": "Growers at Jingmai leave spider webs alone on purpose, because the webs catch pests, and spiders are the animals seen most often on the old trees. A 2021 study shows why that can work. It compared tea grown for centuries among forest trees with tea planted as a single crop. The forest gardens had more kinds of plant eating insects, and more kinds of the hunters that eat them. The plantations had more insects altogether, because one pest, a small leafhopper, had multiplied there. Variety keeps any one creature from taking over. The published summary does not say which mountains were compared, so this explains the idea and does not measure Jingmai itself.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "meng-forest-tea-arthropods-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One interview study and one ecological comparison",
+        "text": "Growers at Jingmai leave spider webs alone on purpose, because the webs catch pests, and spiders are the animals seen most often on the old trees. A 2021 study shows why that can work. It compared tea grown for centuries among forest trees with tea planted as a single crop. The forest gardens had more kinds of plant eating insects, and more kinds of the hunters that eat them. The plantations had more insects altogether, because one pest, a small leafhopper, had multiplied there. Variety keeps any one creature from taking over. The published summary does not say which mountains were compared, so this explains the idea and does not measure Jingmai itself.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study and abstract opened; the comparison is not claimed for Jingmai",
+        "evidenceIds": [
+          "EVIDENCE-82554CD0C553C43DC8CD5BA5",
+          "EVIDENCE-47F98C370470FA928ED0E3A6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:story",
+    "pageId": "jingmai",
+    "sectionKey": "story",
+    "label": "The inheritance",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗族",
+        "pinyin": "bùlǎng zú",
+        "gloss": "Bulang people"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.\n\nAt Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.\n\nAt Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-91DEAC326DD33B2DFC9FDE94",
+          "EVIDENCE-A22CE43AB4C049CE1810735D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:villages",
+    "pageId": "jingmai",
+    "sectionKey": "villages",
+    "label": "Blang villages and Dai villages",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芒景",
+        "pinyin": "Mángjǐng",
+        "gloss": "Mangjing village"
+      },
+      {
+        "original": "布朗族",
+        "pinyin": "Bùlǎngzú",
+        "gloss": "Blang people"
+      },
+      {
+        "original": "傣族",
+        "pinyin": "Dǎizú",
+        "gloss": "Dai people"
+      }
+    ],
+    "rev": 1,
+    "scope": "Communities and how they protect the forest",
+    "text": "Five of the listed old villages are Blang, also written Bulang, and four are Dai. The Dai live mainly around Jingmai and the Blang around Mangjing. Their forebears are said to have found wild tea when they reached the mountain, built their villages inside the forest and planted tea around them under the trees. Buddhist belief and village rules still shape how people treat the forest, its animals and its plants.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "zhwiki-jingmai-landscape-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Communities and how they protect the forest",
+        "text": "Five of the listed old villages are Blang, also written Bulang, and four are Dai. The Dai live mainly around Jingmai and the Blang around Mangjing. Their forebears are said to have found wild tea when they reached the mountain, built their villages inside the forest and planted tea around them under the trees. Buddhist belief and village rules still shape how people treat the forest, its animals and its plants.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Counts checked in the entry; beliefs checked in the study",
+        "evidenceIds": [
+          "EVIDENCE-575D07B01F0CE4E99D907186",
+          "EVIDENCE-AB88DFF204C23735568EECFC",
+          "EVIDENCE-10CE3FBDF4B487D864CE319C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:where",
+    "pageId": "jingmai",
+    "sectionKey": "where",
+    "label": "Where Jingmai is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "景迈山",
+        "pinyin": "jǐngmài shān",
+        "gloss": "Jingmai Mountain"
+      },
+      {
+        "original": "芒景",
+        "pinyin": "mángjǐng",
+        "gloss": "Mangjing, the neighbouring village"
+      }
+    ],
+    "rev": 1,
+    "scope": "jingmai",
+    "text": "Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu’er City, Yunnan. Its old tea forests and villages were listed together as a UNESCO World Heritage cultural landscape in 2023. The listing names five tea forests, nine villages and three protective forests, around the villages of Jingmai and Mangjing. Places give the height of the tea as about 1,000 to 1,600 metres.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "jingmai",
+        "text": "Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu’er City, Yunnan. Its old tea forests and villages were listed together as a UNESCO World Heritage cultural landscape in 2023. The listing names five tea forests, nine villages and three protective forests, around the villages of Jingmai and Mangjing. Places give the height of the tea as about 1,000 to 1,600 metres.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jingshan-tea:definition",
     "pageId": "jingshan-tea",
     "sectionKey": "definition",
@@ -753,187 +938,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-625906A4FE1E6FB638F65957",
           "EVIDENCE-F27E242C161462AE3AF22B4C",
           "EVIDENCE-66AF31F99A215A0BBD1EDF51"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinuo-mountain:where-it-is",
-    "pageId": "jinuo-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Youle, now Jinuo",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "基诺山",
-        "pinyin": "Jīnuò shān",
-        "gloss": "Jinuo Mountain"
-      },
-      {
-        "original": "攸乐山",
-        "pinyin": "Yōulè shān",
-        "gloss": "Youle Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The mountain and its two names",
-    "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The mountain and its two names",
-        "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four opened articles agree on place and names",
-        "evidenceIds": [
-          "EVIDENCE-401B5D3E58159FD025637BEB",
-          "EVIDENCE-396B2E836B74DF69CB27EF84",
-          "EVIDENCE-4F3320A8A8DD3F188B9CC9A7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:guapian-ground",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "guapian-ground",
-    "label": "Core ground of Guapian",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六安瓜片",
-        "pinyin": "Lu'an Guapian",
-        "gloss": "Lu'an melon seed slices"
-      }
-    ],
-    "rev": 1,
-    "scope": "Place of Jinzhai in Guapian production.",
-    "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
-    "sourceIds": [
-      "guapian-germplasm-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Place of Jinzhai in Guapian production.",
-        "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; the three areas are named in it",
-        "evidenceIds": [
-          "EVIDENCE-033575E16C44B371CCCE2E03",
-          "EVIDENCE-0C4C7493E66F54771B288604"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:local-bushes-why",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "local-bushes-why",
-    "label": "Why the local bushes matter",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
-    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
-    "sourceIds": [
-      "guapian-germplasm-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
-        "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; count corrected, 15 of the 217 plants are from Yunnan",
-        "evidenceIds": [
-          "EVIDENCE-BA35EF702D21599780B2AB7E",
-          "EVIDENCE-0847AF00654521AD50854E60",
-          "EVIDENCE-66F6B30D66BDA03793AFDFC1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:where-it-is",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "where-it-is",
-    "label": "The Dabie mountains corner of Anhui",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大别山",
-        "pinyin": "Dabie Shan",
-        "gloss": "the Dabie mountains"
-      },
-      {
-        "original": "天堂寨",
-        "pinyin": "Tiantangzhai",
-        "gloss": "the main peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "Position and terrain.",
-    "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
-    "sourceIds": [
-      "wiki-jinzhai-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Position and terrain.",
-        "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Position, peak and reservoir read in the county article",
-        "evidenceIds": [
-          "EVIDENCE-D8738DC6867D7BEA56404CBC",
-          "EVIDENCE-76C600757B2678BA4593635D",
-          "EVIDENCE-5D45DDC7B64BE99E7C4C1600"
         ]
       }
     ],

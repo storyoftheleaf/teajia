@@ -5,6 +5,99 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "menghai-county:history",
+    "pageId": "menghai-county",
+    "sectionKey": "history",
+    "label": "Why the name is so well known",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "The establishment of Menghai Tea Factory and the post-1950 shift toward large-scale production made the county central to twentieth-century Pu’er. Regional leaf increasingly entered factory blends, connecting Menghai with many benchmark raw and ripe productions.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-FEBD2174326734F21F2CFF3B"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-FEBD2174326734F21F2CFF3B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:mengsong-naka",
+    "pageId": "menghai-county",
+    "sectionKey": "mengsong-naka",
+    "label": "Mengsong and Naka",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ],
+      "name_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐宋",
+        "pinyin": "Měngsòng",
+        "gloss": "Mengsong township"
+      },
+      {
+        "original": "那卡",
+        "pinyin": "Nàkǎ",
+        "gloss": "Naka village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Naka village in Mengsong, Menghai County",
+    "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Naka village in Mengsong, Menghai County",
+        "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the listing wording and requested that the verified place lead.",
+        "evidenceIds": [
+          "EVIDENCE-44D0521EB5689FC6FA0D2B95"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "menghai-county:old-gardens",
     "pageId": "menghai-county",
     "sectionKey": "old-gardens",
@@ -878,71 +971,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; blistered blade line removed as uncited.",
         "evidenceIds": [
           "EVIDENCE-8CD0C4E3808D56790E6B165F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengku-da-ye-zhong:relatives",
-    "pageId": "mengku-da-ye-zhong",
-    "sectionKey": "relatives",
-    "label": "Names around it",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mengku-da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sister populations, village names and wild trees.",
-    "text": "Fengqing and Menghai large leaf are sister populations with their own national listings, from other parts of Yunnan. Within Mengku, a name such as Bingdao is a village and its gardens, not a second variety. Daxue Mountain above Mengku has wild tea trees, which are a different matter from the planted Mengku population. Mengku large leaf names the plant, so it does not say where the leaf grew.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sister populations, village names and wild trees.",
-        "text": "Fengqing and Menghai large leaf are sister populations with their own national listings, from other parts of Yunnan. Within Mengku, a name such as Bingdao is a village and its gardens, not a second variety. Daxue Mountain above Mengku has wild tea trees, which are a different matter from the planted Mengku population. Mengku large leaf names the plant, so it does not say where the leaf grew.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agrees with the Chinese entries and live Bingdao and Da Xue Shan pages.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengku-da-ye-zhong:spread-why",
-    "pageId": "mengku-da-ye-zhong",
-    "sectionKey": "spread-why",
-    "label": "A trail in the genome",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mengku-da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Population genomics of Lincang tea.",
-    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from Lincang. The Lincang tea sorted into three genetic groups, and most places showed heavy mixing between them. Two counties stood out: Shuangjiang, home of Mengku, and Zhenkang were almost unmixed. The authors also conclude that Mengku tea reached Linxiang, Gengma and Cangyuan by plantings that spread out from Shuangjiang. That fits the old story of seed going out from Mengku, though a genome cannot name the person who carried it.",
-    "sourceIds": [
-      "lincang-resequencing-frontiers-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Population genomics of Lincang tea.",
-        "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from Lincang. The Lincang tea sorted into three genetic groups, and most places showed heavy mixing between them. Two counties stood out: Shuangjiang, home of Mengku, and Zhenkang were almost unmixed. The authors also conclude that Mengku tea reached Linxiang, Gengma and Cangyuan by plantings that spread out from Shuangjiang. That fits the old story of seed going out from Mengku, though a genome cannot name the person who carried it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected the sample count; spread from Shuangjiang confirmed in the discussion.",
-        "evidenceIds": [
-          "EVIDENCE-FEDCD8A2FEC118CD0D3BFAD1",
-          "EVIDENCE-FD5C58E53C0975AAA5E53D01"
         ]
       }
     ],

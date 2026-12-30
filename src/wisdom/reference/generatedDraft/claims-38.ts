@@ -5,6 +5,187 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jinuo-mountain:where-it-is",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Youle, now Jinuo",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "基诺山",
+        "pinyin": "Jīnuò shān",
+        "gloss": "Jinuo Mountain"
+      },
+      {
+        "original": "攸乐山",
+        "pinyin": "Yōulè shān",
+        "gloss": "Youle Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mountain and its two names",
+    "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The mountain and its two names",
+        "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four opened articles agree on place and names",
+        "evidenceIds": [
+          "EVIDENCE-401B5D3E58159FD025637BEB",
+          "EVIDENCE-396B2E836B74DF69CB27EF84",
+          "EVIDENCE-4F3320A8A8DD3F188B9CC9A7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:guapian-ground",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "guapian-ground",
+    "label": "Core ground of Guapian",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六安瓜片",
+        "pinyin": "Lu'an Guapian",
+        "gloss": "Lu'an melon seed slices"
+      }
+    ],
+    "rev": 1,
+    "scope": "Place of Jinzhai in Guapian production.",
+    "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
+    "sourceIds": [
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Place of Jinzhai in Guapian production.",
+        "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; the three areas are named in it",
+        "evidenceIds": [
+          "EVIDENCE-033575E16C44B371CCCE2E03",
+          "EVIDENCE-0C4C7493E66F54771B288604"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:local-bushes-why",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "local-bushes-why",
+    "label": "Why the local bushes matter",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
+    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
+    "sourceIds": [
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
+        "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; count corrected, 15 of the 217 plants are from Yunnan",
+        "evidenceIds": [
+          "EVIDENCE-BA35EF702D21599780B2AB7E",
+          "EVIDENCE-0847AF00654521AD50854E60",
+          "EVIDENCE-66F6B30D66BDA03793AFDFC1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:where-it-is",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "where-it-is",
+    "label": "The Dabie mountains corner of Anhui",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大别山",
+        "pinyin": "Dabie Shan",
+        "gloss": "the Dabie mountains"
+      },
+      {
+        "original": "天堂寨",
+        "pinyin": "Tiantangzhai",
+        "gloss": "the main peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position and terrain.",
+    "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
+    "sourceIds": [
+      "wiki-jinzhai-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Position and terrain.",
+        "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Position, peak and reservoir read in the county article",
+        "evidenceIds": [
+          "EVIDENCE-D8738DC6867D7BEA56404CBC",
+          "EVIDENCE-76C600757B2678BA4593635D",
+          "EVIDENCE-5D45DDC7B64BE99E7C4C1600"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jiu-qu-hong-mei:chest-story",
     "pageId": "jiu-qu-hong-mei",
     "sectionKey": "chest-story",
@@ -783,176 +964,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-6AA17F998F212F8BC6889162",
           "EVIDENCE-3103E46DF544A6C98C6F6773",
           "EVIDENCE-CE097FBDA5886CCE0C8F1D27"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kaihua-longding:definition",
-    "pageId": "kaihua-longding",
-    "sectionKey": "definition",
-    "label": "A forest in a glass",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "kaihua",
-        "quzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "longding",
-        "kaihua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "開化龍頂",
-        "pinyin": "kāihuà lóngdǐng",
-        "gloss": "Kaihua Longding"
-      },
-      {
-        "original": "杯中森林",
-        "pinyin": "bēi zhōng sēnlín",
-        "gloss": "a forest in a cup"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The leaves are straight and tight with silver down on them. In a glass they open, stand on end and hang there in the water, and people call it a forest in a cup. Dry leaf, cup and wet leaf are all green. The taste is fresh and sweet.\n\nLongding means dragon’s top. It’s named for Dalong, the big dragon mountain in Kaihua, in the west of Zhejiang where the Qiantang river begins.",
-    "sourceIds": [
-      "paper-longding-2024",
-      "sohu-longding-craft-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The leaves are straight and tight with silver down on them. In a glass they open, stand on end and hang there in the water, and people call it a forest in a cup. Dry leaf, cup and wet leaf are all green. The taste is fresh and sweet.\n\nLongding means dragon’s top. It’s named for Dalong, the big dragon mountain in Kaihua, in the west of Zhejiang where the Qiantang river begins.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-A8B654E985CF1070A12BCF4D",
-          "EVIDENCE-6C99C5F102AF35B24C1535BB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kaihua-longding:general-story",
-    "pageId": "kaihua-longding",
-    "sectionKey": "general-story",
-    "label": "Tea from a camp on the mountain",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "kaihua",
-        "quzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "longding",
-        "kaihua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "劉伯溫",
-        "pinyin": "liú bówēn",
-        "gloss": "Liu Bowen"
-      },
-      {
-        "original": "明處士茶園",
-        "pinyin": "míng chǔshì cháyuán",
-        "gloss": "the tea garden of a Ming gentleman who never took office"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1362, the story goes, Zhu Yuanzhang was still fighting for the throne. His adviser Liu Bowen took part of the army over the mountains into Kaihua, in the west of Zhejiang, and made camp on Dalong. The men were worn out. The old farmers up there gave them tea of their own. Liu Bowen sent some on to Zhu Yuanzhang as a present.\n\nHe became the first Ming emperor, and they say that he never forgot it.\n\nThat’s a legend. But the county’s own books do say that in 1631 it sent the court four jin of bud tea, about two kilos. And in a tea garden in the county a stone tablet came out of the ground with a dragon carved on it and five characters: the tea garden of a Ming gentleman who never took office. Nobody knows who it was.\n\nThe county went on sending tea every year until the last emperor was gone.",
-    "sourceIds": [
-      "paper-longding-2024",
-      "sohu-longding-craft-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In 1362, the story goes, Zhu Yuanzhang was still fighting for the throne. His adviser Liu Bowen took part of the army over the mountains into Kaihua, in the west of Zhejiang, and made camp on Dalong. The men were worn out. The old farmers up there gave them tea of their own. Liu Bowen sent some on to Zhu Yuanzhang as a present.\n\nHe became the first Ming emperor, and they say that he never forgot it.\n\nThat’s a legend. But the county’s own books do say that in 1631 it sent the court four jin of bud tea, about two kilos. And in a tea garden in the county a stone tablet came out of the ground with a dragon carved on it and five characters: the tea garden of a Ming gentleman who never took office. Nobody knows who it was.\n\nThe county went on sending tea every year until the last emperor was gone.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-B92FEABB89D7CE520E614439",
-          "EVIDENCE-D0CDD1C447D0C56798216DDB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kamairicha:definition",
-    "pageId": "kamairicha",
-    "sectionKey": "definition",
-    "label": "Japanese green tea from a hot pan",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan",
-        "kagoshima prefecture"
-      ],
-      "name_any": [
-        "kamairi",
-        "kamairicha",
-        "ureshino",
-        "pan fired",
-        "pan-fired"
-      ]
-    },
-    "terms": [
-      {
-        "original": "釜炒り茶",
-        "pinyin": "kamairicha",
-        "gloss": "tea fired in a pan"
-      },
-      {
-        "original": "玉緑茶",
-        "pinyin": "tamaryokucha",
-        "gloss": "curled green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Nearly all Japanese green tea is steamed. This one is tossed in a hot iron pan, the way it’s done in China. It’s milder than most Japanese green tea, and the leaves curl up instead of lying straight like needles.\n\nIt’s made in Kyushu, the big island in the south, in places like Ureshino and Takachiho. Chinese settlers planted tea at Ureshino about five hundred years ago, and the pan came some time after them. If you see the name tamaryokucha or guricha, that means the curled leaf. It can be fired in a pan or steamed.",
-    "sourceIds": [
-      "sina-japanese-tea-places",
-      "wikipedia-tamaryokucha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Nearly all Japanese green tea is steamed. This one is tossed in a hot iron pan, the way it’s done in China. It’s milder than most Japanese green tea, and the leaves curl up instead of lying straight like needles.\n\nIt’s made in Kyushu, the big island in the south, in places like Ureshino and Takachiho. Chinese settlers planted tea at Ureshino about five hundred years ago, and the pan came some time after them. If you see the name tamaryokucha or guricha, that means the curled leaf. It can be fired in a pan or steamed.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-5FA58B3E8591BBBED922FE17",
-          "EVIDENCE-08459A58F58A4875D2A8DE89"
         ]
       }
     ],

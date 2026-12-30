@@ -3,6 +3,56 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jinggu:soil-mark",
+    "pageId": "jinggu",
+    "sectionKey": "soil-mark",
+    "label": "A mark in the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "leaf sampled from Jinggu gardens",
+    "text": "Where leaf grew can leave traces that a laboratory reads. A 2024 study compared pu'er leaf from Jinggu, Ning'er and Bangdong. The Jinggu leaf carried more iron, strontium and terbium, and more of the heavier form of nitrogen, than leaf from the other two. That is chemistry for tracing origin, and it says nothing about taste.",
+    "sourceIds": [
+      "puerh-origin-isotopes-foods-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinggu:where-it-is",
+    "pageId": "jinggu",
+    "sectionKey": "where-it-is",
+    "label": "Where Jinggu is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "景谷",
+        "pinyin": "Jinggu",
+        "gloss": "the county"
+      }
+    ],
+    "rev": 1,
+    "scope": "county location",
+    "text": "Jinggu is a county of Pu'er City in southern Yunnan. It lies in the basin of the Weiyuan River, which feeds the Lancang, the upper Mekong, and it takes in the south western end of the Wuliang range. The tea counties of Lincang are across the Lancang to the west. The county is large, more than 7,500 square kilometres, so a village or a mountain inside it says much more than Jinggu alone.",
+    "sourceIds": [
+      "wikipedia-zh-jinggu-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jinggu:yang-ta-white",
     "pageId": "jinggu",
     "sectionKey": "yang-ta-white",
@@ -911,28 +961,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Place of Jinzhai in Guapian production.",
     "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
-    "sourceIds": [
-      "guapian-germplasm-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:local-bushes-why",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "local-bushes-why",
-    "label": "Why the local bushes matter",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
-    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
     "sourceIds": [
       "guapian-germplasm-2025"
     ],

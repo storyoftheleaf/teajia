@@ -5,6 +5,116 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "magnolia-scented:zhulan-lost-story",
+    "pageId": "magnolia-scented",
+    "sectionKey": "zhulan-lost-story",
+    "label": "The year the pearl orchids didn’t come",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "magnolia-scented"
+    },
+    "terms": [
+      {
+        "original": "范煙橋",
+        "pinyin": "fàn yānqiáo",
+        "gloss": "Fan Yanqiao"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the autumn of 1947 a Suzhou writer, Fan Yanqiao, went to see the growers. There were some four thousand families of them within a few miles of the hill, and most of the flowers went to the tea shops: jasmine, bitter orange blossom and zhulan.\n\nZhulan was the hard one. An old bush doesn’t flower well, so you needed new ones, and those came from Fujian. In the last few years so little had been getting through that they had almost stopped coming.\n\nSo the growers tried bai lan. It had only ever been something for women to wear. It worked, and it took zhulan’s place.",
+    "sourceIds": [
+      "paper-shen-jialu-flowers-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the autumn of 1947 a Suzhou writer, Fan Yanqiao, went to see the growers. There were some four thousand families of them within a few miles of the hill, and most of the flowers went to the tea shops: jasmine, bitter orange blossom and zhulan.\n\nZhulan was the hard one. An old bush doesn’t flower well, so you needed new ones, and those came from Fujian. In the last few years so little had been getting through that they had almost stopped coming.\n\nSo the growers tried bai lan. It had only ever been something for women to wear. It worked, and it took zhulan’s place.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-C9BB762DF0A08BFECD1B01A4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mahei-gushu-red:tea-name",
+    "pageId": "mahei-gushu-red",
+    "sectionKey": "tea-name",
+    "label": "Reading the tea’s name",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "mahei-gushu-red"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The recorded name and its meaning. It supplies no tree measurement.",
+    "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
+    "sourceIds": [
+      "teajia-mahei-red"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The recorded name and its meaning. It supplies no tree measurement.",
+        "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
+        "approvedAt": "2026-11-23",
+        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
+        "evidenceIds": [
+          "EVIDENCE-D2D75741CFD44DE469A12F65"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mahei:leaf",
+    "pageId": "mahei",
+    "sectionKey": "leaf",
+    "label": "Yiwu at its clearest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mahei"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Mahei leaf is broad, thick and dark green, and it dries to tight, black, glossy strips. The village stands inside the forest, with old tea trees among the other trees. One Chinese guide holds it up as the clearest example of Yiwu in the cup: a lifted scent and a soft liquor.",
+    "sourceIds": [
+      "sohu-yiwu-villages-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "Mahei leaf is broad, thick and dark green, and it dries to tight, black, glossy strips. The village stands inside the forest, with old tea trees among the other trees. One Chinese guide holds it up as the clearest example of Yiwu in the cup: a lifted scent and a soft liquor.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-2033B00AE6D879BFFA25E760"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mahei:story",
     "pageId": "mahei",
     "sectionKey": "story",
@@ -850,127 +960,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-C77AA8B57766EB5C95C77E4F",
           "EVIDENCE-EAD4D3DD9223C7B9CF56D800"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:down-why",
-    "pageId": "mao-jian",
-    "sectionKey": "down-why",
-    "label": "What the down holds",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the chemistry of tea trichomes, measured in white and black tea",
-    "text": "The pale hairs on a young shoot are called trichomes, and they are not just more leaf. A 2024 study separated the hairs from white tea and compared the two. The hairs carried about 16 times less caffeine than the stripped leaf, and many times less of the two main galloyl catechins, which taste bitter and grip the mouth. All three fell below the level a tongue picks up. The hairs did carry fruit and flower aromas, several at about one and a half to two times the level in the leaf. In black tea, another 2024 study judged that the hairs add little to the smell, though they brighten the liquor. So down is first a sign of young picking, and what it gives the cup depends on how the tea was made.",
-    "sourceIds": [
-      "trichome-black-2024",
-      "trichome-white-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the chemistry of tea trichomes, measured in white and black tea",
-        "text": "The pale hairs on a young shoot are called trichomes, and they are not just more leaf. A 2024 study separated the hairs from white tea and compared the two. The hairs carried about 16 times less caffeine than the stripped leaf, and many times less of the two main galloyl catechins, which taste bitter and grip the mouth. All three fell below the level a tongue picks up. The hairs did carry fruit and flower aromas, several at about one and a half to two times the level in the leaf. In black tea, another 2024 study judged that the hairs add little to the smell, though they brighten the liquor. So down is first a sign of young picking, and what it gives the cup depends on how the tea was made.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-FF57571E8F1DB26008DBEC4B",
-          "EVIDENCE-C781E3F7A6AB37A128163565"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:greens",
-    "pageId": "mao-jian",
-    "sectionKey": "greens",
-    "label": "Xinyang, Duyun and others",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [
-      {
-        "original": "信阳毛尖",
-        "pinyin": "Xinyang mao jian",
-        "gloss": "Xinyang downy tips"
-      },
-      {
-        "original": "都匀毛尖",
-        "pinyin": "Duyun mao jian",
-        "gloss": "Duyun downy tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "named teas that carry Mao Jian",
-    "text": "Xinyang Maojian, from southern Henan, is made into thin, straight, smooth strips showing white down, with a smell of cooked chestnut. Duyun Maojian comes from Guizhou, grown on Yunwu Mountain where Duyun meets Guiding County, and it is curled where Xinyang is straight. Huangshan and Qintang have their own green mao jian, while Beigang and Luyuan use the words for yellow teas.",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "wikipedia-zh-maojian",
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "named teas that carry Mao Jian",
-        "text": "Xinyang Maojian, from southern Henan, is made into thin, straight, smooth strips showing white down, with a smell of cooked chestnut. Duyun Maojian comes from Guizhou, grown on Yunwu Mountain where Duyun meets Guiding County, and it is curled where Xinyang is straight. Huangshan and Qintang have their own green mao jian, while Beigang and Luyuan use the words for yellow teas.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-46E5ED67137C07207DC94649",
-          "EVIDENCE-27689FCB6F23CABFAFD395C7",
-          "EVIDENCE-9E48EB358FC9833EB15BCAC8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:picking",
-    "pageId": "mao-jian",
-    "sectionKey": "picking",
-    "label": "What actually gets picked",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "picking standards of Xinyang and Duyun Maojian",
-    "text": "The word does not fix a picking standard. For Xinyang the special grade is one bud with one leaf just opening, grade one is a bud with two young leaves, and lower grades take two or three. For Duyun the top grade is single unopened buds, the next two are a bud with one leaf, and the last two are a bud with two leaves. The same two words can therefore cover quite different leaf.",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "picking standards of Xinyang and Duyun Maojian",
-        "text": "The word does not fix a picking standard. For Xinyang the special grade is one bud with one leaf just opening, grade one is a bud with two young leaves, and lower grades take two or three. For Duyun the top grade is single unopened buds, the next two are a bud with one leaf, and the last two are a bud with two leaves. The same two words can therefore cover quite different leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-B215D81B3BDACA1B7E2C52B3",
-          "EVIDENCE-689F63D15F11E2FAE355758F"
         ]
       }
     ],

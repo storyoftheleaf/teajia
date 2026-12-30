@@ -3,6 +3,32 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "kunming-tea-factory:piling-why",
+    "pageId": "kunming-tea-factory",
+    "sectionKey": "piling-why",
+    "label": "Why copying Guangzhou was not enough",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "kunming"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "climate and method",
+    "text": "A ripe pile is a living fermentation. Water wakes the microbes, their work makes heat, and the maker has to manage both. Guangzhou is low, warm and humid, while Kunming sits on a high plateau in cooler, drier air, so a pile there loses warmth and water faster. The Yunnan factories had learned the technique, but they had to adjust it to their own temperature and moisture by experiment. The Chinese encyclopedia describes Xiaguan working out a first stage of ripening and Kunming finishing the method with added moisture and warmth. The lesson was shared, and the working recipe had to be found again in each place.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p23",
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "kunming-tea-factory:reading-the-name",
     "pageId": "kunming-tea-factory",
     "sectionKey": "reading-the-name",
@@ -912,37 +938,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "paper-tongmu-park-2019"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lapsang:making",
-    "pageId": "lapsang",
-    "sectionKey": "making",
-    "label": "How Lapsang is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "过红锅",
-        "pinyin": "guò hóngguō",
-        "gloss": "through the hot pan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "The leaf is withered, rolled and left to oxidise in covered baskets or cloth bags for some hours, until it turns reddish-brown to copper. It then goes into a hot pan, guo hong guo, which stops the oxidation fast, lifts the aroma and gives a sweeter, rounder cup, and is rolled again while hot, which shapes the strip and helps it take up smoke. In the traditional way the leaf is withered with pine heat in the qinglou and dried over the pine fire for most of a day.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

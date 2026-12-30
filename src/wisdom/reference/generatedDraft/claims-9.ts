@@ -5,6 +5,122 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "beigang-maojian:king-story",
+    "pageId": "beigang-maojian",
+    "sectionKey": "king-story",
+    "label": "The king’s tea shelf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "yueyang",
+        "beigang",
+        "hunan"
+      ],
+      "name_any": [
+        "beigang",
+        "bei gang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "贊普",
+        "pinyin": "zànpǔ",
+        "gloss": "tsenpo, the king of Tibet"
+      },
+      {
+        "original": "常魯公",
+        "pinyin": "cháng lǔ gōng",
+        "gloss": "Lord Chang Lu"
+      },
+      {
+        "original": "灉湖含膏",
+        "pinyin": "yōnghú hán gāo",
+        "gloss": "the tea of Yonghu lake"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 700s Chang Lu went to Tibet as an envoy of the Tang court. One day he was boiling tea in his tent.\n\nWhat’s that? asked the king of Tibet.\n\nIt washes away your troubles and cures your thirst, said Chang Lu. It is called tea.\n\nI have some of that, said the king.\n\nHe sent for it, and pointed at them one by one. This one is from Shouzhou. This is from Shuzhou. This is from Guzhu, this from Qizhou, this from Changming. And this one is from Yonghu.\n\nYonghu is the lake at Yueyang, and Beigang is on its shore. Its tea was one of the best known in the country then, and the same book that tells this story lists it.\n\nIt isn’t the same tea. In the Tang they steamed the leaf and pressed it into cakes. But it came from the shore of the same lake, and the king had some before the man from China showed him what tea was.",
+    "sourceIds": [
+      "rmzxw-yonghu-2018",
+      "tang-guoshi-bu"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the 700s Chang Lu went to Tibet as an envoy of the Tang court. One day he was boiling tea in his tent.\n\nWhat’s that? asked the king of Tibet.\n\nIt washes away your troubles and cures your thirst, said Chang Lu. It is called tea.\n\nI have some of that, said the king.\n\nHe sent for it, and pointed at them one by one. This one is from Shouzhou. This is from Shuzhou. This is from Guzhu, this from Qizhou, this from Changming. And this one is from Yonghu.\n\nYonghu is the lake at Yueyang, and Beigang is on its shore. Its tea was one of the best known in the country then, and the same book that tells this story lists it.\n\nIt isn’t the same tea. In the Tang they steamed the leaf and pressed it into cakes. But it came from the shore of the same lake, and the king had some before the man from China showed him what tea was.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-176833038716EE16542C7976",
+          "EVIDENCE-4DD3D77D39992D22C7204990",
+          "EVIDENCE-DE870F335888AE5A02864B0C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "beigang-maojian:monks-story",
+    "pageId": "beigang-maojian",
+    "sectionKey": "monks-story",
+    "label": "What the monks sold as leftovers",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "yueyang",
+        "beigang",
+        "hunan"
+      ],
+      "name_any": [
+        "beigang",
+        "bei gang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "貢餘茶",
+        "pinyin": "gòng yú chá",
+        "gloss": "tea left over from the tribute"
+      },
+      {
+        "original": "君山",
+        "pinyin": "jūnshān",
+        "gloss": "Junshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Across the water from Beigang is Junshan, the island whose tea went to the emperor. It’s a very small island. Once the emperor’s share was packed, the monks sold what was left over.\n\nA county gazetteer from the 1870s says how they managed. Now and then, they mixed in some Beigang.",
+    "sourceIds": [
+      "rmzxw-yonghu-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Across the water from Beigang is Junshan, the island whose tea went to the emperor. It’s a very small island. Once the emperor’s share was packed, the monks sold what was left over.\n\nA county gazetteer from the 1870s says how they managed. Now and then, they mixed in some Beigang.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-C54B6D69DC6049EA845FE0EA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "beipu:in-hsinchu",
     "pageId": "beipu",
     "sectionKey": "in-hsinchu",
@@ -843,92 +959,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-6D9A0990607C443579454B6B",
           "EVIDENCE-A107D3D9F97257773F77D813"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:bushes-why",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "bushes-why",
-    "label": "The bushes are a crowd",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "群体小叶种",
-        "pinyin": "qunti xiaoye zhong",
-        "gloss": "mixed small leaf population"
-      }
-    ],
-    "rev": 1,
-    "scope": "Resequencing of 95 Dongting plants",
-    "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Resequencing of 95 Dongting plants",
-        "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; plant count, groups and gene exchange confirmed",
-        "evidenceIds": [
-          "EVIDENCE-51B160F8100583D99E2979D2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:common-impressions",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dongting style",
-    "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dongting style",
-        "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

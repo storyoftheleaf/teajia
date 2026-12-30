@@ -5,6 +5,48 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "nannuo-mountain:people",
+    "pageId": "nannuo-mountain",
+    "sectionKey": "people",
+    "label": "The Hani of Nannuo",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nannuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "僾尼",
+        "pinyin": "Aini",
+        "gloss": "a branch of the Hani people"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hani tea customs and recent change in Nannuo villages.",
+    "text": "Most of the tea here is tended by the Aini, a branch of the Hani, and the Bulang are said to have planted the first trees. For the Hani, tea belongs to the whole of life. It is offered in rituals and at funerals, it marks the first days of a new house, and at a wedding both families bring it. As pu'er prices rose after 2000, villas took the place of the older houses on Nannuo.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p13"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hani tea customs and recent change in Nannuo villages.",
+        "text": "Most of the tea here is tended by the Aini, a branch of the Hani, and the Bulang are said to have planted the first trees. For the Hani, tea belongs to the whole of life. It is offered in rituals and at funerals, it marks the first days of a new house, and at a wedding both families bring it. As pu'er prices rose after 2000, villas took the place of the older houses on Nannuo.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Customs and village change checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-7F196E63925C1B7BEB901C50"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "nannuo-mountain:where-it-is",
     "pageId": "nannuo-mountain",
     "sectionKey": "where-it-is",
@@ -882,60 +924,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-E892C82BD5A0FE93BA3274BB",
           "EVIDENCE-E2F5464FE093158D003FE666",
           "EVIDENCE-37C6B40187CA822847F34ED1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ninghong:chest-story",
-    "pageId": "ninghong",
-    "sectionKey": "chest-story",
-    "label": "Nobody opens a chest yet",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "jiangxi",
-        "xiushui"
-      ],
-      "name_any": [
-        "ninghong",
-        "ning hong",
-        "xiushui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宁红不到庄，茶叶不开箱",
-        "pinyin": "níng hóng bù dào zhuāng, cháyè bù kāi xiāng",
-        "gloss": "until the Ninghong is here, no chest is opened"
-      },
-      {
-        "original": "龙须茶",
-        "pinyin": "lóng xū chá",
-        "gloss": "dragon’s beard tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "There was a saying in the tea ports: until the Ninghong is here, no chest is opened.\n\nIt goes back to Mo Xuemin, one of four brothers in the trade. He was small and thin and walked with a limp, and he was a great talker. In the 1930s they made a tea called dragon’s beard, long strands of leaf tied into a little bundle with colored thread. They put five of them, or twenty four, on top of the tea in every chest, so it was the first thing a buyer saw.\n\nIn Hong Kong the teas of the other provinces would be there for days already. The buyers waited, and the chests stayed closed, until his came in.",
-    "sourceIds": [
-      "xunyang-evening-xiushui-2013"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "There was a saying in the tea ports: until the Ninghong is here, no chest is opened.\n\nIt goes back to Mo Xuemin, one of four brothers in the trade. He was small and thin and walked with a limp, and he was a great talker. In the 1930s they made a tea called dragon’s beard, long strands of leaf tied into a little bundle with colored thread. They put five of them, or twenty four, on top of the tea in every chest, so it was the first thing a buyer saw.\n\nIn Hong Kong the teas of the other provinces would be there for days already. The buyers waited, and the chests stayed closed, until his came in.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-C464ABD4AC2C946E12C1FF21"
         ]
       }
     ],

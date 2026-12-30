@@ -5,6 +5,216 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tongqinghao:antique-cakes",
+    "pageId": "tongqinghao",
+    "sectionKey": "antique-cakes",
+    "label": "Antique cakes and the price of the name",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "standing of antique cakes",
+    "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2018-06-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "standing of antique cakes",
+        "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles read in full",
+        "evidenceIds": [
+          "EVIDENCE-E97C739B4CB7C3FFF7015C93",
+          "EVIDENCE-7DA84AAEDDE353CD9D32A80F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:bridge-story",
+    "pageId": "tongqinghao",
+    "sectionKey": "bridge-story",
+    "label": "The bridge that kept washing away",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "永安桥",
+        "pinyin": "yǒng’ān qiáo",
+        "gloss": "the bridge of eternal peace"
+      },
+      {
+        "original": "承天桥",
+        "pinyin": "chéngtiān qiáo",
+        "gloss": "the bridge that holds up the sky"
+      }
+    ],
+    "rev": 1,
+    "scope": "The three bridges over the Mozhe river.",
+    "text": "Tongqinghao pressed its Yiwu leaf into loose round cakes, and they left by horse caravan. The road north crossed the Mozhe river. Every summer the river flooded.\n\nThe first stone bridge was begun in 1830 and took six years. They named it Yong'an, eternal peace. A few years later a flood took it. The second was finished in 1850 and lasted about fifty years. Then a flood took that one.\n\nIn 1917 Liu Kuiguang, who owned Tongqinghao, helped raise the money for a third. It cost about 19,000 silver coins and only about 14,000 came in, so his family paid the rest. They called it the bridge that holds up the sky. In 1920 he was given a tablet for doing what was right, and people who carry on the Tongqing name still print its words on their business cards.\n\nThat bridge stood for more than eighty years. In 2002 a flood took it.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The three bridges over the Mozhe river.",
+        "text": "Tongqinghao pressed its Yiwu leaf into loose round cakes, and they left by horse caravan. The road north crossed the Mozhe river. Every summer the river flooded.\n\nThe first stone bridge was begun in 1830 and took six years. They named it Yong'an, eternal peace. A few years later a flood took it. The second was finished in 1850 and lasted about fifty years. Then a flood took that one.\n\nIn 1917 Liu Kuiguang, who owned Tongqinghao, helped raise the money for a third. It cost about 19,000 silver coins and only about 14,000 came in, so his family paid the rest. They called it the bridge that holds up the sky. In 1920 he was given a tablet for doing what was right, and people who carry on the Tongqing name still print its words on their business cards.\n\nThat bridge stood for more than eighty years. In 2002 a flood took it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-9B754230E15C806C3D1308DE",
+          "EVIDENCE-5E540E45BADD46D8BF560D1A",
+          "EVIDENCE-5DA5EFA135E0007D277AFBE0",
+          "EVIDENCE-D9101D8094F0A23CD7D36045"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:cakes-history",
+    "pageId": "tongqinghao",
+    "sectionKey": "cakes-history",
+    "label": "Loose pressing, a white horse and two lions",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙马同庆",
+        "pinyin": "long ma tong qing",
+        "gloss": "dragon horse mark"
+      },
+      {
+        "original": "双狮旗图",
+        "pinyin": "shuang shi qi tu",
+        "gloss": "twin lions and flags mark"
+      },
+      {
+        "original": "刘葵光",
+        "pinyin": "Liu Kuiguang",
+        "gloss": "head of the house about 1920"
+      }
+    ],
+    "rev": 2,
+    "scope": "pressing, inner slips, bridge",
+    "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "pressing, inner slips, bridge",
+        "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+        "evidenceIds": [
+          "EVIDENCE-6E6142476C37D2CAA833C416",
+          "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
+          "EVIDENCE-DFF82C4158B828363596A8C1"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "pressing, inner slips, bridge",
+        "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips.",
+        "approvedAt": "2026-12-30",
+        "reason": "The story beside it now tells the line taken out.",
+        "evidenceIds": [
+          "EVIDENCE-6E6142476C37D2CAA833C416",
+          "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
+          "EVIDENCE-DFF82C4158B828363596A8C1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:old-and-new",
+    "pageId": "tongqinghao",
+    "sectionKey": "old-and-new",
+    "label": "The old house and the name today",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "end of private house, modern company",
+    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "end of private house, modern company",
+        "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+        "evidenceIds": [
+          "EVIDENCE-4A1DAF12162BF1AE07B59DD0",
+          "EVIDENCE-9CCD5A991250CF9E28BC177B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tongqinghao:who",
     "pageId": "tongqinghao",
     "sectionKey": "who",
@@ -742,241 +952,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-4A7375F068650AE3FE295C41",
           "EVIDENCE-C644AF97659F1547DA5FA4E2"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "uji:shade-and-sencha",
-    "pageId": "uji",
-    "sectionKey": "shade-and-sencha",
-    "label": "Shade and the rolled leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "覆下栽培",
-        "pinyin": "oishita saibai",
-        "gloss": "growing under a roof"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "jade dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Techniques originating in the Uji area",
-    "text": "Two ways of working that now mark Japanese tea began here. By the 15th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
-    "sourceIds": [
-      "wikipedia-en-uji-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Techniques originating in the Uji area",
-        "text": "Two ways of working that now mark Japanese tea began here. By the 15th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-27FE528137F24644587FF331",
-          "EVIDENCE-B6766F582883DB24A4529D4E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "uji:shade-why",
-    "pageId": "uji",
-    "sectionKey": "shade-why",
-    "label": "Why shade sweetens the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "テアニン",
-        "pinyin": "teanin",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shading chemistry in tea generally",
-    "text": "Theanine, the amino acid behind much of the brothy sweetness in tea, gathers in the young shoot. Under open sun it is quickly broken down into glutamic acid and ethylamine, and the carbon from the ethylamine goes largely into catechins, which taste bitter and astringent. A roof over the bush slows that turn: more theanine stays as theanine and fewer catechins are built. The leaf also makes more chlorophyll in the dim light, which is why shaded tea is such a deep green. In Uji this was learned by eye and tongue centuries before anyone could name the molecules.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Shading chemistry in tea generally",
-        "text": "Theanine, the amino acid behind much of the brothy sweetness in tea, gathers in the young shoot. Under open sun it is quickly broken down into glutamic acid and ethylamine, and the carbon from the ethylamine goes largely into catechins, which taste bitter and astringent. A roof over the bush slows that turn: more theanine stays as theanine and fewer catechins are built. The leaf also makes more chlorophyll in the dim light, which is why shaded tea is such a deep green. In Uji this was learned by eye and tongue centuries before anyone could name the molecules.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2026 Molecules review opened; mechanism matches its matcha section",
-        "evidenceIds": [
-          "EVIDENCE-41E18B9FA6B7BD131A7E792A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "uji:where-it-is",
-    "pageId": "uji",
-    "sectionKey": "where-it-is",
-    "label": "Where Uji is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宇治茶",
-        "pinyin": "Uji-cha",
-        "gloss": "Uji tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The city and the Uji tea name",
-    "text": "Uji is a city just south of Kyoto, and its name in tea reaches well past the city. The inland hills around it have colder winters and hotter summers than the coast, with dew and mist from the streams and from Lake Biwa. Uji tea today means more than town leaf: most of it is grown in Kyoto, Nara, Shiga or Mie and finished by makers in Kyoto Prefecture by methods that began in the Uji area.",
-    "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-zh-uji-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The city and the Uji tea name",
-        "text": "Uji is a city just south of Kyoto, and its name in tea reaches well past the city. The inland hills around it have colder winters and hotter summers than the coast, with dew and mist from the streams and from Lake Biwa. Uji tea today means more than town leaf: most of it is grown in Kyoto, Nara, Shiga or Mie and finished by makers in Kyoto Prefecture by methods that began in the Uji area.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-158C45BC489ACEAC131108C0",
-          "EVIDENCE-7C7B0EE3359A7A1340440559"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ujihikari:definition",
-    "pageId": "ujihikari",
-    "sectionKey": "definition",
-    "label": "What Ujihikari is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ujihikari"
-    },
-    "terms": [
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      },
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.\n\nThe name is light of Uji.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin, breeder, year, use",
-        "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace origin quoted; institute, 1954 list and present use in Kyoto Prefecture papers",
-        "evidenceIds": [
-          "EVIDENCE-DB1157711512F4CDD607829C"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.\n\nThe name is light of Uji.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-DB1157711512F4CDD607829C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ujihikari:plant",
-    "pageId": "ujihikari",
-    "sectionKey": "plant",
-    "label": "The leaf",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ujihikari"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf form, scent, hardiness",
-    "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf form, scent, hardiness",
-        "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kyoto institute and two specialist places agree",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

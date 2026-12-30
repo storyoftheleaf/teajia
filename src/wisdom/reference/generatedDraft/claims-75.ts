@@ -5,6 +5,242 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tangerine-peel:emperor-story",
+    "pageId": "tangerine-peel",
+    "sectionKey": "emperor-story",
+    "label": "Peel from the emperor’s day",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tangerine-peel"
+    },
+    "terms": [
+      {
+        "original": "陳李濟",
+        "pinyin": "chén lǐ jì",
+        "gloss": "Chen Li Ji, an old medicine firm in Guangzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A man who writes about the peel trade was sent a picture of some peel said to be from 1753, the time of the Qianlong emperor. The owner wanted to know if it was real. For a joke, he passed it on to somebody who was always asking him for old peel. Back came the answer: how much? I’ll pay well.\n\nLeft to itself, he says, a fruit skin doesn’t last a hundred years. And there can’t be much from the 1990s either, because for years after the trees died there was hardly any fruit. What was kept is in small lots in people’s houses.\n\nThe old medicine firm Chen Li Ji does have a peel said to be a hundred years old. That one was treated with honey and smoke. The story is that it was stored upstairs, over a room where pots of honey were kept boiling day and night. The steam came up through the slatted floor for years and years, and soaked in.",
+    "sourceIds": [
+      "netease-old-peel-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "A man who writes about the peel trade was sent a picture of some peel said to be from 1753, the time of the Qianlong emperor. The owner wanted to know if it was real. For a joke, he passed it on to somebody who was always asking him for old peel. Back came the answer: how much? I’ll pay well.\n\nLeft to itself, he says, a fruit skin doesn’t last a hundred years. And there can’t be much from the 1990s either, because for years after the trees died there was hardly any fruit. What was kept is in small lots in people’s houses.\n\nThe old medicine firm Chen Li Ji does have a peel said to be a hundred years old. That one was treated with honey and smoke. The story is that it was stored upstairs, over a room where pots of honey were kept boiling day and night. The steam came up through the slatted floor for years and years, and soaked in.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-46915FB0A93D407B773F4CBF",
+          "EVIDENCE-2680A7CB00FC6E55CA250F8E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tangerine-peel:house-story",
+    "pageId": "tangerine-peel",
+    "sectionKey": "house-story",
+    "label": "The house full of peel",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tangerine-peel"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Old Liu has grown mandarins near Xinhui for decades. When he couldn’t sell the peel he kept it. It piled up for ten years in a three-story house in town, about ten tons of it.\n\nIn 2021 everybody suddenly wanted peel. Liu sold what he had, and most of that year’s fruit as well. It was the first big money he had ever made. He and another grower put it into a new orchard, three times as big as the old one.\n\nIn 2024 the new trees bore, and it was a wonderful harvest. It was a wonderful harvest for everyone else too, and the price fell through the floor.\n\nWell, he said, if it doesn’t sell I’ll just keep it, like before.",
+    "sourceIds": [
+      "netease-peel-boom-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Old Liu has grown mandarins near Xinhui for decades. When he couldn’t sell the peel he kept it. It piled up for ten years in a three-story house in town, about ten tons of it.\n\nIn 2021 everybody suddenly wanted peel. Liu sold what he had, and most of that year’s fruit as well. It was the first big money he had ever made. He and another grower put it into a new orchard, three times as big as the old one.\n\nIn 2024 the new trees bore, and it was a wonderful harvest. It was a wonderful harvest for everyone else too, and the price fell through the floor.\n\nWell, he said, if it doesn’t sell I’ll just keep it, like before.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-10AE1A3BCB7ACB14965477C1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tanyang-gongfu:definition",
+    "pageId": "tanyang-gongfu",
+    "sectionKey": "definition",
+    "label": "What Tanyang Gongfu is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "fu-an",
+        "fuan"
+      ],
+      "name_any": [
+        "tanyang",
+        "tan yang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "坦洋工夫",
+        "pinyin": "tǎnyáng gōngfu",
+        "gloss": "Tanyang Gongfu"
+      },
+      {
+        "original": "桂圆",
+        "pinyin": "guìyuán",
+        "gloss": "dried longan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A thin, tight, black leaf with a little gold in it, from the village of Tanyang in Fu’an, in the north-east of Fujian. The cup is clear and bright red. People look for one smell in it above all, dried longan, a sweet, dark fruit a little like a raisin.\n\nIt is one of the three famous gongfu reds of Fujian. The others are Bailin and Zhenghe. Gongfu in the name means work. Most of it is in the sorting at the end.",
+    "sourceIds": [
+      "fujian-daily-tanyang-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "A thin, tight, black leaf with a little gold in it, from the village of Tanyang in Fu’an, in the north-east of Fujian. The cup is clear and bright red. People look for one smell in it above all, dried longan, a sweet, dark fruit a little like a raisin.\n\nIt is one of the three famous gongfu reds of Fujian. The others are Bailin and Zhenghe. Gongfu in the name means work. Most of it is in the sorting at the end.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-FF3BB12B9CE94AA9B8268BC8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tanyang-gongfu:inn-story",
+    "pageId": "tanyang-gongfu",
+    "sectionKey": "inn-story",
+    "label": "A sick man at an inn",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "fu-an",
+        "fuan"
+      ],
+      "name_any": [
+        "tanyang",
+        "tan yang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "胡福四",
+        "pinyin": "hú fúsì",
+        "gloss": "Hu Fusi, the merchant both stories are told about"
+      },
+      {
+        "original": "桂香茶",
+        "pinyin": "guìxiāng chá",
+        "gloss": "osmanthus scented tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Tanyang used to make green tea. The village has a hill of osmanthus trees, and when they flowered in autumn the whole place smelled of them, the tea too. It sold well. Then it stopped selling.\n\nThey say that in 1851 a tea merchant from the village, a man named Hu, stopped at an inn on the road and found another merchant there, badly ill with dysentery. What Hu had with him was tea. He made it hot, with ginger and brown sugar, and got it into him. The man lived.\n\nHe was from the north of Fujian and had a way of his own to make red tea. He made Hu his sworn brother and taught it to him. Hu went home and tried it on Tanyang leaf, and everyone who tasted it praised it.\n\nThere is another version, a hundred years older. In that one young Hu is on his way to Guangdong when his boat turns over in the wind. Another boat picks him up, with a mother and daughter on it. The father works for an English trading house. He likes the boy, and has a tip for someone from a tea village: the foreigners will pay a fortune for red tea. He tells him how it is made, and Hu goes home and tries.",
+    "sourceIds": [
+      "fujian-daily-tanyang-2023",
+      "netease-tanyang-legends-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Tanyang used to make green tea. The village has a hill of osmanthus trees, and when they flowered in autumn the whole place smelled of them, the tea too. It sold well. Then it stopped selling.\n\nThey say that in 1851 a tea merchant from the village, a man named Hu, stopped at an inn on the road and found another merchant there, badly ill with dysentery. What Hu had with him was tea. He made it hot, with ginger and brown sugar, and got it into him. The man lived.\n\nHe was from the north of Fujian and had a way of his own to make red tea. He made Hu his sworn brother and taught it to him. Hu went home and tried it on Tanyang leaf, and everyone who tasted it praised it.\n\nThere is another version, a hundred years older. In that one young Hu is on his way to Guangdong when his boat turns over in the wind. Another boat picks him up, with a mother and daughter on it. The father works for an English trading house. He likes the boy, and has a tip for someone from a tea village: the foreigners will pay a fortune for red tea. He tells him how it is made, and Hu goes home and tries.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-8B5108E5EDA74AF7DE543207",
+          "EVIDENCE-F6696E6288D346A63E0C0F8D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tanyang-gongfu:letter-story",
+    "pageId": "tanyang-gongfu",
+    "sectionKey": "letter-story",
+    "label": "Tanyang, China",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "fu-an",
+        "fuan"
+      ],
+      "name_any": [
+        "tanyang",
+        "tan yang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "中国坦洋",
+        "pinyin": "zhōngguó tǎnyáng",
+        "gloss": "Tanyang, China"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "At its height a letter from abroad needed no province and no county on it. Tanyang, China was enough, and it arrived. An old watchtower in the village has a giant envelope on its wall now, with a postmark, to remember it by.\n\nThe street was less than half a kilometre long and was packed with tea firms. An old song tells what it was like when the tea came in. People slept on tea sacks laid out on the road, the lamps burned all night, the opera company sang until morning, and new clothes were worn to threads from pushing through the crowd. Silver was measured out by the bushel.\n\nIt ended with the war against Japan, when there was no way to sell abroad. The trade came back in the 1950s, and at the end of the 1960s the district was changed over to green tea. In this century Tanyang has become a red tea village again.",
+    "sourceIds": [
+      "fujian-daily-tanyang-2023",
+      "ningde-tanyang-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "At its height a letter from abroad needed no province and no county on it. Tanyang, China was enough, and it arrived. An old watchtower in the village has a giant envelope on its wall now, with a postmark, to remember it by.\n\nThe street was less than half a kilometre long and was packed with tea firms. An old song tells what it was like when the tea came in. People slept on tea sacks laid out on the road, the lamps burned all night, the opera company sang until morning, and new clothes were worn to threads from pushing through the crowd. Silver was measured out by the bushel.\n\nIt ended with the war against Japan, when there was no way to sell abroad. The trade came back in the 1950s, and at the end of the 1960s the district was changed over to green tea. In this century Tanyang has become a red tea village again.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-28EBDCFF31BAB4890C7D1DBA",
+          "EVIDENCE-37123BF914675E7ABC145EE4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tay-con-linh:kept-over-the-fire",
     "pageId": "tay-con-linh",
     "sectionKey": "kept-over-the-fire",
@@ -703,271 +939,34 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "three-cranes:reading-the-label",
+    "claimId": "three-cranes:own-money-story",
     "pageId": "three-cranes",
-    "sectionKey": "reading-the-label",
-    "label": "What the mark tells a buyer, and what it does not",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
+    "sectionKey": "own-money-story",
+    "label": "When the workers paid for the leaf",
+    "axis": "type",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
       "grade": "three-cranes"
     },
     "terms": [],
     "rev": 1,
-    "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
-    "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
-        "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tian-jian:definition",
-    "pageId": "tian-jian",
-    "sectionKey": "definition",
-    "label": "What the name means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tian-jian"
-    },
-    "terms": [
-      {
-        "original": "天尖",
-        "pinyin": "tian jian",
-        "gloss": "heavenly tip"
-      },
-      {
-        "original": "贡尖",
-        "pinyin": "gong jian",
-        "gloss": "tribute tip, the middle grade"
-      },
-      {
-        "original": "生尖",
-        "pinyin": "sheng jian",
-        "gloss": "raw tip, the coarsest grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhua basket tea of the first grade",
-    "text": "Tianjian, heavenly tip, is the highest of the three loose Anhua teas that are lightly pressed into bamboo baskets, above Gongjian and Shengjian. The word tip points to its young leaf. It stays loose enough to pull apart by hand, unlike the bricks and the great rolled logs made in the same county.",
+    "scope": "public Tea Wisdom page",
+    "text": "Three Cranes is the name on the Liu Bao of one factory, in Wuzhou, in the south of China. Liu Bao is a dark tea, and most of it went abroad, to the Chinese who worked in the tin mines of Malaysia. When the mines closed, most of the buyers were gone.\n\nIn the 1990s people were cutting down the tea bushes around Wuzhou and planting pines. In the worst years the factory couldn’t pay its people. There was no money to buy leaf either, so the workers put in their own.\n\nThat’s how it kept going until people wanted Liu Bao again.",
     "sourceIds": [
-      "global-tea-hut-2019-04-p4"
+      "sohu-liubao-revival-2021"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Anhua basket tea of the first grade",
-        "text": "Tianjian, heavenly tip, is the highest of the three loose Anhua teas that are lightly pressed into bamboo baskets, above Gongjian and Shengjian. The word tip points to its young leaf. It stays loose enough to pull apart by hand, unlike the bricks and the great rolled logs made in the same county.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; top grade and basket form match; order agrees with live Anhua page",
-        "evidenceIds": [
-          "EVIDENCE-99FCB9C8503E75B420DC8589"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tian-jian:leaf",
-    "pageId": "tian-jian",
-    "sectionKey": "leaf",
-    "label": "Young leaf in a mature leaf family",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tian-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "contrast within Hunan dark tea",
-    "text": "Hunan's dark tea is mostly made from large, grown leaf, the kind that makers elsewhere often sort out as too old. The local makers do not see it that way: to them that leaf is the right size for logs and bricks. Tianjian is the exception, taking the tender end of the picking. Accounts differ on how tender. One calls it all buds, while Anhua's own grading speaks of the most tender grade of raw leaf.",
-    "sourceIds": [
-      "global-tea-hut-2019-04-p4"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "contrast within Hunan dark tea",
-        "text": "Hunan's dark tea is mostly made from large, grown leaf, the kind that makers elsewhere often sort out as too old. The local makers do not see it that way: to them that leaf is the right size for logs and bricks. Tianjian is the exception, taking the tender end of the picking. Accounts differ on how tender. One calls it all buds, while Anhua's own grading speaks of the most tender grade of raw leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; all bud versus tender leaf difference now told once",
-        "evidenceIds": [
-          "EVIDENCE-EB4E2929C573B33E86301E8D",
-          "EVIDENCE-F29C2644CF28EF92F42B380B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tian-jian:piling-why",
-    "pageId": "tian-jian",
-    "sectionKey": "piling-why",
-    "label": "A pile measured in hours",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tian-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "one laboratory inoculation study",
-    "text": "Ripe pu'er lies in its heap for weeks. Tianjian is piled for a day or less, and a 2026 study calls this short stage critical to the tea and hard to keep steady. To see what the microbes do in so little time, the researchers added a bacterium and a yeast to one batch and left another alone. In the batch with the added microbes the pile got going sooner, polyphenols ended a third lower, and theabrownins, the brown pigments of dark tea, came out at more than double. That was an experiment and not the usual practice, but it shows how much of the change, even in a single day, rides on what is living in the heap.",
-    "sourceIds": [
-      "yu-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "one laboratory inoculation study",
-        "text": "Ripe pu'er lies in its heap for weeks. Tianjian is piled for a day or less, and a 2026 study calls this short stage critical to the tea and hard to keep steady. To see what the microbes do in so little time, the researchers added a bacterium and a yeast to one batch and left another alone. In the batch with the added microbes the pile got going sooner, polyphenols ended a third lower, and theabrownins, the brown pigments of dark tea, came out at more than double. That was an experiment and not the usual practice, but it shows how much of the change, even in a single day, rides on what is living in the heap.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; 24 hours, 33.56 and 112.17 percent match",
-        "evidenceIds": [
-          "EVIDENCE-38D69A96D3FE72B611853CE7",
-          "EVIDENCE-F74332916963B0CAF7D5CFDC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-bing:ageing-why",
-    "pageId": "tie-bing",
-    "sectionKey": "ageing-why",
-    "label": "Why a dense disc keeps its youth",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tie-bing"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Why dense pressing is thought to slow ageing",
-    "text": "Raw pu'er ages partly through the work of yeasts and moulds, and what they can do depends on the water they can reach. A 2026 study kept raw pu'er at controlled water activity, a measure of the free water in the leaf, and found microbes more active above 0.60. A second trial, over three years, found that more water sped up dozens of the chemical changes tied to age. Hard pressing leaves fewer paths for damp air to reach the middle of a cake, which fits the usual view that tightly pressed tea ages more slowly. How much slower an iron cake changes than a stone pressed one has not been measured.",
-    "sourceIds": [
-      "aw-puerh-storage-2026",
-      "global-tea-hut-2014-09-p15",
-      "ma-storage-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why dense pressing is thought to slow ageing",
-        "text": "Raw pu'er ages partly through the work of yeasts and moulds, and what they can do depends on the water they can reach. A 2026 study kept raw pu'er at controlled water activity, a measure of the free water in the leaf, and found microbes more active above 0.60. A second trial, over three years, found that more water sped up dozens of the chemical changes tied to age. Hard pressing leaves fewer paths for damp air to reach the middle of a cake, which fits the usual view that tightly pressed tea ages more slowly. How much slower an iron cake changes than a stone pressed one has not been measured.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-4A39D5BC5384A421A931EFED",
-          "EVIDENCE-6D1DF22134851F0F4B4610B5",
-          "EVIDENCE-FF3428D51D2CD428E6EE10F4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-bing:closed-factory-story",
-    "pageId": "tie-bing",
-    "sectionKey": "closed-factory-story",
-    "label": "The factory that closed and kept working",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "tie-bing"
-    },
-    "terms": [
-      {
-        "original": "十里铺",
-        "pinyin": "shílǐpù",
-        "gloss": "Shilipu"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Kunming factory between 1995 and 2004, by one account.",
-    "text": "An iron cake from Kunming is strong tea, with camphor and honey in the scent. It is so hard and flat that you look for a way in and there isn't one.\n\nThe Kunming factory was making them in the 1960s, when most people knew it for bricks. In 1995 it went bankrupt. That should have been the end of the Kunming iron cake, but there are Kunming iron cakes from 2001.\n\nSome of the workers had rented a building on the edge of the city, at a place called Shilipu. They used the factory's name, took orders and went on pressing tea until 2004. A year later the provincial company took the name back and opened a new factory.\n\nSo for nine years there was a Kunming Tea Factory that had closed and was still making tea. A cake from those years was pressed by some of the same people as before, in a factory that officially wasn't there.",
-    "sourceIds": [
-      "sohu-kunming-iron-cake-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Kunming factory between 1995 and 2004, by one account.",
-        "text": "An iron cake from Kunming is strong tea, with camphor and honey in the scent. It is so hard and flat that you look for a way in and there isn't one.\n\nThe Kunming factory was making them in the 1960s, when most people knew it for bricks. In 1995 it went bankrupt. That should have been the end of the Kunming iron cake, but there are Kunming iron cakes from 2001.\n\nSome of the workers had rented a building on the edge of the city, at a place called Shilipu. They used the factory's name, took orders and went on pressing tea until 2004. A year later the provincial company took the name back and opened a new factory.\n\nSo for nine years there was a Kunming Tea Factory that had closed and was still making tea. A cake from those years was pressed by some of the same people as before, in a factory that officially wasn't there.",
+        "scope": "public Tea Wisdom page",
+        "text": "Three Cranes is the name on the Liu Bao of one factory, in Wuzhou, in the south of China. Liu Bao is a dark tea, and most of it went abroad, to the Chinese who worked in the tin mines of Malaysia. When the mines closed, most of the buyers were gone.\n\nIn the 1990s people were cutting down the tea bushes around Wuzhou and planting pines. In the worst years the factory couldn’t pay its people. There was no money to buy leaf either, so the workers put in their own.\n\nThat’s how it kept going until people wanted Liu Bao again.",
         "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-33A7DBBABD22A5E085F36A4A",
-          "EVIDENCE-5943EECAFD9F0F41B5975AB4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-bing:definition",
-    "pageId": "tie-bing",
-    "sectionKey": "definition",
-    "label": "What an iron cake is",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tie-bing"
-    },
-    "terms": [
-      {
-        "original": "铁饼",
-        "pinyin": "tie bing",
-        "gloss": "iron cake"
-      }
-    ],
-    "rev": 1,
-    "scope": "The pressed form, any pu'er",
-    "text": "An iron cake, tie bing, is pu'er pressed very hard into a flat disc. The leaf goes straight into a metal mould with no cloth bag around it, and the name comes from how dense and hard the result is. It is still a cake in shape, so the word tells you how the tea was pressed. It does not tell you the grade, the place, or whether the leaf is raw or ripe.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The pressed form, any pu'er",
-        "text": "An iron cake, tie bing, is pu'er pressed very hard into a flat disc. The leaf goes straight into a metal mould with no cloth bag around it, and the name comes from how dense and hard the result is. It is still a cake in shape, so the word tells you how the tea was pressed. It does not tell you the grade, the place, or whether the leaf is raw or ripe.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-CA819F634987DE17FAF9E5BB",
-          "EVIDENCE-A8805820234DDC23BF931601"
+          "EVIDENCE-4B5034313D14BCE7399C18E4"
         ]
       }
     ],

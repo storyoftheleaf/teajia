@@ -3,6 +3,87 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "guiping-xishan:nuns-story",
+    "pageId": "guiping-xishan",
+    "sectionKey": "nuns-story",
+    "label": "The nuns who borrowed hoes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "宽能",
+        "pinyin": "kuānnéng",
+        "gloss": "Kuanneng"
+      },
+      {
+        "original": "昌慧",
+        "pinyin": "chānghuì",
+        "gloss": "Changhui"
+      },
+      {
+        "original": "洗石庵",
+        "pinyin": "xǐshí ān",
+        "gloss": "Stone Washing Convent"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
+    "sourceIds": [
+      "netease-xishan-letters-2025",
+      "netease-xishan-nuns-2025",
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gunpowder:definition",
+    "pageId": "gunpowder",
+    "sectionKey": "definition",
+    "label": "What gunpowder tea is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "gunpowder"
+      ]
+    },
+    "terms": [
+      {
+        "original": "珠茶",
+        "pinyin": "zhū chá",
+        "gloss": "pearl tea"
+      },
+      {
+        "original": "平水",
+        "pinyin": "píngshuǐ",
+        "gloss": "Pingshui"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.\n\nThe English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.",
+    "sourceIds": [
+      "wikipedia-gunpowder-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "gunpowder:dyed-green",
     "pageId": "gunpowder",
     "sectionKey": "dyed-green",
@@ -858,104 +939,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "sohu-baishaxi-qianliang-2021",
       "sohu-three-bricks-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hei-brick:peng-story",
-    "pageId": "hei-brick",
-    "sectionKey": "peng-story",
-    "label": "The man who proved them wrong",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua",
-        "hunan"
-      ],
-      "name_any": [
-        "hei brick",
-        "hei zhuan",
-        "black brick",
-        "hua zhuan",
-        "hua brick"
-      ]
-    },
-    "terms": [
-      {
-        "original": "彭先澤",
-        "pinyin": "péng xiānzé",
-        "gloss": "Peng Xianze"
-      },
-      {
-        "original": "白沙溪",
-        "pinyin": "báishāxī",
-        "gloss": "Baishaxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "For hundreds of years Anhua’s dark tea left home loose. It was trodden into baskets of eighty kilos, put on boats, taken across Dongting Lake and up the Han River, and carried to Jingyang in Shaanxi. There it was pressed into bricks for the people of the north west. Everybody knew you couldn’t press a brick in Anhua. The water was wrong. It would go moldy.\n\nThen Japan invaded, and the road was cut. In Anhua the tea piled up, and within a few years more than twenty thousand of the long rolls were stuck there. In the north west, where people drank it every day, there was none.\n\nPeng Xianze was from Anhua. He had studied farming for eight years, in Japan as it happened, and had written a book about rice. He was given the job of setting up a brick works for the province. A brick is small and hard and far easier to carry than a great soft bale. People told him what everybody knew. Others had tried it, and they had all failed.\n\nHe wrote back in the newspaper, taking their reasons apart one at a time. He rented the rooms of two tea firms at Jiangnan, had a screw press copied at a machine shop in Xiangtan, and pressed the bricks himself, again and again. In December 1939 he had two hundred good ones.\n\nIn July 1941 a hundred thousand bricks reached Lanzhou. By 1943 the order from Russia alone was for six million. In 1950 the factory moved to Baishaxi, and he was its first director there.",
-    "sourceIds": [
-      "sohu-peng-xianze"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hekai:banpen",
-    "pageId": "hekai",
-    "sectionKey": "banpen",
-    "label": "Banpen, the corner that leans to Bulang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "班盆",
-        "pinyin": "Banpen",
-        "gloss": "also written Bangpen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Banpen village and its tea.",
-    "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hekai:lahu-story",
-    "pageId": "hekai",
-    "sectionKey": "lahu-story",
-    "label": "The people who came out of a gourd",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "厄莎",
-        "pinyin": "èshā",
-        "gloss": "Esha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lahu tradition, told as theirs.",
-    "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39"
     ],
     "reviewState": "approved"
   }

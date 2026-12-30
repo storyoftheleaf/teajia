@@ -3,6 +3,112 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "tongmu-village-wuyi:forest",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "forest",
+    "label": "Tea inside a reserve",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Protected forest around the village",
+    "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p33",
+      "wiki-wuyi-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:new-tea",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "new-tea",
+    "label": "A village that changed its tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Smoked and unsmoked styles",
+    "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
+    "sourceIds": [
+      "lapsang-enwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:weather",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "weather",
+    "label": "Cold, wet and short of sun",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and soil of the Tongmu growing area",
+    "text": "Weather sets this ground apart. Mountains close in on all sides, the air is cold, and more than 2,300 millimetres of rain fall in a year. Fog comes on more than 100 days, the hours of sun are short, and the frost season is long. The soil is moist, loose and rich in organic matter. Together these conditions keep the young shoots tender for longer.",
+    "sourceIds": [
+      "wiki-xiaozhong-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:where-it-is",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "where-it-is",
+    "label": "Where Tongmu is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "桐木",
+        "pinyin": "Tóngmù",
+        "gloss": "Tongmu village"
+      },
+      {
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
+      },
+      {
+        "original": "正山小种",
+        "pinyin": "Zhèngshān Xiǎozhǒng",
+        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and setting",
+    "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
+    "sourceIds": [
+      "wiki-wuyi-en",
+      "wiki-xiaozhong-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tongqinghao:antique-cakes",
     "pageId": "tongqinghao",
     "sectionKey": "antique-cakes",
@@ -859,100 +965,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Wakocha just means Japanese red tea. Many of the bushes were planted for green tea, and the red tea they give is mild and soft. The name is young. It was suggested in 2003, after farmers had begun to make red tea again.",
     "sourceIds": [
       "sohu-japanese-red-tea-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wakocha:snow-story",
-    "pageId": "wakocha",
-    "sectionKey": "snow-story",
-    "label": "The red tea of the snow country",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "wakocha",
-        "japanese black tea",
-        "japanese red tea"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Red tea from Japan is called wakocha, and it’s older than you’d think. In 1875 the country’s green tea was selling badly abroad, and the government saw that Europe was buying red. It hired red tea makers from China to teach Japanese farmers how it’s done.\n\nMurakami is as far north as tea gardens go in Japan. In winter they lie under snow. Even there people made red tea, and it was sold to America and Russia. Then it stopped, and people forgot about it.\n\nA hundred years later a grower in Murakami started again. It’s called snow country red tea.\n\nAnother man brought tea seeds from India and planted them in Japan. You can read about him under Benifuki, the bush that came from them.",
-    "sourceIds": [
-      "sohu-japanese-red-tea-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wangong-and-bohetang:forest-and-cup",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "forest-and-cup",
-    "label": "Slow trees, small harvests",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Growing conditions and reported character",
-    "text": "The trees are too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p37"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wangong-and-bohetang:forest-and-cup-why",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "forest-and-cup-why",
-    "label": "What forest changes in the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
-    "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
-    "sourceIds": [
-      "forest-terrace-tea-sandu-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wangong-and-bohetang:found-again-history",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "found-again-history",
-    "label": "Who picks it now",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Modern harvest at Wangong",
-    "text": "Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17"
     ],
     "reviewState": "approved"
   }

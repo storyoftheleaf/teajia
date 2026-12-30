@@ -3,6 +3,79 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bi-luo-chun:gardens",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "gardens",
+    "label": "Tea under fruit trees",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "果茶间作",
+        "pinyin": "guo cha jianzuo",
+        "gloss": "tea grown among fruit trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dongting garden practice; scent transfer unproven",
+    "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:making",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "making",
+    "label": "Buds rubbed into snails",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "搓团",
+        "pinyin": "cuo tuan",
+        "gloss": "rubbing into balls"
+      },
+      {
+        "original": "提毫",
+        "pinyin": "ti hao",
+        "gloss": "raising the down"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dongting hand craft",
+    "text": "Picking starts around the spring equinox and ends by Grain Rain in the second half of April, mostly a bud with one leaf just unfurling, sorted again by hand to take out coarse bits. In the traditional craft three jobs run on in a single pan without a break: fixing the leaf, rolling while still firing, and then gathering it into balls between the palms as it dries. That last rubbing curls the shoots tight and raises the down.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bi-luo-chun:name-history",
     "pageId": "bi-luo-chun",
     "sectionKey": "name-history",
@@ -883,83 +956,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Camphor is a waxy, strongly scented solid taken from the wood of the camphor laurel, an evergreen of East Asia. For centuries the wood was cut into chips and heated, and the vapour was caught as it cooled. It belongs to the terpenoids, and it turns up in rosemary leaves as well. When a tea is said to smell of camphor, the comparison is with that wood, whichever molecules in the cup produce the effect.",
     "sourceIds": [
       "wikipedia-camphor-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "camphor-aroma:definition",
-    "pageId": "camphor-aroma",
-    "sectionKey": "definition",
-    "label": "What camphor aroma means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "camphor-aroma"
-    },
-    "terms": [
-      {
-        "original": "樟香",
-        "pinyin": "zhang xiang",
-        "gloss": "camphor aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "The meaning of the tasting term.",
-    "text": "Camphor aroma, zhang xiang, is one of the named scents of old tea, set beside ginseng, jujube and plain old age when people describe pu'er. It is a cool, clear, woody smell with some of the lift of a camphor chest, and some drinkers feel it as a mint-like freshness in the mouth. The word is used for aged Liu Bao too. It describes a smell and names no ingredient: no camphor goes into the tea, and the word alone does not prove a tea's age or where it grew.",
-    "sourceIds": [
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "camphor-aroma:notice",
-    "pageId": "camphor-aroma",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "camphor-aroma"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions, not a promise for any lot.",
-    "text": "People often notice a cool, woody lift, a little like mint or an old wooden chest, above the earthier scents of age. Some young raw pu'er already carries a light hint.",
-    "sourceIds": [
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "camphor-aroma:teacher-story",
-    "pageId": "camphor-aroma",
-    "sectionKey": "teacher-story",
-    "label": "The teacher who said it was there",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "camphor-aroma"
-    },
-    "terms": [
-      {
-        "original": "邓时海",
-        "pinyin": "dèng shíhǎi",
-        "gloss": "Deng Shihai"
-      },
-      {
-        "original": "芳樟醇",
-        "pinyin": "fāngzhāngchún",
-        "gloss": "linalool"
-      }
-    ],
-    "rev": 1,
-    "scope": "Deng Shihai’s own account in an interview.",
-    "text": "Very old pu'er can lose almost all its taste. You swallow something close to warm water, and then a cool, woody scent stays in your mouth.\n\nDeng Shihai wrote that this was camphor, and he was told he was wrong. He was a teacher in Taiwan who also taught tai chi, and he had grown up in Malaysia, where old tea was what people drank. He liked to say that he was 66 and had been drinking pu'er for 67 years.\n\nHis book on pu'er came out in 1995. It said that pu'er gets better with age, and that some of it smells of camphor. Tea experts objected strongly to the camphor. He had no proof. He said he could smell it.\n\nYears later researchers found that some pu'er contains linalool. It smells of flowers, but its Chinese name has the word for the camphor tree in it, and Deng took it as his answer. He also said that science and art are two different things, and that he was talking about art.\n\nHe had a reason for insisting. New pu'er has many scents, he said, and one by one they all go. Camphor is the one that is still there at the end.",
-    "sourceIds": [
-      "sina-deng-shihai-interview"
     ],
     "reviewState": "approved"
   }

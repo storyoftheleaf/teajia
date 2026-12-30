@@ -5,6 +5,83 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bai-wen:distance-why",
+    "pageId": "bai-wen",
+    "sectionKey": "distance-why",
+    "label": "Why it stands apart from Qing Xin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-wen"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic distance of TTES 17 in one 2014 study",
+    "text": "Taiwan's gardens are close to one another in blood. Qing Xin alone covered more than half the tea land in 2011, and it is the father of numbers 19 and 20 as well. Bai Lu sits at the other end. A 2014 study compared 55 teas at 39 points in their DNA and gave each pair a distance. Among the 37 plants of Chinese type or mixed Chinese and Assam type, the widest gap of all, 0.62, lay between Qing Xin and Bai Lu, against an average of 0.44. For a breeder that distance is useful: when a garden is planted with near relatives, one disease or one bad season can reach all of them.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic distance of TTES 17 in one 2014 study",
+        "text": "Taiwan's gardens are close to one another in blood. Qing Xin alone covered more than half the tea land in 2011, and it is the father of numbers 19 and 20 as well. Bai Lu sits at the other end. A 2014 study compared 55 teas at 39 points in their DNA and gave each pair a distance. Among the 37 plants of Chinese type or mixed Chinese and Assam type, the widest gap of all, 0.62, lay between Qing Xin and Bai Lu, against an average of 0.44. For a breeder that distance is useful: when a garden is planted with near relatives, one disease or one bad season can reach all of them.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: All figures read in Hu 2014 results and discussion",
+        "evidenceIds": [
+          "EVIDENCE-7FE1D8ECB6BFE7143AC55C22",
+          "EVIDENCE-79E9B07204575E44BC017F3B",
+          "EVIDENCE-7E582B6449FD7E3FB4A0AC75"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-wen:parentage",
+    "pageId": "bai-wen",
+    "sectionKey": "parentage",
+    "label": "Two breeding lines",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-wen"
+    },
+    "terms": [
+      {
+        "original": "白毛猴",
+        "pinyin": "bai mao hou",
+        "gloss": "white hair monkey"
+      }
+    ],
+    "rev": 1,
+    "scope": "The pedigree of TTES 17",
+    "text": "Both parents of Bai Lu were breeding lines of the station, known only by the numbers 355 and 1958. Line 1958 joins a plant chosen from Hankou stock with Bai Mao Hou, White Hair Monkey, an old bush of northern Taiwan. Number 16 came from the same two parents, so the two are full siblings. The study that sets out these families counts both among the descendants of Da Ye Oolong, Taiwan's old big leaf bush.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The pedigree of TTES 17",
+        "text": "Both parents of Bai Lu were breeding lines of the station, known only by the numbers 355 and 1958. Line 1958 joins a plant chosen from Hankou stock with Bai Mao Hou, White Hair Monkey, an old bush of northern Taiwan. Number 16 came from the same two parents, so the two are full siblings. The study that sets out these families counts both among the descendants of Da Ye Oolong, Taiwan's old big leaf bush.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Table 1, note and cluster text of Hu 2014 opened; line 355 origin left out, paper misprints it",
+        "evidenceIds": [
+          "EVIDENCE-74180A68066E982B943F6C1C",
+          "EVIDENCE-7E582B6449FD7E3FB4A0AC75"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bai-ya-qi-lan:definition",
     "pageId": "bai-ya-qi-lan",
     "sectionKey": "definition",
@@ -871,83 +948,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-0861A432ED0A551A8D7424F6",
           "EVIDENCE-3926B2C53DDF76FE3BF24F5C",
           "EVIDENCE-B4234306F041885C837C7B62"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-tian-yao:origin",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "origin",
-    "label": "Out of the seed gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [
-      {
-        "original": "菜茶",
-        "pinyin": "cai cha",
-        "gloss": "vegetable tea, the seed grown mix"
-      }
-    ],
-    "rev": 1,
-    "scope": "Selection from Wuyi Cai Cha; period of Wuyi naming.",
-    "text": "Like many Wuyi names it was lifted out of Cai Cha, the mixed seed grown tea of the mountains, where each bush differs from the next. In the late Qing and early Republic, makers picked out bushes with a character of their own and gave them names that would catch the eye. Nobody recorded its parents.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "jiang-2024-fujian-snp"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Selection from Wuyi Cai Cha; period of Wuyi naming.",
-        "text": "Like many Wuyi names it was lifted out of Cai Cha, the mixed seed grown tea of the mountains, where each bush differs from the next. In the late Qing and early Republic, makers picked out bushes with a character of their own and gave them names that would catch the eye. Nobody recorded its parents.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Jiang 2024 discussion and Global Tea Hut p31 opened",
-        "evidenceIds": [
-          "EVIDENCE-8D88958BA56CCF5D0B0A4F72",
-          "EVIDENCE-822FF901358D421BB60BC448"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-tian-yao:relatives",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "relatives",
-    "label": "Its family on the mother side",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chloroplast genome relationships only.",
-    "text": "Chloroplast DNA passes down from the seed parent alone. A 2022 comparison of oolong bushes placed Ban Tian Yao on a small branch with Bai Ji Guan, the pale leaved Wuyi bush, within the wider group around Tie Luo Han. A Phoenix Mountain bush called Hong Yin sat beside Ban Tian Yao. That points to shared mother lines and does not say who was bred from whom.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chloroplast genome relationships only.",
-        "text": "Chloroplast DNA passes down from the seed parent alone. A 2022 comparison of oolong bushes placed Ban Tian Yao on a small branch with Bai Ji Guan, the pale leaved Wuyi bush, within the wider group around Tie Luo Han. A Phoenix Mountain bush called Hong Yin sat beside Ban Tian Yao. That points to shared mother lines and does not say who was bred from whom.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 phylogeny opened; agrees with live Bai Ji Guan page",
-        "evidenceIds": [
-          "EVIDENCE-339B12CE22770552E72EF2AC",
-          "EVIDENCE-19DCD2C96D996C3EA3B8F0E3"
         ]
       }
     ],

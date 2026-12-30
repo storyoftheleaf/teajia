@@ -805,6 +805,57 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "anhui:hu-shi-story",
+    "pageId": "anhui",
+    "sectionKey": "hu-shi-story",
+    "label": "The doctor who wouldn’t sell tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "胡适",
+        "pinyin": "hú shì",
+        "gloss": "Hu Shi"
+      },
+      {
+        "original": "博士茶",
+        "pinyin": "bóshì chá",
+        "gloss": "Doctor Tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hu Shi was one of the great thinkers of modern China, and his family sold tea. They came from Huizhou, in the south of Anhui, and had been in the trade for a hundred and fifty years.\n\nIn 1929 an uncle of his was selling tea in Shanghai, and he had an idea. His nephew was Doctor Hu, and everybody knew his name. So he would sell a Doctor Tea. The advert was ready. Doctor Hu was once very ill, it said, and this tea cured him. Anyone who wants to make a name as a writer should start by drinking it.\n\nHu Shi wrote back. The part about the illness is a lie, he said. And the part about the writers is as vulgar as it gets. Whatever you do, don’t send it out.\n\nIt wasn’t that he didn’t like tea. In 1939 he was China’s ambassador in Washington, and he wrote home to his wife. There’s no tea left here. Please buy me forty jin of Longjing. That’s twenty kilos or so.",
+    "sourceIds": [
+      "sohu-hu-shi-tea-2015",
+      "thepaper-hu-shi-tea-advert-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Hu Shi was one of the great thinkers of modern China, and his family sold tea. They came from Huizhou, in the south of Anhui, and had been in the trade for a hundred and fifty years.\n\nIn 1929 an uncle of his was selling tea in Shanghai, and he had an idea. His nephew was Doctor Hu, and everybody knew his name. So he would sell a Doctor Tea. The advert was ready. Doctor Hu was once very ill, it said, and this tea cured him. Anyone who wants to make a name as a writer should start by drinking it.\n\nHu Shi wrote back. The part about the illness is a lie, he said. And the part about the writers is as vulgar as it gets. Whatever you do, don’t send it out.\n\nIt wasn’t that he didn’t like tea. In 1939 he was China’s ambassador in Washington, and he wrote home to his wife. There’s no tea left here. Please buy me forty jin of Longjing. That’s twenty kilos or so.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-EE0CBA3A5F15C08DB279EE98",
+          "EVIDENCE-7258A70DBC37C0223F5B5351",
+          "EVIDENCE-E0E67C8BAC83ABD860C43784",
+          "EVIDENCE-FE81B3F66A01FBB7F6579DF6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anhui:keemun",
     "pageId": "anhui",
     "sectionKey": "keemun",
@@ -920,49 +971,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "Climate and land of Anhui's tea hills in general; differences between south and west",
         "text": "The tea hills have a humid, subtropical climate with four clear seasons, plenty of rain, and mist and cloud that lie on the mountains for much of the year. People in the trade link that cover, together with acidic, well-drained mountain soil, to slow-growing leaf with a clean fragrance and a sweet aftertaste. The cold winters let the bushes rest, so spring leaf comes on strong. The west is cooler and drier than the south, which is why its tea grows on hardier bushes.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhui:lu-an-names",
-    "pageId": "anhui",
-    "sectionKey": "lu-an-names",
-    "label": "Lu'an, Liu An and Lu'an Guapian",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六安",
-        "pinyin": "Lù'ān",
-        "gloss": "Lu'an, the city"
-      },
-      {
-        "original": "六安篮茶",
-        "pinyin": "Liù'ān lánchá",
-        "gloss": "Liu An basket tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The difference between Lu'an Guapian and Liu An basket tea",
-    "text": "The names Lu'an and Liu An look alike and are easy to mix up. Lu'an Guapian is a green tea from the city of Lu'an in western Anhui. Liu An basket tea is a dark tea made in Qimen County, in the south. It takes its name from the old Liu An way of making and trading, not from the city, and it is not green tea. A label that says Liu An or Lu'an needs the rest of the name to tell which tea is meant.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The difference between Lu'an Guapian and Liu An basket tea",
-        "text": "The names Lu'an and Liu An look alike and are easy to mix up. Lu'an Guapian is a green tea from the city of Lu'an in western Anhui. Liu An basket tea is a dark tea made in Qimen County, in the south. It takes its name from the old Liu An way of making and trading, not from the city, and it is not green tea. A label that says Liu An or Lu'an needs the rest of the name to tell which tea is meant.",
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []

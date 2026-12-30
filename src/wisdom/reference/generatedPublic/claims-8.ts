@@ -3,6 +3,83 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "camphor-aroma:definition",
+    "pageId": "camphor-aroma",
+    "sectionKey": "definition",
+    "label": "What camphor aroma means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [
+      {
+        "original": "樟香",
+        "pinyin": "zhang xiang",
+        "gloss": "camphor aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "The meaning of the tasting term.",
+    "text": "Camphor aroma, zhang xiang, is one of the named scents of old tea, set beside ginseng, jujube and plain old age when people describe pu'er. It is a cool, clear, woody smell with some of the lift of a camphor chest, and some drinkers feel it as a mint-like freshness in the mouth. The word is used for aged Liu Bao too. It describes a smell and names no ingredient: no camphor goes into the tea, and the word alone does not prove a tea's age or where it grew.",
+    "sourceIds": [
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "camphor-aroma:notice",
+    "pageId": "camphor-aroma",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "People often notice a cool, woody lift, a little like mint or an old wooden chest, above the earthier scents of age. Some young raw pu'er already carries a light hint.",
+    "sourceIds": [
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "camphor-aroma:teacher-story",
+    "pageId": "camphor-aroma",
+    "sectionKey": "teacher-story",
+    "label": "The teacher who said it was there",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [
+      {
+        "original": "邓时海",
+        "pinyin": "dèng shíhǎi",
+        "gloss": "Deng Shihai"
+      },
+      {
+        "original": "芳樟醇",
+        "pinyin": "fāngzhāngchún",
+        "gloss": "linalool"
+      }
+    ],
+    "rev": 1,
+    "scope": "Deng Shihai’s own account in an interview.",
+    "text": "Very old pu'er can lose almost all its taste. You swallow something close to warm water, and then a cool, woody scent stays in your mouth.\n\nDeng Shihai wrote that this was camphor, and he was told he was wrong. He was a teacher in Taiwan who also taught tai chi, and he had grown up in Malaysia, where old tea was what people drank. He liked to say that he was 66 and had been drinking pu'er for 67 years.\n\nHis book on pu'er came out in 1995. It said that pu'er gets better with age, and that some of it smells of camphor. Tea experts objected strongly to the camphor. He had no proof. He said he could smell it.\n\nYears later researchers found that some pu'er contains linalool. It smells of flowers, but its Chinese name has the word for the camphor tree in it, and Deng took it as his answer. He also said that science and art are two different things, and that he was talking about art.\n\nHe had a reason for insisting. New pu'er has many scents, he said, and one by one they all go. Camphor is the one that is still there at the end.",
+    "sourceIds": [
+      "sina-deng-shihai-interview"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "camphor-aroma:trees-and-leaf",
     "pageId": "camphor-aroma",
     "sectionKey": "trees-and-leaf",
@@ -167,6 +244,34 @@ export const PART: readonly PublicClaim[] = [
     "scope": "The river route by which Liu Bao left Cangwu for Guangzhou, Hong Kong and Southeast Asia",
     "text": "Tea left the mountains by water. Merchants gathered it at the river landing of Hekou, below Liubao, and boats carried it down the Xijiang river through Wuzhou to Guangzhou, then on to Hong Kong, Macau and Southeast Asia. The trade calls this the tea boat road. It explains why Liu Bao was long drunk more in Malaysia and Singapore than in China, and why its history belongs to the overseas Chinese communities as much as to Guangxi.",
     "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "cangwu:wages-story",
+    "pageId": "cangwu",
+    "sectionKey": "wages-story",
+    "label": "Paid in tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "cangwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "韦洁群",
+        "pinyin": "wéi jiéqún",
+        "gloss": "Wei Jiequn"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Cangwu is the home of Liu Bao, a dark tea that was mostly drunk by Chinese tin miners in Malaysia. In the 1970s the mines were closing, and hardly anyone was buying.\n\nWei Jiequn was eighteen and picked tea for the commune’s tea works in Liubao. The old makers there taught her how the tea was made. Then the works shut. There was no money for the wages, so she and her husband, who worked there too, were given tea. They took it home.\n\nShe went on making it by hand. It’s what the old people left us, she said, and I can’t let it be lost with me. Her daughter took it to one tea fair after another, and often she didn’t sell an ounce.\n\nThen people wanted Liu Bao again. The tea they had been given instead of wages was old by now, and worth more than anyone could say. She still has it. She won’t sell. When friends come, they drink some.",
+    "sourceIds": [
+      "sohu-liubao-revival-2021"
+    ],
     "reviewState": "approved"
   },
   {
@@ -840,109 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
     "sourceIds": [
       "hu-taiwan-ssr-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "china-national-tea-corporation:logo-contest-story",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "logo-contest-story",
-    "label": "A prize for the best drawing",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曹承熙",
-        "pinyin": "cáo chéngxī",
-        "gloss": "Cao Chengxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "The trademark notice of March 1951, as the company tells it.",
-    "text": "On the old cakes the first thing you notice is the mark: one green character for tea, with eight red ones around it. It came out of a newspaper competition.\n\nThe company was not two years old and had no mark of its own. For three days in March 1951 it put the same notice on the front page of the People's Daily. Anybody could send in a drawing. It had to be simple, it had to say something about tea, it had to work when it was printed small, and it could use two colours at most.\n\nFirst prize was one million yuan. That was in the old money, and it came to about three months' pay for an ordinary official.\n\nMore than a hundred drawings arrived at the office in a Beijing lane. The winner was Cao Chengxi, from Shanghai. He had used exactly two colours. Red China, green tea, going out in every direction.",
-    "sourceIds": [
-      "thepaper-red-eight-zhong-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "china-national-tea-corporation:many-factories",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "many-factories",
-    "label": "Many factories, one mark",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nei fei",
-        "gloss": "ticket pressed into the cake"
-      }
-    ],
-    "rev": 2,
-    "scope": "pu'er wrappers of the state era",
-    "text": "The company sold the tea and its factories made it, chiefly Menghai, Xiaguan and Kunming. In the early 1970s the ring of small print on the wrapper changed to China National Native Produce and Animal By-Products Import and Export Corporation, the CNNP of collectors. That change records a reshuffle in the state trading company. The wrapper carried the seller's name, while the maker's, when it was given, went on the small ticket pressed into the cake.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2017-11-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "china-national-tea-corporation:seal-names-why",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "seal-names-why",
-    "label": "Why the old cakes have colour names",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
-    },
-    "terms": [
-      {
-        "original": "红印",
-        "pinyin": "hong yin",
-        "gloss": "red seal"
-      },
-      {
-        "original": "蓝印",
-        "pinyin": "lan yin",
-        "gloss": "blue seal"
-      }
-    ],
-    "rev": 1,
-    "scope": "names such as Red Seal and Blue Seal",
-    "text": "Red Seal and Blue Seal sound like official grades, and they are collectors' shorthand. Most of the names now used for the old families of pu'er came out of scholarship in the 1990s. In their own day these cakes were everyday goods, and nobody was sorting them for posterity. Red Seal began in the market as a quick way to say the cake in the red wrapper, and it had nothing to do with the name of the unit that made it. Even the lines between eras were drawn afterwards, so a cake made near a boundary can fall on either side depending on whom you read. A colour name points to a family of wrappers, and each cake still has to be identified on its own evidence.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2018-12-p43"
     ],
     "reviewState": "approved"
   }

@@ -3,6 +3,41 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bai-ya-qi-lan:pomelo-story",
+    "pageId": "bai-ya-qi-lan",
+    "sectionKey": "pomelo-story",
+    "label": "Too high for pomelos",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "pinghe",
+        "fujian"
+      ],
+      "name_any": [
+        "bai ya",
+        "baiya",
+        "white bud"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蜜柚",
+        "pinyin": "mì yòu",
+        "gloss": "honey pomelo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Pinghe is pomelo country, with hundreds of thousands of tonnes of the flowers alone every spring. In 2015 a farmer named Zhu Caifa rented a hillside at 930 metres and planted it with them. It was too cold. The fruit was poor and so was the money. So a few years ago he changed to tea, and the next spring it brought him more than 200,000 yuan. The county wants the rest of the high ground to go the same way.\n\nThe two have met again, in the flowers. A pomelo tree makes far too many blossoms, and a large part of them have to be picked off so that the fruit can grow. Now some of them go to the tea makers, who lay them in with the finished Qi Lan and let the tea take up the scent, as jasmine tea is made.",
+    "sourceIds": [
+      "fujian-daily-qilan-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bai-ya-qi-lan:well-story",
     "pageId": "bai-ya-qi-lan",
     "sectionKey": "well-story",
@@ -900,68 +935,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "public Tea Wisdom page",
     "text": "People often notice a soft foam, earth and wood, a little sweetness and almost no bitterness.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "batabata-cha:definition",
-    "pageId": "batabata-cha",
-    "sectionKey": "definition",
-    "label": "The tea named after a busy hand",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "batabata"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "バタバタ茶",
-        "pinyin": "batabata cha",
-        "gloss": "batabata tea"
-      },
-      {
-        "original": "五郎八茶碗",
-        "pinyin": "gorohachi chawan",
-        "gloss": "the small bowl it is whisked in"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Batabata is what Japanese says of someone rushing about. Here it is most likely the busy to and fro of two bamboo whisks, tied side by side, in a small bowl.\n\nThe tea is a dark one from Asahi, in Toyama, on the Sea of Japan. The leaf is picked in high summer, steamed and heaped up warm for about a month, then dried in the sun. It is boiled in a big pot, ladled into the bowl and whisked until it foams. Some people add a pinch of salt. The cup is brown, soft and earthy.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bei-dou:definition",
-    "pageId": "bei-dou",
-    "sectionKey": "definition",
-    "label": "What Bei Dou is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bei-dou"
-    },
-    "terms": [
-      {
-        "original": "北斗一號",
-        "pinyin": "bei dou yi hao",
-        "gloss": "Northern Dipper Number 1"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and link to Da Hong Pao.",
-    "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p37",
-      "global-tea-hut-2019-09-p45"
-    ],
     "reviewState": "approved"
   }
 ];

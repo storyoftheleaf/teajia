@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sohu-zhangdun-revival-2023",
+    "publisher": "A local report, on Sohu",
+    "publisherRoleLabel": "Local report",
+    "title": "Looking for the way back for Zhangdun’s small white tea",
+    "author": "",
+    "publishedDate": "2023-05-22",
+    "url": "https://www.sohu.com/a/677925108_121117481"
+  },
+  {
+    "sourceId": "sohu-zhangdun-small-white-2020",
+    "publisher": "Shuo Cha, on Sohu",
+    "publisherRoleLabel": "Local essay",
+    "title": "The small white tea of Zhangdun",
+    "author": "Chen Xueli",
+    "publishedDate": "2020-07-02",
+    "url": "https://www.sohu.com/a/405277700_100071536"
+  },
+  {
     "sourceId": "sohu-zhu-ye-qing-2018",
     "publisher": "Shenzhou Chayun, on Sohu",
     "publisherRoleLabel": "Tea seller’s history",
@@ -320,6 +338,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://m.thepaper.cn/newsDetail_forward_28305084"
   },
   {
+    "sourceId": "thepaper-guzhu-2025",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "Feature article",
+    "title": "Guzhu mountain, a high place of tea culture",
+    "author": "",
+    "publishedDate": "2026-04-04",
+    "url": "https://m.thepaper.cn/newsDetail_forward_32907049"
+  },
+  {
+    "sourceId": "thepaper-hu-shi-tea-advert-2020",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "History article",
+    "title": "Hu Shi and the tea he would not advertise",
+    "author": "",
+    "publishedDate": "2020-11-12",
+    "url": "https://m.thepaper.cn/newsDetail_forward_9943531"
+  },
+  {
     "sourceId": "thepaper-mao-letter-2019",
     "publisher": "Jiangxi Daily, on The Paper",
     "publisherRoleLabel": "Letter, with notes",
@@ -336,6 +372,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2021-06-04",
     "url": "https://m.thepaper.cn/newsDetail_forward_12989307"
+  },
+  {
+    "sourceId": "thepaper-taihe-sweet-tea-2022",
+    "publisher": "Pu’er heritage centre, on The Paper",
+    "publisherRoleLabel": "News report",
+    "title": "Taihe sweet tea, a good gift for spring",
+    "author": "",
+    "publishedDate": "2022-02-18",
+    "url": "https://www.thepaper.cn/newsDetail_forward_16743046"
   },
   {
     "sourceId": "thepaper-tea-mountains-2022",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Wuyi_Mountains"
-  },
-  {
-    "sourceId": "wiki-xiaozhong-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhengshan Xiaozhong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AD%A3%E5%B1%B1%E5%B0%8F%E7%A8%AE"
-  },
-  {
-    "sourceId": "wiki-xihu-longjing-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "West Lake Longjing (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-cn/%E8%A5%BF%E6%B9%96%E9%BE%99%E4%BA%95"
-  },
-  {
-    "sourceId": "wiki-zhang-tianfu-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhang Tianfu",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%BC%A0%E5%A4%A9%E7%A6%8F"
-  },
-  {
-    "sourceId": "wiki-zhaoan-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhao'an County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%AF%8F%E5%AE%89%E5%8E%BF"
-  },
-  {
-    "sourceId": "wikipedia-assam",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Assam tea",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Assam_tea"
   }
 ];

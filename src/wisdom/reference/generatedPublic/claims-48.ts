@@ -3,6 +3,82 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "taiping-county-anhui:houkeng-villages",
+    "pageId": "taiping-county-anhui",
+    "sectionKey": "houkeng-villages",
+    "label": "Houkeng, Hougang and Yanjia",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "taiping county"
+      ]
+    },
+    "terms": [
+      {
+        "original": "猴坑",
+        "pinyin": "Hou Keng",
+        "gloss": "monkey hollow"
+      },
+      {
+        "original": "猴岗",
+        "pinyin": "Hou Gang",
+        "gloss": "Hougang"
+      },
+      {
+        "original": "颜家",
+        "pinyin": "Yan Jia",
+        "gloss": "Yanjia"
+      },
+      {
+        "original": "新明乡",
+        "pinyin": "Xinming Xiang",
+        "gloss": "Xinming township"
+      },
+      {
+        "original": "太平猴魁",
+        "pinyin": "tai ping hou kui",
+        "gloss": "Taiping Houkui"
+      }
+    ],
+    "rev": 1,
+    "scope": "Core villages of Houkui.",
+    "text": "The county's tea is Taiping Houkui, first made around 1900. Its home ground is a small cluster of villages in Xinming township around Houkeng, the monkey hollow, with Hougang and Yanjia among them. Those names on a packet point to the small core, while Taiping alone speaks for the wider county.",
+    "sourceIds": [
+      "wikipedia-taiping-houkui-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiping-county-anhui:where-it-is",
+    "pageId": "taiping-county-anhui",
+    "sectionKey": "where-it-is",
+    "label": "A county that changed its name",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "taiping county"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄山区",
+        "pinyin": "Huangshan Qu",
+        "gloss": "Huangshan District"
+      }
+    ],
+    "rev": 1,
+    "scope": "Administrative history.",
+    "text": "Taiping was a county on the north side of the Huangshan peaks in southern Anhui, founded in the middle of the eighth century under the Tang. In the 1980s it was folded into the new city of Huangshan and became Huangshan District, with its seat at Gantang. Tea still carries the old county name, so Taiping on a label and Huangshan District on a map are the same country.",
+    "sourceIds": [
+      "wiki-huangshan-district-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "taiping-houkui:bush",
     "pageId": "taiping-houkui",
     "sectionKey": "bush",
@@ -567,6 +643,39 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "taiwan:bangkok-story",
+    "pageId": "taiwan",
+    "sectionKey": "bangkok-story",
+    "label": "The tea house that sold to Thailand",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "taiwan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大稻埕",
+        "pinyin": "dàdàochéng",
+        "gloss": "Dadaocheng"
+      },
+      {
+        "original": "新芳春",
+        "pinyin": "xīnfāngchūn",
+        "gloss": "Sin Hong Choon"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A hundred years ago much of Taiwan’s tea came down from the hills to one part of Taipei, Dadaocheng, where the tea merchants had their houses. Wang Fangqun was one of them. He came from Anxi in Fujian. He bought Pouchong, also spelled Baozhong, a light, twisted oolong, from the farmers nearby, finished it in his own house and sold it to Thailand, and it made him rich.\n\nIn 1934 his son built the house you can still see. Shop at the front. Behind it a room with a hundred round pits in the floor, each with a basket of tea over the coals. It was hot in there all day. Upstairs the women sat and picked out the stems.\n\nThen other countries’ tea got cheaper, and in the 1960s the merchants gave up, one after another. The roof of the tea room fell in. The owners wanted to pull it down and put up something tall. People in Taipei spoke up for it. In the end the tea house itself was saved, and the new building went up where the houses beside it had stood.\n\nIt’s been mended, and it opened to visitors in 2016. The old words are by the door. Look for scent on Guzhu. Pick the spring on Mengshan. Those are two famous tea mountains in China. The tea in the house never came from either one. That was how good it was meant to be.",
+    "sourceIds": [
+      "wikipedia-zh-xin-fang-chun"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "taiwan:history",
     "pageId": "taiwan",
     "sectionKey": "history",
@@ -843,92 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "hu-tea-germplasm-2014",
       "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "takachiho:definition",
-    "pageId": "takachiho",
-    "sectionKey": "definition",
-    "label": "What Takachiho is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "takachiho"
-    },
-    "terms": [
-      {
-        "original": "高千穂",
-        "pinyin": "Takachiho",
-        "gloss": "cultivar name, from a town in Miyazaki"
-      },
-      {
-        "original": "釜炒り茶",
-        "pinyin": "kamairicha",
-        "gloss": "green tea fired in a hot pan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home, use",
-    "text": "Takachiho is a tea cultivar from Miyazaki in Kyushu, named for the mountain town of Takachiho and chosen from the local seed-grown tea for kamairicha, the Japanese green tea whose leaf is fixed in a hot pan where most is steamed. Pan firing is a small craft in Japan, and Kyushu is its home.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "takachiho:relatives",
-    "pageId": "takachiho",
-    "sectionKey": "relatives",
-    "label": "A parent of Unkai",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "takachiho"
-    },
-    "terms": [
-      {
-        "original": "うんかい",
-        "pinyin": "Unkai",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Offspring and name confusion",
-    "text": "Its child of note is Unkai, released in 1970, another Miyazaki cultivar bred for pan-fired tea. Unkai has Takachiho on one side and a hybrid with Assam blood on the other. The name of the town and the name of the plant are separate things: tea from Takachiho can come from any cultivar.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tangerine-peel:collapse-story",
-    "pageId": "tangerine-peel",
-    "sectionKey": "collapse-story",
-    "label": "From 136,000 to 700",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "tangerine-peel"
-    },
-    "terms": [
-      {
-        "original": "潘華金",
-        "pinyin": "pān huájīn",
-        "gloss": "Pan Huajin"
-      },
-      {
-        "original": "支農柑",
-        "pinyin": "zhī nóng gān",
-        "gloss": "mandarins bought to help the farmers"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Xinhui in Guangdong grows the mandarin whose dried peel goes into tea. In 1988 Pan Huajin finished agricultural college and went home there to work with the trees. He walked into a disaster. Nobody was buying the fruit. Everyone who worked for the government was buying some, to help the farmers. And a disease had got into the orchards and was turning the trees yellow. Xinhui had had 136,000 mu of mandarins, more than 20,000 acres. It came down to 700, a bit over a hundred acres.\n\nHe spent twelve years out in the orchards, growing young trees that didn’t have the disease and learning how to graft them. Local people didn’t think much of him to begin with. Then a man pumped too much river mud on his field and drowned his trees. Pan showed him how to open up the soil and bring them round, and they fruited that same year.\n\nIt was the peel that brought the trees back. In 2002 he and the farmers set up an association, and a few years later it decided to sell peel, and peel with pu’er. By 2020 there were 100,000 mu again, about 16,000 acres.",
-    "sourceIds": [
-      "paper-pan-huajin-2021"
     ],
     "reviewState": "approved"
   }

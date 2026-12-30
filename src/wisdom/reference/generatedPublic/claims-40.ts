@@ -250,6 +250,33 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "pre-qingming:governor-story",
+    "pageId": "pre-qingming",
+    "sectionKey": "governor-story",
+    "label": "The governor who couldn’t enjoy the party",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Pre-Qingming tea is tea picked before Qingming, the festival in early April when families visit their graves. There’s an old reason why that date matters. More than a thousand years ago the emperor of the Tang wanted the first tea of the year on his table in the capital by then. It came from Guzhu in Zhejiang, more than a thousand miles away.\n\nThe poet Li Ying was there to see it. The pickers have been out in the mist and the dew since the gates opened at dawn, and the officials keep putting up red notices telling them to be quicker. They’re hungry. What they pick is hardly a handful, and yet it piles up. It’s steamed and pressed. Then the horses go, with a crack of the whip like lightning, in the middle of the night. Ten days, four thousand li, and it has to be there for the Qingming feast.\n\nThe governor in charge of it all has brought wine for his guests, and singers. But he can’t enjoy it. He tastes the new tea, and he sighs. He walks round the fires, and he sighs again. Whose work was this, he asks, so tender and so green?",
+    "sourceIds": [
+      "thepaper-guzhu-2025",
+      "wikisource-li-ying-tribute-song"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "pre-qingming:grade-and-quality",
     "pageId": "pre-qingming",
     "sectionKey": "grade-and-quality",
@@ -913,38 +940,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "qilan-wuyi-hainan-2026",
       "wikipedia-qilan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-lan:white-bud",
-    "pageId": "qi-lan",
-    "sectionKey": "white-bud",
-    "label": "The white-budded Pinghe one",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-lan"
-    },
-    "terms": [
-      {
-        "original": "白芽奇兰",
-        "pinyin": "baiya qilan",
-        "gloss": "white-bud wondrous orchid"
-      },
-      {
-        "original": "做青",
-        "pinyin": "zuoqing",
-        "gloss": "shaking and resting the leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Baiya Qilan and its making",
-    "text": "The most fully described form is Baiya Qilan, White Bud Qilan, named for its pale green buds and grown around Pinghe. It is made as a rolled oolong: withered, shaken, fired, rolled, kneaded in cloth and roasted, with the shaking and roast adjusted to keep its fresh floral smell. Among five southern Fujian oolongs compared in one study, it stood out for a lasting orchid scent.",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "minnan-varieties-2026"
     ],
     "reviewState": "approved"
   }

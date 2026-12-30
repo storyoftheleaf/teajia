@@ -711,6 +711,40 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "anhui:hu-shi-story",
+    "pageId": "anhui",
+    "sectionKey": "hu-shi-story",
+    "label": "The doctor who wouldn’t sell tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "胡适",
+        "pinyin": "hú shì",
+        "gloss": "Hu Shi"
+      },
+      {
+        "original": "博士茶",
+        "pinyin": "bóshì chá",
+        "gloss": "Doctor Tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hu Shi was one of the great thinkers of modern China, and his family sold tea. They came from Huizhou, in the south of Anhui, and had been in the trade for a hundred and fifty years.\n\nIn 1929 an uncle of his was selling tea in Shanghai, and he had an idea. His nephew was Doctor Hu, and everybody knew his name. So he would sell a Doctor Tea. The advert was ready. Doctor Hu was once very ill, it said, and this tea cured him. Anyone who wants to make a name as a writer should start by drinking it.\n\nHu Shi wrote back. The part about the illness is a lie, he said. And the part about the writers is as vulgar as it gets. Whatever you do, don’t send it out.\n\nIt wasn’t that he didn’t like tea. In 1939 he was China’s ambassador in Washington, and he wrote home to his wife. There’s no tea left here. Please buy me forty jin of Longjing. That’s twenty kilos or so.",
+    "sourceIds": [
+      "sohu-hu-shi-tea-2015",
+      "thepaper-hu-shi-tea-advert-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "anhui:keemun",
     "pageId": "anhui",
     "sectionKey": "keemun",
@@ -909,43 +943,6 @@ export const PART: readonly PublicClaim[] = [
       "li-anji-metabolites-2015",
       "li-white-leaf-proteome-2011",
       "xu-anji-acetylome-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anji-bai-cha:cuttings-story",
-    "pageId": "anji-bai-cha",
-    "sectionKey": "cuttings-story",
-    "label": "Thirty-four plants",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "anji-bai-cha"
-    },
-    "terms": [
-      {
-        "original": "劉益民",
-        "pinyin": "liú yìmín",
-        "gloss": "Liu Yimin"
-      },
-      {
-        "original": "盛振乾",
-        "pinyin": "shèng zhènqián",
-        "gloss": "Sheng Zhenqian"
-      },
-      {
-        "original": "黃杜村",
-        "pinyin": "huángdù cūn",
-        "gloss": "Huangdu village"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1980 Liu Yimin, from the county’s forestry institute, was going round Anji writing down every kind of tea bush. An old villager, said to be a hundred, told Liu there was one up the mountain with white buds. Liu climbed over ridge after ridge to see it. That autumn Liu took some of its seed down the hill and sowed it. It came up green.\n\nThe next year they tried twigs. Sheng Zhenqian, a farmer from Huangdu village who knew how to root cuttings, cut one bunch off the old bush. Half went to Liu and half went into Sheng’s own tea patch. A year later thirty-four were alive.\n\nSheng grew ten, then a hundred, then a thousand. By 1990 it was still less than half a hectare. Then the head of the township, Ye Haizhen, came to the house and was given a cup, and went from door to door asking everybody to plant it. Whether I grow tea is my business, one of them said. What’s it got to do with you?\n\nThey came round. Huangdu had been one of the poorest villages in Anji. In 2018 it offered fifteen million young plants to villages that were still poor, and over five years it gave away nearly twice that.",
-    "sourceIds": [
-      "peoples-daily-anji-2013",
-      "xinhua-huangdu-2023"
     ],
     "reviewState": "approved"
   }

@@ -3,6 +3,33 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "awa-bancha:house-why",
+    "pageId": "awa-bancha",
+    "sectionKey": "house-why",
+    "label": "The house is in the tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "awa",
+        "awabancha"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In a study printed in 2021, researchers collected tea from makers in three places and looked at the bacteria that had soured it. The commonest kind fell roughly into groups by place and by maker. The tea differed too: each maker’s had its own mix of acids, amino acids and catechins, the things that give it its taste.\n\nNo one adds the bacteria. They are on the leaf, and people think they live in the old tubs and the sheds as well.",
+    "sourceIds": [
+      "awa-bancha-bacteria-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ba-xian:definition",
     "pageId": "ba-xian",
     "sectionKey": "definition",
@@ -922,41 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Lin Yutang, who explained China to America in the 1930s in best selling books, was from Pinghe. He is the one who said that a Chinese person with a teapot is happy anywhere.\n\nHe also said tea is at its best on the second infusion. The first is like a girl of twelve or thirteen, the second a girl of sixteen, and the third a married woman.\n\nA writer who spent three years in a tea village there says Lin grew up on this tea and learned to taste from it. If he did, he had another name for it. Bai Ya Qi Lan was only named after he died.",
     "sourceIds": [
       "fujian-yanhuang-qilan-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-ya-qi-lan:pomelo-story",
-    "pageId": "bai-ya-qi-lan",
-    "sectionKey": "pomelo-story",
-    "label": "Too high for pomelos",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "pinghe",
-        "fujian"
-      ],
-      "name_any": [
-        "bai ya",
-        "baiya",
-        "white bud"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蜜柚",
-        "pinyin": "mì yòu",
-        "gloss": "honey pomelo"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Pinghe is pomelo country, with hundreds of thousands of tonnes of the flowers alone every spring. In 2015 a farmer named Zhu Caifa rented a hillside at 930 metres and planted it with them. It was too cold. The fruit was poor and so was the money. So a few years ago he changed to tea, and the next spring it brought him more than 200,000 yuan. The county wants the rest of the high ground to go the same way.\n\nThe two have met again, in the flowers. A pomelo tree makes far too many blossoms, and a large part of them have to be picked off so that the fruit can grow. Now some of them go to the tea makers, who lay them in with the finished Qi Lan and let the tea take up the scent, as jasmine tea is made.",
-    "sourceIds": [
-      "fujian-daily-qilan-2025"
     ],
     "reviewState": "approved"
   }

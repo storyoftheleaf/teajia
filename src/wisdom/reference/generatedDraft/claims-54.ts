@@ -5,6 +5,56 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "mogan-huangya:cloth-story",
+    "pageId": "mogan-huangya",
+    "sectionKey": "cloth-story",
+    "label": "Five hours over the fire",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "mogan",
+        "deqing",
+        "huzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "mogan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "沈雲鶴",
+        "pinyin": "shěn yúnhè",
+        "gloss": "Shen Yunhe"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Shen Yunhe’s father made tea in a state factory. In the 1980s Shen took over a hilltop on Mogan Mountain and made his own garden there.\n\nHe does the yellowing by hand. The leaf is wrapped in cotton cloth and set over charcoal, and every ten minutes he opens the bundle and turns it. That goes on for five hours or more. A maker who is good at it can finish fifteen kilos in a day. The pan before that is over 200 degrees and he uses no gloves, so his hands are all calluses and scars.",
+    "sourceIds": [
+      "huzhou-mogan-shen-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Shen Yunhe’s father made tea in a state factory. In the 1980s Shen took over a hilltop on Mogan Mountain and made his own garden there.\n\nHe does the yellowing by hand. The leaf is wrapped in cotton cloth and set over charcoal, and every ten minutes he opens the bundle and turns it. That goes on for five hours or more. A maker who is good at it can finish fifteen kilos in a day. The pan before that is over 200 degrees and he uses no gloves, so his hands are all calluses and scars.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-67736A39E85B62CCB97BBB3F",
+          "EVIDENCE-42173443370A257F197DA73F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mogan-huangya:definition",
     "pageId": "mogan-huangya",
     "sectionKey": "definition",
@@ -894,54 +944,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-22E221A1E006695B246FDC45",
           "EVIDENCE-0C9E3AD6750D66BDBFE49FEC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "muzha:grandson-story",
-    "pageId": "muzha",
-    "sectionKey": "grandson-story",
-    "label": "The grandfather and the grandson",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "張迺妙",
-        "pinyin": "zhāng nǎimiào",
-        "gloss": "Zhang Naimiao"
-      },
-      {
-        "original": "張文輝",
-        "pinyin": "zhāng wénhuī",
-        "gloss": "Zhang Wenhui"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Two teas came out of one family in Muzha. The grandfather, Zhang Naimiao, carried the first one home from Anxi: twelve bushes of Tieguanyin, which he planted behind his house.\n\nHe had learned to make tea from his stepfather. In 1916 his baozhong, a lighter kind of oolong, won first prize. The Japanese, who ruled Taiwan then, sent him round the hills to teach the other farmers, and when he retired they gave him a bronze vase.\n\nHis grandson, Zhang Wenhui, didn’t have to go so far. He found his bush at home, in the hills of Muzha. It’s called Four Seasons Spring, and it’s planted far beyond Muzha now.",
-    "sourceIds": [
-      "wikipedia-zh-zhang-naimiao"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Two teas came out of one family in Muzha. The grandfather, Zhang Naimiao, carried the first one home from Anxi: twelve bushes of Tieguanyin, which he planted behind his house.\n\nHe had learned to make tea from his stepfather. In 1916 his baozhong, a lighter kind of oolong, won first prize. The Japanese, who ruled Taiwan then, sent him round the hills to teach the other farmers, and when he retired they gave him a bronze vase.\n\nHis grandson, Zhang Wenhui, didn’t have to go so far. He found his bush at home, in the hills of Muzha. It’s called Four Seasons Spring, and it’s planted far beyond Muzha now.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-03F120A9DAB7D8BA1BD3DFA7",
-          "EVIDENCE-0F0AEB6A88701F32A68910EE"
         ]
       }
     ],

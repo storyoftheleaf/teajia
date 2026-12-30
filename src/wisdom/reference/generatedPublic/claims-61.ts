@@ -3,6 +3,70 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "zhengyan-area-wuyi:pits-and-gullies",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "pits-and-gullies",
+    "label": "Three pits and two streams",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "三坑两涧",
+        "pinyin": "sān kēng liǎng jiàn",
+        "gloss": "three pits and two streams"
+      },
+      {
+        "original": "慧苑坑",
+        "pinyin": "Huìyuàn Kēng",
+        "gloss": "Huiyuan ravine"
+      },
+      {
+        "original": "牛栏坑",
+        "pinyin": "Niúlán Kēng",
+        "gloss": "cattle pen ravine"
+      },
+      {
+        "original": "倒水坑",
+        "pinyin": "Dàoshuǐ Kēng",
+        "gloss": "pouring water ravine"
+      },
+      {
+        "original": "流香涧",
+        "pinyin": "Liúxiāng Jiàn",
+        "gloss": "flowing fragrance stream"
+      },
+      {
+        "original": "悟源涧",
+        "pinyin": "Wùyuán Jiàn",
+        "gloss": "awakening to the source stream"
+      },
+      {
+        "original": "竹窠",
+        "pinyin": "Zhú Kē",
+        "gloss": "bamboo hollow"
+      },
+      {
+        "original": "九龙窠",
+        "pinyin": "Jiǔlóng Kē",
+        "gloss": "Jiulongke, nine dragons hollow"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named sites inside the core",
+    "text": "The names most often given for the heart of the core are the three pits and two streams. A keng is a narrow ravine, and a jian is a gully with a stream in it. The pits are Huiyuan Keng, Niulan Keng and Daoshui Keng, and the streams are Liuxiang Jian and Wuyuan Jian. Zhu Ke and Jiulongke are often named beside them, and the six old Da Hong Pao bushes stand at Jiulongke.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p19",
+      "global-tea-hut-2019-09-p37"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "zhengyan-area-wuyi:same-hand-why",
     "pageId": "zhengyan-area-wuyi",
     "sectionKey": "same-hand-why",
@@ -900,30 +964,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2017-08-p3",
       "zijuan-f1-2022"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zong-suo-xie:definition",
-    "pageId": "zong-suo-xie",
-    "sectionKey": "definition",
-    "label": "Carried home under a rain cape",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zong-suo-xie"
-    },
-    "terms": [
-      {
-        "original": "棕蓑挟",
-        "pinyin": "zong suo xie",
-        "gloss": "carried under the palm cape"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name story and scent family",
-    "text": "Zong Suo Xie is an old named bush of Phoenix Mountain. A zong suo is the rain cape once worn by farmers, woven from palm fibre, and xie is to carry something under the arm. The story goes that a grower was caught in heavy rain with the leaf just picked, wrapped it in the cape, and hurried home; the tea turned out well and the tree kept the name. Most lists place it in the gardenia family, Huang Zhi Xiang, and some with orchid.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

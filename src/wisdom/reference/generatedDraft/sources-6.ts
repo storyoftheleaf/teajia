@@ -428,6 +428,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/1068696795_121106908"
   },
   {
+    "sourceId": "sohu-hu-shi-tea-2015",
+    "publisher": "Zhang Ju, on Sohu",
+    "publisherRoleLabel": "History article",
+    "title": "Hu Shi’s lifelong tie to tea",
+    "author": "",
+    "publishedDate": "2015-11-12",
+    "url": "https://www.sohu.com/a/41412183_184010"
+  },
+  {
     "sourceId": "sohu-huang-pian-2018",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -579,6 +588,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-08-16",
     "url": "https://www.sohu.com/a/558269486_99949262"
+  },
+  {
+    "sourceId": "sohu-liubao-revival-2021",
+    "publisher": "Guangxi Haoye, on Sohu",
+    "publisherRoleLabel": "News report",
+    "title": "Tea on the tea boat road again",
+    "author": "",
+    "publishedDate": "2021-11-22",
+    "url": "https://www.sohu.com/a/502650200_120077001"
   },
   {
     "sourceId": "sohu-longding-craft-2022",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2019-05-03",
     "url": "https://www.sohu.com/a/311610595_120010786"
-  },
-  {
-    "sourceId": "sohu-zhangdun-revival-2023",
-    "publisher": "A local report, on Sohu",
-    "publisherRoleLabel": "Local report",
-    "title": "Looking for the way back for Zhangdun’s small white tea",
-    "author": "",
-    "publishedDate": "2023-05-22",
-    "url": "https://www.sohu.com/a/677925108_121117481"
-  },
-  {
-    "sourceId": "sohu-zhangdun-small-white-2020",
-    "publisher": "Shuo Cha, on Sohu",
-    "publisherRoleLabel": "Local essay",
-    "title": "The small white tea of Zhangdun",
-    "author": "Chen Xueli",
-    "publishedDate": "2020-07-02",
-    "url": "https://www.sohu.com/a/405277700_100071536"
   }
 ];

@@ -7,11 +7,24 @@ native_name: 福建
 parent: none
 leaf: oolong
 visibility: public
+source_ids:
+  - wikisource-guitian-lu
+  - wikisource-ouyang-dragon-tea-1064
 ---
 
 ## Where Fujian is {#where-it-is}
 
 Fujian is a coastal province in south-east China, facing Taiwan across the strait. Most of it is mountain and hill country, with short rivers running to the sea, and the provincial capital is Fuzhou. Tea grows in nearly every part of the province, and four areas stand out: the Wuyi Mountains in the north-west, Anxi in the south, Fuding on the north-east coast and Zhenghe in the north. Each has its own page.
+
+## A quarter of a cake {#one-cake-story}
+
+In the 1040s Cai Xiang was in charge of sending Fujian’s tea to the emperor. The tea was pressed into cakes, with a dragon on them, and he had a new one made, smaller and finer than any before. Twenty of them weighed about a pound. One pound cost two ounces of gold. But gold you can get, wrote Ouyang Xiu, who worked at the court. The tea you can’t. [cite:wikisource-guitian-lu]
+
+The emperor kept it to himself. Even his highest ministers got none, except once every few years, on the night before the great sacrifice to heaven. Then there were two cakes for eight of them. The palace women cut dragons and flowers out of gold and laid them on top. The ministers broke each cake in four and took their piece home.
+
+Nobody drank it. They put it away like a treasure, and when a good friend came they took it out and passed it round to look at.
+
+Ouyang Xiu is one of China’s great writers. He served for more than twenty years before he was given a whole cake of his own. He kept it. Then the emperor died, and Ouyang wrote that he wept every time he took it in his hands. [cite:wikisource-ouyang-dragon-tea-1064]
 
 ## Why so many teas come from one province {#why-diverse}
 

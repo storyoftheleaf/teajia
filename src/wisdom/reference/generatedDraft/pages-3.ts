@@ -486,12 +486,21 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "苍梧",
     "parentId": "guangxi",
     "leaf": "dark",
-    "sourceIds": [],
+    "sourceIds": [
+      "sohu-liubao-revival-2021"
+    ],
     "sections": [
       {
         "key": "where-it-is",
         "label": "Where Cangwu is",
         "sourceIds": []
+      },
+      {
+        "key": "wages-story",
+        "label": "Paid in tea",
+        "sourceIds": [
+          "sohu-liubao-revival-2021"
+        ]
       },
       {
         "key": "land-and-climate",

@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-tongqinghao-zh",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tongqinghao",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026-12",
+    "url": "https://zh.wikipedia.org/wiki/%E5%90%8C%E5%BA%86%E5%8F%B7"
+  },
+  {
+    "sourceId": "wikipedia-ttes-18",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "TTES No. 18",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E8%8C%B618%E8%99%9F"
+  },
+  {
+    "sourceId": "wikipedia-turkish-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tea in Turkey",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Turkish_tea"
+  },
+  {
+    "sourceId": "wikipedia-valle-del-cauca",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Valle del Cauca Department",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Valle_del_Cauca_Department"
+  },
+  {
+    "sourceId": "wikipedia-vietnamese-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Vietnamese tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Vietnamese_tea"
+  },
+  {
     "sourceId": "wikipedia-wu-zhenduo",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -473,6 +518,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://zh.wikipedia.org/wiki/%E4%B8%8B%E5%85%B3%E6%B2%B1%E8%8C%B6"
   },
   {
+    "sourceId": "wikipedia-zh-xin-fang-chun",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Sin Hong Choon tea house",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E8%8A%B3%E6%98%A5%E8%8C%B6%E8%A1%8C"
+  },
+  {
     "sourceId": "wikipedia-zh-xintai-factory",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -579,6 +633,33 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/zh-cn/%E6%94%BF%E5%92%8C%E7%99%BD%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikisource-guitian-lu",
+    "publisher": "Records on Returning to the Fields, on Chinese Wikisource",
+    "publisherRoleLabel": "Memoir",
+    "title": "Ouyang Xiu’s notes on the small dragon cake",
+    "author": "",
+    "publishedDate": "1067",
+    "url": "https://zh.wikisource.org/zh-hant/%E6%AD%B8%E7%94%B0%E9%8C%84"
+  },
+  {
+    "sourceId": "wikisource-li-ying-tribute-song",
+    "publisher": "Li Ying, on Chinese Wikisource",
+    "publisherRoleLabel": "Tang poem",
+    "title": "Song of the tribute tea fires on the tea mountain",
+    "author": "",
+    "publishedDate": "856",
+    "url": "https://zh.wikisource.org/zh-hant/%E8%8C%B6%E5%B1%B1%E8%B2%A2%E7%84%99%E6%AD%8C"
+  },
+  {
+    "sourceId": "wikisource-ouyang-dragon-tea-1064",
+    "publisher": "Ouyang Xiu, on Chinese Wikisource",
+    "publisherRoleLabel": "Afterword",
+    "title": "Afterword to the Record of Dragon Tea",
+    "author": "",
+    "publishedDate": "1064",
+    "url": "https://zh.wikisource.org/zh-hant/%E9%BE%8D%E8%8C%B6%E9%8C%84%E5%BE%8C%E5%BA%8F"
   },
   {
     "sourceId": "wikisource-qingbai-leichao-105",
@@ -822,86 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Luo J. et al.",
     "publishedDate": "2026",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13742501/"
-  },
-  {
-    "sourceId": "xu-anji-acetylome-2017",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Proteome and acetyl-proteome profiling of Camellia sinensis Anji Baicha during periodic albinism",
-    "author": "Xu Yanxia and others",
-    "publishedDate": "2017",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5732353/"
-  },
-  {
-    "sourceId": "xu-keemun-processing-2023",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Manufacturing process differences give Keemun black teas their distinctive aromas",
-    "author": "Xu Yongquan et al.",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10534231/"
-  },
-  {
-    "sourceId": "xu-rougui-2022",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Non-Targeted Metabolomics Analysis Revealed the Characteristic Non-Volatile and Volatile Metabolites in the Rougui Wuyi Rock Tea from Different Culturing Regions",
-    "author": "Kai Xu, Caiyun Tian et al.",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222269/"
-  },
-  {
-    "sourceId": "xu-white-tea-storage-2019",
-    "publisher": "Food Science and Nutrition",
-    "publisherRoleLabel": "Original research",
-    "title": "Effect of storage time on antioxidant activity and inhibition on α-Amylase and α-Glucosidase of white tea",
-    "author": "Xu P and others",
-    "publishedDate": "2019",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493899/"
-  },
-  {
-    "sourceId": "xu-xiake-diary-dian-12",
-    "publisher": "Wikisource",
-    "publisherRoleLabel": "Historical text",
-    "title": "Xu Xiake’s travels, Yunnan diary, part twelve",
-    "author": "Xu Xiake",
-    "publishedDate": "1639",
-    "url": "https://zh.wikisource.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E9%81%8A%E8%A8%98/%E6%BB%87%E9%81%8A%E6%97%A5%E8%A8%98%E5%8D%81%E4%BA%8C"
-  },
-  {
-    "sourceId": "xu-xiake-diary-dian-8",
-    "publisher": "Wikisource",
-    "publisherRoleLabel": "Historical text",
-    "title": "Xu Xiake’s travels, Yunnan diary, part eight",
-    "author": "Xu Xiake",
-    "publishedDate": "1639",
-    "url": "https://zh.wikisource.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E9%81%8A%E8%A8%98/%E6%BB%87%E9%81%8A%E6%97%A5%E8%A8%98%E5%85%AB"
-  },
-  {
-    "sourceId": "xunyang-evening-xiushui-2013",
-    "publisher": "Xunyang Evening News, on a Sina blog",
-    "publisherRoleLabel": "Local history feature",
-    "title": "The tea merchants of Xiushui",
-    "author": "Xie Xiaoming",
-    "publishedDate": "2013-02-20",
-    "url": "https://blog.sina.com.cn/s/blog_6095a88b0101bexi.html"
-  },
-  {
-    "sourceId": "yabukita-snp-2019",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Analyses of single nucleotide polymorphisms identified by ddRAD-seq reveal genetic structure of tea germplasm and Japanese landraces for tea breeding",
-    "author": "",
-    "publishedDate": "2019",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6687169/"
-  },
-  {
-    "sourceId": "yan-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Dynamic changes of flavor during the processing of Jingyang Fu brick tea",
-    "author": "Yan F",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13863721/"
   }
 ];
