@@ -5,6 +5,93 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "genmaicha",
+    "slug": "genmaicha",
+    "kind": "tea_type",
+    "label": "Genmaicha",
+    "visibility": "public",
+    "nativeName": "玄米茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "brown-rice-tea-milling-2023",
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-genmaicha-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What genmaicha is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-genmaicha-en"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Rice that stretched the tea",
+        "sourceIds": [
+          "wikipedia-genmaicha-en"
+        ]
+      },
+      {
+        "key": "rice-why",
+        "label": "Where the toast smell comes from",
+        "sourceIds": [
+          "brown-rice-tea-milling-2023"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "ginseng-oolong",
+    "slug": "ginseng-oolong",
+    "kind": "tea_type",
+    "label": "Ginseng oolong",
+    "visibility": "public",
+    "nativeName": "人参乌龙",
+    "parentId": "oolong",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "sandasi-2016",
+      "stavrianidi-2018"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What ginseng oolong is",
+        "sourceIds": []
+      },
+      {
+        "key": "coating",
+        "label": "The coating",
+        "sourceIds": []
+      },
+      {
+        "key": "sweetness-why",
+        "label": "Why the sweetness lasts",
+        "sourceIds": [
+          "stavrianidi-2018"
+        ]
+      },
+      {
+        "key": "ginseng-name",
+        "label": "Which ginseng",
+        "sourceIds": [
+          "sandasi-2016"
+        ]
+      }
+    ]
+  },
+  {
     "id": "goko",
     "slug": "goko",
     "kind": "cultivar",
@@ -888,70 +975,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "golden-bull",
         "label": "Golden Bull is a separate mark",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "high-mountain",
-    "slug": "high-mountain",
-    "kind": "leaf_grade",
-    "label": "High mountain (gao shan)",
-    "visibility": "public",
-    "nativeName": "高山",
-    "classOf": "any",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "chen-altitude-2014",
-      "global-tea-hut-2016-09-p17",
-      "global-tea-hut-2018-06-p25",
-      "ren-altitude-2025",
-      "wikipedia-zh-gaoshan",
-      "wu-altitude-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What high mountain means",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p25"
-        ]
-      },
-      {
-        "key": "taiwan-line",
-        "label": "Taiwan's thousand metres",
-        "sourceIds": [
-          "wikipedia-zh-gaoshan"
-        ]
-      },
-      {
-        "key": "elsewhere",
-        "label": "Where it promises less",
-        "sourceIds": [
-          "ren-altitude-2025"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How Taiwan went uphill",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p17",
-          "wikipedia-zh-gaoshan"
-        ]
-      },
-      {
-        "key": "altitude-why",
-        "label": "Cool air and a gentler leaf",
-        "sourceIds": [
-          "chen-altitude-2014",
-          "wu-altitude-2025"
-        ]
-      },
-      {
-        "key": "more-than-height",
-        "label": "What height does not settle",
-        "sourceIds": [
-          "ren-altitude-2025"
-        ]
       }
     ]
   }

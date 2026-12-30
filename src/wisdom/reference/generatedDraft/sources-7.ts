@@ -5,6 +5,141 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-zh-nangang",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Nangang District",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8D%97%E6%B8%AF%E5%8D%80"
+  },
+  {
+    "sourceId": "wikipedia-zh-oriental-beauty-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Oriental Beauty tea (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E7%BE%8E%E4%BA%BA%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-pinghe",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pinghe County",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%B9%B3%E5%92%8C%E5%8E%BF"
+  },
+  {
+    "sourceId": "wikipedia-zh-puer",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (Chinese Wikipedia)",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026-12",
+    "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E6%B4%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-qizi-bing",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Seven-son cake tea (Chinese Wikipedia)",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026-12",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%83%E5%AD%90%E9%A4%85%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-ruisui",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Ruisui Township",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E7%91%9E%E7%A9%97%E9%84%89"
+  },
+  {
+    "sourceId": "wikipedia-zh-sanxia",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Sanxia District",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E5%B3%BD%E5%8D%80"
+  },
+  {
+    "sourceId": "wikipedia-zh-shuijingui",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Shui Jin Gui",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E9%87%91%E9%BE%9F"
+  },
+  {
+    "sourceId": "wikipedia-zh-taiwan-tea",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Taiwanese tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-tbrs-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tea and Beverage Research Station",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8C%B6%E6%A5%AD%E6%94%B9%E8%89%AF%E5%A0%B4"
+  },
+  {
+    "sourceId": "wikipedia-zh-tibetan-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tibetan tea (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%97%8F%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-tieguanyin-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tieguanyin",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E9%93%81%E8%A7%82%E9%9F%B3"
+  },
+  {
+    "sourceId": "wikipedia-zh-tuocha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tuocha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B2%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-uji-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Uji tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%AE%87%E6%B2%BB%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-wazuka-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Wazuka Town",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%92%8C%E6%9D%9F%E7%94%BA"
+  },
+  {
     "sourceId": "wikipedia-zh-wenshan",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -257,6 +392,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://news.ifeng.com/c/8PyOnHInepD"
   },
   {
+    "sourceId": "xinhua-zhongcha-75-2024",
+    "publisher": "Xinhua",
+    "publisherRoleLabel": "News agency",
+    "title": "Seventy-five years of China Tea",
+    "author": "",
+    "publishedDate": "2024-11-23",
+    "url": "https://www.news.cn/food/20241122/442141267d1b47ec841360afdd9e3bf5/c.html"
+  },
+  {
     "sourceId": "xinyang-compare-2026",
     "publisher": "Journal of the Science of Food and Agriculture",
     "publisherRoleLabel": "Original research",
@@ -318,6 +462,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Xu Xiake",
     "publishedDate": "1639",
     "url": "https://zh.wikisource.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E9%81%8A%E8%A8%98/%E6%BB%87%E9%81%8A%E6%97%A5%E8%A8%98%E5%8D%81%E4%BA%8C"
+  },
+  {
+    "sourceId": "xu-xiake-diary-dian-8",
+    "publisher": "Wikisource",
+    "publisherRoleLabel": "Historical text",
+    "title": "Xu Xiake’s travels, Yunnan diary, part eight",
+    "author": "Xu Xiake",
+    "publishedDate": "1639",
+    "url": "https://zh.wikisource.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E9%81%8A%E8%A8%98/%E6%BB%87%E9%81%8A%E6%97%A5%E8%A8%98%E5%85%AB"
   },
   {
     "sourceId": "yabukita-snp-2019",

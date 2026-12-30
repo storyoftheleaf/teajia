@@ -3,6 +3,172 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "qing-xin:altitude-why",
+    "pageId": "qing-xin",
+    "sectionKey": "altitude-why",
+    "label": "Why the cold matters",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [
+      {
+        "original": "多酚氧化酶",
+        "pinyin": "duo fen yang hua mei",
+        "gloss": "polyphenol oxidase"
+      }
+    ],
+    "rev": 1,
+    "scope": "Measured gene expression in fresh leaf",
+    "text": "Polyphenol oxidase is the enzyme that browns a bruised leaf, the engine of oxidation when tea is made. A 2022 study compared four Taiwan cultivars and found that Qing Xin switched on the gene for it most strongly, in young leaves and old. It also picked Qing Xin leaves from gardens at 700, 1000 and 1300 metres in Nantou: the higher the garden, the less the gene was expressed. Summer leaf showed more than winter leaf. The activity of the enzyme itself was the same across the four cultivars, so the gene is only one piece of why the same bush behaves differently high and low.",
+    "sourceIds": [
+      "chen-tea-ppo-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qing-xin:definition",
+    "pageId": "qing-xin",
+    "sectionKey": "definition",
+    "label": "What Qing Xin is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [
+      {
+        "original": "青心乌龙",
+        "pinyin": "qing xin wu long",
+        "gloss": "green heart oolong"
+      },
+      {
+        "original": "软枝乌龙",
+        "pinyin": "ruan zhi wu long",
+        "gloss": "soft stem oolong, another name"
+      }
+    ],
+    "rev": 1,
+    "scope": "The cultivar as grown in Taiwan",
+    "text": "Qing Xin, green heart, is the Qing Xin oolong bush, also written Chin Shin or Chin Hsin. It is a small-leaf plant of the Chinese variety, an old strain that came to Taiwan from the mainland and was not crossed on a research station. The tree is small and spreading, buds late, and has thick, dark, glossy leaves. In 2011 it covered an estimated 57% of Taiwan's tea land, far ahead of any other cultivar.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-qing-xin"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qing-xin:made-into",
+    "pageId": "qing-xin",
+    "sectionKey": "made-into",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [
+      {
+        "original": "高山茶",
+        "pinyin": "gao shan cha",
+        "gloss": "high mountain tea"
+      },
+      {
+        "original": "文山包种",
+        "pinyin": "Wenshan baozhong",
+        "gloss": "lightly oxidised strip oolong of the north"
+      },
+      {
+        "original": "冻顶",
+        "pinyin": "Dong Ding",
+        "gloss": "the mountain in Lugu and its oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made from this cultivar",
+    "text": "Qing Xin is the usual bush behind Taiwan's high mountain oolong. It is also made into Wenshan Baozhong and Dong Ding oolong, some Oriental Beauty, and a small-leaf black tea. People value it for a flowery aroma, often likened to orchid, and a cool sweetness that lingers after the sip.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "hung-taiwan-native-teas-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qing-xin:notice",
+    "pageId": "qing-xin",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of light oolong from this bush",
+    "text": "Light oolong from Qing Xin is noted for orchid and other white flowers, a clear pale liquor, and a cool sweetness that comes back on the breath. More oxidation or roast brings rounder fruit and toast.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qing-xin:origin-history",
+    "pageId": "qing-xin",
+    "sectionKey": "origin-history",
+    "label": "How it reached Taiwan",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [
+      {
+        "original": "林凤池",
+        "pinyin": "Lin Fengchi",
+        "gloss": "the man of the Dong Ding story"
+      },
+      {
+        "original": "矮脚乌龙",
+        "pinyin": "ai jiao wu long",
+        "gloss": "short-foot oolong, the Fujian bush it is linked to"
+      }
+    ],
+    "rev": 1,
+    "scope": "Arrival and early spread",
+    "text": "A legend told in Lugu has Lin Fengchi bringing plants from Fujian in 1855 and setting them on Dong Ding mountain. Where in Fujian the bush came from is unsettled: Anxi, the Wuyi mountains and Jian'ou are all put forward. What is on firmer ground is that under Japanese rule Qing Xin was one of four old strains recommended to Taiwan's tea farmers, and that it later served as a parent for new cultivars.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-qing-xin"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qing-xin:plant",
+    "pageId": "qing-xin",
+    "sectionKey": "plant",
+    "label": "A delicate bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Growth habit and where growers plant it",
+    "text": "Growers put up with a good deal for Qing Xin. It is a sensitive plant that sickens easily, above all low down, and its leaves are long and narrow, with side veins that leave the midrib at a slant. It does well in cold air, which is why it fills the high mountain gardens. It is not tied to them: one organic grower in Nantou has it thriving on a hill of 400 metres.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "global-tea-hut-2018-09-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "qing-xin:relatives",
     "pageId": "qing-xin",
     "sectionKey": "relatives",
@@ -375,6 +541,32 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2018-12-p43",
       "wikipedia-zh-yinji"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "red-seal:grade-a-story",
+    "pageId": "red-seal",
+    "sectionKey": "grade-a-story",
+    "label": "The words somebody cut out",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "red-seal"
+    },
+    "terms": [
+      {
+        "original": "甲级",
+        "pinyin": "jiǎjí",
+        "gloss": "Grade A"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Grade A wrappers, as Hong Kong tea house owners remembered them.",
+    "text": "The best Red Seal is packed with buds. It is thick and strong, with a scent of orchid. When it was new it was so harsh that Hong Kong drinkers didn't want it.\n\nTwo small words were printed on those wrappers, under the ring: Grade A. You would think that helped to sell them. But old Hong Kong tea house owners remember cakes where the seller had cut the two words out and pasted plain white paper over the hole. Perhaps the tea wouldn't sell, or it was going to a different buyer.\n\nThe patched cakes and the whole ones went into the same bamboo tubes. Today a case of twelve tubes may have ten or fifteen cakes with the words still there. It is the same tea inside, but those are the ones that cost the most, and their owners don't like to let them go.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43"
     ],
     "reviewState": "approved"
   },
@@ -767,184 +959,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "deng-rougui-2026",
       "wu-rougui-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:definition",
-    "pageId": "rou-gui",
-    "sectionKey": "definition",
-    "label": "A Wuyi bush named for a spice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and place among Wuyi teas",
-    "text": "Rou Gui is a Wuyi cultivar named with the Chinese word for cassia bark, the warm spice sold as Chinese cinnamon. The name points at a scent in the finished tea. Nothing is added: the note comes out of the leaf and its making. Once one named bush among hundreds on the mountain, it is now, with Shui Xian, one of the two that stand for Wuyi rock tea.",
-    "sourceIds": [
-      "zhang-wuyi-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:history",
-    "pageId": "rou-gui",
-    "sectionKey": "history",
-    "label": "From one rock to the whole mountain",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [
-      {
-        "original": "慧苑",
-        "pinyin": "Huìyuàn",
-        "gloss": "Huiyuan, a rock and temple site"
-      },
-      {
-        "original": "马枕峰",
-        "pinyin": "Mǎzhěn Fēng",
-        "gloss": "Mazhen Peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin and spread",
-    "text": "Rou Gui is one of the older named bushes of Wuyi, traced back to the Qing dynasty. Accounts do not agree on which rock it came from: Huiyuan and Mazhen Peak are the two named most often. For a long time it was one bush among many, and it was planted widely only from the 1960s on.",
-    "sourceIds": [
-      "global-tea-hut-2013-09-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:lookalikes",
-    "pageId": "rou-gui",
-    "sectionKey": "lookalikes",
-    "label": "Not to be confused with",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [
-      {
-        "original": "肉桂香",
-        "pinyin": "ròu guì xiāng",
-        "gloss": "cinnamon fragrance, a Dancong"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Confusable names",
-    "text": "Rou Gui Xiang, cinnamon fragrance, shares the spice in its name but is a Phoenix Dancong from Guangdong, a different strain. In Wuyi the usual companion is Shui Xian, and scent tells the two apart. Tasted side by side in a 2024 study, Rou Gui was plainly fruity with little wood in it, while Shui Xian was plainly woody with almost no fruit.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast",
-      "zhang-wuyi-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:notice",
-    "pageId": "rou-gui",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "General impressions across teas of the cultivar",
-    "text": "People often notice a warm, sharp spice like cassia bark, with fruit and flowers around it, a full, mellow, heavy liquor and a long sweet aftertaste. The spice is clearer in some teas than in others.",
-    "sourceIds": [
-      "xu-rougui-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:parentage",
-    "pageId": "rou-gui",
-    "sectionKey": "parentage",
-    "label": "Parents unknown",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [
-      {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Da Hong Pao, big red robe"
-      }
-    ],
-    "rev": 1,
-    "scope": "Parentage",
-    "text": "Rou Gui's parents are not known. When five classic Wuyi bushes, Rou Gui among them, were compared by their chloroplast DNA, which follows the mother's line only, they did not group together. That suggests Wuyi's bushes parted ways early. In a second comparison Rou Gui's nearest match was Da Hong Pao, so the two may share an old mother line.",
-    "sourceIds": [
-      "fan-wuyi-cp-2022",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:place-why",
-    "pageId": "rou-gui",
-    "sectionKey": "place-why",
-    "label": "The same bush on different ground",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [
-      {
-        "original": "正岩",
-        "pinyin": "zhèng yán",
-        "gloss": "true rock, the core area"
-      },
-      {
-        "original": "马头岩",
-        "pinyin": "Mǎtóu Yán",
-        "gloss": "Matou Rock, horse head rock"
-      },
-      {
-        "original": "慧苑坑",
-        "pinyin": "Huìyuàn Kēng",
-        "gloss": "Huiyuan ravine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Effect of growing place on the cultivar",
-    "text": "The same bush gives a different tea on different ground. A 2022 study compared Rou Gui from Matou Rock, which is a peak, from the Huiyuan ravine, and from ordinary gardens in Xin Village. The peak tea showed the cinnamon note most clearly and for longest. The ravine tea was the most floral and fruity. The village tea had some of the spice, but less of it. In a 2024 study one maker worked leaf from four areas, and for both Rou Gui and Shui Xian the tea from Zhengyan, the rock core, came out first with the tasting panel. Both sets were small, so they show that ground can shift the tea and not what every peak or ravine will give.",
-    "sourceIds": [
-      "xu-rougui-2022",
-      "zhang-wuyi-2024"
     ],
     "reviewState": "approved"
   }

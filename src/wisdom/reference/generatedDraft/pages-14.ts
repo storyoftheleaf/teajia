@@ -5,6 +5,171 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "shi-da-cha",
+    "slug": "shi-da-cha",
+    "kind": "cultivar",
+    "label": "Shi Da Cha (persimmon large leaf)",
+    "visibility": "public",
+    "nativeName": "柿大茶",
+    "growsIn": "taiping-county-anhui",
+    "leaf": "green",
+    "sourceIds": [
+      "zhou-2023-shidacha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Shi Da Cha is",
+        "sourceIds": [
+          "zhou-2023-shidacha"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "Named strains inside it",
+        "sourceIds": [
+          "zhou-2023-shidacha"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Where its flower comes from",
+        "sourceIds": [
+          "zhou-2023-shidacha"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shifeng-mountain-hangzhou",
+    "slug": "shifeng-mountain-hangzhou",
+    "kind": "tea_area",
+    "label": "Shifeng, Lion Peak",
+    "visibility": "public",
+    "nativeName": "狮峰",
+    "parentId": "west-lake-hangzhou",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2015-04-p9",
+      "wikipedia-longjing-en"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The peak above the Dragon Well",
+        "sourceIds": [
+          "global-tea-hut-2015-04-p9",
+          "wikipedia-longjing-en"
+        ]
+      },
+      {
+        "key": "dragon-king-history",
+        "label": "A drought and a dragon",
+        "sourceIds": [
+          "global-tea-hut-2015-04-p9"
+        ]
+      },
+      {
+        "key": "flat-leaf-history",
+        "label": "Leaves in the emperor's clothing",
+        "sourceIds": [
+          "global-tea-hut-2015-04-p9",
+          "wikipedia-longjing-en"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shizu-7132",
+    "slug": "shizu-7132",
+    "kind": "cultivar",
+    "label": "Shizu-7132",
+    "visibility": "public",
+    "nativeName": "静7132",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "coumarin-japan-green-tea-2009",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A cultivar with a number for a name",
+        "sourceIds": [
+          "coumarin-japan-green-tea-2009"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "The cherry leaf molecule",
+        "sourceIds": [
+          "coumarin-japan-green-tea-2009"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Its named daughter",
+        "sourceIds": [
+          "coumarin-japan-green-tea-2009",
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shizuoka",
+    "slug": "shizuoka",
+    "kind": "tea_area",
+    "label": "Shizuoka",
+    "visibility": "public",
+    "nativeName": "静岡県",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p13",
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en",
+      "yabukita-snp-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Shizuoka is",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "plants",
+        "label": "The home of Yabukita",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p13",
+          "yabukita-snp-2019"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Seeds, hand rolling and machines",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p29",
+          "yabukita-snp-2019"
+        ]
+      },
+      {
+        "key": "deep-steaming-why",
+        "label": "Why Shizuoka steams longer",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "global-tea-hut-2020-07-p29"
+        ]
+      }
+    ]
+  },
+  {
     "id": "shou",
     "slug": "shou",
     "kind": "tea_type",
@@ -14,6 +179,7 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "puer",
     "sourceIds": [
       "flagstaff-puer-hong-kong-2022",
+      "ifeng-guangdong-puer-2015",
       "mofcom-menghai-dayi-history",
       "pu-erh-microbiome-metabolites-2016",
       "pu-erh-pile-microbiome-2025",
@@ -48,6 +214,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "piling-history",
         "label": "The first attempts at piling",
         "sourceIds": []
+      },
+      {
+        "key": "fair-hall-story",
+        "label": "The tea that dried in the trade fair hall",
+        "sourceIds": [
+          "ifeng-guangdong-puer-2015"
+        ]
       },
       {
         "key": "piling-1973",
@@ -630,7 +803,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "糯米香",
     "classOf": "any",
     "leaf": "shou",
-    "sourceIds": [],
+    "sourceIds": [
+      "sohu-sticky-rice-herb-2017"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -641,6 +816,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "the-herb",
         "label": "The herb",
         "sourceIds": []
+      },
+      {
+        "key": "beside-the-house-story",
+        "label": "Growing beside the house",
+        "sourceIds": [
+          "sohu-sticky-rice-herb-2017"
+        ]
       },
       {
         "key": "common-impressions",
@@ -658,7 +840,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "酸柑茶",
     "classOf": "own",
     "leaf": "oolong-dark",
-    "sourceIds": [],
+    "sourceIds": [
+      "moa-suan-gan-cha-2014"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -669,6 +853,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "how-made",
         "label": "How it is made",
         "sourceIds": []
+      },
+      {
+        "key": "altar-fruit-story",
+        "label": "The fruit nobody could eat",
+        "sourceIds": [
+          "moa-suan-gan-cha-2014"
+        ]
       },
       {
         "key": "what-it-tells",
@@ -691,12 +882,21 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "台地茶",
     "classOf": "any",
     "leaf": "sheng",
-    "sourceIds": [],
+    "sourceIds": [
+      "sohu-terrace-tea-2017"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What garden bushes means",
         "sourceIds": []
+      },
+      {
+        "key": "salt-officer-story",
+        "label": "The salt officer who planted tea in rows",
+        "sourceIds": [
+          "sohu-terrace-tea-2017"
+        ]
       },
       {
         "key": "reading",
@@ -732,180 +932,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-taiping-houkui-zh"
         ]
-      }
-    ]
-  },
-  {
-    "id": "taiping-houkui",
-    "slug": "taiping-houkui",
-    "kind": "tea_type",
-    "label": "Taiping Houkui",
-    "visibility": "public",
-    "nativeName": "太平猴魁",
-    "parentId": "green",
-    "madeIn": [
-      "huangshan"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "houkui-floral-2026",
-      "taiping-houkui-regions-2024",
-      "wikipedia-taiping-houkui-en",
-      "wikipedia-taiping-houkui-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Taiping Houkui is",
-        "sourceIds": [
-          "taiping-houkui-regions-2024",
-          "wikipedia-taiping-houkui-zh"
-        ]
-      },
-      {
-        "key": "bush",
-        "label": "The persimmon large bush",
-        "sourceIds": [
-          "taiping-houkui-regions-2024",
-          "wikipedia-taiping-houkui-en"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Pressed, never rolled",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "From 1900, and a tale of monkeys",
-        "sourceIds": [
-          "wikipedia-taiping-houkui-en",
-          "wikipedia-taiping-houkui-zh"
-        ]
-      },
-      {
-        "key": "orchid-why",
-        "label": "Where the orchid comes from",
-        "sourceIds": [
-          "houkui-floral-2026",
-          "taiping-houkui-regions-2024"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "houkui-floral-2026",
-          "wikipedia-taiping-houkui-zh"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "taiwan",
-    "slug": "taiwan",
-    "kind": "major_region",
-    "label": "Taiwan",
-    "visibility": "public",
-    "nativeName": "台湾",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Taiwan is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Taiwan is known for in tea",
-        "sourceIds": []
-      },
-      {
-        "key": "areas",
-        "label": "How the tea areas sit on the island",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How tea came to Taiwan",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Taiwan on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "taiwan-oolong",
-    "slug": "taiwan-oolong",
-    "kind": "tea_type",
-    "label": "Taiwan oolong",
-    "visibility": "public",
-    "nativeName": "台灣烏龍茶",
-    "parentId": "oolong",
-    "madeIn": [
-      "taiwan"
-    ],
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Taiwan oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "high-mountain",
-        "label": "High mountain tea",
-        "sourceIds": []
-      },
-      {
-        "key": "dong-ding",
-        "label": "Dong Ding",
-        "sourceIds": []
-      },
-      {
-        "key": "baozhong",
-        "label": "Baozhong",
-        "sourceIds": []
-      },
-      {
-        "key": "oriental-beauty",
-        "label": "Oriental Beauty",
-        "sourceIds": []
-      },
-      {
-        "key": "muzha",
-        "label": "Muzha Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Taiwan oolong grew",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Taiwan oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Taiwan oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Taiwan oolong",
-        "sourceIds": []
       }
     ]
   }

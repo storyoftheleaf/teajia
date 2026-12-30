@@ -5,6 +5,248 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "fu-brick:definition",
+    "pageId": "fu-brick",
+    "sectionKey": "definition",
+    "label": "What sets Fu brick apart",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [
+      {
+        "original": "茯砖",
+        "pinyin": "fu zhuan",
+        "gloss": "Fu brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fu brick as a style",
+    "text": "Fu brick is the dark tea brick in which one fungus is raised on purpose. A 2022 study followed the making from fresh leaf to finished brick. Many microbes were at work early on, and after piling a different set of bacteria came to the front. By the time the golden flower had bloomed, one species, Aspergillus cristatus, made up more than 98% of all the fungi present. It has long gone to China's border lands, where herding peoples take it in milk tea or butter tea.",
+    "sourceIds": [
+      "xiang-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fu brick as a style",
+        "text": "Fu brick is the dark tea brick in which one fungus is raised on purpose. A 2022 study followed the making from fresh leaf to finished brick. Many microbes were at work early on, and after piling a different set of bacteria came to the front. By the time the golden flower had bloomed, one species, Aspergillus cristatus, made up more than 98% of all the fungi present. It has long gone to China's border lands, where herding peoples take it in milk tea or butter tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Quote opened; 98 percent and border use both in the paper",
+        "evidenceIds": [
+          "EVIDENCE-2F62F9BE7AEE404361CDC9AF",
+          "EVIDENCE-8259E8071E517E11F926ADE7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fu-brick:notice",
+    "pageId": "fu-brick",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fu brick in general; flower notes are on the golden flower page",
+    "text": "In Fu brick people often notice dried mushroom and herbs from the golden flower , a sweet and rounded cup, and, in some bricks from Hunan, a trace of pine wood.",
+    "sourceIds": [
+      "xiao-2022",
+      "yan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fu brick in general; flower notes are on the golden flower page",
+        "text": "In Fu brick people often notice dried mushroom and herbs from the golden flower , a sweet and rounded cup, and, in some bricks from Hunan, a trace of pine wood.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Matches the live golden flower page and its source; pine note opened",
+        "evidenceIds": [
+          "EVIDENCE-7AA4822C3F56ED053298E43E",
+          "EVIDENCE-3B69463935ADDBA32B8D4C0F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fu-brick:raw-leaf-why",
+    "pageId": "fu-brick",
+    "sectionKey": "raw-leaf-why",
+    "label": "Why the raw leaf matters to the flower",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "one controlled 2025 experiment",
+    "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf.",
+    "sourceIds": [
+      "zhao-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "one controlled 2025 experiment",
+        "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; all numbers match; cause softened to association as authors state",
+        "evidenceIds": [
+          "EVIDENCE-657147638809E5303D4C8C01",
+          "EVIDENCE-5B2367C78988D38EAD7D20E3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fu-brick:where-made",
+    "pageId": "fu-brick",
+    "sectionKey": "where-made",
+    "label": "Not only one province",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "comparison of bricks from five provinces",
+    "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask.",
+    "sourceIds": [
+      "xiao-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "comparison of bricks from five provinces",
+        "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract and sample list opened; one maker per province now said",
+        "evidenceIds": [
+          "EVIDENCE-180E54DE057993DE0858AFA3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fuding-da-bai:da-hao",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "da-hao",
+    "label": "Its neighbour, Fuding Da Hao",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福鼎大毫茶",
+        "pinyin": "Fuding Da Hao Cha",
+        "gloss": "Fuding big down tea"
+      },
+      {
+        "original": "汪家洋村",
+        "pinyin": "Wangjiayang cun",
+        "gloss": "Wangjiayang village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fuding Da Hao, chromosome sets and origin",
+    "text": "Fuding Da Hao, the big down of Fuding, is the other white tea bush of the city and easily taken for the same plant. It is a separate one. Its leaf is larger, its buds are even more thickly haired, and it has three sets of chromosomes, 45 in all, where most tea has two sets and 30. The 2026 study that read its genome collected it in Wangjiayang, the Fuding village that is its home. Both bushes go into white tea, and the names alone say nothing about how closely they are related.",
+    "sourceIds": [
+      "fddh-genome-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fuding Da Hao, chromosome sets and origin",
+        "text": "Fuding Da Hao, the big down of Fuding, is the other white tea bush of the city and easily taken for the same plant. It is a separate one. Its leaf is larger, its buds are even more thickly haired, and it has three sets of chromosomes, 45 in all, where most tea has two sets and 30. The 2026 study that read its genome collected it in Wangjiayang, the Fuding village that is its home. Both bushes go into white tea, and the names alone say nothing about how closely they are related.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Open genome study read; ploidy, village and leaf class are in it",
+        "evidenceIds": [
+          "EVIDENCE-25DDFB2FFF069792EF05FC74",
+          "EVIDENCE-3AC856F5DF7BC1B3F4170823",
+          "EVIDENCE-F2F913ECA3B0170D81F6E361"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fuding-da-bai:definition",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "definition",
+    "label": "What Fuding Da Bai is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福鼎大白茶",
+        "pinyin": "Fuding Da Bai Cha",
+        "gloss": "Fuding big white tea"
+      },
+      {
+        "original": "柏柳村",
+        "pinyin": "Bailiu cun",
+        "gloss": "Bailiu village"
+      }
+    ],
+    "rev": 1,
+    "scope": "name, plant type, home",
+    "text": "Fuding Da Bai, the big white tea of Fuding, is a cultivar from the north-east corner of Fujian, named for the white down on its large buds. It is a clone, every bush raised from a cutting of another. Its home is Bailiu village in Diantou, and it was approved as a national cultivar in 1985, among the first clonal tea bushes in China to be recognised at that level. It is now planted more widely than any other tea cultivar in the country.",
+    "sourceIds": [
+      "fuding-chloroplast-2023",
+      "wikipedia-fuding-dabai-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "name, plant type, home",
+        "text": "Fuding Da Bai, the big white tea of Fuding, is a cultivar from the north-east corner of Fujian, named for the white down on its large buds. It is a clone, every bush raised from a cutting of another. Its home is Bailiu village in Diantou, and it was approved as a national cultivar in 1985, among the first clonal tea bushes in China to be recognised at that level. It is now planted more widely than any other tea cultivar in the country.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia entry with registration number and chloroplast study both opened",
+        "evidenceIds": [
+          "EVIDENCE-0878EBA4F0FBB80273BE1716",
+          "EVIDENCE-2BE473578EFDE7A8F0A924C2",
+          "EVIDENCE-90710AE455A5D95E7904A130",
+          "EVIDENCE-D39DF4E3B4319C97DD37F3FA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "fuding-da-bai:down-why",
     "pageId": "fuding-da-bai",
     "sectionKey": "down-why",
@@ -723,255 +965,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "Fujian white style kit",
         "text": "Fuding grows two named cultivars, Fuding Da Bai and Fuding Da Hao, and Fuding Silver Needle is made from their buds; Fuding Da Bai comes from Bailiu village in Diantou and has plump buds heavy with white down. Zhenghe has its own, Zhenghe Da Bai, used for its Silver Needle and White Peony. Both replaced, mostly from the late 1800s on, the older small-leaf local plants grown from seed, called Cai Cha.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Fujian white kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fujian-white:definition",
-    "pageId": "fujian-white",
-    "sectionKey": "definition",
-    "label": "What Fujian white is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎白茶",
-        "pinyin": "fúdǐng báichá",
-        "gloss": "Fuding white tea"
-      },
-      {
-        "original": "政和白茶",
-        "pinyin": "zhènghé báichá",
-        "gloss": "Zhenghe white tea"
-      },
-      {
-        "original": "太姥山",
-        "pinyin": "tàimǔ shān",
-        "gloss": "Taimu Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Fujian is the home of white tea. Fuding and Zhenghe are its two leading counties, and Jianyang and Songxi make white tea too. Fuding is a coastal city in the north-east of the province, by the Zhejiang border, hilly over most of its land; its white tea is tied to Taimu Mountain, where the first mother tree and the first famous bud tea are placed. Fuding white tea is a protected origin name in China. Zhenghe is an inland mountain county further west.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fujian white style kit",
-        "text": "Fujian is the home of white tea. Fuding and Zhenghe are its two leading counties, and Jianyang and Songxi make white tea too. Fuding is a coastal city in the north-east of the province, by the Zhejiang border, hilly over most of its land; its white tea is tied to Taimu Mountain, where the first mother tree and the first famous bud tea are placed. Fuding white tea is a protected origin name in China. Zhenghe is an inland mountain county further west.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Fujian white kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fujian-white:fuding-and-zhenghe",
-    "pageId": "fujian-white",
-    "sectionKey": "fuding-and-zhenghe",
-    "label": "Fuding and Zhenghe",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Fuding buds are plumper and downier than Zhenghe's. In the cup, Fuding is most often called the lighter, fresher, more floral style, and Zhenghe the fuller, thicker, mellower one. That is the trade's comparison of the two places, not a rule for every tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fujian white style kit",
-        "text": "Fuding buds are plumper and downier than Zhenghe's. In the cup, Fuding is most often called the lighter, fresher, more floral style, and Zhenghe the fuller, thicker, mellower one. That is the trade's comparison of the two places, not a rule for every tea.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Fujian white kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fujian-white:grades",
-    "pageId": "fujian-white",
-    "sectionKey": "grades",
-    "label": "Grades",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白毫银针",
-        "pinyin": "báiháo yínzhēn",
-        "gloss": "Silver Needle"
-      },
-      {
-        "original": "白牡丹",
-        "pinyin": "bái mǔdān",
-        "gloss": "White Peony"
-      },
-      {
-        "original": "贡眉",
-        "pinyin": "gòngméi",
-        "gloss": "Gong Mei"
-      },
-      {
-        "original": "寿眉",
-        "pinyin": "shòuméi",
-        "gloss": "Shou Mei"
-      },
-      {
-        "original": "新工艺白茶",
-        "pinyin": "xīn gōngyì báichá",
-        "gloss": "new-craft white tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "Fujian white style kit",
-    "text": "The trade sorts Fujian white tea by how the leaf was picked. Silver Needle is buds alone. White Peony is a bud with one or two young leaves. Gong Mei has more leaf than bud, and Shou Mei is the mature-leaf grade, with large leaves and few or no buds, often from later picks. The national standard also uses Gong Mei for leaf from bushes grown from seed, whatever its size. Fuding also makes a separate new-craft white tea, xin gongyi, which is lightly rolled after withering and is darker in the cup.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fujian white style kit",
-        "text": "The trade sorts Fujian white tea by how the leaf was picked. Silver Needle is buds alone. White Peony is a bud with one or two young leaves. Gong Mei has more leaf than bud, and Shou Mei is the mature-leaf grade, with large leaves and few or no buds, often from later picks. Fuding also makes a separate new-craft white tea, xin gongyi, which is lightly rolled after withering and is darker in the cup.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Fujian white kit 2026-11-25",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Fujian white style kit",
-        "text": "The trade sorts Fujian white tea by how the leaf was picked. Silver Needle is buds alone. White Peony is a bud with one or two young leaves. Gong Mei has more leaf than bud, and Shou Mei is the mature-leaf grade, with large leaves and few or no buds, often from later picks. The national standard also uses Gong Mei for leaf from bushes grown from seed, whatever its size. Fuding also makes a separate new-craft white tea, xin gongyi, which is lightly rolled after withering and is darker in the cup.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fujian-white:history",
-    "pageId": "fujian-white",
-    "sectionKey": "history",
-    "label": "How Fujian white began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "White tea in its present form is a Qing dynasty tea of the 1700s and 1800s, first from Fuding or Jianyang and from Zhenghe later in the 1800s. Fuding Silver Needle was first sold abroad around 1890. The stories of Taimu and older uses of the name white tea are legend, kept apart from this record.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fujian white style kit",
-        "text": "White tea in its present form is a Qing dynasty tea of the 1700s and 1800s, first from Fuding or Jianyang and from Zhenghe later in the 1800s. Fuding Silver Needle was first sold abroad around 1890. The stories of Taimu and older uses of the name white tea are legend, kept apart from this record.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Fujian white kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fujian-white:making",
-    "pageId": "fujian-white",
-    "sectionKey": "making",
-    "label": "How Fujian white is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Two steps make it: withering, then drying at low heat, with no fixing and no rolling for the classic grades. The leaf is withered in the sun, indoors in moving air, indoors with gentle warmth, or by a mix of these, as the weather and the leaf allow, usually for two to three days. It is then dried at low heat, over charcoal or by machine, until it keeps.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fujian white style kit",
-        "text": "Two steps make it: withering, then drying at low heat, with no fixing and no rolling for the classic grades. The leaf is withered in the sun, indoors in moving air, indoors with gentle warmth, or by a mix of these, as the weather and the leaf allow, usually for two to three days. It is then dried at low heat, over charcoal or by machine, until it keeps.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Fujian white kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fujian-white:notice-aged",
-    "pageId": "fujian-white",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Fujian white",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Jujube or dried dates, herbs and medicine, wood, honey and dried fruit, a deeper, redder liquor, a thicker, rounder body, and less lift in the scent than a young tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fujian white style kit",
-        "text": "Jujube or dried dates, herbs and medicine, wood, honey and dried fruit, a deeper, redder liquor, a thicker, rounder body, and less lift in the scent than a young tea.",
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the Fujian white kit 2026-11-25",
         "evidenceIds": []

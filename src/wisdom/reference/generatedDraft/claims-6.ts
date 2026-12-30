@@ -5,6 +5,92 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "basket-tea:definition",
+    "pageId": "basket-tea",
+    "sectionKey": "definition",
+    "label": "A package that is also the mould",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [
+      {
+        "original": "篓装",
+        "pinyin": "lou zhuang",
+        "gloss": "basket packed"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liu Bao",
+        "gloss": "dark tea of Guangxi"
+      },
+      {
+        "original": "六安茶",
+        "pinyin": "Liu An",
+        "gloss": "basket tea of Qimen"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dark teas sold and aged in their baskets",
+    "text": "Basket tea, lou zhuang, is dark tea pressed into a woven bamboo basket and kept in it. The basket shapes the tea, carries it and stays around it while it ages. Liu Bao from Guangxi and Liu An from Qimen are the two met most often, and Anhua in Hunan packs some of its dark tea this way too. The word names the package, so it says nothing about the age or quality of what is inside.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dark teas sold and aged in their baskets",
+        "text": "Basket tea, lou zhuang, is dark tea pressed into a woven bamboo basket and kept in it. The basket shapes the tea, carries it and stays around it while it ages. Liu Bao from Guangxi and Liu An from Qimen are the two met most often, and Anhua in Hunan packs some of its dark tea this way too. The word names the package, so it says nothing about the age or quality of what is inside.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-241EE9980F87FFB5D4BA6E43"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "basket-tea:history",
+    "pageId": "basket-tea",
+    "sectionKey": "history",
+    "label": "Packed for the boat",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu Bao's move to pressed baskets and river trade",
+    "text": "Loose leaf broke on the road and took up room. Liu Bao makers found that steaming the leaf and pressing it in fitted two and a half to five times as much into the same basket and saved it from crushing on the way to Guangdong, Hong Kong and Southeast Asia. The first stage was by raft along the river. Splashing water and hot sun kept the baskets damp and warm, and one Liu Bao writer credits that journey with starting the ageing.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-12-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao's move to pressed baskets and river trade",
+        "text": "Loose leaf broke on the road and took up room. Liu Bao makers found that steaming the leaf and pressing it in fitted two and a half to five times as much into the same basket and saved it from crushing on the way to Guangdong, Hong Kong and Southeast Asia. The first stage was by raft along the river. Splashing water and hot sun kept the baskets damp and warm, and one Liu Bao writer credits that journey with starting the ageing.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-F9DD21CBE619A67AA8682CBA",
+          "EVIDENCE-4DBBE0D42C1B4A1CC0085530"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "basket-tea:making",
     "pageId": "basket-tea",
     "sectionKey": "making",
@@ -864,89 +950,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-6D9A0990607C443579454B6B",
           "EVIDENCE-4AB48C309CA561FD7A4C4DC1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun-qunti:definition",
-    "pageId": "bi-luo-chun-qunti",
-    "sectionKey": "definition",
-    "label": "What the Qunti is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bi-luo-chun-qunti"
-    },
-    "terms": [
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      },
-      {
-        "original": "洞庭山",
-        "pinyin": "dong ting shan",
-        "gloss": "Dongting mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the population is and where.",
-    "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023",
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the population is and where.",
-        "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chinese Wikipedia and Lei 2023 opened",
-        "evidenceIds": [
-          "EVIDENCE-864766BF14E0CD80DE9DC766",
-          "EVIDENCE-CB7B46CA1666A776F4BA4988"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun-qunti:spread-why",
-    "pageId": "bi-luo-chun-qunti",
-    "sectionKey": "spread-why",
-    "label": "How far apart the bushes are",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bi-luo-chun-qunti"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "95 sampled plants in one study.",
-    "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "95 sampled plants in one study.",
-        "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Lei 2023 results opened, caffeine and leaf length figures checked",
-        "evidenceIds": [
-          "EVIDENCE-7BCE4313591D8A8C5C55EA95",
-          "EVIDENCE-6D9A0990607C443579454B6B",
-          "EVIDENCE-A107D3D9F97257773F77D813"
         ]
       }
     ],

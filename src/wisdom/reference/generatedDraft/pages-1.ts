@@ -13,7 +13,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "\"\"",
     "parentId": "shou",
     "classOf": "shou",
-    "sourceIds": [],
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -24,6 +26,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "reading-the-number",
         "label": "How to read the four digits",
         "sourceIds": []
+      },
+      {
+        "key": "before-numbers-story",
+        "label": "Before the numbers",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p43"
+        ]
       },
       {
         "key": "what-it-does-not-say",
@@ -921,60 +930,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "hu-tea-germplasm-2014"
         ]
-      }
-    ]
-  },
-  {
-    "id": "bamboo-tube",
-    "slug": "bamboo-tube",
-    "kind": "leaf_grade",
-    "label": "Bamboo tube tea",
-    "visibility": "public",
-    "nativeName": "竹筒茶",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "dixu-aroma-2025",
-      "global-tea-hut-2017-08-p21",
-      "global-tea-hut-2018-12-p19",
-      "wikipedia-puer"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Tea moulded by bamboo",
-        "sourceIds": [
-          "dixu-aroma-2025",
-          "global-tea-hut-2018-12-p19",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Fill, roast, tamp, fill",
-        "sourceIds": [
-          "dixu-aroma-2025"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "An old use of a handy vessel",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p21",
-          "global-tea-hut-2018-12-p19"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "Why it smells of wood",
-        "sourceIds": [
-          "dixu-aroma-2025"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

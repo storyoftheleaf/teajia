@@ -3,6 +3,121 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "oolong:definition",
+    "pageId": "oolong",
+    "sectionKey": "definition",
+    "label": "What oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "乌龙茶",
+        "pinyin": "wūlóng chá",
+        "gloss": "oolong tea"
+      },
+      {
+        "original": "青茶",
+        "pinyin": "qīng chá",
+        "gloss": "blue-green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:families",
+    "pageId": "oolong",
+    "sectionKey": "families",
+    "label": "The four families",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "岩韵",
+        "pinyin": "yán yùn",
+        "gloss": "rock rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:families-why",
+    "pageId": "oolong",
+    "sectionKey": "families-why",
+    "label": "Same making, different leaf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Same making, different leaf",
+    "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
+    "sourceIds": [
+      "oolong-yunnan-fujian-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:history",
+    "pageId": "oolong",
+    "sectionKey": "history",
+    "label": "How oolong began",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:making",
+    "pageId": "oolong",
+    "sectionKey": "making",
+    "label": "How oolong is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "做青",
+        "pinyin": "zuò qīng",
+        "gloss": "tossing the leaf in rounds"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "oolong:making-why",
     "pageId": "oolong",
     "sectionKey": "making-why",
@@ -590,6 +705,29 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "pasha:tied-branches-story",
+    "pageId": "pasha",
+    "sectionKey": "tied-branches-story",
+    "label": "They tied the branches down",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Local telling on the old trees and villages of Pasha.",
+    "text": "The old tea trees on Pasha are strikingly tall, with branches that shoot high into the air. They look like trees nobody ever touched. It was the other way round.\n\nThe Hani here never cut a tea tree to keep it low. They bent the top branches over and tied them to the branches underneath, so that the tree grew downwards. After 1949 people stopped doing it. The ties came off, and the branches sprang back up and kept going.\n\nThe village has grown in its own way too. When a Hani village reached about a hundred houses, some of the families left and began a new one. Seven or eight villages have come out of Old Pasha like that. One of them is Lao Banzhang, whose tea is now far more famous than Pasha's.\n\nThe tea runs on between them. From Old Pasha you can walk the old path toward Hekai for two hours and still be among tea trees.\n\nIn 2011 a visitor found one of the old trees lying dead beside the road. Somebody had already bought it, to decorate a tea shop.",
+    "sourceIds": [
+      "sina-pasha-visit-2011",
+      "sohu-pasha-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "pasha:where-it-is",
     "pageId": "pasha",
     "sectionKey": "where-it-is",
@@ -798,162 +936,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
     "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-shui-xian:classes",
-    "pageId": "phoenix-shui-xian",
-    "sectionKey": "classes",
-    "label": "Dark leaf and pale leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "phoenix-shui-xian"
-    },
-    "terms": [
-      {
-        "original": "乌叶",
-        "pinyin": "wu ye",
-        "gloss": "dark leaf"
-      },
-      {
-        "original": "白叶",
-        "pinyin": "bai ye",
-        "gloss": "pale leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "The 1964 sorting",
-    "text": "In 1964 China's Tea Research Institute sorted Phoenix Shui Xian into thirteen kinds, and most were classed as either wu ye, dark leaf, or bai ye, pale leaf. The same words still run through Dancong names today, in Da Wu Ye, big dark leaf, and in Bai Ye, the pale bush behind much honey orchid tea.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-shui-xian:definition",
-    "pageId": "phoenix-shui-xian",
-    "sectionKey": "definition",
-    "label": "The stock all Dancong came from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "phoenix-shui-xian"
-    },
-    "terms": [
-      {
-        "original": "凤凰水仙",
-        "pinyin": "feng huang shui xian",
-        "gloss": "phoenix narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity and relation to Dancong",
-    "text": "Phoenix Shui Xian is the old seed grown tea of Phoenix Mountain, and every Dancong strain was picked out of it by growers. It is a whole population and not one plant: leaves differ in shape and colour from bush to bush, and so does the time they are ready to pick. It is not the Shui Xian of Fujian, which only shares the name. When the leaf is not good enough to be kept apart as a single bush tea, it is still sold plainly as Shui Xian.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-shui-xian:name",
-    "pageId": "phoenix-shui-xian",
-    "sectionKey": "name",
-    "label": "From bird beak to narcissus",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "phoenix-shui-xian"
-    },
-    "terms": [
-      {
-        "original": "鸟嘴茶",
-        "pinyin": "niao zui cha",
-        "gloss": "bird beak tea"
-      },
-      {
-        "original": "红茵",
-        "pinyin": "hong yin",
-        "gloss": "an older local tea bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Names through time",
-    "text": "The mountain people called it Niao Zui, bird beak, after the hooked tip of the leaf. The name Shui Xian, narcissus, is said to have been in use as early as 1915, and tea officials made it the formal one in 1956. In 1985 it was certified as a national variety of China. A local scholar describes an older ancestor, a local bush called Hong Yin, from which growers raised the bird beak tea.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phongsali:border-story",
-    "pageId": "phongsali",
-    "sectionKey": "border-story",
-    "label": "The trees that ended up in another country",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phongsali"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Phongsali and the farmer Insay, as told in 2012 and 2015.",
-    "text": "The large-leaf trees don't stop at the Chinese line. The old name for leaf from the other side was border tea, and it was meant as an insult.\n\nPhongsali is the far north of Laos, pushed up between Yunnan and Vietnam. It was once part of Xishuangbanna. When the French drew their border, the trees ended up in another country.\n\nIn the village of Ban Payasi, at 1,500 metres, a farmer named Insay had tea trees said to be 300 to 400 years old. Reaching him took about three days, much of it by river. Some Russian tea lovers found him and helped carry his tea to the world. Because buyers looked down on border tea, the big money that changed Yunnan's villages stayed away for years.",
-    "sourceIds": [
-      "global-tea-hut-2012-11-p02",
-      "global-tea-hut-2015-10-p03"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phongsali:caravan-history",
-    "pageId": "phongsali",
-    "sectionKey": "caravan-history",
-    "label": "On the road out of Yiwu",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phongsali"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The old caravan road from Yiwu through Phongsali.",
-    "text": "One of the old roads out of Yiwu came through here. Horse caravans carried pu'er to Phongsali, then on to Hanoi, where a train took it to the sea at Haiphong.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phongsali:where-it-is",
-    "pageId": "phongsali",
-    "sectionKey": "where-it-is",
-    "label": "Where Phongsali is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phongsali"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Where the province is, its capital and weather.",
-    "text": "Phongsali is the northernmost province of Laos, with Yunnan on one side and Vietnam on the other. Its capital, also called Phongsali, sits on the slopes of a mountain named Phu Fa, 1,625 metres high. Winters are cold and foggy, summers warm and rainy.",
-    "sourceIds": [
-      "global-tea-hut-2015-10-p03"
-    ],
     "reviewState": "approved"
   }
 ];

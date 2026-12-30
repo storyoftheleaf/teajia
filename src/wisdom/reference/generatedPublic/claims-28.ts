@@ -3,6 +3,122 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "miyazaki-prefecture:where-it-is",
+    "pageId": "miyazaki-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Miyazaki is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miyazaki"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Miyazaki Prefecture",
+    "text": "Miyazaki is on the Pacific side of southern Kyushu, next to Kagoshima, mild near the sea and mountainous inland. It is one of the Kyushu prefectures where tea matters, growing steamed green tea and also keeping up the older pan-fired kind.",
+    "sourceIds": [
+      "wikipedia-en-kamairicha-2026",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mo-li-xiang-dancong:definition",
+    "pageId": "mo-li-xiang-dancong",
+    "sectionKey": "definition",
+    "label": "Jasmine without the flower",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mo-li-xiang-dancong"
+    },
+    "terms": [
+      {
+        "original": "茉莉香",
+        "pinyin": "mo li xiang",
+        "gloss": "jasmine fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and how it differs from jasmine tea",
+    "text": "Mo Li Xiang is the jasmine scent of Phoenix Dancong. It is easy to mistake for jasmine tea, but the two are made in different ways: jasmine tea is laid with fresh blossoms until it takes their smell, and this is an oolong whose own leaf recalls the flower. It is the tenth in most lists of the ten scents, and it is a small family, with a couple of named bushes.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moc-chau-son-la:plateau",
+    "pageId": "moc-chau-son-la",
+    "sectionKey": "plateau",
+    "label": "A cool plateau between two rivers",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "moc chau"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Height and climate",
+    "text": "The plateau averages a little over 1,050 metres, with a mean temperature near 19 degrees. It lies between the Da River to the north east and the Ma River to the south west, and its climate has both subtropical and temperate highland traits.",
+    "sourceIds": [
+      "wikipedia-moc-chau"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moc-chau-son-la:tea-and-people",
+    "pageId": "moc-chau-son-la",
+    "sectionKey": "tea-and-people",
+    "label": "Green hills and their people",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "moc chau"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tea landscape and communities",
+    "text": "Tea hills are one of the sights Moc Chau is visited for, along with dairy farming and waterfalls, and green tea is the tea most tied to them. The area is home to Tai and Muong communities, among others. Its old name comes from the Black Tai language.",
+    "sourceIds": [
+      "wikipedia-moc-chau"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moc-chau-son-la:where-it-is",
+    "pageId": "moc-chau-son-la",
+    "sectionKey": "where-it-is",
+    "label": "Where Moc Chau is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "moc chau"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Location and administrative status",
+    "text": "Moc Chau is an upland area of Son La province in north western Vietnam, about 200 kilometres from Hanoi by road. Son La is large, hilly country of plateaus and valleys that shares a long border with Laos. Moc Chau was long a district of its own, and the plateau still goes by its name.",
+    "sourceIds": [
+      "wikipedia-moc-chau",
+      "wikipedia-son-la"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "mother-tree:definition",
     "pageId": "mother-tree",
     "sectionKey": "definition",
@@ -845,110 +961,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "ctma-nanqiao-company"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:altitude-bands",
-    "pageId": "nantou",
-    "sectionKey": "altitude-bands",
-    "label": "Low, middle and high Nantou",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the trade divides Nantou tea country by height; general, not exact ranges.",
-    "text": "The trade splits Nantou's tea country by height. Low hills such as Mingjian grow tea for volume. The middle belt, around Zhushan, Sun Moon Lake and Dong Ding, is where roasted oolong is at home. Above about a thousand metres, around Shan Lin Xi and the high ground of Ren'ai Township, the gardens are cool and misty and make the light, sweet high mountain style. Which style a Nantou oolong follows depends on where in the county it grew, so the county name alone does not tell you whether it will be roasted or green and floral.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:lugu-dong-ding",
-    "pageId": "nantou",
-    "sectionKey": "lugu-dong-ding",
-    "label": "Lugu and Dong Ding",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu; Dong Ding township"
-      }
-    ],
-    "rev": 2,
-    "scope": "Where Lugu and Dong Ding sit within Nantou; does not define Dong Ding oolong itself.",
-    "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Dong Ding page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:ren-ai-and-lishan",
-    "pageId": "nantou",
-    "sectionKey": "ren-ai-and-lishan",
-    "label": "Ren'ai Township and Lishan",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "仁愛",
-        "pinyin": "Rén'ài",
-        "gloss": "Ren'ai Township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ren'ai Township's high mountain tea, and that Lishan and Alishan are in other counties; Dayuling's county is disputed.",
-    "text": "Ren'ai Township, in the east of Nantou, grows high mountain tea at roughly 1,100 to 2,000 metres. Lishan is next door but is not in Nantou. Sources place it in Taichung, and sellers sell it as its own name for tea grown above about 1,800 metres. Teas from the high ground between the two, such as Dayuling, are placed in different counties by different sources, so a seller's county for them is not safe to assume. Alishan, often named with these, is in Chiayi County.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:shan-lin-xi",
-    "pageId": "nantou",
-    "sectionKey": "shan-lin-xi",
-    "label": "Shan Lin Xi",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "杉林溪",
-        "pinyin": "Shānlínxī",
-        "gloss": "Shan Lin Xi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shan Lin Xi's county, township and character; altitude stated as disputed.",
-    "text": "Shan Lin Xi is a high mountain tea area in Zhushan Township, in Nantou, and it is described as lying near Dong Ding. Its gardens are among the county's highest and are known for bamboo forest, mist and steep slopes. Places quote its altitude differently, from the low hundreds of metres up to about 1,950 metres in one account and 1,600 to 1,800 metres in another, so no single range is safe to state.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

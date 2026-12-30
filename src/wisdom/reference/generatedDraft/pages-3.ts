@@ -5,6 +5,84 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "charcoal-roast",
+    "slug": "charcoal-roast",
+    "kind": "leaf_grade",
+    "label": "Charcoal roast",
+    "visibility": "public",
+    "nativeName": "炭焙",
+    "classOf": "any",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p01",
+      "global-tea-hut-2013-11-p03",
+      "global-tea-hut-2015-01-p19",
+      "graphene-reheat-2025",
+      "qidan-kinetics-2025",
+      "tieguanyin-roast-2021",
+      "wuyi-roast-levels-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A second craft after making",
+        "sourceIds": [
+          "global-tea-hut-2015-01-p19"
+        ]
+      },
+      {
+        "key": "charcoal",
+        "label": "Embers under ash",
+        "sourceIds": [
+          "global-tea-hut-2012-06-p01",
+          "global-tea-hut-2013-11-p03"
+        ]
+      },
+      {
+        "key": "electric",
+        "label": "Charcoal and electric",
+        "sourceIds": [
+          "global-tea-hut-2012-06-p01",
+          "global-tea-hut-2015-01-p19",
+          "graphene-reheat-2025"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From the shop to the farm",
+        "sourceIds": [
+          "global-tea-hut-2013-11-p03",
+          "global-tea-hut-2015-01-p19"
+        ]
+      },
+      {
+        "key": "heat-why",
+        "label": "What a hotter fire trades away",
+        "sourceIds": [
+          "qidan-kinetics-2025",
+          "tieguanyin-roast-2021"
+        ]
+      },
+      {
+        "key": "theanine-why",
+        "label": "Where the theanine goes",
+        "sourceIds": [
+          "qidan-kinetics-2025",
+          "tieguanyin-roast-2021",
+          "wuyi-roast-levels-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2015-01-p19",
+          "qidan-kinetics-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "chiang-rai-province",
     "slug": "chiang-rai-province",
     "kind": "major_region",
@@ -431,7 +509,10 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "大雪山",
     "parentId": "yunnan",
     "leaf": "sheng",
-    "sourceIds": [],
+    "sourceIds": [
+      "jiemian-lincang-2017",
+      "thepaper-tea-mountains-2022"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -447,6 +528,14 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "wild-trees",
         "label": "Wild trees in the forest",
         "sourceIds": []
+      },
+      {
+        "key": "dry-year-story",
+        "label": "The year the bamboo died",
+        "sourceIds": [
+          "jiemian-lincang-2017",
+          "thepaper-tea-mountains-2022"
+        ]
       },
       {
         "key": "wild-and-old",
@@ -571,7 +660,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "大理",
     "parentId": "yunnan",
     "leaf": "sheng",
-    "sourceIds": [],
+    "sourceIds": [
+      "xu-xiake-diary-dian-8"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -592,6 +683,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "grown-in-dali",
         "label": "Tea grown in Dali",
         "sourceIds": []
+      },
+      {
+        "key": "flowering-tea-story",
+        "label": "The horse that neighed and the tree that flowered",
+        "sourceIds": [
+          "xu-xiake-diary-dian-8"
+        ]
       }
     ]
   },
@@ -859,91 +957,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "brewing-pressed",
         "label": "Breaking a pressed dark tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "dian-hong",
-    "slug": "dian-hong",
-    "kind": "tea_type",
-    "label": "Dian Hong (Yunnan red)",
-    "visibility": "public",
-    "nativeName": "滇红",
-    "parentId": "red",
-    "madeIn": [
-      "lincang"
-    ],
-    "sourceIds": [
-      "black-tea-assamica-processing-metabolomics-2024",
-      "global-tea-hut-2017-02-p3",
-      "global-tea-hut-2017-08-p21",
-      "paper-dian-hong-war-2020",
-      "zhwiki-dianhong"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Dian Hong is",
-        "sourceIds": []
-      },
-      {
-        "key": "large-leaf",
-        "label": "Why the large leaf matters",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "The tea that was meant to buy guns",
-        "sourceIds": [
-          "paper-dian-hong-war-2020"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "The first batch to London",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p21",
-          "zhwiki-dianhong"
-        ]
-      },
-      {
-        "key": "definition-tcm",
-        "label": "Yang to pu'er's yin",
-        "sourceIds": [
-          "global-tea-hut-2017-02-p3"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How Dian Hong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "making-why",
-        "label": "What the leaf does while it is made",
-        "sourceIds": [
-          "black-tea-assamica-processing-metabolomics-2024"
-        ]
-      },
-      {
-        "key": "old-tree-and-sun-dried",
-        "label": "Old-tree and sun-dried red",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping Dian Hong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Dian Hong",
         "sourceIds": []
       },
       {

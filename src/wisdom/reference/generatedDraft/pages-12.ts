@@ -5,6 +5,152 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "pasha",
+    "slug": "pasha",
+    "kind": "tea_area",
+    "label": "Pasha",
+    "visibility": "public",
+    "nativeName": "帕沙",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p17",
+      "global-tea-hut-2021-07-p41",
+      "sina-pasha-visit-2011",
+      "sohu-pasha-2019",
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Pasha is",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p17",
+          "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "A high, misty mountain",
+        "sourceIds": [
+          "wang-xishuangbanna-metabolomics-2026"
+        ]
+      },
+      {
+        "key": "gardens-and-people",
+        "label": "Hani gardens around the villages",
+        "sourceIds": []
+      },
+      {
+        "key": "tied-branches-story",
+        "label": "They tied the branches down",
+        "sourceIds": [
+          "sina-pasha-visit-2011",
+          "sohu-pasha-2019"
+        ]
+      },
+      {
+        "key": "against-neighbours",
+        "label": "The quieter neighbour",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "height-why",
+        "label": "Why the high sample smelled more of flowers",
+        "sourceIds": [
+          "wang-xishuangbanna-metabolomics-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phoenix-mountain",
+    "slug": "phoenix-mountain",
+    "kind": "major_region",
+    "label": "Phoenix Mountain",
+    "visibility": "public",
+    "nativeName": "凤凰山",
+    "parentId": "guangdong",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "tea-shading-2022"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Phoenix Mountain is",
+        "sourceIds": []
+      },
+      {
+        "key": "mist-and-climate",
+        "label": "Mist, cool air and slow leaf",
+        "sourceIds": []
+      },
+      {
+        "key": "mist-and-climate-why",
+        "label": "What mist does to the leaf",
+        "sourceIds": [
+          "tea-shading-2022"
+        ]
+      },
+      {
+        "key": "wudong-and-villages",
+        "label": "Wudong and the other gardens",
+        "sourceIds": []
+      },
+      {
+        "key": "old-trees",
+        "label": "The old trees",
+        "sourceIds": []
+      },
+      {
+        "key": "people",
+        "label": "The people of the mountain",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "phoenix-shui-xian",
+    "slug": "phoenix-shui-xian",
+    "kind": "cultivar",
+    "label": "Phoenix Shui Xian",
+    "visibility": "public",
+    "nativeName": "凤凰水仙",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The stock all Dancong came from",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23",
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "name",
+        "label": "From bird beak to narcissus",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "classes",
+        "label": "Dark leaf and pale leaf",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
     "id": "phongsali",
     "slug": "phongsali",
     "kind": "major_region",
@@ -825,159 +971,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Full of the savoury acids",
         "sourceIds": [
           "hung-taiwan-native-teas-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "qing-zhuan",
-    "slug": "qing-zhuan",
-    "kind": "tea_type",
-    "label": "Qing zhuan, Hubei green brick",
-    "visibility": "public",
-    "nativeName": "青砖茶",
-    "parentId": "dark",
-    "leaf": "dark",
-    "sourceIds": [
-      "feng-2020",
-      "feng-2023",
-      "zh-wikipedia-yangloudong-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Qing zhuan is",
-        "sourceIds": [
-          "feng-2020"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How the brick is made",
-        "sourceIds": [
-          "feng-2020"
-        ]
-      },
-      {
-        "key": "pile-why",
-        "label": "What happens in the pile",
-        "sourceIds": [
-          "feng-2020",
-          "feng-2023"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Yangloudong and the road north",
-        "sourceIds": [
-          "zh-wikipedia-yangloudong-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "que-she",
-    "slug": "que-she",
-    "kind": "cultivar",
-    "label": "Que She",
-    "visibility": "public",
-    "nativeName": "雀舌",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Que She is",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage",
-        "label": "A child of the Red Robe",
-        "sourceIds": []
-      },
-      {
-        "key": "leaf-why",
-        "label": "Small leaf, rich in theanine",
-        "sourceIds": [
-          "chen-2018-wuyi-metabolites"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "red",
-    "slug": "red",
-    "kind": "tea_family",
-    "label": "Red tea (hong cha)",
-    "visibility": "public",
-    "nativeName": "红茶",
-    "sourceIds": [
-      "black-tea-aroma-stress-2018"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What red tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How red tea is made",
-        "sourceIds": []
-      },
-      {
-        "key": "whole-and-broken",
-        "label": "Whole leaf and broken leaf",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How red tea spread",
-        "sourceIds": []
-      },
-      {
-        "key": "wild",
-        "label": "What wild means on a tea",
-        "sourceIds": []
-      },
-      {
-        "key": "old-method-line",
-        "label": "Old-method in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "old-method",
-        "label": "What old-method means on a red tea",
-        "sourceIds": []
-      },
-      {
-        "key": "old-method-why",
-        "label": "What sun drying changes",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping red tea",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing red tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions-mind",
-        "label": "Smelling black tea under pressure",
-        "sourceIds": [
-          "black-tea-aroma-stress-2018"
         ]
       }
     ]

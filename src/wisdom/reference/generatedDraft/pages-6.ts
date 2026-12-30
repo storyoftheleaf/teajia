@@ -5,6 +5,70 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "high-mountain",
+    "slug": "high-mountain",
+    "kind": "leaf_grade",
+    "label": "High mountain (gao shan)",
+    "visibility": "public",
+    "nativeName": "高山",
+    "classOf": "any",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "chen-altitude-2014",
+      "global-tea-hut-2016-09-p17",
+      "global-tea-hut-2018-06-p25",
+      "ren-altitude-2025",
+      "wikipedia-zh-gaoshan",
+      "wu-altitude-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What high mountain means",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p25"
+        ]
+      },
+      {
+        "key": "taiwan-line",
+        "label": "Taiwan's thousand metres",
+        "sourceIds": [
+          "wikipedia-zh-gaoshan"
+        ]
+      },
+      {
+        "key": "elsewhere",
+        "label": "Where it promises less",
+        "sourceIds": [
+          "ren-altitude-2025"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How Taiwan went uphill",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p17",
+          "wikipedia-zh-gaoshan"
+        ]
+      },
+      {
+        "key": "altitude-why",
+        "label": "Cool air and a gentler leaf",
+        "sourceIds": [
+          "chen-altitude-2014",
+          "wu-altitude-2025"
+        ]
+      },
+      {
+        "key": "more-than-height",
+        "label": "What height does not settle",
+        "sourceIds": [
+          "ren-altitude-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "hojicha",
     "slug": "hojicha",
     "kind": "tea_type",
@@ -913,58 +977,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A parent of the first tea gene map",
         "sourceIds": [
           "tea-ssr-map-2014"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "japan",
-    "slug": "japan",
-    "kind": "major_region",
-    "label": "Japan",
-    "visibility": "public",
-    "nativeName": "日本",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p29",
-      "japan-breeding-review-2026",
-      "wikipedia-en-history-of-tea-in-japan-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en",
-      "yabukita-snp-2019"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Japan's tea grows",
-        "sourceIds": [
-          "wikipedia-en-tea-in-japan-2026",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "What Japan is known for",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How tea came to Japan",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p29",
-          "wikipedia-en-history-of-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "plants-why",
-        "label": "Why Uji and Shizuoka differ in their old bushes",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "yabukita-snp-2019"
         ]
       }
     ]

@@ -5,6 +5,129 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "matcha",
+    "slug": "matcha",
+    "kind": "tea_type",
+    "label": "Matcha",
+    "visibility": "public",
+    "nativeName": "抹茶",
+    "parentId": "green",
+    "madeIn": [
+      "uji",
+      "nishio-city-aichi"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p41",
+      "japan-green-tea-compounds-2026",
+      "wikipedia-matcha-en",
+      "wikipedia-tencha-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What matcha is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "From covered bush to stone mill",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A Song habit that stayed in Japan",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "wikipedia-matcha-en"
+        ]
+      },
+      {
+        "key": "colour-why",
+        "label": "Why one powder differs so much from another",
+        "sourceIds": [
+          "japan-green-tea-compounds-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "mei-zhan",
+    "slug": "mei-zhan",
+    "kind": "cultivar",
+    "label": "Mei Zhan",
+    "visibility": "public",
+    "nativeName": "梅占",
+    "growsIn": "anxi",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2018-08-p4",
+      "he-suitability-2022",
+      "lin-meizhan-2022",
+      "ou-meizhan-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "One bush, many teas",
+        "sourceIds": [
+          "he-suitability-2022"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A name read off a doorway",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "global-tea-hut-2018-08-p4"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "Upright, with long joints",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "Where it shows up",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "lin-meizhan-2022"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "A scent that follows the bush",
+        "sourceIds": [
+          "he-suitability-2022",
+          "ou-meizhan-2025"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "ou-meizhan-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "meiryoku",
     "slug": "meiryoku",
     "kind": "cultivar",
@@ -858,120 +981,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-moc-chau"
         ]
-      }
-    ]
-  },
-  {
-    "id": "mother-tree",
-    "slug": "mother-tree",
-    "kind": "leaf_grade",
-    "label": "Mother tree",
-    "visibility": "public",
-    "nativeName": "母树",
-    "classOf": "any",
-    "leaf": "oolong-dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What mother tree means",
-        "sourceIds": []
-      },
-      {
-        "key": "where",
-        "label": "Where the word is used",
-        "sourceIds": []
-      },
-      {
-        "key": "why-valued",
-        "label": "Why it is prized",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mushroom-tuo",
-    "slug": "mushroom-tuo",
-    "kind": "leaf_grade",
-    "label": "Mushroom tuo (jincha)",
-    "visibility": "public",
-    "nativeName": "紧茶",
-    "classOf": "puer",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2020-05-p5",
-      "wang-xin-panchen-2016",
-      "wikipedia-puer",
-      "wikipedia-zh-puer"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A tuo with a stem",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "wikipedia-puer",
-          "wikipedia-zh-puer"
-        ]
-      },
-      {
-        "key": "panchen-story",
-        "label": "The Panchen Lama's tea",
-        "sourceIds": [
-          "wang-xin-panchen-2016"
-        ]
-      },
-      {
-        "key": "tibet",
-        "label": "Made for Tibet",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2020-05-p5"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "muzha",
-    "slug": "muzha",
-    "kind": "tea_area",
-    "label": "Muzha",
-    "visibility": "public",
-    "nativeName": "木柵",
-    "parentId": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Muzha is",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Tieguanyin came to Muzha",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "The tea Muzha is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "visiting",
-        "label": "Visiting the tea hills",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Muzha on a label",
-        "sourceIds": []
       }
     ]
   }

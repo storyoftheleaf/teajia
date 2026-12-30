@@ -5,6 +5,58 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "japan",
+    "slug": "japan",
+    "kind": "major_region",
+    "label": "Japan",
+    "visibility": "public",
+    "nativeName": "日本",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p29",
+      "japan-breeding-review-2026",
+      "wikipedia-en-history-of-tea-in-japan-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en",
+      "yabukita-snp-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Japan's tea grows",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "What Japan is known for",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How tea came to Japan",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p29",
+          "wikipedia-en-history-of-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "plants-why",
+        "label": "Why Uji and Shizuoka differ in their old bushes",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "yabukita-snp-2019"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jasmine-tea",
     "slug": "jasmine-tea",
     "kind": "leaf_grade",
@@ -894,89 +946,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What people often notice",
         "sourceIds": [
           "wiki-junshan-zh"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kagoshima-prefecture",
-    "slug": "kagoshima-prefecture",
-    "kind": "tea_area",
-    "label": "Kagoshima",
-    "visibility": "public",
-    "nativeName": "鹿児島県",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p13",
-      "japan-breeding-review-2026",
-      "wikipedia-en-kagoshima-prefecture-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Kagoshima is",
-        "sourceIds": [
-          "wikipedia-en-kagoshima-prefecture-2026",
-          "wikipedia-en-tea-in-japan-2026",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "early-spring",
-        "label": "An early spring",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p13",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "cultivars",
-        "label": "Bushes chosen for the south",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kanayamidori",
-    "slug": "kanayamidori",
-    "kind": "cultivar",
-    "label": "Kanayamidori",
-    "visibility": "public",
-    "nativeName": "かなやみどり",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "tea-chloroplast-2011"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Kanayamidori is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "chloroplast-why",
-        "label": "A test of which parent gives what",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "tea-chloroplast-2011"
-        ]
-      },
-      {
-        "key": "offspring",
-        "label": "What it passed on",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
         ]
       }
     ]

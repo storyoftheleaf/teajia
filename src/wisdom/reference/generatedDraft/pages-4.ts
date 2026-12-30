@@ -5,6 +5,91 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "dian-hong",
+    "slug": "dian-hong",
+    "kind": "tea_type",
+    "label": "Dian Hong (Yunnan red)",
+    "visibility": "public",
+    "nativeName": "滇红",
+    "parentId": "red",
+    "madeIn": [
+      "lincang"
+    ],
+    "sourceIds": [
+      "black-tea-assamica-processing-metabolomics-2024",
+      "global-tea-hut-2017-02-p3",
+      "global-tea-hut-2017-08-p21",
+      "paper-dian-hong-war-2020",
+      "zhwiki-dianhong"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Dian Hong is",
+        "sourceIds": []
+      },
+      {
+        "key": "large-leaf",
+        "label": "Why the large leaf matters",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "The tea that was meant to buy guns",
+        "sourceIds": [
+          "paper-dian-hong-war-2020"
+        ]
+      },
+      {
+        "key": "history-history",
+        "label": "The first batch to London",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p21",
+          "zhwiki-dianhong"
+        ]
+      },
+      {
+        "key": "definition-tcm",
+        "label": "Yang to pu'er's yin",
+        "sourceIds": [
+          "global-tea-hut-2017-02-p3"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How Dian Hong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "making-why",
+        "label": "What the leaf does while it is made",
+        "sourceIds": [
+          "black-tea-assamica-processing-metabolomics-2024"
+        ]
+      },
+      {
+        "key": "old-tree-and-sun-dried",
+        "label": "Old-tree and sun-dried red",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping Dian Hong",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Dian Hong",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "dong-ding",
     "slug": "dong-ding",
     "kind": "tea_type",
@@ -860,93 +945,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Can you taste a mountain",
         "sourceIds": [
           "puer-mountain-aroma-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "genmaicha",
-    "slug": "genmaicha",
-    "kind": "tea_type",
-    "label": "Genmaicha",
-    "visibility": "public",
-    "nativeName": "玄米茶",
-    "parentId": "green",
-    "madeIn": [
-      "japan"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "brown-rice-tea-milling-2023",
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-genmaicha-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What genmaicha is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "wikipedia-genmaicha-en"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Rice that stretched the tea",
-        "sourceIds": [
-          "wikipedia-genmaicha-en"
-        ]
-      },
-      {
-        "key": "rice-why",
-        "label": "Where the toast smell comes from",
-        "sourceIds": [
-          "brown-rice-tea-milling-2023"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ginseng-oolong",
-    "slug": "ginseng-oolong",
-    "kind": "tea_type",
-    "label": "Ginseng oolong",
-    "visibility": "public",
-    "nativeName": "人参乌龙",
-    "parentId": "oolong",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "sandasi-2016",
-      "stavrianidi-2018"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What ginseng oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "coating",
-        "label": "The coating",
-        "sourceIds": []
-      },
-      {
-        "key": "sweetness-why",
-        "label": "Why the sweetness lasts",
-        "sourceIds": [
-          "stavrianidi-2018"
-        ]
-      },
-      {
-        "key": "ginseng-name",
-        "label": "Which ginseng",
-        "sourceIds": [
-          "sandasi-2016"
         ]
       }
     ]
