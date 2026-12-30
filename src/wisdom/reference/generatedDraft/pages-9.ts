@@ -5,6 +5,153 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "kunlu-mountain",
+    "slug": "kunlu-mountain",
+    "kind": "tea_area",
+    "label": "Kunlu Mountain",
+    "visibility": "public",
+    "nativeName": "困鹿山",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "china-news-li-xingchang-2010"
+    ],
+    "sections": [
+      {
+        "key": "where",
+        "label": "Where Kunlu Mountain is",
+        "sourceIds": []
+      },
+      {
+        "key": "trees",
+        "label": "The trees",
+        "sourceIds": []
+      },
+      {
+        "key": "tribute-history",
+        "label": "Tribute tea",
+        "sourceIds": []
+      },
+      {
+        "key": "mother-story",
+        "label": "The mother who bought the emperor's tea garden",
+        "sourceIds": [
+          "china-news-li-xingchang-2010"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "kunming-tea-factory",
+    "slug": "kunming-tea-factory",
+    "kind": "producer",
+    "label": "Kunming Tea Factory",
+    "visibility": "public",
+    "nativeName": "昆明茶厂",
+    "leaf": "shou",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2017-11-p19",
+      "global-tea-hut-2017-11-p23",
+      "sohu-chuncheng-factory-2024",
+      "sohu-kunming-ripe-tea-2025",
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "sections": [
+      {
+        "key": "maker-history",
+        "label": "A city factory that is gone",
+        "sourceIds": [
+          "wikipedia-zh-kunming-factory-2026"
+        ]
+      },
+      {
+        "key": "ripe-pu-er",
+        "label": "Ripe pu'er at Kunming",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p19",
+          "global-tea-hut-2017-11-p23",
+          "wikipedia-zh-kunming-factory-2026"
+        ]
+      },
+      {
+        "key": "chen-peiren-story",
+        "label": "The man they left off the list",
+        "sourceIds": [
+          "sohu-chuncheng-factory-2024",
+          "sohu-kunming-ripe-tea-2025"
+        ]
+      },
+      {
+        "key": "who-first",
+        "label": "Who was first, and why people argue",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p19",
+          "global-tea-hut-2017-11-p23"
+        ]
+      },
+      {
+        "key": "piling-why",
+        "label": "Why copying Guangzhou was not enough",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p23",
+          "wikipedia-zh-kunming-factory-2026"
+        ]
+      },
+      {
+        "key": "reading-the-name",
+        "label": "Reading 7581",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "wikipedia-zh-kunming-factory-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lam-dong-province",
+    "slug": "lam-dong-province",
+    "kind": "major_region",
+    "label": "Lam Dong",
+    "visibility": "public",
+    "nativeName": "林同省",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "vietnam-wild-ancient-teas-molecules-2023",
+      "wikipedia-bao-loc",
+      "wikipedia-lam-dong"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Lam Dong is",
+        "sourceIds": [
+          "wikipedia-lam-dong"
+        ]
+      },
+      {
+        "key": "bao-loc",
+        "label": "Bao Loc and the name B'Lao",
+        "sourceIds": [
+          "wikipedia-bao-loc",
+          "wikipedia-lam-dong"
+        ]
+      },
+      {
+        "key": "green-and-oolong",
+        "label": "Green tea and Taiwanese oolong",
+        "sourceIds": [
+          "vietnam-wild-ancient-teas-molecules-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "lao-man-e",
     "slug": "lao-man-e",
     "kind": "tea_area",
@@ -828,162 +975,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "luan-guapian",
-    "slug": "luan-guapian",
-    "kind": "tea_type",
-    "label": "Lu'an Guapian (Melon Seed)",
-    "visibility": "public",
-    "nativeName": "六安瓜片",
-    "parentId": "green",
-    "madeIn": [
-      "anhui"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p31",
-      "guapian-germplasm-2025",
-      "guapian-grain-rain-2024",
-      "guapian-roasting-2026",
-      "guapian-varieties-2024",
-      "wikipedia-luan-guapian-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A green tea with no bud",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p31",
-          "guapian-germplasm-2025"
-        ]
-      },
-      {
-        "key": "picking",
-        "label": "Waiting for Grain Rain",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p31",
-          "guapian-grain-rain-2024"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Three fires, the last one fierce",
-        "sourceIds": [
-          "guapian-roasting-2026"
-        ]
-      },
-      {
-        "key": "roast-why",
-        "label": "What the fire changes",
-        "sourceIds": [
-          "guapian-roasting-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A name about a century old",
-        "sourceIds": [
-          "wikipedia-luan-guapian-zh"
-        ]
-      },
-      {
-        "key": "bushes",
-        "label": "The bushes behind it",
-        "sourceIds": [
-          "guapian-varieties-2024"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p31",
-          "guapian-grain-rain-2024",
-          "guapian-roasting-2026",
-          "guapian-varieties-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lugu",
-    "slug": "lugu",
-    "kind": "tea_area",
-    "label": "Lugu",
-    "visibility": "public",
-    "nativeName": "鹿谷",
-    "parentId": "nantou",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Lugu is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "Why people value Lugu tea",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How tea came to Lugu",
-        "sourceIds": []
-      },
-      {
-        "key": "dong-ding-and-dalunshan",
-        "label": "Dong Ding and the higher gardens",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Lugu on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "lushan-yunwu",
-    "slug": "lushan-yunwu",
-    "kind": "tea_type",
-    "label": "Lushan cloud tea",
-    "visibility": "public",
-    "nativeName": "庐山云雾",
-    "parentId": "green",
-    "leaf": "green",
-    "sourceIds": [
-      "paper-bai-juyi-lushan",
-      "paper-lushan-clouds-2024",
-      "peoples-daily-lushan-2023",
-      "tea-society-lushan-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Lushan cloud tea is",
-        "sourceIds": [
-          "paper-lushan-clouds-2024",
-          "tea-society-lushan-2021"
-        ]
-      },
-      {
-        "key": "monks",
-        "label": "The tea the monks climbed for",
-        "sourceIds": [
-          "peoples-daily-lushan-2023",
-          "tea-society-lushan-2021"
-        ]
-      },
-      {
-        "key": "bai-juyi",
-        "label": "A letter from the hut",
-        "sourceIds": [
-          "paper-bai-juyi-lushan"
-        ]
       }
     ]
   }

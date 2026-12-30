@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2013-11-p03",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Traditional Charcoal Roasted Oolong, Dong Ding, Taiwan",
+    "author": "",
+    "publishedDate": "2013-11",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2013-11-p5",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Aged and Aging Oolong",
+    "author": "Lindsey Goodwin",
+    "publishedDate": "2013-11",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2014-02-p7",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Tea magazine",
@@ -797,6 +815,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2019-04-p39",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Qian Liang Tea in Taiwan",
+    "author": "He Jian",
+    "publishedDate": "2019-04",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2019-04-p4",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -875,33 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Wuyi Cliff Tea: Traditional Hand-Processing",
     "author": "Huang Xian Geng",
     "publishedDate": "2019-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-09-p79",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Tea magazine",
-    "title": "Rock Bones & Floral Fragrance, by Tsai Yizhe, Global Tea Hut, September 2019",
-    "author": "",
-    "publishedDate": "2019-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-11-p24",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Sequel to the Tea Sutra",
-    "author": "Lu Tingcan",
-    "publishedDate": "2019-11",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-11-p4",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Four Seasons of Spring, Oolong Tea, Zhu Shan Village, Taiwan",
-    "author": "",
-    "publishedDate": "2019-11",
     "url": "https://globalteahut.org"
   }
 ];

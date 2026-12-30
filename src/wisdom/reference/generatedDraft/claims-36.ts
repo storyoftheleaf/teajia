@@ -5,6 +5,646 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "lao-man-e:where-it-is",
+    "pageId": "lao-man-e",
+    "sectionKey": "where-it-is",
+    "label": "Where Lao Man'e is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lao mane"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老曼峨",
+        "pinyin": "Lao Man'e",
+        "gloss": "old Man'e village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location, administration and garden area.",
+    "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p17",
+      "global-tea-hut-2021-07-p27"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location, administration and garden area.",
+        "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Distance, area and committee checked in both articles; lower than Banzhang only, no figure.",
+        "evidenceIds": [
+          "EVIDENCE-419E9B584A7A00B9230994FA",
+          "EVIDENCE-8D58B5FD649D955759BE176E",
+          "EVIDENCE-2DEF71830C5E5A81FAB9BDE3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lao-xian-weng:definition",
+    "pageId": "lao-xian-weng",
+    "sectionKey": "definition",
+    "label": "The old immortal",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "lao-xian-weng"
+    },
+    "terms": [
+      {
+        "original": "老仙翁",
+        "pinyin": "lao xian weng",
+        "gloss": "old immortal"
+      }
+    ],
+    "rev": 2,
+    "scope": "Name, scent family and the mother tree",
+    "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, scent family and the mother tree",
+        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on name, scent family and the loss of the tree",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Name, scent family and the mother tree",
+        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reports conflict on the mother tree, so the page now says so; wording suggested by the reader",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lao-xian-weng:dna-why",
+    "pageId": "lao-xian-weng",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "lao-xian-weng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample in one chloroplast study",
+        "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+        "evidenceIds": [
+          "EVIDENCE-A7649D68E928E2824AAE3FC2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:ageing",
+    "pageId": "lapsang",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing Lapsang",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "name_any": [
+        "lapsang",
+        "zhengshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Lapsang and Wuyi red style kit",
+    "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lapsang and Wuyi red style kit",
+        "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:brewing",
+    "pageId": "lapsang",
+    "sectionKey": "brewing",
+    "label": "Brewing Lapsang",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "name_any": [
+        "lapsang",
+        "zhengshan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Lapsang and Wuyi red style kit",
+    "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lapsang and Wuyi red style kit",
+        "text": "In a cup or pot, use about 3 grams for 240 ml, with water at 90 to 100°C, and steep about two to five minutes, usually around three. Gongfu style, use about 5 grams in a 100 to 110 ml gaiwan or pot, with short steeps that grow a little longer each round. Too hot or too long and the smoke turns harsh and bitter and covers the tea.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Lapsang and Wuyi red style kit",
+        "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:common-impressions",
+    "pageId": "lapsang",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "name_any": [
+        "lapsang",
+        "zhengshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Lapsang and Wuyi red style kit",
+    "text": "In the smoked tea: pine and pine resin, longan or dried longan, campfire or woodsmoke, dried fruit and a sweet aftertaste. In the unsmoked tea: honey, longan and fruit or flowers.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lapsang and Wuyi red style kit",
+        "text": "In the smoked tea: pine and pine resin, longan or dried longan, campfire or woodsmoke, dried fruit and a sweet aftertaste. In the unsmoked tea: honey, longan and fruit or flowers.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:definition",
+    "pageId": "lapsang",
+    "sectionKey": "definition",
+    "label": "What Lapsang Souchong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Red",
+      "name_any": [
+        "lapsang",
+        "zhengshan",
+        "souchong",
+        "xiaozhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "正山小种",
+        "pinyin": "zhèngshān xiǎozhǒng",
+        "gloss": "true mountain small kind"
+      },
+      {
+        "original": "桐木",
+        "pinyin": "tóngmù",
+        "gloss": "Tongmu"
+      },
+      {
+        "original": "外山",
+        "pinyin": "wàishān",
+        "gloss": "outer mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lapsang and Wuyi red style kit",
+    "text": "Zhengshan Xiaozhong is the red tea of Tongmu, in the Wuyi mountains of northern Fujian; its home villages and gardens lie inside the Wuyi mountains nature reserve. Zhengshan, true mountain, names the Tongmu core, and waishan, outer mountain, is tea made the same way outside it; how much that line says about quality is argued over. Lapsang Souchong is the Western name for it, taken from the Fuzhou dialect. In English the name now usually means the strongly smoked tea sold abroad, while in China Zhengshan Xiaozhong covers gentler and unsmoked tea too.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lapsang and Wuyi red style kit",
+        "text": "Zhengshan Xiaozhong is the red tea of Tongmu, in the Wuyi mountains of northern Fujian; its home villages and gardens lie inside the Wuyi mountains nature reserve. Zhengshan, true mountain, names the Tongmu core, and waishan, outer mountain, is tea made the same way outside it; how much that line says about quality is argued over. Lapsang Souchong is the Western name for it, taken from the Fuzhou dialect. In English the name now usually means the strongly smoked tea sold abroad, while in China Zhengshan Xiaozhong covers gentler and unsmoked tea too.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:history",
+    "pageId": "lapsang",
+    "sectionKey": "history",
+    "label": "The night an army slept on the tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Red",
+      "name_any": [
+        "lapsang",
+        "zhengshan",
+        "souchong",
+        "xiaozhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金骏眉",
+        "pinyin": "jīn jùn méi",
+        "gloss": "Jin Jun Mei"
+      },
+      {
+        "original": "星村",
+        "pinyin": "xīngcūn",
+        "gloss": "Xingcun"
+      }
+    ],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, though the dates given for it differ. Late in the Ming, they say, an army passed through Tongmu in picking season and stopped for the night. The soldiers slept on the fresh leaf. By morning it had begun to turn red. The villagers had little choice, so they rolled it, dried it over burning pine, and carried it 45 kilometres to the market at Xingcun, where they sold it cheaply. The next year a buyer came back asking for more, and offered two or three times the price. In some tellings the leaf had spoiled, and the buyers were Dutch. The story is told, not recorded.\n\nA reporter who went to the village thought the weather explained more than the soldiers. A tea maker there told of one season with two clear days in a month. Leaf that has to be dried needs a fire, and pine is what grows on the mountain.\n\nThe tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
+    "sourceIds": [
+      "sanlian-tongmu-red-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lapsang and Wuyi red style kit",
+        "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, born in Tongmu; the dates given for it differ. The usual story is of soldiers camped among the picked leaf in the harvest season: the leaf spoiled, the villagers dried it over pine fire, and the smoky tea was sold to Dutch buyers. The story is told, not recorded. The tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, though the dates given for it differ. Late in the Ming, they say, an army passed through Tongmu in picking season and stopped for the night. The soldiers slept on the fresh leaf. By morning it had begun to turn red. The villagers had little choice, so they rolled it, dried it over burning pine, and carried it 45 kilometres to the market at Xingcun, where they sold it cheaply. The next year a buyer came back asking for more, and offered two or three times the price. In some tellings the leaf had spoiled, and the buyers were Dutch. The story is told, not recorded.\n\nA reporter who went to the village thought the weather explained more than the soldiers. A tea maker there told of one season with two clear days in a month. Leaf that has to be dried needs a fire, and pine is what grows on the mountain.\n\nThe tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-2DAF9F4145439D89BFC9615F",
+          "EVIDENCE-2A4D7EE87F88A9029CCB9059"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:leaf",
+    "pageId": "lapsang",
+    "sectionKey": "leaf",
+    "label": "Tea trees that grow half wild",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Red",
+      "name_any": [
+        "lapsang",
+        "zhengshan",
+        "souchong",
+        "xiaozhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "野茶",
+        "pinyin": "yě chá",
+        "gloss": "wild tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The tea trees around Tongmu, high in the Wuyi reserve, grow scattered on the slopes among the forest, more like something wild than a garden. People there call it ye cha, wild tea.",
+    "sourceIds": [
+      "paper-tongmu-park-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The tea trees around Tongmu, high in the Wuyi reserve, grow scattered on the slopes among the forest, more like something wild than a garden. People there call it ye cha, wild tea.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-D3677E14FED08E2C7D8A76A4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:making",
+    "pageId": "lapsang",
+    "sectionKey": "making",
+    "label": "How Lapsang is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "name_any": [
+        "lapsang",
+        "zhengshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "过红锅",
+        "pinyin": "guò hóngguō",
+        "gloss": "through the hot pan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lapsang and Wuyi red style kit",
+    "text": "The leaf is withered, rolled and left to oxidise in covered baskets or cloth bags for some hours, until it turns reddish-brown to copper. It then goes into a hot pan, guo hong guo, which stops the oxidation fast, lifts the aroma and gives a sweeter, rounder cup, and is rolled again while hot, which shapes the strip and helps it take up smoke. In the traditional way the leaf is withered with pine heat in the qinglou and dried over the pine fire for most of a day.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lapsang and Wuyi red style kit",
+        "text": "The leaf is withered, rolled and left to oxidise in covered baskets or cloth bags for some hours, until it turns reddish-brown to copper. It then goes into a hot pan, guo hong guo, which stops the oxidation fast, lifts the aroma and gives a sweeter, rounder cup, and is rolled again while hot, which shapes the strip and helps it take up smoke. In the traditional way the leaf is withered with pine heat in the qinglou and dried over the pine fire for most of a day.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:notice-aged",
+    "pageId": "lapsang",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in Lapsang kept for years",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "name_any": [
+        "lapsang",
+        "zhengshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Lapsang and Wuyi red style kit",
+    "text": "The smoke softer and further back, with dried fruit coming forward.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lapsang and Wuyi red style kit",
+        "text": "The smoke softer and further back, with dried fruit coming forward.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:pine",
+    "pageId": "lapsang",
+    "sectionKey": "pine",
+    "label": "The pine is harder to come by",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Red",
+      "name_any": [
+        "lapsang",
+        "zhengshan",
+        "souchong",
+        "xiaozhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The village’s own trees are protected, and wood from outside has been tightly controlled to keep out a disease that kills pines. In 2019 people in Tongmu were worried the smoked tea would not last.",
+    "sourceIds": [
+      "paper-tongmu-park-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The village’s own trees are protected, and wood from outside has been tightly controlled to keep out a disease that kills pines. In 2019 people in Tongmu were worried the smoked tea would not last.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-357394DEDB59AB9906FE05DB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:smoke",
+    "pageId": "lapsang",
+    "sectionKey": "smoke",
+    "label": "Smoked and unsmoked",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "name_any": [
+        "lapsang",
+        "zhengshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "松烟",
+        "pinyin": "sōngyān",
+        "gloss": "pine smoke"
+      },
+      {
+        "original": "青楼",
+        "pinyin": "qīnglóu",
+        "gloss": "drying house"
+      },
+      {
+        "original": "桂圆",
+        "pinyin": "guìyuán",
+        "gloss": "longan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lapsang and Wuyi red style kit",
+    "text": "The traditional tea is dried over a fire of local pine, and the pine smoke gives it its main aroma, with longan fruit said to sit in the same note. The work is done in a qinglou, a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through the leaf. The strongly smoked style was made for export and never took hold in China. An unsmoked Tongmu red tea now sits beside it, built up from about 2005 and made widely for the Chinese market. Cheap Lapsang from outside Tongmu is often flavoured or smoked by a shortcut rather than made in a qinglou.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lapsang and Wuyi red style kit",
+        "text": "The traditional tea is dried over a fire of local pine, and the pine smoke gives it its main aroma, with longan fruit said to sit in the same note. The work is done in a qinglou, a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through the leaf. The strongly smoked style was made for export and never took hold in China. An unsmoked Tongmu red tea now sits beside it, built up from about 2005 and made widely for the Chinese market. Cheap Lapsang from outside Tongmu is often flavoured or smoked by a shortcut rather than made in a qinglou.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lapsang:smoke-history",
+    "pageId": "lapsang",
+    "sectionKey": "smoke-history",
+    "label": "Smoke by accident",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "name_any": [
+        "lapsang",
+        "zhengshan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Smoke by accident",
+    "text": "By another account, homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p33"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Smoke by accident",
+        "text": "Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+        "evidenceIds": [
+          "EVIDENCE-F812DDAC3174A78AF144321F"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Smoke by accident",
+        "text": "By another account, homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
+        "approvedAt": "2026-12-29",
+        "reason": "Agrees with the story now beside it, 2026-12-29; same facts and sources.",
+        "evidenceIds": [
+          "EVIDENCE-F812DDAC3174A78AF144321F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "lapsang:smoke-why",
     "pageId": "lapsang",
     "sectionKey": "smoke-why",
@@ -296,659 +936,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "li-shan:why-people-value-it",
-    "pageId": "li-shan",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Li Shan tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
-      },
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The high mountain oolong style and conditions of Li Shan, as sellers and growers describe it",
-    "text": "Li Shan is valued for cold. At this height the nights are cool, mist and cloud sit on the slopes, there is little direct sun, and frost or snow can reach the gardens in winter. Leaves grow slowly, come out thick and soft, and are said to carry more sweetness and less bitterness. The usual tea is a lightly oxidised, ball-rolled high mountain oolong, most often from the Qing Xin cultivar. Sellers describe it as sweet, thick in the mouth and clean, with a fresh green finish. The cold also limits how often it can be picked: spring and autumn crops are usual, and the coldest gardens may give only two or three harvests a year or skip winter. That, with the cost of working steep ground at this height, is why it is priced high.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The high mountain oolong style and conditions of Li Shan, as sellers and growers describe it",
-        "text": "Li Shan is valued for cold. At this height the nights are cool, mist and cloud sit on the slopes, there is little direct sun, and frost or snow can reach the gardens in winter. Leaves grow slowly, come out thick and soft, and are said to carry more sweetness and less bitterness. The usual tea is a lightly oxidised, ball-rolled high mountain oolong, most often from the Qing Xin cultivar. Sellers describe it as sweet, thick in the mouth and clean, with a fresh green finish. The cold also limits how often it can be picked: spring and autumn crops are usual, and the coldest gardens may give only two or three harvests a year or skip winter. That, with the cost of working steep ground at this height, is why it is priced high.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lincang:common-character",
-    "pageId": "lincang",
-    "sectionKey": "common-character",
-    "label": "A broad regional tendency",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "attribution": {
-      "sourceId": "teadb-lincang",
-      "sourceRole": "specialist_editorial",
-      "sample": "Regional convention reported in specialist writing about Lincang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lincang",
-    "text": "Young single-origin Lincang sheng is often described as green, firm, and bitter. This reputation is useful as a starting point only: Lincang is a large prefecture, and material from its counties, mountains, and villages should not be collapsed into one tasting profile.",
-    "sourceIds": [
-      "teadb-lincang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lincang",
-        "text": "Young single-origin Lincang sheng is often described as green, firm, and bitter. This reputation is useful as a starting point only: Lincang is a large prefecture, and material from its counties, mountains, and villages should not be collapsed into one tasting profile.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-CBE676D28C6D93BEE45434D4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lincang:common-character-why",
-    "pageId": "lincang",
-    "sectionKey": "common-character-why",
-    "label": "Does origin leave a mark?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Does origin leave a mark?",
-    "text": "Lincang is a large place, and its origin does leave a mark. A 2024 study in Foods looked at 53 pu'er leaf samples from three Yunnan areas, Jinggu, Ning'er and Bangdong in Lincang, at three tree ages. Stable carbon and nitrogen isotopes and 25 elements differed with origin, and the area could be told apart every time using just six of them. Tree age mattered less. It measured chemistry, not taste, so it shows that origin is real, not what the tea tastes like.",
-    "sourceIds": [
-      "puerh-origin-isotopes-foods-2024",
-      "puerh-origin-isotopes-sites-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Does origin leave a mark?",
-        "text": "Lincang is a large place, and its origin does leave a mark. A 2024 study in Foods looked at 53 pu'er leaf samples from three Yunnan areas, Jinggu, Ning'er and Bangdong in Lincang, at three tree ages. Stable carbon and nitrogen isotopes and 25 elements differed with origin, and the area could be told apart every time using just six of them. Tree age mattered less. It measured chemistry, not taste, so it shows that origin is real, not what the tea tastes like.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Foods (MDPI) 2024-02-02, Foods (MDPI) 2024-02-02).",
-        "evidenceIds": [
-          "EVIDENCE-BE590F343000FA710CFB138B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lincang:history",
-    "pageId": "lincang",
-    "sectionKey": "history",
-    "label": "History beyond single origins",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Lincang",
-    "text": "Lincang has a smaller public archive of famous aged single-origin teas than Yiwu or Menghai. Older blended productions, especially those associated with Xiaguan, nevertheless provide a historical thread, even when the exact origin of their base material cannot be reconstructed.",
-    "sourceIds": [
-      "teadb-lincang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lincang",
-        "text": "Lincang has a smaller public archive of famous aged single-origin teas than Yiwu or Menghai. Older blended productions, especially those associated with Xiaguan, nevertheless provide a historical thread, even when the exact origin of their base material cannot be reconstructed.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-84EA37140299AE04597C39E4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lincang:nameless-story",
-    "pageId": "lincang",
-    "sectionKey": "nameless-story",
-    "label": "The tea inside everybody else's tea",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīngdǎo",
-        "gloss": "Bingdao"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mengku and Bingdao tea in the twentieth century, by one writer’s reading of the old reports.",
-    "text": "Lincang's teas are strong. They come on thick and bitter, and then they turn sweet.\n\nFor most of the last century you could drink one and never be told. The best tuo cha from Xiaguan was six parts Mengku leaf and four parts Fengqing, and both come from Lincang. Mengku leaf also went into Yunnan's red tea and was sold all over the world, and hardly anyone who drank it knew the name.\n\nOne village there was called Bingdao. In Dai it means a place where people scooped moss out of the river for the chief's table. A writer who went through the old tea reports found Mengku in all of them and Bingdao in none. As the name of a tea, it only began to appear on wrappers around 2004.\n\nHe was there in 2022 and stopped for beef at a roadside place. The owner was from Lincang and made tens of thousands of yuan in a tea season. In old Bingdao, he reckoned, that would buy about half a kilo of the best leaf.",
-    "sourceIds": [
-      "netease-lincang-journey-2022",
-      "sohu-tuo-caravan-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mengku and Bingdao tea in the twentieth century, by one writer’s reading of the old reports.",
-        "text": "Lincang's teas are strong. They come on thick and bitter, and then they turn sweet.\n\nFor most of the last century you could drink one and never be told. The best tuo cha from Xiaguan was six parts Mengku leaf and four parts Fengqing, and both come from Lincang. Mengku leaf also went into Yunnan's red tea and was sold all over the world, and hardly anyone who drank it knew the name.\n\nOne village there was called Bingdao. In Dai it means a place where people scooped moss out of the river for the chief's table. A writer who went through the old tea reports found Mengku in all of them and Bingdao in none. As the name of a tea, it only began to appear on wrappers around 2004.\n\nHe was there in 2022 and stopped for beef at a roadside place. The owner was from Lincang and made tens of thousands of yuan in a tea season. In old Bingdao, he reckoned, that would buy about half a kilo of the best leaf.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-31602558E535647C44D114FD",
-          "EVIDENCE-565E0B3DE1F7AD602AF8EFB5",
-          "EVIDENCE-3AECF187220553339C93B274",
-          "EVIDENCE-BD45E08D3BD5B8FCBB8EFC07",
-          "EVIDENCE-8E56A4EB0DB2202C30C5A577"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lincang:scope",
-    "pageId": "lincang",
-    "sectionKey": "scope",
-    "label": "Northern Pu’er country",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Lincang",
-    "text": "Lincang lies north of Pu’er Prefecture and against Myanmar to the west. Its tea geography includes Mengku, Yongde, Fengqing, Bangdong, Bingdao, and Xigui, with repeated place names such as Daxueshan making precise labels especially important.",
-    "sourceIds": [
-      "teadb-lincang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lincang",
-        "text": "Lincang lies north of Pu’er Prefecture and against Myanmar to the west. Its tea geography includes Mengku, Yongde, Fengqing, Bangdong, Bingdao, and Xigui, with repeated place names such as Daxueshan making precise labels especially important.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-4F088D1E4FC6C3B3B00588A1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ling-tou-dancong:definition",
-    "pageId": "ling-tou-dancong",
-    "sectionKey": "definition",
-    "label": "The pale leaf from Raoping",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ling-tou-dancong"
-    },
-    "terms": [
-      {
-        "original": "岭头单丛",
-        "pinyin": "ling tou dan cong",
-        "gloss": "the single bush of Ling Tou village"
-      },
-      {
-        "original": "白叶",
-        "pinyin": "bai ye",
-        "gloss": "white leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity, origin and use",
-    "text": "Ling Tou Dancong is also called Bai Ye, white leaf, because its leaf is a paler, yellower green than that of the dark leafed bushes. It was picked out of Phoenix Shuixian at Ling Tou village in Raoping, the county beside Phoenix Mountain, and is now a national variety. Much of what is sold as Mi Lan Xiang, honey orchid, is made from it, and its own scent is honey.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Identity, origin and use",
-        "text": "Ling Tou Dancong is also called Bai Ye, white leaf, because its leaf is a paler, yellower green than that of the dark leafed bushes. It was picked out of Phoenix Shuixian at Ling Tou village in Raoping, the county beside Phoenix Mountain, and is now a national variety. Much of what is sold as Mi Lan Xiang, honey orchid, is made from it, and its own scent is honey.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on origin and pale leaf; the pale class read in the Phoenix Mountain article; matches the live Mi Lan Xiang page",
-        "evidenceIds": [
-          "EVIDENCE-727C7A1C08F0B55CD9B6C6EF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ling-tou-dancong:story",
-    "pageId": "ling-tou-dancong",
-    "sectionKey": "story",
-    "label": "Picked out at Ling Tou",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ling-tou-dancong"
-    },
-    "terms": [
-      {
-        "original": "岭头",
-        "pinyin": "ling tou",
-        "gloss": "the village of Ling Tou"
-      }
-    ],
-    "rev": 1,
-    "scope": "The selection story; accounts differ on the finder",
-    "text": "The bush was picked out at Ling Tou around 1961, by most accounts, because it budded early and its young leaf was so yellow a green. Accounts differ on who first found it. It is recorded as a provincial variety in 1988 and a national one in 2002.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The selection story; accounts differ on the finder",
-        "text": "The bush was picked out at Ling Tou around 1961, by most accounts, because it budded early and its young leaf was so yellow a green. Accounts differ on who first found it. It is recorded as a provincial variety in 1988 and a national one in 2002.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reworded by the reader; finder left open",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lingyun-bai-hao:common-impressions",
-    "pageId": "lingyun-bai-hao",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "lingyun"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice a full, thick cup, chestnut and flowers, fine down floating in it, and a sweet aftertaste.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "People often notice a full, thick cup, chestnut and flowers, fine down floating in it, and a sweet aftertaste.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lingyun-bai-hao:definition",
-    "pageId": "lingyun-bai-hao",
-    "sectionKey": "definition",
-    "label": "The tree with furry leaves",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "lingyun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凌云白毫",
-        "pinyin": "língyún báiháo",
-        "gloss": "Lingyun white down"
-      },
-      {
-        "original": "白毛茶",
-        "pinyin": "bái máo chá",
-        "gloss": "white hair tea, its older name"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Bai hao means white down, and this leaf has so much of it that the dry tea looks frosted. The buds are fat, and the cup is strong and fragrant and stays that way for many pours.\n\nIt comes from the misty mountains of Lingyun, in the north west of Guangxi, near Yunnan and Guizhou. A book of local products from 1937 says the trees were wild. The big ones stood six or seven metres high. Their young leaves were like silver needles, the old ones long and pointed. Some old trees still stand in those hills.",
-    "sourceIds": [
-      "sohu-lingyun-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Bai hao means white down, and this leaf has so much of it that the dry tea looks frosted. The buds are fat, and the cup is strong and fragrant and stays that way for many pours.\n\nIt comes from the misty mountains of Lingyun, in the north west of Guangxi, near Yunnan and Guizhou. A book of local products from 1937 says the trees were wild. The big ones stood six or seven metres high. Their young leaves were like silver needles, the old ones long and pointed. Some old trees still stand in those hills.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-1499CFB04A9E387BC5446D7A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lingyun-bai-hao:down-why",
-    "pageId": "lingyun-bai-hao",
-    "sectionKey": "down-why",
-    "label": "What is in the down",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "lingyun"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The down on a tea bud is a coat of tiny hairs. In 2020 researchers in Fujian froze fresh shoots, shook the hairs off and tested them alone. The catechins, the caffeine and most of the scents were far lower in the hairs than in the leaf. They didn’t test the Lingyun tree. But it means the down does more for how a tea looks than for how it tastes. It tells you that the bush is a hairy kind and that the leaf was picked young.",
-    "sourceIds": [
-      "cao-tea-hairs-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The down on a tea bud is a coat of tiny hairs. In 2020 researchers in Fujian froze fresh shoots, shook the hairs off and tested them alone. The catechins, the caffeine and most of the scents were far lower in the hairs than in the leaf. They didn’t test the Lingyun tree. But it means the down does more for how a tea looks than for how it tastes. It tells you that the bush is a hairy kind and that the leaf was picked young.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-C881004DC963B275BD0DF365"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lingyun-bai-hao:six-teas",
-    "pageId": "lingyun-bai-hao",
-    "sectionKey": "six-teas",
-    "label": "One leaf, six teas",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "lingyun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "一茶千化",
-        "pinyin": "yī chá qiān huà",
-        "gloss": "one tea, a thousand changes"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.",
-    "sourceIds": [
-      "sohu-lingyun-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "This is an unusually willing leaf. People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4C3E99CA58927274C15DC5C7"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4C3E99CA58927274C15DC5C7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-an:ageing",
-    "pageId": "liu-an",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Liu An",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "luan",
-        "an"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu An basket tea style kit",
-    "text": "Liu An is said to improve with years in its basket, turning mellower, rounder and redder in the cup. Young tea has an edge of charcoal or smoke that settles with age. Keep it dry, clean, away from smells and direct sun, in wrapping that breathes, not sealed airtight.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu An basket tea style kit",
-        "text": "Liu An is said to improve with years in its basket, turning mellower, rounder and redder in the cup. Young tea has an edge of charcoal or smoke that settles with age. Keep it dry, clean, away from smells and direct sun, in wrapping that breathes, not sealed airtight.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-an:an-cha-dew",
-    "pageId": "liu-an",
-    "sectionKey": "an-cha-dew",
-    "label": "The night in the dew",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "liu",
-        "luan",
-        "an"
-      ]
-    },
-    "terms": [
-      {
-        "original": "夜露",
-        "pinyin": "ye lu",
-        "gloss": "night dew"
-      },
-      {
-        "original": "露茶",
-        "pinyin": "lu cha",
-        "gloss": "setting the tea out in the dew"
-      },
-      {
-        "original": "白露",
-        "pinyin": "bai lu",
-        "gloss": "White Dew, a solar term in September"
-      }
-    ],
-    "rev": 1,
-    "scope": "The dew, steaming and basket steps of An Cha",
-    "text": "The dew step waits for clear weather around White Dew, in September. The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-03-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The dew, steaming and basket steps of An Cha",
-        "text": "The dew step waits for clear weather around White Dew, in September. The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Depth, turning, steaming time and quilt all opened",
-        "evidenceIds": [
-          "EVIDENCE-F6A258192383CF8B212D6732",
-          "EVIDENCE-DCADE9837E35460AB28AD700",
-          "EVIDENCE-0B6620CA2FF0EAFD92A38533",
-          "EVIDENCE-0BAADB61C2E589BC036CB140"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-an:an-cha-grades",
-    "pageId": "liu-an",
-    "sectionKey": "an-cha-grades",
-    "label": "The grades on an An Cha basket",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "liu",
-        "luan",
-        "an"
-      ]
-    },
-    "terms": [
-      {
-        "original": "特贡",
-        "pinyin": "te gong",
-        "gloss": "special tribute, the top grade"
-      },
-      {
-        "original": "贡尖",
-        "pinyin": "gong jian",
-        "gloss": "tribute tip"
-      },
-      {
-        "original": "毛尖",
-        "pinyin": "mao jian",
-        "gloss": "downy tip"
-      },
-      {
-        "original": "一级",
-        "pinyin": "yi ji",
-        "gloss": "first grade"
-      },
-      {
-        "original": "二级",
-        "pinyin": "er ji",
-        "gloss": "second grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "The grade words used on An Cha, the basket tea of Qimen",
-    "text": "An Cha is commonly sorted into five grades. From the most tender leaf down they are Tegong, special tribute; Gongjian, tribute tip; Maojian, downy tip; then Yi Ji and Er Ji, first and second grade. So Yi Ji, though it means first grade, is the fourth of the five, and Gongjian is the second. On Anhua dark tea from Hunan the word Gongjian names the middle one of three basket teas, made mostly from second grade leaf. A shared grade word does not mean matching leaf, and a grade speaks of the leaf, not of its age.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The grade words used on An Cha, the basket tea of Qimen",
-        "text": "An Cha is commonly sorted into five grades. From the most tender leaf down they are Tegong, special tribute; Gongjian, tribute tip; Maojian, downy tip; then Yi Ji and Er Ji, first and second grade. So Yi Ji, though it means first grade, is the fourth of the five, and Gongjian is the second. On Anhua dark tea from Hunan the word Gongjian names the middle one of three basket teas, made mostly from second grade leaf. A shared grade word does not mean matching leaf, and a grade speaks of the leaf, not of its age.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Order opened in the maker account; three further places agree; Anhua contrast matches the live Gongjian page",
-        "evidenceIds": [
-          "EVIDENCE-A7FC650B65D74F444C0BE01C"
-        ]
       }
     ],
     "pageVisibility": "public"

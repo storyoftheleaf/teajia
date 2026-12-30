@@ -3,6 +3,147 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dong-fang-hong:dna-why",
+    "pageId": "dong-fang-hong",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "dong-fang-hong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds. That DNA passes down from the seed parent, so it follows the mother line. Dong Fang Hong paired most closely with another bush, You Hua Xiang, and not with the sample called Song Zhong. That name covers several old trees that need not be close kin, and the result fits with that. The genomes were very alike across all 30, so the pairing is a hint and not a proof.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-fang-hong:tree",
+    "pageId": "dong-fang-hong",
+    "sectionKey": "tree",
+    "label": "What became of the tree",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "dong-fang-hong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The fate of the mother tree",
+    "text": "The old tree is gone. Accounts from the mountain say it was damaged with an axe in the 1980s, was nursed along behind a fence for some thirty years, and died in 2016. Cuttings and grafts had been taken long before, so the line goes on in younger bushes.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dongting-mountains-suzhou:local-bushes",
+    "pageId": "dongting-mountains-suzhou",
+    "sectionKey": "local-bushes",
+    "label": "The hills keep their own bushes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dongting mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "95 plants collected on Dongting Mountain.",
+    "text": "The Dongting hills have a varied stock of bushes of their own. A 2023 study read the genes of 95 tea plants collected there, from six places of origin, and they fell into two genetic groups. The plants had crossed with one another over long cultivation, and bushes raised from seed differ far more than bushes raised from cuttings. A Dongting tea may therefore come from a mixed local planting and not from one repeated plant, though the place name alone does not say which.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dongting-mountains-suzhou:where-it-is",
+    "pageId": "dongting-mountains-suzhou",
+    "sectionKey": "where-it-is",
+    "label": "Two hills in Lake Tai",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dongting mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "东山",
+        "pinyin": "Dong Shan",
+        "gloss": "East Mountain"
+      },
+      {
+        "original": "西山",
+        "pinyin": "Xi Shan",
+        "gloss": "West Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and the two parts of the area.",
+    "text": "The Dongting Mountains are tea hills on Lake Tai at Suzhou in Jiangsu, in Wuzhong district. They come in two parts, the East Mountain, Dong Shan, and the West Mountain, Xi Shan, and growers and drinkers speak of them separately. This is the home of Bi Luo Chun. The name has nothing to do with Dongting Lake in Hunan, far to the west, where a different tea island lies.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023",
+      "wiki-biluochun-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dry-stored:cities",
+    "pageId": "dry-stored",
+    "sectionKey": "cities",
+    "label": "Hong Kong, Guangdong, Malaysia, Kunming",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "dry-stored"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Hong Kong is the dampest. In April and May water comes up through the floors.\n\nGuangdong is hot and wet as well, and quick. Going by the colour of the cup, one year there is said to equal three in Kunming.\n\nMalaysia stays warm and humid all year, and many tea lovers there think that is ideal. Houses have more room than in Hong Kong, so most people simply keep their tea at home.\n\nKunming is high, cool and dry. Tea ages very slowly there, and after twenty years it is easy to tell from tea of the same age kept in Guangdong.\n\nIn 2026 a laboratory compared raw pu’er kept for thirteen years in different climates. Tea from the hot, damp places was mellower, with more of the compounds that smell aged. Tea from the cool, dry ones had stayed more savoury, and still gripped the tongue.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-05-p45",
+      "netease-storage-cities-2024",
+      "zhang-storage-environments-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dry-stored:definition",
+    "pageId": "dry-stored",
+    "sectionKey": "definition",
+    "label": "Where a tea grew old",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "dry-stored"
+    },
+    "terms": [
+      {
+        "original": "干仓",
+        "pinyin": "gān cāng",
+        "gloss": "dry store"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Two cakes of pu’er can come out of the same press on the same day and taste nothing alike thirty years later, because one lay in Hong Kong and the other in Kunming. Leaf kept in a drier place changes slowly. It stays firm, and its scent stays lifted for longer. Leaf kept somewhere damp and hot goes dark, soft and mellow much sooner.\n\nDry storage, gan cang, means ordinary air, with no cellar and no added damp. Dry is a loose word. A dry store in Hong Kong is still a good deal damper than a house in Kunming.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dry-stored:director-story",
     "pageId": "dry-stored",
     "sectionKey": "director-story",
@@ -804,164 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf.",
     "sourceIds": [
       "zhao-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fu-brick:where-made",
-    "pageId": "fu-brick",
-    "sectionKey": "where-made",
-    "label": "Not only one province",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "comparison of bricks from five provinces",
-    "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask.",
-    "sourceIds": [
-      "xiao-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-bai:da-hao",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "da-hao",
-    "label": "Its neighbour, Fuding Da Hao",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [
-      {
-        "original": "福鼎大毫茶",
-        "pinyin": "Fuding Da Hao Cha",
-        "gloss": "Fuding big down tea"
-      },
-      {
-        "original": "汪家洋村",
-        "pinyin": "Wangjiayang cun",
-        "gloss": "Wangjiayang village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fuding Da Hao, chromosome sets and origin",
-    "text": "Fuding Da Hao, the big down of Fuding, is the other white tea bush of the city and easily taken for the same plant. It is a separate one. Its leaf is larger, its buds are even more thickly haired, and it has three sets of chromosomes, 45 in all, where most tea has two sets and 30. The 2026 study that read its genome collected it in Wangjiayang, the Fuding village that is its home. Both bushes go into white tea, and the names alone say nothing about how closely they are related.",
-    "sourceIds": [
-      "fddh-genome-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-bai:definition",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "definition",
-    "label": "What Fuding Da Bai is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [
-      {
-        "original": "福鼎大白茶",
-        "pinyin": "Fuding Da Bai Cha",
-        "gloss": "Fuding big white tea"
-      },
-      {
-        "original": "柏柳村",
-        "pinyin": "Bailiu cun",
-        "gloss": "Bailiu village"
-      }
-    ],
-    "rev": 1,
-    "scope": "name, plant type, home",
-    "text": "Fuding Da Bai, the big white tea of Fuding, is a cultivar from the north-east corner of Fujian, named for the white down on its large buds. It is a clone, every bush raised from a cutting of another. Its home is Bailiu village in Diantou, and it was approved as a national cultivar in 1985, among the first clonal tea bushes in China to be recognised at that level. It is now planted more widely than any other tea cultivar in the country.",
-    "sourceIds": [
-      "fuding-chloroplast-2023",
-      "wikipedia-fuding-dabai-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-bai:down-why",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "down-why",
-    "label": "What the down carries",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "aroma compounds in bud hairs of white tea",
-    "text": "The white down on the buds is made of fine single hairs, and it carries scent. A 2025 study took six white teas, silver needles and white peonies from Fuding Da Bai, Fuding Da Hao and Fu'an Da Bai, and separated the hairs from the leaf beneath. The same key aromas turned up in both, among them beta-ionone, beta-damascone and linalool. Most of the important ones were stronger in the hairs than in the body of the leaf, and they were the fruity, floral, sweet and green ones. The rule was not perfect: in the silver needle from Fuding Da Bai the leaf body had more scent in total.",
-    "sourceIds": [
-      "trichome-white-tea-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-bai:first-bush-history",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "first-bush-history",
-    "label": "The first bush",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [
-      {
-        "original": "绿雪芽",
-        "pinyin": "lu xue ya",
-        "gloss": "green snow bud"
-      },
-      {
-        "original": "陈焕",
-        "pinyin": "Chen Huan",
-        "gloss": "the villager in the story"
-      },
-      {
-        "original": "太姥山",
-        "pinyin": "Taimu Shan",
-        "gloss": "Taimu Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "origin story, told as a story",
-    "text": "The story told in Fuding begins on Taimu Mountain, where an old bush called Lu Xue Ya, green snow bud, grows by Hongxue Cave and is honoured as the ancestor of white tea. A villager of Bailiu named Chen Huan is said to have carried a plant from the mountain down to his home, and his neighbours raised their own from it. Some date this to 1857 and others to the Guangxu reign, which began in 1875. It is a legend, and no one has shown that the bush on the mountain and the cultivar are the same plant.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-bai:genome-why",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "genome-why",
-    "label": "Two copies that differ",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "genome structure and what it means for seedlings",
-    "text": "A tea bush carries two copies of its genome, one from each parent, and in tea the two can be strikingly unlike. A 2026 study in Nature Communications separated the two copies in Fuding Da Bai, with help from the DNA of 107 single sperm cells. Stretches that were inserted, lost, doubled or flipped in one copy and not the other covered 23.8% of the genome, about twice the difference usually found between one tea plant and another. Tea also tends to refuse its own pollen, so a seed nearly always brings in a second parent and reshuffles the mix. A seedling of Fuding Da Bai is a new plant. Only a cutting is Fuding Da Bai.",
-    "sourceIds": [
-      "fddb-genome-2026",
-      "tea-self-incompatibility-2016"
     ],
     "reviewState": "approved"
   }

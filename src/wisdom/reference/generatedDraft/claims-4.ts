@@ -5,6 +5,223 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "anji-county-zhejiang:mother-bush",
+    "pageId": "anji-county-zhejiang",
+    "sectionKey": "mother-bush",
+    "label": "The old bush above Daxi",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白茶祖",
+        "pinyin": "bai cha zu",
+        "gloss": "the white tea ancestor"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mother plant of the county white leaf tea; age disputed.",
+    "text": "Anji Baicha, the pale leaved green tea that carries the county name, is traced to a single mother bush in the Daxi hills, about 800 metres up. Tea travellers make the climb to drink beneath it. Local people give it more than a thousand years, while a Chinese account gives it about 150, so its age is better left open. The Anji Baicha grown today descends from that one plant.",
+    "sourceIds": [
+      "global-tea-hut-2019-07-p31",
+      "wiki-anji-county-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The mother plant of the county white leaf tea; age disputed.",
+        "text": "Anji Baicha, the pale leaved green tea that carries the county name, is traced to a single mother bush in the Daxi hills, about 800 metres up. Tea travellers make the climb to drink beneath it. Local people give it more than a thousand years, while a Chinese account gives it about 150, so its age is better left open. The Anji Baicha grown today descends from that one plant.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height and 150 years in the county article, 1000 year claim and descent in the magazine",
+        "evidenceIds": [
+          "EVIDENCE-6904B935DF3F657B126F61E6",
+          "EVIDENCE-E006D03C6612019BF24726B6",
+          "EVIDENCE-A2594533686D8B6459BB6FEF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anji-county-zhejiang:where-it-is",
+    "pageId": "anji-county-zhejiang",
+    "sectionKey": "where-it-is",
+    "label": "A bamboo county in northern Zhejiang",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "西苕溪",
+        "pinyin": "Xi Tiao Xi",
+        "gloss": "West Tiao stream"
+      }
+    ],
+    "rev": 1,
+    "scope": "The county, its position and its bamboo.",
+    "text": "Anji is a county of Huzhou in north western Zhejiang, on the West Tiao stream, which runs from the hills in the south west to Lake Tai. The Tianmu Mountains cross that south western corner. It is a bamboo county, known in China as the home of bamboo, so its tea country sits in a landscape where groves and forest are never far off.",
+    "sourceIds": [
+      "wiki-anji-county-en",
+      "wiki-anji-county-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The county, its position and its bamboo.",
+        "text": "Anji is a county of Huzhou in north western Zhejiang, on the West Tiao stream, which runs from the hills in the south west to Lake Tai. The Tianmu Mountains cross that south western corner. It is a bamboo county, known in China as the home of bamboo, so its tea country sits in a landscape where groves and forest are never far off.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both county articles opened",
+        "evidenceIds": [
+          "EVIDENCE-5E03442C03E7638D7C3F45AA",
+          "EVIDENCE-EE3700DFAE73DDBDC723E66F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anxi:history",
+    "pageId": "anxi",
+    "sectionKey": "history",
+    "label": "A tea county with a long trading past",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anxi County: tea history in outline; Tieguanyin origin stories are folk accounts",
+    "text": "Anxi has grown tea for many centuries, and local sources trace it back to the late Tang. Tieguanyin itself is told as a story of the 1700s in Xiping, and the stories are folk accounts and not records. Oolong from southern Fujian was shipped out through Quanzhou and later Xiamen, and families from Anxi, many of them from Xiping, carried the tea and the trade to Southeast Asia, where they opened tea houses. Tea is still the main income of the county. Until the 1990s Anxi was one of the poorer counties in Fujian, and the Tieguanyin boom that followed changed that.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anxi County: tea history in outline; Tieguanyin origin stories are folk accounts",
+        "text": "Anxi has grown tea for many centuries, and local sources trace it back to the late Tang. Tieguanyin itself is told as a story of the 1700s in Xiping, and the stories are folk accounts and not records. Oolong from southern Fujian was shipped out through Quanzhou and later Xiamen, and families from Anxi, many of them from Xiping, carried the tea and the trade to Southeast Asia, where they opened tea houses. Tea is still the main income of the county. Until the 1990s Anxi was one of the poorer counties in Fujian, and the Tieguanyin boom that followed changed that.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anxi:inner-outer",
+    "pageId": "anxi",
+    "sectionKey": "inner-outer",
+    "label": "Inner and outer Anxi",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "内安溪",
+        "pinyin": "nèi Ānxī",
+        "gloss": "inner Anxi, the high mountain areas"
+      },
+      {
+        "original": "外安溪",
+        "pinyin": "wài Ānxī",
+        "gloss": "outer Anxi, the lower land"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trade habit of splitting Anxi into inner and outer; the boundary is not fixed",
+    "text": "Sellers often speak of inner Anxi, the high mountain areas, and outer Anxi, the lower, warmer land nearer the county town. Inner Anxi is said to give the deeper, longer-lasting tea, and outer Anxi a quicker, brighter fragrance but a thinner cup. Places draw the line between the two in different ways, so treat it as a rough guide to height and not as a fixed border.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The trade habit of splitting Anxi into inner and outer; the boundary is not fixed",
+        "text": "Sellers often speak of inner Anxi, the high mountain areas, and outer Anxi, the lower, warmer land nearer the county town. Inner Anxi is said to give the deeper, longer-lasting tea, and outer Anxi a quicker, brighter fragrance but a thinner cup. Places draw the line between the two in different ways, so treat it as a rough guide to height and not as a fixed border.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anxi:known-for",
+    "pageId": "anxi",
+    "sectionKey": "known-for",
+    "label": "What Anxi is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄金桂",
+        "pinyin": "Huángjīnguì",
+        "gloss": "Golden Osmanthus, an Anxi cultivar"
+      },
+      {
+        "original": "本山",
+        "pinyin": "Běnshān",
+        "gloss": "Benshan, an Anxi cultivar"
+      },
+      {
+        "original": "毛蟹",
+        "pinyin": "Máoxiè",
+        "gloss": "Hairy Crab, an Anxi cultivar"
+      },
+      {
+        "original": "梅占",
+        "pinyin": "Méizhàn",
+        "gloss": "Meizhan, an Anxi cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anxi County: what it is known for as a whole; not a description of any single tea",
+    "text": "Anxi is known for oolong, and above all for Tieguanyin, which fills most of the county's tea land. Anxi is also where the trade places the craft of oolong making in southern Fujian, and where farmers learned to grow new plants from cuttings and layers instead of seed. Alongside Tieguanyin, four other local cultivars are well known: Huangjingui (also called Huangdan), Benshan, Maoxie and Meizhan. Each is sold as its own tea, and none of them is Tieguanyin. For the tea itself, how it is made and how it is sorted, see the Tieguanyin page.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anxi County: what it is known for as a whole; not a description of any single tea",
+        "text": "Anxi is known for oolong, and above all for Tieguanyin, which fills most of the county's tea land. Anxi is also where the trade places the craft of oolong making in southern Fujian, and where farmers learned to grow new plants from cuttings and layers instead of seed. Alongside Tieguanyin, four other local cultivars are well known: Huangjingui (also called Huangdan), Benshan, Maoxie and Meizhan. Each is sold as its own tea, and none of them is Tieguanyin. For the tea itself, how it is made and how it is sorted, see the Tieguanyin page.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anxi:on-a-label",
     "pageId": "anxi",
     "sectionKey": "on-a-label",
@@ -730,250 +947,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "People often notice a soft lemony sourness, dry grass and a clean, sweet finish.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "awa-bancha:definition",
-    "pageId": "awa-bancha",
-    "sectionKey": "definition",
-    "label": "A tea made the way you make pickles",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "awa",
-        "awabancha"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿波晩茶",
-        "pinyin": "awa bancha",
-        "gloss": "late tea of Awa"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Most tea is picked young. This one waits until the middle of July, when the leaves are big and thick. That is the ban in its name: late.\n\nIt comes from the hill towns of Tokushima, on Shikoku, above all Kamikatsu and Naka. Every leaf is stripped off the bush, some pickers winding wire round their gloves to do it. The leaves are boiled, rubbed to scratch their skins and packed into a tub under a heavy stone for two weeks or more. Then they dry in the sun. The cup is pale gold, light and gently sour, and low in caffeine.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Most tea is picked young. This one waits until the middle of July, when the leaves are big and thick. That is the ban in its name: late.\n\nIt comes from the hill towns of Tokushima, on Shikoku, above all Kamikatsu and Naka. Every leaf is stripped off the bush, some pickers winding wire round their gloves to do it. The leaves are boiled, rubbed to scratch their skins and packed into a tub under a heavy stone for two weeks or more. Then they dry in the sun. The cup is pale gold, light and gently sour, and low in caffeine.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "awa-bancha:history",
-    "pageId": "awa-bancha",
-    "sectionKey": "history",
-    "label": "Every house its own",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "awa",
-        "awabancha"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "弘法大師",
-        "pinyin": "kōbō daishi",
-        "gloss": "Kobo Daishi"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "One story says the great monk Kobo Daishi taught it to the villagers some twelve hundred years ago. Nobody can show that he did.\n\nDown along the Naka river it was made to sell, and went to other parts of Japan. Up in Kamikatsu it was mostly made for the house. Each family boils and rubs and weighs down its tea in the way its grandparents did, and no two houses taste quite the same.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "One story says the great monk Kobo Daishi taught it to the villagers some twelve hundred years ago. Nobody can show that he did.\n\nDown along the Naka river it was made to sell, and went to other parts of Japan. Up in Kamikatsu it was mostly made for the house. Each family boils and rubs and weighs down its tea in the way its grandparents did, and no two houses taste quite the same.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "awa-bancha:house-why",
-    "pageId": "awa-bancha",
-    "sectionKey": "house-why",
-    "label": "The house is in the tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "awa",
-        "awabancha"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In a study printed in 2021, researchers collected tea from makers in three places and looked at the bacteria that had soured it. The commonest kind fell roughly into groups by place and by maker. The tea differed too: each maker’s had its own mix of acids, amino acids and catechins, the things that give it its taste.\n\nNo one adds the bacteria. They are on the leaf, and people think they live in the old tubs and the sheds as well.",
-    "sourceIds": [
-      "awa-bancha-bacteria-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In a study printed in 2021, researchers collected tea from makers in three places and looked at the bacteria that had soured it. The commonest kind fell roughly into groups by place and by maker. The tea differed too: each maker’s had its own mix of acids, amino acids and catechins, the things that give it its taste.\n\nNo one adds the bacteria. They are on the leaf, and people think they live in the old tubs and the sheds as well.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-ACB0CD74395203BEEE559D32"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ba-xian:definition",
-    "pageId": "ba-xian",
-    "sectionKey": "definition",
-    "label": "An orchid strain",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "八仙",
-        "pinyin": "ba xian",
-        "gloss": "Eight Immortals"
-      },
-      {
-        "original": "芝兰香",
-        "pinyin": "zhi lan xiang",
-        "gloss": "orchid fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Ba Xian strain",
-    "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Ba Xian strain",
-        "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Strain and orchid group agree with the live Zhi Lan Xiang and Dancong pages",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ba-xian:name",
-    "pageId": "ba-xian",
-    "sectionKey": "name",
-    "label": "Eight crossing the sea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "八仙过海",
-        "pinyin": "ba xian guo hai",
-        "gloss": "Eight Immortals Crossing the Sea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name",
-    "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the name",
-        "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Long name read in GTH; unsupported reason for it removed",
-        "evidenceIds": [
-          "EVIDENCE-449B9D4E987088EE3D256B2C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ba-xian:notice",
-    "pageId": "ba-xian",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "山韵",
-        "pinyin": "shan yun",
-        "gloss": "mountain rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ba Xian Dancong in general",
-    "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ba Xian Dancong in general",
-        "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common description in three places",
         "evidenceIds": []
       }
     ],

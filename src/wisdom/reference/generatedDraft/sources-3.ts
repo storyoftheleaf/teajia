@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2019-09-p79",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Rock Bones & Floral Fragrance, by Tsai Yizhe, Global Tea Hut, September 2019",
+    "author": "",
+    "publishedDate": "2019-09",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-11-p24",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Sequel to the Tea Sutra",
+    "author": "Lu Tingcan",
+    "publishedDate": "2019-11",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-11-p4",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Four Seasons of Spring, Oolong Tea, Zhu Shan Village, Taiwan",
+    "author": "",
+    "publishedDate": "2019-11",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2020-05-p5",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Chia-Chun Ho and others",
     "publishedDate": "2024",
     "url": "https://www.mdpi.com/2073-4441/16/11/1603"
-  },
-  {
-    "sourceId": "li-white-leaf-proteome-2011",
-    "publisher": "Proteome Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Proteomic analysis of young leaves at three developmental stages in an albino tea cultivar",
-    "author": "Li Qin and others",
-    "publishedDate": "2011",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3162873/"
-  },
-  {
-    "sourceId": "lin-compression-2025",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Impact of compression methods on flavor profile of white tea: Integrated analysis of appearance, aroma, and taste",
-    "author": "Lin Hongzheng and colleagues",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12139221/"
-  },
-  {
-    "sourceId": "lin-elements-2026",
-    "publisher": "MDPI Horticulturae",
-    "publisherRoleLabel": "Original research",
-    "title": "Multi-Element Absorption, Enrichment and Translocation of Tea Trees in Different Rock Zones of Wuyishan and Their Effects on Tea Quality",
-    "author": "Lin Shaoxiong et al.",
-    "publishedDate": "2026-07",
-    "url": "https://www.mdpi.com/2311-7524/12/8/939"
   }
 ];

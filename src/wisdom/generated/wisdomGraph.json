@@ -68,6 +68,14 @@
       "parent": "oolong"
     },
     {
+      "id": "aged-tea",
+      "label": "Aged tea",
+      "kind": "leaf_grade",
+      "cn": "老茶",
+      "leaf": "dark",
+      "open": "any"
+    },
+    {
       "id": "aged-white-tea",
       "label": "Aged white tea",
       "kind": "leaf_grade",
@@ -1161,6 +1169,14 @@
       "cn": "景迈山",
       "leaf": "sheng",
       "parent": "yunnan"
+    },
+    {
+      "id": "jingyang-fu",
+      "label": "Jingyang Fu tea",
+      "kind": "tea_type",
+      "cn": "泾阳茯茶",
+      "leaf": "dark",
+      "parent": "dark"
     },
     {
       "id": "jinuo-mountain",

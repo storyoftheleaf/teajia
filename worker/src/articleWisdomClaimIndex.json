@@ -204,6 +204,80 @@
     ]
   },
   {
+    "id": "aged-tea:bomb-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "There is one clock nobody can wind back. In the 1950s and early 1960s hundreds of nuclear bombs were tested above ground. They almost doubled the amount of one rare kind of carbon in the air, carbon 14. Most testing in the open stopped in 1963, and the level has been falling ever since. A leaf is built out of the air of the year it grew in, so it carries that year’s level for good.\n\nIn 2016 scientists used this to check the age of old Chinese liquor. It worked for bottles from the last fifty years, though with one kind the answer was two or three years out. Tea is a leaf, so it ought to work on tea too. As far as we know, nobody has published a test."
+      }
+    ]
+  },
+  {
+    "id": "aged-tea:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Aged means a tea has been kept. It doesn’t say for how long, or where, or whether anyone looked after it. For old Tie Guan Yin the Chinese standard asks for five years. Some people who drink old oolong save the word for about thirty.\n\nOld tea costs more than new, so there is money in adding a few years. And you can’t see a year by looking at a leaf. Researchers who studied old Tie Guan Yin in 2026 wrote that there is no standard way to check the year on the label, and that wrong labels are common."
+      }
+    ]
+  },
+  {
+    "id": "aged-tea:laboratory-why",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Two recent studies let a computer guess the year. In one, researchers shone infrared light on two hundred samples of pu’er from Wuliang Mountain, made in five different years, and when the computer was given samples it hadn’t met before it was right almost every time. In the other it sorted Tie Guan Yin labelled from 5 to 40 years old, and was right about 93 times in a hundred.\n\nBut the pu’er all came from one place and had all been kept cool, sealed and dry. The Tie Guan Yin all came from one supplier’s warehouse. A cake that spent ten years in Hong Kong and ten in Beijing is a much harder question, and nobody has shown that a machine can answer it.\n\nThe Tie Guan Yin study found something else. Between about ten years and twenty five, the mix of scents in the leaf held fairly steady, even though people tasting it found flowers and fruit slowly turning to wood and herbs. Ten and twenty look very alike from the inside."
+      },
+      {
+        "rev": 2,
+        "text": "Two recent studies let a computer guess the year. In one, researchers shone infrared light on two hundred samples of pu’er from Wuliang Mountain, made in five different years, and when the computer was given samples it hadn’t met before it was right almost every time. In the other it sorted Tie Guan Yin labelled from 5 to 40 years old, and was right about 93 times in a hundred.\n\nBut the pu’er all came from one place and had all been kept cool, sealed and dry. The Tie Guan Yin all came from one supplier’s warehouse. A cake that spent ten years in Hong Kong and ten in Beijing is a much harder question, and nobody has shown that a machine can answer it.\n\nThe Tie Guan Yin study found something else. Between about ten years and twenty five, the mix of scents in the leaf stayed much the same, even though people tasting it found flowers and fruit slowly turning to wood and herbs. Ten and twenty look very alike from the inside."
+      }
+    ]
+  },
+  {
+    "id": "aged-tea:notice",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People often notice that a tea really kept for years is quiet: soft, dark and sweet, with wood, dried fruit or herbs, and wet leaves that still open and bend.\n\nLeaf that was baked hard to look old is black and shiny, smells burnt, and stays stiff in the pot. Leaf that was kept damp to hurry it smells of a cellar."
+      }
+    ]
+  },
+  {
+    "id": "aged-tea:paper-clues",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A wrapper can only tell you how old the wrapper is. But it can still catch a lie.\n\nLook for the standard number, a line of small print that starts with GB. It ends with the year the standard came out. The one for pu’er ends in 2008. If a cake says it was wrapped in 2004 and carries that number, the paper is newer than the story.\n\nLook at who made it, and whether they were in business yet. And ask where the tea has been all this time. Someone who really kept it can usually tell you."
+      }
+    ]
+  },
+  {
+    "id": "aged-tea:shop-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Someone in China bought four stacks of pu’er cakes online for 2,880 yuan. The wrappers had everything on them, the name, the weight, the factory and its address. Only the date was missing, and by then one cake had been started.\n\nThe shop had an answer. The factory forgot to print it. This tea is from 2008. If you don’t like it, send it back, and keep the one you have started as a present.\n\nThe buyer wrote to the market office for the place named on the wrapper. The office went to look. There was no tea factory at that address, and no factory of that name in the area.\n\nSo it went to court. The shop said it had bought the cakes from a middleman and couldn’t have known. The judges said that with a tea like this the year is one of the main things being sold. In 2025 the shop had to give the money back, and ten times the price on top: 28,800 yuan.\n\nIn another case, in Ningxia, the cake did have a date. It was earlier than the day the company that made it was founded. That shop had to pay ten times the price too."
+      },
+      {
+        "rev": 2,
+        "text": "Someone in China bought four stacks of pu’er cakes online for 2,880 yuan. The wrappers had everything on them, the name, the weight, the factory and its address. Only the date was missing, and by then one cake had been started.\n\nThe shop had an answer. The factory forgot to print it. This tea is from 2008. If you don’t like it, send it back, and keep the one you have started as a present.\n\nThe buyer wrote to the market office for the place named on the wrapper. The office went to look. There was no tea factory at that address, and no factory of that name in the area.\n\nSo it went to court. The shop said it had bought the cakes from a middleman and couldn’t have known. The judges said that with a tea like this the year is one of the main things being sold. In 2025 the shop had to give the money back, and ten times the price on top: 28,800 yuan."
+      }
+    ]
+  },
+  {
     "id": "aged-white-tea:clock-why",
     "public": true,
     "withdrawn": false,
@@ -6427,6 +6501,21 @@
     ]
   },
   {
+    "id": "hua-juan:basket-name",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In 1980 a tea man from Taiwan, Lü Lizhen, was shown a tall log of tea in a shop in Hong Kong. There were only two like it in the world, the owner told him, this one and one in a museum in Tokyo.\n\nAbout ten years later he went to see a tea company in Changsha on business. More than ten of them were standing in the reception room. Over the next few years he tracked down several hundred and shipped them to Taiwan.\n\nSome had two characters brushed on the bamboo, and a date with no year. One of the names was Hua Tang. Was it an old tea firm, or a man? It took the collectors close to ten years to find out.\n\nIt was a man. Li Huatang was still alive, in a small wooden house in Anhua. In October 2009 the tea teacher He Jian went to see him and carried some of the tea back with him. The room was packed, and people stood outside. For a few minutes the old man tried to speak and couldn’t.\n\nThen he explained. In 1953 the factory held a contest to see who pressed the best log. Each log was marked with its maker’s name and the day, so the judges would know whose it was. He had been twenty six.\n\nHe Jian made the tea in a small white cup. Li Huatang was eighty two, and he drank it and said it twice, very quietly: this is the tea I made."
+      },
+      {
+        "rev": 2,
+        "text": "In 1980 a tea man from Taiwan, Lü Lizhen, was shown a tall log of tea in a shop in Hong Kong. There were only two like it in the world, the owner told him, this one and one in a museum in Tokyo.\n\nAbout ten years later he went to see a tea company in Changsha on business. More than ten of them were standing in the reception room. Over the next few years he tracked down several hundred and shipped them to Taiwan.\n\nSome had two characters brushed on the bamboo, and a date with no year. One of the names was Hua Tang. Was it an old tea firm, or a man? It took the collectors close to ten years to find out.\n\nIt was a man. Li Huatang was still alive, in a small cabin in Anhua. In October 2009 the tea teacher He Jian went to see him and carried some of the tea back with him. The room was packed, and people stood outside. For a few minutes the old man tried to speak and couldn’t.\n\nThen he explained. In 1953 the factory ran a contest to see who pressed the best log. Each log was marked with its maker’s name and the day, so the judges would know whose it was. He had been twenty six.\n\nHe Jian made the tea in a small white cup. Li Huatang was eighty two, and he drank it and said it twice, very quietly: this is the tea I made."
+      }
+    ]
+  },
+  {
     "id": "hua-juan:definition",
     "public": true,
     "withdrawn": false,
@@ -6456,6 +6545,17 @@
       {
         "rev": 1,
         "text": "People often notice bamboo and leaf from the wrapping and a trace of pine from the fire that dried the rough tea, with older rolls turning woody and herbal."
+      }
+    ]
+  },
+  {
+    "id": "hua-juan:palace-tea",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In 1983 people sorting the belongings of the Jiaqing emperor in the Forbidden City found a stump of old dark tea, about as tall as a forearm and thick as a small tree. Jiaqing died in 1820. They took it for pu’er, and that is what the label said: tree shaped pu’er, two pieces, ten jin each.\n\nIt had grooves all the way round. Years later researchers saw what they were. They were the marks of bamboo hoops, pulled tight. It was a piece of a log from Anhua, and in 2010 it was named the oldest one left. It is older than either of the dates people give for the first thousand tael roll. In 2021 it went back to Anhua to be shown, about two hundred years after it left."
       }
     ]
   },
@@ -7832,6 +7932,61 @@
       {
         "rev": 1,
         "text": "Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu’er City, Yunnan. Its old tea forests and villages were listed together as a UNESCO World Heritage cultural landscape in 2023. The listing names five tea forests, nine villages and three protective forests, around the villages of Jingmai and Mangjing. Places give the height of the tea as about 1,000 to 1,600 metres."
+      }
+    ]
+  },
+  {
+    "id": "jingyang-fu:closing",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "So Anhua could do it now, and it got better at it. Carrying leaf all the way to Shaanxi to press it, and then carrying it on, now looked like a waste. In 1958 the government closed the Fu tea factory in Shaanxi and gave all the work to Hunan.\n\nFor more than fifty years nobody in Jingyang made the tea the town was known for. Then people there began again, and in 2011 Shaanxi put the craft on its list of things worth keeping. Now there is a whole Fu tea quarter near the town, and the district makes about 3,600 tonnes a year. The leaf still has to come from somewhere else."
+      }
+    ]
+  },
+  {
+    "id": "jingyang-fu:common-impressions",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "People often notice the smell of the golden flower, something like dried mushroom and old books, then a smooth, sweet cup, orange to red."
+      }
+    ]
+  },
+  {
+    "id": "jingyang-fu:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Jingyang is in Shaanxi, on the dry plain north of the Qinling mountains. No tea grows there. There is a rhyme about it: north of the mountains nobody ever grew tea, only Jingyang turns out tea bricks.\n\nThe leaf came from Anhua in Hunan, far to the south. Boats and carts brought it to Jingyang, where it was sorted, pressed into bricks and sent on west by camel. A Qing official, Lu Kun, wrote that the people sorting tea there came to more than ten thousand.\n\nBreak a brick and it is speckled inside with yellow dots, like pollen. That is the golden flower, a mould people want. It makes the tea soft and mellow. The brick was made in the hottest weeks of summer, the fu days, and that is one story of its name."
+      }
+    ]
+  },
+  {
+    "id": "jingyang-fu:three-cannots",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "For a long time everyone said this tea could be made in one town only. Without Jingyang’s water, it can’t be made. Without Jingyang’s weather, it can’t be made. Without Jingyang’s people, it can’t be made.\n\nIt was what everyone had seen. Others tried, and the flowers didn’t come. The makers had no thermometer. They judged the heat, the damp and how tightly to pack the leaf by feel."
+      }
+    ]
+  },
+  {
+    "id": "jingyang-fu:trial-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Anhua had been sending its leaf north for centuries, and wanted to make the brick at home. It started trying in 1942. In 1953 the flowers came at last.\n\nThey didn’t come well. In March 1954 the Anhua factory ran a proper trial, and a man named Tao Shunong wrote down what happened. They let some bricks rest one day before warming them, some four and some seven. They warmed them for one day, three, five or seven. They numbered every layer. When it was over they broke open twenty six bricks.\n\nRest it one day, and there was white mould and hardly any flowers. Rest it seven, and there were plenty of flowers and green mould on top. Bricks with white mould smelled oddly of wild flowers and tasted of not much. Bricks with green mould smelled so foul nobody could drink them. The best of all were the ordinary bricks, the ones nobody had experimented on, and even they had some green mould.\n\nHe says it plainly: packing a brick is a skill, and it can’t be learned in a short time."
       }
     ]
   },
@@ -16633,6 +16788,21 @@
     ]
   },
   {
+    "id": "tieguanyin:old-jar",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Before Tie Guan Yin was green and flowery, it was roasted dark, and Anxi families kept some of it. They dried it slowly over a low fire, put it in a clay jar and sealed the lid with wax. It was medicine for a cold or a bad stomach.\n\nThey tell a story about it. An old gentleman named Lin Fulong had a belly so swollen that he couldn’t eat, and no doctor could help. One night an immortal spoke to him in a dream. In the morning the family turned the old house upside down, and in a corner of a room they found some tea gone black with age. They boiled it, he drank it, and he was well.\n\nPeople now call it lao tie, old iron. A study in 2026 compared teas labelled from 5 years old to 40. The flowers and fruit go first, and wood and medicine come up in their place. By thirty or forty there is much less scent in the leaf altogether, and what is left is mostly the old part.\n\nLeaf roasted hard and fast to pass for old tastes burnt, and when it is wet it stays black and stiff."
+      },
+      {
+        "rev": 2,
+        "text": "Before Tie Guan Yin was green and flowery, it was roasted dark, and Anxi families kept some of it. They dried it slowly over a low fire and put it away in a clay jar. It was medicine for a cold or a bad stomach.\n\nThey tell a story about it. An old gentleman named Lin Fulong had a belly so swollen that he couldn’t eat, and no doctor could help. One night an immortal spoke to him in a dream. In the morning the family turned the old house upside down, and in a corner of a room they found some tea gone black with age. They boiled it, he drank it, and he was well.\n\nPeople now call it lao tie, old iron. A study in 2026 compared teas labelled from 5 years old to 40. The flowers and fruit go first, and wood and medicine come up in their place. By thirty or forty there is much less scent in the leaf altogether, and what is left is mostly the old part.\n\nLeaf roasted hard and fast to pass for old tastes burnt, and when it is wet it stays black and stiff."
+      }
+    ]
+  },
+  {
     "id": "tieguanyin:osmanthus",
     "public": true,
     "withdrawn": false,
@@ -19039,6 +19209,17 @@
       {
         "rev": 1,
         "text": "In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert."
+      }
+    ]
+  },
+  {
+    "id": "yancha:last-years-tea",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In the 1600s an official named Zhou Lianggong was posted to Fujian and wrote a set of poems about its tea. One of them is about a fashion. The new tea is good, he says, but it is too new. The fire is still in it, so keep it away from your lips. Lay it by until it is deep red and it is worth three times the price, and house after house shows off last year’s tea.\n\nHe meant the roast. Rock tea comes off the charcoal tasting of it, and a few months in a jar lets the rest of the tea come through. That is still done. Keeping it ten or twenty years is another thing, and people in Wuyi don’t agree about it. Some prize it. Others say most rock tea is at its best in its first years and only the finest is worth putting away.\n\nSomething does change inside. A 2026 study compared Rou Gui made in ten different years. The oldest had more than two and a half times as much gallic acid, one of the leaf’s sharp plant acids, as the newest. They were ten different harvests, though, so not all of that has to be age."
       }
     ]
   },

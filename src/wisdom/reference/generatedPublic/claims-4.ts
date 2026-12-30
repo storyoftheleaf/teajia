@@ -3,6 +3,146 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bai-hao-yin-zhen:two-styles",
+    "pageId": "bai-hao-yin-zhen",
+    "sectionKey": "two-styles",
+    "label": "Fuding and Zhenghe needles",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "needle",
+        "yinzhen",
+        "zhen"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fuding and Zhenghe needle styles",
+    "text": "Fuding needles are generally lighter, in color and in the cup. Zhenghe needles tend to be darker and fuller, because the softened buds are often left piled for longer before drying, and the Zhenghe bud can take that longer rest without spoiling. The difference lies in both the bush and the maker's hand, so a Zhenghe needle that was piled only briefly can sit close to a Fuding one.",
+    "sourceIds": [
+      "wikipedia-en-baihao-yinzhen-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bai-ji-guan:cup-why",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "cup-why",
+    "label": "A pale leaf, a different chemistry",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [
+      {
+        "original": "茶氨酸",
+        "pinyin": "chá ānsuān",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh leaf of the cultivar in two studies",
+    "text": "The pale leaf is also built differently inside. When 14 Wuyi cultivars grown under the same conditions were measured, Bai Ji Guan had the most theanine, the amino acid behind much of tea's brothy sweetness: 14.3 milligrams per gram of leaf, against 4.0 in Shui Xian. It also had the least EGCG, the main catechin and a source of astringency, at 67 milligrams per gram where the highest cultivar had 128. Among Bai Ji Guan's own seedlings the yellow ones again had less EGCG than the green ones, though their total amino acids did not differ. These are measurements of fresh leaf, before any making or roasting.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites",
+      "chen-2022-baijiguan-halfsibs"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bai-ji-guan:definition",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "definition",
+    "label": "A pale bush among the four",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [
+      {
+        "original": "白鸡冠",
+        "pinyin": "bái jīguān",
+        "gloss": "Bai Ji Guan, white cockscomb"
+      },
+      {
+        "original": "大红袍",
+        "pinyin": "dà hóng páo",
+        "gloss": "Da Hong Pao, big red robe"
+      },
+      {
+        "original": "铁罗汉",
+        "pinyin": "tiě luóhàn",
+        "gloss": "Tie Luo Han, iron arhat"
+      },
+      {
+        "original": "水金龟",
+        "pinyin": "shuǐ jīnguī",
+        "gloss": "Shui Jin Gui, golden water turtle"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wuyi cultivar and the oolong made from it",
+    "text": "Bai Ji Guan, White Cockscomb, is one of Wuyi's four famous bushes, with Da Hong Pao, Tie Luo Han and Shui Jin Gui, and it is the one you can pick out by eye. Its buds come up bright yellow among the dark green of its neighbours, and in the sun the older leaves can look almost white. Together they recall a rooster's comb, which is where the name comes from. It is a medium-sized bush, grown from cuttings and made into rock oolong.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bai-ji-guan:legend-history",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "legend-history",
+    "label": "The rooster",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Legend of the name",
+    "text": "The name comes with a legend. A rooster fought off an eagle to save a child, and died of its wounds. It was buried with honour, by a monk in one telling and by a village in the other, and a tea bush with pale leaves grew where it lay.",
+    "sourceIds": [
+      "global-tea-hut-2015-06-p3",
+      "wikipedia-bai-jiguan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bai-ji-guan:notice",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a sweeter, gentler cup than the other famous bushes give, with a scent of lychee, a crisp and slightly dry feel, and sometimes a savoury note like mushroom.",
+    "sourceIds": [
+      "global-tea-hut-2015-06-p3",
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bai-ji-guan:origin",
     "pageId": "bai-ji-guan",
     "sectionKey": "origin",
@@ -803,163 +943,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "banzhang",
     "text": "Xin Banzhang means New Banzhang. It was founded by people who moved out of the old village. The two are priced very differently, with Lao Banzhang far higher. Sellers say Xin Banzhang is less bitter, but too few places agree on that to treat it as settled.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "banzhang:on-a-label",
-    "pageId": "banzhang",
-    "sectionKey": "on-a-label",
-    "label": "Banzhang on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "banzhang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "班章",
-        "pinyin": "Bānzhāng",
-        "gloss": "Banzhang"
-      },
-      {
-        "original": "老班章",
-        "pinyin": "Lǎo Bānzhāng",
-        "gloss": "Old Banzhang"
-      },
-      {
-        "original": "新班章",
-        "pinyin": "Xīn Bānzhāng",
-        "gloss": "New Banzhang"
-      }
-    ],
-    "rev": 1,
-    "scope": "banzhang",
-    "text": "Banzhang on a label is a market name, and it is not proof that the leaf came from the village. The village makes a small amount of tea, and its name sells at a high price, so fakes and blends are widely reported. Some cakes sold under a Banzhang name blend in leaf from other Bulang villages. Lao Banzhang, Xin Banzhang and the wider Banzhang name are three different claims, and a label rarely says which one is meant.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "banzhang:story",
-    "pageId": "banzhang",
-    "sectionKey": "story",
-    "label": "Land that was given",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "banzhang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老曼峨",
-        "pinyin": "lǎo màn é",
-        "gloss": "Lao Man’e"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "By the usual account, the Hani who tend the oldest trees at Lao Banzhang did not plant them. The village is said to be about five hundred years old, and some of its trees older than that.\n\nThey say that in 1476 a group of Hani came over from Gelanghe, looking for somewhere to live. The Bulang of a village called Lao Man’e were already here, with their tea. They gave the newcomers a piece of their land, trees and all. In return the Hani sent grain and other goods to Lao Man’e each year, a rent and a thank-you in one, and went on doing so until at least 1990.",
-    "sourceIds": [
-      "global-tea-hut-2019-03-p17"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "banzhang:where-it-is",
-    "pageId": "banzhang",
-    "sectionKey": "where-it-is",
-    "label": "Where Banzhang is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "banzhang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "班章",
-        "pinyin": "Bānzhāng",
-        "gloss": "Banzhang"
-      },
-      {
-        "original": "老班章",
-        "pinyin": "Lǎo Bānzhāng",
-        "gloss": "Old Banzhang"
-      },
-      {
-        "original": "新班章",
-        "pinyin": "Xīn Bānzhāng",
-        "gloss": "New Banzhang"
-      }
-    ],
-    "rev": 1,
-    "scope": "banzhang",
-    "text": "Banzhang is a group of tea villages inside Bulang Mountain, in the south of Menghai County in Xishuangbanna, Yunnan. The name covers more than one settlement. Lao Banzhang is the old village. Xin Banzhang is a separate village that grew out of it. Altitude is quoted differently from place to place, mostly between about 1,600 and 1,900 metres.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "basket-tea:basket-why",
-    "pageId": "basket-tea",
-    "sectionKey": "basket-why",
-    "label": "Why the weave matters",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "How a breathing package may affect ageing",
-    "text": "A basket is not a jar. Air and moisture can pass through the weave, so the tea follows the room it sits in, while a lining of bamboo leaf, standard in An tea, and a tight press slow the exchange. Containers do steer ageing. A 2026 study kept raw pu'er for three years in a pottery jar, an iron can, a carton, a wooden box and its own wrapping, and traced the differences in flavour mainly to the small climate inside each one. That trial had no basket in it, so the effect of the weave itself is still a reasonable guess and not a measurement.",
-    "sourceIds": [
-      "puerh-containers-2026",
-      "wikipedia-zh-an-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "basket-tea:definition",
-    "pageId": "basket-tea",
-    "sectionKey": "definition",
-    "label": "A package that is also the mould",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [
-      {
-        "original": "篓装",
-        "pinyin": "lou zhuang",
-        "gloss": "basket packed"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liu Bao",
-        "gloss": "dark tea of Guangxi"
-      },
-      {
-        "original": "六安茶",
-        "pinyin": "Liu An",
-        "gloss": "basket tea of Qimen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark teas sold and aged in their baskets",
-    "text": "Basket tea, lou zhuang, is dark tea pressed into a woven bamboo basket and kept in it. The basket shapes the tea, carries it and stays around it while it ages. Liu Bao from Guangxi and Liu An from Qimen are the two met most often, and Anhua in Hunan packs some of its dark tea this way too. The word names the package, so it says nothing about the age or quality of what is inside.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19"
-    ],
     "reviewState": "approved"
   }
 ];

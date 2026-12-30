@@ -5,6 +5,310 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "hong-yu:notice",
+    "pageId": "hong-yu",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yu"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of black tea from this cultivar",
+    "text": "Black tea from Hong Yu is noted for cinnamon and mint, a caramel sweetness, a clear deep red liquor with body, and a cool finish.",
+    "sourceIds": [
+      "wikipedia-ttes-18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of black tea from this cultivar",
+        "text": "Black tea from Hong Yu is noted for cinnamon and mint, a caramel sweetness, a clear deep red liquor with body, and a cool finish.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Aromas and colour quoted from the opened entry",
+        "evidenceIds": [
+          "EVIDENCE-C108405BBF37B56DA0D9BCD8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yu:parents",
+    "pageId": "hong-yu",
+    "sectionKey": "parents",
+    "label": "A wild father",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yu"
+    },
+    "terms": [
+      {
+        "original": "台湾山茶",
+        "pinyin": "tai wan shan cha",
+        "gloss": "Taiwan mountain tea, the wild parent"
+      },
+      {
+        "original": "缅甸大叶种",
+        "pinyin": "mian dian da ye zhong",
+        "gloss": "Burmese large-leaf tea, the mother"
+      }
+    ],
+    "rev": 2,
+    "scope": "Parentage and the wild parent",
+    "text": "The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. Many botanists count Taiwan's wild tea as a species of its own, Camellia formosensis, though some place it within the tea plant. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-ttes-18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Parentage and the wild parent",
+        "text": "The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. Botanists count Taiwan's wild tea as a species of its own, Camellia formosensis. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both parents quoted; separate grouping of the wild tea checked in the 2014 study",
+        "evidenceIds": [
+          "EVIDENCE-49A58F30F32663F52494A998",
+          "EVIDENCE-402FE85A6676A63BA1747CEF"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Parentage and the wild parent",
+        "text": "The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. Many botanists count Taiwan's wild tea as a species of its own, Camellia formosensis, though some place it within the tea plant. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-49A58F30F32663F52494A998",
+          "EVIDENCE-402FE85A6676A63BA1747CEF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yu:scent",
+    "pageId": "hong-yu",
+    "sectionKey": "scent",
+    "label": "Cinnamon and mint",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yu"
+    },
+    "terms": [
+      {
+        "original": "肉桂",
+        "pinyin": "rou gui",
+        "gloss": "cinnamon"
+      },
+      {
+        "original": "薄荷",
+        "pinyin": "bo he",
+        "gloss": "mint"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma and why it is grown",
+    "text": "What sets Hong Yu apart is a scent of cinnamon together with mint or wintergreen, in a proportion that shifts from one tea to another. The bush gives a low yield, and its leaf asks for careful withering and rolling. A caramel sweetness is also part of its usual description.",
+    "sourceIds": [
+      "global-tea-hut-2016-03-p3",
+      "wikipedia-ttes-18"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma and why it is grown",
+        "text": "What sets Hong Yu apart is a scent of cinnamon together with mint or wintergreen, in a proportion that shifts from one tea to another. The bush gives a low yield, and its leaf asks for careful withering and rolling. A caramel sweetness is also part of its usual description.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cinnamon, mint and caramel quoted from two opened sources",
+        "evidenceIds": [
+          "EVIDENCE-00FEE9791857362F485D0FA8",
+          "EVIDENCE-86DA14151420217504ECED8A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yun:definition",
+    "pageId": "hong-yun",
+    "sectionKey": "definition",
+    "label": "A black tea plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yun"
+    },
+    "terms": [
+      {
+        "original": "紅韻",
+        "pinyin": "hong yun",
+        "gloss": "red rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "TTES 21",
+    "text": "Hong Yun, Red Rhyme, is number 21 from Taiwan's tea research station. It was named in 2008 as a plant for black tea. Most of the station's numbers are listed for two or three kinds of tea, and this one is listed for black tea alone.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "TTES 21",
+        "text": "Hong Yun, Red Rhyme, is number 21 from Taiwan's tea research station. It was named in 2008 as a plant for black tea. Most of the station's numbers are listed for two or three kinds of tea, and this one is listed for black tea alone.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1 and discussion opened",
+        "evidenceIds": [
+          "EVIDENCE-5F03891183240AC5352CFB67"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yun:parentage",
+    "pageId": "hong-yun",
+    "sectionKey": "parentage",
+    "label": "Assam from India, Keemun from China",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yun"
+    },
+    "terms": [
+      {
+        "original": "祁門種",
+        "pinyin": "qi men zhong",
+        "gloss": "the Keemun bush, from Qimen in Anhui"
+      }
+    ],
+    "rev": 1,
+    "scope": "The pedigree of TTES 21",
+    "text": "Its parents met a generation before it got its number. The station crossed Kyang, a large leaf plant introduced from India, with Qi Men Zhong, the small leaf bush of Keemun black tea, and called the offspring line FKK-1. Number 21 was chosen out of that line. So one side is Indian and the other Chinese, and both were already black tea plants.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The pedigree of TTES 21",
+        "text": "Its parents met a generation before it got its number. The station crossed Kyang, a large leaf plant introduced from India, with Qi Men Zhong, the small leaf bush of Keemun black tea, and called the offspring line FKK-1. Number 21 was chosen out of that line. So one side is Indian and the other Chinese, and both were already black tea plants.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1: FKK-1 is Kyang x Kimen, TTES 21 from FKK-1 line",
+        "evidenceIds": [
+          "EVIDENCE-3B5670EA0526D77DD8375D5C",
+          "EVIDENCE-F5B61EE62F27A8246F55B4AF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hong-yun:relatives",
+    "pageId": "hong-yun",
+    "sectionKey": "relatives",
+    "label": "Not the same as Ruby",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hong-yun"
+    },
+    "terms": [
+      {
+        "original": "紅玉",
+        "pinyin": "hong yu",
+        "gloss": "red jade, number 18"
+      }
+    ],
+    "rev": 1,
+    "scope": "TTES 21 compared with TTES 18",
+    "text": "Hong Yun is easy to confuse with Hong Yu, number 18, which shares the first word of its name and is also a Taiwan black tea plant. Their families are different. Hong Yu crosses a Burmese large leaf tea with Taiwan's own wild mountain tea, while Hong Yun has no wild Taiwan parent at all: its two sides come from India and from Anhui.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "TTES 21 compared with TTES 18",
+        "text": "Hong Yun is easy to confuse with Hong Yu, number 18, which shares the first word of its name and is also a Taiwan black tea plant. Their families are different. Hong Yu crosses a Burmese large leaf tea with Taiwan's own wild mountain tea, while Hong Yun has no wild Taiwan parent at all: its two sides come from India and from Anhui.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1 gives both pedigrees",
+        "evidenceIds": [
+          "EVIDENCE-51EC969FE0A9D3AEB494123A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hsinchu:hakka",
+    "pageId": "hsinchu",
+    "sectionKey": "hakka",
+    "label": "A Hakka tea country",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "客家",
+        "pinyin": "Kèjiā",
+        "gloss": "Hakka"
+      },
+      {
+        "original": "擂茶",
+        "pinyin": "léichá",
+        "gloss": "lei cha; ground tea with nuts and grains"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hakka character of Hsinchu tea making and Beipu lei cha; not a statement about any one tea.",
+    "text": "Tea in Hsinchu is largely a Hakka trade. Local Hakka families grow the leaf, make the tea and sell it, and many farms have passed down through generations, with family tea making reaching back to the Japanese period. Hakka tea culture here also includes lei cha, a ground tea drink with nuts and grains, which is associated with Beipu. Farm visits and tea trails are now part of how the county presents its tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hakka character of Hsinchu tea making and Beipu lei cha; not a statement about any one tea.",
+        "text": "Tea in Hsinchu is largely a Hakka trade. Local Hakka families grow the leaf, make the tea and sell it, and many farms have passed down through generations, with family tea making reaching back to the Japanese period. Hakka tea culture here also includes lei cha, a ground tea drink with nuts and grains, which is associated with Beipu. Farm visits and tea trails are now part of how the county presents its tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "hsinchu:on-a-label",
     "pageId": "hsinchu",
     "sectionKey": "on-a-label",
@@ -253,6 +557,67 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "hua-juan:basket-name",
+    "pageId": "hua-juan",
+    "sectionKey": "basket-name",
+    "label": "The name on the basket",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [
+      {
+        "original": "李华堂",
+        "pinyin": "lǐ huátáng",
+        "gloss": "Li Huatang"
+      },
+      {
+        "original": "吕礼臻",
+        "pinyin": "lǚ lǐzhēn",
+        "gloss": "Lü Lizhen"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1980 a tea man from Taiwan, Lü Lizhen, was shown a tall log of tea in a shop in Hong Kong. There were only two like it in the world, the owner told him, this one and one in a museum in Tokyo.\n\nAbout ten years later he went to see a tea company in Changsha on business. More than ten of them were standing in the reception room. Over the next few years he tracked down several hundred and shipped them to Taiwan.\n\nSome had two characters brushed on the bamboo, and a date with no year. One of the names was Hua Tang. Was it an old tea firm, or a man? It took the collectors close to ten years to find out.\n\nIt was a man. Li Huatang was still alive, in a small cabin in Anhua. In October 2009 the tea teacher He Jian went to see him and carried some of the tea back with him. The room was packed, and people stood outside. For a few minutes the old man tried to speak and couldn’t.\n\nThen he explained. In 1953 the factory ran a contest to see who pressed the best log. Each log was marked with its maker’s name and the day, so the judges would know whose it was. He had been twenty six.\n\nHe Jian made the tea in a small white cup. Li Huatang was eighty two, and he drank it and said it twice, very quietly: this is the tea I made.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p39",
+      "national-geographic-china-anhua-2015"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1980 a tea man from Taiwan, Lü Lizhen, was shown a tall log of tea in a shop in Hong Kong. There were only two like it in the world, the owner told him, this one and one in a museum in Tokyo.\n\nAbout ten years later he went to see a tea company in Changsha on business. More than ten of them were standing in the reception room. Over the next few years he tracked down several hundred and shipped them to Taiwan.\n\nSome had two characters brushed on the bamboo, and a date with no year. One of the names was Hua Tang. Was it an old tea firm, or a man? It took the collectors close to ten years to find out.\n\nIt was a man. Li Huatang was still alive, in a small wooden house in Anhua. In October 2009 the tea teacher He Jian went to see him and carried some of the tea back with him. The room was packed, and people stood outside. For a few minutes the old man tried to speak and couldn’t.\n\nThen he explained. In 1953 the factory held a contest to see who pressed the best log. Each log was marked with its maker’s name and the day, so the judges would know whose it was. He had been twenty six.\n\nHe Jian made the tea in a small white cup. Li Huatang was eighty two, and he drank it and said it twice, very quietly: this is the tea I made.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-49734095B60F2686D495CFC2",
+          "EVIDENCE-76D5583064A9C4D45A0DDA0A",
+          "EVIDENCE-124CB2C42956EB416F9DA426"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1980 a tea man from Taiwan, Lü Lizhen, was shown a tall log of tea in a shop in Hong Kong. There were only two like it in the world, the owner told him, this one and one in a museum in Tokyo.\n\nAbout ten years later he went to see a tea company in Changsha on business. More than ten of them were standing in the reception room. Over the next few years he tracked down several hundred and shipped them to Taiwan.\n\nSome had two characters brushed on the bamboo, and a date with no year. One of the names was Hua Tang. Was it an old tea firm, or a man? It took the collectors close to ten years to find out.\n\nIt was a man. Li Huatang was still alive, in a small cabin in Anhua. In October 2009 the tea teacher He Jian went to see him and carried some of the tea back with him. The room was packed, and people stood outside. For a few minutes the old man tried to speak and couldn’t.\n\nThen he explained. In 1953 the factory ran a contest to see who pressed the best log. Each log was marked with its maker’s name and the day, so the judges would know whose it was. He had been twenty six.\n\nHe Jian made the tea in a small white cup. Li Huatang was eighty two, and he drank it and said it twice, very quietly: this is the tea I made.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-49734095B60F2686D495CFC2",
+          "EVIDENCE-76D5583064A9C4D45A0DDA0A",
+          "EVIDENCE-124CB2C42956EB416F9DA426"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "hua-juan:definition",
     "pageId": "hua-juan",
     "sectionKey": "definition",
@@ -367,6 +732,47 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-64E3E349E25309C650828705",
           "EVIDENCE-559BF2573DFA2DECF59C414C",
           "EVIDENCE-644105FF72DF757BB39C2BE9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hua-juan:palace-tea",
+    "pageId": "hua-juan",
+    "sectionKey": "palace-tea",
+    "label": "The emperor’s tea with the wrong label",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [
+      {
+        "original": "树形普洱",
+        "pinyin": "shù xíng pǔ’ěr",
+        "gloss": "tree-shaped pu’er"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1983 people sorting the belongings of the Jiaqing emperor in the Forbidden City found a stump of old dark tea, about as tall as a forearm and thick as a small tree. Jiaqing died in 1820. They took it for pu’er, and that is what the label said: tree shaped pu’er, two pieces, ten jin each.\n\nIt had grooves all the way round. Years later researchers saw what they were. They were the marks of bamboo hoops, pulled tight. It was a piece of a log from Anhua, and in 2010 it was named the oldest one left. It is older than either of the dates people give for the first thousand tael roll. In 2021 it went back to Anhua to be shown, about two hundred years after it left.",
+    "sourceIds": [
+      "xinhua-palace-tea-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1983 people sorting the belongings of the Jiaqing emperor in the Forbidden City found a stump of old dark tea, about as tall as a forearm and thick as a small tree. Jiaqing died in 1820. They took it for pu’er, and that is what the label said: tree shaped pu’er, two pieces, ten jin each.\n\nIt had grooves all the way round. Years later researchers saw what they were. They were the marks of bamboo hoops, pulled tight. It was a piece of a log from Anhua, and in 2010 it was named the oldest one left. It is older than either of the dates people give for the first thousand tael roll. In 2021 it went back to Anhua to be shown, about two hundred years after it left.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-62259801CA9E5CC72B9CB8AF",
+          "EVIDENCE-E3FEDE6E6BA3062907BC8AF9"
         ]
       }
     ],
@@ -540,406 +946,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-C604E48C699BB893BD7FC18C",
           "EVIDENCE-2316AA1BFD26A7D4A2D4B607"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hualien-county:wuhe-history",
-    "pageId": "hualien-county",
-    "sectionKey": "wuhe-history",
-    "label": "A tea terrace from 1973",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hualien"
-      ]
-    },
-    "terms": [
-      {
-        "original": "天鶴茶",
-        "pinyin": "tian he cha",
-        "gloss": "Tianhe tea, heavenly crane"
-      },
-      {
-        "original": "錢天鶴",
-        "pinyin": "qian tian he",
-        "gloss": "Qian Tianhe, a researcher"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wuhe terrace tea history",
-    "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
-    "sourceIds": [
-      "wikipedia-zh-ruisui"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wuhe terrace tea history",
-        "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates, agencies and naming read in the Ruisui article",
-        "evidenceIds": [
-          "EVIDENCE-B30D536613293A80B5130683",
-          "EVIDENCE-294088DE7D7AE56C3A8F5C0A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huang-guan-yin:aroma",
-    "pageId": "huang-guan-yin",
-    "sectionKey": "aroma",
-    "label": "What it does as rock tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "铁罗汉",
-        "pinyin": "tiě luóhàn",
-        "gloss": "Tie Luo Han, iron arhat"
-      }
-    ],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One comparison of finished teas",
-        "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: floral and fruity group, highest totals with one other",
-        "evidenceIds": [
-          "EVIDENCE-BB7AB7973AEDFCB85F081082",
-          "EVIDENCE-40E882CB8B132D897492F9B2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huang-guan-yin:definition",
-    "pageId": "huang-guan-yin",
-    "sectionKey": "definition",
-    "label": "A modern cross with an old family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "黄观音",
-        "pinyin": "huáng guānyīn",
-        "gloss": "yellow Guanyin"
-      },
-      {
-        "original": "茗科2号",
-        "pinyin": "míngkē èr hào",
-        "gloss": "Ming Ke No. 2, the breeding name"
-      },
-      {
-        "original": "黄棪",
-        "pinyin": "huáng dàn",
-        "gloss": "Huang Dan, also called Huang Jin Gui"
-      },
-      {
-        "original": "铁观音",
-        "pinyin": "tiě guānyīn",
-        "gloss": "Tie Guan Yin, iron Guanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "The registered cultivar",
-    "text": "Huang Guan Yin, Yellow Guanyin, is a modern cultivar, also known as Ming Ke No. 2. It is not one of the old cliff bushes. It came out of a planned breeding programme in Fujian that used two Anxi bushes, and it was registered as a national variety in 2002. It is now grown in Wuyi for rock oolong. The name joins its two parents: huang from Huang Dan and guan yin from Tie Guan Yin.",
-    "sourceIds": [
-      "wang-2021-huangdan-genome"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The registered cultivar",
-        "text": "Huang Guan Yin, Yellow Guanyin, is a modern cultivar, also known as Ming Ke No. 2. It is not one of the old cliff bushes. It came out of a planned breeding programme in Fujian that used two Anxi bushes, and it was registered as a national variety in 2002. It is now grown in Wuyi for rock oolong. The name joins its two parents: huang from Huang Dan and guan yin from Tie Guan Yin.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Registration GS2002015 opened; second name and Wuyi planting agreed by three places",
-        "evidenceIds": [
-          "EVIDENCE-0F17B7B7030CB1B55F85A024"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huang-guan-yin:heterosis-why",
-    "pageId": "huang-guan-yin",
-    "sectionKey": "heterosis-why",
-    "label": "When a child outsmells its parents",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "杂种优势",
-        "pinyin": "zázhǒng yōushì",
-        "gloss": "hybrid vigour"
-      },
-      {
-        "original": "金观音",
-        "pinyin": "jīn guānyīn",
-        "gloss": "Jin Guan Yin, golden Guanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh leaf of the cultivar against its parents",
-    "text": "Crossing two good tea plants can give a seedling that does more than average them. Breeders call this hybrid vigour. A 2019 study measured the fresh leaf of Huang Guan Yin and its sibling Jin Guan Yin beside both parents. In Huang Guan Yin the clear rise was in terpenes, the family of molecules behind many floral and woody smells, both the light ones and the heavier sesquiterpenes. Gene activity told the same story: several genes for building terpenes worked harder in the two offspring than in either parent. That is a finding about fresh leaf, and it gives the maker more scent to work with.",
-    "sourceIds": [
-      "zheng-2019-heterosis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fresh leaf of the cultivar against its parents",
-        "text": "Crossing two good tea plants can give a seedling that does more than average them. Breeders call this hybrid vigour. A 2019 study measured the fresh leaf of Huang Guan Yin and its sibling Jin Guan Yin beside both parents. In Huang Guan Yin the clear rise was in terpenes, the family of molecules behind many floral and woody smells, both the light ones and the heavier sesquiterpenes. Gene activity told the same story: several genes for building terpenes worked harder in the two offspring than in either parent. That is a finding about fresh leaf, and it gives the maker more scent to work with.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: mono and sesquiterpenes above both parents, gene list checked",
-        "evidenceIds": [
-          "EVIDENCE-A28788A826030D64E49CABEF",
-          "EVIDENCE-3654D60DCAE717E401629B31"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huang-guan-yin:notice",
-    "pageId": "huang-guan-yin",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the style, never one lot",
-    "text": "People often notice a high, forward floral scent, at times like gardenia or osmanthus, a bright orange-yellow liquor and a fresh, sweet, mellow taste, more perfumed than the old cliff bushes.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of the style, never one lot",
-        "text": "People often notice a high, forward floral scent, at times like gardenia or osmanthus, a bright orange-yellow liquor and a fresh, sweet, mellow taste, more perfumed than the old cliff bushes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three or more places agree, and the 2023 panel found the same floral lead",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huang-guan-yin:parentage",
-    "pageId": "huang-guan-yin",
-    "sectionKey": "parentage",
-    "label": "Mother and father",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "铁观音",
-        "pinyin": "tiě guānyīn",
-        "gloss": "Tie Guan Yin, iron Guanyin"
-      },
-      {
-        "original": "黄棪",
-        "pinyin": "huáng dàn",
-        "gloss": "Huang Dan, also called Huang Jin Gui"
-      },
-      {
-        "original": "黄金桂",
-        "pinyin": "huáng jīn guì",
-        "gloss": "Huang Jin Gui, golden osmanthus"
-      },
-      {
-        "original": "金观音",
-        "pinyin": "jīn guānyīn",
-        "gloss": "Jin Guan Yin, golden Guanyin"
-      },
-      {
-        "original": "金牡丹",
-        "pinyin": "jīn mǔdān",
-        "gloss": "Jin Mu Dan, golden peony"
-      }
-    ],
-    "rev": 1,
-    "scope": "Parentage of the cultivar",
-    "text": "The mother is Tie Guan Yin, the bush behind the Anxi oolong of the same name. The father is Huang Dan, an early, very fragrant Anxi cultivar whose tea is sold as Huang Jin Gui. Jin Guan Yin comes from the same cross. Jin Mu Dan belongs to the same breeding programme. Each grew from its own seed, so each drew its own mix from the parents.",
-    "sourceIds": [
-      "wang-2021-huangdan-genome",
-      "zheng-2019-heterosis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Parentage of the cultivar",
-        "text": "The mother is Tie Guan Yin, the bush behind the Anxi oolong of the same name. The father is Huang Dan, an early, very fragrant Anxi cultivar whose tea is sold as Huang Jin Gui. Jin Guan Yin comes from the same cross. Jin Mu Dan belongs to the same breeding programme. Each grew from its own seed, so each drew its own mix from the parents.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: Tie Guan Yin female parent, Huang Dan male",
-        "evidenceIds": [
-          "EVIDENCE-6AE28944BC45745D288367A5",
-          "EVIDENCE-4B65122DEA6FD8ABB036D49F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huang-guan-yin:plant",
-    "pageId": "huang-guan-yin",
-    "sectionKey": "plant",
-    "label": "The bush",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Habit and uses of the cultivar",
-    "text": "Huang Guan Yin grows as a small tree with medium-sized leaves and buds early in spring. It crops well and stands up to cold and drought. One bush can serve for oolong, black and green tea, which helps explain why it is grown well beyond the cliffs of Wuyi.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Habit and uses of the cultivar",
-        "text": "Huang Guan Yin grows as a small tree with medium-sized leaves and buds early in spring. It crops well and stands up to cold and drought. One bush can serve for oolong, black and green tea, which helps explain why it is grown well beyond the cliffs of Wuyi.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three separate Chinese variety pages agree; details only one gives were removed",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huang-jin-gui:aroma-why",
-    "pageId": "huang-jin-gui",
-    "sectionKey": "aroma-why",
-    "label": "Why it smells so strongly",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-jin-gui"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic and measured basis of fragrance",
-    "text": "Much of a flower's smell is made of terpenes, and the leaf builds them with enzymes called terpene synthases. When Huang Dan's genome was read in 2021, it carried 93 genes of this family against 72 in Shu Cha Zao, a green tea cultivar, and the authors propose that the larger set lies behind the fragrance. A later study picked six Anxi bushes from one garden and made them the same way. Huang Jin Gui carried the most aroma compounds by weight, 69 micrograms in each gram of tea, and also the greatest number present strongly enough to smell.",
-    "sourceIds": [
-      "wang-2021-huangdan-genome",
-      "wang-anxi-six-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic and measured basis of fragrance",
-        "text": "Much of a flower's smell is made of terpenes, and the leaf builds them with enzymes called terpene synthases. When Huang Dan's genome was read in 2021, it carried 93 genes of this family against 72 in Shu Cha Zao, a green tea cultivar, and the authors propose that the larger set lies behind the fragrance. A later study picked six Anxi bushes from one garden and made them the same way. Huang Jin Gui carried the most aroma compounds by weight, 69 micrograms in each gram of tea, and also the greatest number present strongly enough to smell.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Gene counts and the 69.01 figure checked in the two papers",
-        "evidenceIds": [
-          "EVIDENCE-228A3AAAB158D7562D89CF73",
-          "EVIDENCE-B4A3017D44CD459FE0F3F0BE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huang-jin-gui:definition",
-    "pageId": "huang-jin-gui",
-    "sectionKey": "definition",
-    "label": "One bush, two names",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "黄旦",
-        "pinyin": "huang dan",
-        "gloss": "the cultivar, also written with a rarer second character"
-      },
-      {
-        "original": "黄金桂",
-        "pinyin": "huang jin gui",
-        "gloss": "golden osmanthus"
-      },
-      {
-        "original": "虎邱",
-        "pinyin": "Huqiu",
-        "gloss": "the township of origin in Anxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Names, home, habit and approval",
-    "text": "Huang Dan is the cultivar, and Huang Jin Gui, golden osmanthus, is the name its oolong goes by, although the two are often used as one. The leaf is thinner and more delicate than Tie Guan Yin's. The bush comes from Anxi County, from Huqiu township, and wakes early in spring, ahead of Tie Guan Yin. It was approved as a national variety in 1985 and is made into oolong, green and black tea.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "wang-2021-huangdan-genome"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Names, home, habit and approval",
-        "text": "Huang Dan is the cultivar, and Huang Jin Gui, golden osmanthus, is the name its oolong goes by, although the two are often used as one. The leaf is thinner and more delicate than Tie Guan Yin's. The bush comes from Anxi County, from Huqiu township, and wakes early in spring, ahead of Tie Guan Yin. It was approved as a national variety in 1985 and is made into oolong, green and black tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Names, approval and uses opened; early sprouting agreed in four places in the note",
-        "evidenceIds": [
-          "EVIDENCE-E4835AB4AE67DD83F19513C3",
-          "EVIDENCE-BC1E66D67AB5E23E6F5B3D94"
         ]
       }
     ],

@@ -3,6 +3,147 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dancong:zhi-lan-xiang",
+    "pageId": "dancong",
+    "sectionKey": "zhi-lan-xiang",
+    "label": "Zhi Lan Xiang",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "name_includes": [
+        "zhi",
+        "lan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芝兰香",
+        "pinyin": "zhīlánxiāng",
+        "gloss": "orchid aroma"
+      },
+      {
+        "original": "八仙",
+        "pinyin": "bāxiān",
+        "gloss": "eight immortals"
+      },
+      {
+        "original": "鸡笼刊",
+        "pinyin": "jīlóngkān",
+        "gloss": "chicken-coop cover"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhi Lan Xiang, the orchid scent of Dancong",
+    "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "daping-anxi:mao-xie-home",
+    "pageId": "daping-anxi",
+    "sectionKey": "mao-xie-home",
+    "label": "Home of Mao Xie",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "daping township"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毛蟹",
+        "pinyin": "mao xie",
+        "gloss": "hairy crab"
+      },
+      {
+        "original": "福美",
+        "pinyin": "Fumei",
+        "gloss": "village"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Maoxie cultivar and its home.",
+    "text": "Daping's name in tea is Mao Xie, hairy crab, which comes from Fumei. It is counted among the four main teas of Anxi, it can be made into oolong, green or red tea, and under the Republic it was also written Mao Wai. In 1985 it was among six Anxi plants on China's first list of national varieties.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "wiki-maoxie-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "daping-anxi:where-it-is",
+    "pageId": "daping-anxi",
+    "sectionKey": "where-it-is",
+    "label": "A township of Anxi",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "daping township"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Administrative make-up.",
+    "text": "Daping is a township of Anxi county in southern Fujian, made up of seven villages, Daping, Pingzhou, Fumei, Shuangmei, Qianyang, Xianglun and Maoshan. It is one of the Anxi places whose name is tied to a bush other than Tie Guan Yin.",
+    "sourceIds": [
+      "wiki-daping-anxi-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "darjeeling:flushes",
+    "pageId": "darjeeling",
+    "sectionKey": "flushes",
+    "label": "Four flushes and the muscatel",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "darjeeling"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The seasonal pluckings as usually described",
+    "text": "The year runs from March to November in four pluckings, called flushes. The first, after winter dormancy, is light, floral and a little astringent. The second, in May and June, follows attacks by a leafhopper and a small moth, and carries the muscatel note that Darjeeling is known for. Monsoon leaf grows fast, is milder in flavour and often goes into blends. The autumn flush echoes the second more quietly.",
+    "sourceIds": [
+      "wikipedia-darjeeling-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "darjeeling:history",
+    "pageId": "darjeeling",
+    "sectionKey": "history",
+    "label": "China bushes on a Himalayan slope",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "darjeeling"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Founding of the gardens and the planting stock",
+    "text": "Archibald Campbell, an East India Company officer developing the district as a hill station, planted Chinese tea there in 1841. Both Chinese and Assam plants were tried, and the small-leaf Chinese kind took to the cool slopes while Assam tea wanted more warmth and rain. Commercial gardens followed in the 1850s, worked largely by Gorkha and Lepcha people who came from Nepal and Sikkim. Newer plantings mostly come from cuttings of a few selected bushes and less from seed.",
+    "sourceIds": [
+      "wikipedia-darjeeling-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "darjeeling:season-why",
     "pageId": "darjeeling",
     "sectionKey": "season-why",
@@ -812,147 +953,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "liu-isotope-2025"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-fang-hong:dna-why",
-    "pageId": "dong-fang-hong",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "dong-fang-hong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds. That DNA passes down from the seed parent, so it follows the mother line. Dong Fang Hong paired most closely with another bush, You Hua Xiang, and not with the sample called Song Zhong. That name covers several old trees that need not be close kin, and the result fits with that. The genomes were very alike across all 30, so the pairing is a hint and not a proof.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-fang-hong:tree",
-    "pageId": "dong-fang-hong",
-    "sectionKey": "tree",
-    "label": "What became of the tree",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "dong-fang-hong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The fate of the mother tree",
-    "text": "The old tree is gone. Accounts from the mountain say it was damaged with an axe in the 1980s, was nursed along behind a fence for some thirty years, and died in 2016. Cuttings and grafts had been taken long before, so the line goes on in younger bushes.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dongting-mountains-suzhou:local-bushes",
-    "pageId": "dongting-mountains-suzhou",
-    "sectionKey": "local-bushes",
-    "label": "The hills keep their own bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "dongting mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "95 plants collected on Dongting Mountain.",
-    "text": "The Dongting hills have a varied stock of bushes of their own. A 2023 study read the genes of 95 tea plants collected there, from six places of origin, and they fell into two genetic groups. The plants had crossed with one another over long cultivation, and bushes raised from seed differ far more than bushes raised from cuttings. A Dongting tea may therefore come from a mixed local planting and not from one repeated plant, though the place name alone does not say which.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dongting-mountains-suzhou:where-it-is",
-    "pageId": "dongting-mountains-suzhou",
-    "sectionKey": "where-it-is",
-    "label": "Two hills in Lake Tai",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "dongting mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "东山",
-        "pinyin": "Dong Shan",
-        "gloss": "East Mountain"
-      },
-      {
-        "original": "西山",
-        "pinyin": "Xi Shan",
-        "gloss": "West Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and the two parts of the area.",
-    "text": "The Dongting Mountains are tea hills on Lake Tai at Suzhou in Jiangsu, in Wuzhong district. They come in two parts, the East Mountain, Dong Shan, and the West Mountain, Xi Shan, and growers and drinkers speak of them separately. This is the home of Bi Luo Chun. The name has nothing to do with Dongting Lake in Hunan, far to the west, where a different tea island lies.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023",
-      "wiki-biluochun-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dry-stored:cities",
-    "pageId": "dry-stored",
-    "sectionKey": "cities",
-    "label": "Hong Kong, Guangdong, Malaysia, Kunming",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "dry-stored"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Hong Kong is the dampest. In April and May water comes up through the floors.\n\nGuangdong is hot and wet as well, and quick. Going by the colour of the cup, one year there is said to equal three in Kunming.\n\nMalaysia stays warm and humid all year, and many tea lovers there think that is ideal. Houses have more room than in Hong Kong, so most people simply keep their tea at home.\n\nKunming is high, cool and dry. Tea ages very slowly there, and after twenty years it is easy to tell from tea of the same age kept in Guangdong.\n\nIn 2026 a laboratory compared raw pu’er kept for thirteen years in different climates. Tea from the hot, damp places was mellower, with more of the compounds that smell aged. Tea from the cool, dry ones had stayed more savoury, and still gripped the tongue.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p31",
-      "global-tea-hut-2017-05-p45",
-      "netease-storage-cities-2024",
-      "zhang-storage-environments-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dry-stored:definition",
-    "pageId": "dry-stored",
-    "sectionKey": "definition",
-    "label": "Where a tea grew old",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "dry-stored"
-    },
-    "terms": [
-      {
-        "original": "干仓",
-        "pinyin": "gān cāng",
-        "gloss": "dry store"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Two cakes of pu’er can come out of the same press on the same day and taste nothing alike thirty years later, because one lay in Hong Kong and the other in Kunming. Leaf kept in a drier place changes slowly. It stays firm, and its scent stays lifted for longer. Leaf kept somewhere damp and hot goes dark, soft and mellow much sooner.\n\nDry storage, gan cang, means ordinary air, with no cellar and no added damp. Dry is a loose word. A dry store in Hong Kong is still a good deal damper than a house in Kunming.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

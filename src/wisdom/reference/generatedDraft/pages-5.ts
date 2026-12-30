@@ -5,6 +5,84 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "fuding-da-bai",
+    "slug": "fuding-da-bai",
+    "kind": "cultivar",
+    "label": "Fuding Da Bai",
+    "visibility": "public",
+    "nativeName": "福鼎大白茶",
+    "growsIn": "fuding",
+    "leaf": "white",
+    "sourceIds": [
+      "fddb-genome-2026",
+      "fddh-genome-2026",
+      "fuding-chloroplast-2023",
+      "fujian-white-cultivars-2026",
+      "tea-self-incompatibility-2016",
+      "trichome-white-tea-2025",
+      "wikipedia-fuding-dabai-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Fuding Da Bai is",
+        "sourceIds": [
+          "fuding-chloroplast-2023",
+          "wikipedia-fuding-dabai-2026"
+        ]
+      },
+      {
+        "key": "first-bush-history",
+        "label": "The first bush",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage",
+        "label": "Parents and children",
+        "sourceIds": [
+          "fddb-genome-2026",
+          "fuding-chloroplast-2023"
+        ]
+      },
+      {
+        "key": "genome-why",
+        "label": "Two copies that differ",
+        "sourceIds": [
+          "fddb-genome-2026",
+          "tea-self-incompatibility-2016"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "How it grows and where it went",
+        "sourceIds": [
+          "wikipedia-fuding-dabai-2026"
+        ]
+      },
+      {
+        "key": "da-hao",
+        "label": "Its neighbour, Fuding Da Hao",
+        "sourceIds": [
+          "fddh-genome-2026"
+        ]
+      },
+      {
+        "key": "down-why",
+        "label": "What the down carries",
+        "sourceIds": [
+          "trichome-white-tea-2025"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "fuding-da-hao",
     "slug": "fuding-da-hao",
     "kind": "cultivar",
@@ -849,126 +927,6 @@ export const PART: readonly DraftReferencePage[] = [
           "huang-2025",
           "li-amino-2025"
         ]
-      }
-    ]
-  },
-  {
-    "id": "guafengzhai",
-    "slug": "guafengzhai",
-    "kind": "tea_area",
-    "label": "Guafengzhai",
-    "visibility": "public",
-    "nativeName": "刮风寨",
-    "parentId": "greater-yiwu",
-    "leaf": "sheng",
-    "sourceIds": [
-      "chestnut-tea-intercrop-2021",
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2021-06-p17",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A Yao village by the Laos border",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p17",
-          "global-tea-hut-2021-06-p21"
-        ]
-      },
-      {
-        "key": "tea-grounds",
-        "label": "One name, several forests",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p37",
-          "global-tea-hut-2021-06-p21"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "A young name in tea",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p25",
-          "global-tea-hut-2021-06-p21"
-        ]
-      },
-      {
-        "key": "salt-walk-story",
-        "label": "Three days for a sack of salt",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p21"
-        ]
-      },
-      {
-        "key": "regrown-trees",
-        "label": "Trees that look like bushes",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p21"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "What Guafengzhai is known for",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p25",
-          "global-tea-hut-2018-06-p37",
-          "global-tea-hut-2021-06-p21"
-        ]
-      },
-      {
-        "key": "forest-neighbours-why",
-        "label": "What tree neighbours do to a tea leaf",
-        "sourceIds": [
-          "chestnut-tea-intercrop-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "guangdong",
-    "slug": "guangdong",
-    "kind": "major_region",
-    "label": "Guangdong",
-    "visibility": "public",
-    "nativeName": "广东",
-    "leaf": "oolong-dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Guangdong is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Guangdong is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "phoenix-dancong",
-        "label": "Phoenix Mountain and dancong",
-        "sourceIds": []
-      },
-      {
-        "key": "yingde-black",
-        "label": "Yingde black tea",
-        "sourceIds": []
-      },
-      {
-        "key": "trade-hub",
-        "label": "A trading province",
-        "sourceIds": []
-      },
-      {
-        "key": "drinking-culture",
-        "label": "How Guangdong drinks tea",
-        "sourceIds": []
-      },
-      {
-        "key": "storage",
-        "label": "Hong Kong and Guangdong storage",
-        "sourceIds": []
       }
     ]
   }

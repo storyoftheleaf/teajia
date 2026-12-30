@@ -5,6 +5,141 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wuyi-rock-zones-microbes-2025",
+    "publisher": "Frontiers in Microbiology",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Differences in abundance and functional intensity of characteristic microorganisms of tea plant rhizosphere soils contribute to the differentiation of tea quality in different rocky zones (Jia et al.)",
+    "author": "",
+    "publishedDate": "2025-11-14",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660103/"
+  },
+  {
+    "sourceId": "xia-aroma-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Aroma evolution of Anhua Qianliang tea across different storage years",
+    "author": "Xia M",
+    "publishedDate": "2026-07",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13330534/"
+  },
+  {
+    "sourceId": "xia-taste-2026",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Non-volatile metabolic reprogramming and sensory evolution of Anhua Qianliang tea during long-term storage",
+    "author": "Xia M",
+    "publishedDate": "2026-07",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361243/"
+  },
+  {
+    "sourceId": "xiang-2022",
+    "publisher": "Frontiers in Microbiology",
+    "publisherRoleLabel": "Original research",
+    "title": "Microbial Succession and Interactions During the Manufacture of Fu Brick Tea",
+    "author": "Xiang et al.",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261264"
+  },
+  {
+    "sourceId": "xiangcun-zhu-xuelan-2026",
+    "publisher": "China Rural Revitalization, carried by NetEase",
+    "publisherRoleLabel": "Profile",
+    "title": "Zhu Xuelan, the tea basket girl of Shanping",
+    "author": "",
+    "publishedDate": "2026-08-09",
+    "url": "https://c.m.163.com/news/a/L3SLQE0L0514BL38.html"
+  },
+  {
+    "sourceId": "xiao-2021",
+    "publisher": "Frontiers in Nutrition",
+    "publisherRoleLabel": "Original research",
+    "title": "Flavor characteristics of Ganpu tea formed during the sun-drying processing",
+    "author": "Xiao S",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8044837/"
+  },
+  {
+    "sourceId": "xiao-2022",
+    "publisher": "Current Research in Food Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Discrimination and characterization of the volatile profiles of five Fu brick teas from different manufacturing regions",
+    "author": "Xiao et al.",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576573"
+  },
+  {
+    "sourceId": "xie-2018",
+    "publisher": "Molecules",
+    "publisherRoleLabel": "Original research",
+    "title": "Antioxidant and cytoprotective effects of Tibetan tea and its phenolic components",
+    "author": "Xie H",
+    "publishedDate": "2018-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6017439/"
+  },
+  {
+    "sourceId": "xihu-longjing-origin-metabolites-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Non-volatile metabolomic differentiation of geographical origin and quality grade in pre-Qingming Xihu Longjing green tea",
+    "author": "Wang Xing-Cai and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651642/"
+  },
+  {
+    "sourceId": "xinhua-jingyang-fu-2023",
+    "publisher": "Xinhua",
+    "publisherRoleLabel": "News report",
+    "title": "Jingyang Fu tea, a scent along the Silk Road",
+    "author": "",
+    "publishedDate": "2023-02-28",
+    "url": "https://www.news.cn/food/20230228/9f19e066999f4ee1a3f888670cb99489/c.html"
+  },
+  {
+    "sourceId": "xinhua-jingyang-history-2011",
+    "publisher": "Xinhua, carried on a Sina blog",
+    "publisherRoleLabel": "History feature",
+    "title": "Jingyang Fu brick, witness to the merchants of Shaanxi",
+    "author": "",
+    "publishedDate": "2011-08-03",
+    "url": "https://blog.sina.com.cn/s/blog_66257c350100wlo9.html"
+  },
+  {
+    "sourceId": "xinhua-keemun-2023",
+    "publisher": "Xinhua",
+    "publisherRoleLabel": "News report",
+    "title": "Keemun, the red tea known around the world",
+    "author": "",
+    "publishedDate": "2023-04-13",
+    "url": "https://www.news.cn/politics/2023-04/13/c_1129519309.htm"
+  },
+  {
+    "sourceId": "xinhua-palace-tea-2021",
+    "publisher": "Xinhua",
+    "publisherRoleLabel": "News report",
+    "title": "The tree-shaped roll of tea the Jiaqing emperor laid by",
+    "author": "",
+    "publishedDate": "2021-11-02",
+    "url": "https://www.news.cn/politics/2021-11/02/c_1128022258.htm"
+  },
+  {
+    "sourceId": "xinhua-yingde-red-2023",
+    "publisher": "Xinhua, carried by Phoenix News",
+    "publisherRoleLabel": "News report",
+    "title": "Yingde red tea",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://news.ifeng.com/c/8PyOnHInepD"
+  },
+  {
+    "sourceId": "xinhua-zhongcha-75-2024",
+    "publisher": "Xinhua",
+    "publisherRoleLabel": "News agency",
+    "title": "Seventy-five years of China Tea",
+    "author": "",
+    "publishedDate": "2024-11-23",
+    "url": "https://www.news.cn/food/20241122/442141267d1b47ec841360afdd9e3bf5/c.html"
+  },
+  {
     "sourceId": "xinyang-compare-2026",
     "publisher": "Journal of the Science of Food and Agriculture",
     "publisherRoleLabel": "Original research",

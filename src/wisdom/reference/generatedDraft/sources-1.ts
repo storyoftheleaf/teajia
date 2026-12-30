@@ -104,6 +104,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13677303/"
   },
   {
+    "sourceId": "beijing-news-undated-cakes-2025",
+    "publisher": "The Beijing News",
+    "publisherRoleLabel": "Court report",
+    "title": "Pu’er cakes with no date: the court orders ten times the price",
+    "author": "Wu Mengzhen",
+    "publishedDate": "2025-05-12",
+    "url": "https://m.163.com/dy/article/JVCORVJV0512D3VJ.html"
+  },
+  {
     "sourceId": "benifuki-catechins-2019",
     "publisher": "Food Science and Nutrition",
     "publisherRoleLabel": "Original research",
@@ -282,6 +291,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Chung-Tse Chen, Chin-Ying Yang, Jason T. C. Tzen",
     "publishedDate": "2022",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9329367/"
+  },
+  {
+    "sourceId": "chenxiang-tieguanyin-2026",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "Aroma differences and labeled vintage discrimination of commercial Chenxiang Tieguanyin from different production years",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://doi.org/10.1038/s41538-026-01025-w"
   },
   {
     "sourceId": "chestnut-tea-intercrop-2021",
@@ -884,24 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: Spring 2013, Zhen Yan Rou Gui",
     "author": "",
     "publishedDate": "2013-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2013-11-p03",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Traditional Charcoal Roasted Oolong, Dong Ding, Taiwan",
-    "author": "",
-    "publishedDate": "2013-11",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2013-11-p5",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Aged and Aging Oolong",
-    "author": "Lindsey Goodwin",
-    "publishedDate": "2013-11",
     "url": "https://globalteahut.org"
   }
 ];

@@ -5,6 +5,166 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "phou-san",
+    "slug": "phou-san",
+    "kind": "major_region",
+    "label": "Phou San",
+    "visibility": "public",
+    "leaf": "sheng",
+    "sourceIds": [
+      "wikipedia-xiangkhouang-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Phou San is",
+        "sourceIds": []
+      },
+      {
+        "key": "emperor-legend",
+        "label": "Three stories about an emperor",
+        "sourceIds": []
+      },
+      {
+        "key": "war-history",
+        "label": "What the old trees stood through",
+        "sourceIds": [
+          "wikipedia-xiangkhouang-2026"
+        ]
+      },
+      {
+        "key": "whole-trees",
+        "label": "When buyers wanted the whole tree",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "pinghe-county-fujian",
+    "slug": "pinghe-county-fujian",
+    "kind": "tea_area",
+    "label": "Pinghe",
+    "visibility": "public",
+    "nativeName": "平和县",
+    "parentId": "fujian",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "wikipedia-zh-pinghe"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Hill county of south western Zhangzhou",
+        "sourceIds": [
+          "wikipedia-zh-pinghe"
+        ]
+      },
+      {
+        "key": "the-teas",
+        "label": "An oolong county",
+        "sourceIds": [
+          "baiyaqilan-grades-2026",
+          "wikipedia-zh-pinghe"
+        ]
+      },
+      {
+        "key": "grades-why",
+        "label": "What separates the grades",
+        "sourceIds": [
+          "baiyaqilan-grades-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pinglin-district-new-taipei",
+    "slug": "pinglin-district-new-taipei",
+    "kind": "tea_area",
+    "label": "Pinglin",
+    "visibility": "public",
+    "nativeName": "坪林",
+    "parentId": "taiwan",
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "gth-north-2016",
+      "gth-tw-history-2016",
+      "hsieh-lowp-2014",
+      "li-water-2024",
+      "wiki-pinglin-zh"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Pinglin is",
+        "sourceIds": [
+          "gth-north-2016",
+          "wiki-pinglin-zh"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Mist on acid slopes",
+        "sourceIds": [
+          "gth-north-2016",
+          "li-water-2024",
+          "wiki-pinglin-zh"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From indigo to tea",
+        "sourceIds": [
+          "gth-tw-history-2016",
+          "wiki-pinglin-zh"
+        ]
+      },
+      {
+        "key": "water",
+        "label": "Tea above the city's water",
+        "sourceIds": [
+          "gth-north-2016",
+          "hsieh-lowp-2014",
+          "li-water-2024"
+        ]
+      },
+      {
+        "key": "water-why",
+        "label": "Less phosphorus, same harvest",
+        "sourceIds": [
+          "hsieh-lowp-2014"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "po-tou",
+    "slug": "po-tou",
+    "kind": "cultivar",
+    "label": "Po Tou",
+    "visibility": "public",
+    "nativeName": "陂头",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Named for its village",
+        "sourceIds": []
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
     "id": "pre-qingming",
     "slug": "pre-qingming",
     "kind": "leaf_grade",
@@ -815,112 +975,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Smelling black tea under pressure",
         "sourceIds": [
           "black-tea-aroma-stress-2018"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "red-oolong",
-    "slug": "red-oolong",
-    "kind": "tea_type",
-    "label": "Red oolong",
-    "visibility": "public",
-    "nativeName": "紅烏龍",
-    "parentId": "oolong",
-    "madeIn": [
-      "taiwan"
-    ],
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "business-weekly-red-oolong",
-      "moa-red-oolong-2012",
-      "pts-red-oolong-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What red oolong is",
-        "sourceIds": [
-          "moa-red-oolong-2012"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A tea made to save a district",
-        "sourceIds": [
-          "business-weekly-red-oolong",
-          "moa-red-oolong-2012"
-        ]
-      },
-      {
-        "key": "patent",
-        "label": "A claim from across the water",
-        "sourceIds": [
-          "pts-red-oolong-2021"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "business-weekly-red-oolong",
-          "moa-red-oolong-2012"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "red-seal",
-    "slug": "red-seal",
-    "kind": "leaf_grade",
-    "label": "Red Seal",
-    "visibility": "public",
-    "nativeName": "紅印",
-    "parentId": "sheng",
-    "classOf": "sheng",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2018-12-p43",
-      "wikipedia-zh-yinji"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Red Seal means",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p43",
-          "wikipedia-zh-yinji"
-        ]
-      },
-      {
-        "key": "original-era",
-        "label": "Which years",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2018-12-p43"
-        ]
-      },
-      {
-        "key": "wrapper-why",
-        "label": "Why the printing helps to date a cake",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p43"
-        ]
-      },
-      {
-        "key": "grade-a-story",
-        "label": "The words somebody cut out",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p43"
-        ]
-      },
-      {
-        "key": "reading-the-name",
-        "label": "Red Seal on a label",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p43",
-          "wikipedia-zh-yinji"
         ]
       }
     ]

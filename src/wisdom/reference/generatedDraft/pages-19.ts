@@ -5,6 +5,24 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "yellow-label",
+    "slug": "yellow-label",
+    "kind": "leaf_grade",
+    "label": "Yellow Label",
+    "visibility": "public",
+    "nativeName": "黄标",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yellow Label means",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "yi-bang-village-yunnan",
     "slug": "yi-bang-village-yunnan",
     "kind": "tea_area",

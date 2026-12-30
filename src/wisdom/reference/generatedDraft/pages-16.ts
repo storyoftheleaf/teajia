@@ -517,7 +517,10 @@ export const PART: readonly DraftReferencePage[] = [
       "anxi"
     ],
     "leaf": "oolong-rolled",
-    "sourceIds": [],
+    "sourceIds": [
+      "chenxiang-tieguanyin-2026",
+      "sohu-old-tie-guan-yin-2023"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -553,6 +556,14 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "history",
         "label": "How Tieguanyin began",
         "sourceIds": []
+      },
+      {
+        "key": "old-jar",
+        "label": "The jar in the corner",
+        "sourceIds": [
+          "chenxiang-tieguanyin-2026",
+          "sohu-old-tie-guan-yin-2023"
+        ]
       },
       {
         "key": "ageing",
@@ -954,33 +965,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "japan-green-tea-compounds-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "ujihikari",
-    "slug": "ujihikari",
-    "kind": "cultivar",
-    "label": "Ujihikari",
-    "visibility": "public",
-    "nativeName": "うじひかり",
-    "growsIn": "uji",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Ujihikari is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The leaf",
-        "sourceIds": []
       }
     ]
   }

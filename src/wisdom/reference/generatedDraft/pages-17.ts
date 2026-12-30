@@ -5,6 +5,33 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ujihikari",
+    "slug": "ujihikari",
+    "kind": "cultivar",
+    "label": "Ujihikari",
+    "visibility": "public",
+    "nativeName": "うじひかり",
+    "growsIn": "uji",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ujihikari is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The leaf",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "valle-del-cauca",
     "slug": "valle-del-cauca",
     "kind": "major_region",

@@ -5,6 +5,183 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nangang-district-taipei",
+    "slug": "nangang-district-taipei",
+    "kind": "tea_area",
+    "label": "Nangang",
+    "visibility": "public",
+    "nativeName": "南港",
+    "parentId": "taiwan",
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-nangang"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Taipei's eastern hills",
+        "sourceIds": [
+          "wikipedia-zh-nangang"
+        ]
+      },
+      {
+        "key": "first-bushes",
+        "label": "Camphor camp to tea hills",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-nangang"
+        ]
+      },
+      {
+        "key": "coal-and-after",
+        "label": "Coal took the gardens",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-nangang"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nannuo-mountain",
+    "slug": "nannuo-mountain",
+    "kind": "tea_area",
+    "label": "Nannuo Mountain",
+    "visibility": "public",
+    "nativeName": "南糯山",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45",
+      "global-tea-hut-2021-07-p13",
+      "global-tea-hut-2021-07-p39",
+      "morimoto-nannuo-volatiles-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nannuo is",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "old-gardens",
+        "label": "Old gardens on the slopes",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "people",
+        "label": "The Hani of Nannuo",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p13"
+        ]
+      },
+      {
+        "key": "hani-story",
+        "label": "The cabin beside the house",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p13"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A seed garden and a factory",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p39"
+        ]
+      },
+      {
+        "key": "elevation-why",
+        "label": "What height does on Nannuo",
+        "sourceIds": [
+          "morimoto-nannuo-volatiles-2019"
+        ]
+      },
+      {
+        "key": "against-neighbours",
+        "label": "The sweetness others measure by",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p45"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nanqiao-ruigong-brick",
+    "slug": "nanqiao-ruigong-brick",
+    "kind": "named_tea",
+    "label": "Nanqiao Ruigong Brick",
+    "visibility": "public",
+    "nativeName": "南峤瑞贡金砖",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [
+      "ctma-nanqiao-company",
+      "dahonghua-ruigong-brick"
+    ],
+    "sections": [
+      {
+        "key": "malaysian-tea-fair",
+        "label": "A brick on the Malaysian tea market",
+        "sourceIds": [
+          "dahonghua-ruigong-brick"
+        ]
+      },
+      {
+        "key": "nanqiao-name",
+        "label": "Where the Nanqiao name comes from",
+        "sourceIds": [
+          "ctma-nanqiao-company"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nanshan-bai-mao",
+    "slug": "nanshan-bai-mao",
+    "kind": "tea_type",
+    "label": "Nanshan Bai Mao",
+    "visibility": "public",
+    "nativeName": "南山白毛茶",
+    "parentId": "green",
+    "madeIn": [
+      "guangxi"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-jianwen"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "White hair tea from the jasmine town",
+        "sourceIds": []
+      },
+      {
+        "key": "emperor-story",
+        "label": "The emperor who may have got away",
+        "sourceIds": [
+          "wikipedia-jianwen"
+        ]
+      },
+      {
+        "key": "medal",
+        "label": "The medal from a fair that wasn’t there",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "nantou",
     "slug": "nantou",
     "kind": "major_region",
@@ -788,166 +965,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "On the road out of Yiwu",
         "sourceIds": [
           "global-tea-hut-2018-12-p19"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "phou-san",
-    "slug": "phou-san",
-    "kind": "major_region",
-    "label": "Phou San",
-    "visibility": "public",
-    "leaf": "sheng",
-    "sourceIds": [
-      "wikipedia-xiangkhouang-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Phou San is",
-        "sourceIds": []
-      },
-      {
-        "key": "emperor-legend",
-        "label": "Three stories about an emperor",
-        "sourceIds": []
-      },
-      {
-        "key": "war-history",
-        "label": "What the old trees stood through",
-        "sourceIds": [
-          "wikipedia-xiangkhouang-2026"
-        ]
-      },
-      {
-        "key": "whole-trees",
-        "label": "When buyers wanted the whole tree",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "pinghe-county-fujian",
-    "slug": "pinghe-county-fujian",
-    "kind": "tea_area",
-    "label": "Pinghe",
-    "visibility": "public",
-    "nativeName": "平和县",
-    "parentId": "fujian",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "wikipedia-zh-pinghe"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Hill county of south western Zhangzhou",
-        "sourceIds": [
-          "wikipedia-zh-pinghe"
-        ]
-      },
-      {
-        "key": "the-teas",
-        "label": "An oolong county",
-        "sourceIds": [
-          "baiyaqilan-grades-2026",
-          "wikipedia-zh-pinghe"
-        ]
-      },
-      {
-        "key": "grades-why",
-        "label": "What separates the grades",
-        "sourceIds": [
-          "baiyaqilan-grades-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pinglin-district-new-taipei",
-    "slug": "pinglin-district-new-taipei",
-    "kind": "tea_area",
-    "label": "Pinglin",
-    "visibility": "public",
-    "nativeName": "坪林",
-    "parentId": "taiwan",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "gth-north-2016",
-      "gth-tw-history-2016",
-      "hsieh-lowp-2014",
-      "li-water-2024",
-      "wiki-pinglin-zh"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Pinglin is",
-        "sourceIds": [
-          "gth-north-2016",
-          "wiki-pinglin-zh"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Mist on acid slopes",
-        "sourceIds": [
-          "gth-north-2016",
-          "li-water-2024",
-          "wiki-pinglin-zh"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From indigo to tea",
-        "sourceIds": [
-          "gth-tw-history-2016",
-          "wiki-pinglin-zh"
-        ]
-      },
-      {
-        "key": "water",
-        "label": "Tea above the city's water",
-        "sourceIds": [
-          "gth-north-2016",
-          "hsieh-lowp-2014",
-          "li-water-2024"
-        ]
-      },
-      {
-        "key": "water-why",
-        "label": "Less phosphorus, same harvest",
-        "sourceIds": [
-          "hsieh-lowp-2014"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "po-tou",
-    "slug": "po-tou",
-    "kind": "cultivar",
-    "label": "Po Tou",
-    "visibility": "public",
-    "nativeName": "陂头",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Named for its village",
-        "sourceIds": []
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
         ]
       }
     ]
