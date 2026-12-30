@@ -1154,8 +1154,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sections": [
         {
           "key": "leaf-story",
-          "label": "Trees older than the village’s own story",
-          "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has measured them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
+          "label": "Trees that may be older than the village",
+          "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
           "sourceIds": []
         },
         {
@@ -11510,7 +11510,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "where-it-is",
           "label": "Where Phou San is",
-          "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of it stands wild in the forest, in among the other trees, and some are said to be several hundred years old. The rest is in gardens, most of them planted with seed from those wild trees.",
+          "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of the tea trees stand wild in the forest, and a few are said to be several hundred years old. Others grow in gardens, planted with seed from the wild ones.",
           "sourceIds": []
         },
         {

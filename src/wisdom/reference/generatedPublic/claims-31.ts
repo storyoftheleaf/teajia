@@ -563,10 +563,7 @@ export const PART: readonly PublicClaim[] = [
     "appliesWhen": {
       "origin_includes": [
         "phou san",
-        "phousan",
-        "xieng khouang",
-        "xiengkhouang",
-        "xiangkhouang"
+        "phousan"
       ]
     },
     "terms": [],
@@ -587,10 +584,7 @@ export const PART: readonly PublicClaim[] = [
     "appliesWhen": {
       "origin_includes": [
         "phou san",
-        "phousan",
-        "xieng khouang",
-        "xiengkhouang",
-        "xiangkhouang"
+        "phousan"
       ]
     },
     "terms": [],
@@ -613,16 +607,13 @@ export const PART: readonly PublicClaim[] = [
     "appliesWhen": {
       "origin_includes": [
         "phou san",
-        "phousan",
-        "xieng khouang",
-        "xiengkhouang",
-        "xiangkhouang"
+        "phousan"
       ]
     },
     "terms": [],
-    "rev": 1,
+    "rev": 2,
     "scope": "public Tea Wisdom page",
-    "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of it stands wild in the forest, in among the other trees, and some are said to be several hundred years old. The rest is in gardens, most of them planted with seed from those wild trees.",
+    "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of the tea trees stand wild in the forest, and a few are said to be several hundred years old. Others grow in gardens, planted with seed from the wild ones.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -637,10 +628,7 @@ export const PART: readonly PublicClaim[] = [
     "appliesWhen": {
       "origin_includes": [
         "phou san",
-        "phousan",
-        "xieng khouang",
-        "xiengkhouang",
-        "xiangkhouang"
+        "phousan"
       ]
     },
     "terms": [],

@@ -821,8 +821,7 @@ export const PART: readonly PublicClaim[] = [
     "appliesWhen": {
       "origin_includes": [
         "tay con linh",
-        "hoang su phi",
-        "vi xuyen"
+        "hoang su phi"
       ]
     },
     "terms": [],
@@ -843,8 +842,7 @@ export const PART: readonly PublicClaim[] = [
     "appliesWhen": {
       "origin_includes": [
         "tay con linh",
-        "hoang su phi",
-        "vi xuyen"
+        "hoang su phi"
       ]
     },
     "terms": [],
@@ -867,8 +865,7 @@ export const PART: readonly PublicClaim[] = [
     "appliesWhen": {
       "origin_includes": [
         "tay con linh",
-        "hoang su phi",
-        "vi xuyen"
+        "hoang su phi"
       ]
     },
     "terms": [],
@@ -889,8 +886,7 @@ export const PART: readonly PublicClaim[] = [
     "appliesWhen": {
       "origin_includes": [
         "tay con linh",
-        "hoang su phi",
-        "vi xuyen"
+        "hoang su phi"
       ]
     },
     "terms": [],

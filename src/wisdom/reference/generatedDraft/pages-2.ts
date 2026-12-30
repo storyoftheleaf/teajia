@@ -106,7 +106,7 @@ export const PART: readonly DraftReferencePage[] = [
     "sections": [
       {
         "key": "leaf-story",
-        "label": "Trees older than the village’s own story",
+        "label": "Trees that may be older than the village",
         "sourceIds": []
       },
       {
