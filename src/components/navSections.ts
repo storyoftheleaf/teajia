@@ -3,6 +3,7 @@ import { homeBarOpen } from '../lib/homeBar';
 import { teaTableOpen } from '../lib/teaTable';
 import { teaHousesOpen } from '../lib/teaHouses';
 import { OFFERINGS_PATH } from '../lib/routes';
+import { PUBLIC_REFERENCE_ROUTES } from './navigationConnections';
 
 /**
  * The site's four sections, read by the phone bar (BottomTabBar), the desktop
@@ -85,6 +86,32 @@ export const SECTION_PAGES = {
 export function teaSpacesPages(): { label: string; to: string }[] {
   const to = teaSpacesDoor();
   return to ? [{ label: 'Tea spaces', to }] : [];
+}
+
+export interface SectionMapEntry { id: BarSectionId; name: string; to: string; links: { label: string; to: string }[] }
+
+/**
+ * The four sections with the pages inside each, in bar order (docs/SECTIONS.md).
+ * One list for the footer's columns and the leaf that opens beside a rail word
+ * (Adrian, 2026-12-30: a rail word says what is behind it), so they cannot differ.
+ */
+export function sectionMap(): SectionMapEntry[] {
+  return [
+    { id: 'read', name: BAR_WORDS.read, to: '/read', links: READ_SHELVES.map(shelf => ({ label: shelf.label, to: shelf.path })) },
+    {
+      id: 'table',
+      name: BAR_WORDS.table,
+      to: tableDoor(),
+      links: [SECTION_PAGES.tables, { label: 'People', to: PUBLIC_REFERENCE_ROUTES.people }, ...teaSpacesPages(), SECTION_PAGES.hostTable],
+    },
+    {
+      id: 'offerings',
+      name: BAR_WORDS.offerings,
+      to: OFFERINGS_PATH,
+      links: [SECTION_PAGES.openSpace, SECTION_PAGES.business, { label: 'Open a tea shop', to: '/store-launch-playbook' }],
+    },
+    { id: 'shop', name: BAR_WORDS.shop, to: '/shop', links: [SECTION_PAGES.tea, { label: 'Your Table', to: '/account' }] },
+  ];
 }
 
 const READ_LIGHTS = ['/read', '/article', '/craft', '/learn', '/wisdom', '/magazine'] as const;

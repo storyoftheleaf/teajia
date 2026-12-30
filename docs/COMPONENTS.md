@@ -286,6 +286,7 @@ Never write `/signin?returnTo=...` by hand.
 | A list that loses its rows under a tall header | Use `fit-sheet` on the scrolling column and `fit-sheet-body` on the list. When short, the header and content scroll together. | `src/styles/tokens.css`, `src/admin/views/MagazineView.tsx` |
 | Keyboard focus above the phone bar | The document clears the bar automatically. Use `pb-nav scroll-pb-nav` when a page scrolls in a separate container. | `src/styles/card-utilities.css` |
 | The words on the rail and the bottom bar | `navSections` (ask Adrian before changing) | `src/components/navSections.ts` |
+| The pages behind each of the four words, one list for the footer's columns and the leaf that opens beside a rail word while the pointer rests on it (`.rail-leaf`, Adrian, 2026-12-30) | `sectionMap()` | `src/components/navSections.ts` |
 | Manage rooms | `manageNav` | `src/components/manageNav.ts` |
 | A quiet word that opens one of a room's screens from the page it belongs beside (Purchases, Spending, Sample batches, Network) | `ManagePageLink` | `src/components/ManagePageLink.tsx` |
 | An order's PDF (shared, or saved where a device can't share) and the photos kept with it | `useOrderPdf(tx)`, `OrderPhotos` | `src/components/curate/OrderPaper.tsx` |
