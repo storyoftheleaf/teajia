@@ -5,6 +5,212 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bulang-mountain:people-thought",
+    "pageId": "bulang-mountain",
+    "sectionKey": "people-thought",
+    "label": "",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Pa'aileng's gift",
+    "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
+    "sourceIds": [],
+    "reviewState": "withdrawn",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pa'aileng's gift",
+        "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+        "evidenceIds": [
+          "EVIDENCE-3B8C8D072F8126D7337AEACF"
+        ]
+      }
+    ],
+    "withdrawn": {
+      "at": "2026-12-30",
+      "reason": "Told in full by the story Adrian approved on 2026-12-30."
+    }
+  },
+  {
+    "claimId": "bulang-mountain:where-it-is",
+    "pageId": "bulang-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Bulang Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗山",
+        "pinyin": "Bùlǎngshān",
+        "gloss": "Bulang Mountain"
+      },
+      {
+        "original": "老曼峨",
+        "pinyin": "Lǎo Màn’é",
+        "gloss": "Lao Man’e village"
+      }
+    ],
+    "rev": 1,
+    "scope": "bulang-mountain",
+    "text": "Bulang Mountain lies in the south of Menghai County in Xishuangbanna, Yunnan, next to the border with Myanmar. It covers roughly one thousand square kilometres and is one of the larger tea areas in the county. It is a mountain area with many villages, not a single village. Banzhang, Lao Man’e and Manxinlong are among its named tea villages.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "bulang-mountain",
+        "text": "Bulang Mountain lies in the south of Menghai County in Xishuangbanna, Yunnan, next to the border with Myanmar. It covers roughly one thousand square kilometres and is one of the larger tea areas in the county. It is a mountain area with many villages, not a single village. Banzhang, Lao Man’e and Manxinlong are among its named tea villages.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bullet-tuo:definition",
+    "pageId": "bullet-tuo",
+    "sectionKey": "definition",
+    "label": "Two small shapes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bullet-tuo"
+    },
+    "terms": [
+      {
+        "original": "子弹沱",
+        "pinyin": "zi dan tuo",
+        "gloss": "bullet tuo"
+      },
+      {
+        "original": "沱茶",
+        "pinyin": "tuo cha",
+        "gloss": "bowl shaped tea"
+      },
+      {
+        "original": "龙珠",
+        "pinyin": "long zhu",
+        "gloss": "dragon pearl"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of both shape names",
+    "text": "A tuo is tea pressed into a small bowl or nest, and the shape runs from 3 grams to several kilograms. Bullet tuo is a nickname for a very small, pointed one, after its outline, and it fixes no weight or recipe. Dragon pearls, long zhu, are balls of 5 to 10 grams, a single serving each. Pu'er, Yunnan red tea and scented green tea are all rolled this way, so the shape does not say what the tea is.",
+    "sourceIds": [
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Meaning of both shape names",
+        "text": "A tuo is tea pressed into a small bowl or nest, and the shape runs from 3 grams to several kilograms. Bullet tuo is a nickname for a very small, pointed one, after its outline, and it fixes no weight or recipe. Dragon pearls, long zhu, are balls of 5 to 10 grams, a single serving each. Pu'er, Yunnan red tea and scented green tea are all rolled this way, so the shape does not say what the tea is.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Weights and range of teas opened; nickname explained plainly",
+        "evidenceIds": [
+          "EVIDENCE-F6BEA8556512761C30088B47"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bullet-tuo:history",
+    "pageId": "bullet-tuo",
+    "sectionKey": "history",
+    "label": "Why tea was made small",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bullet-tuo"
+    },
+    "terms": [
+      {
+        "original": "马帮",
+        "pinyin": "ma bang",
+        "gloss": "horse caravan"
+      }
+    ],
+    "rev": 1,
+    "scope": "History of the shapes",
+    "text": "Pressing let tea travel. Tuo were joined several in a row and wrapped in straw for the horse caravans, and one was easier to buy and sell than a brick, since it was a much smaller amount of tea. The old tuo were not tiny: 100 and 150 grams were the common weights. Pieces for a single sitting are a later convenience, and no first maker or date is known for the bullet shape or the pearl.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-zh-tuocha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "History of the shapes",
+        "text": "Pressing let tea travel. Tuo were joined several in a row and wrapped in straw for the horse caravans, and one was easier to buy and sell than a brick, since it was a much smaller amount of tea. The old tuo were not tiny: 100 and 150 grams were the common weights. Pieces for a single sitting are a later convenience, and no first maker or date is known for the bullet shape or the pearl.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Caravan, retail and old weights opened",
+        "evidenceIds": [
+          "EVIDENCE-7A3237FD71B19CAFE5D4EE70",
+          "EVIDENCE-5AAE9A2EDCDB2EFDDAB406F6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bullet-tuo:making",
+    "pageId": "bullet-tuo",
+    "sectionKey": "making",
+    "label": "How they are shaped",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bullet-tuo"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Steaming, shaping and drying",
+    "text": "Pressed tea starts with leaf steamed just enough to turn soft. It is gathered in cloth, turned and shaped into a ball, pressed, unwrapped and set out to dry. A pearl stops near that first ball. A tuo goes on under weight and comes out with a hollow beneath.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Steaming, shaping and drying",
+        "text": "Pressed tea starts with leaf steamed just enough to turn soft. It is gathered in cloth, turned and shaped into a ball, pressed, unwrapped and set out to dry. A pearl stops near that first ball. A tuo goes on under weight and comes out with a hollow beneath.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Steps opened; three places agree",
+        "evidenceIds": [
+          "EVIDENCE-577877E6EDE4C335FD6C2282"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bullet-tuo:shape-why",
     "pageId": "bullet-tuo",
     "sectionKey": "shape-why",
@@ -770,187 +976,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-208987C96344109FE9947027",
           "EVIDENCE-E413F70CC5E855CA68695507"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ceylon:history",
-    "pageId": "ceylon",
-    "sectionKey": "history",
-    "label": "The coffee that failed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "ceylon"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Shift from coffee to tea",
-    "text": "Ceylon was coffee country first. James Taylor, a Scot who had arrived in 1852, planted about 8 hectares of tea at Loolecondera near Kandy in 1867 and set up a factory there in 1872. From 1869 a fungus, coffee leaf rust, devastated the island's coffee, and planters turned to tea in large numbers. The estates drew their labour largely from Tamil workers, and since the 1970s smallholders have become an important part of the crop.",
-    "sourceIds": [
-      "wikipedia-james-taylor-ceylon",
-      "wikipedia-tea-sri-lanka"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Shift from coffee to tea",
-        "text": "Ceylon was coffee country first. James Taylor, a Scot who had arrived in 1852, planted about 8 hectares of tea at Loolecondera near Kandy in 1867 and set up a factory there in 1872. From 1869 a fungus, coffee leaf rust, devastated the island's coffee, and planters turned to tea in large numbers. The estates drew their labour largely from Tamil workers, and since the 1970s smallholders have become an important part of the crop.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened: 1852, 1867, 1869, 1872",
-        "evidenceIds": [
-          "EVIDENCE-F16E4CC9B953335BD5CA5BF2",
-          "EVIDENCE-114E619A3BCBA069DD32C2CA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ceylon:where-it-is",
-    "pageId": "ceylon",
-    "sectionKey": "where-it-is",
-    "label": "Ceylon is Sri Lanka",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "ceylon"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Name, plant material and main teas",
-    "text": "Ceylon is the old name of Sri Lanka, the island off the southern tip of India, and tea kept the name after the country changed its own in 1972. Most of the crop is the large-leaf Assam kind, with some Chinese-type bushes, and most is made as orthodox red tea, called black tea on the packet. CTC, green and white teas are made too.",
-    "sourceIds": [
-      "wikipedia-tea-sri-lanka"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, plant material and main teas",
-        "text": "Ceylon is the old name of Sri Lanka, the island off the southern tip of India, and tea kept the name after the country changed its own in 1972. Most of the crop is the large-leaf Assam kind, with some Chinese-type bushes, and most is made as orthodox red tea, called black tea on the packet. CTC, green and white teas are made too.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tea article opened; the 1972 change is common knowledge",
-        "evidenceIds": [
-          "EVIDENCE-BD2BF3CFBCF529CF20FD29AF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cha-wang-shu:burned-roots-story",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "burned-roots-story",
-    "label": "A king you could mistake for a bush",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The Guafengzhai forest called Tea King Tree.",
-    "text": "The forest called Tea King Tree, in the hills behind Guafengzhai, gives a tea that people love for being sweet, fresh and lively. You would expect giants.\n\nGetting there used to mean the back of a motorbike, on a path along the cliffs. One visitor was told beforehand that when stones fell there you could hear them rattle for five minutes. After the path ended there was a river to cross and a climb. Then the guides stopped beside some clumps of thin branches with no trunk at all.\n\nThe trunks had been there once. The forest had burned several times, in troubled years or when fields were being cleared, and the old trees burned with it. The roots lived. Each clump is one old tree that came up again from under the ground.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Guafengzhai forest called Tea King Tree.",
-        "text": "The forest called Tea King Tree, in the hills behind Guafengzhai, gives a tea that people love for being sweet, fresh and lively. You would expect giants.\n\nGetting there used to mean the back of a motorbike, on a path along the cliffs. One visitor was told beforehand that when stones fell there you could hear them rattle for five minutes. After the path ended there was a river to cross and a climb. Then the guides stopped beside some clumps of thin branches with no trunk at all.\n\nThe trunks had been there once. The forest had burned several times, in troubled years or when fields were being cleared, and the old trees burned with it. The roots lived. Each clump is one old tree that came up again from under the ground.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-1D205DDA2BCF0602DA27E872",
-          "EVIDENCE-6B879E279799885F6BD3AA61"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cha-wang-shu:definition",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "definition",
-    "label": "What tea king tree means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "The village title for one notable tree; not a grade, variety or style; used across kinds of tea",
-    "text": "Many tea villages single out one old, large tree and call it their tea king tree, cha wang shu or cha shu wang. It stands for the village’s old gardens: people know it by name, visit it, and set its leaf apart from the rest. The title is given locally. It is not a grade, a variety or a way of making tea, and the name is used in pu’er villages and green tea country alike. On its own it says which tree, or which ground, is meant, and nothing about how the leaf was made.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The village title for one notable tree; not a grade, variety or style; used across kinds of tea",
-        "text": "Many tea villages single out one old, large tree and call it their tea king tree, cha wang shu or cha shu wang. It stands for the village’s old gardens: people know it by name, visit it, and set its leaf apart from the rest. The title is given locally. It is not a grade, a variety or a way of making tea, and the name is used in pu’er villages and green tea country alike. On its own it says which tree, or which ground, is meant, and nothing about how the leaf was made.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Every claim (a village's title for one old, large tree, not a grade or variety, used in pu'er and green tea places, and sometimes naming ground rather than a tree) is in the research note's agreed points 1, 3, 6 and 8, and the page says plainly that the word sits across types.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cha-wang-shu:definition-line",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "definition-line",
-    "label": "What it is, in one line",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Line: what the words name",
-    "text": "A tea king tree, cha wang shu, is the one old tree a village or tea mountain names above its others.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Line: what the words name",
-        "text": "A tea king tree, cha wang shu, is the one old tree a village or tea mountain names above its others.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The line says only what agreed point 1 gives, the one old tree a village or tea mountain holds above its others, in one whole sentence under 25 words.",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

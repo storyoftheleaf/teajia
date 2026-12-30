@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "lapsang-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Lapsang souchong",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Lapsang_souchong"
+  },
+  {
+    "sourceId": "lapsang-longan-2026",
+    "publisher": "Food Chemistry: X (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Key aroma contributors and perceptual interactions of dried longan-like aroma in Lapsang Souchong black tea with different natural aging times",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587905/"
+  },
+  {
     "sourceId": "leaf-size-gwas-2020",
     "publisher": "PeerJ",
     "publisherRoleLabel": "Original research",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2016-05-10",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864747/"
-  },
-  {
-    "sourceId": "osmanthus-black-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Optimization of processing technology and analysis of aroma components of osmanthus black tea using summer and autumn tea leaves",
-    "author": "Liao H and others",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12853048/"
-  },
-  {
-    "sourceId": "osmanthus-longjing-2024",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Effect of Isolated Scenting Process on the Aroma Quality of Osmanthus Longjing Tea",
-    "author": "Zhang J and others",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11431753/"
   }
 ];

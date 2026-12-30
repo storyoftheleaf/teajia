@@ -3,6 +3,236 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "greater-yiwu:common-character",
+    "pageId": "greater-yiwu",
+    "sectionKey": "common-character",
+    "label": "Shared reputation, varied tea",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "attribution": {
+      "sourceId": "teadb-greater-yiwu",
+      "sourceRole": "specialist_editorial",
+      "sample": "Regional convention reported in specialist writing about Greater Yiwu"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Greater Yiwu",
+    "text": "Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea.",
+    "sourceIds": [
+      "teadb-greater-yiwu"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:history",
+    "pageId": "greater-yiwu",
+    "sectionKey": "history",
+    "label": "Trade history",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Greater Yiwu",
+    "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
+    "sourceIds": [
+      "teadb-greater-yiwu"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:history-history",
+    "pageId": "greater-yiwu",
+    "sectionKey": "history-history",
+    "label": "The six mountains and a legend",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "The six mountains and a legend",
+    "text": "English Wikipedia lists the Six Great Tea Mountains as Gedeng, Yiwu, Mangzhi, Manzhuan, Yibang and Youle, and notes the list has been changed or given differently over time. A Qing record of Pu'er prefecture is said to explain the oldest names as six items Zhuge Liang left in the hills, a tale to be read as legend. It also says a large pumpkin-ribbed pressed shape was made for the Qing emperors from the best Yiwu leaf.",
+    "sourceIds": [
+      "six-tea-mountains-enwiki",
+      "six-tea-mountains-names-enwiki",
+      "yiwu-tribute-tea-enwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:known-for",
+    "pageId": "greater-yiwu",
+    "sectionKey": "known-for",
+    "label": "What Yiwu is known for",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "易武",
+        "pinyin": "Yìwǔ",
+        "gloss": "Yiwu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The regional tendency of Yiwu raw pu'er (soft, sweet, floral and honeyed, little bitterness); not a promise for any single tea.",
+    "text": "Yiwu is known for raw pu’er that drinks soft and sweet rather than forceful. The trade describes a smooth, thick liquor with little bitterness, a floral and honeyed fragrance, and a sweet aftertaste that lasts through many infusions. People like it because it is easy to drink young and is said to hold up well with age. It is the usual contrast to the heavier teas of Menghai and Bulang. This is a regional tendency. The area is large, and the tea from one village can taste quite different from another.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:on-a-label",
+    "pageId": "greater-yiwu",
+    "sectionKey": "on-a-label",
+    "label": "Yiwu on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "易武",
+        "pinyin": "Yìwǔ",
+        "gloss": "Yiwu"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the word Yiwu means on a label and how to read it; applies to any tea whose origin says Yiwu.",
+    "text": "Yiwu on a label is a market name, and it is not proof of where the leaf grew. The word is used for the town, for the mountain and for a wider area, and sellers also use it for tea made with Yiwu leaf or in a Yiwu style. Some cakes sold under the name blend in leaf from elsewhere. The clearest labels name the village or plot as well as Yiwu, and a seller who can tie a tea to a village, a harvest and a maker is giving you something you can check.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:plaque-story",
+    "pageId": "greater-yiwu",
+    "sectionKey": "plaque-story",
+    "label": "Two families and one plaque",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "瑞贡天朝",
+        "pinyin": "ruì gòng tiāncháo",
+        "gloss": "an auspicious tribute to the Celestial Empire"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two tellings of the Yiwu plaque, both as told there.",
+    "text": "The tea was rich and mellow, and they say an emperor loved it.\n\nOn the old street of Yiwu hangs a wooden board that reads: an auspicious tribute to the Celestial Empire. The Che family say it was given to them. Their ancestor, Che Shunlai, went to Beijing for the imperial exams, and sent some of his own tea to the palace to say thank you. The Daoguang emperor liked it so much that he sent back the board and asked for the tea every year.\n\nOthers say it was Li Kaiji. In 1894 he gave some tea balls to an official who was going to court. The words came back to him on a scroll, and he had them carved and hung over his door.\n\nThe board on the street is a copy. One writer had to go looking for the real one, and paid 20 yuan to take its picture. The next time he came, the copy was hanging by the road, and nobody was looking at it.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:return-story",
+    "pageId": "greater-yiwu",
+    "sectionKey": "return-story",
+    "label": "How Yiwu came back",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "真淳雅",
+        "pinyin": "zhēn chún yǎ",
+        "gloss": "Zhen Chun Ya"
+      },
+      {
+        "original": "张毅",
+        "pinyin": "zhāng yì",
+        "gloss": "Zhang Yi"
+      },
+      {
+        "original": "张官寿",
+        "pinyin": "zhāng guānshòu",
+        "gloss": "Zhang Guanshou"
+      }
+    ],
+    "rev": 1,
+    "scope": "The return of tea making to Yiwu in 1994 to 1996; the accounts differ on some dates.",
+    "text": "Yiwu's old-tree tea is soft where Menghai's is strong. The old private houses pressed it by hand under stone, wrapped seven cakes in bamboo sheath, and used no paper around each cake.\n\nIn the 1980s Lü Lizhen sold oolong from Taiwan to Hong Kong. He had tried only ripe pu'er and didn't think much of it. Then a friend poured him an old cake. \"My friend said it was Song Pin Hao. But at the time, that didn't mean anything to me.\"\n\nIn 1994 he and about twenty other tea people from Taiwan left a conference in Kunming and went to find where those cakes had come from. They reached Yiwu and found that tea making had all but ended. But they met Zhang Yi, the township head, who had spent ten years studying the old way. He showed them the tea houses, the tools and the old gardens.\n\nThey tried to make tea that year and refused all the leaf. Farmers had picked everything together, big, small and old. In 1995 they got one bud and three leaves. By 1996 there was enough to press, under stone, by hand. Guiding them was Zhang Guanshou, said to be the last man alive who had worked at Song Pin Hao before the war. The cakes were called Zhen Chun Ya.\n\nLü hardly sold any of it. He was putting it away for people who would want aged Yiwu one day. He knew what waiting could do. He once sold a friend some aged tea for 200,000, and twenty years later bought the same tea back for 30 million.",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p09",
+      "sina-zhen-chun-ya",
+      "sina-zhen-chun-ya-lin"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:scope",
+    "pageId": "greater-yiwu",
+    "sectionKey": "scope",
+    "label": "A name at several scales",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Greater Yiwu",
+    "text": "Yiwu can mean a township, a market center, or a much broader tea area in eastern Xishuangbanna. In trade, the name often reaches beyond the town itself, so a Yiwu label should be read as a regional claim whose scale still needs context.",
+    "sourceIds": [
+      "teadb-greater-yiwu"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:where-it-is",
+    "pageId": "greater-yiwu",
+    "sectionKey": "where-it-is",
+    "label": "Where Yiwu is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "易武",
+        "pinyin": "Yìwǔ",
+        "gloss": "Yiwu"
+      },
+      {
+        "original": "勐腊",
+        "pinyin": "Měnglà",
+        "gloss": "Mengla"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where Yiwu sits: Mengla County, east of the Lancang River, one of the Six Famous Tea Mountains; any tea whose origin says Yiwu.",
+    "text": "Yiwu is in the north of Mengla County, the eastern county of Xishuangbanna in southern Yunnan, on the east side of the Lancang River (the upper Mekong). It is one of the old Six Famous Tea Mountains, and the town of Yiwu has long been where tea from the surrounding villages is gathered and processed. Mahei, Mansa and Luoshuidong are among the villages around it where old trees still grow.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "green:ageing",
     "pageId": "green",
     "sectionKey": "ageing",
@@ -723,236 +953,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Hengzhou jasmine scenting and flower growing; not Guangxi's other teas",
     "text": "The other tea Guangxi is known for is jasmine tea from Hengzhou, a county-level city. Hengzhou is described as the largest jasmine growing area in China, and a very large part of the country's jasmine flowers are picked there, which is why so much scented tea starts from its flowers. This is a scented tea of a different kind from Liu Bao, and the two share nothing but the province.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangxi:hengzhou-jasmine-history",
-    "pageId": "guangxi",
-    "sectionKey": "hengzhou-jasmine-history",
-    "label": "China's jasmine capital",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "China's jasmine capital",
-    "text": "Hengzhou is known in the tea trade and the press as China's capital of jasmine flowers. Chinese Wikipedia puts its jasmine tea at about 80 percent of China's output, the first in the country, and notes that it also scents tea made elsewhere into jasmine tea. Such shares move from year to year and with what is counted, so read it as a scale, not an exact figure.",
-    "sourceIds": [
-      "hengzhou-zhwiki"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangxi:known-for-liu-bao",
-    "pageId": "guangxi",
-    "sectionKey": "known-for-liu-bao",
-    "label": "What Guangxi is known for in dark tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Guangxi's reputation for Liu Bao only; the style itself is on liu-bao",
-    "text": "Guangxi is known above all for Liu Bao, a dark tea the trade values for how it ages. It matters to buyers as the one famous dark tea of the south, made for the hot, humid life of Chinese workers in Southeast Asia, and Wuzhou has grown it into a large industry with its own protected name. The style, its making and its aged stock are on the Liu Bao page, so this page does not repeat them.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangxi:land-and-climate",
-    "pageId": "guangxi",
-    "sectionKey": "land-and-climate",
-    "label": "What the land gives the tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and setting of the Wuzhou area, as the trade links them to Liu Bao ageing; not the whole province",
-    "text": "Wuzhou sits near the Tropic of Cancer, with a warm, wet, subtropical monsoon climate, plenty of rain, and hills and forest all around. People in the trade link this damp, steady warmth to the way Liu Bao ages slowly in cool storehouses, because the microbes that shape a dark tea like it. The soils are acidic, and the trade sees the setting as part of why Liu Bao is made here and not simply anywhere.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangxi:on-a-label",
-    "pageId": "guangxi",
-    "sectionKey": "on-a-label",
-    "label": "Guangxi on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading Guangxi, Wuzhou, Cangwu and Liubao as place words on a label",
-    "text": "Guangxi on a label names a region, not a style. A Guangxi dark tea is most often Liu Bao, but a tea from Guangxi can also be jasmine, and a tea made like Liu Bao elsewhere is not from Guangxi. The finer names, Wuzhou, Cangwu and Liubao, tell you more than the province does.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangxi:where-it-is",
-    "pageId": "guangxi",
-    "sectionKey": "where-it-is",
-    "label": "Where Guangxi is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "广西",
-        "pinyin": "Guǎngxī",
-        "gloss": "Guangxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Guangxi as a province-level region and its two best known teas",
-    "text": "Guangxi is a province-level region in the south of China, officially the Guangxi Zhuang Autonomous Region, and it borders Guangdong on its eastern side. Its tea is not one thing. Two very different teas carry its name: Liu Bao, an aged dark tea from the east, and jasmine tea from Hengzhou.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangxi:wuzhou-and-cangwu",
-    "pageId": "guangxi",
-    "sectionKey": "wuzhou-and-cangwu",
-    "label": "How Wuzhou and Cangwu sit inside it",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      },
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu"
-      },
-      {
-        "original": "六堡",
-        "pinyin": "Liùbǎo",
-        "gloss": "Liubao"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Wuzhou city, Cangwu county and Liubao town nest inside Guangxi, as place names on Liu Bao",
-    "text": "Wuzhou is the city in eastern Guangxi that anchors the Liu Bao trade, and Cangwu is a county under it. Liubao town, which gave the tea its name, lies in Cangwu. When a label says Wuzhou it names the wider tea area and the city's factories, and when it says Cangwu or Liubao it points to the original home of the tea. Making has since spread to other counties around Wuzhou, so the three names are nested rather than interchangeable.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gui-fei:consort-name",
-    "pageId": "gui-fei",
-    "sectionKey": "consort-name",
-    "label": "Which consort",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan",
-        "lugu",
-        "nantou"
-      ],
-      "name_any": [
-        "gui fei",
-        "guifei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "楊貴妃",
-        "pinyin": "yáng guìfēi",
-        "gloss": "Yang Guifei"
-      },
-      {
-        "original": "荔枝",
-        "pinyin": "lìzhī",
-        "gloss": "lychee"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Gui fei was a title at the Chinese court, for a consort who ranked just below the empress. The record kept in Taiwan says the tea was called that for its grace and splendor, and a taste that goes on and on.\n\nBut say gui fei to anyone Chinese and they think of one woman, Yang Guifei, whom an emperor of the Tang dynasty loved so much that he forgot to govern. She was mad about lychees. They grew far away in the south and spoil in days, so riders brought them to her, changing horses all the way. A poet wrote that when she saw the dust of a horse on the road she smiled, and nobody else knew that it was the lychees coming.\n\nThe tea smells of lychee. The record doesn’t say that this is why they chose the name, but it fits her well.",
-    "sourceIds": [
-      "ncmb-guifei"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gui-fei:definition",
-    "pageId": "gui-fei",
-    "sectionKey": "definition",
-    "label": "Bitten, then roasted",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan",
-        "lugu",
-        "nantou"
-      ],
-      "name_any": [
-        "gui fei",
-        "guifei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "貴妃茶",
-        "pinyin": "guìfēi chá",
-        "gloss": "consort tea"
-      },
-      {
-        "original": "小綠葉蟬",
-        "pinyin": "xiǎo lǜ yèchán",
-        "gloss": "the little green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Rolled oolong from Lugu that tastes of honey or smells of lychee, and it owes that to an insect. A tiny green leafhopper sucks at the leaves, and the bush answers with a scent.\n\nOriental Beauty is made from bitten leaf too. That one is left loose. Gui Fei is made like a Dong Ding, rolled into balls and roasted, so there is some fire under the honey.",
-    "sourceIds": [
-      "ncmb-guifei"
-    ],
     "reviewState": "approved"
   }
 ];

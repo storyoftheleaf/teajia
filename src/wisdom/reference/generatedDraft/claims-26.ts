@@ -5,6 +5,286 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "gui-fei:consort-name",
+    "pageId": "gui-fei",
+    "sectionKey": "consort-name",
+    "label": "Which consort",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "lugu",
+        "nantou"
+      ],
+      "name_any": [
+        "gui fei",
+        "guifei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "楊貴妃",
+        "pinyin": "yáng guìfēi",
+        "gloss": "Yang Guifei"
+      },
+      {
+        "original": "荔枝",
+        "pinyin": "lìzhī",
+        "gloss": "lychee"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Gui fei was a title at the Chinese court, for a consort who ranked just below the empress. The record kept in Taiwan says the tea was called that for its grace and splendor, and a taste that goes on and on.\n\nBut say gui fei to anyone Chinese and they think of one woman, Yang Guifei, whom an emperor of the Tang dynasty loved so much that he forgot to govern. She was mad about lychees. They grew far away in the south and spoil in days, so riders brought them to her, changing horses all the way. A poet wrote that when she saw the dust of a horse on the road she smiled, and nobody else knew that it was the lychees coming.\n\nThe tea smells of lychee. The record doesn’t say that this is why they chose the name, but it fits her well.",
+    "sourceIds": [
+      "ncmb-guifei"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Gui fei was a title at the Chinese court, for a consort who ranked just below the empress. The record kept in Taiwan says the tea was called that for its grace and splendor, and a taste that goes on and on.\n\nBut say gui fei to anyone Chinese and they think of one woman, Yang Guifei, whom an emperor of the Tang dynasty loved so much that he forgot to govern. She was mad about lychees. They grew far away in the south and spoil in days, so riders brought them to her, changing horses all the way. A poet wrote that when she saw the dust of a horse on the road she smiled, and nobody else knew that it was the lychees coming.\n\nThe tea smells of lychee. The record doesn’t say that this is why they chose the name, but it fits her well.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-6CC3733BA94B478CA5885A13"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-fei:definition",
+    "pageId": "gui-fei",
+    "sectionKey": "definition",
+    "label": "Bitten, then roasted",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "lugu",
+        "nantou"
+      ],
+      "name_any": [
+        "gui fei",
+        "guifei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "貴妃茶",
+        "pinyin": "guìfēi chá",
+        "gloss": "consort tea"
+      },
+      {
+        "original": "小綠葉蟬",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "the little green leafhopper"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Rolled oolong from Lugu that tastes of honey or smells of lychee, and it owes that to an insect. A tiny green leafhopper sucks at the leaves, and the bush answers with a scent.\n\nOriental Beauty is made from bitten leaf too. That one is left loose. Gui Fei is made like a Dong Ding, rolled into balls and roasted, so there is some fire under the honey.",
+    "sourceIds": [
+      "ncmb-guifei"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Rolled oolong from Lugu that tastes of honey or smells of lychee, and it owes that to an insect. A tiny green leafhopper sucks at the leaves, and the bush answers with a scent.\n\nOriental Beauty is made from bitten leaf too. That one is left loose. Gui Fei is made like a Dong Ding, rolled into balls and roasted, so there is some fire under the honey.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-65F082ED3ED1C99F5D161F60"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-fei:quake-story",
+    "pageId": "gui-fei",
+    "sectionKey": "quake-story",
+    "label": "The summer after the earthquake",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "lugu",
+        "nantou"
+      ],
+      "name_any": [
+        "gui fei",
+        "guifei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "九二一大地震",
+        "pinyin": "jiǔ èr yī dà dìzhèn",
+        "gloss": "the earthquake of 21 September"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "At 1:47 in the morning on 21 September 1999 an earthquake hit the middle of Taiwan. More than two thousand four hundred people died. Lugu, the town where Dong Ding comes from, was close by.\n\nPeople had houses to put back up, and nobody had time for the gardens. The leafhoppers moved in and fed on them.\n\nThe growers picked the bitten leaf anyway and made it the way they knew, a Dong Ding way, oxidised a little further and then roasted. It came out smelling of honey.\n\nIn 2000 a dozen or so of the younger growers formed a group just to make it, and a few years later they showed it to the public.",
+    "sourceIds": [
+      "ncmb-guifei"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "At 1:47 in the morning on 21 September 1999 an earthquake hit the middle of Taiwan. More than two thousand four hundred people died. Lugu, the town where Dong Ding comes from, was close by.\n\nPeople had houses to put back up, and nobody had time for the gardens. The leafhoppers moved in and fed on them.\n\nThe growers picked the bitten leaf anyway and made it the way they knew, a Dong Ding way, oxidised a little further and then roasted. It came out smelling of honey.\n\nIn 2000 a dozen or so of the younger growers formed a group just to make it, and a few years later they showed it to the public.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-72CE8E535857CFB840E53BF2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-hua-xiang:definition",
+    "pageId": "gui-hua-xiang",
+    "sectionKey": "definition",
+    "label": "What Gui Hua Xiang is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "gui-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "桂花香",
+        "pinyin": "gui hua xiang",
+        "gloss": "osmanthus fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, scent family, two uses of the name.",
+    "text": "Gui Hua Xiang, osmanthus fragrance, is a Phoenix Mountain Dancong named for the small gold blossom that scents autumn in southern China. It is one of the ten fragrances by which Dancong is usually sorted. The words work in two ways, as the name of bushes grown for that scent and as a description of what a finished tea recalls. No flower goes near the leaf, which sets it apart from oolong scented with real osmanthus.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, scent family, two uses of the name.",
+        "text": "Gui Hua Xiang, osmanthus fragrance, is a Phoenix Mountain Dancong named for the small gold blossom that scents autumn in southern China. It is one of the ten fragrances by which Dancong is usually sorted. The words work in two ways, as the name of bushes grown for that scent and as a description of what a finished tea recalls. No flower goes near the leaf, which sets it apart from oolong scented with real osmanthus.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p27 and p29 opened",
+        "evidenceIds": [
+          "EVIDENCE-A900638D4327533183596BFC",
+          "EVIDENCE-5B3D12EEA5F51D359FB34CA8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-hua-xiang:dna-why",
+    "pageId": "gui-hua-xiang",
+    "sectionKey": "dna-why",
+    "label": "Its nearest match in the chloroplast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "gui-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "南姜香",
+        "pinyin": "nan jiang xiang",
+        "gloss": "galangal fragrance, a Phoenix bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study.",
+    "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. The pollen parent stays unseen.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample in one chloroplast study.",
+        "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. The pollen parent stays unseen.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 phylogeny text and figure legend opened",
+        "evidenceIds": [
+          "EVIDENCE-0D43687924C613D68073A2F1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-hua-xiang:plant",
+    "pageId": "gui-hua-xiang",
+    "sectionKey": "plant",
+    "label": "One name, more than one bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "gui-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "凤凰水仙",
+        "pinyin": "feng huang shui xian",
+        "gloss": "Phoenix narcissus, the parent population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin in Phoenix Shuixian and variation inside a fragrance type.",
+    "text": "Dancong strains were picked out by generations of growers from Phoenix Shuixian, a mixed stock of bushes with many leaf shapes. A scent family gathers trees by what the cup recalls, so bushes under one heading can differ in leaf, in how early they are ready and in how strongly they smell. An osmanthus label tells you the direction of the aroma and leaves open which tree gave the leaf.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin in Phoenix Shuixian and variation inside a fragrance type.",
+        "text": "Dancong strains were picked out by generations of growers from Phoenix Shuixian, a mixed stock of bushes with many leaf shapes. A scent family gathers trees by what the cup recalls, so bushes under one heading can differ in leaf, in how early they are ready and in how strongly they smell. An osmanthus label tells you the direction of the aroma and leaves open which tree gave the leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 methods and Global Tea Hut p27, p29 opened",
+        "evidenceIds": [
+          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
+          "EVIDENCE-714B2DCC9AB172A4FBC64197"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "guiping-xishan:chess-legend",
     "pageId": "guiping-xishan",
     "sectionKey": "chess-legend",
@@ -639,326 +919,44 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "gyokuro:definition",
-    "pageId": "gyokuro",
+    "claimId": "guzhu-zisun:definition",
+    "pageId": "guzhu-zisun",
     "sectionKey": "definition",
-    "label": "What gyokuro is",
+    "label": "Purple is better than green",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "type": "Green",
       "origin_includes": [
-        "japan"
+        "guzhu",
+        "changxing",
+        "huzhou",
+        "zhejiang"
       ],
       "name_any": [
-        "gyokuro"
+        "zisun",
+        "zi sun",
+        "guzhu"
       ]
     },
     "terms": [
       {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "jade dew"
+        "original": "紫筍",
+        "pinyin": "zǐ sǔn",
+        "gloss": "purple shoots"
       },
       {
-        "original": "かぶせ茶",
-        "pinyin": "kabusecha",
-        "gloss": "covered tea, shaded more briefly"
-      },
-      {
-        "original": "八女",
-        "pinyin": "Yame",
-        "gloss": "district in Fukuoka"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition, shading period, regions",
-    "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-gyokuro"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "definition, shading period, regions",
-        "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-BA20A2E90387B1155A47CB9C",
-          "EVIDENCE-97EC1B64AC8D6858C29A4282"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:history",
-    "pageId": "gyokuro",
-    "sectionKey": "history",
-    "label": "From frost cover to a named tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [
-      {
-        "original": "山本嘉兵衛",
-        "pinyin": "Yamamoto Kahei",
-        "gloss": "tea merchant of Edo, sixth head of his house"
-      },
-      {
-        "original": "覆下栽培",
-        "pinyin": "oishita saibai",
-        "gloss": "growing under a roof"
-      }
-    ],
-    "rev": 1,
-    "scope": "origin of shading and of the gyokuro name",
-    "text": "Covering tea came first, and gyokuro much later. Uji growers were already shading bushes by the 15th century, at first against frost, and the leaf went to powdered tea. The usual account dates gyokuro to 1835, when Yamamoto Kahei, a tea merchant of Edo, took up covered leaf made in the manner of sencha and found a ready market for it. The story is the house's own, and the name began as its product name.",
-    "sourceIds": [
-      "wikipedia-gyokuro",
-      "wikipedia-matcha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "origin of shading and of the gyokuro name",
-        "text": "Covering tea came first, and gyokuro much later. Uji growers were already shading bushes by the 15th century, at first against frost, and the leaf went to powdered tea. The usual account dates gyokuro to 1835, when Yamamoto Kahei, a tea merchant of Edo, took up covered leaf made in the manner of sencha and found a ready market for it. The story is the house's own, and the name began as its product name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Date and house origin opened; bead story and Meiji line cut as unopened",
-        "evidenceIds": [
-          "EVIDENCE-9E3E790708779DC49A4FF3C6",
-          "EVIDENCE-89C406F95A259FCBD6A51D79"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:notice",
-    "pageId": "gyokuro",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general character of the type",
-    "text": "People often notice a deep savoury sweetness with little bitterness, a smell that recalls seaweed or green laver, very dark glossy needles and a small, dense, pale liquor.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general character of the type",
-        "text": "People often notice a deep savoury sweetness with little bitterness, a smell that recalls seaweed or green laver, very dark glossy needles and a small, dense, pale liquor.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:shade-why",
-    "pageId": "gyokuro",
-    "sectionKey": "shade-why",
-    "label": "What the dark does",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [
-      {
-        "original": "覆い香",
-        "pinyin": "ooika",
-        "gloss": "covering aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "shading chemistry, measured values from one review",
-    "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "shading chemistry, measured values from one review",
-        "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tables 3 and 5 read: 31 against 20.4 theanine, 53 against 67.5 EGCG, 35 against 31 caffeine",
-        "evidenceIds": [
-          "EVIDENCE-83F1532731FE7E1843E1415E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ha-gu-lao:definition",
-    "pageId": "ha-gu-lao",
-    "sectionKey": "definition",
-    "label": "The toad",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ha-gu-lao"
-    },
-    "terms": [
-      {
-        "original": "蛤古捞",
-        "pinyin": "ha gu lao",
-        "gloss": "toad, in local speech"
-      }
-    ],
-    "rev": 3,
-    "scope": "Name and what is not agreed",
-    "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and what is not agreed",
-        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the toad; the reasons and scents differ and the page says so",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Name and what is not agreed",
-        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: a summary of Huang Bai Zi's book gives the second name",
-        "evidenceIds": []
-      },
-      {
-        "rev": 3,
-        "origin": "approved",
-        "scope": "Name and what is not agreed",
-        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian's correction, 2026-12-29: the name is duck shit, not duck dung. Only that word changed.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hai-di-lao-zhen:definition",
-    "pageId": "hai-di-lao-zhen",
-    "sectionKey": "definition",
-    "label": "A needle from the sea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hai-di-lao-zhen"
-    },
-    "terms": [
-      {
-        "original": "海底捞针",
-        "pinyin": "hai di lao zhen",
-        "gloss": "to fish a needle from the bottom of the sea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name story and scent family",
-    "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name story and scent family",
-        "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the name read in the Phoenix Mountain article",
-        "evidenceIds": [
-          "EVIDENCE-FB241E2B910BB28657B02639"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hei-brick:definition",
-    "pageId": "hei-brick",
-    "sectionKey": "definition",
-    "label": "The plain black brick of Anhua",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua",
-        "hunan"
-      ],
-      "name_any": [
-        "hei brick",
-        "hei zhuan",
-        "black brick",
-        "hua zhuan",
-        "hua brick"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黑磚",
-        "pinyin": "hēi zhuān",
-        "gloss": "black brick"
+        "original": "顧渚",
+        "pinyin": "gùzhǔ",
+        "gloss": "Guzhu, the mountain"
       }
     ],
     "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "Hei zhuan means black brick. It is a two kilo slab of Anhua dark tea, 35 centimetres long, flat, smooth and glossy black, and pressed much tighter than a Fu brick. There are no golden flowers in it and there aren’t meant to be. The cup is a yellowish red, strong and smooth.",
+    "text": "Zi sun means purple shoots. About 1,250 years ago Lu Yu wrote that a purple leaf is better than a green one, and a shoot better than a bud. The tea is named after that. It grows on Guzhu mountain in Changxing, by the great lake Taihu, in the broken stones beside the streams, where the shoots come up fat and downy.\n\nIn Lu Yu’s day the leaf was steamed and pounded and pressed into cakes with a hole in the middle, so that they could be strung together. A string weighed about a pound. The Guzhu Zisun you can buy now is a loose green tea.",
     "sourceIds": [
-      "sohu-three-bricks-2020"
+      "sohu-guzhu-tribute-2021"
     ],
     "reviewState": "approved",
     "previousRevisions": [
@@ -966,11 +964,12 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "Hei zhuan means black brick. It is a two kilo slab of Anhua dark tea, 35 centimetres long, flat, smooth and glossy black, and pressed much tighter than a Fu brick. There are no golden flowers in it and there aren’t meant to be. The cup is a yellowish red, strong and smooth.",
+        "text": "Zi sun means purple shoots. About 1,250 years ago Lu Yu wrote that a purple leaf is better than a green one, and a shoot better than a bud. The tea is named after that. It grows on Guzhu mountain in Changxing, by the great lake Taihu, in the broken stones beside the streams, where the shoots come up fat and downy.\n\nIn Lu Yu’s day the leaf was steamed and pounded and pressed into cakes with a hole in the middle, so that they could be strung together. A string weighed about a pound. The Guzhu Zisun you can buy now is a loose green tea.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-036220B3293EB811822AD718"
+          "EVIDENCE-61A70ED478A591C5395F94A1",
+          "EVIDENCE-D7F0651B7E6895412DEFAE51"
         ]
       }
     ],

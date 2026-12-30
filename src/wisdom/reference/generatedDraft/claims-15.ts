@@ -5,6 +5,149 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "da-yu-ling:garden-105-story",
+    "pageId": "da-yu-ling",
+    "sectionKey": "garden-105-story",
+    "label": "The garden at kilometre 105",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陳金地",
+        "pinyin": "chén jīndì",
+        "gloss": "Chen Jindi"
+      },
+      {
+        "original": "林聰明",
+        "pinyin": "lín cōngmíng",
+        "gloss": "Lin Congming"
+      },
+      {
+        "original": "德基水庫",
+        "pinyin": "déjī shuǐkù",
+        "gloss": "the Deji reservoir"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Chen Jindi grew fruit high up beside the mountain highway, at the stone for kilometre 105, about 2,650 metres above the sea. Between his apple trees he tried tea, from bushes brought up from Lugu. He would plant twenty thousand, and after the winter fewer than a thousand were alive. He planted again. In the 1980s he took on a partner from Lugu, Lin Congming, who knew tea, and in the end there were over four hectares of it. A jin of that tea, six hundred grams, could cost more than ten thousand Taiwan dollars.\n\nHow did a fruit grower get land up there? The families say he had come to know Chiang Kai-shek, who spent his summers nearby. The forestry office says no. He leased it in October 1979, and the lease was for growing trees.\n\nThat was the trouble. Below the slope is a reservoir, and two and a half million people in Taichung depend on it for water. The government wanted forest on the hills again. It went to court, and in 2008 it won. Then it waited seven years.\n\nHis family asked Nantou county to protect the garden as heritage. A meeting was set for 27 November 2015. On the 5th the forestry office came with machines and cut all of it down. The head of the county’s culture office said it was the worst example a government could set. The forestry office said it was following the law.",
+    "sourceIds": [
+      "pts-dayuling-2015",
+      "taiwan-tea-news-105k"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Chen Jindi grew fruit high up beside the mountain highway, at the stone for kilometre 105, about 2,650 metres above the sea. Between his apple trees he tried tea, from bushes brought up from Lugu. He would plant twenty thousand, and after the winter fewer than a thousand were alive. He planted again. In the 1980s he took on a partner from Lugu, Lin Congming, who knew tea, and in the end there were over four hectares of it. A jin of that tea, six hundred grams, could cost more than ten thousand Taiwan dollars.\n\nHow did a fruit grower get land up there? The families say he had come to know Chiang Kai-shek, who spent his summers nearby. The forestry office says no. He leased it in October 1979, and the lease was for growing trees.\n\nThat was the trouble. Below the slope is a reservoir, and two and a half million people in Taichung depend on it for water. The government wanted forest on the hills again. It went to court, and in 2008 it won. Then it waited seven years.\n\nHis family asked Nantou county to protect the garden as heritage. A meeting was set for 27 November 2015. On the 5th the forestry office came with machines and cut all of it down. The head of the county’s culture office said it was the worst example a government could set. The forestry office said it was following the law.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-8CAC3C08A77190C87387625A",
+          "EVIDENCE-7DA4B3F2B69D04CB24FB280E",
+          "EVIDENCE-0EDDE45CAF3D42E7F55449B2",
+          "EVIDENCE-9B308BCBE6EDD721A86FFD90",
+          "EVIDENCE-72230455978C6D2C75436317"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-yu-ling:name-story",
+    "pageId": "da-yu-ling",
+    "sectionKey": "name-story",
+    "label": "The ridge of Yu the Great",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大禹治水",
+        "pinyin": "dà yǔ zhì shuǐ",
+        "gloss": "Yu the Great tames the waters"
+      },
+      {
+        "original": "蔣經國",
+        "pinyin": "jiǎng jīngguó",
+        "gloss": "Chiang Ching-kuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Yu the Great is the hero of China’s great flood story. The whole country was under water. His father had tried to stop it with walls, and failed. Yu dug channels and led the water to the sea. It took him thirteen years, and they say that three times he passed his own front door, heard his child crying inside, and didn’t go in. Afterwards they made him king.\n\nIn the 1950s the government of Taiwan set old soldiers to building a road across the mountains, mostly by hand. On 2 November 1958 Chiang Kai-shek came up to look at the hardest part. The place had a name that was awkward to say. His son Chiang Ching-kuo, who was in charge of the soldiers, gave it a new one. What these men were doing, he thought, was no easier than what Yu did.",
+    "sourceIds": [
+      "wikipedia-zh-dayuling"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Yu the Great is the hero of China’s great flood story. The whole country was under water. His father had tried to stop it with walls, and failed. Yu dug channels and led the water to the sea. It took him thirteen years, and they say that three times he passed his own front door, heard his child crying inside, and didn’t go in. Afterwards they made him king.\n\nIn the 1950s the government of Taiwan set old soldiers to building a road across the mountains, mostly by hand. On 2 November 1958 Chiang Kai-shek came up to look at the hardest part. The place had a name that was awkward to say. His son Chiang Ching-kuo, who was in charge of the soldiers, gave it a new one. What these men were doing, he thought, was no easier than what Yu did.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-B60D85F2E232AA752BE6ECD8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-yu-ling:what-is-left",
+    "pageId": "da-yu-ling",
+    "sectionKey": "what-is-left",
+    "label": "What is still sold",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "There are a few gardens left lower down the road. Together they make about 10,000 jin a year, some six tonnes, by one tea writer’s count.\n\nIf a packet says 105K and the year on it is later than 2015, it isn’t from there. The kilometre stones have been counted again since, so today’s numbers are about two lower than the old ones.",
+    "sourceIds": [
+      "taiwan-tea-news-dayuling-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "There are a few gardens left lower down the road. Together they make about 10,000 jin a year, some six tonnes, by one tea writer’s count.\n\nIf a packet says 105K and the year on it is later than 2015, it isn’t from there. The kilometre stones have been counted again since, so today’s numbers are about two lower than the old ones.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-0077C356E384EC407277F4A0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "da-yu-ling:where-it-is",
     "pageId": "da-yu-ling",
     "sectionKey": "where-it-is",
@@ -809,144 +952,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:mi-lan-xiang",
-    "pageId": "dancong",
-    "sectionKey": "mi-lan-xiang",
-    "label": "Mi Lan Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "mi",
-        "lan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蜜兰香",
-        "pinyin": "mìlán xiāng",
-        "gloss": "honey orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of the most widely made, often named as a good first Dancong. It is described as honey-sweet with an orchid scent, with a cooked sweet potato note, and a liquor from golden amber to orange-red, depending on the roast. The one name covers a range of teas.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of the most widely made, often named as a good first Dancong. It is described as honey-sweet with an orchid scent, with a cooked sweet potato note, and a liquor from golden amber to orange-red, depending on the roast. The one name covers a range of teas.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:mother-tree",
-    "pageId": "dancong",
-    "sectionKey": "mother-tree",
-    "label": "Mother tree",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "母树",
-        "pinyin": "mǔshù",
-        "gloss": "mother tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mu shu, mother tree",
-    "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mu shu, mother tree",
-        "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft; restates dancong:name and phoenix-mountain:old-trees (little leaf, younger offspring).",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:mother-tree-history",
-    "pageId": "dancong",
-    "sectionKey": "mother-tree-history",
-    "label": "The Song emperor's tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宋种",
-        "pinyin": "sòngzhǒng",
-        "gloss": "of the Song"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Song Zhong legend and the mountain's old trees",
-    "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
-    "sourceIds": [
-      "phoenix-mountain-wiki",
-      "song-zhong-legend"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Song Zhong legend and the mountain's old trees",
-        "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:30 ('Okay, let's ship these') on the five chip kinds, thread Create a tea writing schema. History chip; legend told as legend (Rishi Tea), old-tree count from Wikipedia, Phoenix Mountain (Chaozhou).",
-        "evidenceIds": [
-          "EVIDENCE-79D84092FA38865C2B2573A5"
-        ]
       }
     ],
     "pageVisibility": "public"

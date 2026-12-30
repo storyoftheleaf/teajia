@@ -43,6 +43,60 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "anji-bai-cha:cuttings-story",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "cuttings-story",
+    "label": "Thirty-four plants",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [
+      {
+        "original": "劉益民",
+        "pinyin": "liú yìmín",
+        "gloss": "Liu Yimin"
+      },
+      {
+        "original": "盛振乾",
+        "pinyin": "shèng zhènqián",
+        "gloss": "Sheng Zhenqian"
+      },
+      {
+        "original": "黃杜村",
+        "pinyin": "huángdù cūn",
+        "gloss": "Huangdu village"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1980 Liu Yimin, from the county’s forestry institute, was going round Anji writing down every kind of tea bush. An old villager, said to be a hundred, told Liu there was one up the mountain with white buds. Liu climbed over ridge after ridge to see it. That autumn Liu took some of its seed down the hill and sowed it. It came up green.\n\nThe next year they tried twigs. Sheng Zhenqian, a farmer from Huangdu village who knew how to root cuttings, cut one bunch off the old bush. Half went to Liu and half went into Sheng’s own tea patch. A year later thirty-four were alive.\n\nSheng grew ten, then a hundred, then a thousand. By 1990 it was still less than half a hectare. Then the head of the township, Ye Haizhen, came to the house and was given a cup, and went from door to door asking everybody to plant it. Whether I grow tea is my business, one of them said. What’s it got to do with you?\n\nThey came round. Huangdu had been one of the poorest villages in Anji. In 2018 it offered fifteen million young plants to villages that were still poor, and over five years it gave away nearly twice that.",
+    "sourceIds": [
+      "peoples-daily-anji-2013",
+      "xinhua-huangdu-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1980 Liu Yimin, from the county’s forestry institute, was going round Anji writing down every kind of tea bush. An old villager, said to be a hundred, told Liu there was one up the mountain with white buds. Liu climbed over ridge after ridge to see it. That autumn Liu took some of its seed down the hill and sowed it. It came up green.\n\nThe next year they tried twigs. Sheng Zhenqian, a farmer from Huangdu village who knew how to root cuttings, cut one bunch off the old bush. Half went to Liu and half went into Sheng’s own tea patch. A year later thirty-four were alive.\n\nSheng grew ten, then a hundred, then a thousand. By 1990 it was still less than half a hectare. Then the head of the township, Ye Haizhen, came to the house and was given a cup, and went from door to door asking everybody to plant it. Whether I grow tea is my business, one of them said. What’s it got to do with you?\n\nThey came round. Huangdu had been one of the poorest villages in Anji. In 2018 it offered fifteen million young plants to villages that were still poor, and over five years it gave away nearly twice that.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-18139482DED24D2F3353B621",
+          "EVIDENCE-96C83BF7FD9C86ED15EAEFF5",
+          "EVIDENCE-DD66CF64E403B9747C51E9FF",
+          "EVIDENCE-DCCF8E6334418F94182A4FE3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anji-bai-cha:definition",
     "pageId": "anji-bai-cha",
     "sectionKey": "definition",
@@ -79,6 +133,58 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-D8E66233E4ECEE0AAD988367",
           "EVIDENCE-BCEFC7A6FBC40492F3424D30"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anji-bai-cha:family-story",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "family-story",
+    "label": "Divide the family, not the tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [
+      {
+        "original": "桂",
+        "pinyin": "guì",
+        "gloss": "Gui, osmanthus"
+      },
+      {
+        "original": "分家不分茶",
+        "pinyin": "fēn jiā bù fēn chá",
+        "gloss": "divide the family, not the tea"
+      },
+      {
+        "original": "石女茶",
+        "pinyin": "shí nǚ chá",
+        "gloss": "stone maiden tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "There’s one old white tea bush in the hills of Anji, and a family who lived beside it. Their story goes like this.\n\nIn the 1700s or a little before, their people were called Zhao and lived in Huizhou, over the mountains. One of them was an official and fell from favor, and everybody was to be punished for it. One man was away from home that day, so he lived. He ran. On the road some officers stopped him and asked his name. He didn’t dare say Zhao. There was an osmanthus tree beside the road, in flower. The word for osmanthus is gui. My name is Gui, he said.\n\nHe hid in the hills above Daxi. In spring he saw that two of the wild tea bushes behind his house had come up white as jade, a big one and a small one. He married up there and had children, and the family has been called Gui for more than ten generations.\n\nThey had one rule: we can divide the family, but we don’t divide the tea. There was never much of it, so it was for guests. They tried to grow more. The bush flowered but hardly ever set seed, and when it did, the seedlings came up green. So people called it shi nü cha, stone maiden tea, after the old word for a woman who can’t have children.\n\nThen somebody dug up the small one to plant it somewhere else, and it died. That left one.",
+    "sourceIds": [
+      "sohu-anji-white-story-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "There’s one old white tea bush in the hills of Anji, and a family who lived beside it. Their story goes like this.\n\nIn the 1700s or a little before, their people were called Zhao and lived in Huizhou, over the mountains. One of them was an official and fell from favor, and everybody was to be punished for it. One man was away from home that day, so he lived. He ran. On the road some officers stopped him and asked his name. He didn’t dare say Zhao. There was an osmanthus tree beside the road, in flower. The word for osmanthus is gui. My name is Gui, he said.\n\nHe hid in the hills above Daxi. In spring he saw that two of the wild tea bushes behind his house had come up white as jade, a big one and a small one. He married up there and had children, and the family has been called Gui for more than ten generations.\n\nThey had one rule: we can divide the family, but we don’t divide the tea. There was never much of it, so it was for guests. They tried to grow more. The bush flowered but hardly ever set seed, and when it did, the seedlings came up green. So people called it shi nü cha, stone maiden tea, after the old word for a woman who can’t have children.\n\nThen somebody dug up the small one to plant it somewhere else, and it died. That left one.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-35F44AFCE378EBE1B202E4BC",
+          "EVIDENCE-F782F1F0B2BBE60CC82E8516",
+          "EVIDENCE-65FADC3854EDD052BD414C93"
         ]
       }
     ],
@@ -187,6 +293,52 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-5DBEE76DB445DFCC78309B57",
           "EVIDENCE-8D759E6E1F8C512DDEDEAD77"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anji-bai-cha:wang-story",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "wang-story",
+    "label": "The man whose tree was killed",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [
+      {
+        "original": "王大詔",
+        "pinyin": "wáng dàzhào",
+        "gloss": "Wang Dazhao"
+      },
+      {
+        "original": "蔡襄",
+        "pinyin": "cài xiāng",
+        "gloss": "Cai Xiang"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "White tea bushes turned up long before this one. In the 1000s there was one in Jian’an in Fujian, and it belonged to a man called Wang Dazhao. In a year it gave five to seven little cakes, each the size of a coin. One cake cost a thousand coins, and unless you were a relative or a friend you couldn’t get one at all.\n\nThe other growers were jealous, and found a way to make the tree wither. When the official Cai Xiang came through, Wang wept telling him about it.\n\nThen the dead tree put out one branch. Wang made one cake from it, smaller than a coin, and came four thousand li to the capital to put it in Cai Xiang’s hand. He was beaming, Cai Xiang wrote. I do love tea, but to come all this way. He must have thought I wouldn’t understand what it meant.\n\nThat was another bush in another province. Nobody has shown that the one above Daxi has anything to do with it.",
+    "sourceIds": [
+      "sina-anji-bao-yang-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "White tea bushes turned up long before this one. In the 1000s there was one in Jian’an in Fujian, and it belonged to a man called Wang Dazhao. In a year it gave five to seven little cakes, each the size of a coin. One cake cost a thousand coins, and unless you were a relative or a friend you couldn’t get one at all.\n\nThe other growers were jealous, and found a way to make the tree wither. When the official Cai Xiang came through, Wang wept telling him about it.\n\nThen the dead tree put out one branch. Wang made one cake from it, smaller than a coin, and came four thousand li to the capital to put it in Cai Xiang’s hand. He was beaming, Cai Xiang wrote. I do love tea, but to come all this way. He must have thought I wouldn’t understand what it meant.\n\nThat was another bush in another province. Nobody has shown that the one above Daxi has anything to do with it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-58CB7DD803D1603CED1A3241",
+          "EVIDENCE-87DBB9C249B47D760285A199"
         ]
       }
     ],
@@ -802,179 +954,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-4C45F81C92130C75624DD6C6",
           "EVIDENCE-41696D0704FBB9B8BF882864"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "asatsuyu:offspring-why",
-    "pageId": "asatsuyu",
-    "sectionKey": "offspring-why",
-    "label": "A parent of the southern cultivars",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "asatsuyu"
-    },
-    "terms": [
-      {
-        "original": "さえみどり",
-        "pinyin": "Saemidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "ゆたかみどり",
-        "pinyin": "Yutakamidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "つゆひかり",
-        "pinyin": "Tsuyuhikari",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Cultivars descended from Asatsuyu",
-    "text": "Much of Asatsuyu reaches the cup through its children. Yutakamidori was selected from an Asatsuyu seedling; it buds ahead of Yabukita and is grown in the south, above all in Kagoshima. Saemidori is a cross of Yabukita and Asatsuyu, registered in 1991, also early, and rich in amino acids, the compounds behind savoury sweetness. A 2026 review puts these two second and third by planted area in Japan, behind only Yabukita, so a plant that frost keeps out of many gardens stands behind roughly a tenth of the country’s tea ground. Asatsuyu is also the father of Tsuyuhikari, a Shizuoka cultivar.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Cultivars descended from Asatsuyu",
-        "text": "Much of Asatsuyu reaches the cup through its children. Yutakamidori was selected from an Asatsuyu seedling; it buds ahead of Yabukita and is grown in the south, above all in Kagoshima. Saemidori is a cross of Yabukita and Asatsuyu, registered in 1991, also early, and rich in amino acids, the compounds behind savoury sweetness. A 2026 review puts these two second and third by planted area in Japan, behind only Yabukita, so a plant that frost keeps out of many gardens stands behind roughly a tenth of the country’s tea ground. Asatsuyu is also the father of Tsuyuhikari, a Shizuoka cultivar.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Review quotes opened: 6.0 plus 4.4 percent; Tsuyuhikari cross also in Shizuoka prefecture papers",
-        "evidenceIds": [
-          "EVIDENCE-F3F64F09456821987A88B6C2",
-          "EVIDENCE-64FE829AD01038493CACB0B1",
-          "EVIDENCE-23B8FE23A282226533821B67",
-          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "assam:africa",
-    "pageId": "assam",
-    "sectionKey": "africa",
-    "label": "The seed that went to Africa",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "African cultivars",
-    "text": "Most of the tea grown in Africa is Indian Assam, brought from India or by way of Sri Lanka. In a 2017 study of tea from eleven countries, that type made up 79 percent of the African samples, with China tea at 17 percent and Chinese Assam at 4. Breeding there has leaned heavily on a small pool of parents, and the researchers warn that plantations so alike are exposed to pests, disease and a changing climate.",
-    "sourceIds": [
-      "wambulwa-africa-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "African cultivars",
-        "text": "Most of the tea grown in Africa is Indian Assam, brought from India or by way of Sri Lanka. In a 2017 study of tea from eleven countries, that type made up 79 percent of the African samples, with China tea at 17 percent and Chinese Assam at 4. Breeding there has leaned heavily on a small pool of parents, and the researchers warn that plantations so alike are exposed to pests, disease and a changing climate.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1904 to 1912 removed: only one modelled scenario; shares taken from the study",
-        "evidenceIds": [
-          "EVIDENCE-2A9F08CE68F23276306A6F32"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "assam:cambod-why",
-    "pageId": "assam",
-    "sectionKey": "cambod-why",
-    "label": "Why Cambod is a mixture",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "genetic make-up of Cambod type tea",
-    "text": "Planters long spoke of three teas: China, Assam and Cambod, the last with middle-sized leaves. A 2016 study read 23 DNA markers in 392 plants and found that Cambod does not form a group of its own. Its six Cambod samples, a small number, were mixtures of Chinese Assam and Indian Assam ancestry, mostly the Indian side, so the authors concluded that Cambod is a hybrid and not a natural kind. Work from 2017 agrees that the mothers were not all alike: chloroplast DNA, passed down through the seed parent, shows at least two separate maternal lines behind it. That paper describes it as a cross of China and Assam tea, so the parents are not fully agreed.",
-    "sourceIds": [
-      "three-domestications-plos-2016",
-      "wambulwa-africa-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "genetic make-up of Cambod type tea",
-        "text": "Planters long spoke of three teas: China, Assam and Cambod, the last with middle-sized leaves. A 2016 study read 23 DNA markers in 392 plants and found that Cambod does not form a group of its own. Its six Cambod samples, a small number, were mixtures of Chinese Assam and Indian Assam ancestry, mostly the Indian side, so the authors concluded that Cambod is a hybrid and not a natural kind. Work from 2017 agrees that the mothers were not all alike: chloroplast DNA, passed down through the seed parent, shows at least two separate maternal lines behind it. That paper describes it as a cross of China and Assam tea, so the parents are not fully agreed.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Six-sample limit and the disagreement over parents added",
-        "evidenceIds": [
-          "EVIDENCE-4072FE5102E68EAE41C1372B",
-          "EVIDENCE-FCF1C8E104AE36755EA1F49A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "assam:definition",
-    "pageId": "assam",
-    "sectionKey": "definition",
-    "label": "The big-leaf tea of Assam",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [
-      {
-        "original": "阿萨姆",
-        "pinyin": "Asamu",
-        "gloss": "Assam"
-      },
-      {
-        "original": "大叶种",
-        "pinyin": "dayezhong",
-        "gloss": "large-leaf variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "identity, leaf and use",
-    "text": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
-    "sourceIds": [
-      "genomic-barcodes-thea-2025",
-      "hu-tea-germplasm-2014",
-      "wikipedia-assam"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "identity, leaf and use",
-        "text": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Leaf, flavanols and the 2025 proposal read in the sources",
-        "evidenceIds": [
-          "EVIDENCE-E0E6DB787610D5DD53ECD2A1",
-          "EVIDENCE-8554D6ED643B9917210B4C74",
-          "EVIDENCE-F8BAA1DA5206675E65E44A94"
         ]
       }
     ],

@@ -5,6 +5,132 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "huangshan",
+    "slug": "huangshan",
+    "kind": "tea_area",
+    "label": "Huangshan",
+    "visibility": "public",
+    "nativeName": "黄山",
+    "parentId": "anhui",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p17",
+      "global-tea-hut-2017-07-p3",
+      "huangshan-landraces-2025",
+      "taiping-houkui-regions-2024",
+      "wikipedia-huangshan-en",
+      "wikipedia-huangshan-maofeng-zh",
+      "wikipedia-taiping-houkui-en"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A mountain and a city",
+        "sourceIds": [
+          "global-tea-hut-2017-07-p3",
+          "wikipedia-huangshan-maofeng-zh"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Cloud, pine and granite",
+        "sourceIds": [
+          "global-tea-hut-2017-07-p17",
+          "wikipedia-huangshan-en"
+        ]
+      },
+      {
+        "key": "maofeng",
+        "label": "Maofeng, the downy peak",
+        "sourceIds": [
+          "global-tea-hut-2017-07-p3",
+          "wikipedia-huangshan-maofeng-zh"
+        ]
+      },
+      {
+        "key": "houkui",
+        "label": "Houkui, from the Taiping side",
+        "sourceIds": [
+          "taiping-houkui-regions-2024",
+          "wikipedia-taiping-houkui-en"
+        ]
+      },
+      {
+        "key": "village-making",
+        "label": "How a village does it",
+        "sourceIds": [
+          "global-tea-hut-2017-07-p3"
+        ]
+      },
+      {
+        "key": "seed-why",
+        "label": "Why no two old bushes match",
+        "sourceIds": [
+          "huangshan-landraces-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "huangshan-maofeng",
+    "slug": "huangshan-maofeng",
+    "kind": "tea_type",
+    "label": "Huangshan Maofeng",
+    "visibility": "public",
+    "nativeName": "黄山毛峰",
+    "parentId": "green",
+    "madeIn": [
+      "huangshan"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3",
+      "hsmf-volatiles-2025",
+      "wikipedia-huangshan-maofeng-en",
+      "wikipedia-huangshan-maofeng-zh-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Huangshan Maofeng is",
+        "sourceIds": [
+          "wikipedia-huangshan-maofeng-en",
+          "wikipedia-huangshan-maofeng-zh-zh"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Sparrow tongues sent to Shanghai",
+        "sourceIds": [
+          "wikipedia-huangshan-maofeng-zh-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Dried over heat, left in its own shape",
+        "sourceIds": [
+          "global-tea-hut-2017-07-p3"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "What rises with the grade",
+        "sourceIds": [
+          "hsmf-volatiles-2025"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2017-07-p3",
+          "hsmf-volatiles-2025",
+          "wikipedia-huangshan-maofeng-zh-zh"
+        ]
+      }
+    ]
+  },
+  {
     "id": "huangshan-qunti-zhong",
     "slug": "huangshan-qunti-zhong",
     "kind": "cultivar",
@@ -813,153 +939,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "yue-2023-wuyi-aroma"
         ]
-      }
-    ]
-  },
-  {
-    "id": "jin-xuan",
-    "slug": "jin-xuan",
-    "kind": "cultivar",
-    "label": "Jin Xuan (TTES 12)",
-    "visibility": "public",
-    "nativeName": "金萱",
-    "growsIn": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2015-03-p3",
-      "hu-taiwan-ssr-2023",
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-jin-xuan-en",
-      "wikipedia-wu-zhenduo"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Jin Xuan is",
-        "sourceIds": [
-          "global-tea-hut-2015-03-p3",
-          "hu-tea-germplasm-2014",
-          "wikipedia-wu-zhenduo"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A grandchild of Qing Xin",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The bush",
-        "sourceIds": [
-          "global-tea-hut-2015-03-p3",
-          "hu-taiwan-ssr-2023"
-        ]
-      },
-      {
-        "key": "milk",
-        "label": "The milk note",
-        "sourceIds": [
-          "global-tea-hut-2015-03-p3",
-          "wikipedia-jin-xuan-en"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "What it is made into",
-        "sourceIds": [
-          "hung-taiwan-native-teas-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "jinggu",
-    "slug": "jinggu",
-    "kind": "tea_area",
-    "label": "Jinggu",
-    "visibility": "public",
-    "nativeName": "景谷",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "jinggu-white-aroma-2024",
-      "puerh-origin-isotopes-foods-2024",
-      "sohu-li-guzhuang-2022",
-      "wikipedia-zh-jinggu-2026",
-      "wikipedia-zh-xiaguan-tuocha-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Jinggu is",
-        "sourceIds": [
-          "wikipedia-zh-jinggu-2026"
-        ]
-      },
-      {
-        "key": "yang-ta-white",
-        "label": "The big white bush of Yangta",
-        "sourceIds": [
-          "jinggu-white-aroma-2024"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "Why Jinggu white smells of fruit and honey",
-        "sourceIds": [
-          "jinggu-white-aroma-2024"
-        ]
-      },
-      {
-        "key": "kuzhushan",
-        "label": "Kuzhushan and Xiaojinggu",
-        "sourceIds": []
-      },
-      {
-        "key": "mooncake-story",
-        "label": "The tea that stopped rolling away",
-        "sourceIds": [
-          "sohu-li-guzhuang-2022",
-          "wikipedia-zh-xiaguan-tuocha-2026"
-        ]
-      },
-      {
-        "key": "soil-mark",
-        "label": "A mark in the leaf",
-        "sourceIds": [
-          "puerh-origin-isotopes-foods-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jinggu-da-bai",
-    "slug": "jinggu-da-bai",
-    "kind": "cultivar",
-    "label": "Jinggu Da Bai",
-    "visibility": "public",
-    "nativeName": "景谷大白茶",
-    "growsIn": "jinggu",
-    "leaf": "white",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Night on one side, moon on the other",
-        "sourceIds": []
-      },
-      {
-        "key": "story",
-        "label": "One family’s trees",
-        "sourceIds": []
       }
     ]
   }

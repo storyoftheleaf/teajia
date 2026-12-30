@@ -5,6 +5,195 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "koshun",
+    "slug": "koshun",
+    "kind": "cultivar",
+    "label": "Koshun",
+    "visibility": "public",
+    "nativeName": "香駿",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "coumarin-japan-green-tea-2009",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Koshun is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A pedigree that passed the test",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "cherry-leaf",
+        "label": "A trace of cherry leaf",
+        "sourceIds": [
+          "coumarin-japan-green-tea-2009"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "kunlu-mountain",
+    "slug": "kunlu-mountain",
+    "kind": "tea_area",
+    "label": "Kunlu Mountain",
+    "visibility": "public",
+    "nativeName": "困鹿山",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "china-news-li-xingchang-2010"
+    ],
+    "sections": [
+      {
+        "key": "where",
+        "label": "Where Kunlu Mountain is",
+        "sourceIds": []
+      },
+      {
+        "key": "trees",
+        "label": "The trees",
+        "sourceIds": []
+      },
+      {
+        "key": "tribute-history",
+        "label": "Tribute tea",
+        "sourceIds": []
+      },
+      {
+        "key": "mother-story",
+        "label": "The mother who bought the emperor's tea garden",
+        "sourceIds": [
+          "china-news-li-xingchang-2010"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "kunming-tea-factory",
+    "slug": "kunming-tea-factory",
+    "kind": "producer",
+    "label": "Kunming Tea Factory",
+    "visibility": "public",
+    "nativeName": "昆明茶厂",
+    "leaf": "shou",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2017-11-p19",
+      "global-tea-hut-2017-11-p23",
+      "sohu-chuncheng-factory-2024",
+      "sohu-kunming-ripe-tea-2025",
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "sections": [
+      {
+        "key": "maker-history",
+        "label": "A city factory that is gone",
+        "sourceIds": [
+          "wikipedia-zh-kunming-factory-2026"
+        ]
+      },
+      {
+        "key": "ripe-pu-er",
+        "label": "Ripe pu'er at Kunming",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p19",
+          "global-tea-hut-2017-11-p23",
+          "wikipedia-zh-kunming-factory-2026"
+        ]
+      },
+      {
+        "key": "chen-peiren-story",
+        "label": "The man they left off the list",
+        "sourceIds": [
+          "sohu-chuncheng-factory-2024",
+          "sohu-kunming-ripe-tea-2025"
+        ]
+      },
+      {
+        "key": "who-first",
+        "label": "Who was first, and why people argue",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p19",
+          "global-tea-hut-2017-11-p23"
+        ]
+      },
+      {
+        "key": "piling-why",
+        "label": "Why copying Guangzhou was not enough",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p23",
+          "wikipedia-zh-kunming-factory-2026"
+        ]
+      },
+      {
+        "key": "reading-the-name",
+        "label": "Reading 7581",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "wikipedia-zh-kunming-factory-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lam-dong-province",
+    "slug": "lam-dong-province",
+    "kind": "major_region",
+    "label": "Lam Dong",
+    "visibility": "public",
+    "nativeName": "林同省",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "vietnam-wild-ancient-teas-molecules-2023",
+      "wikipedia-bao-loc",
+      "wikipedia-lam-dong"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Lam Dong is",
+        "sourceIds": [
+          "wikipedia-lam-dong"
+        ]
+      },
+      {
+        "key": "bao-loc",
+        "label": "Bao Loc and the name B'Lao",
+        "sourceIds": [
+          "wikipedia-bao-loc",
+          "wikipedia-lam-dong"
+        ]
+      },
+      {
+        "key": "green-and-oolong",
+        "label": "Green tea and Taiwanese oolong",
+        "sourceIds": [
+          "vietnam-wild-ancient-teas-molecules-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "lao-man-e",
     "slug": "lao-man-e",
     "kind": "tea_area",
@@ -98,6 +287,47 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What the mother line says",
         "sourceIds": [
           "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "laoshan-green",
+    "slug": "laoshan-green",
+    "kind": "tea_type",
+    "label": "Laoshan green",
+    "visibility": "public",
+    "nativeName": "嶗山綠茶",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "paper-laoshan-spring-2020",
+      "paper-lu-qi-2024",
+      "peoples-daily-laoshan-2023",
+      "sohu-laoshan-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "It tastes of peas",
+        "sourceIds": [
+          "paper-laoshan-spring-2020",
+          "sohu-laoshan-2021"
+        ]
+      },
+      {
+        "key": "mother-story",
+        "label": "Three years of dead tea",
+        "sourceIds": [
+          "paper-lu-qi-2024"
+        ]
+      },
+      {
+        "key": "north-story",
+        "label": "Five thousand plants, all dead",
+        "sourceIds": [
+          "peoples-daily-laoshan-2023",
+          "sohu-laoshan-2021"
         ]
       }
     ]
@@ -719,264 +949,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2016-12-p43",
           "global-tea-hut-2017-12-p29"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "long-jing-43",
-    "slug": "long-jing-43",
-    "kind": "cultivar",
-    "label": "Long Jing No. 43",
-    "visibility": "public",
-    "nativeName": "龙井43号",
-    "growsIn": "west-lake-hangzhou",
-    "leaf": "green",
-    "sourceIds": [
-      "longjing-peptides-2025",
-      "wang-2020-longjing43-genome"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Longjing 43 is",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "Why gardens plant it",
-        "sourceIds": [
-          "wang-2020-longjing43-genome"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "The clone and the crowd, measured",
-        "sourceIds": [
-          "longjing-peptides-2025"
-        ]
-      },
-      {
-        "key": "genome-why",
-        "label": "The bush whose genome was read",
-        "sourceIds": [
-          "wang-2020-longjing43-genome"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "long-jing-qunti-zhong",
-    "slug": "long-jing-qunti-zhong",
-    "kind": "cultivar",
-    "label": "Long Jing Qunti (seed grown population)",
-    "visibility": "public",
-    "nativeName": "龙井群体种",
-    "growsIn": "west-lake-hangzhou",
-    "leaf": "green",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023",
-      "longjing-altitude-2024",
-      "longjing-peptides-2025",
-      "wiki-xihu-longjing-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Qunti means",
-        "sourceIds": [
-          "wiki-xihu-longjing-zh"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why no two bushes match",
-        "sourceIds": [
-          "lei-biluochun-gwas-2023"
-        ]
-      },
-      {
-        "key": "leaf",
-        "label": "Beside Number 43",
-        "sourceIds": [
-          "longjing-altitude-2024",
-          "longjing-peptides-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "longji-tea",
-    "slug": "longji-tea",
-    "kind": "tea_type",
-    "label": "Longji tea",
-    "visibility": "public",
-    "nativeName": "龙脊茶",
-    "parentId": "green",
-    "madeIn": [
-      "guangxi"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "guilin-daily-tea-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Tea from the Dragon’s Backbone",
-        "sourceIds": [
-          "guilin-daily-tea-2022"
-        ]
-      },
-      {
-        "key": "stone-story",
-        "label": "The villagers who took it to the prefecture",
-        "sourceIds": [
-          "guilin-daily-tea-2022"
-        ]
-      },
-      {
-        "key": "liudong-story",
-        "label": "The neighbours did it too",
-        "sourceIds": [
-          "guilin-daily-tea-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "longjing",
-    "slug": "longjing",
-    "kind": "tea_type",
-    "label": "Longjing (Dragon Well)",
-    "visibility": "public",
-    "nativeName": "龙井",
-    "parentId": "green",
-    "madeIn": [
-      "west-lake-hangzhou"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2019-07-p49",
-      "longjing-flat-aroma-2024",
-      "wiki-longjing-zh",
-      "wiki-xihu-longjing-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Longjing is",
-        "sourceIds": [
-          "wiki-longjing-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "One pan, no rolling",
-        "sourceIds": [
-          "wiki-xihu-longjing-zh"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Temple tea to tribute",
-        "sourceIds": [
-          "global-tea-hut-2019-07-p49",
-          "wiki-longjing-zh"
-        ]
-      },
-      {
-        "key": "bushes",
-        "label": "Old seed bushes and Number 43",
-        "sourceIds": []
-      },
-      {
-        "key": "chestnut-why",
-        "label": "Where the chestnut smell comes from",
-        "sourceIds": [
-          "longjing-flat-aroma-2024"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "luan-guapian",
-    "slug": "luan-guapian",
-    "kind": "tea_type",
-    "label": "Lu'an Guapian (Melon Seed)",
-    "visibility": "public",
-    "nativeName": "六安瓜片",
-    "parentId": "green",
-    "madeIn": [
-      "anhui"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p31",
-      "guapian-germplasm-2025",
-      "guapian-grain-rain-2024",
-      "guapian-roasting-2026",
-      "guapian-varieties-2024",
-      "wikipedia-luan-guapian-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A green tea with no bud",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p31",
-          "guapian-germplasm-2025"
-        ]
-      },
-      {
-        "key": "picking",
-        "label": "Waiting for Grain Rain",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p31",
-          "guapian-grain-rain-2024"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Three fires, the last one fierce",
-        "sourceIds": [
-          "guapian-roasting-2026"
-        ]
-      },
-      {
-        "key": "roast-why",
-        "label": "What the fire changes",
-        "sourceIds": [
-          "guapian-roasting-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A name about a century old",
-        "sourceIds": [
-          "wikipedia-luan-guapian-zh"
-        ]
-      },
-      {
-        "key": "bushes",
-        "label": "The bushes behind it",
-        "sourceIds": [
-          "guapian-varieties-2024"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p31",
-          "guapian-grain-rain-2024",
-          "guapian-roasting-2026",
-          "guapian-varieties-2024"
         ]
       }
     ]

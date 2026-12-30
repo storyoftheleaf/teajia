@@ -5,6 +5,150 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sohu-bamboo-tea-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "What real bamboo tube tea is",
+    "author": "",
+    "publishedDate": "2016-10-21",
+    "url": "https://www.sohu.com/a/116795142_388929"
+  },
+  {
+    "sourceId": "sohu-butter-tea-legend-2022",
+    "publisher": "Qizheng Zangyu, on Sohu",
+    "publisherRoleLabel": "Food guide",
+    "title": "What Tibetans eat and drink",
+    "author": "",
+    "publishedDate": "2022-01-03",
+    "url": "https://www.sohu.com/a/514103926_120608505"
+  },
+  {
+    "sourceId": "sohu-chuanhong-2023",
+    "publisher": "Sichuan and Chongqing local news, on Sohu",
+    "publisherRoleLabel": "News feature",
+    "title": "The past and present of Sichuan red tea",
+    "author": "",
+    "publishedDate": "2023-12-09",
+    "url": "https://www.sohu.com/a/742704376_121106884"
+  },
+  {
+    "sourceId": "sohu-chuanhong-2025",
+    "publisher": "A writer’s column, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Sichuan red tea, the latecomer from Yibin",
+    "author": "",
+    "publishedDate": "2025-10-07",
+    "url": "https://m.sohu.com/a/941655069_121124707/"
+  },
+  {
+    "sourceId": "sohu-chuncheng-factory-2024",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea producer",
+    "title": "Kunming’s Chuncheng Tea Factory, founded in 1988",
+    "author": "",
+    "publishedDate": "2024-10-23",
+    "url": "https://m.sohu.com/a/819359003_120516263"
+  },
+  {
+    "sourceId": "sohu-dian-qing-dian-lu-2021",
+    "publisher": "Yunnan International Tea Exchange, on Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Sun dried or oven dried: the two green teas of Yunnan",
+    "author": "",
+    "publishedDate": "2021-03-12",
+    "url": "https://www.sohu.com/a/455342935_100247524"
+  },
+  {
+    "sourceId": "sohu-farmhouse-liubao-2017",
+    "publisher": "Home of Liu Bao Tea, on Sohu",
+    "publisherRoleLabel": "Interview",
+    "title": "Li Jianbin on farmhouse Liu Bao",
+    "author": "",
+    "publishedDate": "2017-05-20",
+    "url": "https://m.sohu.com/n/493812369/"
+  },
+  {
+    "sourceId": "sohu-farmhouse-market-2017",
+    "publisher": "Home of Liu Bao Tea, on Sohu",
+    "publisherRoleLabel": "Market report",
+    "title": "Half a year among the makers of farmhouse Liu Bao",
+    "author": "",
+    "publishedDate": "2017-11-20",
+    "url": "https://www.sohu.com/a/205482530_627293"
+  },
+  {
+    "sourceId": "sohu-fengqing-tree-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "News report",
+    "title": "The 3,200 year old tea king",
+    "author": "",
+    "publishedDate": "2016-09-29",
+    "url": "https://m.sohu.com/n/469374250/"
+  },
+  {
+    "sourceId": "sohu-four-factories-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Yunnan’s four state tea factories",
+    "author": "",
+    "publishedDate": "2016-11-08",
+    "url": "https://m.sohu.com/n/472610334/"
+  },
+  {
+    "sourceId": "sohu-fu-brick-2017",
+    "publisher": "Xiangmuhai, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Fu brick, the whole story",
+    "author": "",
+    "publishedDate": "2017-08-25",
+    "url": "https://www.sohu.com/a/167424010_768508"
+  },
+  {
+    "sourceId": "sohu-fuyuanchang-auction-2",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Auction report",
+    "title": "A century-old pu’er at 26.32 million Hong Kong dollars",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.sohu.com/a/1091661665_122520816"
+  },
+  {
+    "sourceId": "sohu-fuyuanchang-auction-2019",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Auction report",
+    "title": "The dearest king of pu’er",
+    "author": "",
+    "publishedDate": "2019",
+    "url": "https://www.sohu.com/a/317354412_816901"
+  },
+  {
+    "sourceId": "sohu-ganpu-luo-tianchi-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Ganpu tea and Luo Tianchi",
+    "author": "",
+    "publishedDate": "2018-06-02",
+    "url": "https://m.sohu.com/a/233842569_223686/"
+  },
+  {
+    "sourceId": "sohu-gedeng-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Gedeng tea mountain in three minutes",
+    "author": "",
+    "publishedDate": "2018-06-27",
+    "url": "https://www.sohu.com/a/238057485_250209"
+  },
+  {
+    "sourceId": "sohu-gedeng-kongming-2026",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Travel writer",
+    "title": "Gedeng, the Kongming legend and its tea",
+    "author": "",
+    "publishedDate": "2026-10-21",
+    "url": "https://www.sohu.com/a/1090789547_121123844"
+  },
+  {
     "sourceId": "sohu-guiping-xishan-2020",
     "publisher": "Guiping Jiefang, on Sohu",
     "publisherRoleLabel": "Local history feature",
@@ -21,6 +165,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2018-12-10",
     "url": "https://www.sohu.com/a/280967215_99944394"
+  },
+  {
+    "sourceId": "sohu-guzhu-tribute-2021",
+    "publisher": "Shenzhou Chayun, on Sohu",
+    "publisherRoleLabel": "Tea history essay",
+    "title": "Guzhu Zisun and its place among the tribute teas",
+    "author": "",
+    "publishedDate": "2021-06-25",
+    "url": "https://www.sohu.com/a/473954630_99926623"
   },
   {
     "sourceId": "sohu-hankou-tea-port-2026",
@@ -59,6 +212,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/700177924_121708533"
   },
   {
+    "sourceId": "sohu-huoqing-2025",
+    "publisher": "Shenzhou Chayun, on Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Yongxi Huo Qing",
+    "author": "",
+    "publishedDate": "2025-04-07",
+    "url": "https://www.sohu.com/a/880586571_99926623"
+  },
+  {
     "sourceId": "sohu-jianyang-white-wu-lin-2020",
     "publisher": "A Jianyang tea writer, on Sohu",
     "publisherRoleLabel": "Specialist essay",
@@ -66,6 +228,33 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wu Lin",
     "publishedDate": "2020-07-24",
     "url": "https://www.sohu.com/a/409591650_120051137"
+  },
+  {
+    "sourceId": "sohu-jingshan-2022",
+    "publisher": "Yuhang tourism, on Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Jingshan tea and the Japanese way of tea",
+    "author": "",
+    "publishedDate": "2022-04-08",
+    "url": "https://www.sohu.com/a/536176487_99926623"
+  },
+  {
+    "sourceId": "sohu-jingshan-ye-guang-bei-2017",
+    "publisher": "Xinmin Evening News, on Sohu",
+    "publisherRoleLabel": "Personal essay",
+    "title": "The tea is Jingshan’s and so is the way",
+    "author": "",
+    "publishedDate": "2017-01-10",
+    "url": "https://www.sohu.com/a/123919084_488277"
+  },
+  {
+    "sourceId": "sohu-jingxian-teas-2025",
+    "publisher": "Xuancheng history and culture research, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "On the teas of Jing county",
+    "author": "Zha Congjian",
+    "publishedDate": "2025-02-12",
+    "url": "https://www.sohu.com/a/857548302_99949262"
   },
   {
     "sourceId": "sohu-jiuqu-2020",
@@ -104,6 +293,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/1119189757_121106832"
   },
   {
+    "sourceId": "sohu-laoshan-2021",
+    "publisher": "Yuexing Laoshan, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "The good tea of the north: Laoshan",
+    "author": "",
+    "publishedDate": "2021-08-16",
+    "url": "https://www.sohu.com/a/483762969_781762"
+  },
+  {
     "sourceId": "sohu-li-guzhuang-2022",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea producer",
@@ -122,6 +320,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/546717401_120077001"
   },
   {
+    "sourceId": "sohu-liu-kui-huoqing-2022",
+    "publisher": "Xuancheng history and culture research, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "Liu Kui, Liu Bocheng and Yongxi Huo Qing",
+    "author": "",
+    "publishedDate": "2022-08-16",
+    "url": "https://www.sohu.com/a/558269486_99949262"
+  },
+  {
+    "sourceId": "sohu-longding-craft-2022",
+    "publisher": "Kaihua heritage office, on Sohu",
+    "publisherRoleLabel": "Local guide",
+    "title": "How Kaihua Longding is made",
+    "author": "",
+    "publishedDate": "2022-06-14",
+    "url": "https://www.sohu.com/a/557150315_121124435"
+  },
+  {
     "sourceId": "sohu-mangfei-name-2018",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -138,6 +354,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-06-15",
     "url": "https://www.sohu.com/a/557353040_121394196"
+  },
+  {
+    "sourceId": "sohu-meitan-chen-yingsong-2022",
+    "publisher": "Guizhou culture and tourism office, on The Paper",
+    "publisherRoleLabel": "Personal essay",
+    "title": "Drinking tea in Meitan",
+    "author": "Chen Yingsong",
+    "publishedDate": "2022-02-28",
+    "url": "https://m.thepaper.cn/newsDetail_forward_16899546"
   },
   {
     "sourceId": "sohu-mi-brick-2021",
@@ -201,6 +426,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2020-03-17",
     "url": "https://www.sohu.com/a/380738460_482413"
+  },
+  {
+    "sourceId": "sohu-songluo-history-2019",
+    "publisher": "Panda Tea Garden, on Sohu",
+    "publisherRoleLabel": "Tea history essay",
+    "title": "A short history of Songluo tea",
+    "author": "",
+    "publishedDate": "2019-04-29",
+    "url": "https://www.sohu.com/a/311090717_696320"
   },
   {
     "sourceId": "sohu-standing-tea-2025",
@@ -356,6 +590,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/199275563_488807"
   },
   {
+    "sourceId": "sohu-yuhua-sixty-2019",
+    "publisher": "Nanjing tea fair report, on Sohu",
+    "publisherRoleLabel": "News feature",
+    "title": "Sixty years of Yuhua tea",
+    "author": "",
+    "publishedDate": "2019-05-03",
+    "url": "https://www.sohu.com/a/311610595_120010786"
+  },
+  {
     "sourceId": "sohu-zhangdun-revival-2023",
     "publisher": "A local report, on Sohu",
     "publisherRoleLabel": "Local report",
@@ -372,6 +615,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Chen Xueli",
     "publishedDate": "2020-07-02",
     "url": "https://www.sohu.com/a/405277700_100071536"
+  },
+  {
+    "sourceId": "sohu-zhu-ye-qing-2018",
+    "publisher": "Shenzhou Chayun, on Sohu",
+    "publisherRoleLabel": "Tea seller’s history",
+    "title": "How Zhu Ye Qing got its name",
+    "author": "",
+    "publishedDate": "2018-04-16",
+    "url": "https://www.sohu.com/a/228380558_99926623"
   },
   {
     "sourceId": "song-zhong-legend",
@@ -651,257 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.teajia.com/shop/product/mahei-gushu-red"
-  },
-  {
-    "sourceId": "teajia-malaysian-returned",
-    "publisher": "Teajia",
-    "publisherRoleLabel": "Shop collection record",
-    "title": "Malaysian Returned Liu Bao",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
-  },
-  {
-    "sourceId": "thepaper-red-eight-zhong-2021",
-    "publisher": "The Paper",
-    "publisherRoleLabel": "Company history",
-    "title": "The story behind the red eight zhong mark",
-    "author": "",
-    "publishedDate": "2021-06-04",
-    "url": "https://m.thepaper.cn/newsDetail_forward_12989307"
-  },
-  {
-    "sourceId": "thepaper-tea-mountains-2022",
-    "publisher": "The Paper",
-    "publisherRoleLabel": "News report",
-    "title": "Looking for roots in the tea mountains",
-    "author": "",
-    "publishedDate": "2022-06-13",
-    "url": "https://m.thepaper.cn/newsDetail_forward_18549566"
-  },
-  {
-    "sourceId": "thepaper-zijuan-ctss-2021",
-    "publisher": "China Tea Science Society, on The Paper",
-    "publisherRoleLabel": "Tea science society",
-    "title": "Zi Juan, a tea plant found only in Yunnan",
-    "author": "",
-    "publishedDate": "2021-07-06",
-    "url": "https://www.thepaper.cn/newsDetail_forward_13473198"
-  },
-  {
-    "sourceId": "three-domestications-plos-2016",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Indications for Three Independent Domestication Events for the Tea Plant and New Insights into the Origin of Tea Germplasm in China and India",
-    "author": "Meegahakumbura et al.",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878758/"
-  },
-  {
-    "sourceId": "tieguanyin-roast-2021",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Sensory and chemical characteristics of Tieguanyin oolong tea after roasting",
-    "author": "Cao QQ and others",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8651997/"
-  },
-  {
-    "sourceId": "trichome-black-2024",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "An insight into trichomes-deficiency and trichomes-rich black teas by comparative metabolomics",
-    "author": "Long P and others",
-    "publishedDate": "2024",
-    "url": "https://europepmc.org/article/MED/38945627"
-  },
-  {
-    "sourceId": "trichome-white-2024",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "LC-MS and GC-MS based metabolomics analysis revealed the impact of tea trichomes on the chemical and flavor characteristics of white tea",
-    "author": "Liu X and others",
-    "publishedDate": "2024",
-    "url": "https://europepmc.org/article/MED/39059930"
-  },
-  {
-    "sourceId": "trichome-white-tea-2025",
-    "publisher": "Food Chemistry: X (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Volatile metabolomics highlights tea trichome's positive contribution to aroma and quality of white tea",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12397868/"
-  },
-  {
-    "sourceId": "triploid-leaf-2023",
-    "publisher": "PLOS ONE (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Study of Camellia sinensis diploid and triploid leaf development mechanism based on transcriptome and leaf characteristics",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937487/"
-  },
-  {
-    "sourceId": "two-ap-foods-review-2017",
-    "publisher": "Food Chemistry",
-    "publisherRoleLabel": "Peer-reviewed review",
-    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
-    "author": "",
-    "publishedDate": "2017",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
-  },
-  {
-    "sourceId": "two-ap-foods-review-2017-2026",
-    "publisher": "Food chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
-    "author": "Wei X, Handoko DD, Pather L, Methven L, Elmore JS",
-    "publishedDate": "2017",
-    "url": "https://europepmc.org/article/MED/28490108"
-  },
-  {
-    "sourceId": "unban-miang-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Valorization and Functional Enhancement of Mature Assam Tea Leaves Through Indigenous Filamentous Fungi-Based Fermentation",
-    "author": "Unban K et al.",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13163280/"
-  },
-  {
-    "sourceId": "unpruned-tea-trees-yunnan-2022",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Unpruning improvement the quality of tea through increasing the levels of amino acids and reducing contents of flavonoids and caffeine",
-    "author": "",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558131/"
-  },
-  {
-    "sourceId": "vietnam-wild-ancient-teas-molecules-2023",
-    "publisher": "Molecules (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Characteristics and Relationships between Total Polyphenol and Flavonoid Contents, Antioxidant Capacities, and the Content of Caffeine, Gallic Acid, and Major Catechins in Wild/Ancient and Cultivated Teas in Vietnam (Nhu-Trang, Nguyen, Cong-Hau, Anh-Dao et al.)",
-    "author": "",
-    "publishedDate": "2023-04-14",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10142074/"
-  },
-  {
-    "sourceId": "wambulwa-africa-2017",
-    "publisher": "Scientific Reports",
-    "publisherRoleLabel": "Original research",
-    "title": "Multiple origins and a narrow genepool characterise the African tea germplasm",
-    "author": "Wambulwa and others",
-    "publishedDate": "2017",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5481375/"
-  },
-  {
-    "sourceId": "wang-2020-longjing43-genome",
-    "publisher": "Nature Communications",
-    "publisherRoleLabel": "Original research",
-    "title": "Population sequencing enhances understanding of tea plant evolution",
-    "author": "Xinchao Wang et al.",
-    "publishedDate": "2020",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477583/"
-  },
-  {
-    "sourceId": "wang-2021-huangdan-genome",
-    "publisher": "Horticulture Research",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic basis of high aroma and stress tolerance in the oolong tea cultivar genome",
-    "author": "Pengjie Wang et al.",
-    "publishedDate": "2021-05",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8087695/"
-  },
-  {
-    "sourceId": "wang-altitude-2024",
-    "publisher": "MDPI Agronomy",
-    "publisherRoleLabel": "Original research",
-    "title": "Widely Targeted Metabolomics Analysis Reveals the Effect of Cultivation Altitude on Tea Metabolites",
-    "author": "",
-    "publishedDate": "2024-04",
-    "url": "https://www.mdpi.com/2073-4395/14/4/812"
-  },
-  {
-    "sourceId": "wang-anxi-six-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Systematic Comparison of Aroma Profiles and Tea Polysaccharide In Vitro Antioxidant Activities Among Six Anxi Oolong Tea Cultivars",
-    "author": "Wang and others",
-    "publishedDate": "2026-09",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13664580/"
-  },
-  {
-    "sourceId": "wang-guangdong-black-2023",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of the Aroma Profiles of Guangdong Black Teas Using Non-Targeted Metabolomics",
-    "author": "Qiushuang Wang, Dandan Qin, Xiaohui Jiang",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10094627/"
-  },
-  {
-    "sourceId": "wang-jingmai-epiphytes-2017",
-    "publisher": "Global Ecology and Conservation",
-    "publisherRoleLabel": "Original research",
-    "title": "Tree size predicts vascular epiphytic richness of traditional cultivated tea plantations in Southwestern China",
-    "author": "Qing Wang and colleagues",
-    "publishedDate": "2017-04",
-    "url": "https://doaj.org/article/569625ebbd574e059c80c3542bd7f145"
-  },
-  {
-    "sourceId": "wang-lingtou-2022",
-    "publisher": "Metabolites",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of Key Odorants in Lingtou Dancong Oolong Tea and Their Differences Induced by Environmental Conditions from Different Altitudes",
-    "author": "Miao Wang et al.",
-    "publishedDate": "2022-11",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9695488/"
-  },
-  {
-    "sourceId": "wang-qianjiazhai-genes-2023",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic diversity of the wild ancient tea tree (Camellia taliensis) populations at different altitudes in Qianjiazhai",
-    "author": "F. Wang, X. Cheng and colleagues",
-    "publishedDate": "2023",
-    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283189"
-  },
-  {
-    "sourceId": "wang-snp-pedigree-2022",
-    "publisher": "Plants",
-    "publisherRoleLabel": "Original research",
-    "title": "Development of SNP Markers for Original Analysis and Germplasm Identification in Camellia sinensis",
-    "author": "Wang and others",
-    "publishedDate": "2022-12",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9824298/"
-  },
-  {
-    "sourceId": "wang-ssr-2016",
-    "publisher": "SpringerPlus",
-    "publisherRoleLabel": "Original research",
-    "title": "An efficient identification strategy of clonal tea cultivars using long-core motif SSR markers",
-    "author": "Wang Rang Jian et al.",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958088/"
-  },
-  {
-    "sourceId": "wang-tree-age-2026",
-    "publisher": "Journal of Food Quality",
-    "publisherRoleLabel": "Original research",
-    "title": "The Fragrance of Time and Terroir: How Tree Age and Cultivar Shape the Aroma Profile of Phoenix Dancong Tea",
-    "author": "Yanjun Wang et al.",
-    "publishedDate": "2026",
-    "url": "https://doaj.org/article/6f48a0be5bcd4afaa35389f10b0ec2cf"
-  },
-  {
-    "sourceId": "wang-xin-panchen-2016",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "From Dali to Lhasa in the name of the Panchen tuo",
-    "author": "Wang Xin",
-    "publishedDate": "2016-07-12",
-    "url": "https://blog.sina.com.cn/s/blog_731019dd0102wfmo.html"
   }
 ];

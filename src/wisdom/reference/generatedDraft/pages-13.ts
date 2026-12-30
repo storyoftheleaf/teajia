@@ -5,6 +5,302 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mogan-huangya",
+    "slug": "mogan-huangya",
+    "kind": "tea_type",
+    "label": "Mogan Huangya",
+    "visibility": "public",
+    "nativeName": "莫干黃芽",
+    "parentId": "yellow",
+    "madeIn": [
+      "zhejiang"
+    ],
+    "leaf": "yellow",
+    "sourceIds": [
+      "huzhou-mogan-shen-2022",
+      "netease-mogan-2024",
+      "tea-museum-mogan-2020",
+      "wikipedia-en-gan-jiang",
+      "wikipedia-zh-gan-jiang"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Two teas with one name",
+        "sourceIds": [
+          "tea-museum-mogan-2020"
+        ]
+      },
+      {
+        "key": "swords-story",
+        "label": "The mountain of two swords",
+        "sourceIds": [
+          "wikipedia-en-gan-jiang",
+          "wikipedia-zh-gan-jiang"
+        ]
+      },
+      {
+        "key": "seller-story",
+        "label": "Who was the seller?",
+        "sourceIds": [
+          "netease-mogan-2024",
+          "tea-museum-mogan-2020"
+        ]
+      },
+      {
+        "key": "cloth-story",
+        "label": "Five hours over the fire",
+        "sourceIds": [
+          "huzhou-mogan-shen-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "moonlight-white",
+    "slug": "moonlight-white",
+    "kind": "tea_type",
+    "label": "Moonlight White",
+    "visibility": "public",
+    "nativeName": "月光白",
+    "parentId": "white",
+    "madeIn": [
+      "jinggu"
+    ],
+    "leaf": "white",
+    "sourceIds": [
+      "global-tea-hut-2016-04-p03",
+      "sina-moonlight-white-2019",
+      "sohu-moonlight-white-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Black on one side, white on the other",
+        "sourceIds": [
+          "sina-moonlight-white-2019",
+          "sohu-moonlight-white-2016"
+        ]
+      },
+      {
+        "key": "name-story",
+        "label": "The basket somebody forgot",
+        "sourceIds": [
+          "sohu-moonlight-white-2016"
+        ]
+      },
+      {
+        "key": "pu-er-years",
+        "label": "The years it was sold as pu’er",
+        "sourceIds": [
+          "sina-moonlight-white-2019"
+        ]
+      },
+      {
+        "key": "darker-cup",
+        "label": "Why some of it pours almost red",
+        "sourceIds": [
+          "global-tea-hut-2016-04-p03"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "mother-tree",
+    "slug": "mother-tree",
+    "kind": "leaf_grade",
+    "label": "Mother tree",
+    "visibility": "public",
+    "nativeName": "母树",
+    "classOf": "any",
+    "leaf": "oolong-dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What mother tree means",
+        "sourceIds": []
+      },
+      {
+        "key": "where",
+        "label": "Where the word is used",
+        "sourceIds": []
+      },
+      {
+        "key": "why-valued",
+        "label": "Why it is prized",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "mushroom-tuo",
+    "slug": "mushroom-tuo",
+    "kind": "leaf_grade",
+    "label": "Mushroom tuo (jincha)",
+    "visibility": "public",
+    "nativeName": "紧茶",
+    "classOf": "puer",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2020-05-p5",
+      "wang-xin-panchen-2016",
+      "wikipedia-puer",
+      "wikipedia-zh-puer"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A tuo with a stem",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "wikipedia-puer",
+          "wikipedia-zh-puer"
+        ]
+      },
+      {
+        "key": "panchen-story",
+        "label": "The Panchen Lama's tea",
+        "sourceIds": [
+          "wang-xin-panchen-2016"
+        ]
+      },
+      {
+        "key": "tibet",
+        "label": "Made for Tibet",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "global-tea-hut-2020-05-p5"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "muzha",
+    "slug": "muzha",
+    "kind": "tea_area",
+    "label": "Muzha",
+    "visibility": "public",
+    "nativeName": "木柵",
+    "parentId": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Muzha is",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Tieguanyin came to Muzha",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "The tea Muzha is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "visiting",
+        "label": "Visiting the tea hills",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Muzha on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "muzha-tie-guan-yin",
+    "slug": "muzha-tie-guan-yin",
+    "kind": "tea_type",
+    "label": "Muzha Tie Guan Yin",
+    "visibility": "public",
+    "nativeName": "木柵鐵觀音",
+    "parentId": "oolong",
+    "madeIn": [
+      "muzha"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "ncmb-muzha-1997",
+      "ncmb-muzha-zhengcong",
+      "taiwan-tea-news-tieguanyin-2025",
+      "wikipedia-zh-taiwan-tieguanyin"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The dark one",
+        "sourceIds": [
+          "ncmb-muzha-1997",
+          "ncmb-muzha-zhengcong"
+        ]
+      },
+      {
+        "key": "twelve-bushes-story",
+        "label": "Twelve bushes in the rock",
+        "sourceIds": [
+          "ncmb-muzha-1997",
+          "taiwan-tea-news-tieguanyin-2025",
+          "wikipedia-zh-taiwan-tieguanyin"
+        ]
+      },
+      {
+        "key": "mayor-story",
+        "label": "The mayor opens the hills",
+        "sourceIds": [
+          "taiwan-tea-news-tieguanyin-2025"
+        ]
+      },
+      {
+        "key": "what-is-left",
+        "label": "What is in the packet",
+        "sourceIds": [
+          "ncmb-muzha-1997",
+          "wikipedia-zh-taiwan-tieguanyin"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "myanmar",
+    "slug": "myanmar",
+    "kind": "major_region",
+    "label": "Myanmar",
+    "visibility": "public",
+    "nativeName": "မြန်မာ",
+    "leaf": "green",
+    "sourceIds": [
+      "myanmar-tea-shops-2024",
+      "wikipedia-lahpet-2026"
+    ],
+    "sections": [
+      {
+        "key": "lahpet-story",
+        "label": "The country that eats its tea",
+        "sourceIds": [
+          "myanmar-tea-shops-2024",
+          "wikipedia-lahpet-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "naka",
     "slug": "naka",
     "kind": "tea_area",
@@ -671,266 +967,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "huang-stems-2024",
           "zhang-stems-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "oolong",
-    "slug": "oolong",
-    "kind": "tea_family",
-    "label": "Oolong (wulong)",
-    "visibility": "public",
-    "nativeName": "乌龙茶",
-    "sourceIds": [
-      "oolong-shaking-2016",
-      "oolong-yunnan-fujian-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How oolong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "making-why",
-        "label": "What shaking does",
-        "sourceIds": [
-          "oolong-shaking-2016"
-        ]
-      },
-      {
-        "key": "oxidation-and-roast",
-        "label": "Oxidation and roast",
-        "sourceIds": []
-      },
-      {
-        "key": "families",
-        "label": "The four families",
-        "sourceIds": []
-      },
-      {
-        "key": "families-why",
-        "label": "Same making, different leaf",
-        "sourceIds": [
-          "oolong-yunnan-fujian-2016"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How oolong began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged oolong",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "organic",
-    "slug": "organic",
-    "kind": "leaf_grade",
-    "label": "Organic",
-    "visibility": "public",
-    "nativeName": "有机",
-    "classOf": "any",
-    "leaf": "green",
-    "sourceIds": [
-      "dajianshan-organic-2025",
-      "global-tea-hut-2018-09-p17",
-      "global-tea-hut-2018-09-p61",
-      "li-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the word promises",
-        "sourceIds": [
-          "dajianshan-organic-2025"
-        ]
-      },
-      {
-        "key": "conversion",
-        "label": "The waiting years",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p17",
-          "global-tea-hut-2018-09-p61"
-        ]
-      },
-      {
-        "key": "testing-why",
-        "label": "What a test can and cannot show",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p17",
-          "li-2026"
-        ]
-      },
-      {
-        "key": "neighbour-words",
-        "label": "Ecological and old tree are other words",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p61"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "oriental-beauty",
-    "slug": "oriental-beauty",
-    "kind": "tea_type",
-    "label": "Oriental Beauty",
-    "visibility": "public",
-    "nativeName": "东方美人",
-    "parentId": "oolong",
-    "madeIn": [
-      "hsinchu"
-    ],
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "cho-2007",
-      "global-tea-hut-2012-06-p1",
-      "mei-2017",
-      "qin-2015",
-      "scott-2020",
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Oriental Beauty is",
-        "sourceIds": [
-          "cho-2007",
-          "wikipedia-dongfang-meiren-2026",
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How it is made",
-        "sourceIds": [
-          "global-tea-hut-2012-06-p1",
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      },
-      {
-        "key": "leafhopper-why",
-        "label": "Why a bite makes it smell of honey",
-        "sourceIds": [
-          "cho-2007",
-          "mei-2017",
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "leafhopper-name",
-        "label": "One insect under three names",
-        "sourceIds": [
-          "cho-2007",
-          "qin-2015"
-        ]
-      },
-      {
-        "key": "beauty-history",
-        "label": "The queen in the name",
-        "sourceIds": [
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wikipedia-dongfang-meiren-2026",
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "osmanthus-scented",
-    "slug": "osmanthus-scented",
-    "kind": "leaf_grade",
-    "label": "Osmanthus scented tea",
-    "visibility": "public",
-    "nativeName": "桂花茶",
-    "classOf": "any",
-    "leaf": "oolong",
-    "sourceIds": [
-      "beta-ionone-2021",
-      "global-tea-hut-2017-04-p21",
-      "osmanthus-black-2026",
-      "osmanthus-longjing-2024",
-      "osmanthus-moisture-2026",
-      "wikipedia-zh-huacha"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Flowers lending their scent",
-        "sourceIds": [
-          "osmanthus-longjing-2024",
-          "wikipedia-zh-huacha"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Scenting, yin zhi",
-        "sourceIds": [
-          "osmanthus-black-2026",
-          "wikipedia-zh-huacha"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A Ming recipe",
-        "sourceIds": [
-          "global-tea-hut-2017-04-p21",
-          "wikipedia-zh-huacha"
-        ]
-      },
-      {
-        "key": "living-flower-why",
-        "label": "The flower is still working",
-        "sourceIds": [
-          "osmanthus-moisture-2026"
-        ]
-      },
-      {
-        "key": "natural-why",
-        "label": "Osmanthus smell without osmanthus",
-        "sourceIds": [
-          "beta-ionone-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "osmanthus-black-2026",
-          "osmanthus-longjing-2024"
         ]
       }
     ]

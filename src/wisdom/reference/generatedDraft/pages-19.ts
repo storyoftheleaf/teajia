@@ -5,6 +5,363 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "wenshan-baozhong",
+    "slug": "wenshan-baozhong",
+    "kind": "tea_type",
+    "label": "Wenshan Baozhong",
+    "visibility": "public",
+    "nativeName": "文山包种",
+    "parentId": "oolong",
+    "madeIn": [
+      "pinglin-district-new-taipei"
+    ],
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "hung-taiwan-native-teas-2026",
+      "jasmine-lactone-2018",
+      "oolong-wounding-2021",
+      "wikipedia-zh-baozhong",
+      "wikipedia-zh-wenshan"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The twisted oolong of the north",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-wenshan"
+        ]
+      },
+      {
+        "key": "name",
+        "label": "A tea named for its parcel",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-baozhong"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From flower scent to leaf scent",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-baozhong"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Less sun, gentler hands",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-wenshan"
+        ]
+      },
+      {
+        "key": "floral-why",
+        "label": "Where the flowers come from",
+        "sourceIds": [
+          "hung-taiwan-native-teas-2026",
+          "jasmine-lactone-2018",
+          "oolong-wounding-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What to notice",
+        "sourceIds": [
+          "wikipedia-zh-wenshan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "west-lake-hangzhou",
+    "slug": "west-lake-hangzhou",
+    "kind": "tea_area",
+    "label": "West Lake",
+    "visibility": "public",
+    "nativeName": "西湖",
+    "parentId": "zhejiang",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2015-04-p9",
+      "longjing-isotopes-2026",
+      "wiki-xihu-longjing-zh",
+      "wikipedia-longjing-en",
+      "xihu-longjing-origin-metabolites-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Hills beside a city lake",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh"
+        ]
+      },
+      {
+        "key": "the-villages",
+        "label": "Lion, Dragon, Cloud, Tiger",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh",
+          "wikipedia-longjing-en",
+          "xihu-longjing-origin-metabolites-2026"
+        ]
+      },
+      {
+        "key": "the-name-rule",
+        "label": "Who may use the name",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh",
+          "wikipedia-longjing-en"
+        ]
+      },
+      {
+        "key": "bushes",
+        "label": "Old mixed bushes and Number 43",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh"
+        ]
+      },
+      {
+        "key": "emperor-and-spring-history",
+        "label": "An emperor, eighteen bushes and a spring",
+        "sourceIds": [
+          "global-tea-hut-2015-04-p9",
+          "wiki-xihu-longjing-zh",
+          "wikipedia-longjing-en"
+        ]
+      },
+      {
+        "key": "origin-why",
+        "label": "Can the leaf prove where it grew?",
+        "sourceIds": [
+          "longjing-isotopes-2026",
+          "xihu-longjing-origin-metabolites-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wet-stored",
+    "slug": "wet-stored",
+    "kind": "leaf_grade",
+    "label": "Wet storage",
+    "visibility": "public",
+    "nativeName": "湿仓",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "aw-puerh-storage-2026",
+      "global-tea-hut-2014-09-p49",
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49",
+      "wikipedia-puer",
+      "zhang-storage-environments-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Damp on purpose",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p49",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "In, turned, and out again",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p31",
+          "global-tea-hut-2017-11-p49"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The Hong Kong stores",
+        "sourceIds": [
+          "global-tea-hut-2016-12-p45",
+          "global-tea-hut-2017-05-p31",
+          "global-tea-hut-2017-11-p49",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "year-unknown-story",
+        "label": "A tea called Year Unknown",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p49"
+        ]
+      },
+      {
+        "key": "water-why",
+        "label": "What the water switches on",
+        "sourceIds": [
+          "aw-puerh-storage-2026",
+          "zhang-storage-environments-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "white",
+    "slug": "white",
+    "kind": "tea_family",
+    "label": "White tea (bai cha)",
+    "visibility": "public",
+    "nativeName": "白茶",
+    "sourceIds": [
+      "wikipedia-fuding-dabai-2026",
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What white tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How white tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "grades",
+        "label": "The kinds of white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "fuding-and-zhenghe",
+        "label": "Fuding and Zhenghe",
+        "sourceIds": [
+          "wikipedia-fuding-dabai-2026",
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "pressing",
+        "label": "Pressed white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How white tea began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing white tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged white tea",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "white-needle-golden-lotus",
+    "slug": "white-needle-golden-lotus",
+    "kind": "leaf_grade",
+    "label": "White Needle Golden Lotus",
+    "visibility": "public",
+    "nativeName": "白针金莲",
+    "classOf": "shou",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2018-12-p19",
+      "li-pile-aroma-2024",
+      "sina-golden-needle-2013",
+      "sohu-human-puer-2019"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the name means",
+        "sourceIds": []
+      },
+      {
+        "key": "two-names",
+        "label": "Two orders of the same words",
+        "sourceIds": []
+      },
+      {
+        "key": "swapped-name-story",
+        "label": "The name that was the wrong way round",
+        "sourceIds": [
+          "sina-golden-needle-2013",
+          "sohu-human-puer-2019"
+        ]
+      },
+      {
+        "key": "lotus",
+        "label": "An older lotus",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "What a wet pile does to scent",
+        "sourceIds": [
+          "li-pile-aroma-2024"
+        ]
+      },
+      {
+        "key": "raw-question",
+        "label": "Why some old ripe tea is called raw",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "wild",
+    "slug": "wild",
+    "kind": "leaf_grade",
+    "label": "Wild",
+    "visibility": "public",
+    "nativeName": "野生",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What wild means on a tea",
+        "sourceIds": []
+      },
+      {
+        "key": "ye-fang",
+        "label": "Ye fang on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "wu-yi",
     "slug": "wu-yi",
     "kind": "cultivar",
@@ -624,344 +981,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "lincang-genomes-2022"
         ]
-      }
-    ]
-  },
-  {
-    "id": "xing-ren-xiang",
-    "slug": "xing-ren-xiang",
-    "kind": "cultivar",
-    "label": "Xing Ren Xiang (almond aroma Dancong)",
-    "visibility": "public",
-    "nativeName": "杏仁香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "dancong-aroma-2020",
-      "global-tea-hut-2018-07-p4",
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The almond scent",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The saw toothed bush",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage-why",
-        "label": "Its place among the Dancong",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "Looking for the almond molecule",
-        "sourceIds": [
-          "dancong-aroma-2020"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Names that sit close",
-        "sourceIds": [
-          "global-tea-hut-2018-07-p4",
-          "global-tea-hut-2018-08-p23"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "xinghai-tea-factory",
-    "slug": "xinghai-tea-factory",
-    "kind": "reference_topic",
-    "label": "Xinghai Tea Factory",
-    "visibility": "draft",
-    "nativeName": "兴海茶厂",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "maker-history",
-        "label": "A Menghai maker with a thin record",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "xinyang-maojian",
-    "slug": "xinyang-maojian",
-    "kind": "tea_type",
-    "label": "Xinyang Maojian",
-    "visibility": "public",
-    "nativeName": "信阳毛尖",
-    "parentId": "green",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "wikipedia-zh-xinyang",
-      "xinyang-compare-2026",
-      "xinyang-population-2023",
-      "xinyang-shaping-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Xinyang Maojian is",
-        "sourceIds": [
-          "wikipedia-zh-xinyang"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Tea north of the Yangtze",
-        "sourceIds": [
-          "xinyang-population-2023"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Two pans and two bakes",
-        "sourceIds": [
-          "wikipedia-zh-xinyang"
-        ]
-      },
-      {
-        "key": "shaping-why",
-        "label": "Why the shaping pan matters",
-        "sourceIds": [
-          "xinyang-shaping-2026"
-        ]
-      },
-      {
-        "key": "bushes",
-        "label": "A mixed family of bushes",
-        "sourceIds": [
-          "xinyang-population-2023"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wikipedia-zh-xinyang",
-          "xinyang-compare-2026",
-          "xinyang-shaping-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "xiong-di-zai",
-    "slug": "xiong-di-zai",
-    "kind": "cultivar",
-    "label": "Xiong Di Zai",
-    "visibility": "public",
-    "nativeName": "兄弟仔",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Two trees picked as one",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "xishuangbanna-prefecture",
-    "slug": "xishuangbanna-prefecture",
-    "kind": "tea_area",
-    "label": "Xishuangbanna",
-    "visibility": "public",
-    "nativeName": "西双版纳",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p11",
-      "li-ancient-tea-trees-2024",
-      "zhwiki-xishuangbanna-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Xishuangbanna is",
-        "sourceIds": [
-          "zhwiki-xishuangbanna-2026"
-        ]
-      },
-      {
-        "key": "climate",
-        "label": "Warm, wet and sheltered",
-        "sourceIds": [
-          "zhwiki-xishuangbanna-2026"
-        ]
-      },
-      {
-        "key": "river-sides",
-        "label": "Two sides of the river",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p11"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From twelve panna to a prefecture",
-        "sourceIds": [
-          "zhwiki-xishuangbanna-2026"
-        ]
-      },
-      {
-        "key": "old-trees-why",
-        "label": "Why its old trees sit between two bloodlines",
-        "sourceIds": [
-          "li-ancient-tea-trees-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "xishuangbanna-tea-mountains",
-    "slug": "xishuangbanna-tea-mountains",
-    "kind": "reference_topic",
-    "label": "Xishuangbanna Tea Mountains",
-    "visibility": "draft",
-    "parentId": "yunnan",
-    "sourceIds": [
-      "ctma-xishuangbanna-twelve-mountains-2025",
-      "jingmai-ancient-teagardens-jee-2023",
-      "jingmai-bulang-dai-jee-2023"
-    ],
-    "sections": [
-      {
-        "key": "regional-grouping",
-        "label": "A regional grouping",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "mountain-names",
-        "label": "Mountain names",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "living-culture",
-        "label": "Living tea culture",
-        "sourceIds": [
-          "ctma-xishuangbanna-twelve-mountains-2025"
-        ]
-      },
-      {
-        "key": "living-culture-why",
-        "label": "What old tea gardens shelter",
-        "sourceIds": [
-          "jingmai-ancient-teagardens-jee-2023",
-          "jingmai-bulang-dai-jee-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "y562",
-    "slug": "y562",
-    "kind": "named_tea",
-    "label": "Y562",
-    "visibility": "public",
-    "nativeName": "中茶吉幸Y562",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [
-      "china-tea-catalogue-y562",
-      "puer-magazine-export-cartons",
-      "puer-magazine-jixing-design"
-    ],
-    "sections": [
-      {
-        "key": "little-black-box",
-        "label": "Yunnan’s little black box",
-        "sourceIds": [
-          "china-tea-catalogue-y562",
-          "puer-magazine-jixing-design"
-        ]
-      },
-      {
-        "key": "export-trade",
-        "label": "The box was part of the tea’s story",
-        "sourceIds": [
-          "puer-magazine-export-cartons"
-        ]
-      },
-      {
-        "key": "designers",
-        "label": "A tiger and a hand-painted carton",
-        "sourceIds": [
-          "puer-magazine-export-cartons",
-          "puer-magazine-jixing-design"
-        ]
-      },
-      {
-        "key": "original-blend",
-        "label": "The tea behind the code",
-        "sourceIds": [
-          "puer-magazine-jixing-design"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ya-an",
-    "slug": "ya-an",
-    "kind": "major_region",
-    "label": "Ya'an",
-    "visibility": "public",
-    "nativeName": "雅安",
-    "leaf": "dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Ya'an is",
-        "sourceIds": []
-      },
-      {
-        "key": "climate",
-        "label": "Why tea grows well in Ya'an",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "The two teas Ya'an is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "mengding-shan",
-        "label": "Mengding Shan",
-        "sourceIds": []
-      },
-      {
-        "key": "tibet-trade",
-        "label": "Ya'an and the road to Tibet",
-        "sourceIds": []
       }
     ]
   }

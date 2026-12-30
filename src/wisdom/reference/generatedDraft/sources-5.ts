@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "osmanthus-black-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Optimization of processing technology and analysis of aroma components of osmanthus black tea using summer and autumn tea leaves",
+    "author": "Liao H and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12853048/"
+  },
+  {
+    "sourceId": "osmanthus-longjing-2024",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Effect of Isolated Scenting Process on the Aroma Quality of Osmanthus Longjing Tea",
+    "author": "Zhang J and others",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11431753/"
+  },
+  {
     "sourceId": "osmanthus-moisture-2026",
     "publisher": "npj Science of Food",
     "publisherRoleLabel": "Original research",
@@ -39,6 +57,51 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2020-12-22",
     "url": "https://www.thepaper.cn/newsDetail_forward_10500451"
+  },
+  {
+    "sourceId": "paper-duyun-hetou-2020",
+    "publisher": "Chen Jian, on The Paper",
+    "publisherRoleLabel": "Photo essay",
+    "title": "The first spring picking at Hetou in Duyun",
+    "author": "Chen Jian",
+    "publishedDate": "2020-04-12",
+    "url": "https://www.thepaper.cn/newsDetail_forward_6911345"
+  },
+  {
+    "sourceId": "paper-guizhou-teas-2019",
+    "publisher": "Guizhou government news, on The Paper",
+    "publisherRoleLabel": "Tea guide",
+    "title": "The teas of Guizhou",
+    "author": "",
+    "publishedDate": "2019-04-08",
+    "url": "https://m.thepaper.cn/newsDetail_forward_3273848"
+  },
+  {
+    "sourceId": "paper-laoshan-spring-2020",
+    "publisher": "Laoshan district news, on The Paper",
+    "publisherRoleLabel": "News feature",
+    "title": "The first field tea of the year in Laoshan",
+    "author": "",
+    "publishedDate": "2020-05-18",
+    "url": "https://m.thepaper.cn/newsDetail_forward_7445314"
+  },
+  {
+    "sourceId": "paper-longding-2024",
+    "publisher": "Zhejiang Xuanchuan, on The Paper",
+    "publisherRoleLabel": "News comment",
+    "title": "Longding among the teas",
+    "author": "",
+    "publishedDate": "2024-04-07",
+    "url": "https://www.thepaper.cn/newsDetail_forward_26941641"
+  },
+  {
+    "sourceId": "paper-lu-qi-2024",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "Profile",
+    "title": "Lu Qi, who grows tea in Laoshan",
+    "author": "",
+    "publishedDate": "2024-05-09",
+    "url": "https://www.thepaper.cn/newsDetail_forward_27297697"
   },
   {
     "sourceId": "paper-lushan-clouds-2024",
@@ -77,6 +140,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm"
   },
   {
+    "sourceId": "peoples-daily-anji-2013",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "News feature",
+    "title": "Anji white tea, then and now",
+    "author": "Chen Maoying",
+    "publishedDate": "2013-05-21",
+    "url": "https://paper.people.com.cn/rmrbhwb/html/2013-05/21/content_1242657.htm"
+  },
+  {
     "sourceId": "peoples-daily-buyang-2019",
     "publisher": "People’s Daily Overseas Edition",
     "publisherRoleLabel": "Travel feature",
@@ -95,6 +167,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://paper.people.com.cn/rmrb/html/2023-07/07/nw.D110000renmrb_20230707_1-13.htm"
   },
   {
+    "sourceId": "peoples-daily-jingshan-2024",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "Personal essay",
+    "title": "Looking for tea on Jingshan",
+    "author": "Zhou Huacheng",
+    "publishedDate": "2024-11-21",
+    "url": "https://paper.people.com.cn/hwbwap/html/2024-11/21/content_26091886.htm"
+  },
+  {
+    "sourceId": "peoples-daily-laoshan-2023",
+    "publisher": "Minsheng Weekly",
+    "publisherRoleLabel": "News feature",
+    "title": "One leaf between the mountain and the sea",
+    "author": "",
+    "publishedDate": "2023-03-06",
+    "url": "https://paper.people.com.cn/mszk/html/2023-03/06/content_25969974.htm"
+  },
+  {
     "sourceId": "peoples-daily-lushan-2023",
     "publisher": "People’s Daily Overseas Edition",
     "publisherRoleLabel": "Travel feature",
@@ -111,6 +201,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-02-24",
     "url": "https://paper.people.com.cn/hwbwap/html/2022-02/24/content_25904791.htm"
+  },
+  {
+    "sourceId": "peoples-daily-yuhua-2025",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "News feature",
+    "title": "Pine needles: Yuhua and I",
+    "author": "Yang Junfeng, Yin Xiaoyu",
+    "publishedDate": "2025-06-17",
+    "url": "https://paper.people.com.cn/rmrbhwb/pc/content/202506/17/content_30079766.html"
+  },
+  {
+    "sourceId": "peoples-daily-zhu-ye-qing-2013",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "News feature",
+    "title": "Zhu Ye Qing, the best of Emei",
+    "author": "Zhao Shan",
+    "publishedDate": "2013-05-28",
+    "url": "https://paper.people.com.cn/rmrbhwb/html/2013-05/28/content_1246267.htm"
   },
   {
     "sourceId": "peoples-digest-fei-xiaotong-2012",
@@ -491,6 +599,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://europepmc.org/article/MED/42561853"
   },
   {
+    "sourceId": "sina-anji-bao-yang-2019",
+    "publisher": "A tea reader’s blog, on Sina",
+    "publisherRoleLabel": "Personal essay",
+    "title": "The past and present of Anji white tea",
+    "author": "Bao Yang",
+    "publishedDate": "2019-10-30",
+    "url": "https://blog.sina.com.cn/s/blog_1730c0e8c0102zgnv.html"
+  },
+  {
     "sourceId": "sina-bingdao-origins",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -516,6 +633,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2015-07-06",
     "url": "https://blog.sina.com.cn/s/blog_98d238a90102vr0o.html"
+  },
+  {
+    "sourceId": "sina-duyun-tan-xiukai-2017",
+    "publisher": "A photographer’s blog, on Sina",
+    "publisherRoleLabel": "Photo essay",
+    "title": "Duyun Maojian, from one generation to the next",
+    "author": "",
+    "publishedDate": "2017-05-07",
+    "url": "https://blog.sina.com.cn/s/blog_81c892910102wqtr.html"
   },
   {
     "sourceId": "sina-flea-market-brick",
@@ -752,6 +878,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/123407756_559413"
   },
   {
+    "sourceId": "sohu-anji-white-story-2018",
+    "publisher": "Aijuyou, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "The long story of Anji white tea",
+    "author": "",
+    "publishedDate": "2018-08-16",
+    "url": "https://www.sohu.com/a/247560012_100058763"
+  },
+  {
     "sourceId": "sohu-bailin-2018",
     "publisher": "Cross-Strait Tea Exchange Association, on Sohu",
     "publisherRoleLabel": "Specialist editorial",
@@ -768,140 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2021-08-31",
     "url": "https://www.sohu.com/a/486753228_99926623"
-  },
-  {
-    "sourceId": "sohu-bamboo-tea-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "What real bamboo tube tea is",
-    "author": "",
-    "publishedDate": "2016-10-21",
-    "url": "https://www.sohu.com/a/116795142_388929"
-  },
-  {
-    "sourceId": "sohu-butter-tea-legend-2022",
-    "publisher": "Qizheng Zangyu, on Sohu",
-    "publisherRoleLabel": "Food guide",
-    "title": "What Tibetans eat and drink",
-    "author": "",
-    "publishedDate": "2022-01-03",
-    "url": "https://www.sohu.com/a/514103926_120608505"
-  },
-  {
-    "sourceId": "sohu-chuanhong-2023",
-    "publisher": "Sichuan and Chongqing local news, on Sohu",
-    "publisherRoleLabel": "News feature",
-    "title": "The past and present of Sichuan red tea",
-    "author": "",
-    "publishedDate": "2023-12-09",
-    "url": "https://www.sohu.com/a/742704376_121106884"
-  },
-  {
-    "sourceId": "sohu-chuanhong-2025",
-    "publisher": "A writer’s column, on Sohu",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Sichuan red tea, the latecomer from Yibin",
-    "author": "",
-    "publishedDate": "2025-10-07",
-    "url": "https://m.sohu.com/a/941655069_121124707/"
-  },
-  {
-    "sourceId": "sohu-chuncheng-factory-2024",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea producer",
-    "title": "Kunming’s Chuncheng Tea Factory, founded in 1988",
-    "author": "",
-    "publishedDate": "2024-10-23",
-    "url": "https://m.sohu.com/a/819359003_120516263"
-  },
-  {
-    "sourceId": "sohu-farmhouse-liubao-2017",
-    "publisher": "Home of Liu Bao Tea, on Sohu",
-    "publisherRoleLabel": "Interview",
-    "title": "Li Jianbin on farmhouse Liu Bao",
-    "author": "",
-    "publishedDate": "2017-05-20",
-    "url": "https://m.sohu.com/n/493812369/"
-  },
-  {
-    "sourceId": "sohu-farmhouse-market-2017",
-    "publisher": "Home of Liu Bao Tea, on Sohu",
-    "publisherRoleLabel": "Market report",
-    "title": "Half a year among the makers of farmhouse Liu Bao",
-    "author": "",
-    "publishedDate": "2017-11-20",
-    "url": "https://www.sohu.com/a/205482530_627293"
-  },
-  {
-    "sourceId": "sohu-fengqing-tree-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "News report",
-    "title": "The 3,200 year old tea king",
-    "author": "",
-    "publishedDate": "2016-09-29",
-    "url": "https://m.sohu.com/n/469374250/"
-  },
-  {
-    "sourceId": "sohu-four-factories-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Yunnan’s four state tea factories",
-    "author": "",
-    "publishedDate": "2016-11-08",
-    "url": "https://m.sohu.com/n/472610334/"
-  },
-  {
-    "sourceId": "sohu-fu-brick-2017",
-    "publisher": "Xiangmuhai, on Sohu",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Fu brick, the whole story",
-    "author": "",
-    "publishedDate": "2017-08-25",
-    "url": "https://www.sohu.com/a/167424010_768508"
-  },
-  {
-    "sourceId": "sohu-fuyuanchang-auction-2",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Auction report",
-    "title": "A century-old pu’er at 26.32 million Hong Kong dollars",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.sohu.com/a/1091661665_122520816"
-  },
-  {
-    "sourceId": "sohu-fuyuanchang-auction-2019",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Auction report",
-    "title": "The dearest king of pu’er",
-    "author": "",
-    "publishedDate": "2019",
-    "url": "https://www.sohu.com/a/317354412_816901"
-  },
-  {
-    "sourceId": "sohu-ganpu-luo-tianchi-2018",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Ganpu tea and Luo Tianchi",
-    "author": "",
-    "publishedDate": "2018-06-02",
-    "url": "https://m.sohu.com/a/233842569_223686/"
-  },
-  {
-    "sourceId": "sohu-gedeng-2018",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Gedeng tea mountain in three minutes",
-    "author": "",
-    "publishedDate": "2018-06-27",
-    "url": "https://www.sohu.com/a/238057485_250209"
-  },
-  {
-    "sourceId": "sohu-gedeng-kongming-2026",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Travel writer",
-    "title": "Gedeng, the Kongming legend and its tea",
-    "author": "",
-    "publishedDate": "2026-10-21",
-    "url": "https://www.sohu.com/a/1090789547_121123844"
   }
 ];
