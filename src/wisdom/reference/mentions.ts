@@ -66,11 +66,14 @@ const NOT_HERE: Record<string, string[]> = {
 
 const same = (name: string) => name.replace(/’/g, "'");
 
+/** A label's own names, without its quotes and brackets: its first name, then any after a comma. */
+export const labelNames = (label: string) => label.replace(/^"|"$/g, '').replace(/\s*\([^)]*\)/g, '').split(', ');
+
 /** Every way a page's label is said: its first name, the one in brackets, a second name after a comma. */
 export function namesOf(page: Page): string[] {
   const label = page.label.replace(/^"|"$/g, '');
   const inside = /\(([^)]*)\)/.exec(label)?.[1];
-  const [first, ...rest] = label.replace(/\s*\([^)]*\)/g, '').split(', ');
+  const [first, ...rest] = labelNames(page.label);
   const names = [first, ...rest.filter(name => /^\p{Lu}/u.test(name)), ...(inside && inside !== 'seed grown population' ? inside.split(', ') : [])];
   // "White tea", "Mother tree": a kind of thing, said in small letters inside a sentence.
   if (!PLAIN.has(first) && /^\p{Lu}[\p{Ll}\p{M}]+ \p{Ll}/u.test(first) && /^(leaf_grade|tea_family|tea_type)$/.test(page.kind)) names.push(first.charAt(0).toLowerCase() + first.slice(1));

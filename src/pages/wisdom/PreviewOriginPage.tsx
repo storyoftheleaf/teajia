@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import {
   AXIS_INDENT,
@@ -73,6 +74,7 @@ const PreviewOriginPage: React.FC<{ id: string; fallback?: React.ReactNode }> = 
   }
 
   return (
+    <>
     <article className={PREVIEW_PAGE}>
       <Helmet><title>{origin ? `${origin.name} · Origins · Teajia` : 'Growing place · Teajia'}</title></Helmet>
       <WisdomSubNav active="regions" />
@@ -159,6 +161,8 @@ const PreviewOriginPage: React.FC<{ id: string; fallback?: React.ReactNode }> = 
         </>
       )}
     </article>
+    {origin && <WisdomNext id={origin.id} />}
+    </>
   );
 };
 

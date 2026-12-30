@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import {
   AXIS_INDENT,
@@ -41,6 +42,7 @@ const TeaFamilyPage: React.FC = () => {
   }
 
   return (
+    <>
     <article className={PREVIEW_PAGE}>
       <Helmet><title>{family ? `${family.name} · Tea Types · Teajia` : 'Tea family · Teajia'}</title></Helmet>
       <WisdomSubNav active="types" />
@@ -80,6 +82,8 @@ const TeaFamilyPage: React.FC = () => {
         </>
       )}
     </article>
+    {family && <WisdomNext id={family.id} />}
+    </>
   );
 };
 
