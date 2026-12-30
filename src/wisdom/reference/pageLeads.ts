@@ -131,7 +131,7 @@ export const PAGE_LEADS: Record<string, PageLead> = {
   puer: { lead: 'identity' },
   'qi-dan': { line: 'The bush the monks are said to have shown visitors, to keep the real Da Hong Pao safe.' },
   'qi-lan': { line: 'A bush beside a village well, with pale shoots and a smell of orchids.' },
-  'qi-zi-bing': { line: 'If you brewed it with 7.5 grams to the pot, each pot would cost about 88,000.' },
+  'qi-zi-bing': { line: "Pu'er is easy to fake because so much of it is a name on paper." },
   'qing-xin': { line: 'A village paid for its schoolteacher to cross the sea, and they say he came home with 36 plants.' },
   'qing-xin-da-mao': { line: 'They say a farmer sold his insect-bitten tea at a good price, and the neighbours said he was bragging.' },
   'qing-zhuan': { facts: [['Home', 'Chibi, in the south of the province'], ['Leaf', 'Pile fermented before it is pressed']] },
