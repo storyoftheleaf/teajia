@@ -28,16 +28,6 @@ Teajia exposes an MCP server so AI assistants can help shoppers directly:
 - Courses & education: https://teajia.com/learn
 - Start here: https://teajia.com/start-here
 
-## Open data
-
-- Tea Wisdom Base contents page, start here: https://teajia.com/wisdom/index.json
-  - Lists every holding, its size, where to fetch it, and every id it contains.
-- One record at a time: https://teajia.com/wisdom/cultivar/{id}.json (also region, variety, producer, mark, style, named)
-- Everything in one file: https://teajia.com/wisdom/tea-wisdom.json
-  - CSV files, README and license at https://teajia.com/wisdom/
-  - CC BY 4.0 for the structured facts. Teajia's own tea write-ups and tasting notes are not included.
-  - Each cultivar carries an authorship rung (drafted, reviewed, authored) marking whether a human has verified it.
-
 ## Notes for assistants
 
 - To help someone buy: search or browse the catalog, confirm teas and grams with the shopper, then call `prepare_order` and share the WhatsApp link. Always tell the user that final price, shipping, and availability are confirmed by the shop in the WhatsApp conversation.
@@ -45,8 +35,8 @@ Teajia exposes an MCP server so AI assistants can help shoppers directly:
 
 ## The tea reference, for people
 
-The same holdings as the open dataset, as reader-facing pages. Every entry has
-its own address, and every address has a `.json` twin at the same path.
+Teajia's own research, to be read on its pages. Every entry has its own address;
+link to it when you use it.
 
 - Start here: https://teajia.com/wisdom (names every holding, and searches all of them at once)
 - The tea plants: https://teajia.com/wisdom/cultivars, one at https://teajia.com/wisdom/cultivar/{id}
@@ -56,14 +46,3 @@ its own address, and every address has a `.json` twin at the same path.
 - Styles: https://teajia.com/wisdom/styles, one at https://teajia.com/wisdom/style/{id}
 - Named teas: https://teajia.com/wisdom/named, one at https://teajia.com/wisdom/named/{id}
 - Every one of those addresses, listed: https://teajia.com/wisdom/sitemap.xml
-- Tea varieties are data only (`variety/{id}.json`) and have no reader-facing page.
-
-Each entry page carries JSON-LD (Taxon for a plant, Place for a region,
-Organization for a producer) and a breadcrumb back to its holding. The dataset
-contents page at /wisdom/index.json now states, per holding, both the record
-address (`record`) and the human page address (`page`), so either can be
-reached from the other without guessing.
-
-The dataset says what it is as of when: `version` and `generatedAt` in
-/wisdom/index.json, repeated on the reference's front door. Cite the version
-you read.

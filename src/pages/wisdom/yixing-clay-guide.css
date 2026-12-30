@@ -27,7 +27,7 @@
 .clay-guide__rest a:hover { color: var(--tea-text); }
 .clay-guide__rest img, .clay-guide__none { display: grid; place-items: center; inline-size: 100%; block-size: 3.5rem; object-fit: cover; }
 .clay-guide__none { font-family: var(--font-display); font-size: var(--fs-ui-17); color: var(--tea-text-dim); }
-.clay-guide__card img, .clay-guide__card .clay-guide__none { inline-size: 100%; block-size: 9rem; object-fit: cover; }
+.clay-guide__card img, .clay-guide__card .clay-guide__none { inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .clay-guide__card img { display: block; }
 .clay-guide__card .clay-guide__none { font-size: var(--fs-ui-32); }
 .clay-guide__rest a > span:last-child { display: block; padding: var(--space-2) var(--space-2) var(--space-3); }
@@ -38,7 +38,7 @@
 .clay-guide__pairs button[aria-pressed='true'] { border-color: var(--tea-gold); color: var(--tea-text); }
 .clay-guide__sides { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
 .clay-guide__sides > div { display: grid; gap: 3px; align-content: start; min-inline-size: 0; }
-.clay-guide__sides img { display: block; inline-size: 100%; aspect-ratio: 5 / 3; object-fit: cover; }
+.clay-guide__sides img { display: block; inline-size: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .clay-guide__sides .clay-guide__tall { aspect-ratio: 2 / 1; }
 .clay-guide__sides h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-ui-24); line-height: 1.25; background: rgb(var(--tea-sunken-rgb) / 0.7); }
 .clay-guide__sides h3 a { display: block; padding: var(--space-3); color: var(--tea-text); }
@@ -53,7 +53,7 @@
 /* A clay's own page */
 .clay-museum { display: grid; gap: var(--space-6) 3px; margin: 0; padding: 0; list-style: none; }
 .clay-museum li > div { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-.clay-museum img { display: block; inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.clay-museum img { display: block; inline-size: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .clay-museum p { margin: var(--space-2) 0 0; font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: 1.45; color: var(--tea-text); }
 .clay-museum p span { color: var(--tea-text-sec); }
 
@@ -84,7 +84,7 @@
 .clay-aka dd { margin: 0; font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: 1.55; color: var(--tea-text-sec); }
 
 .clay-zoom__pictures { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-block: var(--space-4); }
-.clay-zoom__pictures img { display: block; inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.clay-zoom__pictures img { display: block; inline-size: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
 @media (min-width: 48rem) {
   .clay-guide__title { font-size: var(--fs-ui-40); }
@@ -92,7 +92,6 @@
   .clay-guide__choices img { block-size: 6rem; }
   .clay-guide__cards[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .clay-guide__cards[data-count='5'] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .clay-guide__cards[data-count='3'] :is(img, .clay-guide__none) { block-size: 12rem; }
   .clay-guide__five .clay-guide__two { grid-template-columns: 1fr; }
   .clay-guide__rows > div { grid-template-columns: minmax(0, 1fr) 9rem minmax(0, 1fr); align-items: baseline; gap: var(--space-4); padding: var(--space-3) var(--space-4); }
   .clay-guide__rows dt { grid-column: 2; grid-row: 1; text-align: center; }

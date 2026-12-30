@@ -1,8 +1,8 @@
 /**
  * /wisdom/regions. The index of growing places.
  *
- * 182 places were already in the base, already carrying altitude and climate,
- * and already leaving in the public download. They had no page and were not in
+ * 182 places were already in the base, already carrying altitude and climate.
+ * They had no page and were not in
  * the nav, which meant the one holding a reader is most likely to arrive
  * knowing ("where does Wuyi tea come from") was the one holding the site did
  * not admit to having.
@@ -28,7 +28,6 @@ import {
   NoMatch,
   PAGE,
   PREVIEW_PAGE,
-  PageHead,
   RULE_FULL,
   RunningHead,
   SPACE,
@@ -38,6 +37,7 @@ import {
   WisdomSubNav,
   WisdomToolbar,
 } from './wisdomShared';
+import RegionMap from './RegionMap';
 import { buildWisdomCollectionData, usePublicWisdomEntries, WisdomIndexVisibilityNotice } from './publicIndexVisibility';
 
 type View = 'country' | 'alphabetical';
@@ -202,7 +202,7 @@ const RegionIndexPage: React.FC = () => {
   }
 
   return (
-    <article className={REGION_INDEX_PAGE}>
+    <>
       <Helmet>
         <title>Growing Regions · The Wisdom Base · Teajia</title>
         <meta
@@ -213,15 +213,11 @@ const RegionIndexPage: React.FC = () => {
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
 
-      <WisdomSubNav active="regions" />
+      <div className="w-full max-w-[78rem] mx-auto pt-4"><WisdomSubNav active="regions" /></div>
+      <div className="page-bleed mt-3"><RegionMap /></div>
 
-      <div className="mt-7">
-        <PageHead
-          kind="Holding"
-          title="Growing Regions"
-          note="The ground itself: how high, how wet, and what grows there."
-        />
-      </div>
+      <article className={REGION_INDEX_PAGE}>
+      <h2 className="font-display text-ui-32 font-normal text-tea-text m-0 mt-8">Every place</h2>
 
       {PreviewOriginIndexSection && (
         <React.Suspense fallback={null}>
@@ -265,7 +261,8 @@ const RegionIndexPage: React.FC = () => {
       </div>
 
       <Invitation subject="A growing place that is missing" />
-    </article>
+      </article>
+    </>
   );
 };
 

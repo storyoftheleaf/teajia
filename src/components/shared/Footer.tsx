@@ -2,10 +2,8 @@ import { useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { LogoEmblem } from '../Logos';
-import { PUBLIC_REFERENCE_ROUTES } from '../navigationConnections';
 import { useManageNav } from '../manageNav';
-import { BAR_WORDS, READ_SHELVES, SECTION_PAGES, tableDoor, teaSpacesPages } from '../navSections';
-import { OFFERINGS_PATH } from '../../lib/routes';
+import { sectionMap, tableDoor } from '../navSections';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { INSTAGRAM_URL } from '../../lib/siteMeta';
 
@@ -18,35 +16,8 @@ import { INSTAGRAM_URL } from '../../lib/siteMeta';
 
 type FooterLinkItem = { label: string; to?: string; href?: string };
 
-const PHOTO = '/read/porcelain-and-tea/pouring.jpg';
+const PHOTO = '/photos/table/cup-in-hands.jpg';
 const LINE = 'Every culture brings wisdom to the table.';
-
-/** The four sections with the pages inside each, in bar order (docs/SECTIONS.md). */
-function sections(): { name: string; to: string; links: FooterLinkItem[] }[] {
-  return [
-    { name: BAR_WORDS.read, to: '/read', links: READ_SHELVES.map(s => ({ label: s.label, to: s.path })) },
-    {
-      name: BAR_WORDS.table,
-      to: tableDoor(),
-      links: [
-        SECTION_PAGES.tables,
-        { label: 'People', to: PUBLIC_REFERENCE_ROUTES.people },
-        ...teaSpacesPages(),
-        SECTION_PAGES.hostTable,
-      ],
-    },
-    {
-      name: BAR_WORDS.offerings,
-      to: OFFERINGS_PATH,
-      links: [
-        SECTION_PAGES.openSpace,
-        SECTION_PAGES.business,
-        { label: 'Open a tea shop', to: '/store-launch-playbook' },
-      ],
-    },
-    { name: BAR_WORDS.shop, to: '/shop', links: [SECTION_PAGES.tea, { label: 'Your Table', to: '/account' }] },
-  ];
-}
 
 const HOUSE: FooterLinkItem[] = [
   { label: 'About', to: '/about' },
@@ -146,7 +117,7 @@ export default function Footer() {
             <p className="font-display-italic mt-6 max-w-[20ch] text-ui-36 italic leading-tight text-[var(--tea-footer-ink-bright)]">{LINE}</p>
             <div className="mt-5"><Invitation /></div>
             <nav aria-label="Footer" className="mt-9 grid grid-cols-4 gap-6 border-t border-tea-border pt-6">
-              {sections().map(section => (
+              {sectionMap().map(section => (
                 <div key={section.name}>
                   <Link to={section.to} className={`${TYPOGRAPHY_CLASSES.label} inline-flex items-center pb-2 text-tea-gold ${focusRing}`}>{section.name}</Link>
                   <div className="flex flex-col items-start">

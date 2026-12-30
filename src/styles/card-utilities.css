@@ -3616,6 +3616,57 @@ input[type="number"]::-webkit-outer-spin-button {
   bottom: -10px;
 }
 
+/* What is behind a rail word (Adrian, 2026-12-30): the pages under it, the
+   same list the footer's columns carry, in a leaf joined to the rail's edge.
+   It opens while the pointer rests on the word, or the keyboard is inside it,
+   after a short pause so a pointer passing down the rail opens nothing. */
+.rail-leaf-host {
+  position: relative;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+.rail-leaf {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-4);
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--tea-surface) 42%, rgb(var(--tea-bg-rgb)));
+  border: 1px solid var(--tea-keyline);
+  border-left: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 150ms ease, visibility 0s linear 150ms;
+}
+/* `:focus-visible`, not `:focus-within`: a clicked word keeps focus, and the
+   leaf would stay open over the page after the pointer had gone. Hover only
+   where there is a real pointer, so a tap on a wide tablet leaves none stuck. */
+.rail-leaf-host:has(:focus-visible) .rail-leaf {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 150ms ease 140ms, visibility 0s linear 140ms;
+}
+@media (hover: hover) {
+  .rail-leaf-host:hover .rail-leaf {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 150ms ease 140ms, visibility 0s linear 140ms;
+  }
+}
+/* The leaf reaches over the page, whose own sticky bars share the rail's
+   layer and come later: the rail steps up one while a leaf is open. */
+aside:has(.rail-leaf-host:hover, .rail-leaf-host :focus-visible) { z-index: theme('zIndex.overlay'); }
+.rail-leaf-word { line-height: 1; letter-spacing: 0.04em; transition: color 150ms ease; }
+.rail-leaf-word:focus-visible { outline: 2px solid rgb(var(--tea-gold-rgb) / 0.5); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .rail-leaf, .rail-leaf-host:hover .rail-leaf, .rail-leaf-host:has(:focus-visible) .rail-leaf { transition: none; }
+}
+
 /* A two-word rail label on two lines held close, so "tea" over "table"
    reads as one word and stays inside the 60px rail (Adrian, 2026-11-27). */
 .rail-stacked {

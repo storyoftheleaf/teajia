@@ -44,7 +44,7 @@ There is one Wisdom Base, at teajia.com/wisdom. It is built from two layers that
 
 **Old Yixing teapots.** `/wisdom/yixing-pots` (one story at `/wisdom/yixing-pots/:id`) reads `data/tea-wisdom-source/yixing-pot-stories.json`: seventeen stories, each with what to look for on a pot first, then the story, how it is known and its sources (Adrian, 2026-12-29). A story that rests on one person's account says so. A story may carry one `photo`, only a picture Adrian took himself or one free to publish.
 
-**The Yixing clays.** `/wisdom/yixing-clay` (`?clay=duan-ni` opens one clay), reads `src/wisdom/yixingClays.ts` (names, short facts, the wheel's order) and `src/wisdom/yixingClayWords.ts` (the longer words and their sources). A teapot's shop page reads the same two facts and links here, and the page lists the shop's teapots whose own record names the clay. The stories, measured facts, "how to know it" and their sources are in `data/tea-wisdom-source/yixing-clay-stories.json`. `src/wisdom/yixingClayGuide.ts` holds what helps a person look at a pot: "What could my pot be?" (`?color=red&feel=smooth`), the five clays to learn first, the pairs people mix up (`?compare=zhu-ni~hong-ni`) and which of Adrian's museum photographs (`public/photos/wisdom/yixing-clays/museum/`) belong to which clay. The finder never names a teapot's clay in the shop. More on a clay goes in these files, never on the teapot. A pairing with a tea says whether it was tested or is tradition.
+**The Yixing clays.** `/wisdom/yixing-clay` (`?clay=duan-ni` opens one clay), reads `src/wisdom/yixingClays.ts` (names, short facts, the wheel's order) and `src/wisdom/yixingClayWords.ts` (the longer words and their sources). A teapot's shop page reads the same two facts and links here, and the page lists the shop's teapots whose own record names the clay. The stories, measured facts, "how to know it" and their sources are in `data/tea-wisdom-source/yixing-clay-stories.json`. `src/wisdom/yixingClayGuide.ts` holds what helps a person look at a pot: "What could my pot be?" (`?color=red&feel=smooth`), the five clays to learn first, the pairs people mix up (`?compare=zhu-ni~hong-ni`) and which of Adrian's museum photographs (`public/photos/wisdom/yixing-clays/museum/`) belong to which clay. In those pictures the clay is cut out of the photograph untouched and laid on the museum's own tray cloth, 3 wide to 2 high; never let a picture tool redraw the clay, because it changes the grain. A new cut raises `MUSEUM_CUT` there. The finder never names a teapot's clay in the shop. More on a clay goes in these files, never on the teapot. A pairing with a tea says whether it was tested or is tradition.
 
 **Merging a thin record into a page:** keep every fact the record holds (altitude, Chinese name, aliases, parent region) by carrying it into the page; do not delete the CSV row, it stays the index entry.
 
@@ -194,14 +194,15 @@ The standard is stated as a direction, not a claim:
 
 Fourteen local tea-type lists still exist. Each retires the same way: import from `src/wisdom`, wrap any stored value in `normalizeTeaType`, delete the local array. Records already written in an old dialect keep resolving, so the retirement can happen one screen at a time rather than in one pass.
 
-## The open dataset
+## Not an open dataset
 
-The wisdom base is exported as a downloadable public good, separate from the app that reads it. `node scripts/export-wisdom-dataset.mjs` reads `src/wisdom` and `src/data/teaVarieties.ts` directly (the same modules the app reads, nothing is invented) and writes a versioned bundle to `public/wisdom/`:
+Adrian, 2026-12-30: "I don't want this whole thing to be an open dataset, it's just inviting people to rip off everything I've done." Anyone may read Tea Wisdom on its pages. Nothing hands it over as data: no JSON or CSV downloads, no free-use license, and no public tool that returns a whole record.
 
-- `tea-wisdom.json`: cultivars (with prose), growing regions, tea varieties and the controlled vocabulary, each with a stable id, plus a `meta` block carrying the version, a record count per entity, and the generation date.
-- `tea-wisdom-cultivars.csv`, `tea-wisdom-regions.csv`, `tea-wisdom-varieties.csv`, `tea-wisdom-vocabulary.csv`: flat, one per entity type.
-- `README.md`, `LICENSE.txt`: CC BY 4.0 for the structured facts, with a carve-out that Adrian's own tea write-ups and tasting notes are not included and remain his.
+Run `node scripts/export-wisdom-dataset.mjs` after any record changes. It writes two files:
 
-Served as static files at `teajia.com/wisdom/`. Re-run the script after the source changes; pass a fixed date (`node scripts/export-wisdom-dataset.mjs 2026-07-27` or `WISDOM_EXPORT_DATE=2026-07-27`) for a reproducible build.
+- `public/wisdom/sitemap.xml`: the address of every page.
+- `worker/src/wisdomRecords.json`: the records the signed-in connector reads (`search_wisdom`, `wisdom_records_for_tea`, and `get_wisdom_entry`, which gives a whole record to the platform owner alone). It ships inside the worker and is never served as a file. The public connector has `search_wisdom` only, which answers with names and page links.
 
-Each cultivar record carries an `authorshipRung` (`drafted`, `reviewed`, or `authored`) from `src/wisdom/authorship.ts`, keyed by entity id and defaulting to `drafted` for anything not yet listed there, because that is the truth: it was AI-drafted from research and nobody has read it yet. `authorshipLine(id)` returns the one quiet line a page should show for an entity, in Adrian's register, neither hiding the AI origin nor apologising for it.
+Guard: `scripts/__tests__/export-wisdom-provenance.test.ts` fails if a data file returns to `public/wisdom/` or `llms.txt` offers one.
+
+The growing regions' map keeps to this: `public/land/` holds only the height of the ground, which anyone can fetch from the open terrain tiles it was cut from (Terrain Tiles on AWS, by Mapzen, from SRTM, GMTED, ETOPO1 and national surveys). Where each tea place lies is `data/tea-wisdom-source/region-map.json`, built into the page and served as no file of its own. Places marked `approximate` there stand on their township, not their village.

@@ -31,7 +31,7 @@ const FIRST_THINGS: { title: string; line: string; media: React.ReactNode }[] = 
   {
     title: 'A kettle',
     line: 'Any kettle that boils clean water is enough to begin with. Keep it within reach of where you sit, so you are not getting up between pours. Later you will want one that pours slowly and stops exactly where you want it to. Old iron and clay kettles from Japan and Taiwan do this beautifully, and the good ones are hard to find. Teajia finds them.',
-    media: <BandPhoto src="/read/porcelain-and-tea/kettle-over-charcoal.jpg" position="40% 62%" />,
+    media: <BandPhoto src="/photos/lessons/soon-brew.webp" position="50% 60%" />,
   },
   {
     title: 'A few cups',
@@ -110,7 +110,7 @@ export default function TeaSpaceIdeasPage() {
           kicker="When you brew"
           title="Make it gongfu"
           level={2}
-          media={<BandPhoto src="/read/porcelain-and-tea/pouring.jpg" position="50% 64%" />}
+          media={<BandPhoto src="/photos/lessons/cover-discover.webp" position="50% 60%" />}
         >
           <BandLine>
             Gongfu is a small pot or a gaiwan, a good amount of leaf for its size, and many short steeps. You pour each steep into the cups straight away and drink it while it is hot, then pour the water again. A session can run to ten steeps or more, and each one tastes a little different.

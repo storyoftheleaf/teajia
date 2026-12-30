@@ -47,7 +47,7 @@ import {
   sectionForPath,
   wisdomSections,
 } from './wisdomShared';
-import { DATASET_PAGES, DATASET_RECORDS } from './datasetStamp';
+import wisdomRecords from '../../../worker/src/wisdomRecords.json';
 import { tidyName } from './LineageTree';
 import { AUTHORSHIP } from '../../wisdom/authorship';
 import { NAMING_TRADITIONS, REGIONS, regionElevationPresentation } from '../../wisdom';
@@ -936,14 +936,6 @@ describe('Tea Reference preview home', () => {
     expect(searchPreviewWisdomHome('Pu’er', previewCatalogue, 1)[0]?.to).toBe('/wisdom/family/puer');
   });
 
-  it.skipIf(!TEA_REFERENCE_PREVIEW_ENABLED)('states that local cited entries are additional to the published dataset', () => {
-    const html = render('/wisdom');
-    expect(html).toContain('Local cited preview entries are additional to the published open dataset');
-    expect(html).toContain('not included in its static page count');
-    expect(html).toContain('carrying every published holding');
-    expect(html).not.toContain('Everything above is also exported');
-  });
-
   it.skipIf(!TEA_REFERENCE_PREVIEW_ENABLED)('withholds a zero-entry Types holding while its client queries are pending', () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, retryOnMount: false } } });
     const html = renderToString(
@@ -1435,13 +1427,15 @@ describe('a cold arrival on one entry', () => {
   });
 });
 
-describe('the page count and the download', () => {
-  it('keeps the page count and the holding totals from drifting apart', () => {
-    // The front door's table sums to TOTAL_ENTRIES; the export counts the same
-    // records as DATASET_PAGES. If a holding is added to one and not the
-    // other, the page and the download disagree in public.
-    expect(DATASET_PAGES).toBe(TOTAL_ENTRIES);
-    expect(DATASET_RECORDS).toBeGreaterThan(DATASET_PAGES);
+describe('the records the connector reads', () => {
+  it('holds the same entries as the pages', () => {
+    const paged = wisdomRecords.filter(holding => holding.page).reduce((sum, holding) => sum + holding.records.length, 0);
+    expect(paged, 'run node scripts/export-wisdom-dataset.mjs').toBe(TOTAL_ENTRIES);
+  });
+
+  it('offers no download on the front door', () => {
+    const html = render('/wisdom');
+    expect(html).not.toMatch(/\.json"|\.csv"|CC BY|dataset/i);
   });
 });
 

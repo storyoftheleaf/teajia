@@ -22,7 +22,7 @@ import {
 import ReferenceFactSections, { useOpening } from './ReferenceFactSections';
 import WisdomCitedIn from './WisdomCitedIn';
 import { previewPlaceLevel } from './previewOriginMetadata';
-import { mapSearchLink } from './mapLinks';
+import { mapSearchLink, regionMapHref } from './mapLinks';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 
 const NO_FACTS: never[] = [];
@@ -60,6 +60,8 @@ const PreviewOriginPage: React.FC<{ id: string; fallback?: React.ReactNode }> = 
   const map = origin && recordedCountries.length === 1
     ? mapSearchLink([origin.name, ...[...ancestors].reverse().map(ancestor => ancestor.name)], recordedCountries[0])
     : null;
+
+  const onTeaMap = origin && regionMapHref(origin.id);
 
   if (catalogue && !origin) {
     return fallback ?? (
@@ -109,7 +111,10 @@ const PreviewOriginPage: React.FC<{ id: string; fallback?: React.ReactNode }> = 
                 </Link>
               </React.Fragment>
             ))],
-            ['On the map', map && <a href={map.url} target="_blank" rel="noreferrer" className={`${QUIET_LINK} tap-target`}>{map.label}</a>],
+            ['On the map', (onTeaMap || map) && <span className="inline-flex flex-wrap gap-x-4">
+              {onTeaMap && <Link to={onTeaMap} className={`${QUIET_LINK} tap-target`}>See it on its land</Link>}
+              {map && <a href={map.url} target="_blank" rel="noreferrer" className={`${QUIET_LINK} tap-target`}>{map.label}</a>}
+            </span>],
           ]} />
 
           <ReferenceFactSections

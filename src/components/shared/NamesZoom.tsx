@@ -14,6 +14,7 @@ import { useNavigate } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { useStepParam } from '../../hooks/useStepParam';
 import { NamesZoomStage } from './namesZoomStage';
+import { keepKeys } from './zoomWindow';
 import './names-zoom.css';
 
 export interface ZoomName { id: string; name: string; native?: string; meaning?: string }
@@ -92,15 +93,7 @@ const NamesZoom: React.FC<NamesZoomProps> = ({ items, page, kin, label, onMissin
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (!engine.current?.isIn) return;
-    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); engine.current.close(); }
-    // Tab goes round what is open, never to the page hidden behind it.
-    if (event.key === 'Tab') {
-      const stops = [...event.currentTarget.querySelectorAll<HTMLElement>('button, a[href]')].filter(one => getComputedStyle(one).visibility === 'visible');
-      const at = stops.indexOf(document.activeElement as HTMLElement), next = event.shiftKey ? (at <= 0 ? stops.length - 1 : at - 1) : (at + 1) % stops.length;
-      event.preventDefault(); stops[next]?.focus();
-    }
-    // The page underneath stays where it was left.
-    if ([' ', 'PageDown', 'PageUp', 'Home', 'End', 'ArrowDown', 'ArrowUp'].includes(event.key) && !(event.target as HTMLElement).closest('button, a')) event.preventDefault();
+    keepKeys(event, () => engine.current?.close());
   };
 
   return (

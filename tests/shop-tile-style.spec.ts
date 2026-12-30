@@ -3,7 +3,7 @@ import { expect, tapFloor, test } from './fixtures';
 test('the shop Keep tile shows whole tea styles and leaves dates alone', async ({ page, isMobile }, testInfo) => {
   if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
   const examples = [
-    { product_name: 'Moonlight White', type: 'White', label: 'Yunnan white' },
+    { product_name: 'Moonlight White', type: 'White', label: 'Moonlight White' },
     { product_name: 'Fujian white', type: 'White', label: 'Fujian white' },
     { product_name: 'Taiwan oolong', type: 'Oolong', label: 'Taiwan oolong' },
     { product_name: 'Tieguanyin', type: 'Oolong', label: 'Tieguanyin' },
@@ -47,5 +47,5 @@ test('the shop Keep tile shows whole tea styles and leaves dates alone', async (
   await keep('Moonlight White').click();
   const kept = page.getByRole('button', { name: 'Stop keeping Moonlight White', exact: true });
   await expect(kept).toHaveAttribute('aria-pressed', 'true');
-  await expect(kept.locator('.tea-save-tile-year')).toHaveText('Yunnan white');
+  await expect(kept.locator('.tea-save-tile-year')).toHaveText('Moonlight White');
 });
