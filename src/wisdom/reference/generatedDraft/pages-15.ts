@@ -5,6 +5,91 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "phoenix-mountain",
+    "slug": "phoenix-mountain",
+    "kind": "major_region",
+    "label": "Phoenix Mountain",
+    "visibility": "public",
+    "nativeName": "凤凰山",
+    "parentId": "guangdong",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "tea-shading-2022"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Phoenix Mountain is",
+        "sourceIds": []
+      },
+      {
+        "key": "mist-and-climate",
+        "label": "Mist, cool air and slow leaf",
+        "sourceIds": []
+      },
+      {
+        "key": "mist-and-climate-why",
+        "label": "What mist does to the leaf",
+        "sourceIds": [
+          "tea-shading-2022"
+        ]
+      },
+      {
+        "key": "wudong-and-villages",
+        "label": "Wudong and the other gardens",
+        "sourceIds": []
+      },
+      {
+        "key": "old-trees",
+        "label": "The old trees",
+        "sourceIds": []
+      },
+      {
+        "key": "people",
+        "label": "The people of the mountain",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "phoenix-shui-xian",
+    "slug": "phoenix-shui-xian",
+    "kind": "cultivar",
+    "label": "Phoenix Shui Xian",
+    "visibility": "public",
+    "nativeName": "凤凰水仙",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The stock all Dancong came from",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23",
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "name",
+        "label": "From bird beak to narcissus",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "classes",
+        "label": "Dark leaf and pale leaf",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
     "id": "phongsali",
     "slug": "phongsali",
     "kind": "major_region",
@@ -866,90 +951,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qing-xin-gan-zhi",
-    "slug": "qing-xin-gan-zhi",
-    "kind": "cultivar",
-    "label": "Qing Xin Gan Zi",
-    "visibility": "public",
-    "nativeName": "青心柑仔",
-    "growsIn": "taiwan",
-    "leaf": "green",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-zh-sanxia"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The green tea bush of Sanxia",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "sanxia-history",
-        "label": "How Sanxia turned it green",
-        "sourceIds": [
-          "wikipedia-zh-sanxia"
-        ]
-      },
-      {
-        "key": "amino-why",
-        "label": "Full of the savoury acids",
-        "sourceIds": [
-          "hung-taiwan-native-teas-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "qing-zhuan",
-    "slug": "qing-zhuan",
-    "kind": "tea_type",
-    "label": "Qing zhuan, Hubei green brick",
-    "visibility": "public",
-    "nativeName": "青砖茶",
-    "parentId": "dark",
-    "leaf": "dark",
-    "sourceIds": [
-      "feng-2020",
-      "feng-2023",
-      "zh-wikipedia-yangloudong-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Qing zhuan is",
-        "sourceIds": [
-          "feng-2020"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How the brick is made",
-        "sourceIds": [
-          "feng-2020"
-        ]
-      },
-      {
-        "key": "pile-why",
-        "label": "What happens in the pile",
-        "sourceIds": [
-          "feng-2020",
-          "feng-2023"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Yangloudong and the road north",
-        "sourceIds": [
-          "zh-wikipedia-yangloudong-2026"
-        ]
       }
     ]
   }

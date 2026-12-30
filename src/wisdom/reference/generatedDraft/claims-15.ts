@@ -5,6 +5,162 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "da-ye-zhong:relatives",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "relatives",
+    "label": "Look-alikes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
+    "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-06-p19",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
+        "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Citation corrected to the article that has the Yibang quote.",
+        "evidenceIds": [
+          "EVIDENCE-F6B6F316389D0846A032770C",
+          "EVIDENCE-570360239E9CE39818947181",
+          "EVIDENCE-A342B14A37B3376860ED1BB3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-yeh-oolong:breeding-history",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "breeding-history",
+    "label": "A mother of the station plants",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Da Yeh Oolong in Taiwan tea breeding",
+    "text": "Under Japanese rule it was one of four local bushes recommended to farmers, beside Qing Xin, Qing Xin Da Mao and Ying Zhi Hong Xin. From 1945 it served as a mother plant in crossing. With the Indian tea Jaipuri as father it gave station numbers 2 and 11, both listed for black tea among other kinds. It also stands further back in the family of Bai Lu, number 17, and Ying Xiang, number 20.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Da Yeh Oolong in Taiwan tea breeding",
+        "text": "Under Japanese rule it was one of four local bushes recommended to farmers, beside Qing Xin, Qing Xin Da Mao and Ying Zhi Hong Xin. From 1945 it served as a mother plant in crossing. With the Indian tea Jaipuri as father it gave station numbers 2 and 11, both listed for black tea among other kinds. It also stands further back in the family of Bai Lu, number 17, and Ying Xiang, number 20.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1, note and discussion opened",
+        "evidenceIds": [
+          "EVIDENCE-6BD854E7A05FDD0776A87ADB",
+          "EVIDENCE-AAC433447262BF35DA5BD0D3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-yeh-oolong:definition",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "definition",
+    "label": "Big leaf, small leaf family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [
+      {
+        "original": "大葉烏龍",
+        "pinyin": "da ye wu long",
+        "gloss": "big leaf oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The landrace Da Yeh Oolong in Taiwan",
+    "text": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The landrace Da Yeh Oolong in Taiwan",
+        "text": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1 and discussion opened",
+        "evidenceIds": [
+          "EVIDENCE-C577487DEF2084B39769AD25",
+          "EVIDENCE-B2DD21943F67AFFDE205AA9C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-yeh-oolong:names",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "names",
+    "label": "One name, several bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [
+      {
+        "original": "大葉",
+        "pinyin": "da ye",
+        "gloss": "big leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Plants sharing the big leaf name in Taiwan",
+    "text": "The words big leaf travel. The station collection holds two separate plants filed as Da Ye Oolong, and others named big leaf oolong after Ruisui, Wenshan and Linkou. The Wuyi bush grown in the north is also sometimes called Da Ye, though it is a different plant and only its leaf is larger than its neighbours'. A label that says only Da Ye has not said which.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p7",
+      "lee-its2-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Plants sharing the big leaf name in Taiwan",
+        "text": "The words big leaf travel. The station collection holds two separate plants filed as Da Ye Oolong, and others named big leaf oolong after Ruisui, Wenshan and Linkou. The Wuyi bush grown in the north is also sometimes called Da Ye, though it is a different plant and only its leaf is larger than its neighbours'. A label that says only Da Ye has not said which.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Lee 2017 Table 1 and Global Tea Hut p9 opened",
+        "evidenceIds": [
+          "EVIDENCE-6EF92B461FD6A2DF88CE406A",
+          "EVIDENCE-5274322C5D58EDCBC8759F40"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "da-yu-ling:garden-105-story",
     "pageId": "da-yu-ling",
     "sectionKey": "garden-105-story",
@@ -772,183 +928,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "Phoenix Dancong style kit",
         "text": "Flowers above all, a sweetness that comes back after swallowing, a high scent that lasts, honey, often ripe fruit such as peach, and what the trade calls mountain rhyme, shan yun; a liquor from golden to orange-red or amber.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:definition",
-    "pageId": "dancong",
-    "sectionKey": "definition",
-    "label": "What Phoenix Dancong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤凰单丛",
-        "pinyin": "fènghuáng dāncóng",
-        "gloss": "Phoenix single bush"
-      },
-      {
-        "original": "乌岽",
-        "pinyin": "wūdōng",
-        "gloss": "Wudong peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Phoenix Dancong is the oolong of Phoenix Mountain, Fenghuang Shan, in Chao'an, Chaozhou, in eastern Guangdong. Wudong is the peak named most often as its heart. The dry leaf is a long strip, twisted tight, dark and glossy, not rolled into a ball.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Phoenix Dancong is the oolong of Phoenix Mountain, Fenghuang Shan, in Chao'an, Chaozhou, in eastern Guangdong. Wudong is the peak named most often as its heart. The dry leaf is a long strip, twisted tight, dark and glossy, not rolled into a ball.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:history",
-    "pageId": "dancong",
-    "sectionKey": "history",
-    "label": "The local tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "潮州工夫茶",
-        "pinyin": "cháozhōu gōngfu chá",
-        "gloss": "Chaozhou gongfu tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:history-tcm",
-    "pageId": "dancong",
-    "sectionKey": "history-tcm",
-    "label": "What the old Bird Beak tea was for",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What the old Bird Beak tea was for",
-    "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p11"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the old Bird Beak tea was for",
-        "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-80B9310848F6D1F14AFFF9A0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:making",
-    "pageId": "dancong",
-    "sectionKey": "making",
-    "label": "How Dancong is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "The leaf is withered in the sun and cooled indoors, then shaken and rested in rounds; this is the step that bruises the leaf edge and builds the scent. It is fixed fast at high heat in a hot pan or drum, rolled into strips, dried, and roasted again as it is refined, sometimes over more than one round. Charcoal is the traditional fire. The roast is a main difference between teas: a light roast keeps the floral scent bright, a heavier one gives a deeper, sweeter cup with caramel in it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "The leaf is withered in the sun and cooled indoors, then shaken and rested in rounds; this is the step that bruises the leaf edge and builds the scent. It is fixed fast at high heat in a hot pan or drum, rolled into strips, dried, and roasted again as it is refined, sometimes over more than one round. Charcoal is the traditional fire. The roast is a main difference between teas: a light roast keeps the floral scent bright, a heavier one gives a deeper, sweeter cup with caramel in it.",
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
         "evidenceIds": []

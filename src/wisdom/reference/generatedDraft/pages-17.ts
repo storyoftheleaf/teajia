@@ -5,6 +5,69 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "shen-xiang",
+    "slug": "shen-xiang",
+    "kind": "leaf_grade",
+    "label": "Ginseng aroma",
+    "visibility": "public",
+    "nativeName": "参香",
+    "classOf": "any",
+    "leaf": "shou",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p41",
+      "global-tea-hut-2017-05-p17",
+      "global-tea-hut-2017-11-p49",
+      "raw-puer-storage-volatiles-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What ginseng aroma means on a tea",
+        "sourceIds": []
+      },
+      {
+        "key": "where",
+        "label": "Where you meet it",
+        "sourceIds": []
+      },
+      {
+        "key": "taste",
+        "label": "In the cup",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p17"
+        ]
+      },
+      {
+        "key": "infusions",
+        "label": "Across the steeps",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p41"
+        ]
+      },
+      {
+        "key": "where-why",
+        "label": "How the scent of raw pu'er changes with age",
+        "sourceIds": [
+          "raw-puer-storage-volatiles-2025"
+        ]
+      },
+      {
+        "key": "where-history",
+        "label": "Hong Kong's ginseng teas",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p49"
+        ]
+      },
+      {
+        "key": "chen-1992-tasting-history",
+        "label": "A taster’s 1992 shou example",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p49"
+        ]
+      }
+    ]
+  },
+  {
     "id": "sheng",
     "slug": "sheng",
     "kind": "tea_type",
@@ -710,12 +773,23 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "ya-an"
     ],
-    "sourceIds": [],
+    "sourceIds": [
+      "thepaper-ganxipo-porter-2024",
+      "xinhua-tianquan-porters-2019"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What Sichuan border tea is",
         "sourceIds": []
+      },
+      {
+        "key": "porter-story",
+        "label": "Tea on a man’s back",
+        "sourceIds": [
+          "thepaper-ganxipo-porter-2024",
+          "xinhua-tianquan-porters-2019"
+        ]
       },
       {
         "key": "making",
@@ -884,101 +958,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A grape note in a green tea",
         "sourceIds": [
           "japan-volatiles-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "song-zhong",
-    "slug": "song-zhong",
-    "kind": "cultivar",
-    "label": "Song Zhong",
-    "visibility": "public",
-    "nativeName": "宋种",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2018-07-p4",
-      "global-tea-hut-2022-06-p2",
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025",
-      "wang-tree-age-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The Song variety",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p2"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "Brought down, or born here",
-        "sourceIds": [
-          "global-tea-hut-2018-07-p4",
-          "global-tea-hut-2022-06-p23",
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "huang-zhi-xiang",
-        "label": "Huang Zhi Xiang, the gardenia scent",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23",
-          "liu-isotope-2025"
-        ]
-      },
-      {
-        "key": "old-trees-why",
-        "label": "What great age does to the scent",
-        "sourceIds": [
-          "wang-tree-age-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "songluo",
-    "slug": "songluo",
-    "kind": "tea_type",
-    "label": "Songluo",
-    "visibility": "public",
-    "nativeName": "松蘿",
-    "parentId": "green",
-    "madeIn": [
-      "anhui"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "sohu-songluo-history-2019"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Too much of everything",
-        "sourceIds": [
-          "sohu-songluo-history-2019"
-        ]
-      },
-      {
-        "key": "monk-story",
-        "label": "The mountain with no tea on it",
-        "sourceIds": [
-          "sohu-songluo-history-2019"
-        ]
-      },
-      {
-        "key": "fan-story",
-        "label": "One to stir and one to fan",
-        "sourceIds": [
-          "sohu-songluo-history-2019"
         ]
       }
     ]

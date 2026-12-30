@@ -75108,6 +75108,418 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "sichuan-dark:porter-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "origin_includes": [
+          "sichuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "背夫",
+          "pinyin": "bēifū",
+          "gloss": "tea porter"
+        },
+        {
+          "original": "拐子窝",
+          "pinyin": "guǎizi wō",
+          "gloss": "the holes left by the sticks"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Much of Tibet’s tea was made in Sichuan, and it left on people’s backs. The path to Kangding was too narrow and too steep for a loaded horse.\n\nLi Panxiang was born in 1932 in Ganxipo, a village on that path. His father had carried tea, and so had his grandfather. At sixteen or so he started too.\n\nOne pack of tea weighed about nine kilos. A strong man took fourteen or fifteen of them, well over a hundred kilos. Li was still a boy, and he managed seven or eight. From the tea shop to Kangding was 180 kilometres, and with a full load it could take twenty days.\n\nOnce the load was up you didn’t take it off until night. So everyone carried a short stick shaped like a T, with an iron tip. When you had to rest you stood it under the load and leaned back. A few women carried as well. They couldn’t put it down either, so each brought a curved piece of bamboo husk, to pee standing up.\n\nWhen there was a snowstorm in the mountains their braids froze to the pillow at night. Some men fell, and some were washed away in the rivers.\n\nIn Kangding they handed over the tea and turned straight round. They never got to drink butter tea there. They couldn’t afford it.\n\nThen the road was built, and it was over. The iron tips had worn small round holes in the stones of the path. You can still see them in Ganxipo.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-F73CEBE42EA17B17720F0032",
+            "EVIDENCE-16A09F6D391AA7539315834C",
+            "EVIDENCE-AD2807E252249B2BF3401BA9",
+            "EVIDENCE-4CB592170670D266EA0A0803",
+            "EVIDENCE-88C76084647DFDD0B949D40F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ya-an:inn-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yaan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "幺店子",
+          "pinyin": "yāo diànzi",
+          "gloss": "little inn"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Every few miles along the path that took Ya’an’s tea to Kangding there was a little inn. An old porter called Li told a writer about them, more than fifty years after he had last slept in one.\n\nThere were no beds. There was straw on the floor, one mat as big as the room, one blanket as big as the room, and one pillow. The pillow was half a tree trunk, laid from wall to wall. Twenty or thirty people slept in a row. It was full of fleas, and they were asleep in minutes.\n\nThey cooked for themselves, from the corn flour they had carried along with the tea. The inn gave everyone a piece of tofu for nothing.\n\nHe no longer knew the name of the woman who kept the inn at Yutongkou. But he remembered that her face was scarred from smallpox, that she was quick, and that her tofu was white and soft. Corn cakes, corn soup and tofu: you ate until your belly hurt, he said, and you still wanted more.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-7199F56F3A4CDB96C3E88F2F",
+            "EVIDENCE-44536D8049A0BFA209E37948"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dark:son-in-law-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "歐陽倫",
+          "pinyin": "ōuyáng lún",
+          "gloss": "Ouyang Lun"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "For a long time China paid for its war horses with tea. The people beyond the western border had the horses and wanted the tea, so the first Ming emperor kept that trade for himself. Anyone else who took tea over the border could be put to death.\n\nHis own son-in-law did it. Ouyang Lun was married to the emperor’s daughter, Princess Anqing. When he was sent west on official business he had tea from Sichuan carried out and sold, again and again. Even high officials didn’t dare to ask about it.\n\nHe had a servant, Zhou Bao, who was even worse. He once made the local officials find him fifty carts. And at the checkpoint by a river bridge near Lanzhou he beat the man in charge.\n\nThat man was only a small official at a bridge. But he reported it, all the way up to the emperor.\n\nIn the summer of 1397 the emperor ordered his son-in-law to die. Zhou Bao was executed, and the tea was taken. The man at the bridge got a letter of thanks.\n\nThe old record says only that the tea came from Sichuan.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-B1146FC78F189E2DEE4E2C3D",
+            "EVIDENCE-80AE27E1B209E8548B1DC8C4",
+            "EVIDENCE-5F5D0BBAFD1E5AF16879380E"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "taiwan-oolong:dodd-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Oolong",
+        "origin_includes": [
+          "taiwan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "三腳仔",
+          "pinyin": "sann-kha-á",
+          "gloss": "Three Legs"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Taiwan’s oolong got its name abroad because of a man who had come to buy something else. John Dodd was born in England, of Scottish family. At twelve he went to Hong Kong as an errand boy. In 1864 he was in northern Taiwan, going from village to village buying camphor, and he saw that the hills were good for tea.\n\nHe worked with a Chinese merchant, Li Chunsheng. Li fetched young tea bushes from Anxi. They lent the farmers money to plant them, and then bought everything they picked. In 1869 they sent two sailing ships straight to New York with about 128 tonnes of Formosa Oolong. A year later five times as much was going abroad.\n\nIn 1871 a French ship was wrecked on the coast. Dodd went out to help the sailors and was hurt, and after that he walked with a stick. People called him Three Legs.\n\nThen Chinese merchants took over the trade, and in 1877 his tea warehouse burned down. I’m so poor I can’t move, he wrote to his sister. He didn’t think he would ever live in England again. Ten years later an uncle died and left him fifteen thousand pounds. He went home in 1890 and never came back.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-ED7601405C5FA7FB0A57323D",
+            "EVIDENCE-38CD779A3A9DA2406A49D534",
+            "EVIDENCE-4A901383A1DF7FC986B701D4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gaba:drum-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Oolong",
+        "process_in_name": [
+          "gaba"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "GABA tea is made by shutting fresh leaves up without air. In the 1980s Dr Tsushida and his colleagues in Japan put leaves in a chamber full of nitrogen and left them there for six to ten hours. The leaves were still alive. They couldn’t breathe, and something in them changed. Almost all of one amino acid, glutamic acid, turned into another. That was GABA. The caffeine stayed as it was.\n\nThey tried it with green tea, oolong and red tea. It worked with all of them.\n\nBy the end of the 1980s it was on sale in Japan.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-DDBEFE01D192ECDBE81BF270"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gaba:students-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Oolong",
+        "process_in_name": [
+          "gaba"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In 2019 researchers in Sydney gave thirty students a cup of oolong. Some got GABA oolong and the others got ordinary oolong, and nobody was told which. There were 2 milligrams of GABA in the cup, about as much as three or four grains of sugar.\n\nHalf an hour later the students were less stressed. But that was so after the ordinary oolong as well, and the study couldn’t show that the GABA did more.\n\nNobody is sure it could. For a long time scientists thought that GABA you eat or drink never reaches the brain at all, and they still don’t agree.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-ABB4B6A89AB038684DAE80C4",
+            "EVIDENCE-0F0A04B4621D023C6357FB75",
+            "EVIDENCE-6E9FD11B2A026C8B563FE287"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "beipu:tea-tiger-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "beipu"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "姜阿新",
+          "pinyin": "jiāng āxīn",
+          "gloss": "Jiang Axin"
+        },
+        {
+          "original": "茶虎",
+          "pinyin": "chá hǔ",
+          "gloss": "tea tiger"
+        },
+        {
+          "original": "茶金",
+          "pinyin": "chá jīn",
+          "gloss": "Gold Leaf"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In the middle of Beipu stands a big Western style house. Jiang Axin built it, and people called him the tea tiger.\n\nIn 1933 he took some of Beipu’s best tea to Taipei. A government official paid a thousand yen for a hundred jin of it. Good oolong was fetching a little over a hundred.\n\nAfter the war the world was short of red tea, the kind English calls black tea. The British trading house Jardine told him to send as much as he could make, and lent him the money to make it. That’s when he built the house, so that he’d have somewhere to receive the buyers. A crow could fly for three days, people said, and still not have crossed his land.\n\nThen the big tea countries to the south got back to work, and nobody needed so much from Taiwan. He owned too much and owed too much, and he borrowed more at high interest. In 1965 it all fell down. A lot of people in Beipu lost money with him. He left for Taipei, and the bank took the house. People there still don’t agree about him.\n\nIn 2012 his family bought it back. A television series was made from his story, called Gold Leaf.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-C1A79DBC1690B4BAAB583666",
+            "EVIDENCE-33F0ACEFEE279BF9F1D66F77",
+            "EVIDENCE-6FDEE7567083A6F138D6794E",
+            "EVIDENCE-706405F358E4267B16EC49F9"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "muzha:grandson-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "muzha"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "張迺妙",
+          "pinyin": "zhāng nǎimiào",
+          "gloss": "Zhang Naimiao"
+        },
+        {
+          "original": "張文輝",
+          "pinyin": "zhāng wénhuī",
+          "gloss": "Zhang Wenhui"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Two teas came out of one family in Muzha. The grandfather, Zhang Naimiao, carried the first one home from Anxi: twelve bushes of Tieguanyin, which he planted behind his house.\n\nHe had learned to make tea from his stepfather. In 1916 his baozhong, a lighter kind of oolong, won first prize. The Japanese, who ruled Taiwan then, sent him round the hills to teach the other farmers, and when he retired they gave him a bronze vase.\n\nHis grandson, Zhang Wenhui, didn’t have to go so far. He found his bush at home, in the hills of Muzha. It’s called Four Seasons Spring, and it’s planted far beyond Muzha now.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-03F120A9DAB7D8BA1BD3DFA7",
+            "EVIDENCE-0F0AEB6A88701F32A68910EE"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "fujian-white:sorting-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White",
+        "origin_includes": [
+          "fujian"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "吴观楷",
+          "pinyin": "wú guānkǎi",
+          "gloss": "Wu Guankai"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In 1953 a young man from Fuzhou, Wang Yisen, was sent to work at the new tea factory in Bailin, in the white tea country of Fujian. He knew nothing about white tea. Downstairs in the house where he slept a woman sat with a basket of leaves, pulling each bud away from its leaf. What do you call that, he asked. Perhaps she couldn’t follow his accent. She pointed at the man sitting behind her.\n\nThe man knew all about it. The bare buds were silver needles, he said, the finest white tea there is. They went abroad and cost a great deal. They talked for an hour and a half.\n\nThat evening the local Party man kept Wang back after a meeting. Did he know who that was? It was Wu Guankai, who had owned one of the big tea houses in Bailin. He was under investigation. Wang had better keep away from him.\n\nHe never spoke to him again. It was the first time he had ever seen white tea, he said when he was old, and he had never forgotten it.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-DEAD190D4CDA1AA94E8FF12C",
+            "EVIDENCE-BCF0B5F9967D8285B77E9142"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "fujian-white:imitation-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White",
+        "origin_includes": [
+          "fujian"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "仿白白茶",
+          "pinyin": "fǎng bái báichá",
+          "gloss": "imitation white tea"
+        },
+        {
+          "original": "新工艺白茶",
+          "pinyin": "xīn gōngyì báichá",
+          "gloss": "new craft white tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Wang Yisen stayed, and white tea became his work. In the 1960s the teahouses of Hong Kong put a cup of white tea in front of every guest, for nothing. They needed a lot of it, and it had to be cheap.\n\nIn 1968 a man from the export office came to him with a tin of white tea from Taiwan. Make me this, he said, cheap and good. Wang had already been playing with the leftovers, the old and broken leaves. He rolled them a little, which isn’t done with white tea, and the cup came out darker and stronger. Seven boxes went to Hong Kong, then about fifteen tonnes more, and all of it sold.\n\nAt first it was called imitation white tea. The next year it was renamed lightly rolled white tea, and after that new craft white tea. It’s still made.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-FDEDA8E183F311A16E73C838",
+            "EVIDENCE-9439AE167A9BAAD8B616DA57"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "green:petals-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Green tea and red tea, the one English calls black, come from the same bush. The great plant namer of Europe, Carl Linnaeus, thought there were two. In 1762 he put them both in his book. One he called Thea bohea. Bohea was the English name for the Wuyi hills, and for the brown tea that came from there. The other he called Thea viridis, green tea.\n\nHow do you tell them apart? Count the petals, he said. Bohea has six and green tea has nine.\n\nBut the flowers on one and the same bush don’t all have the same number. So counting doesn’t tell you anything. The two teas were one plant.\n\nWhat makes tea green is what people do with the leaf in the first hours after it’s picked.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-9EC9DE4139C470427AA165E3",
+            "EVIDENCE-FD7A607D7DC5D2C7D33807D0"
+          ]
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

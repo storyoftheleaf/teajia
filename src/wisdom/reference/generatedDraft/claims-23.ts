@@ -5,6 +5,291 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "georgian-tea:definition",
+    "pageId": "georgian-tea",
+    "sectionKey": "definition",
+    "label": "Red tea from the Black Sea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "georgia"
+      ],
+      "name_any": [
+        "georgian",
+        "liu cha",
+        "lao jin jao",
+        "chakvi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "劉茶",
+        "pinyin": "liú chá",
+        "gloss": "Liu’s tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Georgia grows red tea along its Black Sea coast and in the hills behind it, where it’s warm and rains a lot. The bushes came from China. The old ones grew from seed.\n\nPeople there still call the tea after the man who brought it, Liu’s tea. At one time Georgia grew more than nine tenths of all the tea in the Soviet Union.",
+    "sourceIds": [
+      "cppcc-liu-junzhou-2017",
+      "shanxi-daily-georgia-tea-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Georgia grows red tea along its Black Sea coast and in the hills behind it, where it’s warm and rains a lot. The bushes came from China. The old ones grew from seed.\n\nPeople there still call the tea after the man who brought it, Liu’s tea. At one time Georgia grew more than nine tenths of all the tea in the Soviet Union.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-1EDDE0D91D3DD917BAADD7F9",
+          "EVIDENCE-D0C7AC1C452B9BF5F370D71B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "georgian-tea:ferns-story",
+    "pageId": "georgian-tea",
+    "sectionKey": "ferns-story",
+    "label": "Under the ferns",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "georgia"
+      ],
+      "name_any": [
+        "georgian",
+        "liu cha",
+        "lao jin jao",
+        "chakvi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "When the Soviet Union fell apart, hardly anybody bought Georgian tea any more. The gardens were left alone. Wild ferns grew over them.\n\nIn 2016 a tea maker from China, Zhang Wanhu, came to bring some of them back. In one of them he could hardly see a tea bush. Most people who lived around it didn’t know what one looked like. He pushed the tall ferns aside, and there they were, full of green leaves.\n\nFor a while people had thought of digging the old bushes out and planting new ones. Then they saw the tea he made from them. Soon farmers were bringing him leaf from gardens fifteen and twenty kilometers away.\n\nBefore the pandemic, thirty or forty thousand Georgians went over the border every year to pick tea in Turkey. A hundred years earlier it was the Turks who came to Georgia for work. Turkey’s tea bushes came from Georgia. The page on Rize tea has that story.",
+    "sourceIds": [
+      "china-history-turkish-tea-2021",
+      "shanxi-daily-georgia-tea-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "When the Soviet Union fell apart, hardly anybody bought Georgian tea any more. The gardens were left alone. Wild ferns grew over them.\n\nIn 2016 a tea maker from China, Zhang Wanhu, came to bring some of them back. In one of them he could hardly see a tea bush. Most people who lived around it didn’t know what one looked like. He pushed the tall ferns aside, and there they were, full of green leaves.\n\nFor a while people had thought of digging the old bushes out and planting new ones. Then they saw the tea he made from them. Soon farmers were bringing him leaf from gardens fifteen and twenty kilometers away.\n\nBefore the pandemic, thirty or forty thousand Georgians went over the border every year to pick tea in Turkey. A hundred years earlier it was the Turks who came to Georgia for work. Turkey’s tea bushes came from Georgia. The page on Rize tea has that story.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-CC5EEE797CA0A7401653B54E",
+          "EVIDENCE-175487DE3FD22FBDABC5AEB7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "georgian-tea:liu-story",
+    "pageId": "georgian-tea",
+    "sectionKey": "liu-story",
+    "label": "The Chinese house by the sea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "georgia"
+      ],
+      "name_any": [
+        "georgian",
+        "liu cha",
+        "lao jin jao",
+        "chakvi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "劉峻周",
+        "pinyin": "liú jùnzhōu",
+        "gloss": "Liu Junzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1893 a Russian tea merchant called Popov wanted to grow tea of his own in Georgia, on the Black Sea. He asked a young man in China who knew how, Liu Junzhou, twenty-three years old.\n\nLiu came with twelve tea workers and a great load of seeds and young plants. They were at sea for more than three months. Two of the twelve died of malaria while they were still building the factory. After three years they had tea.\n\nIn 1900 it won a gold medal at the world’s fair in Paris. The czar’s government gave Liu a medal, and after the revolution the Soviet government gave him another. People kept asking him to become a citizen. He kept saying no. In 1925 he took his whole family home to China, and he died in Harbin in 1939.\n\nHis house is still there, in Chakvi. The neighbors call it the Chinese house. You can still see him, too. In 1910 the Russian photographer Sergei Prokudin-Gorsky took a picture of him among his young tea plants. He had brought the bamboo behind him from China too.",
+    "sourceIds": [
+      "china-pictorial-liu-tea-2016",
+      "cppcc-liu-junzhou-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1893 a Russian tea merchant called Popov wanted to grow tea of his own in Georgia, on the Black Sea. He asked a young man in China who knew how, Liu Junzhou, twenty-three years old.\n\nLiu came with twelve tea workers and a great load of seeds and young plants. They were at sea for more than three months. Two of the twelve died of malaria while they were still building the factory. After three years they had tea.\n\nIn 1900 it won a gold medal at the world’s fair in Paris. The czar’s government gave Liu a medal, and after the revolution the Soviet government gave him another. People kept asking him to become a citizen. He kept saying no. In 1925 he took his whole family home to China, and he died in Harbin in 1939.\n\nHis house is still there, in Chakvi. The neighbors call it the Chinese house. You can still see him, too. In 1910 the Russian photographer Sergei Prokudin-Gorsky took a picture of him among his young tea plants. He had brought the bamboo behind him from China too.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-0C4B115C1BE545D8F3F8AECC",
+          "EVIDENCE-735EF2620C86E9E019830DAF",
+          "EVIDENCE-4FD6469487ACD1C5D408BAC4",
+          "EVIDENCE-CB54888864AAF0B47CF2B444"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ginseng-oolong:coating",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "coating",
+    "label": "The coating",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "making",
+    "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "making",
+        "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 3 independent places agree on the coating and roots",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ginseng-oolong:definition",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "definition",
+    "label": "What ginseng oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [
+      {
+        "original": "人参乌龙",
+        "pinyin": "ren shen wu long",
+        "gloss": "ginseng oolong"
+      },
+      {
+        "original": "兰贵人",
+        "pinyin": "lan gui ren",
+        "gloss": "a trade name for it"
+      }
+    ],
+    "rev": 1,
+    "scope": "the style",
+    "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the style",
+        "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Trade common knowledge in 3 places; decorative citation removed",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ginseng-oolong:ginseng-name",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "ginseng-name",
+    "label": "Which ginseng",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the word ginseng in trade",
+    "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
+    "sourceIds": [
+      "sandasi-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the word ginseng in trade",
+        "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; species list and substitution warning match",
+        "evidenceIds": [
+          "EVIDENCE-8F84B9C38F0E15C08D861139",
+          "EVIDENCE-CA3D635661272DC4B4A0191D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "ginseng-oolong:sweetness-why",
     "pageId": "ginseng-oolong",
     "sectionKey": "sweetness-why",
@@ -682,264 +967,5 @@ export const PART: readonly DraftClaim[] = [
     "pendingText": "No agreed meaning, start date or maker for the name has been found. Whether any one maker uses it for a particular blend or leaf grade is not established, so a Gong Jin brick has to be judged on its recorded leaf, year and keeping, not on the name. The same characters are also used as a name on some unrelated dark teas, which are a different tea.",
     "previousRevisions": [],
     "pageVisibility": "draft"
-  },
-  {
-    "claimId": "gong-jin:not-gong-ting",
-    "pageId": "gong-jin",
-    "sectionKey": "not-gong-ting",
-    "label": "Do not read it as Gong Ting",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-jin"
-    },
-    "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "Gong Jin and Gong Ting look alike but are different words. Gong Ting is the real grade name for fine, bud-rich ripe leaf. Gong Jin carries no promise about the leaf. The word “gong” (tribute) is borrowed for its old imperial ring, and the tea has no known link to any court.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Gong Jin and Gong Ting look alike but are different words. Gong Ting is the real grade name for fine, bud-rich ripe leaf. Gong Jin carries no promise about the leaf. The word “gong” (tribute) is borrowed for its old imperial ring, and the tea has no known link to any court.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "gong-jin:where-seen",
-    "pageId": "gong-jin",
-    "sectionKey": "where-seen",
-    "label": "Where the word turns up",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-jin"
-    },
-    "terms": [
-      {
-        "original": "贡金",
-        "pinyin": "gòngjīn",
-        "gloss": "tribute gold; a product name"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "It is found in product names on pressed ripe tea from Menghai makers, written Gong Jin, Ruigong or, on some packs, as part of a longer name such as “gold brick”. The Nanqiao Ruigong Brick is one example. Each time it sits in the title beside the maker or the year, and nothing on the listing explains it as a grade or sets out what leaf it stands for.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "It is found in product names on pressed ripe tea from Menghai makers, written Gong Jin, Ruigong or, on some packs, as part of a longer name such as “gold brick”. The Nanqiao Ruigong Brick is one example. Each time it sits in the title beside the maker or the year, and nothing on the listing explains it as a grade or sets out what leaf it stands for.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "gong-mei:definition",
-    "pageId": "gong-mei",
-    "sectionKey": "definition",
-    "label": "Small bushes, small stars",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "jianyang",
-        "fujian"
-      ],
-      "name_any": [
-        "gong mei",
-        "gongmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "貢眉",
-        "pinyin": "gòng méi",
-        "gloss": "tribute eyebrow"
-      },
-      {
-        "original": "小菜茶",
-        "pinyin": "xiǎo cài chá",
-        "gloss": "the small seed-grown bushes"
-      },
-      {
-        "original": "小白",
-        "pinyin": "xiǎo bái",
-        "gloss": "small white, its village name"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The big white teas of Fujian come from big, downy bushes that were chosen for it. Gong Mei comes from the old small ones, grown from seed, that nobody chose. Growers call them cai cha, vegetable tea. No two are quite alike.\n\nSo the leaf is small and thin and the buds are tiny, but there are a great many of them, scattered through the grey green like stars. The cup is pale yellow, fresh and sweet, with some flowers in it.\n\nShops also use the name for any better Shou Mei, whatever bush it came from.",
-    "sourceIds": [
-      "sohu-jianyang-white-wu-lin-2020",
-      "sohu-zhangdun-small-white-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The big white teas of Fujian come from big, downy bushes that were chosen for it. Gong Mei comes from the old small ones, grown from seed, that nobody chose. Growers call them cai cha, vegetable tea. No two are quite alike.\n\nSo the leaf is small and thin and the buds are tiny, but there are a great many of them, scattered through the grey green like stars. The cup is pale yellow, fresh and sweet, with some flowers in it.\n\nShops also use the name for any better Shou Mei, whatever bush it came from.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-E2F6A5FE6383759AC7B38771",
-          "EVIDENCE-F7749B2D29A005E286082F6E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-mei:forgotten-story",
-    "pageId": "gong-mei",
-    "sectionKey": "forgotten-story",
-    "label": "The town that made most of it",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "jianyang",
-        "fujian"
-      ],
-      "name_any": [
-        "gong mei",
-        "gongmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "漳墩",
-        "pinyin": "zhāngdūn",
-        "gloss": "Zhangdun"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1979 Jianyang sold more white tea abroad than ever before, and nearly eighty percent of it came from one town, Zhangdun. In the 1980s it was the only commune in the county that made ten thousand dan of tea. Then white tea became the thing to drink, and people talked about Fuding and Zhenghe. Zhangdun was so quiet about its own that it was nearly forgotten.",
-    "sourceIds": [
-      "sohu-zhangdun-revival-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In 1979 Jianyang sold more white tea abroad than ever before, and nearly eighty percent of it came from one town, Zhangdun. In the 1980s it was the only commune in the county that made ten thousand dan of tea. Then white tea became the thing to drink, and people talked about Fuding and Zhenghe. Zhangdun was so quiet about its own that it was nearly forgotten.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4CA6FE4F3CCF37A7B9D29733",
-          "EVIDENCE-4B88DD7D19D89D6758278568"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-mei:name-story",
-    "pageId": "gong-mei",
-    "sectionKey": "name-story",
-    "label": "Not named for an emperor",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "jianyang",
-        "fujian"
-      ],
-      "name_any": [
-        "gong mei",
-        "gongmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "壽眉",
-        "pinyin": "shòu méi",
-        "gloss": "long life eyebrow"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Gong means tribute, and mei means eyebrow, so people say it was sent to the emperor. Lin Jintuan went through the export lists of the 1940s. He found White Peony and Shou Mei. He didn’t find Gong Mei anywhere.\n\nSo he asked two old tasters who had worked at the state factory in Jian’ou since the 1950s. One was eighty-six by then and the other eighty-seven. The name began in 1953, one of them said. Lin worked out the rest. The best of the small white was picked out and sold as Gong Mei. What was left went on being called Shou Mei, and that is how Shou Mei came to be the cheap one.",
-    "sourceIds": [
-      "lin-jintuan-gong-mei"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Gong means tribute, and mei means eyebrow, so people say it was sent to the emperor. Lin Jintuan went through the export lists of the 1940s. He found White Peony and Shou Mei. He didn’t find Gong Mei anywhere.\n\nSo he asked two old tasters who had worked at the state factory in Jian’ou since the 1950s. One was eighty-six by then and the other eighty-seven. The name began in 1953, one of them said. Lin worked out the rest. The best of the small white was picked out and sold as Gong Mei. What was left went on being called Shou Mei, and that is how Shou Mei came to be the cheap one.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-9828650B0C00E7C8D1E4BD16",
-          "EVIDENCE-E1C14229E95F4FE33A434A13"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-mei:nankeng-story",
-    "pageId": "gong-mei",
-    "sectionKey": "nankeng-story",
-    "label": "The old man who knew who made it",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "jianyang",
-        "fujian"
-      ],
-      "name_any": [
-        "gong mei",
-        "gongmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南坑白",
-        "pinyin": "nánkēng bái",
-        "gloss": "Nankeng white"
-      },
-      {
-        "original": "蕭烏奴",
-        "pinyin": "xiāo wūnú",
-        "gloss": "Xiao Wunu"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1990 Lin Jintuan, who had worked with white tea around Jianyang since the 1960s, went up to a hamlet called Nankeng. For years the old tea people had been saying that the first small white came from there. He wanted to know who made it.\n\nXiao Wunu was seventy-four. It was my family, he said. It was his great-great-grandfather’s generation, between 1772 and 1782. They took the small buds and leaves of the local bushes and didn’t pan them and didn’t roll them. They only let them dry. It was called Nankeng white.\n\nIf he was right, this is where the white tea we drink now began, before Silver Needle and long before White Peony. Lin doesn’t name any paper from the time. What he has is what a village remembered for two hundred years.",
-    "sourceIds": [
-      "lin-jintuan-gong-mei"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In 1990 Lin Jintuan, who had worked with white tea around Jianyang since the 1960s, went up to a hamlet called Nankeng. For years the old tea people had been saying that the first small white came from there. He wanted to know who made it.\n\nXiao Wunu was seventy-four. It was my family, he said. It was his great-great-grandfather’s generation, between 1772 and 1782. They took the small buds and leaves of the local bushes and didn’t pan them and didn’t roll them. They only let them dry. It was called Nankeng white.\n\nIf he was right, this is where the white tea we drink now began, before Silver Needle and long before White Peony. Lin doesn’t name any paper from the time. What he has is what a village remembered for two hundred years.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-0632672CD89C37B81D870FB8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
   }
 ];

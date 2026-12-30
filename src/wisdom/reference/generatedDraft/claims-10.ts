@@ -5,6 +5,54 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bi-luo-chun:gardens",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "gardens",
+    "label": "Tea under fruit trees",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "果茶间作",
+        "pinyin": "guo cha jianzuo",
+        "gloss": "tea grown among fruit trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dongting garden practice; scent transfer unproven",
+    "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dongting garden practice; scent transfer unproven",
+        "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Interplanting cited; the scent claim kept as the trade's belief",
+        "evidenceIds": [
+          "EVIDENCE-864766BF14E0CD80DE9DC766"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bi-luo-chun:making",
     "pageId": "bi-luo-chun",
     "sectionKey": "making",
@@ -919,50 +967,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bulang-mountain:people-story",
-    "pageId": "bulang-mountain",
-    "sectionKey": "people-story",
-    "label": "What Pa'aileng left them",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "帕艾冷",
-        "pinyin": "pà àilěng",
-        "gloss": "Pa’aileng"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Bulang tea ancestor, told as their own tradition.",
-    "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Bulang tea ancestor, told as their own tradition.",
-        "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
-        "evidenceIds": [
-          "EVIDENCE-02BEAA6F70D4B71BB0C93FB7",
-          "EVIDENCE-E9171D23BBF520B851278363",
-          "EVIDENCE-78F51A17B64380B266D5B150"
-        ]
       }
     ],
     "pageVisibility": "public"

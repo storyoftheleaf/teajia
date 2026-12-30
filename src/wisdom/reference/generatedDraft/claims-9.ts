@@ -5,6 +5,62 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "beipu:tea-tiger-story",
+    "pageId": "beipu",
+    "sectionKey": "tea-tiger-story",
+    "label": "The tea tiger of Beipu",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "姜阿新",
+        "pinyin": "jiāng āxīn",
+        "gloss": "Jiang Axin"
+      },
+      {
+        "original": "茶虎",
+        "pinyin": "chá hǔ",
+        "gloss": "tea tiger"
+      },
+      {
+        "original": "茶金",
+        "pinyin": "chá jīn",
+        "gloss": "Gold Leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the middle of Beipu stands a big Western style house. Jiang Axin built it, and people called him the tea tiger.\n\nIn 1933 he took some of Beipu’s best tea to Taipei. A government official paid a thousand yen for a hundred jin of it. Good oolong was fetching a little over a hundred.\n\nAfter the war the world was short of red tea, the kind English calls black tea. The British trading house Jardine told him to send as much as he could make, and lent him the money to make it. That’s when he built the house, so that he’d have somewhere to receive the buyers. A crow could fly for three days, people said, and still not have crossed his land.\n\nThen the big tea countries to the south got back to work, and nobody needed so much from Taiwan. He owned too much and owed too much, and he borrowed more at high interest. In 1965 it all fell down. A lot of people in Beipu lost money with him. He left for Taipei, and the bank took the house. People there still don’t agree about him.\n\nIn 2012 his family bought it back. A television series was made from his story, called Gold Leaf.",
+    "sourceIds": [
+      "udn-beipu-walk-2022",
+      "wikipedia-zh-chiang-a-hsin"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the middle of Beipu stands a big Western style house. Jiang Axin built it, and people called him the tea tiger.\n\nIn 1933 he took some of Beipu’s best tea to Taipei. A government official paid a thousand yen for a hundred jin of it. Good oolong was fetching a little over a hundred.\n\nAfter the war the world was short of red tea, the kind English calls black tea. The British trading house Jardine told him to send as much as he could make, and lent him the money to make it. That’s when he built the house, so that he’d have somewhere to receive the buyers. A crow could fly for three days, people said, and still not have crossed his land.\n\nThen the big tea countries to the south got back to work, and nobody needed so much from Taiwan. He owned too much and owed too much, and he borrowed more at high interest. In 1965 it all fell down. A lot of people in Beipu lost money with him. He left for Taipei, and the bank took the house. People there still don’t agree about him.\n\nIn 2012 his family bought it back. A television series was made from his story, called Gold Leaf.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-C1A79DBC1690B4BAAB583666",
+          "EVIDENCE-33F0ACEFEE279BF9F1D66F77",
+          "EVIDENCE-6FDEE7567083A6F138D6794E",
+          "EVIDENCE-706405F358E4267B16EC49F9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "beipu:where-it-is",
     "pageId": "beipu",
     "sectionKey": "where-it-is",
@@ -910,54 +966,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Provinces cited; Yunnan and Sanxia rest on five of six places; unopened red tea aside cut",
         "evidenceIds": [
           "EVIDENCE-794D1B6018B0E1AC3ABE67E4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:gardens",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "gardens",
-    "label": "Tea under fruit trees",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "果茶间作",
-        "pinyin": "guo cha jianzuo",
-        "gloss": "tea grown among fruit trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dongting garden practice; scent transfer unproven",
-    "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
-    "sourceIds": [
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dongting garden practice; scent transfer unproven",
-        "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Interplanting cited; the scent claim kept as the trade's belief",
-        "evidenceIds": [
-          "EVIDENCE-864766BF14E0CD80DE9DC766"
         ]
       }
     ],

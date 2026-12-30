@@ -3,6 +3,298 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jiu-qu-hong-mei:definition",
+    "pageId": "jiu-qu-hong-mei",
+    "sectionKey": "definition",
+    "label": "Longjing’s red twin",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hangzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "jiu qu",
+        "jiuqu",
+        "hong mei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "九曲红梅",
+        "pinyin": "jiǔ qū hóng méi",
+        "gloss": "Nine Bends red plum"
+      },
+      {
+        "original": "龙井",
+        "pinyin": "lóngjǐng",
+        "gloss": "Longjing"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hangzhou means Longjing, flat, pale and green. This is what the same bushes give when the leaf is turned red. It is picked in the same gardens, a little later, around Grain Rain in April, and the leaf is so fine and curled that it hooks together when you lift it. The cup is a bright orange red, with a smell of plum and honey and sometimes a breath of pine smoke.\n\nHong mei is the red plum blossom that opens in the snow. Jiu qu is Nine Bends, and that is not a place in Hangzhou at all.",
+    "sourceIds": [
+      "sohu-jiuqu-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jiu-qu-hong-mei:nine-bends-story",
+    "pageId": "jiu-qu-hong-mei",
+    "sectionKey": "nine-bends-story",
+    "label": "A river they had left behind",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hangzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "jiu qu",
+        "jiuqu",
+        "hong mei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大坞山",
+        "pinyin": "dàwù shān",
+        "gloss": "Dawu hill"
+      },
+      {
+        "original": "九曲溪",
+        "pinyin": "jiǔ qū xī",
+        "gloss": "Nine Bends stream"
+      },
+      {
+        "original": "太平天国",
+        "pinyin": "tàipíng tiānguó",
+        "gloss": "the Taiping"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Nine Bends is the stream that winds through the Wuyi mountains in Fujian, far to the south-west, where red tea is said to have begun.\n\nIn the 1850s and 1860s the Taiping war emptied whole valleys around Hangzhou. In those years farmers came up from the south to take the empty land. Some of them were from around Wuyi. They settled on Dawu hill, by the river west of the city, planted grain and tea, and made the tea they knew how to make. They named it after the river at home.\n\nThere is a love story too. A tea farmer from Wuyi named Wu Sheng ended up on the hill with nothing, and married a girl there called Ruo Mei. He put his river and her name together and had a name for his tea.",
+    "sourceIds": [
+      "sohu-jiuqu-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ju-duo-zai:definition",
+    "pageId": "ju-duo-zai",
+    "sectionKey": "definition",
+    "label": "What Ju Duo Zai is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ju-duo-zai"
+    },
+    "terms": [
+      {
+        "original": "锯朵仔",
+        "pinyin": "ju duo zai",
+        "gloss": "little saw leaf"
+      },
+      {
+        "original": "杏仁香",
+        "pinyin": "xing ren xiang",
+        "gloss": "almond fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, leaf trait and scent family.",
+    "text": "Ju Duo Zai, roughly the little saw, is a Phoenix Mountain bush grown for Dancong. It is named for its leaf, whose edge is cut with teeth sharp enough to call a saw blade to mind. It belongs to the scent family of almond, and its tea is often written with both names, the bush first and the fragrance after: Ju Duo Zai Xing Ren Xiang.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ju-duo-zai:dna-why",
+    "pageId": "ju-duo-zai",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ju-duo-zai"
+    },
+    "terms": [
+      {
+        "original": "乌叶",
+        "pinyin": "wu ye",
+        "gloss": "black leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study.",
+    "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ju-duo-zai:naming",
+    "pageId": "ju-duo-zai",
+    "sectionKey": "naming",
+    "label": "Named by the leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ju-duo-zai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Dancong naming by leaf appearance; Ju Duo Zai is an example by its own name.",
+    "text": "Phoenix growers name their bushes in several ways: for a flower the scent recalls, for something the tree resembles, for the look of the finished tea, and for the leaf. One local count found around twenty-five names of the leaf kind among more than eighty, persimmon leaf, pomelo leaf and bamboo leaf among them. A leaf name is a practical one in a garden, since a picker can check it by eye. Scent only shows itself once the tea is made.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-island-hunan:river-goddesses-history",
+    "pageId": "junshan-island-hunan",
+    "sectionKey": "river-goddesses-history",
+    "label": "Named for two river goddesses",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "junshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "湘妃",
+        "pinyin": "Xiang Fei",
+        "gloss": "consorts of the Xiang river"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old names and legend.",
+    "text": "The island was anciently Mount Xiang, and also Mount Dongting. Its present name comes from the legend of the Xiang river goddesses, Ehuang and Nuying, who followed their husband the sage king Shun south and were kept back by storms on the lake. When news came that he had died, their tears mottled the bamboo, and they died of grief. A tomb to them stands on the island.",
+    "sourceIds": [
+      "wiki-junshan-island-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-island-hunan:where-it-is",
+    "pageId": "junshan-island-hunan",
+    "sectionKey": "where-it-is",
+    "label": "An island in Dongting Lake",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "junshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "君山银针",
+        "pinyin": "jun shan yin zhen",
+        "gloss": "Junshan Silver Needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position and size.",
+    "text": "Junshan is a small island, under 1 square kilometre, in Dongting Lake at Yueyang in Hunan. It is described as an oval with 72 small peaks, and it was once a Daoist retreat. It is the home of Junshan Yinzhen, the yellow bud tea, and the smallness of the ground is the first thing to know about the name.",
+    "sourceIds": [
+      "wiki-junshan-island-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-yinzhen:definition",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "definition",
+    "label": "Buds from one island",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "君山",
+        "pinyin": "Junshan",
+        "gloss": "the island in Dongting Lake"
+      },
+      {
+        "original": "银针",
+        "pinyin": "yinzhen",
+        "gloss": "silver needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-yinzhen:making",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "making",
+    "label": "Wrapped twice in paper",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "初包",
+        "pinyin": "chu bao",
+        "gloss": "first wrapping"
+      },
+      {
+        "original": "复包",
+        "pinyin": "fu bao",
+        "gloss": "second wrapping"
+      }
+    ],
+    "rev": 1,
+    "scope": "The eight steps and the two wrappings; the last sentence is interpretation",
+    "text": "The craft has eight steps, and the paper matters most. After the first heat and a rest, the buds are dried to about half, wrapped in kraft paper and closed in a box until they begin to turn. They are dried again to about eight tenths, cooled, and wrapped a second time until the buds are golden and the scent is full. A slow fire then dries them through. Splitting the yellowing in two gives the maker a chance to look, and to stop before it goes too far.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "junshan-yinzhen:notice",
     "pageId": "junshan-yinzhen",
     "sectionKey": "notice",
@@ -651,294 +943,6 @@ export const PART: readonly PublicClaim[] = [
       "wiki-qihong-zh",
       "xinhua-keemun-2023"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:leaf",
-    "pageId": "keemun",
-    "sectionKey": "leaf",
-    "label": "Many mountains and little sun",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
-    "sourceIds": [
-      "xinhua-keemun-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:making",
-    "pageId": "keemun",
-    "sectionKey": "making",
-    "label": "Why it is called gongfu",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "精制",
-        "pinyin": "jingzhi",
-        "gloss": "refining, the sorting and finishing"
-      },
-      {
-        "original": "毛茶",
-        "pinyin": "maocha",
-        "gloss": "rough tea before finishing"
-      }
-    ],
-    "rev": 1,
-    "scope": "Classic gongfu Keemun",
-    "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:shapes",
-    "pageId": "keemun",
-    "sectionKey": "shapes",
-    "label": "Congou, Hao Ya and the newer shapes",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毫芽",
-        "pinyin": "hao ya",
-        "gloss": "fine downy bud"
-      },
-      {
-        "original": "香螺",
-        "pinyin": "xiang luo",
-        "gloss": "fragrant snail"
-      },
-      {
-        "original": "金针",
-        "pinyin": "jin zhen",
-        "gloss": "golden needle"
-      }
-    ],
-    "rev": 1,
-    "scope": "Grades and styles sold as Keemun",
-    "text": "The classic strip is graded by number and name, with Hao Ya, fine bud Keemun, near the top and often split into A and B for export. Over the last three decades makers added three styles that do without the long finishing: Mao Feng, a slightly curled whole shoot, Xiang Luo, rolled into snails, and Jin Zhen, shaped into golden needles. All are Keemun by place and leaf, but they do not taste or look like the old export tea.",
-    "sourceIds": [
-      "xu-keemun-processing-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:shapes-why",
-    "pageId": "keemun",
-    "sectionKey": "shapes-why",
-    "label": "Same leaf, different scent",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Four Keemun styles from one study",
-    "text": "A 2023 study compared the four shapes, made from a bud and one leaf of the Zhuye Zhong bush with the same withering, rolling and oxidation, so that the difference lay mainly in shaping and finishing. The classic Congou gave the most volatile compounds in the cup, then the snail, the needle and Mao Feng. Geraniol, the rose note, hardly moved the overall picture, while beta ionone, a violet scent that comes from the leaf's orange pigments, changed sharply. It was strongest in the Congou, and the authors suspect that the long hot shaping of the snail and the needle drives some of it off.",
-    "sourceIds": [
-      "xu-keemun-processing-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kirari-31:definition",
-    "pageId": "kirari-31",
-    "sectionKey": "definition",
-    "label": "What Kirari 31 is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kirari-31"
-    },
-    "terms": [
-      {
-        "original": "きらり31",
-        "pinyin": "Kirari 31",
-        "gloss": "cultivar name; kirari suggests a glint"
-      },
-      {
-        "original": "さきみどり",
-        "pinyin": "Sakimidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 3,
-    "scope": "public Tea Wisdom page",
-    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The 31 is from its trial name, Miyazaki 31.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kirari-31:family",
-    "pageId": "kirari-31",
-    "sectionKey": "family",
-    "label": "Three generations of southern breeding",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kirari-31"
-    },
-    "terms": [
-      {
-        "original": "さえみどり",
-        "pinyin": "Saemidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      },
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pedigree of both parents",
-    "text": "Behind it stands a line of southern breeding. Saemidori, one parent, is a cross of Yabukita and Asatsuyu, registered in 1991, early to bud, rich in amino acids, and now third by planted area in Japan. Sakimidori, the other parent, came from two numbered breeding lines. So on one side Kirari 31 is a grandchild of Yabukita, the plant Japan measures its tea by, and of Asatsuyu, the plant called the natural gyokuro.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "komakage:definition",
-    "pageId": "komakage",
-    "sectionKey": "definition",
-    "label": "What Komakage is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "komakage"
-    },
-    "terms": [
-      {
-        "original": "こまかげ",
-        "pinyin": "Komakage",
-        "gloss": "cultivar name; can be read as horse shadow"
-      },
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "native, long established; tea grown from seed"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin, name and use",
-    "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "komakage:kyoto-list-history",
-    "pageId": "komakage",
-    "sectionKey": "kyoto-list-history",
-    "label": "On the Kyoto list of 1954",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "komakage"
-    },
-    "terms": [
-      {
-        "original": "ごこう",
-        "pinyin": "Goko",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      }
-    ],
-    "rev": 1,
-    "scope": "The 1954 recommended list and what followed",
-    "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

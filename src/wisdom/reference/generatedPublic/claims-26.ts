@@ -3,6 +3,294 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "keemun:leaf",
+    "pageId": "keemun",
+    "sectionKey": "leaf",
+    "label": "Many mountains and little sun",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
+    "sourceIds": [
+      "xinhua-keemun-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:making",
+    "pageId": "keemun",
+    "sectionKey": "making",
+    "label": "Why it is called gongfu",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "精制",
+        "pinyin": "jingzhi",
+        "gloss": "refining, the sorting and finishing"
+      },
+      {
+        "original": "毛茶",
+        "pinyin": "maocha",
+        "gloss": "rough tea before finishing"
+      }
+    ],
+    "rev": 1,
+    "scope": "Classic gongfu Keemun",
+    "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:shapes",
+    "pageId": "keemun",
+    "sectionKey": "shapes",
+    "label": "Congou, Hao Ya and the newer shapes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毫芽",
+        "pinyin": "hao ya",
+        "gloss": "fine downy bud"
+      },
+      {
+        "original": "香螺",
+        "pinyin": "xiang luo",
+        "gloss": "fragrant snail"
+      },
+      {
+        "original": "金针",
+        "pinyin": "jin zhen",
+        "gloss": "golden needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Grades and styles sold as Keemun",
+    "text": "The classic strip is graded by number and name, with Hao Ya, fine bud Keemun, near the top and often split into A and B for export. Over the last three decades makers added three styles that do without the long finishing: Mao Feng, a slightly curled whole shoot, Xiang Luo, rolled into snails, and Jin Zhen, shaped into golden needles. All are Keemun by place and leaf, but they do not taste or look like the old export tea.",
+    "sourceIds": [
+      "xu-keemun-processing-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:shapes-why",
+    "pageId": "keemun",
+    "sectionKey": "shapes-why",
+    "label": "Same leaf, different scent",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Four Keemun styles from one study",
+    "text": "A 2023 study compared the four shapes, made from a bud and one leaf of the Zhuye Zhong bush with the same withering, rolling and oxidation, so that the difference lay mainly in shaping and finishing. The classic Congou gave the most volatile compounds in the cup, then the snail, the needle and Mao Feng. Geraniol, the rose note, hardly moved the overall picture, while beta ionone, a violet scent that comes from the leaf's orange pigments, changed sharply. It was strongest in the Congou, and the authors suspect that the long hot shaping of the snail and the needle drives some of it off.",
+    "sourceIds": [
+      "xu-keemun-processing-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kirari-31:definition",
+    "pageId": "kirari-31",
+    "sectionKey": "definition",
+    "label": "What Kirari 31 is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kirari-31"
+    },
+    "terms": [
+      {
+        "original": "きらり31",
+        "pinyin": "Kirari 31",
+        "gloss": "cultivar name; kirari suggests a glint"
+      },
+      {
+        "original": "さきみどり",
+        "pinyin": "Sakimidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The 31 is from its trial name, Miyazaki 31.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kirari-31:family",
+    "pageId": "kirari-31",
+    "sectionKey": "family",
+    "label": "Three generations of southern breeding",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kirari-31"
+    },
+    "terms": [
+      {
+        "original": "さえみどり",
+        "pinyin": "Saemidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      },
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Pedigree of both parents",
+    "text": "Behind it stands a line of southern breeding. Saemidori, one parent, is a cross of Yabukita and Asatsuyu, registered in 1991, early to bud, rich in amino acids, and now third by planted area in Japan. Sakimidori, the other parent, came from two numbered breeding lines. So on one side Kirari 31 is a grandchild of Yabukita, the plant Japan measures its tea by, and of Asatsuyu, the plant called the natural gyokuro.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "komakage:definition",
+    "pageId": "komakage",
+    "sectionKey": "definition",
+    "label": "What Komakage is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "こまかげ",
+        "pinyin": "Komakage",
+        "gloss": "cultivar name; can be read as horse shadow"
+      },
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin, name and use",
+    "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "komakage:kyoto-list-history",
+    "pageId": "komakage",
+    "sectionKey": "kyoto-list-history",
+    "label": "On the Kyoto list of 1954",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 1954 recommended list and what followed",
+    "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "komakage:name-history",
     "pageId": "komakage",
     "sectionKey": "name-history",
@@ -673,289 +961,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2017-11-p19",
       "global-tea-hut-2017-11-p23",
       "wikipedia-zh-kunming-factory-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kunming-tea-factory:who-first",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "who-first",
-    "label": "Who was first, and why people argue",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the claim of invention",
-    "text": "Kunming is often named as the inventor of ripe pu'er, and the record does not go that far. Wet piling came from Guangdong, and Menghai had been running trials of its own in the 1960s. Ho King Shing, a Hong Kong merchant, recalls that Xiaguan got a pile right before Kunming did and chose not to go into production, which is why the credit went to Kunming. What is agreed is that Kunming was early in turning the lesson into ripe tea that shipped.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p19",
-      "global-tea-hut-2017-11-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kyobancha:complaints-story",
-    "pageId": "kyobancha",
-    "sectionKey": "complaints-story",
-    "label": "The green tea that smells of a campfire",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan",
-        "kyoto"
-      ],
-      "name_any": [
-        "kyobancha",
-        "kyo bancha",
-        "iribancha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Kyoto is famous for fine green tea and matcha. At home many people there drink something else. It’s brown, made of big flat leaves and twigs, and it smells like a campfire. That’s kyobancha.\n\nSome people say it smells of cigarettes. They order it because it’s an old Kyoto tea, open the bag at home and get a shock. One Kyoto shop says it even gets complaints.\n\nNothing has gone wrong. The smoke comes from the roasting. The leaves go over such a strong fire that they’re smoked in their own smoke.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kyobancha:definition",
-    "pageId": "kyobancha",
-    "sectionKey": "definition",
-    "label": "The smoky tea of Kyoto kitchens",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan",
-        "kyoto"
-      ],
-      "name_any": [
-        "kyobancha",
-        "kyo bancha",
-        "iribancha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "番茶",
-        "pinyin": "bancha",
-        "gloss": "everyday tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Kyobancha is made from what’s left on the bush. When the young leaves have been picked for matcha and gyokuro, the big old ones are still there, and so are the twigs. They’re cut, steamed and dried, and then roasted over a strong fire. Nobody rolls them, so they stay flat, like leaves off the ground in autumn.\n\nIt’s one of many kinds of bancha, Japan’s everyday tea, picked after the finer leaves, from the same bushes. Some bancha is smoked, some roasted, some fermented for years.",
-    "sourceIds": [
-      "wikipedia-bancha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lahijan-tea:definition",
-    "pageId": "lahijan-tea",
-    "sectionKey": "definition",
-    "label": "Red tea from the Caspian side of Iran",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "iran",
-        "lahijan"
-      ],
-      "name_any": [
-        "lahijan",
-        "iranian",
-        "persian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Lahijan is a town in the north of Iran, in green, rainy country by the Caspian Sea. It was the first place in Iran where tea grew well. Someone had tried with seeds from India in 1882, and nothing came of it. The plants that did take came from Kangra, in the north of India. It’s a red tea.",
-    "sourceIds": [
-      "wikipedia-lahijan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lahijan-tea:prince-story",
-    "pageId": "lahijan-tea",
-    "sectionKey": "prince-story",
-    "label": "The prince who said he was French",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "iran",
-        "lahijan"
-      ],
-      "name_any": [
-        "lahijan",
-        "iranian",
-        "persian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Mohammad Mirza was an Iranian prince who wanted his country to have a parliament. The shah ordered his arrest. He fled to Russia, then to the Ottomans, then to France, and stayed there until the shah was murdered. He had learned French at school and studied law in Paris.\n\nThe next government sent him to India as its consul, in 1898. More than four fifths of the tea that Iranians drank came from there. He wanted to see how it was grown. But people from countries like his weren’t allowed to study it.\n\nSo he said he was a French merchant. Another telling makes him a French laborer.\n\nHe learned what he needed and went home with tea seeds and four thousand young plants. There was coffee, pepper and cardamom as well as tea. Another account says three thousand, and that nobody looked too closely, because he was a diplomat.\n\nBy 1903 there were 300,000 tea plants at Lahijan. He was given a new name, Kashef as-Saltaneh, the royal discoverer. Later he became the first mayor of Tehran. In 1929 he died in a car accident, and he was buried in Lahijan. The building over his grave is now the tea museum.",
-    "sourceIds": [
-      "wikipedia-kashef",
-      "wikipedia-lahijan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lahpet:definition",
-    "pageId": "lahpet",
-    "sectionKey": "definition",
-    "label": "The tea Myanmar eats",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "myanmar",
-        "burma"
-      ],
-      "name_any": [
-        "lahpet",
-        "laphet",
-        "lephet",
-        "lahpet thoke"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Lahpet is pickled tea. The youngest leaves are steamed for about five minutes, packed into bamboo vats or clay pots and pressed down in a pit under heavy weights. After three or four months they’re soft and golden green.\n\nYou eat it with fried garlic, roasted nuts, sesame, dried shrimp and chilli. In a dish made for guests, each has its own little compartment, and the tea is in the middle. Mixed with tomato, cabbage and lime, it’s the tea leaf salad you find in Burmese restaurants.",
-    "sourceIds": [
-      "wikipedia-lahpet-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lahpet:trembling-water-story",
-    "pageId": "lahpet",
-    "sectionKey": "trembling-water-story",
-    "label": "The kingdom that lived on tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "myanmar",
-        "burma"
-      ],
-      "name_any": [
-        "lahpet",
-        "laphet",
-        "lephet",
-        "lahpet thoke"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Namhsan is a town in the tea hills in the north of Myanmar. The name means trembling water. The town was built on a marsh, and when it rains hard it floods.\n\nMost of the people around here are Palaung. They call themselves Ta’ang. From 1753 they had a small kingdom of their own up here, called Tawngpeng, and it lived on tea.\n\nIt wasn’t a safe place to be king. Before the British came, two of its rulers were executed, one after the other, and another was murdered.\n\nIn December 2023 a Ta’ang army fought Myanmar’s soldiers for two weeks and took the town.",
-    "sourceIds": [
-      "wikipedia-namhsan",
-      "wikipedia-tawngpeng"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lahpet:yes-story",
-    "pageId": "lahpet",
-    "sectionKey": "yes-story",
-    "label": "If you eat some, you’re coming",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "myanmar",
-        "burma"
-      ],
-      "name_any": [
-        "lahpet",
-        "laphet",
-        "lephet",
-        "lahpet thoke"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In Myanmar someone may come to your door with a lacquer box of pickled tea. It’s an invitation. A boy in the family is going to become a novice monk, and there’ll be a ceremony. If you eat some of the tea, you’ve said yes.\n\nThere used to be alcohol at ceremonies like that. Around 1600 a movement of monks and ordinary people, who wanted a stricter Buddhism, put a stop to it. They ate pickled tea instead. As more people wanted it, tea gardens spread through the northern Shan hills.\n\nIt keeps you awake, too. Students eat it before their exams. People take it along to plays that last all night, and to a house where someone has died, when they sit up beside the coffin.\n\nAnd it’s given to the spirits of the forest, the river and the fields.",
-    "sourceIds": [
-      "wikipedia-lahpet-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lam-dong-province:bao-loc",
-    "pageId": "lam-dong-province",
-    "sectionKey": "bao-loc",
-    "label": "Bao Loc and the name B'Lao",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lam dong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Bao Loc's tea name and the province's crops",
-    "text": "Bao Loc, on its own plateau, was called B'Lao, from a word in the K'ho language for land of the mu oil tree. The old name lives on in tea: B'lao tea is a registered trademark there. Tea is one of the province's main crops beside coffee and vegetables.",
-    "sourceIds": [
-      "wikipedia-bao-loc",
-      "wikipedia-lam-dong"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lam-dong-province:green-and-oolong",
-    "pageId": "lam-dong-province",
-    "sectionKey": "green-and-oolong",
-    "label": "Green tea and Taiwanese oolong",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lam dong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Samples in one study from Da Lat and Lam Ha",
-    "text": "The province grows more than one sort of bush. Around Da Lat, a small-leaf midland variety is made into green tea, while Taiwanese varieties are grown in Lam Ha and Da Lat for oolong. A 2023 study of Vietnamese teas measured both and found less total polyphenol in the oolongs than in the green teas. It also found no clear split between oolongs from its two sites, although they differed in height and farming.",
-    "sourceIds": [
-      "vietnam-wild-ancient-teas-molecules-2023"
     ],
     "reviewState": "approved"
   }

@@ -5,6 +5,293 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huangshan-maofeng:making",
+    "pageId": "huangshan-maofeng",
+    "sectionKey": "making",
+    "label": "Dried over heat, left in its own shape",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "maofeng",
+        "feng"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "烘青",
+        "pinyin": "hong qing",
+        "gloss": "baked green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hand making as recorded in one village, and the general baked green method",
+    "text": "Maofeng is dried with gentle heat and is not pressed against a pan the way Longjing is, so the shoot keeps much of the shape it grew in. In one village where it was still made by hand in 2017, two charcoal fires did all the work. A strong one stopped the leaf from oxidising and began the drying, and a mild one finished it in bamboo baskets. The small bud sets there were not rolled at all, since a thick, juicy bud breaks when it is forced.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hand making as recorded in one village, and the general baked green method",
+        "text": "Maofeng is dried with gentle heat and is not pressed against a pan the way Longjing is, so the shoot keeps much of the shape it grew in. In one village where it was still made by hand in 2017, two charcoal fires did all the work. A strong one stopped the leaf from oxidising and began the drying, and a mild one finished it in bamboo baskets. The small bud sets there were not rolled at all, since a thick, juicy bud breaks when it is forced.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Process read in full; fixing and first drying are one step there, corrected",
+        "evidenceIds": [
+          "EVIDENCE-60DFA37187E74EC473CA6514"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan-qunti-zhong:decline",
+    "pageId": "huangshan-qunti-zhong",
+    "sectionKey": "decline",
+    "label": "Giving way to clones",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huangshan-qunti-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Decline of landraces and conservation.",
+    "text": "These local bushes have been losing ground to clones, which bud early and evenly. In 2020 the tea institute of Anhui's academy of agricultural sciences set up a store for them and has gathered more than 90,000 seeds from 27 tea growing counties and districts. A clone can always be planted again from a cutting. A seed garden, once it is dug up, cannot be made a second time.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Decline of landraces and conservation.",
+        "text": "These local bushes have been losing ground to clones, which bud early and evenly. In 2020 the tea institute of Anhui's academy of agricultural sciences set up a store for them and has gathered more than 90,000 seeds from 27 tea growing counties and districts. A clone can always be planted again from a cutting. A seed garden, once it is dug up, cannot be made a second time.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ruan 2025 introduction opened; seed store added",
+        "evidenceIds": [
+          "EVIDENCE-D90BF4C66576F1D3645C224B",
+          "EVIDENCE-1826BF5DB9E7571D0E3D915B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan-qunti-zhong:definition",
+    "pageId": "huangshan-qunti-zhong",
+    "sectionKey": "definition",
+    "label": "What the Qunti is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huangshan-qunti-zhong"
+    },
+    "terms": [
+      {
+        "original": "黄山种",
+        "pinyin": "huang shan zhong",
+        "gloss": "Huangshan variety"
+      },
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "population variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nature of the population and use.",
+    "text": "The Huangshan Qunti is the mixed stock of local tea bushes raised from seed in the hills of southern Anhui. Growers and researchers often write Huangshan Zhong, the Huangshan variety. It is one of the traditional sources of leaf for Huangshan Maofeng. Unlike the plants of a clone garden, its bushes are relatives that differ one from the next.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Nature of the population and use.",
+        "text": "The Huangshan Qunti is the mixed stock of local tea bushes raised from seed in the hills of southern Anhui. Growers and researchers often write Huangshan Zhong, the Huangshan variety. It is one of the traditional sources of leaf for Huangshan Maofeng. Unlike the plants of a clone garden, its bushes are relatives that differ one from the next.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ruan 2025 opened; Maofeng use in 3 places",
+        "evidenceIds": [
+          "EVIDENCE-D593965E1179E72A394DCCA8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan-qunti-zhong:genetics-why",
+    "pageId": "huangshan-qunti-zhong",
+    "sectionKey": "genetics-why",
+    "label": "Two groups, much in common",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huangshan-qunti-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "292 accessions, ten SSR markers.",
+    "text": "A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local bushes, each from a different village. They fell into two groups, and bushes from every district turned up in both. The authors put that down to the short distances between them. What varies here is one bush against the next, more than one county against another. About a third of the plants, 102 of them, were enough to stand for almost all of the variety in the whole set, which is how a collection small enough to look after can still keep it.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "292 accessions, ten SSR markers.",
+        "text": "A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local bushes, each from a different village. They fell into two groups, and bushes from every district turned up in both. The authors put that down to the short distances between them. What varies here is one bush against the next, more than one county against another. About a third of the plants, 102 of them, were enough to stand for almost all of the variety in the whole set, which is how a collection small enough to look after can still keep it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ruan 2025 abstract, methods and results opened, figures checked",
+        "evidenceIds": [
+          "EVIDENCE-7DC34C3C380F0283CB8E6665",
+          "EVIDENCE-313E14F3C778E9E1A0EF0AB7",
+          "EVIDENCE-87596739B4030DCF1C4A7363",
+          "EVIDENCE-28CC490E6332F86FB29C3E40"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan-qunti-zhong:place-why",
+    "pageId": "huangshan-qunti-zhong",
+    "sectionKey": "place-why",
+    "label": "The same plant moved north",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huangshan-qunti-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of two sites.",
+    "text": "A 2025 study compared green tea from the Huangshan variety grown at home with tea from the same variety moved to Rizhao in Shandong, far to the north. The home leaf was richer in theanine, GABA and lysine. The northern leaf had more asparagine, glutamate and arginine, and more of the galloylated catechins, the more astringent group. Caffeine and total polyphenols showed no difference between the two. The plant was the same kind in both places, so what moved the balance was the ground, the climate and the way it was grown.",
+    "sourceIds": [
+      "huangshanzhong-translocation-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One comparison of two sites.",
+        "text": "A 2025 study compared green tea from the Huangshan variety grown at home with tea from the same variety moved to Rizhao in Shandong, far to the north. The home leaf was richer in theanine, GABA and lysine. The northern leaf had more asparagine, glutamate and arginine, and more of the galloylated catechins, the more astringent group. Caffeine and total polyphenols showed no difference between the two. The plant was the same kind in both places, so what moved the balance was the ground, the climate and the way it was grown.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: DOAJ abstract opened, all statements checked",
+        "evidenceIds": [
+          "EVIDENCE-4339DDA5A099C5208B8605D4",
+          "EVIDENCE-F516FAD14A2FEF9ECF9D0985"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan:houkui",
+    "pageId": "huangshan",
+    "sectionKey": "houkui",
+    "label": "Houkui, from the Taiping side",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "猴坑",
+        "pinyin": "Houkeng",
+        "gloss": "monkey hollow"
+      },
+      {
+        "original": "柿大茶",
+        "pinyin": "shidacha",
+        "gloss": "persimmon large tea, a local landrace"
+      }
+    ],
+    "rev": 1,
+    "scope": "Taiping Houkui places within the Huangshan area",
+    "text": "North of the peaks, the old Taiping county makes a very different green. Taiping Houkui is long, straight and flat, two leaves folded round a bud, and comes from Shidacha, a large leaved local bush. Its core villages are Houkeng, the monkey hollow, with Hougang and Yanjiachun, and tea from the country around sells under the same name for much less. It has been a commercial tea since about 1900.",
+    "sourceIds": [
+      "taiping-houkui-regions-2024",
+      "wikipedia-taiping-houkui-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Taiping Houkui places within the Huangshan area",
+        "text": "North of the peaks, the old Taiping county makes a very different green. Taiping Houkui is long, straight and flat, two leaves folded round a bud, and comes from Shidacha, a large leaved local bush. Its core villages are Houkeng, the monkey hollow, with Hougang and Yanjiachun, and tea from the country around sells under the same name for much less. It has been a commercial tea since about 1900.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Villages, bush and date cited; line about another page cut",
+        "evidenceIds": [
+          "EVIDENCE-84AA06670E406A620E6F1572",
+          "EVIDENCE-BC2FB637573FA97D1E3E2159",
+          "EVIDENCE-56D6DF4C7A09C304E208A8D4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan:land",
+    "pageId": "huangshan",
+    "sectionKey": "land",
+    "label": "Cloud, pine and granite",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and landform of the range",
+    "text": "Peaks above 1,800 metres stand over a sea of clouds that covers much of the park on most days, and pines grow straight out of the rock. The same broken country runs down into the tea valleys, where the light is often soft and the nights are cool. That setting, more than any one village, is what people mean when they say a green tea tastes of Huangshan.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p17",
+      "wikipedia-huangshan-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Climate and landform of the range",
+        "text": "Peaks above 1,800 metres stand over a sea of clouds that covers much of the park on most days, and pines grow straight out of the rock. The same broken country runs down into the tea valleys, where the light is often soft and the nights are cool. That setting, more than any one village, is what people mean when they say a green tea tastes of Huangshan.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height and cloud read in the source",
+        "evidenceIds": [
+          "EVIDENCE-245DED7774937A173CE93081",
+          "EVIDENCE-440A364BCA185F57E69C5B1B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huangshan:maofeng",
     "pageId": "huangshan",
     "sectionKey": "maofeng",
@@ -669,290 +956,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-5AD4DEFC6FE5DB818428CDBB",
           "EVIDENCE-2DDEA605FC1EFF7D74268DA1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huqiu-township-anxi:where-it-is",
-    "pageId": "huqiu-township-anxi",
-    "sectionKey": "where-it-is",
-    "label": "The town called Huqiu",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huqiu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "湖邱",
-        "pinyin": "Hu Qiu",
-        "gloss": "lake mound"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and make-up.",
-    "text": "Huqiu is a town of Anxi county in southern Fujian. Its name began with the village where the town government sits, Hu Qiu, lake mound, a spot ringed by hills on four sides like a lake. It was later dressed up into the characters that echo Tiger Hill, the well known sight at Suzhou. Luoyan and Meizhuang are among its eighteen villages.",
-    "sourceIds": [
-      "wiki-huqiu-town-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and make-up.",
-        "text": "Huqiu is a town of Anxi county in southern Fujian. Its name began with the village where the town government sits, Hu Qiu, lake mound, a spot ringed by hills on four sides like a lake. It was later dressed up into the characters that echo Tiger Hill, the well known sight at Suzhou. Luoyan and Meizhuang are among its eighteen villages.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Name origin and villages read in the town article",
-        "evidenceIds": [
-          "EVIDENCE-0124298A92CD2B855CAB752E",
-          "EVIDENCE-552112A2A527FEA9A96122DB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ilam-tea:border-story",
-    "pageId": "ilam-tea",
-    "sectionKey": "border-story",
-    "label": "Tea that became Darjeeling",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "nepal",
-        "ilam"
-      ],
-      "name_any": [
-        "ilam",
-        "nepal",
-        "nepali"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "For more than a hundred years Ilam had tea gardens and no factory. The leaf was taken over the border and sold in Darjeeling. The bushes there were getting old, and the factories were glad to have it.\n\nSo some of what people drank as Darjeeling had grown in Nepal, and hardly anyone had heard of Ilam. It got its first factory in 1978.",
-    "sourceIds": [
-      "wikipedia-nepali-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "For more than a hundred years Ilam had tea gardens and no factory. The leaf was taken over the border and sold in Darjeeling. The bushes there were getting old, and the factories were glad to have it.\n\nSo some of what people drank as Darjeeling had grown in Nepal, and hardly anyone had heard of Ilam. It got its first factory in 1978.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-D25F2EDACEDD038DB2BD7AC4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ilam-tea:definition",
-    "pageId": "ilam-tea",
-    "sectionKey": "definition",
-    "label": "The other side of the hill from Darjeeling",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "nepal",
-        "ilam"
-      ],
-      "name_any": [
-        "ilam",
-        "nepal",
-        "nepali"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Ilam is in the east of Nepal, just over the border from Darjeeling, and the tea is a close relative. The first garden was planted at about 1,400 to 1,500 meters. The first picking starts at the end of March, light and delicate, with a yellow-green cup. The second, from May, is stronger. In the rains it turns dark and full. The autumn one tastes of musk.",
-    "sourceIds": [
-      "wikipedia-nepali-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Ilam is in the east of Nepal, just over the border from Darjeeling, and the tea is a close relative. The first garden was planted at about 1,400 to 1,500 meters. The first picking starts at the end of March, light and delicate, with a yellow-green cup. The second, from May, is stronger. In the rains it turns dark and full. The autumn one tastes of musk.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-3AC18DCB76F57C92AE216D47"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ilam-tea:son-in-law-story",
-    "pageId": "ilam-tea",
-    "sectionKey": "son-in-law-story",
-    "label": "A cup of tea everywhere he went",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "nepal",
-        "ilam"
-      ],
-      "name_any": [
-        "ilam",
-        "nepal",
-        "nepali"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Around 1873 Gajraj Singh Thapa went over to Darjeeling for a visit. He governed the east of Nepal, and he was married to the prime minister’s eldest daughter. Everywhere he went, somebody gave him a cup of tea. He liked it. He liked the look of the young bushes, too.\n\nHe went home and planted two gardens of his own, Ilam and Soktim. Those were the first in Nepal. Another account puts it ten years earlier.\n\nA signpost in Ilam tells it a little differently. It says that the first plants were a present from China to his father-in-law, the prime minister.",
-    "sourceIds": [
-      "wikipedia-gajraj-thapa",
-      "wikipedia-nepali-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Around 1873 Gajraj Singh Thapa went over to Darjeeling for a visit. He governed the east of Nepal, and he was married to the prime minister’s eldest daughter. Everywhere he went, somebody gave him a cup of tea. He liked it. He liked the look of the young bushes, too.\n\nHe went home and planted two gardens of his own, Ilam and Soktim. Those were the first in Nepal. Another account puts it ten years earlier.\n\nA signpost in Ilam tells it a little differently. It says that the first plants were a present from China to his father-in-law, the prime minister.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-D3B2E20FB6305865224DE6C9",
-          "EVIDENCE-4C2E57560ACF021DD1F01A34"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "india:history",
-    "pageId": "india",
-    "sectionKey": "history",
-    "label": "How an industry was built",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Colonial founding of the industry and its labour",
-    "text": "The Singpho people of the north east were drinking tea from local plants before the British took an interest. The first British tea garden followed at Chabua in Upper Assam in 1837, and commercial making began with the Assam Tea Company around 1840. Between 1848 and 1851 Robert Fortune carried plants and skilled workers out of China. Most of the plants died, and the workers' skill mattered more. The plantations relied heavily on indentured labour, much of it women, often recruited by coercion or trickery.",
-    "sourceIds": [
-      "wikipedia-history-tea-india"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Colonial founding of the industry and its labour",
-        "text": "The Singpho people of the north east were drinking tea from local plants before the British took an interest. The first British tea garden followed at Chabua in Upper Assam in 1837, and commercial making began with the Assam Tea Company around 1840. Between 1848 and 1851 Robert Fortune carried plants and skilled workers out of China. Most of the plants died, and the workers' skill mattered more. The plantations relied heavily on indentured labour, much of it women, often recruited by coercion or trickery.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates, Fortune and labour read in the history article",
-        "evidenceIds": [
-          "EVIDENCE-6D5EF599CD1567428CEAF719"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "india:known-for",
-    "pageId": "india",
-    "sectionKey": "known-for",
-    "label": "Three names, three landscapes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Character of Assam, Darjeeling and Nilgiri",
-    "text": "Three place names carry most of India's reputation. Assam is warm, low river country planted with its own large-leaf tea, the base of many strong red teas. Darjeeling is steep, cool hill country that grows mostly bushes of Chinese descent. The Nilgiris have two monsoons a year and spells of fog, and their brisk, fragrant tea goes largely into blends. Much of what the country grows it drinks itself, more than 70 percent of it.",
-    "sourceIds": [
-      "wikipedia-history-tea-india",
-      "wikipedia-nilgiri-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Character of Assam, Darjeeling and Nilgiri",
-        "text": "Three place names carry most of India's reputation. Assam is warm, low river country planted with its own large-leaf tea, the base of many strong red teas. Darjeeling is steep, cool hill country that grows mostly bushes of Chinese descent. The Nilgiris have two monsoons a year and spells of fog, and their brisk, fragrant tea goes largely into blends. Much of what the country grows it drinks itself, more than 70 percent of it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened",
-        "evidenceIds": [
-          "EVIDENCE-4AF5CF3CFBB2D386554B181F",
-          "EVIDENCE-7EC027E5AE6C7FE702C2B14C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "india:two-teas-why",
-    "pageId": "india",
-    "sectionKey": "two-teas-why",
-    "label": "Two teas domesticated apart",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA of sampled cultivated tea in China and India",
-    "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
-    "sourceIds": [
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "DNA of sampled cultivated tea in China and India",
-        "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened: 23 markers, 392 samples, three groups",
-        "evidenceIds": [
-          "EVIDENCE-74E54CE907E55BACE5679B0A"
         ]
       }
     ],

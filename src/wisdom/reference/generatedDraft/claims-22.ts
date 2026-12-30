@@ -5,6 +5,285 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "fukuoka-prefecture:where-it-is",
+    "pageId": "fukuoka-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Yame is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fukuoka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "八女茶",
+        "pinyin": "Yame-cha",
+        "gloss": "Yame tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yame and Fukuoka",
+    "text": "Fukuoka is the northern prefecture of Kyushu, and its tea name is Yame, a city in the mountainous south of the prefecture. Yame tea is grown in the city and the land around it and is known throughout Japan. On a label the word Yame usually says more than the word Fukuoka.",
+    "sourceIds": [
+      "wikipedia-en-yame-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yame and Fukuoka",
+        "text": "Fukuoka is the northern prefecture of Kyushu, and its tea name is Yame, a city in the mountainous south of the prefecture. Yame tea is grown in the city and the land around it and is known throughout Japan. On a label the word Yame usually says more than the word Fukuoka.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-7402E5F4EAAEB80B7FB6AF8B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fukuoka-prefecture:yame-monk-story",
+    "pageId": "fukuoka-prefecture",
+    "sectionKey": "yame-monk-story",
+    "label": "The hill that looked like Suzhou",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "fukuoka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "栄林周瑞",
+        "pinyin": "eirin shuzui",
+        "gloss": "Eirin Shuzui"
+      },
+      {
+        "original": "霊巌寺",
+        "pinyin": "reiganji",
+        "gloss": "the temple"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A Japanese monk called Eirin Shuzui studied for years at a temple on Lingyan Mountain, outside Suzhou in China. When he came home he brought tea seeds with him.\n\nNear Yame he came to a hillside that looked just like the one he had left. He stopped there and built a temple, and he gave it the same name as the old one. The village headman, Matsuo Tarogoro, helped him pay for it. Eirin gave him the seeds and showed him how to make tea. Most people say that was in 1423. One account says 1406.\n\nThe temple is still there. On the eighty-eighth night of spring they offer the new tea there in his memory.\n\nIt didn’t always go well. In 1887 the United States stopped letting poor tea in, and some of Yame’s tea couldn’t be sold there any more. But from 2001 on its gyokuro was judged the best in Japan twelve years in a row. Then one from Uji beat it.",
+    "sourceIds": [
+      "wikipedia-yamecha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "A Japanese monk called Eirin Shuzui studied for years at a temple on Lingyan Mountain, outside Suzhou in China. When he came home he brought tea seeds with him.\n\nNear Yame he came to a hillside that looked just like the one he had left. He stopped there and built a temple, and he gave it the same name as the old one. The village headman, Matsuo Tarogoro, helped him pay for it. Eirin gave him the seeds and showed him how to make tea. Most people say that was in 1423. One account says 1406.\n\nThe temple is still there. On the eighty-eighth night of spring they offer the new tea there in his memory.\n\nIt didn’t always go well. In 1887 the United States stopped letting poor tea in, and some of Yame’s tea couldn’t be sold there any more. But from 2001 on its gyokuro was judged the best in Japan twelve years in a row. Then one from Uji beat it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-EC58731F2FAE6000067FCB23",
+          "EVIDENCE-CD41761AC1D2D37841D79786"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gaba:brewing",
+    "pageId": "gaba",
+    "sectionKey": "brewing",
+    "label": "Brewing GABA oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "GABA oolong process kit",
+    "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "GABA oolong process kit",
+        "text": "In a cup or pot, steep it for about two to five minutes. It is forgiving of small changes in water temperature and steeping time. It can also be cold-brewed, steeped for some hours in the fridge.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "GABA oolong process kit",
+        "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gaba:common-impressions",
+    "pageId": "gaba",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "GABA oolong process kit",
+    "text": "Ripe, dried or stewed fruit such as apricot, honeyed sweetness, a smooth, round body, and little bitterness or astringency; often brown sugar or roasted grain, sometimes wood or spice, and a light fruity sourness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "GABA oolong process kit",
+        "text": "Ripe, dried or stewed fruit such as apricot, honeyed sweetness, a smooth, round body, and little bitterness or astringency; often brown sugar or roasted grain, sometimes wood or spice, and a light fruity sourness.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gaba:definition",
+    "pageId": "gaba",
+    "sectionKey": "definition",
+    "label": "What GABA oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [
+      {
+        "original": "佳葉龍茶",
+        "pinyin": "jiāyèlóng chá",
+        "gloss": "Jiayelong tea"
+      },
+      {
+        "original": "γ-氨基丁酸",
+        "pinyin": "γ ānjī dīngsuān",
+        "gloss": "gamma-aminobutyric acid"
+      }
+    ],
+    "rev": 1,
+    "scope": "GABA oolong process kit",
+    "text": "GABA tea names a way of making tea, not a plant or a place. GABA, gamma-aminobutyric acid, is an amino acid found in tea leaf, and the leaf is treated so that the finished tea holds much more of it than ordinary tea. It can be made as green, oolong or red tea; oolong is the form Taiwan is best known for, where the tea research station named its version GABA oolong. In Japan, where the method began, it was called Gabaron, and in Taiwan the trade name is Jiayelong.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "GABA oolong process kit",
+        "text": "GABA tea names a way of making tea, not a plant or a place. GABA, gamma-aminobutyric acid, is an amino acid found in tea leaf, and the leaf is treated so that the finished tea holds much more of it than ordinary tea. It can be made as green, oolong or red tea; oolong is the form Taiwan is best known for, where the tea research station named its version GABA oolong. In Japan, where the method began, it was called Gabaron, and in Taiwan the trade name is Jiayelong.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gaba:drum-story",
+    "pageId": "gaba",
+    "sectionKey": "drum-story",
+    "label": "Tea that holds its breath",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "GABA tea is made by shutting fresh leaves up without air. In the 1980s Dr Tsushida and his colleagues in Japan put leaves in a chamber full of nitrogen and left them there for six to ten hours. The leaves were still alive. They couldn’t breathe, and something in them changed. Almost all of one amino acid, glutamic acid, turned into another. That was GABA. The caffeine stayed as it was.\n\nThey tried it with green tea, oolong and red tea. It worked with all of them.\n\nBy the end of the 1980s it was on sale in Japan.",
+    "sourceIds": [
+      "wikipedia-gaba-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "GABA tea is made by shutting fresh leaves up without air. In the 1980s Dr Tsushida and his colleagues in Japan put leaves in a chamber full of nitrogen and left them there for six to ten hours. The leaves were still alive. They couldn’t breathe, and something in them changed. Almost all of one amino acid, glutamic acid, turned into another. That was GABA. The caffeine stayed as it was.\n\nThey tried it with green tea, oolong and red tea. It worked with all of them.\n\nBy the end of the 1980s it was on sale in Japan.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-DDBEFE01D192ECDBE81BF270"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gaba:history",
+    "pageId": "gaba",
+    "sectionKey": "history",
+    "label": "How GABA tea began",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "GABA oolong process kit",
+    "text": "The method was found in Japan, by Dr Tsushida and colleagues at the government tea research institute, and the finding is dated to 1987. The first Japanese teas had a stuffy, sour smell and taste, and Taiwan's tea research station changed the method and adapted it to oolong. It spread among Taiwanese makers, and Taiwan is now a main source of GABA tea sold abroad. It needs no special leaf: ordinary oolong types serve.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "GABA oolong process kit",
+        "text": "The method was found in Japan, by Dr Tsushida and colleagues at the government tea research institute, and the finding is dated to 1987. The first Japanese teas had a stuffy, sour smell and taste, and Taiwan's tea research station changed the method and adapted it to oolong. It spread among Taiwanese makers, and Taiwan is now a main source of GABA tea sold abroad. It needs no special leaf: ordinary oolong types serve.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "gaba:making",
     "pageId": "gaba",
     "sectionKey": "making",
@@ -48,6 +327,46 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the GABA oolong kit 2026-11-25; one word changed after approval (held to kept, hold to spell) because held is barred from public text",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gaba:students-story",
+    "pageId": "gaba",
+    "sectionKey": "students-story",
+    "label": "Thirty students and a cup of tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 2019 researchers in Sydney gave thirty students a cup of oolong. Some got GABA oolong and the others got ordinary oolong, and nobody was told which. There were 2 milligrams of GABA in the cup, about as much as three or four grains of sugar.\n\nHalf an hour later the students were less stressed. But that was so after the ordinary oolong as well, and the study couldn’t show that the GABA did more.\n\nNobody is sure it could. For a long time scientists thought that GABA you eat or drink never reaches the brain at all, and they still don’t agree.",
+    "sourceIds": [
+      "boonstra-gaba-2015",
+      "hinton-gaba-oolong-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 2019 researchers in Sydney gave thirty students a cup of oolong. Some got GABA oolong and the others got ordinary oolong, and nobody was told which. There were 2 milligrams of GABA in the cup, about as much as three or four grains of sugar.\n\nHalf an hour later the students were less stressed. But that was so after the ordinary oolong as well, and the study couldn’t show that the GABA did more.\n\nNobody is sure it could. For a long time scientists thought that GABA you eat or drink never reaches the brain at all, and they still don’t agree.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-ABB4B6A89AB038684DAE80C4",
+          "EVIDENCE-0F0A04B4621D023C6357FB75",
+          "EVIDENCE-6E9FD11B2A026C8B563FE287"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -657,291 +976,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; milling result corrected to what it reports",
         "evidenceIds": [
           "EVIDENCE-7CC66D7952D14C11B0915CE5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "georgian-tea:definition",
-    "pageId": "georgian-tea",
-    "sectionKey": "definition",
-    "label": "Red tea from the Black Sea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "georgia"
-      ],
-      "name_any": [
-        "georgian",
-        "liu cha",
-        "lao jin jao",
-        "chakvi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "劉茶",
-        "pinyin": "liú chá",
-        "gloss": "Liu’s tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Georgia grows red tea along its Black Sea coast and in the hills behind it, where it’s warm and rains a lot. The bushes came from China. The old ones grew from seed.\n\nPeople there still call the tea after the man who brought it, Liu’s tea. At one time Georgia grew more than nine tenths of all the tea in the Soviet Union.",
-    "sourceIds": [
-      "cppcc-liu-junzhou-2017",
-      "shanxi-daily-georgia-tea-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Georgia grows red tea along its Black Sea coast and in the hills behind it, where it’s warm and rains a lot. The bushes came from China. The old ones grew from seed.\n\nPeople there still call the tea after the man who brought it, Liu’s tea. At one time Georgia grew more than nine tenths of all the tea in the Soviet Union.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-1EDDE0D91D3DD917BAADD7F9",
-          "EVIDENCE-D0C7AC1C452B9BF5F370D71B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "georgian-tea:ferns-story",
-    "pageId": "georgian-tea",
-    "sectionKey": "ferns-story",
-    "label": "Under the ferns",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "georgia"
-      ],
-      "name_any": [
-        "georgian",
-        "liu cha",
-        "lao jin jao",
-        "chakvi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "When the Soviet Union fell apart, hardly anybody bought Georgian tea any more. The gardens were left alone. Wild ferns grew over them.\n\nIn 2016 a tea maker from China, Zhang Wanhu, came to bring some of them back. In one of them he could hardly see a tea bush. Most people who lived around it didn’t know what one looked like. He pushed the tall ferns aside, and there they were, full of green leaves.\n\nFor a while people had thought of digging the old bushes out and planting new ones. Then they saw the tea he made from them. Soon farmers were bringing him leaf from gardens fifteen and twenty kilometers away.\n\nBefore the pandemic, thirty or forty thousand Georgians went over the border every year to pick tea in Turkey. A hundred years earlier it was the Turks who came to Georgia for work. Turkey’s tea bushes came from Georgia. The page on Rize tea has that story.",
-    "sourceIds": [
-      "china-history-turkish-tea-2021",
-      "shanxi-daily-georgia-tea-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "When the Soviet Union fell apart, hardly anybody bought Georgian tea any more. The gardens were left alone. Wild ferns grew over them.\n\nIn 2016 a tea maker from China, Zhang Wanhu, came to bring some of them back. In one of them he could hardly see a tea bush. Most people who lived around it didn’t know what one looked like. He pushed the tall ferns aside, and there they were, full of green leaves.\n\nFor a while people had thought of digging the old bushes out and planting new ones. Then they saw the tea he made from them. Soon farmers were bringing him leaf from gardens fifteen and twenty kilometers away.\n\nBefore the pandemic, thirty or forty thousand Georgians went over the border every year to pick tea in Turkey. A hundred years earlier it was the Turks who came to Georgia for work. Turkey’s tea bushes came from Georgia. The page on Rize tea has that story.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-CC5EEE797CA0A7401653B54E",
-          "EVIDENCE-175487DE3FD22FBDABC5AEB7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "georgian-tea:liu-story",
-    "pageId": "georgian-tea",
-    "sectionKey": "liu-story",
-    "label": "The Chinese house by the sea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "georgia"
-      ],
-      "name_any": [
-        "georgian",
-        "liu cha",
-        "lao jin jao",
-        "chakvi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "劉峻周",
-        "pinyin": "liú jùnzhōu",
-        "gloss": "Liu Junzhou"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1893 a Russian tea merchant called Popov wanted to grow tea of his own in Georgia, on the Black Sea. He asked a young man in China who knew how, Liu Junzhou, twenty-three years old.\n\nLiu came with twelve tea workers and a great load of seeds and young plants. They were at sea for more than three months. Two of the twelve died of malaria while they were still building the factory. After three years they had tea.\n\nIn 1900 it won a gold medal at the world’s fair in Paris. The czar’s government gave Liu a medal, and after the revolution the Soviet government gave him another. People kept asking him to become a citizen. He kept saying no. In 1925 he took his whole family home to China, and he died in Harbin in 1939.\n\nHis house is still there, in Chakvi. The neighbors call it the Chinese house. You can still see him, too. In 1910 the Russian photographer Sergei Prokudin-Gorsky took a picture of him among his young tea plants. He had brought the bamboo behind him from China too.",
-    "sourceIds": [
-      "china-pictorial-liu-tea-2016",
-      "cppcc-liu-junzhou-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In 1893 a Russian tea merchant called Popov wanted to grow tea of his own in Georgia, on the Black Sea. He asked a young man in China who knew how, Liu Junzhou, twenty-three years old.\n\nLiu came with twelve tea workers and a great load of seeds and young plants. They were at sea for more than three months. Two of the twelve died of malaria while they were still building the factory. After three years they had tea.\n\nIn 1900 it won a gold medal at the world’s fair in Paris. The czar’s government gave Liu a medal, and after the revolution the Soviet government gave him another. People kept asking him to become a citizen. He kept saying no. In 1925 he took his whole family home to China, and he died in Harbin in 1939.\n\nHis house is still there, in Chakvi. The neighbors call it the Chinese house. You can still see him, too. In 1910 the Russian photographer Sergei Prokudin-Gorsky took a picture of him among his young tea plants. He had brought the bamboo behind him from China too.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-0C4B115C1BE545D8F3F8AECC",
-          "EVIDENCE-735EF2620C86E9E019830DAF",
-          "EVIDENCE-4FD6469487ACD1C5D408BAC4",
-          "EVIDENCE-CB54888864AAF0B47CF2B444"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ginseng-oolong:coating",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "coating",
-    "label": "The coating",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "making",
-    "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "making",
-        "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 3 independent places agree on the coating and roots",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ginseng-oolong:definition",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "definition",
-    "label": "What ginseng oolong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "人参乌龙",
-        "pinyin": "ren shen wu long",
-        "gloss": "ginseng oolong"
-      },
-      {
-        "original": "兰贵人",
-        "pinyin": "lan gui ren",
-        "gloss": "a trade name for it"
-      }
-    ],
-    "rev": 1,
-    "scope": "the style",
-    "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the style",
-        "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Trade common knowledge in 3 places; decorative citation removed",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ginseng-oolong:ginseng-name",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "ginseng-name",
-    "label": "Which ginseng",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the word ginseng in trade",
-    "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
-    "sourceIds": [
-      "sandasi-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the word ginseng in trade",
-        "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; species list and substitution warning match",
-        "evidenceIds": [
-          "EVIDENCE-8F84B9C38F0E15C08D861139",
-          "EVIDENCE-CA3D635661272DC4B4A0191D"
         ]
       }
     ],

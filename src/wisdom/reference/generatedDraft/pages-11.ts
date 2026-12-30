@@ -5,6 +5,51 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "lingyun-bai-hao",
+    "slug": "lingyun-bai-hao",
+    "kind": "tea_type",
+    "label": "Lingyun Bai Hao",
+    "visibility": "public",
+    "nativeName": "凌云白毫",
+    "parentId": "green",
+    "madeIn": [
+      "guangxi"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "cao-tea-hairs-2020",
+      "sohu-lingyun-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The tree with furry leaves",
+        "sourceIds": [
+          "sohu-lingyun-2022"
+        ]
+      },
+      {
+        "key": "six-teas",
+        "label": "One leaf, six teas",
+        "sourceIds": [
+          "sohu-lingyun-2022"
+        ]
+      },
+      {
+        "key": "down-why",
+        "label": "What is in the down",
+        "sourceIds": [
+          "cao-tea-hairs-2020"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "liu-an",
     "slug": "liu-an",
     "kind": "tea_type",
@@ -915,44 +960,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Reading the tea’s name",
         "sourceIds": [
           "teajia-mahei-red"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "malaysian-returned-liu-bao",
-    "slug": "malaysian-returned-liu-bao",
-    "kind": "named_tea",
-    "label": "Malaysian Returned Liu Bao",
-    "visibility": "public",
-    "nativeName": "马来回流六堡茶",
-    "classOf": "liu-bao",
-    "sourceIds": [
-      "cns-malaysia-liubao-trade",
-      "guangxi-archives-liubao",
-      "teajia-malaysian-returned"
-    ],
-    "sections": [
-      {
-        "key": "returned",
-        "label": "Why the tea is called “returned”",
-        "sourceIds": [
-          "cns-malaysia-liubao-trade",
-          "teajia-malaysian-returned"
-        ]
-      },
-      {
-        "key": "river-trade",
-        "label": "The river route to Malaya",
-        "sourceIds": [
-          "guangxi-archives-liubao"
-        ]
-      },
-      {
-        "key": "tea-came-back",
-        "label": "How older tea found its way back",
-        "sourceIds": [
-          "cns-malaysia-liubao-trade"
         ]
       }
     ]

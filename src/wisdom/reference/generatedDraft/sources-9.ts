@@ -5,6 +5,87 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-zh-arai",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Arai Kokichiro",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-tw/%E6%96%B0%E4%BA%95%E8%80%95%E5%90%89%E9%83%8E"
+  },
+  {
+    "sourceId": "wikipedia-zh-assam",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Assam black tea",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E9%98%BF%E8%90%A8%E5%A7%86%E7%BA%A2%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-baozhong",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Baozhong tea",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8C%85%E7%A8%AE%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-chiang-a-hsin",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jiang Axin",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%A7%9C%E9%98%BF%E6%96%B0"
+  },
+  {
+    "sourceId": "wikipedia-zh-chiayi",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Chiayi County",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%98%89%E7%BE%A9%E7%B8%A3"
+  },
+  {
+    "sourceId": "wikipedia-zh-chinatea-2026",
+    "publisher": "Wikipedia (Chinese)",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "China Tea Co., Ltd.",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8C%B6%E5%85%AC%E5%8F%B8"
+  },
+  {
+    "sourceId": "wikipedia-zh-dayuling",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Da Yu Ling",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E7%A6%B9%E5%B6%BA"
+  },
+  {
+    "sourceId": "wikipedia-zh-dongding",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Dong Ding oolong tea",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%87%8D%E9%A0%82%E7%83%8F%E9%BE%8D%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-formosensis",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Taiwan mountain tea (Camellia formosensis)",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%81%A3%E5%B1%B1%E8%8C%B6"
+  },
+  {
     "sourceId": "wikipedia-zh-fushoushan",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -95,6 +176,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E8%B0%B7%E5%82%A3%E6%97%8F%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF"
   },
   {
+    "sourceId": "wikipedia-zh-john-dodd",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "John Dodd",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E7%B4%84%E7%BF%B0%C2%B7%E9%99%B6%E5%BE%B7"
+  },
+  {
     "sourceId": "wikipedia-zh-kunming-factory-2026",
     "publisher": "Wikipedia (Chinese)",
     "publisherRoleLabel": "Encyclopedia",
@@ -174,6 +264,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E7%BE%8E%E4%BA%BA%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-ouyang-lun",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Ouyang Lun",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%AD%90%E9%99%BD%E5%80%AB"
   },
   {
     "sourceId": "wikipedia-zh-pinghe",
@@ -372,6 +471,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E6%B0%B8%E5%BE%B7%E5%8E%BF"
+  },
+  {
+    "sourceId": "wikipedia-zh-zhang-naimiao",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhang Naimiao",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%BC%B5%E8%BF%BA%E5%A6%99"
   },
   {
     "sourceId": "wikipedia-zh-zhejiang-2026",
@@ -599,6 +707,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.news.cn/politics/2021-11/02/c_1128022258.htm"
   },
   {
+    "sourceId": "xinhua-tianquan-porters-2019",
+    "publisher": "Xinhua, on Sina",
+    "publisherRoleLabel": "News report",
+    "title": "The porters of Tianquan",
+    "author": "",
+    "publishedDate": "2019-05-17",
+    "url": "https://k.sina.cn/article_2810373291_a782e4ab020014qg4.html"
+  },
+  {
     "sourceId": "xinhua-yingde-red-2023",
     "publisher": "Xinhua, carried by Phoenix News",
     "publisherRoleLabel": "News report",
@@ -786,122 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://yeeonteaco.com/pages/about-us"
-  },
-  {
-    "sourceId": "yiwu-tribute-tea-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Tribute tea)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
-  },
-  {
-    "sourceId": "yu-2026",
-    "publisher": "LWT",
-    "publisherRoleLabel": "Original research",
-    "title": "Exogenous inoculation of Klebsiella and Saccharomyces enhances core community stability and tea quality in short-term piling fermentation of Tianjian dark tea",
-    "author": "Yu et al.",
-    "publishedDate": "2026",
-    "url": "https://europepmc.org/article/AGR/IND609455143"
-  },
-  {
-    "sourceId": "yuan-gao-tea-mountain-poem",
-    "publisher": "Wikisource, from the Complete Tang Poems",
-    "publisherRoleLabel": "Tang dynasty poem",
-    "title": "Poem of the Tea Mountain",
-    "author": "Yuan Gao",
-    "publishedDate": "780s",
-    "url": "https://zh.wikisource.org/wiki/%E8%8C%B6%E5%B1%B1%E8%A9%A9"
-  },
-  {
-    "sourceId": "yue-2023-wuyi-aroma",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Aroma characteristics of Wuyi rock tea prepared from 16 different tea plant varieties",
-    "author": "Chuan Yue et al.",
-    "publishedDate": "2023-03",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945420/"
-  },
-  {
-    "sourceId": "zh-wikipedia-luxi-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Luxi Township, Qimen County",
-    "author": "",
-    "publishedDate": "2026-01",
-    "url": "https://zh.wikipedia.org/wiki/%E8%8A%A6%E6%BA%AA%E4%B9%A1_(%E7%A5%81%E9%97%A8%E5%8E%BF)"
-  },
-  {
-    "sourceId": "zh-wikipedia-yangloudong-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yangloudong",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://zh.wikipedia.org/wiki/%E7%BE%8A%E6%A5%BC%E6%B4%9E"
-  },
-  {
-    "sourceId": "zhai-twelve-yellow-teas-2024",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Metabolomics and electronic sensor technology across 12 representative yellow teas",
-    "author": "",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10805769/"
-  },
-  {
-    "sourceId": "zhang-puerh-raw-material-2022",
-    "publisher": "Foods (MDPI)",
-    "publisherRoleLabel": "Original research",
-    "title": "Discriminant Analysis of Pu-Erh Tea of Different Raw Materials Based on Phytochemicals Using Chemometrics",
-    "author": "Shao-Rong Zhang and others",
-    "publishedDate": "2022-02",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8909724/"
-  },
-  {
-    "sourceId": "zhang-stems-2022",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Exploring the Quality and Application Potential of the Remaining Tea Stems after the Postharvest Tea Leaves: The Example of Lu'an Guapian Tea",
-    "author": "Zhang Wenjun and colleagues",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9368606/"
-  },
-  {
-    "sourceId": "zhang-storage-environments-2026",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of the key metabolites in the raw Pu-erh tea under different storage environments",
-    "author": "Zhang J and others",
-    "publishedDate": "2026-05",
-    "url": "https://europepmc.org/article/MED/42215095"
-  },
-  {
-    "sourceId": "zhang-tieguanyin-genome-2021",
-    "publisher": "Nature Genetics",
-    "publisherRoleLabel": "Original research",
-    "title": "Haplotype-resolved genome assembly provides insights into evolutionary history of the tea plant Camellia sinensis",
-    "author": "Zhang and others",
-    "publishedDate": "2021-08",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8346365/"
-  },
-  {
-    "sourceId": "zhang-wuyi-2024",
-    "publisher": "Plants",
-    "publisherRoleLabel": "Original research",
-    "title": "Volatilomics and Macro-Composition Analyses of Primary Wuyi Rock Teas of Rougui and Shuixian Cultivars from Different Production Areas",
-    "author": "Lixuan Zhang et al.",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11359256/"
-  },
-  {
-    "sourceId": "zhao-2014-taliensis",
-    "publisher": "BMC Plant Biology",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic diversity and domestication origin of tea plant Camellia taliensis as revealed by microsatellite markers",
-    "author": "Zhao Dong-wei et al.",
-    "publishedDate": "2014-01",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890520/"
   }
 ];

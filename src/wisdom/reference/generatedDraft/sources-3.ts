@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2018-12-p43",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Masterpiece Era: Red Mark",
+    "author": "Chen Zhitong",
+    "publishedDate": "2018-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2018-12-p53",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Masterpiece Era: Blue Mark",
+    "author": "Chen Zhitong",
+    "publishedDate": "2018-12",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2019-03-p17",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -527,6 +545,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://labs.psych.ucsb.edu/schooler/jonathan/node/1346"
   },
   {
+    "sourceId": "hinton-gaba-oolong-2019",
+    "publisher": "Frontiers in Nutrition",
+    "publisherRoleLabel": "Study",
+    "title": "Effect of GABA-Fortified Oolong Tea on Reducing Stress in a University Student Cohort",
+    "author": "",
+    "publishedDate": "2019",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6443991/"
+  },
+  {
     "sourceId": "hong-benshan-2023",
     "publisher": "Heliyon",
     "publisherRoleLabel": "Original research",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2023-07-01",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10314514/"
-  },
-  {
-    "sourceId": "jingmai-bulang-dai-jee-2023",
-    "publisher": "Journal of Ethnobiology and Ethnomedicine",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Traditional management of ancient Pu'er teagardens in Jingmai Mountains in Yunnan of China, a designated Globally Important Agricultural Heritage Systems site (Li, Zhang, Fan, Cheng et al.)",
-    "author": "",
-    "publishedDate": "2023-07-01",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10314514/"
-  },
-  {
-    "sourceId": "jino-people-zhwiki",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jino people (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%9F%BA%E8%AF%BA%E6%97%8F"
-  },
-  {
-    "sourceId": "kangzhuan-theabrownins-2022",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Green extraction, chemical composition, and in vitro antioxidant activity of theabrownins from Kangzhuan dark tea",
-    "author": "",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9589173/"
   }
 ];

@@ -469,6 +469,33 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "dark:son-in-law-story",
+    "pageId": "dark",
+    "sectionKey": "son-in-law-story",
+    "label": "The emperor’s son-in-law",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark"
+    },
+    "terms": [
+      {
+        "original": "歐陽倫",
+        "pinyin": "ōuyáng lún",
+        "gloss": "Ouyang Lun"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "For a long time China paid for its war horses with tea. The people beyond the western border had the horses and wanted the tea, so the first Ming emperor kept that trade for himself. Anyone else who took tea over the border could be put to death.\n\nHis own son-in-law did it. Ouyang Lun was married to the emperor’s daughter, Princess Anqing. When he was sent west on official business he had tea from Sichuan carried out and sold, again and again. Even high officials didn’t dare to ask about it.\n\nHe had a servant, Zhou Bao, who was even worse. He once made the local officials find him fifty carts. And at the checkpoint by a river bridge near Lanzhou he beat the man in charge.\n\nThat man was only a small official at a bridge. But he reported it, all the way up to the emperor.\n\nIn the summer of 1397 the emperor ordered his son-in-law to die. Zhou Bao was executed, and the tea was taken. The man at the bridge got a letter of thanks.\n\nThe old record says only that the tea came from Sichuan.",
+    "sourceIds": [
+      "wikipedia-zh-ouyang-lun",
+      "xinhua-tianquan-porters-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dark:why",
     "pageId": "dark",
     "sectionKey": "why",
@@ -918,42 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "black-tea-assamica-processing-metabolomics-2024"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dian-hong:old-tree-and-sun-dried",
-    "pageId": "dian-hong",
-    "sectionKey": "old-tree-and-sun-dried",
-    "label": "Old-tree and sun-dried red",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old trees"
-      },
-      {
-        "original": "晒红",
-        "pinyin": "shài hóng",
-        "gloss": "sun-dried red"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Two newer branches sell under the Yunnan red name. Old-tree red is made from old tea trees; it is priced higher, and there is no agreed definition or standard for it. Sun-dried red is red tea whose last drying is done in the strong spring sun of the mountains rather than over heat, a choice of process and not a separate kind of tea. The trade does not agree whether either should be called Dian Hong.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

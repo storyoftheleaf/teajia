@@ -5,6 +5,259 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "gunpowder:definition",
+    "pageId": "gunpowder",
+    "sectionKey": "definition",
+    "label": "What gunpowder tea is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "gunpowder"
+      ]
+    },
+    "terms": [
+      {
+        "original": "珠茶",
+        "pinyin": "zhū chá",
+        "gloss": "pearl tea"
+      },
+      {
+        "original": "平水",
+        "pinyin": "píngshuǐ",
+        "gloss": "Pingshui"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.\n\nThe English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.",
+    "sourceIds": [
+      "wikipedia-gunpowder-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.\n\nThe English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-B128E86931AA0C95A90C6A36"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gunpowder:dyed-green",
+    "pageId": "gunpowder",
+    "sectionKey": "dyed-green",
+    "label": "The men with blue hands",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "gunpowder"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Buyers abroad wanted green tea of every kind to look evenly green, so some workshops made it so. When the Scottish plant hunter Robert Fortune watched green tea being finished for export in the middle of the 1800s, the workmen’s hands were blue. The man in charge was grinding Prussian blue, a paint colour, with gypsum, the mineral in plaster, and the powder went into the leaf. The people there did not colour the tea they drank themselves.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Buyers abroad wanted green tea of every kind to look evenly green, so some workshops made it so. When the Scottish plant hunter Robert Fortune watched green tea being finished for export in the middle of the 1800s, the workmen’s hands were blue. The man in charge was grinding Prussian blue, a paint colour, with gypsum, the mineral in plaster, and the powder went into the leaf. The people there did not colour the tea they drank themselves.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gunpowder:morocco",
+    "pageId": "gunpowder",
+    "sectionKey": "morocco",
+    "label": "How it came to Morocco",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "gunpowder"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Gunpowder found its lasting home in Morocco, with fresh mint and sugar. The usual story is that the Crimean War shut British merchants out of the Baltic in the 1850s, and they sold their tea in Moroccan ports instead. A historian of Moroccan tea, Graham Cornwell, went looking for the source of that story and found that nobody who tells it gives one. A British traveller in the 1840s, James Richardson, already found tea being drunk there all day long.",
+    "sourceIds": [
+      "wikipedia-maghrebi-mint-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Gunpowder found its lasting home in Morocco, with fresh mint and sugar. The usual story is that the Crimean War shut British merchants out of the Baltic in the 1850s, and they sold their tea in Moroccan ports instead. A historian of Moroccan tea, Graham Cornwell, went looking for the source of that story and found that nobody who tells it gives one. A British traveller in the 1840s, James Richardson, already found tea being drunk there all day long.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-B811FA2722E82E4FEFC08B35",
+          "EVIDENCE-327A716E8DB58FA0A5A9DB6D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gushu:age-and-plantation",
+    "pageId": "gushu",
+    "sectionKey": "age-and-plantation",
+    "label": "How old, and how it differs from plantation tea",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gushu"
+    },
+    "terms": [
+      {
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "How old a tree must be (the common 100-year line and stricter lines), the disputed big-tree tier, and old trees against plantation bushes.",
+    "text": "The line most often drawn is 100 years. Some drinkers and sellers hold gushu to a stricter 300 years. You will also meet da shu, big tree: some Chinese sources use it for the same thing as gushu, and one market scheme in English sets it apart as trees of about 50 to 100 years. Either way, both grow as full trees. Plantation tea, tai di cha, is the other end: low, clipped bushes set in rows on terraces from about the 1970s, planted for yield and easy picking. So the word separates old trees from plantation bushes, but where the age line falls is not settled.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How old a tree must be (the common 100-year line and stricter lines), the disputed big-tree tier, and old trees against plantation bushes.",
+        "text": "The line most often drawn is 100 years. Some drinkers and sellers hold gushu to a stricter 300 years. You will also meet da shu, big tree: some Chinese sources use it for the same thing as gushu, and one market scheme in English sets it apart as trees of about 50 to 100 years. Either way, both grow as full trees. Plantation tea, tai di cha, is the other end: low, clipped bushes set in rows on terraces from about the 1970s, planted for yield and easy picking. So the word separates old trees from plantation bushes, but where the age line falls is not settled.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim matches the research note: the 100-year line, the stricter 300-year line, the disputed meaning of da shu shown as disputed, old trees as full trees, and plantation bushes in rows from about the 1970s for yield; the numbers carry meaning, it has no em dashes and no hype, and grade is kept apart from type and place.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gushu:age-and-plantation-why",
+    "pageId": "gushu",
+    "sectionKey": "age-and-plantation-why",
+    "label": "Why an old tree tastes different",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gushu"
+    },
+    "terms": [
+      {
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old tree"
+      }
+    ],
+    "rev": 2,
+    "scope": "Why an old tree tastes different: the 2022 Lincang comparison of old gardens and plantations.",
+    "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness, and a lower ratio of tea polyphenols to free amino acids, which tea science reads as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
+    "sourceIds": [
+      "ancient-tea-plantations-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why an old tree tastes different: the 2022 Lincang comparison of old gardens and plantations.",
+        "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness: 3.43% against 2.81%. Its ratio of tea polyphenols to free amino acids was lower, 9.08 against 10.74, and tea science reads a lower ratio as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian said push, 2026-12-15 10:17 (thread Create a tea writing schema). Every figure is in Yang et al., BMC Plant Biology 2022 (PMC9097118), abstract and Table 1: free amino acids 3.43% vs 2.81%, polyphenol to amino acid ratio 9.08 vs 10.74, more caffeine and richer soil in gardens over 100 years old at five Lincang sites. The closing line only joins that chemistry to what drinkers say.",
+        "evidenceIds": [
+          "EVIDENCE-D9D746804FE08026DAF5B0C6",
+          "EVIDENCE-5134300D72D15BB42CF00BBF"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Why an old tree tastes different: the 2022 Lincang comparison of old gardens and plantations.",
+        "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness, and a lower ratio of tea polyphenols to free amino acids, which tea science reads as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+        "evidenceIds": [
+          "EVIDENCE-D9D746804FE08026DAF5B0C6",
+          "EVIDENCE-5134300D72D15BB42CF00BBF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gushu:definition",
+    "pageId": "gushu",
+    "sectionKey": "definition",
+    "label": "What Gushu means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gushu"
+    },
+    "terms": [
+      {
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Gushu means: a word about the tree (old tea trees), not a style, used on raw, ripe, red and white tea from Yunnan.",
+    "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What Gushu means: a word about the tree (old tea trees), not a style, used on raw, ripe, red and white tea from Yunnan.",
+        "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim is in the research note's commonly agreed list: gushu means old tree (point 1), old trees rather than plantation bushes (point 4), and a word about the tree used on raw and ripe pu'er, red and white tea (point 3); it keeps grade and type apart, follows the page rules and house voice, and adds nothing invented.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "gushu:on-ripe-and-red",
     "pageId": "gushu",
     "sectionKey": "on-ripe-and-red",
@@ -693,289 +946,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-86AF72008FF4094458CD1BF7"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hadong-tea:definition",
-    "pageId": "hadong-tea",
-    "sectionKey": "definition",
-    "label": "Korea’s half-wild tea valley",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea",
-        "south korea",
-        "hadong"
-      ],
-      "name_any": [
-        "hadong",
-        "hwagae",
-        "jirisan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "河東",
-        "pinyin": "hadong",
-        "gloss": "Hadong"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Hadong is in the south of Korea, at the foot of a mountain called Jirisan. Tea came here from Tang China. In one side valley, Hwagae, the bushes don’t stand in rows. They grow among other trees and out of cracks in the rock, wherever there’s room.\n\nThe best known tea from here is green, fired by hand in an iron cauldron.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p27",
-      "liu-mingshan-korea-tea-2021",
-      "peoples-daily-tea-landscapes-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Hadong is in the south of Korea, at the foot of a mountain called Jirisan. Tea came here from Tang China. In one side valley, Hwagae, the bushes don’t stand in rows. They grow among other trees and out of cracks in the rock, wherever there’s room.\n\nThe best known tea from here is green, fired by hand in an iron cauldron.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-30FF824E9D9C21B568F749E3",
-          "EVIDENCE-E7B3329A692AC403E8CA5C16",
-          "EVIDENCE-F4688E62FD218201741096DA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hadong-tea:infant-story",
-    "pageId": "hadong-tea",
-    "sectionKey": "infant-story",
-    "label": "Tea like a baby’s milk",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea",
-        "south korea",
-        "hadong"
-      ],
-      "name_any": [
-        "hadong",
-        "hwagae",
-        "jirisan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "孺茶",
-        "pinyin": "yucha",
-        "gloss": "infant’s tea"
-      },
-      {
-        "original": "李奎報",
-        "pinyin": "yi gyubo",
-        "gloss": "Yi Gyubo"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Later the kings of Korea had their own tea garden in the valley. It was miles across. The tea was soft and thick, like the milk a baby drinks, and so they called it infant’s tea.\n\nYi Gyubo, one of the great poets of the time, once saw some fresh spring tea and thought about the people who had picked it. They had pushed their way through vines, with wild animals about. And the first picking always went to the king.\n\nBurn the hills, he wrote, burn the fields, and stop the tax on tea.",
-    "sourceIds": [
-      "netease-yi-kyubo-2024",
-      "sina-jeonnam-tea-2013"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Later the kings of Korea had their own tea garden in the valley. It was miles across. The tea was soft and thick, like the milk a baby drinks, and so they called it infant’s tea.\n\nYi Gyubo, one of the great poets of the time, once saw some fresh spring tea and thought about the people who had picked it. They had pushed their way through vines, with wild animals about. And the first picking always went to the king.\n\nBurn the hills, he wrote, burn the fields, and stop the tax on tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-8D06B9E32AF451E900558CF8",
-          "EVIDENCE-884ACA6DB55CCF8CDC3AA7EE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hadong-tea:left-alone-story",
-    "pageId": "hadong-tea",
-    "sectionKey": "left-alone-story",
-    "label": "Left alone for three hundred years",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea",
-        "south korea",
-        "hadong"
-      ],
-      "name_any": [
-        "hadong",
-        "hwagae",
-        "jirisan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "From the late 1600s Korea’s rulers had little time for Buddhism. The temples emptied, and the tea gardens had belonged to the temples. The bushes were left to themselves.\n\nMonks came back in the 1960s and began to make tea again. By then the bushes had been growing as they liked for a very long time. Nobody had pulled them out to plant neat rows for machines, so the old way of growing was still there. In 2017 the United Nations put it on its list of the world’s important farming heritage.\n\nOne tree in Hadong is said to be more than eight hundred years old, the oldest tea tree in Korea. People call it the thousand year tea.",
-    "sourceIds": [
-      "hadong-chloroplast-2024",
-      "peoples-daily-tea-landscapes-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "From the late 1600s Korea’s rulers had little time for Buddhism. The temples emptied, and the tea gardens had belonged to the temples. The bushes were left to themselves.\n\nMonks came back in the 1960s and began to make tea again. By then the bushes had been growing as they liked for a very long time. Nobody had pulled them out to plant neat rows for machines, so the old way of growing was still there. In 2017 the United Nations put it on its list of the world’s important farming heritage.\n\nOne tree in Hadong is said to be more than eight hundred years old, the oldest tea tree in Korea. People call it the thousand year tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-AD831ACB081E7487CF3EA29C",
-          "EVIDENCE-C998FBDA95F3E2ECB04DD357"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hai-di-lao-zhen:definition",
-    "pageId": "hai-di-lao-zhen",
-    "sectionKey": "definition",
-    "label": "A needle from the sea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hai-di-lao-zhen"
-    },
-    "terms": [
-      {
-        "original": "海底捞针",
-        "pinyin": "hai di lao zhen",
-        "gloss": "to fish a needle from the bottom of the sea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name story and scent family",
-    "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name story and scent family",
-        "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the name read in the Phoenix Mountain article",
-        "evidenceIds": [
-          "EVIDENCE-FB241E2B910BB28657B02639"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hanoi-lotus-tea:definition",
-    "pageId": "hanoi-lotus-tea",
-    "sectionKey": "definition",
-    "label": "Green tea that smells of West Lake lotus",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "vietnam",
-        "hanoi"
-      ],
-      "name_any": [
-        "lotus tea",
-        "tra sen",
-        "west lake",
-        "lotus scented"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "This is Vietnamese green tea that has been given the smell of lotus flowers from West Lake, in Hanoi. The part that matters most is the small white tips on the threads inside the flower. People call them lotus rice.\n\nThe tips are spread between layers of dry tea, left there for a day or more, sifted out and replaced with fresh ones. That’s done five to eight times and can take weeks. A kilo of the best tea needs about a thousand flowers.\n\nThere’s a quick way too. You put a little tea inside a whole flower, close it, and leave it for a day or two.",
-    "sourceIds": [
-      "wikipedia-lotus-tea-vietnam"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "This is Vietnamese green tea that has been given the smell of lotus flowers from West Lake, in Hanoi. The part that matters most is the small white tips on the threads inside the flower. People call them lotus rice.\n\nThe tips are spread between layers of dry tea, left there for a day or more, sifted out and replaced with fresh ones. That’s done five to eight times and can take weeks. A kilo of the best tea needs about a thousand flowers.\n\nThere’s a quick way too. You put a little tea inside a whole flower, close it, and leave it for a day or two.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-E00DC34078B42B911064576B",
-          "EVIDENCE-B39F83AF9804D1846C3D2AAA",
-          "EVIDENCE-DCB293721BFAFF8E67F4C8A1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hanoi-lotus-tea:dew-story",
-    "pageId": "hanoi-lotus-tea",
-    "sectionKey": "dew-story",
-    "label": "The girl who sold the flowers",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "vietnam",
-        "hanoi"
-      ],
-      "name_any": [
-        "lotus tea",
-        "tra sen",
-        "west lake",
-        "lotus scented"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Hanoi’s lotus tea is green tea that takes its smell from lotus flowers. People like to say that Tu Duc, who was emperor of Vietnam in the 1800s, sent boats out on the city’s West Lake at dawn to collect the dew from the lotus leaves. He wanted it for his tea. No palace record has been found that says so.\n\nOne of the people who make it is Nguyen Thi Dan. She was nine when she began to carry lotus flowers into the old town and sell them. The rich families there bought them to scent their own tea at home. She taught herself to do it too.\n\nIn her family they pick the flowers before the sun is up, because that’s when the smell is strongest. Then they pull off the petals and take out the white tips by hand.\n\nAt a hundred and one she was still at it, together with her family.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Hanoi’s lotus tea is green tea that takes its smell from lotus flowers. People like to say that Tu Duc, who was emperor of Vietnam in the 1800s, sent boats out on the city’s West Lake at dawn to collect the dew from the lotus leaves. He wanted it for his tea. No palace record has been found that says so.\n\nOne of the people who make it is Nguyen Thi Dan. She was nine when she began to carry lotus flowers into the old town and sell them. The rich families there bought them to scent their own tea at home. She taught herself to do it too.\n\nIn her family they pick the flowers before the sun is up, because that’s when the smell is strongest. Then they pull off the petals and take out the white tips by hand.\n\nAt a hundred and one she was still at it, together with her family.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

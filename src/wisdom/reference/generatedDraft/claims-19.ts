@@ -5,6 +5,209 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "duyun-maojian:letter-story",
+    "pageId": "duyun-maojian",
+    "sectionKey": "letter-story",
+    "label": "Tea in the post",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "duyun",
+        "guizhou"
+      ],
+      "name_any": [
+        "duyun"
+      ]
+    },
+    "terms": [
+      {
+        "original": "譚修楷",
+        "pinyin": "tán xiūkǎi",
+        "gloss": "Tan Xiukai"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In April 1956 five people who worked for the township in the hills outside Duyun, in Guizhou, had an idea. They would send some of their tea to Chairman Mao.\n\nEight young women went up and picked from the wild bushes. It was made into a kilo and a half of the local tea, called fish hook tea for its shape, as good as they could make it. Tan Xiukai carried it to the post office and sent it to Beijing.\n\nAn answer came. The tea was very good, it said. Plant more of it on the slopes. You could call it Maojian.\n\nThe name stuck, and people have told the story ever since.\n\nIn April 2017 Tan Xiukai was eighty-eight. His children took him by the arms and helped him down the front steps, and four generations of them walked up to the tea together. He told them how to pick it. His son and one daughter took turns at the pan, and another daughter minded the fire.",
+    "sourceIds": [
+      "sina-duyun-tan-xiukai-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In April 1956 five people who worked for the township in the hills outside Duyun, in Guizhou, had an idea. They would send some of their tea to Chairman Mao.\n\nEight young women went up and picked from the wild bushes. It was made into a kilo and a half of the local tea, called fish hook tea for its shape, as good as they could make it. Tan Xiukai carried it to the post office and sent it to Beijing.\n\nAn answer came. The tea was very good, it said. Plant more of it on the slopes. You could call it Maojian.\n\nThe name stuck, and people have told the story ever since.\n\nIn April 2017 Tan Xiukai was eighty-eight. His children took him by the arms and helped him down the front steps, and four generations of them walked up to the tea together. He told them how to pick it. His son and one daughter took turns at the pan, and another daughter minded the fire.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-06B920FC8D7E0790688CCF75",
+          "EVIDENCE-DF2E849DF37A20A8FC9D8E90"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "enshi-yulu:definition",
+    "pageId": "enshi-yulu",
+    "sectionKey": "definition",
+    "label": "What Enshi Yulu is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_includes": [
+        "enshi",
+        "yulu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "恩施玉露",
+        "pinyin": "ēnshī yùlù",
+        "gloss": "Enshi jade dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
+    "sourceIds": [
+      "ihchina-enshi-yulu",
+      "tea-society-enshi-yulu-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-8FFDCDC33CCC66F587C1D1B1",
+          "EVIDENCE-641CE00E555FA2940A747F37",
+          "EVIDENCE-1EB2E72F0465A5E22756CA45"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "enshi-yulu:history",
+    "pageId": "enshi-yulu",
+    "sectionKey": "history",
+    "label": "One word changed in the war",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_includes": [
+        "enshi",
+        "yulu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "玉绿",
+        "pinyin": "yù lǜ",
+        "gloss": "jade green"
+      },
+      {
+        "original": "玉露",
+        "pinyin": "yù lù",
+        "gloss": "jade dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the Qing, China’s last dynasty, a tea merchant named Lan, in the village of Huanglianxi, built his own stove and made a tea he called yu lü, jade green. One account puts him in 1680, another some decades later.\n\nIn 1939, with the war on and the provincial government moved up into these mountains, Yang Runzhi, who ran a tea factory at Qingyangba, reworked it. The new tea was greener and fresher, with down as white as jade, and he changed one word of the name. Yu lü became yu lu, jade dew.",
+    "sourceIds": [
+      "ihchina-enshi-yulu",
+      "tea-society-enshi-yulu-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the Qing, China’s last dynasty, a tea merchant named Lan, in the village of Huanglianxi, built his own stove and made a tea he called yu lü, jade green. One account puts him in 1680, another some decades later.\n\nIn 1939, with the war on and the provincial government moved up into these mountains, Yang Runzhi, who ran a tea factory at Qingyangba, reworked it. The new tea was greener and fresher, with down as white as jade, and he changed one word of the name. Yu lü became yu lu, jade dew.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-482AB13397253A4A6A00205B",
+          "EVIDENCE-E9921AADC658D42D6DD66BEA",
+          "EVIDENCE-ADEE7180FCAD2E8DCAD5739A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "enshi-yulu:revival",
+    "pageId": "enshi-yulu",
+    "sectionKey": "revival",
+    "label": "Go over the old",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_includes": [
+        "enshi",
+        "yulu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "温故知新",
+        "pinyin": "wēn gù zhī xīn",
+        "gloss": "go over the old and learn the new"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
+    "sourceIds": [
+      "peoples-daily-enshi-2023",
+      "tea-society-enshi-yulu-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-00FD03B4666293C98F59571D",
+          "EVIDENCE-C4B42865B2B19E015874DF52",
+          "EVIDENCE-3910799EA00B6142319FD16D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "farmhouse-liu-bao:chicken-story",
     "pageId": "farmhouse-liu-bao",
     "sectionKey": "chicken-story",
@@ -772,185 +975,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-26D030C3F1BA534A4088FFF5",
           "EVIDENCE-90C82A2A46A98435596B62A3",
           "EVIDENCE-ED6771BBF1B4CB8747B8822C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-an-city-fujian:flowery-red-why",
-    "pageId": "fu-an-city-fujian",
-    "sectionKey": "flowery-red-why",
-    "label": "Where the flower smell comes from",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金牡丹",
-        "pinyin": "jin mu dan",
-        "gloss": "Golden Peony, a cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tanyang Congou made by the shaking technique from Jin Mudan.",
-    "text": "Some Tanyang red is now made with a light shaking step borrowed from oolong, which gives it a flowery and fruity smell. A 2025 study took such a tea apart. It found 70 volatile compounds, 29 of them active to the nose, and named seven as the main carriers of the scent: among them beta-ionone, with its violet note, nerolidol, geraniol, linalool and citral. The higher grades had clearly more of that aroma than the lower ones. The leaf came from the Jin Mudan cultivar grown in Fu'an.",
-    "sourceIds": [
-      "tanyang-aroma-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tanyang Congou made by the shaking technique from Jin Mudan.",
-        "text": "Some Tanyang red is now made with a light shaking step borrowed from oolong, which gives it a flowery and fruity smell. A 2025 study took such a tea apart. It found 70 volatile compounds, 29 of them active to the nose, and named seven as the main carriers of the scent: among them beta-ionone, with its violet note, nerolidol, geraniol, linalool and citral. The higher grades had clearly more of that aroma than the lower ones. The leaf came from the Jin Mudan cultivar grown in Fu'an.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened: 70 volatiles, 29 active, seven key, lower grades reduced",
-        "evidenceIds": [
-          "EVIDENCE-812928A317B93EF1151692EA",
-          "EVIDENCE-75B6DB86E1C6FFEA9804B8CD",
-          "EVIDENCE-11429D57BEE155CEF786DEC6",
-          "EVIDENCE-3F81F5DD7D33EBD6021CB68B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-an-city-fujian:tanyang-history",
-    "pageId": "fu-an-city-fujian",
-    "sectionKey": "tanyang-history",
-    "label": "Tanyang village and its red tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "坦洋工夫",
-        "pinyin": "Tanyang Gongfu",
-        "gloss": "Tanyang skill-made red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin of Tanyang Gongfu.",
-    "text": "Tanyang Gongfu, one of the three classic gongfu red teas of Fujian, takes its name from Tanyang village here. The account is that villagers took up the small leaved red tea method of the Wuyi mountains and made their own version succeed, more than a century ago. The tea is now a protected geographical indication.",
-    "sourceIds": [
-      "wiki-fuan-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin of Tanyang Gongfu.",
-        "text": "Tanyang Gongfu, one of the three classic gongfu red teas of Fujian, takes its name from Tanyang village here. The account is that villagers took up the small leaved red tea method of the Wuyi mountains and made their own version succeed, more than a century ago. The tea is now a protected geographical indication.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Origin account read in the city article",
-        "evidenceIds": [
-          "EVIDENCE-D5EE51F960C3C26BB6F5B9D9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-an-city-fujian:tea-school-history",
-    "pageId": "fu-an-city-fujian",
-    "sectionKey": "tea-school-history",
-    "label": "The tea school of 1935",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "张天福",
-        "pinyin": "Zhang Tianfu",
-        "gloss": "tea scientist"
-      },
-      {
-        "original": "吴振铎",
-        "pinyin": "Wu Zhenduo",
-        "gloss": "tea scientist who worked in Taiwan"
-      }
-    ],
-    "rev": 1,
-    "scope": "The 1935 school and its founder.",
-    "text": "Fu'an is also where modern tea study took hold in Fujian. In 1935 Zhang Tianfu, an agriculture graduate from a Fuzhou family, founded the provincial agricultural vocational school here as a place of tea research. He went on to build one of China's early tea rolling machines in 1941, and Wu Zhenduo, later called the father of Taiwan's tea industry, was among his students.",
-    "sourceIds": [
-      "wiki-zhang-tianfu-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The 1935 school and its founder.",
-        "text": "Fu'an is also where modern tea study took hold in Fujian. In 1935 Zhang Tianfu, an agriculture graduate from a Fuzhou family, founded the provincial agricultural vocational school here as a place of tea research. He went on to build one of China's early tea rolling machines in 1941, and Wu Zhenduo, later called the father of Taiwan's tea industry, was among his students.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: School, machine and student read in the biography",
-        "evidenceIds": [
-          "EVIDENCE-1412FE73368F536A18DE8607",
-          "EVIDENCE-8BBA9F69AEFEF92A009DEE8D",
-          "EVIDENCE-85E20CC04A36D154BCAF1633"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-an-city-fujian:where-it-is",
-    "pageId": "fu-an-city-fujian",
-    "sectionKey": "where-it-is",
-    "label": "River valley between two ranges",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "交溪",
-        "pinyin": "Jiao Xi",
-        "gloss": "main river"
-      }
-    ],
-    "rev": 1,
-    "scope": "Terrain.",
-    "text": "Fu'an is a city of Ningde in north eastern Fujian. The land falls from north to south, with mountains on both sides and a middle valley of hills that follows the Jiaoxi river down to the sea at Sansha bay. The western side climbs to Baiyun mountain, at 1,449 metres the city's highest point.",
-    "sourceIds": [
-      "wiki-fuan-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Terrain.",
-        "text": "Fu'an is a city of Ningde in north eastern Fujian. The land falls from north to south, with mountains on both sides and a middle valley of hills that follows the Jiaoxi river down to the sea at Sansha bay. The western side climbs to Baiyun mountain, at 1,449 metres the city's highest point.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Terrain read in the city article",
-        "evidenceIds": [
-          "EVIDENCE-879B213657AD06FECB65C3EE",
-          "EVIDENCE-27948CBAD921AA33E54AC7BF"
         ]
       }
     ],

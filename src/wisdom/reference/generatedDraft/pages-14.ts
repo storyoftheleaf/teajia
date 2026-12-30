@@ -5,6 +5,104 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nannuo-mountain",
+    "slug": "nannuo-mountain",
+    "kind": "tea_area",
+    "label": "Nannuo Mountain",
+    "visibility": "public",
+    "nativeName": "南糯山",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45",
+      "global-tea-hut-2021-07-p13",
+      "global-tea-hut-2021-07-p39",
+      "morimoto-nannuo-volatiles-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nannuo is",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "old-gardens",
+        "label": "Old gardens on the slopes",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "people",
+        "label": "The Hani of Nannuo",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p13"
+        ]
+      },
+      {
+        "key": "hani-story",
+        "label": "The cabin beside the house",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p13"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A seed garden and a factory",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p39"
+        ]
+      },
+      {
+        "key": "elevation-why",
+        "label": "What height does on Nannuo",
+        "sourceIds": [
+          "morimoto-nannuo-volatiles-2019"
+        ]
+      },
+      {
+        "key": "against-neighbours",
+        "label": "The sweetness others measure by",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p45"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nanqiao-ruigong-brick",
+    "slug": "nanqiao-ruigong-brick",
+    "kind": "named_tea",
+    "label": "Nanqiao Ruigong Brick",
+    "visibility": "public",
+    "nativeName": "南峤瑞贡金砖",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [
+      "ctma-nanqiao-company",
+      "dahonghua-ruigong-brick"
+    ],
+    "sections": [
+      {
+        "key": "malaysian-tea-fair",
+        "label": "A brick on the Malaysian tea market",
+        "sourceIds": [
+          "dahonghua-ruigong-brick"
+        ]
+      },
+      {
+        "key": "nanqiao-name",
+        "label": "Where the Nanqiao name comes from",
+        "sourceIds": [
+          "ctma-nanqiao-company"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nanshan-bai-mao",
     "slug": "nanshan-bai-mao",
     "kind": "tea_type",
@@ -864,91 +962,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-assam",
           "wikipedia-singpho"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "phoenix-mountain",
-    "slug": "phoenix-mountain",
-    "kind": "major_region",
-    "label": "Phoenix Mountain",
-    "visibility": "public",
-    "nativeName": "凤凰山",
-    "parentId": "guangdong",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "tea-shading-2022"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Phoenix Mountain is",
-        "sourceIds": []
-      },
-      {
-        "key": "mist-and-climate",
-        "label": "Mist, cool air and slow leaf",
-        "sourceIds": []
-      },
-      {
-        "key": "mist-and-climate-why",
-        "label": "What mist does to the leaf",
-        "sourceIds": [
-          "tea-shading-2022"
-        ]
-      },
-      {
-        "key": "wudong-and-villages",
-        "label": "Wudong and the other gardens",
-        "sourceIds": []
-      },
-      {
-        "key": "old-trees",
-        "label": "The old trees",
-        "sourceIds": []
-      },
-      {
-        "key": "people",
-        "label": "The people of the mountain",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "phoenix-shui-xian",
-    "slug": "phoenix-shui-xian",
-    "kind": "cultivar",
-    "label": "Phoenix Shui Xian",
-    "visibility": "public",
-    "nativeName": "凤凰水仙",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The stock all Dancong came from",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23",
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "name",
-        "label": "From bird beak to narcissus",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "classes",
-        "label": "Dark leaf and pale leaf",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
         ]
       }
     ]

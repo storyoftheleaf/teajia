@@ -5,6 +5,123 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "yiwu-tribute-tea-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (Tribute tea)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "yu-2026",
+    "publisher": "LWT",
+    "publisherRoleLabel": "Original research",
+    "title": "Exogenous inoculation of Klebsiella and Saccharomyces enhances core community stability and tea quality in short-term piling fermentation of Tianjian dark tea",
+    "author": "Yu et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/AGR/IND609455143"
+  },
+  {
+    "sourceId": "yuan-gao-tea-mountain-poem",
+    "publisher": "Wikisource, from the Complete Tang Poems",
+    "publisherRoleLabel": "Tang dynasty poem",
+    "title": "Poem of the Tea Mountain",
+    "author": "Yuan Gao",
+    "publishedDate": "780s",
+    "url": "https://zh.wikisource.org/wiki/%E8%8C%B6%E5%B1%B1%E8%A9%A9"
+  },
+  {
+    "sourceId": "yue-2023-wuyi-aroma",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Aroma characteristics of Wuyi rock tea prepared from 16 different tea plant varieties",
+    "author": "Chuan Yue et al.",
+    "publishedDate": "2023-03",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945420/"
+  },
+  {
+    "sourceId": "zh-wikipedia-luxi-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Luxi Township, Qimen County",
+    "author": "",
+    "publishedDate": "2026-01",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8A%A6%E6%BA%AA%E4%B9%A1_(%E7%A5%81%E9%97%A8%E5%8E%BF)"
+  },
+  {
+    "sourceId": "zh-wikipedia-yangloudong-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Yangloudong",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://zh.wikipedia.org/wiki/%E7%BE%8A%E6%A5%BC%E6%B4%9E"
+  },
+  {
+    "sourceId": "zhai-twelve-yellow-teas-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Metabolomics and electronic sensor technology across 12 representative yellow teas",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10805769/"
+  },
+  {
+    "sourceId": "zhang-puerh-raw-material-2022",
+    "publisher": "Foods (MDPI)",
+    "publisherRoleLabel": "Original research",
+    "title": "Discriminant Analysis of Pu-Erh Tea of Different Raw Materials Based on Phytochemicals Using Chemometrics",
+    "author": "Shao-Rong Zhang and others",
+    "publishedDate": "2022-02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8909724/"
+  },
+  {
+    "sourceId": "zhang-stems-2022",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Exploring the Quality and Application Potential of the Remaining Tea Stems after the Postharvest Tea Leaves: The Example of Lu'an Guapian Tea",
+    "author": "Zhang Wenjun and colleagues",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9368606/"
+  },
+  {
+    "sourceId": "zhang-storage-environments-2026",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "Characterization of the key metabolites in the raw Pu-erh tea under different storage environments",
+    "author": "Zhang J and others",
+    "publishedDate": "2026-05",
+    "url": "https://europepmc.org/article/MED/42215095"
+  },
+  {
+    "sourceId": "zhang-tieguanyin-genome-2021",
+    "publisher": "Nature Genetics",
+    "publisherRoleLabel": "Original research",
+    "title": "Haplotype-resolved genome assembly provides insights into evolutionary history of the tea plant Camellia sinensis",
+    "author": "Zhang and others",
+    "publishedDate": "2021-08",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8346365/"
+  },
+  {
+    "sourceId": "zhang-wuyi-2024",
+    "publisher": "Plants",
+    "publisherRoleLabel": "Original research",
+    "title": "Volatilomics and Macro-Composition Analyses of Primary Wuyi Rock Teas of Rougui and Shuixian Cultivars from Different Production Areas",
+    "author": "Lixuan Zhang et al.",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11359256/"
+  },
+  {
+    "sourceId": "zhao-2014-taliensis",
+    "publisher": "BMC Plant Biology",
+    "publisherRoleLabel": "Original research",
+    "title": "Genetic diversity and domestication origin of tea plant Camellia taliensis as revealed by microsatellite markers",
+    "author": "Zhao Dong-wei et al.",
+    "publishedDate": "2014-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890520/"
+  },
+  {
     "sourceId": "zhao-2025",
     "publisher": "Foods",
     "publisherRoleLabel": "Original research",

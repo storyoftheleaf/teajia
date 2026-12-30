@@ -7,6 +7,8 @@ native_name: 黑茶
 parent: none
 visibility: public
 source_ids:
+  - wikipedia-zh-ouyang-lun
+  - xinhua-tianquan-porters-2019
 ---
 
 ## What dark tea is {#definition}
@@ -16,6 +18,20 @@ Dark tea is Chinese tea whose leaf, after it is heated and rolled, is left to ch
 ## Why it was made {#why}
 
 Dark tea was made for people who lived far from where tea grows: Tibet, Mongolia, China’s north-west and, later, Central Asia and Russia. The trade called it border tea. The tea had to survive months on the road, so it was pressed into bricks, cakes and logs, or packed tight in baskets. A dense, even shape is easier to carry, stack and strap to a pack animal, and it keeps better than loose leaf. Some dark tea is still sold loose.
+
+## The emperor’s son-in-law {#son-in-law-story}
+
+For a long time China paid for its war horses with tea. The people beyond the western border had the horses and wanted the tea, so the first Ming emperor kept that trade for himself. Anyone else who took tea over the border could be put to death. [cite:xinhua-tianquan-porters-2019]
+
+His own son-in-law did it. Ouyang Lun was married to the emperor’s daughter, Princess Anqing. When he was sent west on official business he had tea from Sichuan carried out and sold, again and again. Even high officials didn’t dare to ask about it.
+
+He had a servant, Zhou Bao, who was even worse. He once made the local officials find him fifty carts. And at the checkpoint by a river bridge near Lanzhou he beat the man in charge.
+
+That man was only a small official at a bridge. But he reported it, all the way up to the emperor.
+
+In the summer of 1397 the emperor ordered his son-in-law to die. Zhou Bao was executed, and the tea was taken. The man at the bridge got a letter of thanks. [cite:wikipedia-zh-ouyang-lun]
+
+The old record says only that the tea came from Sichuan.
 
 ## How dark tea is made {#making}
 

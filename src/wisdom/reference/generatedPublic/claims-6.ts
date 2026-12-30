@@ -211,6 +211,45 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "beipu:tea-tiger-story",
+    "pageId": "beipu",
+    "sectionKey": "tea-tiger-story",
+    "label": "The tea tiger of Beipu",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "姜阿新",
+        "pinyin": "jiāng āxīn",
+        "gloss": "Jiang Axin"
+      },
+      {
+        "original": "茶虎",
+        "pinyin": "chá hǔ",
+        "gloss": "tea tiger"
+      },
+      {
+        "original": "茶金",
+        "pinyin": "chá jīn",
+        "gloss": "Gold Leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the middle of Beipu stands a big Western style house. Jiang Axin built it, and people called him the tea tiger.\n\nIn 1933 he took some of Beipu’s best tea to Taipei. A government official paid a thousand yen for a hundred jin of it. Good oolong was fetching a little over a hundred.\n\nAfter the war the world was short of red tea, the kind English calls black tea. The British trading house Jardine told him to send as much as he could make, and lent him the money to make it. That’s when he built the house, so that he’d have somewhere to receive the buyers. A crow could fly for three days, people said, and still not have crossed his land.\n\nThen the big tea countries to the south got back to work, and nobody needed so much from Taiwan. He owned too much and owed too much, and he borrowed more at high interest. In 1965 it all fell down. A lot of people in Beipu lost money with him. He left for Taipei, and the bank took the house. People there still don’t agree about him.\n\nIn 2012 his family bought it back. A television series was made from his story, called Gold Leaf.",
+    "sourceIds": [
+      "udn-beipu-walk-2022",
+      "wikipedia-zh-chiang-a-hsin"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "beipu:where-it-is",
     "pageId": "beipu",
     "sectionKey": "where-it-is",
@@ -920,37 +959,6 @@ export const PART: readonly PublicClaim[] = [
       "wiki-biluochun-en",
       "wiki-biluochun-zh"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:five-villages",
-    "pageId": "bingdao",
-    "sectionKey": "five-villages",
-    "label": "The five villages",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "The administrative village of five hamlets and the old village",
-    "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

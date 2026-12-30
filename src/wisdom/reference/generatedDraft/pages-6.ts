@@ -5,6 +5,53 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "genmaicha",
+    "slug": "genmaicha",
+    "kind": "tea_type",
+    "label": "Genmaicha",
+    "visibility": "public",
+    "nativeName": "玄米茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "brown-rice-tea-milling-2023",
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-genmaicha-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What genmaicha is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-genmaicha-en"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Rice that stretched the tea",
+        "sourceIds": [
+          "wikipedia-genmaicha-en"
+        ]
+      },
+      {
+        "key": "rice-why",
+        "label": "Where the toast smell comes from",
+        "sourceIds": [
+          "brown-rice-tea-milling-2023"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "georgian-tea",
     "slug": "georgian-tea",
     "kind": "tea_type",
@@ -503,12 +550,21 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Green tea (lü cha)",
     "visibility": "public",
     "nativeName": "绿茶",
-    "sourceIds": [],
+    "sourceIds": [
+      "camellia-names-2026"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What green tea is",
         "sourceIds": []
+      },
+      {
+        "key": "petals-story",
+        "label": "The man who counted petals",
+        "sourceIds": [
+          "camellia-names-2026"
+        ]
       },
       {
         "key": "making",
@@ -920,63 +976,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-maghrebi-mint-tea"
         ]
-      }
-    ]
-  },
-  {
-    "id": "gushu",
-    "slug": "gushu",
-    "kind": "leaf_grade",
-    "label": "Gushu",
-    "visibility": "public",
-    "nativeName": "古树",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "ancient-tea-plantations-2022",
-      "ma-zhefeng-tea-kings-2017",
-      "sohu-fengqing-tree-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Gushu means",
-        "sourceIds": []
-      },
-      {
-        "key": "tree-kings-story",
-        "label": "How old are the ancient trees, really?",
-        "sourceIds": [
-          "ma-zhefeng-tea-kings-2017",
-          "sohu-fengqing-tree-2016"
-        ]
-      },
-      {
-        "key": "age-and-plantation",
-        "label": "How old, and how it differs from plantation tea",
-        "sourceIds": []
-      },
-      {
-        "key": "age-and-plantation-why",
-        "label": "Why an old tree tastes different",
-        "sourceIds": [
-          "ancient-tea-plantations-2022"
-        ]
-      },
-      {
-        "key": "why-valued",
-        "label": "Why the trade values it",
-        "sourceIds": []
-      },
-      {
-        "key": "on-ripe-and-red",
-        "label": "On ripe pu’er and red tea",
-        "sourceIds": []
-      },
-      {
-        "key": "selling-word",
-        "label": "A word sellers use",
-        "sourceIds": []
       }
     ]
   }

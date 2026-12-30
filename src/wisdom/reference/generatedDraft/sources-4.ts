@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "jingmai-bulang-dai-jee-2023",
+    "publisher": "Journal of Ethnobiology and Ethnomedicine",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Traditional management of ancient Pu'er teagardens in Jingmai Mountains in Yunnan of China, a designated Globally Important Agricultural Heritage Systems site (Li, Zhang, Fan, Cheng et al.)",
+    "author": "",
+    "publishedDate": "2023-07-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10314514/"
+  },
+  {
+    "sourceId": "jino-people-zhwiki",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jino people (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%9F%BA%E8%AF%BA%E6%97%8F"
+  },
+  {
+    "sourceId": "kangzhuan-theabrownins-2022",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Green extraction, chemical composition, and in vitro antioxidant activity of theabrownins from Kangzhuan dark tea",
+    "author": "",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9589173/"
+  },
+  {
     "sourceId": "keemun-drying-2026",
     "publisher": "Food Chemistry: X",
     "publisherRoleLabel": "Original research",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-05-30",
     "url": "https://m.163.com/dy/article/H8KPO64N05149VHU.html"
-  },
-  {
-    "sourceId": "netease-small-yellow-2023",
-    "publisher": "A tea writer on NetEase",
-    "publisherRoleLabel": "Tea guide",
-    "title": "Small leaf yellow teas: Luyuan and Haimagong",
-    "author": "",
-    "publishedDate": "2023-07-16",
-    "url": "https://m.163.com/dy/article/I9NQCUKG0556337U.html"
-  },
-  {
-    "sourceId": "netease-storage-cities-2024",
-    "publisher": "Shenzhou Tea, on NetEase",
-    "publisherRoleLabel": "Trade feature",
-    "title": "Guangdong, Kunming, Malaysia and Hong Kong as places to store tea",
-    "author": "",
-    "publishedDate": "2024-09-10",
-    "url": "https://www.163.com/dy/article/JBNBTC0K0518HKK2.html"
-  },
-  {
-    "sourceId": "netease-tanyang-legends-2024",
-    "publisher": "Shenzhou Chayun, on NetEase",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "What is Tanyang Gongfu?",
-    "author": "",
-    "publishedDate": "2024-06-20",
-    "url": "https://www.163.com/dy/article/J54PM0150518HKK2.html"
   }
 ];

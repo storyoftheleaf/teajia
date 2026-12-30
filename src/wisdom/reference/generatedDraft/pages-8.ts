@@ -5,6 +5,73 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "huang-jin-gui",
+    "slug": "huang-jin-gui",
+    "kind": "cultivar",
+    "label": "Huang Jin Gui (Huang Dan)",
+    "visibility": "public",
+    "nativeName": "黄金桂",
+    "growsIn": "anxi",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "hu-oolong-spectra-2022",
+      "kong-jinguanyin-2025",
+      "wang-2021-huangdan-genome",
+      "wang-anxi-six-2026",
+      "wang-snp-pedigree-2022",
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "One bush, two names",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4",
+          "wang-2021-huangdan-genome"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A bride's seedling, or a farmer's find",
+        "sourceIds": [
+          "wikipedia-en-huangjin-gui-2023"
+        ]
+      },
+      {
+        "key": "offspring",
+        "label": "Parent of newer oolong bushes",
+        "sourceIds": [
+          "kong-jinguanyin-2025",
+          "wang-2021-huangdan-genome",
+          "wang-snp-pedigree-2022"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Why it smells so strongly",
+        "sourceIds": [
+          "wang-2021-huangdan-genome",
+          "wang-anxi-six-2026"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Beside Tie Guan Yin",
+        "sourceIds": [
+          "hu-oolong-spectra-2022"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4"
+        ]
+      }
+    ]
+  },
+  {
     "id": "huang-pian",
     "slug": "huang-pian",
     "kind": "leaf_grade",
@@ -871,98 +938,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "How much can a county explain?",
         "sourceIds": [
           "puer-mountain-aroma-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jianyang",
-    "slug": "jianyang",
-    "kind": "tea_area",
-    "label": "Jianyang",
-    "visibility": "public",
-    "nativeName": "建阳",
-    "parentId": "fujian",
-    "leaf": "white",
-    "sourceIds": [
-      "global-tea-hut-2018-05-p25",
-      "wikipedia-en-jian-ware-2026",
-      "wikipedia-zh-jianyang-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Jianyang is",
-        "sourceIds": [
-          "wikipedia-zh-jianyang-2026"
-        ]
-      },
-      {
-        "key": "shui-xian-home",
-        "label": "Home of Shui Xian",
-        "sourceIds": [
-          "wikipedia-zh-jianyang-2026"
-        ]
-      },
-      {
-        "key": "zhangdun-gong-mei",
-        "label": "Zhangdun and Gong Mei",
-        "sourceIds": [
-          "wikipedia-zh-jianyang-2026"
-        ]
-      },
-      {
-        "key": "jian-ware",
-        "label": "The black bowls of Shuiji",
-        "sourceIds": [
-          "global-tea-hut-2018-05-p25",
-          "wikipedia-en-jian-ware-2026"
-        ]
-      },
-      {
-        "key": "hares-fur-why",
-        "label": "Why the glaze grows fur",
-        "sourceIds": [
-          "wikipedia-en-jian-ware-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jilong-kan",
-    "slug": "jilong-kan",
-    "kind": "cultivar",
-    "label": "Jilong Kan",
-    "visibility": "public",
-    "nativeName": "鸡笼刊",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "An orchid strain named for its shape",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast",
-          "liu-isotope-2025"
-        ]
-      },
-      {
-        "key": "name",
-        "label": "A tree that looks like a coop",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "relatives-why",
-        "label": "Its nearest match on paper",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
         ]
       }
     ]

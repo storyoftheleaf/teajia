@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-lao-cha-po-2018",
+    "publisher": "Huang Lihua, on Sina",
+    "publisherRoleLabel": "Tea writer’s blog",
+    "title": "The old tea wife of Liubao",
+    "author": "",
+    "publishedDate": "2018-10-09",
+    "url": "https://blog.sina.com.cn/s/blog_53963c2b0102y13d.html"
+  },
+  {
+    "sourceId": "sina-lychee-tea-siyi-2015",
+    "publisher": "Siyi Tea House blog, on Sina",
+    "publisherRoleLabel": "Tea history essay",
+    "title": "Fruit and tea: a few things about lychee red",
+    "author": "",
+    "publishedDate": "2015-05-18",
+    "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vpav.html"
+  },
+  {
+    "sourceId": "sina-mansong-tears-2017",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Prince Mountain at Mansong, the sweetness of tears",
+    "author": "",
+    "publishedDate": "2017-06-28",
+    "url": "https://blog.sina.com.cn/s/blog_65bee3750102x76q.html"
+  },
+  {
+    "sourceId": "sina-mansong-village-2018",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Interview",
+    "title": "The head of Mansong village talks about its tea",
+    "author": "",
+    "publishedDate": "2018-03-21",
+    "url": "https://k.sina.cn/article_6442675747_180036e230010074rd.html"
+  },
+  {
     "sourceId": "sina-menghai-factory-history",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -156,6 +192,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2018-12-05",
     "url": "https://www.sohu.com/a/279933785_99921346"
+  },
+  {
+    "sourceId": "sohu-bailin-factory-2018",
+    "publisher": "Yuantai Tea Life, on Sohu",
+    "publisherRoleLabel": "Factory history",
+    "title": "A short history of the Bailin tea factory",
+    "author": "",
+    "publishedDate": "2018",
+    "url": "https://www.sohu.com/a/242856763_363573"
   },
   {
     "sourceId": "sohu-baishaxi-qianliang-2021",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-12-29",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754824/"
-  },
-  {
-    "sourceId": "stavrianidi-2018",
-    "publisher": "Natural Product Research",
-    "publisherRoleLabel": "Original research",
-    "title": "Structure elucidation of sweet-tasting cycloartane-type saponins from ginseng oolong tea and Abrus precatorius L. leaves",
-    "author": "Stavrianidi et al.",
-    "publishedDate": "2018",
-    "url": "https://europepmc.org/article/MED/29251993"
-  },
-  {
-    "sourceId": "strobilanthes-black-tea-2022",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Effect of Strobilanthes tonkinensis Lindau Addition on Black Tea Flavor Quality and Volatile Metabolite Content",
-    "author": "",
-    "publishedDate": "2022-06-07",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222377/"
-  },
-  {
-    "sourceId": "super-barcodes-thea-2024",
-    "publisher": "Peer-reviewed article",
-    "publisherRoleLabel": "Original research",
-    "title": "Species delimitation of tea plants (Camellia sect. Thea) based on super-barcodes",
-    "author": "",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926627/"
-  },
-  {
-    "sourceId": "taiping-houkui-regions-2024",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Discrepancy on the flavor compound affect the quality of Taiping Houkui tea from different production regions",
-    "author": "Huang Songyan and others",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225684/"
-  },
-  {
-    "sourceId": "taiwan-tea-news-105k",
-    "publisher": "Taiwan Tea News",
-    "publisherRoleLabel": "Tea writer’s history",
-    "title": "The highest tea garden in Taiwan, at kilometre 105 of Da Yu Ling",
-    "author": "Lin Zhihuang",
-    "publishedDate": "2021-05-06",
-    "url": "https://blog.udn.com/tea520/13254594"
   }
 ];

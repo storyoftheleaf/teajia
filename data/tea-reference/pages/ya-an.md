@@ -7,11 +7,23 @@ native_name: 雅安
 parent: none
 leaf: dark
 visibility: public
+source_ids:
+  - xinhua-tianquan-porters-2019
 ---
 
 ## Where Ya'an is {#where-it-is}
 
 Ya'an is a prefecture-level city in western Sichuan, on the western edge of the Sichuan Basin where the land climbs towards the Tibetan plateau. Mountains close it in, and four rivers run through it. It sits on the old road from the basin to Kangding and Tibet, which is why its tea went west. Mengding Shan, the best known tea mountain in Sichuan, is in Mingshan, in the east of the city's area.
+
+## One pillow for thirty men {#inn-story}
+
+Every few miles along the path that took Ya’an’s tea to Kangding there was a little inn. An old porter called Li told a writer about them, more than fifty years after he had last slept in one.
+
+There were no beds. There was straw on the floor, one mat as big as the room, one blanket as big as the room, and one pillow. The pillow was half a tree trunk, laid from wall to wall. Twenty or thirty people slept in a row. It was full of fleas, and they were asleep in minutes.
+
+They cooked for themselves, from the corn flour they had carried along with the tea. The inn gave everyone a piece of tofu for nothing.
+
+He no longer knew the name of the woman who kept the inn at Yutongkou. But he remembered that her face was scarred from smallpox, that she was quick, and that her tofu was white and soft. Corn cakes, corn soup and tofu: you ate until your belly hurt, he said, and you still wanted more. [cite:xinhua-tianquan-porters-2019]
 
 ## Why tea grows well in Ya'an {#climate}
 
