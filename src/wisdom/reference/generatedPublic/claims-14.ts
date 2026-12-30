@@ -3,6 +3,58 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "fuding:on-a-label",
+    "pageId": "fuding",
+    "sectionKey": "on-a-label",
+    "label": "Fuding on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fuding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "福鼎",
+        "pinyin": "fúdǐng",
+        "gloss": "Fuding, county-level city in north-east Fujian"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the protected name Fuding white tea says about place, and what it does not",
+    "text": "Fuding white tea is a protected origin name in China, recognised since 2009. On a label it means that the leaf grew and was made inside Fuding, which is a claim about place only. It does not say which grade the tea is, which year it was picked or how long it has aged. Taimu and Bailin are narrower names inside it, and a label rarely proves which of them is meant.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding:where-it-is",
+    "pageId": "fuding",
+    "sectionKey": "where-it-is",
+    "label": "Where Fuding is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fuding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "福鼎",
+        "pinyin": "fúdǐng",
+        "gloss": "Fuding, county-level city in north-east Fujian"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where Fuding sits and its main landmark",
+    "text": "Fuding is a county-level city in the north-east corner of Fujian, on the coast and against the Zhejiang border. Mountains close it in on three sides and the East China Sea lies to the east. It is hilly almost everywhere, and Taimu Mountain, a scenic and geopark area, is its best known peak.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "fuding:why-it-matters",
     "pageId": "fuding",
     "sectionKey": "why-it-matters",
@@ -526,6 +578,45 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "fujian:one-cake-story",
+    "pageId": "fujian",
+    "sectionKey": "one-cake-story",
+    "label": "A quarter of a cake",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小龍團",
+        "pinyin": "xiǎo lóng tuán",
+        "gloss": "small dragon cake"
+      },
+      {
+        "original": "蔡襄",
+        "pinyin": "cài xiāng",
+        "gloss": "Cai Xiang"
+      },
+      {
+        "original": "歐陽修",
+        "pinyin": "ōuyáng xiū",
+        "gloss": "Ouyang Xiu"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 1040s Cai Xiang was in charge of sending Fujian’s tea to the emperor. The tea was pressed into cakes, with a dragon on them, and he had a new one made, smaller and finer than any before. Twenty of them weighed about a pound. One pound cost two ounces of gold. But gold you can get, wrote Ouyang Xiu, who worked at the court. The tea you can’t.\n\nThe emperor kept it to himself. Even his highest ministers got none, except once every few years, on the night before the great sacrifice to heaven. Then there were two cakes for eight of them. The palace women cut dragons and flowers out of gold and laid them on top. The ministers broke each cake in four and took their piece home.\n\nNobody drank it. They put it away like a treasure, and when a good friend came they took it out and passed it round to look at.\n\nOuyang Xiu is one of China’s great writers. He served for more than twenty years before he was given a whole cake of his own. He kept it. Then the emperor died, and Ouyang wrote that he wept every time he took it in his hands.",
+    "sourceIds": [
+      "wikisource-guitian-lu",
+      "wikisource-ouyang-dragon-tea-1064"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "fujian:where-it-is",
     "pageId": "fujian",
     "sectionKey": "where-it-is",
@@ -869,75 +960,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "GABA oolong process kit",
     "text": "The fresh leaf is kept for some hours without oxygen, in a sealed chamber or drum filled with nitrogen or emptied to a vacuum. Without oxygen the leaf turns its glutamic acid into GABA and cannot break it down again, so it builds up. The leaf is then made in the usual way for its type; for oolong that means withering and tossing, fixing, rolling, drying and sometimes a roast. Taiwan's oolong method alternates rounds without oxygen and rounds in air, rather than one long spell.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:students-story",
-    "pageId": "gaba",
-    "sectionKey": "students-story",
-    "label": "Thirty students and a cup of tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 2019 researchers in Sydney gave thirty students a cup of oolong. Some got GABA oolong and the others got ordinary oolong, and nobody was told which. There were 2 milligrams of GABA in the cup, about as much as three or four grains of sugar.\n\nHalf an hour later the students were less stressed. But that was so after the ordinary oolong as well, and the study couldn’t show that the GABA did more.\n\nNobody is sure it could. For a long time scientists thought that GABA you eat or drink never reaches the brain at all, and they still don’t agree.",
-    "sourceIds": [
-      "boonstra-gaba-2015",
-      "hinton-gaba-oolong-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:threshold",
-    "pageId": "gaba",
-    "sectionKey": "threshold",
-    "label": "The 150 milligram line",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "The figure most often given for calling a tea GABA tea is at least 150 mg of GABA in every 100 grams of dry tea. It is repeated widely for Japan and Taiwan, though no standard document behind it is quoted.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:gedeng-leaf",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "gedeng-leaf",
-    "label": "Gedeng: the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Guides disagree about Gedeng. Some say its leaf is mostly large, others mostly small and medium. The dry tea is black and glossy, and the liquor is golden and smooth, with a bitterness that has sweetness inside it.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p37",
-      "sohu-gedeng-2018",
-      "sohu-gedeng-kongming-2026"
-    ],
     "reviewState": "approved"
   }
 ];

@@ -5,6 +5,162 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "komakage:definition",
+    "pageId": "komakage",
+    "sectionKey": "definition",
+    "label": "What Komakage is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "こまかげ",
+        "pinyin": "Komakage",
+        "gloss": "cultivar name; can be read as horse shadow"
+      },
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin, name and use",
+    "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin, name and use",
+        "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study table and Kyoto Prefecture papers agree on Uji selection",
+        "evidenceIds": [
+          "EVIDENCE-E30D3FBFFBD66C09D7B0185B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "komakage:kyoto-list-history",
+    "pageId": "komakage",
+    "sectionKey": "kyoto-list-history",
+    "label": "On the Kyoto list of 1954",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 1954 recommended list and what followed",
+    "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The 1954 recommended list and what followed",
+        "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: List and present tencha plants stated in several Kyoto Prefecture papers, seen in search",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "komakage:name-history",
+    "pageId": "komakage",
+    "sectionKey": "name-history",
+    "label": "Tea seeds in a horse’s hoofprints",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "明恵",
+        "pinyin": "Myoe",
+        "gloss": "the monk"
+      },
+      {
+        "original": "駒の蹄影",
+        "pinyin": "Koma no Ashikage",
+        "gloss": "the marks of the horse’s feet"
+      },
+      {
+        "original": "栂尾",
+        "pinyin": "Toganoo",
+        "gloss": "hills northwest of Kyoto"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Komakage was picked out of the seed-grown tea by Hirano Jinnojo, and the name is said to come from the garden it was taken from, the one nearest a stone in Uji that remembers an old story. The name has also been read as small shoots and shade.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "korean-coin-tea:definition",
     "pageId": "korean-coin-tea",
     "sectionKey": "definition",
@@ -805,148 +961,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: dates opened in the encyclopedia entry; export of ripe bricks also in Ho King Shing",
         "evidenceIds": [
           "EVIDENCE-F919930A9DC9854AD503D699"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunming-tea-factory:piling-why",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "piling-why",
-    "label": "Why copying Guangzhou was not enough",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "climate and method",
-    "text": "A ripe pile is a living fermentation. Water wakes the microbes, their work makes heat, and the maker has to manage both. Guangzhou is low, warm and humid, while Kunming sits on a high plateau in cooler, drier air, so a pile there loses warmth and water faster. The Yunnan factories had learned the technique, but they had to adjust it to their own temperature and moisture by experiment. The Chinese encyclopedia describes Xiaguan working out a first stage of ripening and Kunming finishing the method with added moisture and warmth. The lesson was shared, and the working recipe had to be found again in each place.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p23",
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "climate and method",
-        "text": "A ripe pile is a living fermentation. Water wakes the microbes, their work makes heat, and the maker has to manage both. Guangzhou is low, warm and humid, while Kunming sits on a high plateau in cooler, drier air, so a pile there loses warmth and water faster. The Yunnan factories had learned the technique, but they had to adjust it to their own temperature and moisture by experiment. The Chinese encyclopedia describes Xiaguan working out a first stage of ripening and Kunming finishing the method with added moisture and warmth. The lesson was shared, and the working recipe had to be found again in each place.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: adjustment and moisture steps opened; climate contrast is common knowledge and on the live shou page",
-        "evidenceIds": [
-          "EVIDENCE-0B07F60A6D40D65EC6C87731",
-          "EVIDENCE-3AA20C9C5198217AD972F126"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunming-tea-factory:reading-the-name",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "reading-the-name",
-    "label": "Reading 7581",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [
-      {
-        "original": "昆明砖",
-        "pinyin": "kunming zhuan",
-        "gloss": "Kunming brick"
-      }
-    ],
-    "rev": 1,
-    "scope": "the recipe number on labels",
-    "text": "The brick tied to this factory is 7581, a ripe brick. In the four digit marks the final 1 stands for Kunming. The number outlived the works: small workshops went on pressing bricks called 7581 after the factory closed, so the number alone does not place a brick in the old factory.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the recipe number on labels",
-        "text": "The brick tied to this factory is 7581, a ripe brick. In the four digit marks the final 1 stands for Kunming. The number outlived the works: small workshops went on pressing bricks called 7581 after the factory closed, so the number alone does not place a brick in the old factory.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: factory code and later copies opened",
-        "evidenceIds": [
-          "EVIDENCE-CCE9DB690368FD43E1B94089",
-          "EVIDENCE-003D7F0CDB319282BCB294B0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunming-tea-factory:ripe-pu-er",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "ripe-pu-er",
-    "label": "Ripe pu'er at Kunming",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [
-      {
-        "original": "吴启英",
-        "pinyin": "wu qiying",
-        "gloss": "Kunming technician"
-      },
-      {
-        "original": "邹炳良",
-        "pinyin": "zou bingliang",
-        "gloss": "Menghai technician"
-      }
-    ],
-    "rev": 1,
-    "scope": "the study trip and first production",
-    "text": "Yunnan's wet piled tea was learned in Guangdong, by the usual account in 1973. Kunming, Menghai and Xiaguan all sent people, among them Wu Qiying of Kunming and Zou Bingliang of Menghai. Each factory then had to make the method work at home. Kunming became the first in Yunnan to produce and export ripe bricks.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p19",
-      "global-tea-hut-2017-11-p23",
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the study trip and first production",
-        "text": "Yunnan's wet piled tea was learned in Guangdong, by the usual account in 1973. Kunming, Menghai and Xiaguan all sent people, among them Wu Qiying of Kunming and Zou Bingliang of Menghai. Each factory then had to make the method work at home. Kunming became the first in Yunnan to produce and export ripe bricks.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1973 matches the live shou page; names and first export opened",
-        "evidenceIds": [
-          "EVIDENCE-6FE56AEFD38F1840F6385CCF",
-          "EVIDENCE-825F4181BD2D89BCAE2F8D86",
-          "EVIDENCE-24998C6AC93CA53FF39F4DD8"
         ]
       }
     ],

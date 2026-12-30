@@ -630,13 +630,25 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Anhui",
       "nativeName": "安徽",
       "leaf": "red-dark",
-      "sourceIds": [],
+      "sourceIds": [
+        "sohu-hu-shi-tea-2015",
+        "thepaper-hu-shi-tea-advert-2020"
+      ],
       "sections": [
         {
           "key": "where-it-is",
           "label": "Where Anhui is",
           "text": "Anhui is a province in eastern China, inland from the coast and crossed by the Yangtze. Tea is grown only in its south and west, in the hills and mountains: the Huangshan range and the country around it in the south, and the Dabie Mountains in the west. The flat north of the province grows none. Most Anhui tea sits in a few separate pockets, each with its own famous tea, so the name Anhui on a label says less than the name of the county or mountain does.",
           "sourceIds": []
+        },
+        {
+          "key": "hu-shi-story",
+          "label": "The doctor who wouldn’t sell tea",
+          "text": "Hu Shi was one of the great thinkers of modern China, and his family sold tea. They came from Huizhou, in the south of Anhui, and had been in the trade for a hundred and fifty years.\n\nIn 1929 an uncle of his was selling tea in Shanghai, and he had an idea. His nephew was Doctor Hu, and everybody knew his name. So he would sell a Doctor Tea. The advert was ready. Doctor Hu was once very ill, it said, and this tea cured him. Anyone who wants to make a name as a writer should start by drinking it.\n\nHu Shi wrote back. The part about the illness is a lie, he said. And the part about the writers is as vulgar as it gets. Whatever you do, don’t send it out.\n\nIt wasn’t that he didn’t like tea. In 1939 he was China’s ambassador in Washington, and he wrote home to his wife. There’s no tea left here. Please buy me forty jin of Longjing. That’s twenty kilos or so.",
+          "sourceIds": [
+            "sohu-hu-shi-tea-2015",
+            "thepaper-hu-shi-tea-advert-2020"
+          ]
         },
         {
           "key": "land-and-climate",
@@ -2555,13 +2567,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "苍梧",
       "parentId": "guangxi",
       "leaf": "dark",
-      "sourceIds": [],
+      "sourceIds": [
+        "sohu-liubao-revival-2021"
+      ],
       "sections": [
         {
           "key": "where-it-is",
           "label": "Where Cangwu is",
           "text": "Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.",
           "sourceIds": []
+        },
+        {
+          "key": "wages-story",
+          "label": "Paid in tea",
+          "text": "Cangwu is the home of Liu Bao, a dark tea that was mostly drunk by Chinese tin miners in Malaysia. In the 1970s the mines were closing, and hardly anyone was buying.\n\nWei Jiequn was eighteen and picked tea for the commune’s tea works in Liubao. The old makers there taught her how the tea was made. Then the works shut. There was no money for the wages, so she and her husband, who worked there too, were given tea. They took it home.\n\nShe went on making it by hand. It’s what the old people left us, she said, and I can’t let it be lost with me. Her daughter took it to one tea fair after another, and often she didn’t sell an ounce.\n\nThen people wanted Liu Bao again. The tea they had been given instead of wages was old by now, and worth more than anyone could say. She still has it. She won’t sell. When friends come, they drink some.",
+          "sourceIds": [
+            "sohu-liubao-revival-2021"
+          ]
         },
         {
           "key": "land-and-climate",
@@ -4786,13 +4808,25 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Fujian",
       "nativeName": "福建",
       "leaf": "oolong",
-      "sourceIds": [],
+      "sourceIds": [
+        "wikisource-guitian-lu",
+        "wikisource-ouyang-dragon-tea-1064"
+      ],
       "sections": [
         {
           "key": "where-it-is",
           "label": "Where Fujian is",
           "text": "Fujian is a coastal province in south-east China, facing Taiwan across the strait. Most of it is mountain and hill country, with short rivers running to the sea, and the provincial capital is Fuzhou. Tea grows in nearly every part of the province, and four areas stand out: the Wuyi Mountains in the north-west, Anxi in the south, Fuding on the north-east coast and Zhenghe in the north. Each has its own page.",
           "sourceIds": []
+        },
+        {
+          "key": "one-cake-story",
+          "label": "A quarter of a cake",
+          "text": "In the 1040s Cai Xiang was in charge of sending Fujian’s tea to the emperor. The tea was pressed into cakes, with a dragon on them, and he had a new one made, smaller and finer than any before. Twenty of them weighed about a pound. One pound cost two ounces of gold. But gold you can get, wrote Ouyang Xiu, who worked at the court. The tea you can’t.\n\nThe emperor kept it to himself. Even his highest ministers got none, except once every few years, on the night before the great sacrifice to heaven. Then there were two cakes for eight of them. The palace women cut dragons and flowers out of gold and laid them on top. The ministers broke each cake in four and took their piece home.\n\nNobody drank it. They put it away like a treasure, and when a good friend came they took it out and passed it round to look at.\n\nOuyang Xiu is one of China’s great writers. He served for more than twenty years before he was given a whole cake of his own. He kept it. Then the emperor died, and Ouyang wrote that he wept every time he took it in his hands.",
+          "sourceIds": [
+            "wikisource-guitian-lu",
+            "wikisource-ouyang-dragon-tea-1064"
+          ]
         },
         {
           "key": "why-diverse",
@@ -14584,13 +14618,25 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "明前",
       "classOf": "any",
       "leaf": "shou",
-      "sourceIds": [],
+      "sourceIds": [
+        "thepaper-guzhu-2025",
+        "wikisource-li-ying-tribute-song"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What Pre-Qingming means",
           "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
           "sourceIds": []
+        },
+        {
+          "key": "governor-story",
+          "label": "The governor who couldn’t enjoy the party",
+          "text": "Pre-Qingming tea is tea picked before Qingming, the festival in early April when families visit their graves. There’s an old reason why that date matters. More than a thousand years ago the emperor of the Tang wanted the first tea of the year on his table in the capital by then. It came from Guzhu in Zhejiang, more than a thousand miles away.\n\nThe poet Li Ying was there to see it. The pickers have been out in the mist and the dew since the gates opened at dawn, and the officials keep putting up red notices telling them to be quicker. They’re hungry. What they pick is hardly a handful, and yet it piles up. It’s steamed and pressed. Then the horses go, with a crack of the whip like lightning, in the middle of the night. Ten days, four thousand li, and it has to be there for the Qingming feast.\n\nThe governor in charge of it all has brought wine for his guests, and singers. But he can’t enjoy it. He tastes the new tea, and he sighs. He walks round the fires, and he sighs again. Whose work was this, he asks, so tender and so green?",
+          "sourceIds": [
+            "thepaper-guzhu-2025",
+            "wikisource-li-ying-tribute-song"
+          ]
         },
         {
           "key": "why-valued",
@@ -16169,13 +16215,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Shai Hong (sun-dried red)",
       "nativeName": "晒红",
       "parentId": "red",
-      "sourceIds": [],
+      "sourceIds": [
+        "thepaper-taihe-sweet-tea-2022"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What Shai Hong is",
           "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
           "sourceIds": []
+        },
+        {
+          "key": "wedding-story",
+          "label": "Settled for life",
+          "text": "Shai hong is red tea dried in the sun. In Zhentai, a small town in the hills of Yunnan, they have made one for a long time. They say three hundred years. They call it Taihe sweet tea, and it’s what you’re given there when there is something to celebrate.\n\nIt takes six days or more, and every step has a name. First you ask the fairies to come. That’s the picking. Then you meet the family, which means sorting the leaf. Under the sun and the moon it wilts. You welcome the red leaf, and that’s the rolling. Riches come into the room while it lies in a heap and turns red. You gather it in again, and roll it once more. And when it has dried in the sun, it’s settled for life.\n\nBy the end it sounds as if somebody got married. Before the first picking of the year the villages hold a ceremony for the tree they call the tea king.",
+          "sourceIds": [
+            "thepaper-taihe-sweet-tea-2022"
+          ]
         },
         {
           "key": "making",
@@ -17690,13 +17746,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Taiwan",
       "nativeName": "台湾",
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "wikipedia-zh-xin-fang-chun"
+      ],
       "sections": [
         {
           "key": "where-it-is",
           "label": "Where Taiwan is",
           "text": "Taiwan is an island off the coast of Fujian, across the strait from mainland China, and its tea came from Fujian. A tall mountain range runs down the middle and the east, with many peaks above 2,000 metres, and the tea gardens are mostly on the western side. The range shelters that side from ocean storms, the climate is warm and wet, and the higher gardens sit in cloud and mist for much of the day.",
           "sourceIds": []
+        },
+        {
+          "key": "bangkok-story",
+          "label": "The tea house that sold to Thailand",
+          "text": "A hundred years ago much of Taiwan’s tea came down from the hills to one part of Taipei, Dadaocheng, where the tea merchants had their houses. Wang Fangqun was one of them. He came from Anxi in Fujian. He bought Pouchong, also spelled Baozhong, a light, twisted oolong, from the farmers nearby, finished it in his own house and sold it to Thailand, and it made him rich.\n\nIn 1934 his son built the house you can still see. Shop at the front. Behind it a room with a hundred round pits in the floor, each with a basket of tea over the coals. It was hot in there all day. Upstairs the women sat and picked out the stems.\n\nThen other countries’ tea got cheaper, and in the 1960s the merchants gave up, one after another. The roof of the tea room fell in. The owners wanted to pull it down and put up something tall. People in Taipei spoke up for it. In the end the tea house itself was saved, and the new building went up where the houses beside it had stood.\n\nIt’s been mended, and it opened to visitors in 2016. The old words are by the door. Look for scent on Guzhu. Pick the spring on Mengshan. Those are two famous tea mountains in China. The tea in the house never came from either one. That was how good it was meant to be.",
+          "sourceIds": [
+            "wikipedia-zh-xin-fang-chun"
+          ]
         },
         {
           "key": "known-for",
@@ -18190,13 +18256,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "三鹤",
       "parentId": "liu-bao",
       "classOf": "liu-bao",
-      "sourceIds": [],
+      "sourceIds": [
+        "sohu-liubao-revival-2021"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "A factory's mark, not a style or a place",
           "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
           "sourceIds": []
+        },
+        {
+          "key": "own-money-story",
+          "label": "When the workers paid for the leaf",
+          "text": "Three Cranes is the name on the Liu Bao of one factory, in Wuzhou, in the south of China. Liu Bao is a dark tea, and most of it went abroad, to the Chinese who worked in the tin mines of Malaysia. When the mines closed, most of the buyers were gone.\n\nIn the 1990s people were cutting down the tea bushes around Wuzhou and planting pines. In the worst years the factory couldn’t pay its people. There was no money to buy leaf either, so the workers put in their own.\n\nThat’s how it kept going until people wanted Liu Bao again.",
+          "sourceIds": [
+            "sohu-liubao-revival-2021"
+          ]
         },
         {
           "key": "reading-the-label",
@@ -27532,6 +27608,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.sohu.com/a/1068696795_121106908"
     },
     {
+      "sourceId": "sohu-hu-shi-tea-2015",
+      "publisher": "Zhang Ju, on Sohu",
+      "publisherRoleLabel": "History article",
+      "title": "Hu Shi’s lifelong tie to tea",
+      "author": "",
+      "publishedDate": "2015-11-12",
+      "url": "https://www.sohu.com/a/41412183_184010"
+    },
+    {
       "sourceId": "sohu-huang-pian-2018",
       "publisher": "Sohu",
       "publisherRoleLabel": "Tea writer",
@@ -27683,6 +27768,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2022-08-16",
       "url": "https://www.sohu.com/a/558269486_99949262"
+    },
+    {
+      "sourceId": "sohu-liubao-revival-2021",
+      "publisher": "Guangxi Haoye, on Sohu",
+      "publisherRoleLabel": "News report",
+      "title": "Tea on the tea boat road again",
+      "author": "",
+      "publishedDate": "2021-11-22",
+      "url": "https://www.sohu.com/a/502650200_120077001"
     },
     {
       "sourceId": "sohu-longding-craft-2022",
@@ -28306,6 +28400,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://m.thepaper.cn/newsDetail_forward_28305084"
     },
     {
+      "sourceId": "thepaper-guzhu-2025",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Feature article",
+      "title": "Guzhu mountain, a high place of tea culture",
+      "author": "",
+      "publishedDate": "2026-04-04",
+      "url": "https://m.thepaper.cn/newsDetail_forward_32907049"
+    },
+    {
+      "sourceId": "thepaper-hu-shi-tea-advert-2020",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "History article",
+      "title": "Hu Shi and the tea he would not advertise",
+      "author": "",
+      "publishedDate": "2020-11-12",
+      "url": "https://m.thepaper.cn/newsDetail_forward_9943531"
+    },
+    {
       "sourceId": "thepaper-mao-letter-2019",
       "publisher": "Jiangxi Daily, on The Paper",
       "publisherRoleLabel": "Letter, with notes",
@@ -28322,6 +28434,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021-06-04",
       "url": "https://m.thepaper.cn/newsDetail_forward_12989307"
+    },
+    {
+      "sourceId": "thepaper-taihe-sweet-tea-2022",
+      "publisher": "Pu’er heritage centre, on The Paper",
+      "publisherRoleLabel": "News report",
+      "title": "Taihe sweet tea, a good gift for spring",
+      "author": "",
+      "publishedDate": "2022-02-18",
+      "url": "https://www.thepaper.cn/newsDetail_forward_16743046"
     },
     {
       "sourceId": "thepaper-tea-mountains-2022",
@@ -30241,6 +30362,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E4%B8%8B%E5%85%B3%E6%B2%B1%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-zh-xin-fang-chun",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Sin Hong Choon tea house",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E8%8A%B3%E6%98%A5%E8%8C%B6%E8%A1%8C"
+    },
+    {
       "sourceId": "wikipedia-zh-xintai-factory",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -30347,6 +30477,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/zh-cn/%E6%94%BF%E5%92%8C%E7%99%BD%E8%8C%B6"
+    },
+    {
+      "sourceId": "wikisource-guitian-lu",
+      "publisher": "Records on Returning to the Fields, on Chinese Wikisource",
+      "publisherRoleLabel": "Memoir",
+      "title": "Ouyang Xiu’s notes on the small dragon cake",
+      "author": "",
+      "publishedDate": "1067",
+      "url": "https://zh.wikisource.org/zh-hant/%E6%AD%B8%E7%94%B0%E9%8C%84"
+    },
+    {
+      "sourceId": "wikisource-li-ying-tribute-song",
+      "publisher": "Li Ying, on Chinese Wikisource",
+      "publisherRoleLabel": "Tang poem",
+      "title": "Song of the tribute tea fires on the tea mountain",
+      "author": "",
+      "publishedDate": "856",
+      "url": "https://zh.wikisource.org/zh-hant/%E8%8C%B6%E5%B1%B1%E8%B2%A2%E7%84%99%E6%AD%8C"
+    },
+    {
+      "sourceId": "wikisource-ouyang-dragon-tea-1064",
+      "publisher": "Ouyang Xiu, on Chinese Wikisource",
+      "publisherRoleLabel": "Afterword",
+      "title": "Afterword to the Record of Dragon Tea",
+      "author": "",
+      "publishedDate": "1064",
+      "url": "https://zh.wikisource.org/zh-hant/%E9%BE%8D%E8%8C%B6%E9%8C%84%E5%BE%8C%E5%BA%8F"
     },
     {
       "sourceId": "wikisource-qingbai-leichao-105",

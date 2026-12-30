@@ -3,6 +3,51 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "single-bush:why-valued",
+    "pageId": "single-bush",
+    "sectionKey": "why-valued",
+    "label": "Why one bush stands apart",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "single-bush"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why one bush stands apart",
+    "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "small-yellow-mark:dating-why",
+    "pageId": "small-yellow-mark",
+    "sectionKey": "dating-why",
+    "label": "Why a wrapper cannot date a cake",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "small-yellow-mark"
+    },
+    "terms": [
+      {
+        "original": "内飞",
+        "pinyin": "nei fei",
+        "gloss": "inner ticket pressed into the cake"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why packaging and codes do not date tea",
+    "text": "A wrapper dates a design, and designs outlived their first years. In factory recipe numbers the first two digits give the year a recipe was begun, not the year a cake was pressed, so a cake whose number begins with 75 could come from 2006. Collectors therefore read several things together: the fibre of the handmade paper, the colour of the ink, the form of the printed characters and the ticket pressed into the leaf. Some call this study wrapperology. Leaf that has come loose is harder still, because very few aged loose teas are pure and most are blends, some made up long after picking.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2014-09-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "small-yellow-mark:definition",
     "pageId": "small-yellow-mark",
     "sectionKey": "definition",
@@ -875,82 +920,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Rows of clipped bushes look like the oldest way to grow tea. In Yunnan they are newer than the radio.\n\nIn 1932 the province sent a man called Bai Mengyu to its far south to look after salt and taxes. He looked around and decided that the place should live from tea. He went to Hunan and Hubei to see how it was grown there, then to Japan to study. In 1938 he planted 100,000 tea plants on Nannuo Mountain, most of them in level rows along the slope. The old trees of Nannuo stood scattered in the forest. His are said to be the first tea rows in Yunnan.\n\nThe rows spread twenty years later. In 1958 Mao Zedong visited a commune in Anhui, pointed at the hills and said that more tea should be planted on the slopes. After that it was planted everywhere. At first about a thousand bushes went into one mu, a plot of about 670 square metres. Later it was three to five thousand.\n\nNow some of that is being undone. On Jingmai Mountain, from 2010, farmers cut out every second bush or more, planted shade trees between the rest and let them grow up.",
     "sourceIds": [
       "sohu-terrace-tea-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiping-county-anhui:houkeng-villages",
-    "pageId": "taiping-county-anhui",
-    "sectionKey": "houkeng-villages",
-    "label": "Houkeng, Hougang and Yanjia",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiping county"
-      ]
-    },
-    "terms": [
-      {
-        "original": "猴坑",
-        "pinyin": "Hou Keng",
-        "gloss": "monkey hollow"
-      },
-      {
-        "original": "猴岗",
-        "pinyin": "Hou Gang",
-        "gloss": "Hougang"
-      },
-      {
-        "original": "颜家",
-        "pinyin": "Yan Jia",
-        "gloss": "Yanjia"
-      },
-      {
-        "original": "新明乡",
-        "pinyin": "Xinming Xiang",
-        "gloss": "Xinming township"
-      },
-      {
-        "original": "太平猴魁",
-        "pinyin": "tai ping hou kui",
-        "gloss": "Taiping Houkui"
-      }
-    ],
-    "rev": 1,
-    "scope": "Core villages of Houkui.",
-    "text": "The county's tea is Taiping Houkui, first made around 1900. Its home ground is a small cluster of villages in Xinming township around Houkeng, the monkey hollow, with Hougang and Yanjia among them. Those names on a packet point to the small core, while Taiping alone speaks for the wider county.",
-    "sourceIds": [
-      "wikipedia-taiping-houkui-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiping-county-anhui:where-it-is",
-    "pageId": "taiping-county-anhui",
-    "sectionKey": "where-it-is",
-    "label": "A county that changed its name",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiping county"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄山区",
-        "pinyin": "Huangshan Qu",
-        "gloss": "Huangshan District"
-      }
-    ],
-    "rev": 1,
-    "scope": "Administrative history.",
-    "text": "Taiping was a county on the north side of the Huangshan peaks in southern Anhui, founded in the middle of the eighth century under the Tang. In the 1980s it was folded into the new city of Huangshan and became Huangshan District, with its seat at Gantang. Tea still carries the old county name, so Taiping on a label and Huangshan District on a map are the same country.",
-    "sourceIds": [
-      "wiki-huangshan-district-zh"
     ],
     "reviewState": "approved"
   }

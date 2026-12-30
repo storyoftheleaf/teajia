@@ -3,6 +3,28 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jinzhai-county-lu-an:local-bushes-why",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "local-bushes-why",
+    "label": "Why the local bushes matter",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
+    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
+    "sourceIds": [
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jinzhai-county-lu-an:where-it-is",
     "pageId": "jinzhai-county-lu-an",
     "sectionKey": "where-it-is",
@@ -921,47 +943,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Classic Keemun",
     "text": "People often notice a scent of orchid, honey and fruit, sometimes a little pine or smoke, a cocoa or malt depth, a smooth sweet cup with gentle grip, and a bright red liquor.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:definition",
-    "pageId": "keemun",
-    "sectionKey": "definition",
-    "label": "What Keemun is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qimen hongcha",
-        "gloss": "Qimen red tea"
-      },
-      {
-        "original": "工夫红茶",
-        "pinyin": "gongfu hongcha",
-        "gloss": "red tea made with skill and labour"
-      }
-    ],
-    "rev": 1,
-    "scope": "The type and its names",
-    "text": "Keemun is the red tea of Qimen county in southern Anhui, in its classic form a gongfu red tea: whole young leaf rolled into thin, tight, dark strips and then sorted with great patience. Gongfu here means skill and labour, not the small pot way of making tea, and the older English trade word congou comes from it. The English spelling Keemun is an old rendering of Qimen. The same craft is practised in neighbouring counties, and newer shapes now sit beside the classic one.",
-    "sourceIds": [
-      "wiki-keemun-en"
-    ],
     "reviewState": "approved"
   }
 ];

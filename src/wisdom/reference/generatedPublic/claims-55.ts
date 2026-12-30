@@ -3,6 +3,94 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "xiao-qing-gan:popularity-history",
+    "pageId": "xiao-qing-gan",
+    "sectionKey": "popularity-history",
+    "label": "An old pairing in a new shape",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "xiao-qing-gan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Age of the pairing against the age of the product.",
+    "text": "Citrus peel and tea were already drunk together in the Tang dynasty, in the eighth century, and dried mandarin peel has a long life of its own in Chinese medicine and cooking. The stuffed fruit as a tea to buy is much newer. It took off in China from about 2015: the value of Ganpu tea made in 2016 was put at about 1.6 billion yuan, nearly three times the year before, and in 2017 more than 2,000 new Ganpu businesses were registered in Xinhui.",
+    "sourceIds": [
+      "xiao-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "xiao-ye-zhong:definition",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "definition",
+    "label": "What small leaf means in Yunnan",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "小叶种",
+        "pinyin": "xiao ye zhong",
+        "gloss": "small leaf kind"
+      },
+      {
+        "original": "中小叶种",
+        "pinyin": "zhong xiao ye zhong",
+        "gloss": "medium and small leaf kind"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yunnan tea trees described as small or medium small leaf",
+    "text": "Xiao ye zhong means small leaf kind. In Yunnan it sets certain tea trees apart from the large leaf tea that fills most of the province. It is a description of leaf size, not one cultivar and not a species, and you will also meet it joined with medium leaf as zhong xiao ye. A tree can be old and tall and still be small in the leaf. The name tells you about the plant, and nothing about the garden's age or how the tea was made.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "xiao-ye-zhong:growing",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "growing",
+    "label": "Where it turns up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Distribution in Yunnan",
+    "text": "Yibang, one of the old Six Great Tea Mountains, probably holds more small leaf trees than any of the others. In neighbouring Yiwu they are a very small share. Small leaf tea also grows in Yunnan outside the old mountains, on plantations mostly making green and red tea. Jingmai is sometimes spoken of as a smaller leaf mountain, but a 2023 field study files the tea of its old gardens as the large leaf Assam variety.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "jingmai-ancient-teagardens-jee-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "xiao-ye-zhong:notice",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu'er made from Yibang small leaf",
+    "text": "Look for small, fine, dark strips beside the big leaf of most Yunnan tea, a high fragrance, a delicate liquor with less weight, and a fresh sweetness that lingers.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "xiao-ye-zhong:origin-history",
     "pageId": "xiao-ye-zhong",
     "sectionKey": "origin-history",
@@ -865,96 +953,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Tea people read the prefecture by the Lancang. The old Six Famous Tea Mountains cluster north east of the river, and in the early days of pu'er almost all tea of commerce is said to have come from Xishuangbanna. South west of the river lie Nannuo, Bada, Lao Ban Zhang and the rest of the Menghai hills, many of them sought after today. A tea labelled only Xishuangbanna could come from either side.",
     "sourceIds": [
       "global-tea-hut-2014-09-p11"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xishuangbanna-prefecture:where-it-is",
-    "pageId": "xishuangbanna-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Xishuangbanna is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xishuangbanna"
-      ]
-    },
-    "terms": [
-      {
-        "original": "西双版纳",
-        "pinyin": "Xishuangbanna",
-        "gloss": "twelve thousand fields, the Dai name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, borders, river, meaning of the name",
-    "text": "Xishuangbanna is an autonomous prefecture of the Dai people in the far south west of Yunnan, with its seat at Jinghong. It meets Pu'er City to the north, Myanmar to the south west and Laos to the south east. The Lancang, the upper Mekong, runs down the length of it, with mountains to the east and west and valleys and basins between. Its name in the Dai language means twelve thousand rice fields, after an old land division.",
-    "sourceIds": [
-      "zhwiki-xishuangbanna-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "y562:designers",
-    "pageId": "y562",
-    "sectionKey": "designers",
-    "label": "A tiger and a hand-painted carton",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "y562"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Designer Yin Huize recalled taking hand-painted cartons to the spring Canton Fair with his colleague Tang Zheng. Buyers placed orders from the samples. Tang drew on an openwork jade tiger pendant for the Jixing mark. Yin framed the lettering on the black box with patterns inspired by Chinese lacquerware. The design later appeared on a miniature 15 g carton that airlines gave to passengers.",
-    "sourceIds": [
-      "puer-magazine-export-cartons",
-      "puer-magazine-jixing-design"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "y562:export-trade",
-    "pageId": "y562",
-    "sectionKey": "export-trade",
-    "label": "The box was part of the tea’s story",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "y562"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Much of Yunnan’s loose pu’er once travelled in bulk. In Japan, importers repacked it under their own labels. In 1980, Yunnan brought packaging and tea export designers together so a box could reach a shop counter carrying the province’s own brand. Y562 had Chinese lettering on the front and the English name “Superior Yunnan Pu-erh Tea” on the back. Its companion in the range was Y671, the “little yellow box.”",
-    "sourceIds": [
-      "puer-magazine-export-cartons"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "y562:little-black-box",
-    "pageId": "y562",
-    "sectionKey": "little-black-box",
-    "label": "Yunnan’s little black box",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "y562"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Y562 is the export code for a loose ripe pu’er from Yunnan. Drinkers nicknamed it the “little black box” after its carton. The Jixing brand mark on the front shows a tiger coming downhill. China Tea’s catalogue lists Y562 in the classic 100 g format.",
-    "sourceIds": [
-      "china-tea-catalogue-y562",
-      "puer-magazine-jixing-design"
     ],
     "reviewState": "approved"
   }

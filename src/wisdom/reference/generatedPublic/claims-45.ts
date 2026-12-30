@@ -3,6 +3,86 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "sheng:storage",
+    "pageId": "sheng",
+    "sectionKey": "storage",
+    "label": "Storage",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "干仓",
+        "pinyin": "gān cāng",
+        "gloss": "dry storage"
+      },
+      {
+        "original": "湿仓",
+        "pinyin": "shī cāng",
+        "gloss": "humid storage"
+      }
+    ],
+    "rev": 2,
+    "scope": "Raw pu'er in general",
+    "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shi-da-cha:aroma-why",
+    "pageId": "shi-da-cha",
+    "sectionKey": "aroma-why",
+    "label": "Where its flower comes from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shi-da-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made in one study; aroma compounds and gene activity.",
+    "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
+    "sourceIds": [
+      "zhou-2023-shidacha"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shi-da-cha:definition",
+    "pageId": "shi-da-cha",
+    "sectionKey": "definition",
+    "label": "What Shi Da Cha is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shi-da-cha"
+    },
+    "terms": [
+      {
+        "original": "柿大茶",
+        "pinyin": "shi da cha",
+        "gloss": "persimmon large tea"
+      },
+      {
+        "original": "太平猴魁",
+        "pinyin": "tai ping hou kui",
+        "gloss": "the green tea made from it"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nature of the plant and its main use.",
+    "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
+    "sourceIds": [
+      "zhou-2023-shidacha"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "shi-da-cha:strains",
     "pageId": "shi-da-cha",
     "sectionKey": "strains",
@@ -871,81 +951,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "pu-erh-pile-microbiome-2025",
       "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:rice-scent-why",
-    "pageId": "shou",
-    "sectionKey": "rice-scent-why",
-    "label": "Why it smells of sticky rice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "grade": "sticky-rice"
-    },
-    "terms": [
-      {
-        "original": "糯米香",
-        "pinyin": "nuòmǐ xiāng",
-        "gloss": "sticky rice scent"
-      }
-    ],
-    "rev": 2,
-    "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
-    "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. Rice makes it with its own enzymes as it grows. Heat forms it too, in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So a pile can build some of this scent by itself, while tea sold as sticky rice pu’er usually gets it from a herb.",
-    "sourceIds": [
-      "pu-erh-pile-microbiome-2025",
-      "two-ap-foods-review-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:wet-piling",
-    "pageId": "shou",
-    "sectionKey": "wet-piling",
-    "label": "Wet piling",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [
-      {
-        "original": "渥堆",
-        "pinyin": "wò duī",
-        "gloss": "wet piling"
-      }
-    ],
-    "rev": 2,
-    "scope": "The wet-pile process in general",
-    "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.",
-    "sourceIds": [
-      "white2tea-ripe-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:wet-piling-why",
-    "pageId": "shou",
-    "sectionKey": "wet-piling-why",
-    "label": "What happens in the pile",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Who lives in the pile",
-    "text": "A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation.",
-    "sourceIds": [
-      "pu-erh-microbiome-metabolites-2016",
-      "pu-erh-pile-multiomics-2025"
     ],
     "reviewState": "approved"
   }

@@ -5,6 +5,207 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "da-xue-shan:wild-trees",
+    "pageId": "da-xue-shan",
+    "sectionKey": "wild-trees",
+    "label": "Wild trees in the forest",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "da xue shan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
+    "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
+        "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-ye-qing:definition",
+    "pageId": "da-ye-qing",
+    "sectionKey": "definition",
+    "label": "Called green, made yellow",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "guangdong",
+        "shaoguan",
+        "zhaoqing",
+        "zhanjiang"
+      ],
+      "name_any": [
+        "da ye qing",
+        "dayeqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大葉青",
+        "pinyin": "dà yè qīng",
+        "gloss": "big leaf green"
+      },
+      {
+        "original": "萎凋",
+        "pinyin": "wěidiāo",
+        "gloss": "withering"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The name means big leaf green, and it’s a yellow tea. It comes from Shaoguan, Zhaoqing and Zhanjiang in Guangdong, and is made from big leaves, so the dry tea is fat, tight and heavy, dark green going yellow. The cup is orange and strong and turns sweet.\n\nOne thing sets it apart. Most yellow teas go more or less straight to the heat. This one is left to wither first, the way you would begin a red tea or an oolong, and only then heated, rolled and heaped up to yellow.\n\nWe looked for its story and didn’t find one. One guide says it was first made around 1570 and doesn’t say how it knows.",
+    "sourceIds": [
+      "sohu-ten-yellow-teas-2020",
+      "sohu-yellow-tea-family-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The name means big leaf green, and it’s a yellow tea. It comes from Shaoguan, Zhaoqing and Zhanjiang in Guangdong, and is made from big leaves, so the dry tea is fat, tight and heavy, dark green going yellow. The cup is orange and strong and turns sweet.\n\nOne thing sets it apart. Most yellow teas go more or less straight to the heat. This one is left to wither first, the way you would begin a red tea or an oolong, and only then heated, rolled and heaped up to yellow.\n\nWe looked for its story and didn’t find one. One guide says it was first made around 1570 and doesn’t say how it knows.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-540EE88EA8285B5A5CBEF1F2",
+          "EVIDENCE-0516100109BB1CD339817092"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-ye-zhong:definition",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "definition",
+    "label": "What Yunnan large leaf is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "云南大叶种",
+        "pinyin": "yunnan da ye zhong",
+        "gloss": "Yunnan large-leaf kind"
+      },
+      {
+        "original": "普洱茶树",
+        "pinyin": "pu er cha shu",
+        "gloss": "pu'er tea tree, another name for the variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
+    "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
+    "sourceIds": [
+      "dayecha-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
+        "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; excerpt replaced with clean text.",
+        "evidenceIds": [
+          "EVIDENCE-3500A99AE014F871721AC569",
+          "EVIDENCE-77A3671654D6F1660A720C74"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-ye-zhong:notice",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of teas from Yunnan large leaf.",
+    "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of teas from Yunnan large leaf.",
+        "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Common impressions agreed in the note.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-ye-zhong:origin-why",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "origin-why",
+    "label": "More than one birth",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
+    "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
+    "sourceIds": [
+      "tea-domestication-frontiers-2018",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
+        "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Markers, lineages, maternal groups and date checked in both open papers.",
+        "evidenceIds": [
+          "EVIDENCE-61B1717DD954E96105422670",
+          "EVIDENCE-750AF99CAE1C5E764DE2DF39"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "da-ye-zhong:parentage-why",
     "pageId": "da-ye-zhong",
     "sectionKey": "parentage-why",
@@ -755,205 +956,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-8DF569B6E0A9823E2510894D"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:ageing",
-    "pageId": "dancong",
-    "sectionKey": "ageing",
-    "label": "Keeping Dancong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:aromas",
-    "pageId": "dancong",
-    "sectionKey": "aromas",
-    "label": "The ten scents",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "香型",
-        "pinyin": "xiāngxíng",
-        "gloss": "aroma type"
-      }
-    ],
-    "rev": 2,
-    "scope": "Phoenix Dancong style kit",
-    "text": "A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Dancong is sorted and sold by its aroma type, named for a flower, fruit or spice the scent recalls. The scent comes from the bush and the making, not from anything added: an orchid or almond Dancong names a smell, not an ingredient. The trade speaks of the ten aroma types. Nine names turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Rewritten: a scent is a descriptor, not how Dancong is sold (Adrian 13:32); the ten names unchanged.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:aromas-why",
-    "pageId": "dancong",
-    "sectionKey": "aromas-why",
-    "label": "Why each strain smells different",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Where a Dancong's flower scent comes from: the 2020 study of nine kinds.",
-    "text": "In a 2020 study of nine kinds of Fenghuang Dancong, some aroma compounds ran through most of the teas, and a handful did most to set one kind apart from another. So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance.",
-    "sourceIds": [
-      "dancong-aroma-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where a Dancong's flower scent comes from: the 2020 study of nine kinds.",
-        "text": "No flower is added. A 2020 study of nine kinds of Fenghuang Dancong found 122 aroma compounds in the leaf. Geraniol, nerol and dehydrolinalool, compounds also found in flowers, were among the main ones behind the scent, and linalool and its oxides ran through most of the teas. A handful, nerolidol and linalool oxide among them, did most to set one kind apart from another. So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. PLoS ONE 2020 (Li and Wang, PMC7751878) abstract: 122 volatiles in nine Dancong types; dehydrolinalool, geraniol, nerol main contributors; nerolidol, linalool oxide I among the differentiators.",
-        "evidenceIds": [
-          "EVIDENCE-6125650EFD16CABA18B3079F",
-          "EVIDENCE-43C5F1CC0FAA92D15191D6DA",
-          "EVIDENCE-F6B9286F104BA6D873C991F0"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Where a Dancong's flower scent comes from: the 2020 study of nine kinds.",
-        "text": "In a 2020 study of nine kinds of Fenghuang Dancong, some aroma compounds ran through most of the teas, and a handful did most to set one kind apart from another. So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-6125650EFD16CABA18B3079F",
-          "EVIDENCE-43C5F1CC0FAA92D15191D6DA",
-          "EVIDENCE-F6B9286F104BA6D873C991F0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:brewing",
-    "pageId": "dancong",
-    "sectionKey": "brewing",
-    "label": "Brewing Dancong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Dancong is brewed the Chaozhou way, with plenty of leaf, very hot water and fast pours. Use about 5 to 7 grams to 100 ml in a gaiwan or small clay pot, with water at or near the boil, 95 to 100°C, which lifts its aroma. Rinse quick and light, a few seconds. Then pour almost as soon as the vessel is full, about 5 to 10 seconds for the first few steeps, and lengthen slowly as the leaf opens; a good Dancong gives eight to fifteen. Long steeps and too much leaf are what turn it bitter, so if a cup bites, pour faster or use a little less leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Brew it gongfu style in a small gaiwan or clay pot, with about 3 to 8 grams for 100 to 120 ml and hot water, about 88 to 100°C; Chinese accounts mostly say 95 to 100°C. A quick rinse is common. Steeps start at a few seconds and grow a few seconds each round, and a good Dancong gives about eight to fifteen. Too long, too hot or too much leaf and it turns bitter and astringent.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Dancong is brewed the Chaozhou way, with plenty of leaf, very hot water and fast pours. Use about 5 to 7 grams to 100 ml in a gaiwan or small clay pot, with water at or near the boil, 95 to 100°C, which lifts its aroma. Rinse quick and light, a few seconds. Then pour almost as soon as the vessel is full, about 5 to 10 seconds for the first few steeps, and lengthen slowly as the leaf opens; a good Dancong gives eight to fifteen. Long steeps and too much leaf are what turn it bitter, so if a cup bites, pour faster or use a little less leaf.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

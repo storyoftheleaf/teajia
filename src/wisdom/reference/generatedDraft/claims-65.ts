@@ -5,6 +5,95 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "red:whole-and-broken",
+    "pageId": "red",
+    "sectionKey": "whole-and-broken",
+    "label": "Whole leaf and broken leaf",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red"
+    },
+    "terms": [
+      {
+        "original": "工夫红茶",
+        "pinyin": "gōng fu hóng chá",
+        "gloss": "gongfu red tea"
+      },
+      {
+        "original": "红碎茶",
+        "pinyin": "hóng suì chá",
+        "gloss": "broken red tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red:wild",
+    "pageId": "red",
+    "sectionKey": "wild",
+    "label": "What wild means on a tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "process_in_name": [
+        "wild"
+      ]
+    },
+    "terms": [
+      {
+        "original": "野生",
+        "pinyin": "yěshēng",
+        "gloss": "wild"
+      },
+      {
+        "original": "荒野",
+        "pinyin": "huāngyě",
+        "gloss": "wild-grown; a planted garden left untended"
+      }
+    ],
+    "rev": 1,
+    "scope": "Red tea with wild in its name",
+    "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+    "sourceIds": [],
+    "reviewState": "withdrawn",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Red tea with wild in its name",
+        "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
+        "approvedAt": "2026-11-30",
+        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+        "evidenceIds": []
+      }
+    ],
+    "withdrawn": {
+      "at": "2026-12-03",
+      "reason": "Moved to its own Wild page (wild:definition): a growing word used on every kind of tea, not only red (Adrian's every-name-word rule, 2026-12-03)"
+    },
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "rize-tea:coffee-story",
     "pageId": "rize-tea",
     "sectionKey": "coffee-story",
@@ -884,98 +973,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: County cited; mountain, look and name in four of five places",
         "evidenceIds": [
           "EVIDENCE-BBE79A71CBB6E2E5424E0004"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ruicaokui:making",
-    "pageId": "ruicaokui",
-    "sectionKey": "making",
-    "label": "The tea today",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "ruicaokui",
-        "ruicao",
-        "rui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "地理标志",
-        "pinyin": "dili biaozhi",
-        "gloss": "geographical indication"
-      }
-    ],
-    "rev": 1,
-    "scope": "Present day tea and its protected status",
-    "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Present day tea and its protected status",
-        "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rests on three independent places in the note, none opened by the researcher; plain facts only",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ruicaokui:name-history",
-    "pageId": "ruicaokui",
-    "sectionKey": "name-history",
-    "label": "A name borrowed from a poem",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "ruicaokui",
-        "ruicao",
-        "rui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "横纹茶",
-        "pinyin": "heng wen cha",
-        "gloss": "cross marked tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin of the name; the link to the poem is unproven",
-    "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
-    "sourceIds": [
-      "wiki-langxi-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin of the name; the link to the poem is unproven",
-        "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute claim cited and given as the county's; doubt over the poem stated once",
-        "evidenceIds": [
-          "EVIDENCE-A83DC9CF63FF5295A0BCF354"
         ]
       }
     ],

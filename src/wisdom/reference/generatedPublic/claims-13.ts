@@ -3,6 +3,66 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "farmhouse-liu-bao:old-tea-wife",
+    "pageId": "farmhouse-liu-bao",
+    "sectionKey": "old-tea-wife",
+    "label": "The old tea wife",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "farmhouse-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "老茶婆",
+        "pinyin": "lǎo chá pó",
+        "gloss": "old tea wife"
+      },
+      {
+        "original": "霜降",
+        "pinyin": "shuāngjiàng",
+        "gloss": "Frost’s Descent, late October"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Farmhouse tea is sold by when it was picked. There is tea from before the spring festival of the earth god, tea from before Qingming, summer tea and autumn tea.\n\nThe one people talk about is lao cha po, the old tea wife. It is picked after Frost’s Descent, in late October. Sellers like to say the older the leaf the better, but one tea writer calls that misleading and says it should still be tender. It is usually dipped in boiling water where other tea is heated in a pan, and dried without rolling. New, it tastes of grass. After five years or so it turns very smooth and sweet, with a smell of medicine.\n\nIt can only be made once a year. The families who make it drink it themselves as it ages, so there is not much left that is over ten years old.",
+    "sourceIds": [
+      "sina-lao-cha-po-2018",
+      "sohu-farmhouse-liubao-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fengqing:genes-why",
+    "pageId": "fengqing",
+    "sectionKey": "genes-why",
+    "label": "What the genomes say about Fengqing",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fengqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "锦秀",
+        "pinyin": "Jǐnxiù",
+        "gloss": "Jinxiu village"
+      }
+    ],
+    "rev": 1,
+    "scope": "One genetic study of Lincang tea.",
+    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang and 115 of those from Fengqing. It sorted the Lincang tea into three genetic groups and named Jinxiu village in Fengqing as the likely birthplace of one of them. It also traced a large exchange of genes between Fengqing and Zhenkang, running in both directions, and found the groups widely mixed across Lincang. So the county looks like a long-used crossing point for tea plants, carried by people or crossing on their own. The birthplace is inferred from living plants and does not date any tree.",
+    "sourceIds": [
+      "lincang-genomes-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "fengqing:history",
     "pageId": "fengqing",
     "sectionKey": "history",
@@ -902,58 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "baimudan-origin-2024"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding:on-a-label",
-    "pageId": "fuding",
-    "sectionKey": "on-a-label",
-    "label": "Fuding on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎",
-        "pinyin": "fúdǐng",
-        "gloss": "Fuding, county-level city in north-east Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the protected name Fuding white tea says about place, and what it does not",
-    "text": "Fuding white tea is a protected origin name in China, recognised since 2009. On a label it means that the leaf grew and was made inside Fuding, which is a claim about place only. It does not say which grade the tea is, which year it was picked or how long it has aged. Taimu and Bailin are narrower names inside it, and a label rarely proves which of them is meant.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding:where-it-is",
-    "pageId": "fuding",
-    "sectionKey": "where-it-is",
-    "label": "Where Fuding is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎",
-        "pinyin": "fúdǐng",
-        "gloss": "Fuding, county-level city in north-east Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Fuding sits and its main landmark",
-    "text": "Fuding is a county-level city in the north-east corner of Fujian, on the coast and against the Zhejiang border. Mountains close it in on three sides and the East China Sea lies to the east. It is hilly almost everywhere, and Taimu Mountain, a scenic and geopark area, is its best known peak.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

@@ -5,6 +5,212 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "yi-ji:other-meanings",
+    "pageId": "yi-ji",
+    "sectionKey": "other-meanings",
+    "label": "First grade on other teas",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "other numbered grade schemes",
+    "text": "The same two characters are a grade name well beyond Hunan, and each scheme sets its own lines. In pu'er the grade numbers follow leaf size, with low numbers for buds and small leaves, and factories have not all drawn them alike. First grade on another kind of tea follows that tea's rules, not Anhua's.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "other numbered grade schemes",
+        "text": "The same two characters are a grade name well beyond Hunan, and each scheme sets its own lines. In pu'er the grade numbers follow leaf size, with low numbers for buds and small leaves, and factories have not all drawn them alike. First grade on another kind of tea follows that tea's rules, not Anhua's.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: pu'er grade order and its variation opened",
+        "evidenceIds": [
+          "EVIDENCE-1E734B8A783BEAD461889F24"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yihong:definition",
+    "pageId": "yihong",
+    "sectionKey": "definition",
+    "label": "What Yihong is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "hunan",
+        "yichang",
+        "enshi"
+      ],
+      "name_any": [
+        "yihong",
+        "yi hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "宜红",
+        "pinyin": "yí hóng",
+        "gloss": "Yi red"
+      },
+      {
+        "original": "宜昌",
+        "pinyin": "yíchāng",
+        "gloss": "Yichang"
+      },
+      {
+        "original": "宜市",
+        "pinyin": "yí shì",
+        "gloss": "Yishi, now part of Hupingshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The red tea of the mountains where Hubei and Hunan meet, a poor, steep country west of Dongting Lake. The leaf is thin and dark with some gold, the cup is red and brisk. When it cools it often turns cloudy, and tea people take that as a good sign.\n\nYi is for Yishi, the small town in Hunan where the man who gave it the name had his tea house. It is for Yichang too, the river port in Hubei, because all these hills counted as Yichang tea country. Another town, Yuyangguan in Hubei, says it was making red tea long before him, with a merchant from Guangdong in 1824.",
+    "sourceIds": [
+      "shimen-taihehe-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The red tea of the mountains where Hubei and Hunan meet, a poor, steep country west of Dongting Lake. The leaf is thin and dark with some gold, the cup is red and brisk. When it cools it often turns cloudy, and tea people take that as a good sign.\n\nYi is for Yishi, the small town in Hunan where the man who gave it the name had his tea house. It is for Yichang too, the river port in Hubei, because all these hills counted as Yichang tea country. Another town, Yuyangguan in Hubei, says it was making red tea long before him, with a merchant from Guangdong in 1824.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-73BACA49E4B3F6FDE93E3C21"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yihong:lu-story",
+    "pageId": "yihong",
+    "sectionKey": "lu-story",
+    "label": "Empty hands",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "hunan",
+        "yichang",
+        "enshi"
+      ],
+      "name_any": [
+        "yihong",
+        "yi hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "卢次伦",
+        "pinyin": "lú cìlún",
+        "gloss": "Lu Cilun"
+      },
+      {
+        "original": "泰和合",
+        "pinyin": "tài hé hé",
+        "gloss": "Taihehe, his tea house"
+      },
+      {
+        "original": "空手来，空手去",
+        "pinyin": "kōng shǒu lái, kōng shǒu qù",
+        "gloss": "empty hands coming, empty hands going"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lu Cilun came to these mountains in 1889 to dig copper. He was from Xiangshan in Guangdong, the same village as Sun Yat-sen. The mine failed. He was stuck in Yishi, a small place at the end of a goat path, and one day the owner of a shop gave him a cup of the local tea.\n\nHe went home for money and came back with a plan. The farmers made a plain tea for themselves. He wanted red, for England. They didn’t trust it. So he told them that if they lost anything by it, he would pay. He brought masters from Keemun to teach them.\n\nIt worked. By the third year he was buying across the border in five counties of Hubei as well. He called the house Taihehe. There was still no road, so he built one, hundreds of kilometres of stone slabs wide enough for a sedan chair and a horse to pass, and blew up the rocks in the river that wrecked the boats. A thousand mules carried his tea. He paid for a school, free ferries, rice in bad years and coffins for the poor.\n\nOnce the English buyers in Hankou tried to force his price down. He burned the whole shipment on the wharf.\n\nIn 1916 bandits came, three times. The last time there were five hundred of them. They burned the tea house and half the street and seized his whole family. Meanwhile India was selling more tea than China.\n\nIn 1917 he left the tea house in the care of his best pupil and got on a boat with his family. Several hundred people came down to the river. He never came back. When he died in Guangdong in 1929 the pupil sent a couplet for the funeral. He came with empty hands, it said, and he left with empty hands.",
+    "sourceIds": [
+      "shimen-taihehe-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Lu Cilun came to these mountains in 1889 to dig copper. He was from Xiangshan in Guangdong, the same village as Sun Yat-sen. The mine failed. He was stuck in Yishi, a small place at the end of a goat path, and one day the owner of a shop gave him a cup of the local tea.\n\nHe went home for money and came back with a plan. The farmers made a plain tea for themselves. He wanted red, for England. They didn’t trust it. So he told them that if they lost anything by it, he would pay. He brought masters from Keemun to teach them.\n\nIt worked. By the third year he was buying across the border in five counties of Hubei as well. He called the house Taihehe. There was still no road, so he built one, hundreds of kilometres of stone slabs wide enough for a sedan chair and a horse to pass, and blew up the rocks in the river that wrecked the boats. A thousand mules carried his tea. He paid for a school, free ferries, rice in bad years and coffins for the poor.\n\nOnce the English buyers in Hankou tried to force his price down. He burned the whole shipment on the wharf.\n\nIn 1916 bandits came, three times. The last time there were five hundred of them. They burned the tea house and half the street and seized his whole family. Meanwhile India was selling more tea than China.\n\nIn 1917 he left the tea house in the care of his best pupil and got on a boat with his family. Several hundred people came down to the river. He never came back. When he died in Guangdong in 1929 the pupil sent a couplet for the funeral. He came with empty hands, it said, and he left with empty hands.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-FB649DE0CC02F864595C0DFA",
+          "EVIDENCE-D8164A58B3B75CFBD6A62E00",
+          "EVIDENCE-2D0D2EFC5B664C83507C269C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yihong:song-of-the-sorters",
+    "pageId": "yihong",
+    "sectionKey": "song-of-the-sorters",
+    "label": "The town that sang",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "hunan",
+        "yichang",
+        "enshi"
+      ],
+      "name_any": [
+        "yihong",
+        "yi hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "拣茶",
+        "pinyin": "jiǎn chá",
+        "gloss": "sorting tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The sorting room was the noisy part of Taihehe. Everyone was welcome, women, old people, children of six or seven. You picked stalks out of the tea, got a counter for each tray, and changed the counters for money the same evening. And they sang while they did it.\n\nLu thought the songs people sang in the fields were too rude. So he had new words written to the old tunes. He also brought fiddles and flutes from Guangdong, and an opera company, and rebuilt the stage by the temple. Some of those songs are still sung.",
+    "sourceIds": [
+      "shimen-taihehe-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The sorting room was the noisy part of Taihehe. Everyone was welcome, women, old people, children of six or seven. You picked stalks out of the tea, got a counter for each tray, and changed the counters for money the same evening. And they sang while they did it.\n\nLu thought the songs people sang in the fields were too rude. So he had new words written to the old tunes. He also brought fiddles and flutes from Guangdong, and an opera company, and rebuilt the stage by the temple. Some of those songs are still sung.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-59B93466E110717D6BB6FC5A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "yilan-county:rain-why",
     "pageId": "yilan-county",
     "sectionKey": "rain-why",
@@ -737,205 +943,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yixing-red:woodcutter-story",
-    "pageId": "yixing-red",
-    "sectionKey": "woodcutter-story",
-    "label": "The monk and the woodcutter",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "yixing",
-        "jiangsu"
-      ],
-      "name_any": [
-        "yixing",
-        "yangxian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "樵夫",
-        "pinyin": "qiáofū",
-        "gloss": "woodcutter"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "There is an old joke about who tea is for.\n\nA monk loved his tea, and gave a cup to a woodcutter who came by every day. What is so good about it, the woodcutter asked. Three things, said the monk. It helps you digest. It keeps you awake. And it takes away desire.\n\nThe woodcutter thought about it. I live on bean porridge, he said, and I’m hardly ever full. Why would I want to digest it faster? I work from light to dark, and sleep is the best thing I have. And my wife puts up with being poor because we share a bed. None of the three is any good to me. I’ll be going.",
-    "sourceIds": [
-      "sohu-yixing-red-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "There is an old joke about who tea is for.\n\nA monk loved his tea, and gave a cup to a woodcutter who came by every day. What is so good about it, the woodcutter asked. Three things, said the monk. It helps you digest. It keeps you awake. And it takes away desire.\n\nThe woodcutter thought about it. I live on bean porridge, he said, and I’m hardly ever full. Why would I want to digest it faster? I work from light to dark, and sleep is the best thing I have. And my wife puts up with being poor because we share a bed. None of the three is any good to me. I’ll be going.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-D2206F9A2CE6F2F03200C7CF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongchun-fo-shou:definition",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "definition",
-    "label": "A leaf like a hand",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永春佛手",
-        "pinyin": "yǒngchūn fóshǒu",
-        "gloss": "Yongchun Fo Shou"
-      },
-      {
-        "original": "佛手柑",
-        "pinyin": "fóshǒu gān",
-        "gloss": "Buddha’s hand citron"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The leaves are as big as a palm, tender and glossy, and they make big, heavy, tightly curled tea. The smell is what it is known for, citron or a ripe snow pear, and it lasts. The first sip has a slight bitterness that turns sweet.\n\nFo shou means Buddha’s hand. It is the name of a citron that grows in fingers, and people in Yongchun say a monk grafted tea onto one.",
-    "sourceIds": [
-      "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The leaves are as big as a palm, tender and glossy, and they make big, heavy, tightly curled tea. The smell is what it is known for, citron or a ripe snow pear, and it lasts. The first sip has a slight bitterness that turns sweet.\n\nFo shou means Buddha’s hand. It is the name of a citron that grows in fingers, and people in Yongchun say a monk grafted tea onto one.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-3FD7AB8C92F8F5059D752A49"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongchun-fo-shou:hongyi-story",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "hongyi-story",
-    "label": "The monk who wrote its name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "弘一法师",
-        "pinyin": "hóngyī fǎshī",
-        "gloss": "Master Hongyi"
-      },
-      {
-        "original": "李叔同",
-        "pinyin": "lǐ shūtóng",
-        "gloss": "Li Shutong"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Li Shutong was a man of many gifts. He painted, acted, wrote songs that children still learn, and brought western music into Chinese schools. At thirty eight he gave it all up, left his family and became a monk, named Hongyi.\n\nNear the end of his life he stayed 573 days in a temple in Yongchun. He loved Fo Shou, and gave it to his friends. He was a great calligrapher, and he took up his brush and wrote four characters for it, Yongchun Fo Shou. It was rare for him to do such a thing for a tea.",
-    "sourceIds": [
-      "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Li Shutong was a man of many gifts. He painted, acted, wrote songs that children still learn, and brought western music into Chinese schools. At thirty eight he gave it all up, left his family and became a monk, named Hongyi.\n\nNear the end of his life he stayed 573 days in a temple in Yongchun. He loved Fo Shou, and gave it to his friends. He was a great calligrapher, and he took up his brush and wrote four characters for it, Yongchun Fo Shou. It was rare for him to do such a thing for a tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4A76CE32A5555CD94FEF61FB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongchun-fo-shou:temple-story",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "temple-story",
-    "label": "The monks’ tea and the clan’s book",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狮峰岩",
-        "pinyin": "shīfēng yán",
-        "gloss": "Lion Peak Rock"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The story of the graft can’t be true. Tea won’t grow on a citrus tree. But the temple in it is real, and monks did grow tea there.\n\nIt is called Shifengyan, Lion Peak Rock, after a cliff like an open lion’s mouth. The Li clan of the village below still has its family book, dated 1704. When the temple was first built, it says, the monks planted tea to offer to the Buddha. Then the clan copied them, one after another, until it filled the valleys and covered the hills as far as the eye could see.\n\nThere are eighty nine old bushes by the temple. Experts have put them at more than three hundred years. The monks have gone and the village looks after the place.",
-    "sourceIds": [
-      "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The story of the graft can’t be true. Tea won’t grow on a citrus tree. But the temple in it is real, and monks did grow tea there.\n\nIt is called Shifengyan, Lion Peak Rock, after a cliff like an open lion’s mouth. The Li clan of the village below still has its family book, dated 1704. When the temple was first built, it says, the monks planted tea to offer to the Buddha. Then the clan copied them, one after another, until it filled the valleys and covered the hills as far as the eye could see.\n\nThere are eighty nine old bushes by the temple. Experts have put them at more than three hundred years. The monks have gone and the village looks after the place.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-E6C5D337AFA22CF02348D03D"
-        ]
       }
     ],
     "pageVisibility": "public"

@@ -5,6 +5,208 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "zhenghe-gongfu:definition",
+    "pageId": "zhenghe-gongfu",
+    "sectionKey": "definition",
+    "label": "What Zhenghe Gongfu is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "zhenghe"
+      ],
+      "name_any": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和工夫",
+        "pinyin": "zhènghé gōngfu",
+        "gloss": "Zhenghe Gongfu"
+      },
+      {
+        "original": "叶之翔",
+        "pinyin": "yè zhīxiáng",
+        "gloss": "Ye Zhixiang"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The thick, heavy one among Fujian’s three gongfu reds. The leaf comes from the Da Bai bush that also makes Zhenghe’s white tea, and it brews a deep red, sweet and full.\n\nIt began smaller. By the usual account it was 1874 when a merchant named Zhao came over from Jiangxi and made red tea from the little mountain bushes of one village, Suiyingchang. In the 1890s Ye Zhixiang, a tea merchant of the village, tried the new Da Bai bush, and called what he got Zhenghe Gongfu.",
+    "sourceIds": [
+      "fujian-yanhuang-jinping-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The thick, heavy one among Fujian’s three gongfu reds. The leaf comes from the Da Bai bush that also makes Zhenghe’s white tea, and it brews a deep red, sweet and full.\n\nIt began smaller. By the usual account it was 1874 when a merchant named Zhao came over from Jiangxi and made red tea from the little mountain bushes of one village, Suiyingchang. In the 1890s Ye Zhixiang, a tea merchant of the village, tried the new Da Bai bush, and called what he got Zhenghe Gongfu.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-EE7B14E1DF40E0516B7EAA59"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhenghe-gongfu:notice-story",
+    "pageId": "zhenghe-gongfu",
+    "sectionKey": "notice-story",
+    "label": "A warning, in English",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "zhenghe"
+      ],
+      "name_any": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "万先春",
+        "pinyin": "wàn xiān chūn",
+        "gloss": "Wan Xian Chun"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "When a tea is worth copying, people copy it. In 1926 a tea house in the village, Wan Xian Chun, put out a notice for its customers overseas. It told them there was false Zhenghe tea about and how to know the real one. It was in English.\n\nThis was a village deep in the mountains, more than an hour on winding roads from the county town even now. Somebody there has kept a copy.",
+    "sourceIds": [
+      "fujian-yanhuang-jinping-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "When a tea is worth copying, people copy it. In 1926 a tea house in the village, Wan Xian Chun, put out a notice for its customers overseas. It told them there was false Zhenghe tea about and how to know the real one. It was in English.\n\nThis was a village deep in the mountains, more than an hour on winding roads from the county town even now. Somebody there has kept a copy.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4A91D66F18D9E4E337AA1047"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhenghe-gongfu:water-story",
+    "pageId": "zhenghe-gongfu",
+    "sectionKey": "water-story",
+    "label": "A bowl of plain water",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "zhenghe"
+      ],
+      "name_any": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "遂应场",
+        "pinyin": "suìyìng chǎng",
+        "gloss": "Suiyingchang, now called Jinping"
+      },
+      {
+        "original": "仙岩茶",
+        "pinyin": "xiān yán chá",
+        "gloss": "the tea of the Immortal’s Rock"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Suiyingchang was a silver mine before it was a tea village. They dug there for more than three hundred and fifty years, from the Song into the Ming, and the hill is still hollow.\n\nOne day in those years a silver merchant stopped at the Fan family’s house and asked for tea. They brought him a bowl of hot water. He thought that was mean, until he saw that the family were drinking hot water too. They had never heard of tea.\n\nAnd it was growing behind the village. He had seen it on his way in. He took them to the rocks at the foot of the hill, showed them which leaves to pick, and made some back at the house.\n\nNot long after, he left without a word and never came back. The bushes stood in cracks in the rock where nobody would have planted them. So people began to wonder who he had been. They called the hill the Immortal’s Rock, and the tea after it.",
+    "sourceIds": [
+      "fujian-yanhuang-jinping-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Suiyingchang was a silver mine before it was a tea village. They dug there for more than three hundred and fifty years, from the Song into the Ming, and the hill is still hollow.\n\nOne day in those years a silver merchant stopped at the Fan family’s house and asked for tea. They brought him a bowl of hot water. He thought that was mean, until he saw that the family were drinking hot water too. They had never heard of tea.\n\nAnd it was growing behind the village. He had seen it on his way in. He took them to the rocks at the foot of the hill, showed them which leaves to pick, and made some back at the house.\n\nNot long after, he left without a word and never came back. The bushes stood in cracks in the rock where nobody would have planted them. So people began to wonder who he had been. They called the hill the Immortal’s Rock, and the tea after it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-AFDDB336403D097B47C1185C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhenghe:history",
+    "pageId": "zhenghe",
+    "sectionKey": "history",
+    "label": "How Zhenghe's tea story is told",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      }
+    ],
+    "rev": 2,
+    "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
+    "text": "Zhenghe is an old tea county, and its name is part of the story. In 1115, under the Song, the county was given the name of the reign, Zhenghe. The usual telling adds that the emperor did it because he liked its tea, and that part is a story. The later history is better supported: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
+    "sourceIds": [
+      "wikipedia-zh-zhenghe-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
+        "text": "Zhenghe is an old tea county, and its name is part of the story. The usual telling says the emperor of the Song period renamed it after his reign title because he liked its tea. The tale is widely repeated, but it is copied from one page to the next and not checked against a record, so it is a story and not a fact on this page. What is better supported is the later one: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
+        "text": "Zhenghe is an old tea county, and its name is part of the story. In 1115, under the Song, the county was given the name of the reign, Zhenghe. The usual telling adds that the emperor did it because he liked its tea, and that part is a story. The later history is better supported: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-8CF82DB21426ECA6AF01BDF0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "zhenghe:known-for",
     "pageId": "zhenghe",
     "sectionKey": "known-for",
@@ -762,219 +964,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:one-character-story",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "one-character-story",
-    "label": "A company that changed one character",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "茶叶",
-        "pinyin": "cháyè",
-        "gloss": "tea leaf"
-      },
-      {
-        "original": "茶业",
-        "pinyin": "cháyè",
-        "gloss": "the tea trade"
-      }
-    ],
-    "rev": 1,
-    "scope": "The company’s first years, told by Xinhua.",
-    "text": "The mark on the wrapper is a green tea in a ring of red. It is meant to be read as a picture: eight times the character zhong, for China, around the character cha, for tea, so the tea goes out in every direction.\n\nThe company behind it began in November 1949, when the new People's Republic was a few weeks old. Its first manager was Wu Juenong, whom many tea people still call the tea sage of modern times. It was approved as the China Tea Leaf Company. But it was going to run everything, from planting and buying to making and selling, and leaf seemed too small a word. In Chinese, leaf and trade are both pronounced ye. So one character on the sign was changed, and it opened as the China Tea Trade Company.\n\nThe mark came in 1951, the first tea trademark of the new country. In about ten years the tea sold abroad under it had earned 140 million US dollars.",
-    "sourceIds": [
-      "xinhua-zhongcha-75-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The company’s first years, told by Xinhua.",
-        "text": "The mark on the wrapper is a green tea in a ring of red. It is meant to be read as a picture: eight times the character zhong, for China, around the character cha, for tea, so the tea goes out in every direction.\n\nThe company behind it began in November 1949, when the new People's Republic was a few weeks old. Its first manager was Wu Juenong, whom many tea people still call the tea sage of modern times. It was approved as the China Tea Leaf Company. But it was going to run everything, from planting and buying to making and selling, and leaf seemed too small a word. In Chinese, leaf and trade are both pronounced ye. So one character on the sign was changed, and it opened as the China Tea Trade Company.\n\nThe mark came in 1951, the first tea trademark of the new country. In about ten years the tea sold abroad under it had earned 140 million US dollars.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-1F0D56B7CA2B618D4E2DB52C",
-          "EVIDENCE-83A490707692316EC9EE5776",
-          "EVIDENCE-C391798E053495AA9F2AF4BC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:reading-the-label",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "reading-the-label",
-    "label": "Look past the wrapper",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nèifēi",
-        "gloss": "inner ticket pressed into a cake"
-      },
-      {
-        "original": "内票",
-        "pinyin": "nèipiào",
-        "gloss": "insert paper inside the wrapper"
-      }
-    ],
-    "rev": 1,
-    "scope": "What buyers check beyond the wrapper on a Zhong Cha tea, and the caution about copies. Applies to pu'er under the mark.",
-    "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What buyers check beyond the wrapper on a Zhong Cha tea, and the caution about copies. Applies to pu'er under the mark.",
-        "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhong-cha-pai:ripe-cakes",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "ripe-cakes",
-    "label": "Ripe tea under the mark",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "熟茶",
-        "pinyin": "shúchá",
-        "gloss": "ripe tea; the trade name for shou pu'er"
-      }
-    ],
-    "rev": 2,
-    "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-    "text": "Ripe pu’er made by wet piling began in the 1970s, so nearly every ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers. How a particular ripe cake tastes depends on the factory, the recipe and how the cake has been stored.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-        "text": "Ripe pu’er only began in the 1970s, so any ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers, so the page for the mark cannot say how a particular ripe cake will taste. That depends on the factory, the recipe and how the cake has been stored.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-        "text": "Ripe pu’er made by wet piling began in the 1970s, so nearly every ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers. How a particular ripe cake tastes depends on the factory, the recipe and how the cake has been stored.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhu-ye-dancong:definition",
-    "pageId": "zhu-ye-dancong",
-    "sectionKey": "definition",
-    "label": "A leaf like bamboo",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhu-ye-dancong"
-    },
-    "terms": [
-      {
-        "original": "竹叶",
-        "pinyin": "zhu ye",
-        "gloss": "bamboo leaf"
-      },
-      {
-        "original": "芝兰香",
-        "pinyin": "zhi lan xiang",
-        "gloss": "orchid fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, leaf and scent",
-    "text": "Zhu Ye, bamboo leaf, is a Dancong bush named for its long, narrow leaf. It is one of about twenty-five Phoenix strains a local scholar counts as named for how the leaf looks. By scent it is most often an orchid tea, and is then sold as Zhu Ye Zhi Lan Xiang. It has nothing to do with Zhu Ye Qing, the green tea of Sichuan, or with real bamboo leaf.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, leaf and scent",
-        "text": "Zhu Ye, bamboo leaf, is a Dancong bush named for its long, narrow leaf. It is one of about twenty-five Phoenix strains a local scholar counts as named for how the leaf looks. By scent it is most often an orchid tea, and is then sold as Zhu Ye Zhi Lan Xiang. It has nothing to do with Zhu Ye Qing, the green tea of Sichuan, or with real bamboo leaf.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the orchid scent; leaf naming read in the Phoenix Mountain article",
-        "evidenceIds": [
-          "EVIDENCE-C51A02282F2BE9C8F22F2EE5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhu-ye-dancong:dna-why",
-    "pageId": "zhu-ye-dancong",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhu-ye-dancong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "In a 2022 study of 30 Dancong kinds, Zhu Ye paired most closely with Po Tou, the bush known for a night flower scent, and not with the orchid teas it is usually sold beside. The study read the chloroplast, whose DNA passes down from the seed parent alone. All the genomes were very alike, and the authors say that nuclear DNA is needed to settle how the bushes are related, so this is a hint about the mother's side only.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One sample in one chloroplast study",
-        "text": "In a 2022 study of 30 Dancong kinds, Zhu Ye paired most closely with Po Tou, the bush known for a night flower scent, and not with the orchid teas it is usually sold beside. The study read the chloroplast, whose DNA passes down from the seed parent alone. All the genomes were very alike, and the authors say that nuclear DNA is needed to settle how the bushes are related, so this is a hint about the mother's side only.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2",
-          "EVIDENCE-2DA15C47C047A50388D83739"
-        ]
       }
     ],
     "pageVisibility": "public"

@@ -7,11 +7,23 @@ native_name: 台湾
 parent: none
 leaf: oolong-rolled
 visibility: public
+source_ids:
+  - wikipedia-zh-xin-fang-chun
 ---
 
 ## Where Taiwan is {#where-it-is}
 
 Taiwan is an island off the coast of Fujian, across the strait from mainland China, and its tea came from Fujian. A tall mountain range runs down the middle and the east, with many peaks above 2,000 metres, and the tea gardens are mostly on the western side. The range shelters that side from ocean storms, the climate is warm and wet, and the higher gardens sit in cloud and mist for much of the day.
+
+## The tea house that sold to Thailand {#bangkok-story}
+
+A hundred years ago much of Taiwan’s tea came down from the hills to one part of Taipei, Dadaocheng, where the tea merchants had their houses. Wang Fangqun was one of them. He came from Anxi in Fujian. He bought Pouchong, also spelled Baozhong, a light, twisted oolong, from the farmers nearby, finished it in his own house and sold it to Thailand, and it made him rich.
+
+In 1934 his son built the house you can still see. Shop at the front. Behind it a room with a hundred round pits in the floor, each with a basket of tea over the coals. It was hot in there all day. Upstairs the women sat and picked out the stems.
+
+Then other countries’ tea got cheaper, and in the 1960s the merchants gave up, one after another. The roof of the tea room fell in. The owners wanted to pull it down and put up something tall. People in Taipei spoke up for it. In the end the tea house itself was saved, and the new building went up where the houses beside it had stood.
+
+It’s been mended, and it opened to visitors in 2016. The old words are by the door. Look for scent on Guzhu. Pick the spring on Mengshan. Those are two famous tea mountains in China. The tea in the house never came from either one. That was how good it was meant to be. [cite:wikipedia-zh-xin-fang-chun]
 
 ## What Taiwan is known for in tea {#known-for}
 

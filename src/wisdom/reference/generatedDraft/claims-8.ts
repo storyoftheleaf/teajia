@@ -5,6 +5,83 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "ban-tian-yao:origin",
+    "pageId": "ban-tian-yao",
+    "sectionKey": "origin",
+    "label": "Out of the seed gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ban-tian-yao"
+    },
+    "terms": [
+      {
+        "original": "菜茶",
+        "pinyin": "cai cha",
+        "gloss": "vegetable tea, the seed grown mix"
+      }
+    ],
+    "rev": 1,
+    "scope": "Selection from Wuyi Cai Cha; period of Wuyi naming.",
+    "text": "Like many Wuyi names it was lifted out of Cai Cha, the mixed seed grown tea of the mountains, where each bush differs from the next. In the late Qing and early Republic, makers picked out bushes with a character of their own and gave them names that would catch the eye. Nobody recorded its parents.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p29",
+      "jiang-2024-fujian-snp"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Selection from Wuyi Cai Cha; period of Wuyi naming.",
+        "text": "Like many Wuyi names it was lifted out of Cai Cha, the mixed seed grown tea of the mountains, where each bush differs from the next. In the late Qing and early Republic, makers picked out bushes with a character of their own and gave them names that would catch the eye. Nobody recorded its parents.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Jiang 2024 discussion and Global Tea Hut p31 opened",
+        "evidenceIds": [
+          "EVIDENCE-8D88958BA56CCF5D0B0A4F72",
+          "EVIDENCE-822FF901358D421BB60BC448"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ban-tian-yao:relatives",
+    "pageId": "ban-tian-yao",
+    "sectionKey": "relatives",
+    "label": "Its family on the mother side",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ban-tian-yao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chloroplast genome relationships only.",
+    "text": "Chloroplast DNA passes down from the seed parent alone. A 2022 comparison of oolong bushes placed Ban Tian Yao on a small branch with Bai Ji Guan, the pale leaved Wuyi bush, within the wider group around Tie Luo Han. A Phoenix Mountain bush called Hong Yin sat beside Ban Tian Yao. That points to shared mother lines and does not say who was bred from whom.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chloroplast genome relationships only.",
+        "text": "Chloroplast DNA passes down from the seed parent alone. A 2022 comparison of oolong bushes placed Ban Tian Yao on a small branch with Bai Ji Guan, the pale leaved Wuyi bush, within the wider group around Tie Luo Han. A Phoenix Mountain bush called Hong Yin sat beside Ban Tian Yao. That points to shared mother lines and does not say who was bred from whom.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 phylogeny opened; agrees with live Bai Ji Guan page",
+        "evidenceIds": [
+          "EVIDENCE-339B12CE22770552E72EF2AC",
+          "EVIDENCE-19DCD2C96D996C3EA3B8F0E3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "banzhang:history",
     "pageId": "banzhang",
     "sectionKey": "history",
@@ -856,122 +933,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
           "EVIDENCE-56B853E34D8C45F1B72DC958"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "beigang-maojian:king-story",
-    "pageId": "beigang-maojian",
-    "sectionKey": "king-story",
-    "label": "The king’s tea shelf",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "yueyang",
-        "beigang",
-        "hunan"
-      ],
-      "name_any": [
-        "beigang",
-        "bei gang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贊普",
-        "pinyin": "zànpǔ",
-        "gloss": "tsenpo, the king of Tibet"
-      },
-      {
-        "original": "常魯公",
-        "pinyin": "cháng lǔ gōng",
-        "gloss": "Lord Chang Lu"
-      },
-      {
-        "original": "灉湖含膏",
-        "pinyin": "yōnghú hán gāo",
-        "gloss": "the tea of Yonghu lake"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the 700s Chang Lu went to Tibet as an envoy of the Tang court. One day he was boiling tea in his tent.\n\nWhat’s that? asked the king of Tibet.\n\nIt washes away your troubles and cures your thirst, said Chang Lu. It is called tea.\n\nI have some of that, said the king.\n\nHe sent for it, and pointed at them one by one. This one is from Shouzhou. This is from Shuzhou. This is from Guzhu, this from Qizhou, this from Changming. And this one is from Yonghu.\n\nYonghu is the lake at Yueyang, and Beigang is on its shore. Its tea was one of the best known in the country then, and the same book that tells this story lists it.\n\nIt isn’t the same tea. In the Tang they steamed the leaf and pressed it into cakes. But it came from the shore of the same lake, and the king had some before the man from China showed him what tea was.",
-    "sourceIds": [
-      "rmzxw-yonghu-2018",
-      "tang-guoshi-bu"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In the 700s Chang Lu went to Tibet as an envoy of the Tang court. One day he was boiling tea in his tent.\n\nWhat’s that? asked the king of Tibet.\n\nIt washes away your troubles and cures your thirst, said Chang Lu. It is called tea.\n\nI have some of that, said the king.\n\nHe sent for it, and pointed at them one by one. This one is from Shouzhou. This is from Shuzhou. This is from Guzhu, this from Qizhou, this from Changming. And this one is from Yonghu.\n\nYonghu is the lake at Yueyang, and Beigang is on its shore. Its tea was one of the best known in the country then, and the same book that tells this story lists it.\n\nIt isn’t the same tea. In the Tang they steamed the leaf and pressed it into cakes. But it came from the shore of the same lake, and the king had some before the man from China showed him what tea was.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-176833038716EE16542C7976",
-          "EVIDENCE-4DD3D77D39992D22C7204990",
-          "EVIDENCE-DE870F335888AE5A02864B0C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "beigang-maojian:monks-story",
-    "pageId": "beigang-maojian",
-    "sectionKey": "monks-story",
-    "label": "What the monks sold as leftovers",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "yueyang",
-        "beigang",
-        "hunan"
-      ],
-      "name_any": [
-        "beigang",
-        "bei gang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "貢餘茶",
-        "pinyin": "gòng yú chá",
-        "gloss": "tea left over from the tribute"
-      },
-      {
-        "original": "君山",
-        "pinyin": "jūnshān",
-        "gloss": "Junshan"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Across the water from Beigang is Junshan, the island whose tea went to the emperor. It’s a very small island. Once the emperor’s share was packed, the monks sold what was left over.\n\nA county gazetteer from the 1870s says how they managed. Now and then, they mixed in some Beigang.",
-    "sourceIds": [
-      "rmzxw-yonghu-2018"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Across the water from Beigang is Junshan, the island whose tea went to the emperor. It’s a very small island. Once the emperor’s share was packed, the monks sold what was left over.\n\nA county gazetteer from the 1870s says how they managed. Now and then, they mixed in some Beigang.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-C54B6D69DC6049EA845FE0EA"
         ]
       }
     ],

@@ -5,6 +5,176 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "kaihua-longding:definition",
+    "pageId": "kaihua-longding",
+    "sectionKey": "definition",
+    "label": "A forest in a glass",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "kaihua",
+        "quzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "longding",
+        "kaihua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "開化龍頂",
+        "pinyin": "kāihuà lóngdǐng",
+        "gloss": "Kaihua Longding"
+      },
+      {
+        "original": "杯中森林",
+        "pinyin": "bēi zhōng sēnlín",
+        "gloss": "a forest in a cup"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The leaves are straight and tight with silver down on them. In a glass they open, stand on end and hang there in the water, and people call it a forest in a cup. Dry leaf, cup and wet leaf are all green. The taste is fresh and sweet.\n\nLongding means dragon’s top. It’s named for Dalong, the big dragon mountain in Kaihua, in the west of Zhejiang where the Qiantang river begins.",
+    "sourceIds": [
+      "paper-longding-2024",
+      "sohu-longding-craft-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The leaves are straight and tight with silver down on them. In a glass they open, stand on end and hang there in the water, and people call it a forest in a cup. Dry leaf, cup and wet leaf are all green. The taste is fresh and sweet.\n\nLongding means dragon’s top. It’s named for Dalong, the big dragon mountain in Kaihua, in the west of Zhejiang where the Qiantang river begins.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-A8B654E985CF1070A12BCF4D",
+          "EVIDENCE-6C99C5F102AF35B24C1535BB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kaihua-longding:general-story",
+    "pageId": "kaihua-longding",
+    "sectionKey": "general-story",
+    "label": "Tea from a camp on the mountain",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "kaihua",
+        "quzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "longding",
+        "kaihua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "劉伯溫",
+        "pinyin": "liú bówēn",
+        "gloss": "Liu Bowen"
+      },
+      {
+        "original": "明處士茶園",
+        "pinyin": "míng chǔshì cháyuán",
+        "gloss": "the tea garden of a Ming gentleman who never took office"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1362, the story goes, Zhu Yuanzhang was still fighting for the throne. His adviser Liu Bowen took part of the army over the mountains into Kaihua, in the west of Zhejiang, and made camp on Dalong. The men were worn out. The old farmers up there gave them tea of their own. Liu Bowen sent some on to Zhu Yuanzhang as a present.\n\nHe became the first Ming emperor, and they say that he never forgot it.\n\nThat’s a legend. But the county’s own books do say that in 1631 it sent the court four jin of bud tea, about two kilos. And in a tea garden in the county a stone tablet came out of the ground with a dragon carved on it and five characters: the tea garden of a Ming gentleman who never took office. Nobody knows who it was.\n\nThe county went on sending tea every year until the last emperor was gone.",
+    "sourceIds": [
+      "paper-longding-2024",
+      "sohu-longding-craft-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1362, the story goes, Zhu Yuanzhang was still fighting for the throne. His adviser Liu Bowen took part of the army over the mountains into Kaihua, in the west of Zhejiang, and made camp on Dalong. The men were worn out. The old farmers up there gave them tea of their own. Liu Bowen sent some on to Zhu Yuanzhang as a present.\n\nHe became the first Ming emperor, and they say that he never forgot it.\n\nThat’s a legend. But the county’s own books do say that in 1631 it sent the court four jin of bud tea, about two kilos. And in a tea garden in the county a stone tablet came out of the ground with a dragon carved on it and five characters: the tea garden of a Ming gentleman who never took office. Nobody knows who it was.\n\nThe county went on sending tea every year until the last emperor was gone.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-B92FEABB89D7CE520E614439",
+          "EVIDENCE-D0CDD1C447D0C56798216DDB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kamairicha:definition",
+    "pageId": "kamairicha",
+    "sectionKey": "definition",
+    "label": "Japanese green tea from a hot pan",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan",
+        "kagoshima prefecture"
+      ],
+      "name_any": [
+        "kamairi",
+        "kamairicha",
+        "ureshino",
+        "pan fired",
+        "pan-fired"
+      ]
+    },
+    "terms": [
+      {
+        "original": "釜炒り茶",
+        "pinyin": "kamairicha",
+        "gloss": "tea fired in a pan"
+      },
+      {
+        "original": "玉緑茶",
+        "pinyin": "tamaryokucha",
+        "gloss": "curled green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Nearly all Japanese green tea is steamed. This one is tossed in a hot iron pan, the way it’s done in China. It’s milder than most Japanese green tea, and the leaves curl up instead of lying straight like needles.\n\nIt’s made in Kyushu, the big island in the south, in places like Ureshino and Takachiho. Chinese settlers planted tea at Ureshino about five hundred years ago, and the pan came some time after them. If you see the name tamaryokucha or guricha, that means the curled leaf. It can be fired in a pan or steamed.",
+    "sourceIds": [
+      "sina-japanese-tea-places",
+      "wikipedia-tamaryokucha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Nearly all Japanese green tea is steamed. This one is tossed in a hot iron pan, the way it’s done in China. It’s milder than most Japanese green tea, and the leaves curl up instead of lying straight like needles.\n\nIt’s made in Kyushu, the big island in the south, in places like Ureshino and Takachiho. Chinese settlers planted tea at Ureshino about five hundred years ago, and the pan came some time after them. If you see the name tamaryokucha or guricha, that means the curled leaf. It can be fired in a pan or steamed.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-5FA58B3E8591BBBED922FE17",
+          "EVIDENCE-08459A58F58A4875D2A8DE89"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "kamairicha:oura-story",
     "pageId": "kamairicha",
     "sectionKey": "oura-story",
@@ -775,162 +945,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-64FE829AD01038493CACB0B1",
           "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "komakage:definition",
-    "pageId": "komakage",
-    "sectionKey": "definition",
-    "label": "What Komakage is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "komakage"
-    },
-    "terms": [
-      {
-        "original": "こまかげ",
-        "pinyin": "Komakage",
-        "gloss": "cultivar name; can be read as horse shadow"
-      },
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "native, long established; tea grown from seed"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin, name and use",
-    "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin, name and use",
-        "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study table and Kyoto Prefecture papers agree on Uji selection",
-        "evidenceIds": [
-          "EVIDENCE-E30D3FBFFBD66C09D7B0185B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "komakage:kyoto-list-history",
-    "pageId": "komakage",
-    "sectionKey": "kyoto-list-history",
-    "label": "On the Kyoto list of 1954",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "komakage"
-    },
-    "terms": [
-      {
-        "original": "ごこう",
-        "pinyin": "Goko",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      }
-    ],
-    "rev": 1,
-    "scope": "The 1954 recommended list and what followed",
-    "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The 1954 recommended list and what followed",
-        "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: List and present tencha plants stated in several Kyoto Prefecture papers, seen in search",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "komakage:name-history",
-    "pageId": "komakage",
-    "sectionKey": "name-history",
-    "label": "Tea seeds in a horse’s hoofprints",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "komakage"
-    },
-    "terms": [
-      {
-        "original": "明恵",
-        "pinyin": "Myoe",
-        "gloss": "the monk"
-      },
-      {
-        "original": "駒の蹄影",
-        "pinyin": "Koma no Ashikage",
-        "gloss": "the marks of the horse’s feet"
-      },
-      {
-        "original": "栂尾",
-        "pinyin": "Toganoo",
-        "gloss": "hills northwest of Kyoto"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Komakage was picked out of the seed-grown tea by Hirano Jinnojo, and the name is said to come from the garden it was taken from, the one nearest a stone in Uji that remembers an old story. The name has also been read as small shoots and shade.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

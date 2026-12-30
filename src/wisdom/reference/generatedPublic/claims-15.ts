@@ -3,6 +3,75 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "gaba:students-story",
+    "pageId": "gaba",
+    "sectionKey": "students-story",
+    "label": "Thirty students and a cup of tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 2019 researchers in Sydney gave thirty students a cup of oolong. Some got GABA oolong and the others got ordinary oolong, and nobody was told which. There were 2 milligrams of GABA in the cup, about as much as three or four grains of sugar.\n\nHalf an hour later the students were less stressed. But that was so after the ordinary oolong as well, and the study couldn’t show that the GABA did more.\n\nNobody is sure it could. For a long time scientists thought that GABA you eat or drink never reaches the brain at all, and they still don’t agree.",
+    "sourceIds": [
+      "boonstra-gaba-2015",
+      "hinton-gaba-oolong-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gaba:threshold",
+    "pageId": "gaba",
+    "sectionKey": "threshold",
+    "label": "The 150 milligram line",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "GABA oolong process kit",
+    "text": "The figure most often given for calling a tea GABA tea is at least 150 mg of GABA in every 100 grams of dry tea. It is repeated widely for Japan and Taiwan, though no standard document behind it is quoted.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gedeng-and-mangzhi:gedeng-leaf",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "gedeng-leaf",
+    "label": "Gedeng: the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "gedeng and mangzhi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Guides disagree about Gedeng. Some say its leaf is mostly large, others mostly small and medium. The dry tea is black and glossy, and the liquor is golden and smooth, with a bitterness that has sweetness inside it.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p37",
+      "sohu-gedeng-2018",
+      "sohu-gedeng-kongming-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "gedeng-and-mangzhi:gedeng-story",
     "pageId": "gedeng-and-mangzhi",
     "sectionKey": "gedeng-story",
@@ -895,51 +964,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "chinanews-fu-brick-2014",
       "netease-fu-brick-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-mei:definition",
-    "pageId": "gong-mei",
-    "sectionKey": "definition",
-    "label": "Small bushes, small stars",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "jianyang",
-        "fujian"
-      ],
-      "name_any": [
-        "gong mei",
-        "gongmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "貢眉",
-        "pinyin": "gòng méi",
-        "gloss": "tribute eyebrow"
-      },
-      {
-        "original": "小菜茶",
-        "pinyin": "xiǎo cài chá",
-        "gloss": "the small seed-grown bushes"
-      },
-      {
-        "original": "小白",
-        "pinyin": "xiǎo bái",
-        "gloss": "small white, its village name"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The big white teas of Fujian come from big, downy bushes that were chosen for it. Gong Mei comes from the old small ones, grown from seed, that nobody chose. Growers call them cai cha, vegetable tea. No two are quite alike.\n\nSo the leaf is small and thin and the buds are tiny, but there are a great many of them, scattered through the grey green like stars. The cup is pale yellow, fresh and sweet, with some flowers in it.\n\nShops also use the name for any better Shou Mei, whatever bush it came from.",
-    "sourceIds": [
-      "sohu-jianyang-white-wu-lin-2020",
-      "sohu-zhangdun-small-white-2020"
     ],
     "reviewState": "approved"
   }

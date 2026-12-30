@@ -7,11 +7,24 @@ native_name: 安徽
 parent: none
 leaf: red-dark
 visibility: public
+source_ids:
+  - sohu-hu-shi-tea-2015
+  - thepaper-hu-shi-tea-advert-2020
 ---
 
 ## Where Anhui is {#where-it-is}
 
 Anhui is a province in eastern China, inland from the coast and crossed by the Yangtze. Tea is grown only in its south and west, in the hills and mountains: the Huangshan range and the country around it in the south, and the Dabie Mountains in the west. The flat north of the province grows none. Most Anhui tea sits in a few separate pockets, each with its own famous tea, so the name Anhui on a label says less than the name of the county or mountain does.
+
+## The doctor who wouldn’t sell tea {#hu-shi-story}
+
+Hu Shi was one of the great thinkers of modern China, and his family sold tea. They came from Huizhou, in the south of Anhui, and had been in the trade for a hundred and fifty years. [cite:sohu-hu-shi-tea-2015]
+
+In 1929 an uncle of his was selling tea in Shanghai, and he had an idea. His nephew was Doctor Hu, and everybody knew his name. So he would sell a Doctor Tea. The advert was ready. Doctor Hu was once very ill, it said, and this tea cured him. Anyone who wants to make a name as a writer should start by drinking it.
+
+Hu Shi wrote back. The part about the illness is a lie, he said. And the part about the writers is as vulgar as it gets. Whatever you do, don’t send it out. [cite:thepaper-hu-shi-tea-advert-2020]
+
+It wasn’t that he didn’t like tea. In 1939 he was China’s ambassador in Washington, and he wrote home to his wife. There’s no tea left here. Please buy me forty jin of Longjing. That’s twenty kilos or so. [cite:sohu-hu-shi-tea-2015]
 
 ## Why the hills suit tea {#land-and-climate}
 

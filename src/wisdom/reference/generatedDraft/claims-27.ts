@@ -5,6 +5,278 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "gui-fei:definition",
+    "pageId": "gui-fei",
+    "sectionKey": "definition",
+    "label": "Bitten, then roasted",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "lugu",
+        "nantou"
+      ],
+      "name_any": [
+        "gui fei",
+        "guifei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "貴妃茶",
+        "pinyin": "guìfēi chá",
+        "gloss": "consort tea"
+      },
+      {
+        "original": "小綠葉蟬",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "the little green leafhopper"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Rolled oolong from Lugu that tastes of honey or smells of lychee, and it owes that to an insect. A tiny green leafhopper sucks at the leaves, and the bush answers with a scent.\n\nOriental Beauty is made from bitten leaf too. That one is left loose. Gui Fei is made like a Dong Ding, rolled into balls and roasted, so there is some fire under the honey.",
+    "sourceIds": [
+      "ncmb-guifei"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Rolled oolong from Lugu that tastes of honey or smells of lychee, and it owes that to an insect. A tiny green leafhopper sucks at the leaves, and the bush answers with a scent.\n\nOriental Beauty is made from bitten leaf too. That one is left loose. Gui Fei is made like a Dong Ding, rolled into balls and roasted, so there is some fire under the honey.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-65F082ED3ED1C99F5D161F60"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-fei:quake-story",
+    "pageId": "gui-fei",
+    "sectionKey": "quake-story",
+    "label": "The summer after the earthquake",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "lugu",
+        "nantou"
+      ],
+      "name_any": [
+        "gui fei",
+        "guifei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "九二一大地震",
+        "pinyin": "jiǔ èr yī dà dìzhèn",
+        "gloss": "the earthquake of 21 September"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "At 1:47 in the morning on 21 September 1999 an earthquake hit the middle of Taiwan. More than two thousand four hundred people died. Lugu, the town where Dong Ding comes from, was close by.\n\nPeople had houses to put back up, and nobody had time for the gardens. The leafhoppers moved in and fed on them.\n\nThe growers picked the bitten leaf anyway and made it the way they knew, a Dong Ding way, oxidised a little further and then roasted. It came out smelling of honey.\n\nIn 2000 a dozen or so of the younger growers formed a group just to make it, and a few years later they showed it to the public.",
+    "sourceIds": [
+      "ncmb-guifei"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "At 1:47 in the morning on 21 September 1999 an earthquake hit the middle of Taiwan. More than two thousand four hundred people died. Lugu, the town where Dong Ding comes from, was close by.\n\nPeople had houses to put back up, and nobody had time for the gardens. The leafhoppers moved in and fed on them.\n\nThe growers picked the bitten leaf anyway and made it the way they knew, a Dong Ding way, oxidised a little further and then roasted. It came out smelling of honey.\n\nIn 2000 a dozen or so of the younger growers formed a group just to make it, and a few years later they showed it to the public.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-72CE8E535857CFB840E53BF2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-hua-xiang:definition",
+    "pageId": "gui-hua-xiang",
+    "sectionKey": "definition",
+    "label": "What Gui Hua Xiang is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "gui-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "桂花香",
+        "pinyin": "gui hua xiang",
+        "gloss": "osmanthus fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, scent family, two uses of the name.",
+    "text": "Gui Hua Xiang, osmanthus fragrance, is a Phoenix Mountain Dancong named for the small gold blossom that scents autumn in southern China. It is one of the ten fragrances by which Dancong is usually sorted. The words work in two ways, as the name of bushes grown for that scent and as a description of what a finished tea recalls. No flower goes near the leaf, which sets it apart from oolong scented with real osmanthus.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, scent family, two uses of the name.",
+        "text": "Gui Hua Xiang, osmanthus fragrance, is a Phoenix Mountain Dancong named for the small gold blossom that scents autumn in southern China. It is one of the ten fragrances by which Dancong is usually sorted. The words work in two ways, as the name of bushes grown for that scent and as a description of what a finished tea recalls. No flower goes near the leaf, which sets it apart from oolong scented with real osmanthus.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p27 and p29 opened",
+        "evidenceIds": [
+          "EVIDENCE-A900638D4327533183596BFC",
+          "EVIDENCE-5B3D12EEA5F51D359FB34CA8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-hua-xiang:dna-why",
+    "pageId": "gui-hua-xiang",
+    "sectionKey": "dna-why",
+    "label": "Its nearest match in the chloroplast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "gui-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "南姜香",
+        "pinyin": "nan jiang xiang",
+        "gloss": "galangal fragrance, a Phoenix bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study.",
+    "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. The pollen parent stays unseen.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample in one chloroplast study.",
+        "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. The pollen parent stays unseen.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 phylogeny text and figure legend opened",
+        "evidenceIds": [
+          "EVIDENCE-0D43687924C613D68073A2F1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-hua-xiang:plant",
+    "pageId": "gui-hua-xiang",
+    "sectionKey": "plant",
+    "label": "One name, more than one bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "gui-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "凤凰水仙",
+        "pinyin": "feng huang shui xian",
+        "gloss": "Phoenix narcissus, the parent population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin in Phoenix Shuixian and variation inside a fragrance type.",
+    "text": "Dancong strains were picked out by generations of growers from Phoenix Shuixian, a mixed stock of bushes with many leaf shapes. A scent family gathers trees by what the cup recalls, so bushes under one heading can differ in leaf, in how early they are ready and in how strongly they smell. An osmanthus label tells you the direction of the aroma and leaves open which tree gave the leaf.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin in Phoenix Shuixian and variation inside a fragrance type.",
+        "text": "Dancong strains were picked out by generations of growers from Phoenix Shuixian, a mixed stock of bushes with many leaf shapes. A scent family gathers trees by what the cup recalls, so bushes under one heading can differ in leaf, in how early they are ready and in how strongly they smell. An osmanthus label tells you the direction of the aroma and leaves open which tree gave the leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 methods and Global Tea Hut p27, p29 opened",
+        "evidenceIds": [
+          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
+          "EVIDENCE-714B2DCC9AB172A4FBC64197"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guiping-xishan:chess-legend",
+    "pageId": "guiping-xishan",
+    "sectionKey": "chess-legend",
+    "label": "One game of chess",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "棋盘石",
+        "pinyin": "qípán shí",
+        "gloss": "Chessboard Rock"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "High on the hill is a huge rock called the Chessboard. The story goes that a woodcutter once came by and found two old men playing there. He loved the game, so he stopped to watch. They gave him a cup of tea, and when he praised it, a tea seed to take home.\n\nWhen he picked up his axe the handle had rotted away. In the village nobody knew him. They did have a story about a man who went up the hill for firewood a hundred years ago and never came home.\n\nHe felt in his pocket for the seed, and it was gone. He went back up to look, and under the Chessboard, where it must have dropped, there were tea bushes everywhere.",
+    "sourceIds": [
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "High on the hill is a huge rock called the Chessboard. The story goes that a woodcutter once came by and found two old men playing there. He loved the game, so he stopped to watch. They gave him a cup of tea, and when he praised it, a tea seed to take home.\n\nWhen he picked up his axe the handle had rotted away. In the village nobody knew him. They did have a story about a man who went up the hill for firewood a hundred years ago and never came home.\n\nHe felt in his pocket for the seed, and it was gone. He went back up to look, and under the Chessboard, where it must have dropped, there were tea bushes everywhere.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-AEDA5E4E78A81F467DACF937"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "guiping-xishan:common-impressions",
     "pageId": "guiping-xishan",
     "sectionKey": "common-impressions",
@@ -696,268 +968,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-0E72E16ACCA0C67B8AD044E4"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guzhu-zisun:party-story",
-    "pageId": "guzhu-zisun",
-    "sectionKey": "party-story",
-    "label": "The party Bai Juyi missed",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guzhu",
-        "changxing",
-        "huzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "zisun",
-        "zi sun",
-        "guzhu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "境會亭",
-        "pinyin": "jìng huì tíng",
-        "gloss": "the pavilion where the borders meet"
-      },
-      {
-        "original": "白居易",
-        "pinyin": "bái jūyì",
-        "gloss": "Bai Juyi"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The tea grew on both sides of a ridge, and the ridge was the border between two prefectures. Every spring the two governors met on top. There was a pavilion for it. They tasted each other’s tea to see whose was better, and there was music and dancing.\n\nIn the 820s the poet Bai Juyi was governor of Suzhou, not far away. The governor of Huzhou was a good friend of his. Bai Juyi was ill that spring and couldn’t go. So he lay by the north window with his medicine wine and wrote them a poem about the party: the dancers, the two governors’ tea side by side, everybody one family under the lamps. And here I am, it ends, asleep and sick, with the flowers out.",
-    "sourceIds": [
-      "huzhou-guzhu-governors-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The tea grew on both sides of a ridge, and the ridge was the border between two prefectures. Every spring the two governors met on top. There was a pavilion for it. They tasted each other’s tea to see whose was better, and there was music and dancing.\n\nIn the 820s the poet Bai Juyi was governor of Suzhou, not far away. The governor of Huzhou was a good friend of his. Bai Juyi was ill that spring and couldn’t go. So he lay by the north window with his medicine wine and wrote them a poem about the party: the dancers, the two governors’ tea side by side, everybody one family under the lamps. And here I am, it ends, asleep and sick, with the flowers out.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-667FC826A3D1DAF1CF974323"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guzhu-zisun:poem-story",
-    "pageId": "guzhu-zisun",
-    "sectionKey": "poem-story",
-    "label": "What the governor packed in with the tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guzhu",
-        "changxing",
-        "huzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "zisun",
-        "zi sun",
-        "guzhu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "袁高",
-        "pinyin": "yuán gāo",
-        "gloss": "Yuan Gao"
-      },
-      {
-        "original": "茶山詩",
-        "pinyin": "chá shān shī",
-        "gloss": "Poem of the Tea Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the 780s the governor of Huzhou was a man called Yuan Gao. Every spring the governor had to go up Guzhu mountain himself and see to it that the emperor got his tea. It had just gone up to 3,600 strings.\n\nHe wrote down what he saw there. When one person was called up to pick, the whole household had to come. They pulled themselves up the cliffs on vines, and went into the thorns with their hair in tangles. They picked all morning and didn’t have a handful. Their hands and feet were cracked like fish scales. The buds on the shady side weren’t even out, and the messengers had already come, one after another, to ask where the tea was. All night long you could hear the pounding.\n\nAnd when the emperor has had his, he wrote, who gets to share what’s left?\n\nThen he packed the poem in with the tea and sent them both to the emperor. The story goes that the emperor was moved, and gave them a little longer.\n\nA few years later there was a new governor, and he had Yuan Gao’s poem cut into stone again. The words that Yuan Gao left on the rock in 784, to record that he had been there, are still on the mountain.",
-    "sourceIds": [
-      "huzhou-guzhu-governors-2022",
-      "yuan-gao-tea-mountain-poem"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In the 780s the governor of Huzhou was a man called Yuan Gao. Every spring the governor had to go up Guzhu mountain himself and see to it that the emperor got his tea. It had just gone up to 3,600 strings.\n\nHe wrote down what he saw there. When one person was called up to pick, the whole household had to come. They pulled themselves up the cliffs on vines, and went into the thorns with their hair in tangles. They picked all morning and didn’t have a handful. Their hands and feet were cracked like fish scales. The buds on the shady side weren’t even out, and the messengers had already come, one after another, to ask where the tea was. All night long you could hear the pounding.\n\nAnd when the emperor has had his, he wrote, who gets to share what’s left?\n\nThen he packed the poem in with the tea and sent them both to the emperor. The story goes that the emperor was moved, and gave them a little longer.\n\nA few years later there was a new governor, and he had Yuan Gao’s poem cut into stone again. The words that Yuan Gao left on the rock in 784, to record that he had been there, are still on the mountain.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4B3AE82CEE4C686171F42B31",
-          "EVIDENCE-2E3426E2DBFDE802816B1182",
-          "EVIDENCE-628D1AC5D855DF5679CFDEF7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:definition",
-    "pageId": "gyokuro",
-    "sectionKey": "definition",
-    "label": "What gyokuro is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "jade dew"
-      },
-      {
-        "original": "かぶせ茶",
-        "pinyin": "kabusecha",
-        "gloss": "covered tea, shaded more briefly"
-      },
-      {
-        "original": "八女",
-        "pinyin": "Yame",
-        "gloss": "district in Fukuoka"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition, shading period, regions",
-    "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-gyokuro"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "definition, shading period, regions",
-        "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-BA20A2E90387B1155A47CB9C",
-          "EVIDENCE-97EC1B64AC8D6858C29A4282"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:history",
-    "pageId": "gyokuro",
-    "sectionKey": "history",
-    "label": "From frost cover to a named tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [
-      {
-        "original": "山本嘉兵衛",
-        "pinyin": "Yamamoto Kahei",
-        "gloss": "tea merchant of Edo, sixth head of his house"
-      },
-      {
-        "original": "覆下栽培",
-        "pinyin": "oishita saibai",
-        "gloss": "growing under a roof"
-      }
-    ],
-    "rev": 1,
-    "scope": "origin of shading and of the gyokuro name",
-    "text": "Covering tea came first, and gyokuro much later. Uji growers were already shading bushes by the 15th century, at first against frost, and the leaf went to powdered tea. The usual account dates gyokuro to 1835, when Yamamoto Kahei, a tea merchant of Edo, took up covered leaf made in the manner of sencha and found a ready market for it. The story is the house's own, and the name began as its product name.",
-    "sourceIds": [
-      "wikipedia-gyokuro",
-      "wikipedia-matcha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "origin of shading and of the gyokuro name",
-        "text": "Covering tea came first, and gyokuro much later. Uji growers were already shading bushes by the 15th century, at first against frost, and the leaf went to powdered tea. The usual account dates gyokuro to 1835, when Yamamoto Kahei, a tea merchant of Edo, took up covered leaf made in the manner of sencha and found a ready market for it. The story is the house's own, and the name began as its product name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Date and house origin opened; bead story and Meiji line cut as unopened",
-        "evidenceIds": [
-          "EVIDENCE-9E3E790708779DC49A4FF3C6",
-          "EVIDENCE-89C406F95A259FCBD6A51D79"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:notice",
-    "pageId": "gyokuro",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general character of the type",
-    "text": "People often notice a deep savoury sweetness with little bitterness, a smell that recalls seaweed or green laver, very dark glossy needles and a small, dense, pale liquor.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general character of the type",
-        "text": "People often notice a deep savoury sweetness with little bitterness, a smell that recalls seaweed or green laver, very dark glossy needles and a small, dense, pale liquor.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

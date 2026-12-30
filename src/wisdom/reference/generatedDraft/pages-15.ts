@@ -375,12 +375,23 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "明前",
     "classOf": "any",
     "leaf": "shou",
-    "sourceIds": [],
+    "sourceIds": [
+      "thepaper-guzhu-2025",
+      "wikisource-li-ying-tribute-song"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What Pre-Qingming means",
         "sourceIds": []
+      },
+      {
+        "key": "governor-story",
+        "label": "The governor who couldn’t enjoy the party",
+        "sourceIds": [
+          "thepaper-guzhu-2025",
+          "wikisource-li-ying-tribute-song"
+        ]
       },
       {
         "key": "why-valued",

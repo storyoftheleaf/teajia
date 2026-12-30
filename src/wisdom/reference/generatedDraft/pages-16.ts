@@ -936,12 +936,21 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "晒红",
     "parentId": "red",
-    "sourceIds": [],
+    "sourceIds": [
+      "thepaper-taihe-sweet-tea-2022"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What Shai Hong is",
         "sourceIds": []
+      },
+      {
+        "key": "wedding-story",
+        "label": "Settled for life",
+        "sourceIds": [
+          "thepaper-taihe-sweet-tea-2022"
+        ]
       },
       {
         "key": "making",

@@ -7,11 +7,23 @@ native_name: 苍梧
 parent: guangxi
 leaf: dark
 visibility: public
+source_ids:
+  - sohu-liubao-revival-2021
 ---
 
 ## Where Cangwu is {#where-it-is}
 
 Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.
+
+## Paid in tea {#wages-story}
+
+Cangwu is the home of Liu Bao, a dark tea that was mostly drunk by Chinese tin miners in Malaysia. In the 1970s the mines were closing, and hardly anyone was buying.
+
+Wei Jiequn was eighteen and picked tea for the commune’s tea works in Liubao. The old makers there taught her how the tea was made. Then the works shut. There was no money for the wages, so she and her husband, who worked there too, were given tea. They took it home.
+
+She went on making it by hand. It’s what the old people left us, she said, and I can’t let it be lost with me. Her daughter took it to one tea fair after another, and often she didn’t sell an ounce.
+
+Then people wanted Liu Bao again. The tea they had been given instead of wages was old by now, and worth more than anyone could say. She still has it. She won’t sell. When friends come, they drink some. [cite:sohu-liubao-revival-2021]
 
 ## Why the mountains matter to the tea {#land-and-climate}
 

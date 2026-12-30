@@ -8,11 +8,22 @@ parent: none
 class: any
 leaf: shou
 visibility: public
+source_ids:
+  - thepaper-guzhu-2025
+  - wikisource-li-ying-tribute-song
 ---
 
 ## What Pre-Qingming means {#definition}
 
 Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.
+
+## The governor who couldn’t enjoy the party {#governor-story}
+
+Pre-Qingming tea is tea picked before Qingming, the festival in early April when families visit their graves. There’s an old reason why that date matters. More than a thousand years ago the emperor of the Tang wanted the first tea of the year on his table in the capital by then. It came from Guzhu in Zhejiang, more than a thousand miles away. [cite:thepaper-guzhu-2025]
+
+The poet Li Ying was there to see it. The pickers have been out in the mist and the dew since the gates opened at dawn, and the officials keep putting up red notices telling them to be quicker. They’re hungry. What they pick is hardly a handful, and yet it piles up. It’s steamed and pressed. Then the horses go, with a crack of the whip like lightning, in the middle of the night. Ten days, four thousand li, and it has to be there for the Qingming feast.
+
+The governor in charge of it all has brought wine for his guests, and singers. But he can’t enjoy it. He tastes the new tea, and he sighs. He walks round the fires, and he sighs again. Whose work was this, he asks, so tender and so green? [cite:wikisource-li-ying-tribute-song]
 
 ## Why the trade values it {#why-valued}
 

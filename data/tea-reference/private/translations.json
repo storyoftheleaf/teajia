@@ -62161,6 +62161,396 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "thepaper-hu-shi-tea-advert-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "The Paper",
+        "publisher_role_label": "History article",
+        "title": "Hu Shi and the tea he would not advertise",
+        "url": "https://m.thepaper.cn/newsDetail_forward_9943531",
+        "published_date": "2020-11-12"
+      },
+      "original_title": "以前的名人广告，比周杰伦代言海澜之家更让人想不到",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-EE0CBA3A5F15C08DB279EE98",
+          "locator": {
+            "heading": "The answer",
+            "section": "The answer",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ee0cba3a5f15c08db279ee988e6b48f0da1689d4e0373d8af0025c8834587a04",
+          "uses": [
+            {
+              "page_id": "anhui",
+              "section_key": "hu-shi-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7258A70DBC37C0223F5B5351",
+          "locator": {
+            "heading": "The writers",
+            "section": "The writers",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7258a70dbc37c0223f5b5351585702ae4dfd302c7c0ea6f2f5f753cedfc843a3",
+          "uses": [
+            {
+              "page_id": "anhui",
+              "section_key": "hu-shi-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-hu-shi-tea-2015",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Zhang Ju, on Sohu",
+        "publisher_role_label": "History article",
+        "title": "Hu Shi’s lifelong tie to tea",
+        "url": "https://www.sohu.com/a/41412183_184010",
+        "published_date": "2015-11-12"
+      },
+      "original_title": "“茶博士”胡适的终世茶缘",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E0E67C8BAC83ABD860C43784",
+          "locator": {
+            "heading": "A family of tea sellers",
+            "section": "A family of tea sellers",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e0e67c8bac83abd860c437847f9ac54aa72665b1f99904717de33e3898f84ced",
+          "uses": [
+            {
+              "page_id": "anhui",
+              "section_key": "hu-shi-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FE81B3F66A01FBB7F6579DF6",
+          "locator": {
+            "heading": "Forty pounds",
+            "section": "Forty pounds",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fe81b3f66a01fbb7f6579df61ab9a6f3cf195a3e4bc513364e5ae7d78cbfdda1",
+          "uses": [
+            {
+              "page_id": "anhui",
+              "section_key": "hu-shi-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikisource-guitian-lu",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Records on Returning to the Fields, on Chinese Wikisource",
+        "publisher_role_label": "Memoir",
+        "title": "Ouyang Xiu’s notes on the small dragon cake",
+        "url": "https://zh.wikisource.org/zh-hant/%E6%AD%B8%E7%94%B0%E9%8C%84",
+        "published_date": "1067"
+      },
+      "original_title": "Ouyang Xiu’s notes on the small dragon cake",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3F1EA82D1F949027F4D15E05",
+          "locator": {
+            "heading": "The gold",
+            "section": "The gold",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3f1ea82d1f949027f4d15e05f27936048825532219484e5675d014355001dc67",
+          "uses": [
+            {
+              "page_id": "fujian",
+              "section_key": "one-cake-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikisource-ouyang-dragon-tea-1064",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Ouyang Xiu, on Chinese Wikisource",
+        "publisher_role_label": "Afterword",
+        "title": "Afterword to the Record of Dragon Tea",
+        "url": "https://zh.wikisource.org/zh-hant/%E9%BE%8D%E8%8C%B6%E9%8C%84%E5%BE%8C%E5%BA%8F",
+        "published_date": "1064"
+      },
+      "original_title": "Afterword to the Record of Dragon Tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-462252FE7196F28CE9051005",
+          "locator": {
+            "heading": "Not to drink",
+            "section": "Not to drink",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "462252fe7196f28ce90510059f4eba9cb5bc53ae5a750ae6272bb4b0d55ef80e",
+          "uses": [
+            {
+              "page_id": "fujian",
+              "section_key": "one-cake-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "thepaper-guzhu-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "The Paper",
+        "publisher_role_label": "Feature article",
+        "title": "Guzhu mountain, a high place of tea culture",
+        "url": "https://m.thepaper.cn/newsDetail_forward_32907049",
+        "published_date": "2026-04-04"
+      },
+      "original_title": "湖州味道｜顾渚山：一座茶文化的高地",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E73DE3ED3B4CD896E235D5FE",
+          "locator": {
+            "heading": "The first tea",
+            "section": "The first tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e73de3ed3b4cd896e235d5fe9f8f9a331f8f5de43305c3ff2c527fa68c14d762",
+          "uses": [
+            {
+              "page_id": "pre-qingming",
+              "section_key": "governor-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikisource-li-ying-tribute-song",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Li Ying, on Chinese Wikisource",
+        "publisher_role_label": "Tang poem",
+        "title": "Song of the tribute tea fires on the tea mountain",
+        "url": "https://zh.wikisource.org/zh-hant/%E8%8C%B6%E5%B1%B1%E8%B2%A2%E7%84%99%E6%AD%8C",
+        "published_date": "856"
+      },
+      "original_title": "Song of the tribute tea fires on the tea mountain",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2AF1CE43D82D5B432D68B165",
+          "locator": {
+            "heading": "Ten days",
+            "section": "Ten days",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2af1ce43d82d5b432d68b165a7839b024bc032325c5f2b79e6f1a9a04e745565",
+          "uses": [
+            {
+              "page_id": "pre-qingming",
+              "section_key": "governor-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4B9907A215DD2C9F5832FCE2",
+          "locator": {
+            "heading": "The sigh",
+            "section": "The sigh",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4b9907a215dd2c9f5832fce23d25282e609ea330321c2df0cab010e6fdd2e078",
+          "uses": [
+            {
+              "page_id": "pre-qingming",
+              "section_key": "governor-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-xin-fang-chun",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Sin Hong Choon tea house",
+        "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E8%8A%B3%E6%98%A5%E8%8C%B6%E8%A1%8C",
+        "published_date": "2026"
+      },
+      "original_title": "Sin Hong Choon tea house",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-EA004FBC7AB3BB7C39D0DE42",
+          "locator": {
+            "heading": "To Thailand",
+            "section": "To Thailand",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ea004fbc7ab3bb7c39d0de425fbf6df5d5ace22fc254fd544a7982569b34533a",
+          "uses": [
+            {
+              "page_id": "taiwan",
+              "section_key": "bangkok-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1FB1A502E1F2C1301E0BA21C",
+          "locator": {
+            "heading": "A hundred pits",
+            "section": "A hundred pits",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1fb1a502e1f2c1301e0ba21c04153ed2e756614c4e33dd725c3e02ebaf94d83a",
+          "uses": [
+            {
+              "page_id": "taiwan",
+              "section_key": "bangkok-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-liubao-revival-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Guangxi Haoye, on Sohu",
+        "publisher_role_label": "News report",
+        "title": "Tea on the tea boat road again",
+        "url": "https://www.sohu.com/a/502650200_120077001",
+        "published_date": "2021-11-22"
+      },
+      "original_title": "“茶船古道”又飘茶香",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-41DFBDCEED9A53F3DF294C94",
+          "locator": {
+            "heading": "Tea for wages",
+            "section": "Tea for wages",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "41dfbdceed9a53f3df294c94353cd20cdd1e16f59331c2306bd8e12f73043a83",
+          "uses": [
+            {
+              "page_id": "cangwu",
+              "section_key": "wages-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-20EF2AAA7DF0B2D8AEF138E1",
+          "locator": {
+            "heading": "Not lost with me",
+            "section": "Not lost with me",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "20ef2aaa7df0b2d8aef138e138b72ca5c0155f7dc042c3644dbd12f9bf462d63",
+          "uses": [
+            {
+              "page_id": "cangwu",
+              "section_key": "wages-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4B5034313D14BCE7399C18E4",
+          "locator": {
+            "heading": "The workers’ money",
+            "section": "The workers’ money",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4b5034313d14bce7399c18e41713494ebee565faa35ea6a32a30a7449cef5883",
+          "uses": [
+            {
+              "page_id": "three-cranes",
+              "section_key": "own-money-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "thepaper-taihe-sweet-tea-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Pu’er heritage centre, on The Paper",
+        "publisher_role_label": "News report",
+        "title": "Taihe sweet tea, a good gift for spring",
+        "url": "https://www.thepaper.cn/newsDetail_forward_16743046",
+        "published_date": "2022-02-18"
+      },
+      "original_title": "春日好礼，太和甜茶！",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2282B352E86541049A5AB234",
+          "locator": {
+            "heading": "The steps",
+            "section": "The steps",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2282b352e86541049a5ab234ab11d881b16b8a9c4431afceb42aa7179c9b65ba",
+          "uses": [
+            {
+              "page_id": "shai-hong",
+              "section_key": "wedding-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -78683,6 +79073,261 @@
       },
       "original": "不要有任何奢望，不要来京",
       "english": "Don’t have any big hopes, and don’t come to Beijing.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-EE0CBA3A5F15C08DB279EE98",
+      "source_id": "thepaper-hu-shi-tea-advert-2020",
+      "locator": {
+        "heading": "The answer",
+        "section": "The answer",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这是欺骗人的话",
+      "english": "This is deceiving people.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-7258A70DBC37C0223F5B5351",
+      "source_id": "thepaper-hu-shi-tea-advert-2020",
+      "locator": {
+        "heading": "The writers",
+        "section": "The writers",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "此是最陋俗的话，千万不可发出去",
+      "english": "This is the most vulgar talk. On no account send it out.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E0E67C8BAC83ABD860C43784",
+      "source_id": "sohu-hu-shi-tea-2015",
+      "locator": {
+        "heading": "A family of tea sellers",
+        "section": "A family of tea sellers",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "到胡适这一代，胡家已经经营茶叶150年有余",
+      "english": "By Hu Shi’s generation the Hu family had been in the tea trade for more than 150 years.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-FE81B3F66A01FBB7F6579DF6",
+      "source_id": "sohu-hu-shi-tea-2015",
+      "locator": {
+        "heading": "Forty pounds",
+        "section": "Forty pounds",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这里没有茶叶吃了，请你代买龙井茶四十斤寄来",
+      "english": "There is no tea left here. Please buy forty jin of Longjing for me and send it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-3F1EA82D1F949027F4D15E05",
+      "source_id": "wikisource-guitian-lu",
+      "locator": {
+        "heading": "The gold",
+        "section": "The gold",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "然金可有而茶不可得",
+      "english": "Gold can be had, but the tea cannot.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-462252FE7196F28CE9051005",
+      "source_id": "wikisource-ouyang-dragon-tea-1064",
+      "locator": {
+        "heading": "Not to drink",
+        "section": "Not to drink",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "不敢輾試，相家藏以為寶，時有佳客，出而傳翫爾",
+      "english": "They did not dare to grind and try it. They kept it at home as a treasure, and when a good guest came they took it out and passed it round to admire.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E73DE3ED3B4CD896E235D5FE",
+      "source_id": "thepaper-guzhu-2025",
+      "locator": {
+        "heading": "The first tea",
+        "section": "The first tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "第一批春茶采摘后须由快马经驿道急递，在清明前抵达长安",
+      "english": "Once picked, the first spring tea had to go by fast horse along the post road and reach Chang’an before Qingming.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2AF1CE43D82D5B432D68B165",
+      "source_id": "wikisource-li-ying-tribute-song",
+      "locator": {
+        "heading": "Ten days",
+        "section": "Ten days",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "十日王程路四千",
+      "english": "Ten days on the king’s road, four thousand li.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4B9907A215DD2C9F5832FCE2",
+      "source_id": "wikisource-li-ying-tribute-song",
+      "locator": {
+        "heading": "The sigh",
+        "section": "The sigh",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "嫩綠鮮芳出何力",
+      "english": "So tender, green and fresh: whose labour did it come from?",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-EA004FBC7AB3BB7C39D0DE42",
+      "source_id": "wikipedia-zh-xin-fang-chun",
+      "locator": {
+        "heading": "To Thailand",
+        "section": "To Thailand",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "銷往泰國而致富",
+      "english": "They sold it to Thailand and grew rich.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-1FB1A502E1F2C1301E0BA21C",
+      "source_id": "wikipedia-zh-xin-fang-chun",
+      "locator": {
+        "heading": "A hundred pits",
+        "section": "A hundred pits",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "曾經布滿一百個坑穴，一天時都在高溫烘焙",
+      "english": "It was once full of a hundred pits, baking at high heat all day.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-41DFBDCEED9A53F3DF294C94",
+      "source_id": "sohu-liubao-revival-2021",
+      "locator": {
+        "heading": "Tea for wages",
+        "section": "Tea for wages",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "领着茶厂充抵工资的一批茶叶回到了家里",
+      "english": "They took home a batch of tea that the works gave them in place of wages.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-20EF2AAA7DF0B2D8AEF138E1",
+      "source_id": "sohu-liubao-revival-2021",
+      "locator": {
+        "heading": "Not lost with me",
+        "section": "Not lost with me",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这是老祖宗传下的技艺，不能在我手里丢了",
+      "english": "This is a craft our ancestors handed down. It must not be lost in my hands.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4B5034313D14BCE7399C18E4",
+      "source_id": "sohu-liubao-revival-2021",
+      "locator": {
+        "heading": "The workers’ money",
+        "section": "The workers’ money",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "工资发不出，收购茶叶的钱都靠职工集资",
+      "english": "Wages could not be paid, and the money to buy leaf all came from the workers pooling theirs.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2282B352E86541049A5AB234",
+      "source_id": "thepaper-taihe-sweet-tea-2022",
+      "locator": {
+        "heading": "The steps",
+        "section": "The steps",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "请仙子（采茶）——认亲人（挑选茶叶）——日月辉（萎凋）——迎红叶（揉捻）——财入室（捂堆酵化）——复收张（再次包揉成形）——定终身（干燥定型）",
+      "english": "Asking the fairies (picking), meeting the family (sorting), sun and moon shining (wilting), welcoming the red leaf (rolling), riches entering the room (heaping), gathering again (wrapping and rolling once more), settled for life (drying).",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

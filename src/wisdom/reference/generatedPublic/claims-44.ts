@@ -3,6 +3,45 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "se-zhong:singapore-story",
+    "pageId": "se-zhong",
+    "sectionKey": "singapore-story",
+    "label": "The tea the overseas Chinese drank",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "anxi",
+        "fujian"
+      ],
+      "name_any": [
+        "se zhong",
+        "sezhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白新春",
+        "pinyin": "bái xīnchūn",
+        "gloss": "Pek Sin Choon"
+      },
+      {
+        "original": "侨销茶",
+        "pinyin": "qiáo xiāo chá",
+        "gloss": "tea for the Chinese overseas"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The famous name was Tie Guan Yin. What people drank more of was the rest.\n\nIt went from Anxi to Singapore, Malaya and Indonesia, where so many southern Fujianese had gone to work, and Anxi families opened shops there to sell it. A man named Bai Jin’ou came to Singapore with his mother in 1910. He walked the streets every day with a pole of tea across his shoulders, calling out. In 1925 he put down the pole and opened a small shop. Pek Sin Choon, as it is said there, is still in business.\n\nThe shops all sold teas with the same names, so each one drew its own picture on the packet. One had the mad monk Jigong, one a white elephant, one a cock crowing on top of the globe.\n\nIn 1967 the head of the Singapore tea merchants wrote about it in a newspaper. Of the Anxi teas, Tie Guan Yin costs the most, he said, but what sells most is Se Zhong and Oolong.",
+    "sourceIds": [
+      "mindu-overseas-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "sencha:definition",
     "pageId": "sencha",
     "sectionKey": "definition",
@@ -247,6 +286,48 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Red tea from Yunnan sold as Shai Hong",
     "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
     "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shai-hong:wedding-story",
+    "pageId": "shai-hong",
+    "sectionKey": "wedding-story",
+    "label": "Settled for life",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "shai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "太和甜茶",
+        "pinyin": "tàihé tiánchá",
+        "gloss": "Taihe sweet tea"
+      },
+      {
+        "original": "请仙子",
+        "pinyin": "qǐng xiānzǐ",
+        "gloss": "asking the fairies"
+      },
+      {
+        "original": "定终身",
+        "pinyin": "dìng zhōngshēn",
+        "gloss": "settled for life"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Shai hong is red tea dried in the sun. In Zhentai, a small town in the hills of Yunnan, they have made one for a long time. They say three hundred years. They call it Taihe sweet tea, and it’s what you’re given there when there is something to celebrate.\n\nIt takes six days or more, and every step has a name. First you ask the fairies to come. That’s the picking. Then you meet the family, which means sorting the leaf. Under the sun and the moon it wilts. You welcome the red leaf, and that’s the rolling. Riches come into the room while it lies in a heap and turns red. You gather it in again, and roll it once more. And when it has dried in the sun, it’s settled for life.\n\nBy the end it sounds as if somebody got married. Before the first picking of the year the villages hold a ceremony for the tree they call the tea king.",
+    "sourceIds": [
+      "thepaper-taihe-sweet-tea-2022"
+    ],
     "reviewState": "approved"
   },
   {
@@ -870,86 +951,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
     "sourceIds": [
       "teaguardian-raw-cooked-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sheng:storage",
-    "pageId": "sheng",
-    "sectionKey": "storage",
-    "label": "Storage",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "干仓",
-        "pinyin": "gān cāng",
-        "gloss": "dry storage"
-      },
-      {
-        "original": "湿仓",
-        "pinyin": "shī cāng",
-        "gloss": "humid storage"
-      }
-    ],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shi-da-cha:aroma-why",
-    "pageId": "shi-da-cha",
-    "sectionKey": "aroma-why",
-    "label": "Where its flower comes from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made in one study; aroma compounds and gene activity.",
-    "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shi-da-cha:definition",
-    "pageId": "shi-da-cha",
-    "sectionKey": "definition",
-    "label": "What Shi Da Cha is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [
-      {
-        "original": "柿大茶",
-        "pinyin": "shi da cha",
-        "gloss": "persimmon large tea"
-      },
-      {
-        "original": "太平猴魁",
-        "pinyin": "tai ping hou kui",
-        "gloss": "the green tea made from it"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nature of the plant and its main use.",
-    "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
     ],
     "reviewState": "approved"
   }

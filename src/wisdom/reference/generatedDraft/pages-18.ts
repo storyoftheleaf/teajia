@@ -450,12 +450,21 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "台湾",
     "leaf": "oolong-rolled",
-    "sourceIds": [],
+    "sourceIds": [
+      "wikipedia-zh-xin-fang-chun"
+    ],
     "sections": [
       {
         "key": "where-it-is",
         "label": "Where Taiwan is",
         "sourceIds": []
+      },
+      {
+        "key": "bangkok-story",
+        "label": "The tea house that sold to Thailand",
+        "sourceIds": [
+          "wikipedia-zh-xin-fang-chun"
+        ]
       },
       {
         "key": "known-for",
@@ -911,12 +920,21 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "三鹤",
     "parentId": "liu-bao",
     "classOf": "liu-bao",
-    "sourceIds": [],
+    "sourceIds": [
+      "sohu-liubao-revival-2021"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "A factory's mark, not a style or a place",
         "sourceIds": []
+      },
+      {
+        "key": "own-money-story",
+        "label": "When the workers paid for the leaf",
+        "sourceIds": [
+          "sohu-liubao-revival-2021"
+        ]
       },
       {
         "key": "reading-the-label",

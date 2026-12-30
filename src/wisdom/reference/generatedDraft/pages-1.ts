@@ -581,12 +581,23 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "安徽",
     "leaf": "red-dark",
-    "sourceIds": [],
+    "sourceIds": [
+      "sohu-hu-shi-tea-2015",
+      "thepaper-hu-shi-tea-advert-2020"
+    ],
     "sections": [
       {
         "key": "where-it-is",
         "label": "Where Anhui is",
         "sourceIds": []
+      },
+      {
+        "key": "hu-shi-story",
+        "label": "The doctor who wouldn’t sell tea",
+        "sourceIds": [
+          "sohu-hu-shi-tea-2015",
+          "thepaper-hu-shi-tea-advert-2020"
+        ]
       },
       {
         "key": "land-and-climate",

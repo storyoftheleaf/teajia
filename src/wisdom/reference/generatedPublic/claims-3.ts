@@ -3,6 +3,43 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "anji-bai-cha:cuttings-story",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "cuttings-story",
+    "label": "Thirty-four plants",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [
+      {
+        "original": "劉益民",
+        "pinyin": "liú yìmín",
+        "gloss": "Liu Yimin"
+      },
+      {
+        "original": "盛振乾",
+        "pinyin": "shèng zhènqián",
+        "gloss": "Sheng Zhenqian"
+      },
+      {
+        "original": "黃杜村",
+        "pinyin": "huángdù cūn",
+        "gloss": "Huangdu village"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1980 Liu Yimin, from the county’s forestry institute, was going round Anji writing down every kind of tea bush. An old villager, said to be a hundred, told Liu there was one up the mountain with white buds. Liu climbed over ridge after ridge to see it. That autumn Liu took some of its seed down the hill and sowed it. It came up green.\n\nThe next year they tried twigs. Sheng Zhenqian, a farmer from Huangdu village who knew how to root cuttings, cut one bunch off the old bush. Half went to Liu and half went into Sheng’s own tea patch. A year later thirty-four were alive.\n\nSheng grew ten, then a hundred, then a thousand. By 1990 it was still less than half a hectare. Then the head of the township, Ye Haizhen, came to the house and was given a cup, and went from door to door asking everybody to plant it. Whether I grow tea is my business, one of them said. What’s it got to do with you?\n\nThey came round. Huangdu had been one of the poorest villages in Anji. In 2018 it offered fifteen million young plants to villages that were still poor, and over five years it gave away nearly twice that.",
+    "sourceIds": [
+      "peoples-daily-anji-2013",
+      "xinhua-huangdu-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "anji-bai-cha:definition",
     "pageId": "anji-bai-cha",
     "sectionKey": "definition",
@@ -923,33 +960,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "public Tea Wisdom page",
     "text": "One story says the great monk Kobo Daishi taught it to the villagers some twelve hundred years ago. Nobody can show that he did.\n\nDown along the Naka river it was made to sell, and went to other parts of Japan. Up in Kamikatsu it was mostly made for the house. Each family boils and rubs and weighs down its tea in the way its grandparents did, and no two houses taste quite the same.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "awa-bancha:house-why",
-    "pageId": "awa-bancha",
-    "sectionKey": "house-why",
-    "label": "The house is in the tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "awa",
-        "awabancha"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In a study printed in 2021, researchers collected tea from makers in three places and looked at the bacteria that had soured it. The commonest kind fell roughly into groups by place and by maker. The tea differed too: each maker’s had its own mix of acids, amino acids and catechins, the things that give it its taste.\n\nNo one adds the bacteria. They are on the leaf, and people think they live in the old tubs and the sheds as well.",
-    "sourceIds": [
-      "awa-bancha-bacteria-2021"
-    ],
     "reviewState": "approved"
   }
 ];

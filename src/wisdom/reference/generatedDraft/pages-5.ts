@@ -616,12 +616,23 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "福建",
     "leaf": "oolong",
-    "sourceIds": [],
+    "sourceIds": [
+      "wikisource-guitian-lu",
+      "wikisource-ouyang-dragon-tea-1064"
+    ],
     "sections": [
       {
         "key": "where-it-is",
         "label": "Where Fujian is",
         "sourceIds": []
+      },
+      {
+        "key": "one-cake-story",
+        "label": "A quarter of a cake",
+        "sourceIds": [
+          "wikisource-guitian-lu",
+          "wikisource-ouyang-dragon-tea-1064"
+        ]
       },
       {
         "key": "why-diverse",
