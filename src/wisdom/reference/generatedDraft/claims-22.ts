@@ -5,6 +5,450 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "gedeng-and-mangzhi:mountain-taste-why",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "mountain-taste-why",
+    "label": "Can you taste a mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "gedeng and mangzhi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "A study of Pu'er City mountains, not these two",
+    "text": "The trade has a saying, one mountain, one flavour. A 2024 study tested it on raw pu'er from 26 tea mountains in Pu'er City, north of these two, with all the leaf made the same way so that only place and plant could speak. It measured 225 aroma compounds. The mountains did differ, and the county a tea came from explained its aroma type far better than its altitude did. Yet location in every form, county, altitude, latitude and longitude together, accounted for only about 37% of the differences in aroma, and the authors found the variation smaller than the saying implies. So a mountain leaves a mark on the leaf, but a lighter one than its name suggests.",
+    "sourceIds": [
+      "puer-mountain-aroma-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A study of Pu'er City mountains, not these two",
+        "text": "The trade has a saying, one mountain, one flavour. A 2024 study tested it on raw pu'er from 26 tea mountains in Pu'er City, north of these two, with all the leaf made the same way so that only place and plant could speak. It measured 225 aroma compounds. The mountains did differ, and the county a tea came from explained its aroma type far better than its altitude did. Yet location in every form, county, altitude, latitude and longitude together, accounted for only about 37% of the differences in aroma, and the authors found the variation smaller than the saying implies. So a mountain leaves a mark on the leaf, but a lighter one than its name suggests.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Full study opened; numbers checked",
+        "evidenceIds": [
+          "EVIDENCE-E05F78F6300C8A6A10533524",
+          "EVIDENCE-21191875C8ABE5EE2F3C1C4B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gedeng-and-mangzhi:tea-king-tree",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "tea-king-tree",
+    "label": "",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "gedeng and mangzhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      },
+      {
+        "original": "阮福",
+        "pinyin": "Ruǎn Fú",
+        "gloss": "Ruan Fu, Qing writer on Pu'er tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Qing record of the Gedeng tea trees",
+    "text": "Gedeng is remembered for its king trees. Ruan Fu, writing about Pu'er tea in the Qing, recorded tea trees on the mountain that were taller and larger than the rest. Local people said Zhuge Liang had left them, and made offerings to them before the first picking of the year. It is a legend about particular trees of that time, and tells nothing about the age of the trees behind a Gedeng tea today.",
+    "sourceIds": [],
+    "reviewState": "withdrawn",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Qing record of the Gedeng tea trees",
+        "text": "Gedeng is remembered for its king trees. Ruan Fu, writing about Pu'er tea in the Qing, recorded tea trees on the mountain that were taller and larger than the rest. Local people said Zhuge Liang had left them, and made offerings to them before the first picking of the year. It is a legend about particular trees of that time, and tells nothing about the age of the trees behind a Gedeng tea today.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quote checked; plural trees as in the source",
+        "evidenceIds": [
+          "EVIDENCE-E8DF160BEC4E7BB3854434A7"
+        ]
+      }
+    ],
+    "withdrawn": {
+      "at": "2026-12-29",
+      "reason": "Told in full by the story Adrian approved on 2026-12-29."
+    }
+  },
+  {
+    "claimId": "gedeng-and-mangzhi:the-tea",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "the-tea",
+    "label": "The old gardens",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "gedeng and mangzhi"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Trees and reputation of both mountains",
+    "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p37",
+      "global-tea-hut-2018-12-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Trees and reputation of both mountains",
+        "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through, and Gedeng is one of the places known for them. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan. Today neither Gedeng nor Mangzhi has a character people agree on as they do for Yiwu or Yibang.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf quote checked; Qing description of Gedeng added from an opened source",
+        "evidenceIds": [
+          "EVIDENCE-C582B6290267D2312B178C76",
+          "EVIDENCE-B3A5CC06696F13DAC18109CC"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Trees and reputation of both mountains",
+        "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+        "evidenceIds": [
+          "EVIDENCE-C582B6290267D2312B178C76",
+          "EVIDENCE-B3A5CC06696F13DAC18109CC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gedeng-and-mangzhi:where-it-is",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "where-it-is",
+    "label": "Two neighbours",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "gedeng and mangzhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "革登",
+        "pinyin": "Gédēng",
+        "gloss": "Gedeng"
+      },
+      {
+        "original": "莽枝",
+        "pinyin": "Mǎngzhī",
+        "gloss": "Mangzhi"
+      }
+    ],
+    "rev": 1,
+    "scope": "Both mountains, location and names",
+    "text": "Gedeng and Mangzhi are two of the old Six Great Tea Mountains, side by side in Xiangming township of Mengla County, with Yibang and Manzhuan next to them. They are separate mountains with a shared history. Legend names each for something Zhuge Liang left behind on his journey, a leather stirrup at Gedeng and a copper cauldron at Mangzhi.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p9"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Both mountains, location and names",
+        "text": "Gedeng and Mangzhi are two of the old Six Great Tea Mountains, side by side in Xiangming township of Mengla County, with Yibang and Manzhuan next to them. They are separate mountains with a shared history. Legend names each for something Zhuge Liang left behind on his journey, a leather stirrup at Gedeng and a copper cauldron at Mangzhi.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two opened articles agree; legend told as legend",
+        "evidenceIds": [
+          "EVIDENCE-101B8660F7E64E4AA42696C7",
+          "EVIDENCE-401B5D3E58159FD025637BEB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "genmaicha:definition",
+    "pageId": "genmaicha",
+    "sectionKey": "definition",
+    "label": "What genmaicha is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "genmaicha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "玄米茶",
+        "pinyin": "genmaicha",
+        "gloss": "brown rice tea"
+      },
+      {
+        "original": "抹茶入り玄米茶",
+        "pinyin": "matcha iri genmaicha",
+        "gloss": "genmaicha with matcha added"
+      }
+    ],
+    "rev": 1,
+    "scope": "definition and blend",
+    "text": "Genmaicha, brown rice tea, is Japanese green tea blended with roasted rice. The tea is usually bancha or sencha. Some grains burst in the pan like popcorn, which gives the white flecks among the dark leaf. A version with matcha added comes out greener and stronger. The rice brings a warm, toasted, nutty side to the grassy one, so the cup sits between a tea and a roasted grain drink.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-genmaicha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "definition and blend",
+        "text": "Genmaicha, brown rice tea, is Japanese green tea blended with roasted rice. The tea is usually bancha or sencha. Some grains burst in the pan like popcorn, which gives the white flecks among the dark leaf. A version with matcha added comes out greener and stronger. The rice brings a warm, toasted, nutty side to the grassy one, so the cup sits between a tea and a roasted grain drink.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-EE97E5FC2FF96B4F44288361",
+          "EVIDENCE-F635CAE44B0F9BC6F969043C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "genmaicha:history",
+    "pageId": "genmaicha",
+    "sectionKey": "history",
+    "label": "Rice that stretched the tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "genmaicha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "why it spread; origin legends",
+    "text": "Rice was cheaper than leaf, so the blend made tea go further, and for a long time genmaicha was the tea of people without much money. An old nickname for it is people's tea. Today it is drunk all over Japan. Who first mixed the two is told in more than one way, and none of the stories is proven.",
+    "sourceIds": [
+      "wikipedia-genmaicha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "why it spread; origin legends",
+        "text": "Rice was cheaper than leaf, so the blend made tea go further, and for a long time genmaicha was the tea of people without much money. An old nickname for it is people's tea. Today it is drunk all over Japan. Who first mixed the two is told in more than one way, and none of the stories is proven.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Filler history opened; unopened origin legends cut to one line",
+        "evidenceIds": [
+          "EVIDENCE-7DF59D640EEE37442A18F792"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "genmaicha:notice",
+    "pageId": "genmaicha",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "genmaicha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general character of the type",
+    "text": "People often notice a smell of toasted rice and popcorn over fresh green leaf, a mild, nutty, slightly sweet cup with little astringency, and a pale yellow to light green liquor.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general character of the type",
+        "text": "People often notice a smell of toasted rice and popcorn over fresh green leaf, a mild, nutty, slightly sweet cup with little astringency, and a pale yellow to light green liquor.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "genmaicha:rice-why",
+    "pageId": "genmaicha",
+    "sectionKey": "rice-why",
+    "label": "Where the toast smell comes from",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "genmaicha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "rice aroma from a study of rice-only tea",
+    "text": "The toasted smell belongs to the rice. Heat joins its sugars and amino acids in browning reactions, the same family that works on crust and coffee. A 2023 study of roasted rice tea, made from rice alone, found 67 volatile compounds in all. Furans gave sweet notes, 13 different pyrazines gave roasted and nutty ones, and aldehydes something greener and more floral. How much bran was left on the grain changed the mix: rice with a light 2 percent polish kept the most aroma compounds. So the choice and roast of the rice shape a genmaicha as much as the leaf does.",
+    "sourceIds": [
+      "brown-rice-tea-milling-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "rice aroma from a study of rice-only tea",
+        "text": "The toasted smell belongs to the rice. Heat joins its sugars and amino acids in browning reactions, the same family that works on crust and coffee. A 2023 study of roasted rice tea, made from rice alone, found 67 volatile compounds in all. Furans gave sweet notes, 13 different pyrazines gave roasted and nutty ones, and aldehydes something greener and more floral. How much bran was left on the grain changed the mix: rice with a light 2 percent polish kept the most aroma compounds. So the choice and roast of the rice shape a genmaicha as much as the leaf does.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; milling result corrected to what it reports",
+        "evidenceIds": [
+          "EVIDENCE-7CC66D7952D14C11B0915CE5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ginseng-oolong:coating",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "coating",
+    "label": "The coating",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "making",
+    "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "making",
+        "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 3 independent places agree on the coating and roots",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ginseng-oolong:definition",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "definition",
+    "label": "What ginseng oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [
+      {
+        "original": "人参乌龙",
+        "pinyin": "ren shen wu long",
+        "gloss": "ginseng oolong"
+      },
+      {
+        "original": "兰贵人",
+        "pinyin": "lan gui ren",
+        "gloss": "a trade name for it"
+      }
+    ],
+    "rev": 1,
+    "scope": "the style",
+    "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the style",
+        "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Trade common knowledge in 3 places; decorative citation removed",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "ginseng-oolong:ginseng-name",
     "pageId": "ginseng-oolong",
     "sectionKey": "ginseng-name",
@@ -512,464 +956,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-01207AA399B716850A0879E2",
           "EVIDENCE-1573C6DF9BF72C524B8C6194"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "golden-flower:flowering",
-    "pageId": "golden-flower",
-    "sectionKey": "flowering",
-    "label": "How the flowering is raised",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [
-      {
-        "original": "发花",
-        "pinyin": "fā huā",
-        "gloss": "raising the flowers"
-      }
-    ],
-    "rev": 1,
-    "scope": "Conditions for flowering",
-    "text": "Flowering is a stage of its own, after the tea is piled and pressed and before it is dried. The bricks stay in a warm, damp room for some weeks while the fungus grows through them. One study of Jingyang Fu brick followed 28 days of it. The yellow bodies are the fungus in its sexual stage. In the laboratory it makes them on a medium with little salt, while a very salty one stops them and leaves only the other, asexual spores.",
-    "sourceIds": [
-      "ge-2016",
-      "yan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Conditions for flowering",
-        "text": "Flowering is a stage of its own, after the tea is piled and pressed and before it is dried. The bricks stay in a warm, damp room for some weeks while the fungus grows through them. One study of Jingyang Fu brick followed 28 days of it. The yellow bodies are the fungus in its sexual stage. In the laboratory it makes them on a medium with little salt, while a very salty one stops them and leaves only the other, asexual spores.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Stage length and salt experiment checked in both studies",
-        "evidenceIds": [
-          "EVIDENCE-5324C2C999323FFC39FD27B3",
-          "EVIDENCE-4FACC691565FB9627ECE026E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "golden-flower:fungus-name",
-    "pageId": "golden-flower",
-    "sectionKey": "fungus-name",
-    "label": "The name of the fungus",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [
-      {
-        "original": "冠突散囊菌",
-        "pinyin": "guāntū sǎnnáng jūn",
-        "gloss": "the golden flower fungus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Taxonomy and strain variety",
-    "text": "The fungus goes by two names. Older writing calls it Eurotium cristatum, because fungi used to carry a separate name for their sexual form. That rule has gone, Eurotium has been folded into Aspergillus, and the accepted name is now Aspergillus cristatus. It is not the same everywhere. A 2024 study of 70 strains from dark teas in six provinces sorted them by their form into four groups, DNA from a sample of them agreed, and strains differed clearly in how strongly their enzymes work.",
-    "sourceIds": [
-      "chen-2017",
-      "hu-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Taxonomy and strain variety",
-        "text": "The fungus goes by two names. Older writing calls it Eurotium cristatum, because fungi used to carry a separate name for their sexual form. That rule has gone, Eurotium has been folded into Aspergillus, and the accepted name is now Aspergillus cristatus. It is not the same everywhere. A 2024 study of 70 strains from dark teas in six provinces sorted them by their form into four groups, DNA from a sample of them agreed, and strains differed clearly in how strongly their enzymes work.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected: 70 strains sorted by form, 15 by DNA; carcinogen line cut as a health hint",
-        "evidenceIds": [
-          "EVIDENCE-D5D96ECA289348727EAEC77E",
-          "EVIDENCE-1BBD290F95DEE53404ABB374"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "golden-flower:notice",
-    "pageId": "golden-flower",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions, not a promise for any lot",
-    "text": "In teas with golden flowers, people often notice a note of dried mushroom and herbs, a sweeter and rounder cup, and the yellow specks themselves where a brick is broken open.",
-    "sourceIds": [
-      "global-tea-hut-2015-12-p11",
-      "yan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions, not a promise for any lot",
-        "text": "In teas with golden flowers, people often notice a note of dried mushroom and herbs, a sweeter and rounder cup, and the yellow specks themselves where a brick is broken open.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Sweetness quoted in the magazine, mushroom note in the study",
-        "evidenceIds": [
-          "EVIDENCE-DBCAC576C01FF87285BA799C",
-          "EVIDENCE-5BC0C74F0747CF4207BAA377"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "golden-flower:three-cannots-story",
-    "pageId": "golden-flower",
-    "sectionKey": "three-cannots-story",
-    "label": "Three reasons it could never be made in Hunan",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [
-      {
-        "original": "三不能制",
-        "pinyin": "sān bùnéng zhì",
-        "gloss": "three reasons it cannot be made"
-      }
-    ],
-    "rev": 1,
-    "scope": "The river accident is a legend; the move to Hunan is recent history.",
-    "text": "Break open a good Fu brick and it is dusted inside with tiny yellow specks. The tea around them turns smooth and loses most of its roughness.\n\nThe story of the first ones is about an accident. Dark tea from Hunan was being unloaded at Jingyang in Shaanxi, about a thousand years ago as it is usually told, and a few baskets fell in the river. The merchants fished them out, dried the tea and put it away. When they opened it again it was covered in yellow spots and smelled wonderful.\n\nAfter that Hunan grew the leaf, and Jingyang made the bricks. The people of Jingyang were sure it could be done nowhere else, and they gave three reasons. You needed Jingyang's water, Jingyang's weather and Jingyang's hands.\n\nTea makers in Anhua, in Hunan, tried anyway. They had tried in the war and after it, and the flowers wouldn't grow. A new state factory opened there in 1950, and workers, technicians and a biology professor went on trying. In March 1953 a brick flowered.\n\nFive years later the government decided it made no sense to carry leaf all that way to be pressed. It gave the whole trade to Hunan, and the Jingyang workshops closed.",
-    "sourceIds": [
-      "chinanews-fu-brick-2014",
-      "netease-fu-brick-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The river accident is a legend; the move to Hunan is recent history.",
-        "text": "Break open a good Fu brick and it is dusted inside with tiny yellow specks. The tea around them turns smooth and loses most of its roughness.\n\nThe story of the first ones is about an accident. Dark tea from Hunan was being unloaded at Jingyang in Shaanxi, about a thousand years ago as it is usually told, and a few baskets fell in the river. The merchants fished them out, dried the tea and put it away. When they opened it again it was covered in yellow spots and smelled wonderful.\n\nAfter that Hunan grew the leaf, and Jingyang made the bricks. The people of Jingyang were sure it could be done nowhere else, and they gave three reasons. You needed Jingyang's water, Jingyang's weather and Jingyang's hands.\n\nTea makers in Anhua, in Hunan, tried anyway. They had tried in the war and after it, and the flowers wouldn't grow. A new state factory opened there in 1950, and workers, technicians and a biology professor went on trying. In March 1953 a brick flowered.\n\nFive years later the government decided it made no sense to carry leaf all that way to be pressed. It gave the whole trade to Hunan, and the Jingyang workshops closed.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-1F567A3CFFCD6F6112097425",
-          "EVIDENCE-65EF225E8002500FC5DDE893",
-          "EVIDENCE-BFF6E347CB7CCFEAD6AD082D",
-          "EVIDENCE-443B8F87B4EA81EC8219DE84"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-jin:definition",
-    "pageId": "gong-jin",
-    "sectionKey": "definition",
-    "label": "A selling name, not a grade",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-jin"
-    },
-    "terms": [
-      {
-        "original": "贡金",
-        "pinyin": "gòngjīn",
-        "gloss": "tribute gold; a product name"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "Gong Jin is a name that appears on ripe pu’er bricks, not a leaf grade. The trade grades ripe tea by leaf size and bud content, with names such as Gong Ting and special grade, and Gong Jin is not one of those steps. The word reads as “tribute gold”, and its job is to make a brick sound fine, not to say what is in it.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Gong Jin is a name that appears on ripe pu’er bricks, not a leaf grade. The trade grades ripe tea by leaf size and bud content, with names such as Gong Ting and special grade, and Gong Jin is not one of those steps. The word reads as “tribute gold”, and its job is to make a brick sound fine, not to say what is in it.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "gong-jin:not-established",
-    "pageId": "gong-jin",
-    "sectionKey": "not-established",
-    "label": "What is not established",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-jin"
-    },
-    "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "No agreed meaning, start date or maker for the name has been found. Whether any one maker uses it for a particular blend or leaf grade is not established, so a Gong Jin brick has to be judged on its recorded leaf, year and keeping, not on the name. The same characters are also used as a name on some unrelated dark teas, which are a different tea.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "No agreed meaning, start date or maker for the name has been found. Whether any one maker uses it for a particular blend or leaf grade is not established, so a Gong Jin brick has to be judged on its recorded leaf, year and keeping, not on the name. The same characters are also used as a name on some unrelated dark teas, which are a different tea.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "gong-jin:not-gong-ting",
-    "pageId": "gong-jin",
-    "sectionKey": "not-gong-ting",
-    "label": "Do not read it as Gong Ting",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-jin"
-    },
-    "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "Gong Jin and Gong Ting look alike but are different words. Gong Ting is the real grade name for fine, bud-rich ripe leaf. Gong Jin carries no promise about the leaf. The word “gong” (tribute) is borrowed for its old imperial ring, and the tea has no known link to any court.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Gong Jin and Gong Ting look alike but are different words. Gong Ting is the real grade name for fine, bud-rich ripe leaf. Gong Jin carries no promise about the leaf. The word “gong” (tribute) is borrowed for its old imperial ring, and the tea has no known link to any court.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "gong-jin:where-seen",
-    "pageId": "gong-jin",
-    "sectionKey": "where-seen",
-    "label": "Where the word turns up",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-jin"
-    },
-    "terms": [
-      {
-        "original": "贡金",
-        "pinyin": "gòngjīn",
-        "gloss": "tribute gold; a product name"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "It is found in product names on pressed ripe tea from Menghai makers, written Gong Jin, Ruigong or, on some packs, as part of a longer name such as “gold brick”. The Nanqiao Ruigong Brick is one example. Each time it sits in the title beside the maker or the year, and nothing on the listing explains it as a grade or sets out what leaf it stands for.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "It is found in product names on pressed ripe tea from Menghai makers, written Gong Jin, Ruigong or, on some packs, as part of a longer name such as “gold brick”. The Nanqiao Ruigong Brick is one example. Each time it sits in the title beside the maker or the year, and nothing on the listing explains it as a grade or sets out what leaf it stands for.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "gong-ting:appearance",
-    "pageId": "gong-ting",
-    "sectionKey": "appearance",
-    "label": "Reading the leaf",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:common-impressions",
-    "pageId": "gong-ting",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "People often notice a smooth, soft and sweet cup with a deep red liquor. Next to coarser grades it is lighter in body and gives fewer good steeps, and a very fine young Gong Ting can show a green or bitter edge. Its small leaf gives up flavour quickly, so short pours suit it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "People often notice a smooth, soft and sweet cup with a deep red liquor. Next to coarser grades it is lighter in body and gives fewer good steeps, and a very fine young Gong Ting can show a green or bitter edge. Its small leaf gives up flavour quickly, so short pours suit it.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:definition",
-    "pageId": "gong-ting",
-    "sectionKey": "definition",
-    "label": "What Gong Ting means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [
-      {
-        "original": "宫廷",
-        "pinyin": "gōngtíng",
-        "gloss": "palace; used as a grade name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Loose ripe pu’er grading",
-    "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Loose ripe pu’er grading",
-        "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
-        "approvedAt": "2026-11-23",
-        "reason": "Narrowed to loose ripe pu’er grading (pilot correction demo; awaiting Adrian’s review)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:grade-and-quality",
-    "pageId": "gong-ting",
-    "sectionKey": "grade-and-quality",
-    "label": "Grade is not quality",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:name-on-the-label",
-    "pageId": "gong-ting",
-    "sectionKey": "name-on-the-label",
-    "label": "A grade, and a selling word",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:other-names",
-    "pageId": "gong-ting",
-    "sectionKey": "other-names",
-    "label": "Other names and other teas",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [
-      {
-        "original": "宫廷",
-        "pinyin": "gōngtíng",
-        "gloss": "palace; Palace Grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

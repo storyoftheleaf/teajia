@@ -55262,6 +55262,1850 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "netease-pingyang-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Mingbian, on NetEase",
+        "publisher_role_label": "News feature",
+        "title": "Pingyang Huang Tang: an old craft made new",
+        "url": "https://m.163.com/dy/article/H8KPO64N05149VHU.html",
+        "published_date": "2022-05-30"
+      },
+      "original_title": "平阳黄汤：传统工艺再赋新意",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5D0B3DC51B23BE72710AE93C",
+          "locator": {
+            "heading": "Forgotten in a corner",
+            "section": "Forgotten in a corner",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5d0b3dc51b23be72710ae93c9a4133a42427b3dd8bc57d05b09248bac330a6c2",
+          "uses": [
+            {
+              "page_id": "pingyang-huang-tang",
+              "section_key": "mistake-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-463F72EC4780D2C43A023DA7",
+          "locator": {
+            "heading": "Nine and nine",
+            "section": "Nine and nine",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "463f72ec4780d2c43a023da7802c35c3a7904ccdbfb75c57cdf450080a8e0c1d",
+          "uses": [
+            {
+              "page_id": "pingyang-huang-tang",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-ten-yellow-teas-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A Cup of Green Tea, on Sohu",
+        "publisher_role_label": "Tea guide",
+        "title": "Ten well-known yellow teas, where they come from and what is told about them",
+        "url": "https://www.sohu.com/a/397503791_100148576",
+        "published_date": "2020-05-25"
+      },
+      "original_title": "黄茶知识大全，三大类别十种名茶，品种、产地、历史介绍",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5890FDD238505EA3BC784A8A",
+          "locator": {
+            "heading": "Sent off damp",
+            "section": "Sent off damp",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5890fdd238505ea3bc784a8a2ed3e031d6ecfd5efaa5367e63e0cce6a9b66f5c",
+          "uses": [
+            {
+              "page_id": "pingyang-huang-tang",
+              "section_key": "mistake-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-989A2702F6925E4B279E48CA",
+          "locator": {
+            "heading": "1225",
+            "section": "1225",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "989a2702f6925e4b279e48ca5a1fad6fab0ef9db8a4eb302b35c6c0be0ba0272",
+          "uses": [
+            {
+              "page_id": "yuan-an-luyuan",
+              "section_key": "deer-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-540EE88EA8285B5A5CBEF1F2",
+          "locator": {
+            "heading": "Around 1570",
+            "section": "Around 1570",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "540ee88ea8285b5a5cbef1f24e753c7b7e199dd57484548dcc32e9f354af70ee",
+          "uses": [
+            {
+              "page_id": "da-ye-qing",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-pingyang-visit-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Anran Guancha, on Sohu",
+        "publisher_role_label": "Travel report",
+        "title": "Three days among the makers of Pingyang Huang Tang",
+        "url": "https://m.sohu.com/a/671813759_381828/",
+        "published_date": "2023-04-30"
+      },
+      "original_title": "春风十里，不如黄汤一盏",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CEE477EE4634EEE8F29E7577",
+          "locator": {
+            "heading": "Three yellows",
+            "section": "Three yellows",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cee477ee4634eee8f29e7577c2f6e0944174d8e6a2ce3c618777d1a5df7d0b72",
+          "uses": [
+            {
+              "page_id": "pingyang-huang-tang",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5E238C706564C83C1E444044",
+          "locator": {
+            "heading": "The workshop",
+            "section": "The workshop",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5e238c706564c83c1e444044e2a4da6b8ed02ed67f25510434ea7bb4221e969e",
+          "uses": [
+            {
+              "page_id": "pingyang-huang-tang",
+              "section_key": "teacher-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-282ABA56F901B0FE35F3B948",
+          "locator": {
+            "heading": "Lu Lihuan",
+            "section": "Lu Lihuan",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "282aba56f901b0fe35f3b948d4c11b620de70bf5c099320838a56cda1df0b40f",
+          "uses": [
+            {
+              "page_id": "pingyang-huang-tang",
+              "section_key": "teacher-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-mogan-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shenzhou Chayun, on NetEase",
+        "publisher_role_label": "Specialist editorial",
+        "title": "What kind of tea is Mogan Huangya?",
+        "url": "https://www.163.com/dy/article/J51KFKAP0518HKK2.html",
+        "published_date": "2024-06-19"
+      },
+      "original_title": "莫干黄芽是什么茶？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-746944520824BA8119FCB217",
+          "locator": {
+            "heading": "The poem",
+            "section": "The poem",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "746944520824ba8119fcb217ad66eed3cbce1517fac1eb0ac1ef704ecc924c12",
+          "uses": [
+            {
+              "page_id": "mogan-huangya",
+              "section_key": "seller-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "tea-museum-mogan-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China National Tea Museum",
+        "publisher_role_label": "Museum article",
+        "title": "Learning Chinese tea with the Tea Museum: Mogan Huangya",
+        "url": "https://www.sohu.com/a/403068973_349225",
+        "author": "Zixi",
+        "published_date": "2020-06-19"
+      },
+      "original_title": "跟着中茶博 学习中国茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-AE277B7B0EEDA7231ACF2A56",
+          "locator": {
+            "heading": "Two teas",
+            "section": "Two teas",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ae277b7b0eeda7231acf2a56dd0c02801f84473635eac0f5586b60fccd35a611",
+          "uses": [
+            {
+              "page_id": "mogan-huangya",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-18FE2EF4686CB4897C4D0E1A",
+          "locator": {
+            "heading": "1978",
+            "section": "1978",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "18fe2ef4686cb4897c4d0e1a3c5f0c814ebcfa5b7bb274705edfc725aa0652e9",
+          "uses": [
+            {
+              "page_id": "mogan-huangya",
+              "section_key": "seller-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "huzhou-mogan-shen-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Huzhou news pictures, on The Paper",
+        "publisher_role_label": "News feature",
+        "title": "Shen Yunhe of Mogan and the yellow bud over the fire",
+        "url": "https://www.thepaper.cn/newsDetail_forward_17791118",
+        "author": "Wu Jianxun",
+        "published_date": "2022-04-26"
+      },
+      "original_title": "“国茶工匠”沈云鹤：莫干出妙手，炉火化黄芽",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-67736A39E85B62CCB97BBB3F",
+          "locator": {
+            "heading": "Turning",
+            "section": "Turning",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "67736a39e85b62ccb97bbb3fa835dd560ab81917d2f90cc2341d0278e7353b79",
+          "uses": [
+            {
+              "page_id": "mogan-huangya",
+              "section_key": "cloth-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-42173443370A257F197DA73F",
+          "locator": {
+            "heading": "Fifteen kilos",
+            "section": "Fifteen kilos",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "42173443370a257f197da73fccbd63ee98f2d5a9a86482b67fd08ef9b47c8f17",
+          "uses": [
+            {
+              "page_id": "mogan-huangya",
+              "section_key": "cloth-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-en-gan-jiang",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Gan Jiang and Mo Ye",
+        "url": "https://en.wikipedia.org/wiki/Gan_Jiang_and_Mo_Ye",
+        "published_date": "2026"
+      },
+      "original_title": "Gan Jiang and Mo Ye",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3977C467AAEE95F96D15DECB",
+          "locator": {
+            "heading": "Historical records and legacy",
+            "section": "Historical records and legacy",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3977c467aaee95f96d15decbc344fb6f1fa888537cd902d44d34274fbbde361f",
+          "uses": [
+            {
+              "page_id": "mogan-huangya",
+              "section_key": "swords-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-gan-jiang",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Gan Jiang and Mo Ye",
+        "url": "https://zh.wikipedia.org/wiki/%E5%B9%B2%E5%B0%86%E8%8E%AB%E9%82%AA",
+        "published_date": "2026"
+      },
+      "original_title": "干將莫邪",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A0062B583E872B0752303B12",
+          "locator": {
+            "heading": "The furnace",
+            "section": "The furnace",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a0062b583e872b0752303b126a35f4ee43bf767b378bdd17992f0cad986e806f",
+          "uses": [
+            {
+              "page_id": "mogan-huangya",
+              "section_key": "swords-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-yichang-yuanan-2016",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Yichang Tourism, on Sohu",
+        "publisher_role_label": "Travel guide",
+        "title": "What to eat and drink in Yuan’an",
+        "url": "https://www.sohu.com/a/110497198_377134",
+        "published_date": "2016-08-15"
+      },
+      "original_title": "爱上宜昌县市行 到远安，你一定不能错过的美食！",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-7820D2222B1F35D4EB413BCA",
+          "locator": {
+            "heading": "The poem",
+            "section": "The poem",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7820d2222b1f35d4eb413bcae89f7886945532b28472722f7a5fc4a5aeb8a1a3",
+          "uses": [
+            {
+              "page_id": "yuan-an-luyuan",
+              "section_key": "sleep-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-small-yellow-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A tea writer on NetEase",
+        "publisher_role_label": "Tea guide",
+        "title": "Small leaf yellow teas: Luyuan and Haimagong",
+        "url": "https://m.163.com/dy/article/I9NQCUKG0556337U.html",
+        "published_date": "2023-07-16"
+      },
+      "original_title": "茶文化之黄小茶：鹿苑茶&海马宫茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5731F500C125CB22976C1806",
+          "locator": {
+            "heading": "Ring feet",
+            "section": "Ring feet",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5731f500c125cb22976c1806392b8d52f07d95f1c78699cd5e8827e8533be704",
+          "uses": [
+            {
+              "page_id": "yuan-an-luyuan",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4C3CB6389F12CB57F3710F69",
+          "locator": {
+            "heading": "Fish roe",
+            "section": "Fish roe",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4c3cb6389f12cb57f3710f691bab6a43cb4eade3ce3d8daed5e3c8d8dd9aba34",
+          "uses": [
+            {
+              "page_id": "yuan-an-luyuan",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "hubei-daily-luyuan-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Hubei Daily",
+        "publisher_role_label": "News report",
+        "title": "Luyuan village in Yuan’an",
+        "url": "https://www.163.com/dy/article/K2RKOTPQ0534B3RV.html",
+        "author": "Jia Jinghua, Wang Yan, Fu Weiwei",
+        "published_date": "2025-06-24"
+      },
+      "original_title": "鹿饮碧溪添雅韵 苑映青山入画来",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8DA21D6F52AFF43FE192443D",
+          "locator": {
+            "heading": "The deer",
+            "section": "The deer",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8da21d6f52aff43fe192443dbe2b4072cf291acf93ac91889db2efe173e8412b",
+          "uses": [
+            {
+              "page_id": "yuan-an-luyuan",
+              "section_key": "deer-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "anqing-evening-huangdacha-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Anqing Evening News",
+        "publisher_role_label": "Memoir",
+        "title": "The big yellow tea I remember",
+        "url": "https://blog.sina.com.cn/s/blog_614100d10102z22m.html",
+        "published_date": "2023-08-08"
+      },
+      "original_title": "记忆中的黄大茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-74EC20B283C1E0C7EE699362",
+          "locator": {
+            "heading": "The joke",
+            "section": "The joke",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "74ec20b283c1e0c7ee699362d7aa8e91bc3b81f79e3a1cb6c85c2cb2bb3b5692",
+          "uses": [
+            {
+              "page_id": "huoshan-huangdacha",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B3D3CB76488E50FF8598D048",
+          "locator": {
+            "heading": "The last fire",
+            "section": "The last fire",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b3d3cb76488e50ff8598d04891c2b0534cca5b19eeca1da0805f96d87ad41e91",
+          "uses": [
+            {
+              "page_id": "huoshan-huangdacha",
+              "section_key": "basket-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DE6F496DE0F67AB36A2FA44C",
+          "locator": {
+            "heading": "What it cost them",
+            "section": "What it cost them",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "de6f496de0f67ab36a2fa44cb1854b8f1e93ff562d0cfe6d26a623c803b9bea6",
+          "uses": [
+            {
+              "page_id": "huoshan-huangdacha",
+              "section_key": "basket-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A8BD9B5CA527E4ECCD670E82",
+          "locator": {
+            "heading": "Nobody knows it",
+            "section": "Nobody knows it",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a8bd9b5ca527e4eccd670e82f53dd6b006381e8fc330dc73be6143dae6700501",
+          "uses": [
+            {
+              "page_id": "huoshan-huangdacha",
+              "section_key": "basket-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-lao-gan-hong-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Studies in Lu’an Tea, on Sohu",
+        "publisher_role_label": "Local history essay",
+        "title": "How the big yellow tea of west Anhui became Laiwu’s old dry roast",
+        "url": "https://www.sohu.com/a/1119189757_121106832",
+        "author": "Gao Yong",
+        "published_date": "2026-12-24"
+      },
+      "original_title": "从皖西黄大茶到莱芜老干烘的山东变形记",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1B31F496C029D712017BB588",
+          "locator": {
+            "heading": "The rain",
+            "section": "The rain",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1b31f496c029d712017bb588723ac7adb765bf2379ac2afc944b1916a44cf31a",
+          "uses": [
+            {
+              "page_id": "huoshan-huangdacha",
+              "section_key": "laiwu-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-850BD4055610D8A0452FABA1",
+          "locator": {
+            "heading": "The answer",
+            "section": "The answer",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "850bd4055610d8a0452faba13aa4dac159f0eb3fa2c855921b66174ec21ba1f8",
+          "uses": [
+            {
+              "page_id": "huoshan-huangdacha",
+              "section_key": "laiwu-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-650CC13672FAC0A757B28C41",
+          "locator": {
+            "heading": "The griddle",
+            "section": "The griddle",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "650cc13672fac0a757b28c4180f914db81ec7aefe36a0ade7b13f7a9f98de749",
+          "uses": [
+            {
+              "page_id": "huoshan-huangdacha",
+              "section_key": "laiwu-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-weishan-ningxiang-2016",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Cunyou Net, on Sohu",
+        "publisher_role_label": "Local guide",
+        "title": "Weishan of Hunan",
+        "url": "https://www.sohu.com/a/53898363_365298",
+        "published_date": "2016-01-11"
+      },
+      "original_title": "三湘大地·沩山",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-7EA8D85F8A0D02200A865AB6",
+          "locator": {
+            "heading": "The school",
+            "section": "The school",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7ea8d85f8a0d02200a865ab6c8736c72d8b12ddc6cb4b00c9183dbc1601a6b5d",
+          "uses": [
+            {
+              "page_id": "weishan-maojian",
+              "section_key": "koan-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-83FAE59F774BFEFEC4103967",
+          "locator": {
+            "heading": "The gazetteer",
+            "section": "The gazetteer",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "83fae59f774bfefec4103967b8462be07ff39234e7ec97dd10d2b59bd86aae5e",
+          "uses": [
+            {
+              "page_id": "weishan-maojian",
+              "section_key": "temple-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-hunan-small-yellow-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A tea writer on Sohu",
+        "publisher_role_label": "Tea guide",
+        "title": "Small leaf yellow teas: Beigang Maojian and Weishan Maojian",
+        "url": "https://www.sohu.com/a/700177924_121708533",
+        "published_date": "2023-07-14"
+      },
+      "original_title": "茶文化之黄小茶（北港毛尖&沩山毛尖）",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-74EE0DA9722D6B0AB817C471",
+          "locator": {
+            "heading": "An orchid",
+            "section": "An orchid",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "74ee0da9722d6b0ab817c4715ec58a77a16750ed2a05acab2803d7c8c90340f6",
+          "uses": [
+            {
+              "page_id": "weishan-maojian",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-56B853E34D8C45F1B72DC958",
+          "locator": {
+            "heading": "Five steps",
+            "section": "Five steps",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "56b853e34d8c45f1b72dc95858707716b8e4613332a6d06685aa22829dfda643",
+          "uses": [
+            {
+              "page_id": "beigang-maojian",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-yellow-tea-family-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Tea Travel World, on Sohu",
+        "publisher_role_label": "Tea guide",
+        "title": "The yellow tea family, close cousins of green tea",
+        "url": "https://www.sohu.com/a/307046269_369603",
+        "published_date": "2019-04-10"
+      },
+      "original_title": "黄茶家族，这个绿茶的“近亲”你了解么？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-896CA9D993C613D140CF578F",
+          "locator": {
+            "heading": "Smoked",
+            "section": "Smoked",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "896ca9d993c613d140cf578f4e0434a08e90793b2b7a20a1ea071c8d1ccc5c3d",
+          "uses": [
+            {
+              "page_id": "weishan-maojian",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0516100109BB1CD339817092",
+          "locator": {
+            "heading": "Withered first",
+            "section": "Withered first",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0516100109bb1cd3398170924af719f3e2ef186478a0ad7c9d6c29731b965571",
+          "uses": [
+            {
+              "page_id": "da-ye-qing",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-guishan-lingyou-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A Buddhist reader, on Sohu",
+        "publisher_role_label": "Extract from the lamp records",
+        "title": "The Chan master Lingyou of Weishan",
+        "url": "https://www.sohu.com/a/280967215_99944394",
+        "published_date": "2018-12-10"
+      },
+      "original_title": "沩山灵佑禅师｜实际理地，不受一尘；万行门中，不舍一法",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C50E148401A47CD1FFD9A83B",
+          "locator": {
+            "heading": "The tea bush",
+            "section": "The tea bush",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c50e148401a47cd1ffd9a83bcbc212a6306ac55ed010168e61718747d16d3eae",
+          "uses": [
+            {
+              "page_id": "weishan-maojian",
+              "section_key": "koan-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CC11A04AA42C67F6B9B70A19",
+          "locator": {
+            "heading": "Thirty blows",
+            "section": "Thirty blows",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cc11a04aa42c67f6b9b70a19e47b39fdc9f6c40bb76f32d904f290dc3f36b9c2",
+          "uses": [
+            {
+              "page_id": "weishan-maojian",
+              "section_key": "koan-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "rmzxw-yonghu-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People’s Political Consultative Conference Net",
+        "publisher_role_label": "News feature",
+        "title": "Wu Yinrong grows tribute tea on the shore of Yonghu",
+        "url": "https://www.rmzxw.com.cn/c/2018-05-04/2043589.shtml",
+        "published_date": "2018-05-04"
+      },
+      "original_title": "致公党员吴银熔：灉湖岸边种贡茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-176833038716EE16542C7976",
+          "locator": {
+            "heading": "The Tang list",
+            "section": "The Tang list",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "176833038716ee16542c79765cf7e9e145f9384d235898aaf228a966805066ae",
+          "uses": [
+            {
+              "page_id": "beigang-maojian",
+              "section_key": "king-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C54B6D69DC6049EA845FE0EA",
+          "locator": {
+            "heading": "The monks",
+            "section": "The monks",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c54b6d69dc6049ea845fe0eafb614f71cefb47cf5126f9d1c02053e5f625817a",
+          "uses": [
+            {
+              "page_id": "beigang-maojian",
+              "section_key": "monks-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "tang-guoshi-bu",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikisource, after Li Zhao",
+        "publisher_role_label": "Tang dynasty book of notes",
+        "title": "Supplement to the History of the Tang",
+        "url": "https://zh.wikisource.org/wiki/%E5%94%90%E5%9C%8B%E5%8F%B2%E8%A3%9C",
+        "author": "Li Zhao",
+        "published_date": "800s"
+      },
+      "original_title": "唐國史補",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4DD3D77D39992D22C7204990",
+          "locator": {
+            "heading": "The king",
+            "section": "The king",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4dd3d77d39992d22c720499049f00d20c84f53334c2b87a92a5f8b0124adf76d",
+          "uses": [
+            {
+              "page_id": "beigang-maojian",
+              "section_key": "king-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DE870F335888AE5A02864B0C",
+          "locator": {
+            "heading": "What tea is",
+            "section": "What tea is",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "de870f335888ae5a02864b0cda26d6a2dc6e394f2d15c0190fed42908cdc77f0",
+          "uses": [
+            {
+              "page_id": "beigang-maojian",
+              "section_key": "king-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "tea-society-yellow-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China Tea Science Society, on The Paper",
+        "publisher_role_label": "Specialist overview",
+        "title": "Yellow tea, the small family: where it comes from and its kinds",
+        "url": "https://m.thepaper.cn/newsDetail_forward_14283644",
+        "author": "Du Xiao",
+        "published_date": "2021-08-30"
+      },
+      "original_title": "茶科普 | 六大茶类中的小众茶——黄茶产地与品类",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-75F5C14E385E8CD252D4DA5E",
+          "locator": {
+            "heading": "Chestnuts",
+            "section": "Chestnuts",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "75f5c14e385e8cd252d4da5e023e1c5a49e517a671349f1e3402edb59e430f76",
+          "uses": [
+            {
+              "page_id": "yuan-an-luyuan",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-070EF6DA3664372338A35ACB",
+          "locator": {
+            "heading": "Rice crust",
+            "section": "Rice crust",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "070ef6da3664372338a35acb3a5b7f7bc5424b40dded9d7dd6e52f2d506a73ab",
+          "uses": [
+            {
+              "page_id": "huoshan-huangdacha",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-mi-brick-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A tea writer on Sohu",
+        "publisher_role_label": "Tea guide",
+        "title": "Mi brick",
+        "url": "https://www.sohu.com/a/492035054_100202955",
+        "published_date": "2021-09-25"
+      },
+      "original_title": "老茶客侃茶——米砖茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-96D45E4647DBCD5617E3CB8F",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "96d45e4647dbcd5617e3cb8f9339485775f77f91cefb57a623a815c94e8cafca",
+          "uses": [
+            {
+              "page_id": "mi-brick",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-267995EEE7DCDAFC83ECA640",
+          "locator": {
+            "heading": "On the wall",
+            "section": "On the wall",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "267995eee7dcdafc83eca640463a0eff5f29f20bdd49c9f8236c7cba92c675aa",
+          "uses": [
+            {
+              "page_id": "mi-brick",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-flea-market-brick",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A traveller’s blog, on Sina",
+        "publisher_role_label": "Personal essay",
+        "title": "Zhaoliqiao brick tea",
+        "url": "https://blog.sina.com.cn/s/blog_40d0bd8d0102zmvf.html",
+        "published_date": "2019-04-14"
+      },
+      "original_title": "赵李桥砖茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4E244C77ACE79C649BDB06C9",
+          "locator": {
+            "heading": "Twenty pounds",
+            "section": "Twenty pounds",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4e244c77ace79c649bdb06c957c35bdac941d0bc8aab8a1a524c7c2568fa8cd0",
+          "uses": [
+            {
+              "page_id": "mi-brick",
+              "section_key": "flea-market-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-24D9A92972B62A7543E4623B",
+          "locator": {
+            "heading": "The old mold",
+            "section": "The old mold",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "24d9a92972b62a7543e4623b1da189730ce375bcd922f2ad6bb4cb0618a1ce11",
+          "uses": [
+            {
+              "page_id": "mi-brick",
+              "section_key": "flea-market-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-xintai-factory",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "The Xintai tea factory of Hankou",
+        "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E6%B3%B0%E8%8C%B6%E5%8E%82",
+        "published_date": "2026"
+      },
+      "original_title": "新泰茶厂",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3AF49024B15D02998B06BA38",
+          "locator": {
+            "heading": "Three shifts",
+            "section": "Three shifts",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3af49024b15d02998b06ba38aa41ce882a1bd67a19e3473c50de1df2e7181451",
+          "uses": [
+            {
+              "page_id": "mi-brick",
+              "section_key": "hankou-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-90F583B5CCBDDDF738497D97",
+          "locator": {
+            "heading": "The manager",
+            "section": "The manager",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "90f583b5ccbdddf738497d9705d29706606108ca6da7e0a152683b4c0dee1b63",
+          "uses": [
+            {
+              "page_id": "mi-brick",
+              "section_key": "hankou-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-68EA4F3A2EEF7CE384C3B7A0",
+          "locator": {
+            "heading": "The prince",
+            "section": "The prince",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "68ea4f3a2eef7ce384c3b7a0e6a2835d8b809b3d1bce253b7e88e9cd8d22a0c6",
+          "uses": [
+            {
+              "page_id": "mi-brick",
+              "section_key": "hankou-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-hankou-tea-port-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chu Tian Shu, on Sohu",
+        "publisher_role_label": "Local history essay",
+        "title": "Hankou: a hundred years of the great tea port of the East",
+        "url": "https://www.sohu.com/a/1068696795_121106908",
+        "published_date": "2026-08-28"
+      },
+      "original_title": "楚天舒｜汉口：东方茶港的百年回响",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B9DAE635CFF470E58161F181",
+          "locator": {
+            "heading": "The move",
+            "section": "The move",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b9dae635cff470e58161f181a362201ac48fca3120280048e93adc4f93321057",
+          "uses": [
+            {
+              "page_id": "mi-brick",
+              "section_key": "hankou-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "national-humanity-history-yangloudong-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "National Humanity History, on The Paper",
+        "publisher_role_label": "Magazine history",
+        "title": "St Petersburg, ten thousand li away, once drank the tea of Chibi",
+        "url": "https://m.thepaper.cn/newsDetail_forward_24907778",
+        "author": "Guo Yemin",
+        "published_date": "2023-10-13"
+      },
+      "original_title": "万里之外的圣彼得堡，一度喝着赤壁的茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4885C246C5EADF044CE4677E",
+          "locator": {
+            "heading": "Bricks before money",
+            "section": "Bricks before money",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4885c246c5eadf044ce4677ed2f4ebd0125adfcd5b23c3f6110dbb0a627cf966",
+          "uses": [
+            {
+              "page_id": "mi-brick",
+              "section_key": "money-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-peng-xianze",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China Dark Tea Net, on Sohu",
+        "publisher_role_label": "Local history essay",
+        "title": "Peng Xianze and the dark tea of Anhua",
+        "url": "https://www.sohu.com/a/340442166_274923",
+        "author": "Peng Yisha",
+        "published_date": "2019-09-12"
+      },
+      "original_title": "彭先泽与安化黑茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-25A8E46793BA4DF758E45AB7",
+          "locator": {
+            "heading": "The doubters",
+            "section": "The doubters",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "25a8e46793ba4df758e45ab7da119cc872fac6297c3d2f94f8c73163f9ce9315",
+          "uses": [
+            {
+              "page_id": "hei-brick",
+              "section_key": "peng-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-659D32670ADAC30BDED8A812",
+          "locator": {
+            "heading": "By his own hands",
+            "section": "By his own hands",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "659d32670adac30bded8a812ada73263add1677e99887d7b1e78a7eec55f91c7",
+          "uses": [
+            {
+              "page_id": "hei-brick",
+              "section_key": "peng-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9CE8F808AF679F5AA75CB56B",
+          "locator": {
+            "heading": "Two hundred",
+            "section": "Two hundred",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9ce8f808af679f5aa75cb56be884bb22b498c831baeb710dd7a7363914b99805",
+          "uses": [
+            {
+              "page_id": "hei-brick",
+              "section_key": "peng-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1CC5FC887B8F9D9D396C6FC4",
+          "locator": {
+            "heading": "Lanzhou",
+            "section": "Lanzhou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1cc5fc887b8f9d9d396c6fc4acdcd2a9a2b7ef37039ace1acda00ba690e99c61",
+          "uses": [
+            {
+              "page_id": "hei-brick",
+              "section_key": "peng-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-three-bricks-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A tea writer on Sohu",
+        "publisher_role_label": "Tea guide",
+        "title": "Fu brick, hua brick and black brick: what is the difference?",
+        "url": "https://www.sohu.com/a/425496692_120064958",
+        "published_date": "2020-10-18"
+      },
+      "original_title": "黑茶中茯砖茶、花砖茶、黑砖茶有什么区别？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-036220B3293EB811822AD718",
+          "locator": {
+            "heading": "Its size",
+            "section": "Its size",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "036220b3293eb811822ad71854ef237e34b41361cd12b886a471db35f4974f33",
+          "uses": [
+            {
+              "page_id": "hei-brick",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B7073967F5604A628952794D",
+          "locator": {
+            "heading": "Hua",
+            "section": "Hua",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b7073967f5604a628952794dd9b8b679f9b4173ec0bd0114b5fb2f7702936364",
+          "uses": [
+            {
+              "page_id": "hei-brick",
+              "section_key": "hua-brick"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-baishaxi-qianliang-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Baishaxi tea factory, on Sohu",
+        "publisher_role_label": "Factory history",
+        "title": "The thousand tael roll at Baishaxi",
+        "url": "https://www.sohu.com/a/486753228_99926623",
+        "published_date": "2021-08-31"
+      },
+      "original_title": "话说千两茶——千两茶的历史",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6767B49724C8872953887886",
+          "locator": {
+            "heading": "1958",
+            "section": "1958",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6767b49724c8872953887886f99f298b266de186bd3ae0e8685a3def57b07919",
+          "uses": [
+            {
+              "page_id": "hei-brick",
+              "section_key": "hua-brick"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-butter-tea-legend-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Qizheng Zangyu, on Sohu",
+        "publisher_role_label": "Food guide",
+        "title": "What Tibetans eat and drink",
+        "url": "https://www.sohu.com/a/514103926_120608505",
+        "published_date": "2022-01-03"
+      },
+      "original_title": "探秘藏域NO.79—藏式素食中的养生之道",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-87099538A3E4D52D0654B390",
+          "locator": {
+            "heading": "Tea and salt",
+            "section": "Tea and salt",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "87099538a3e4d52d0654b390fe37719f878a5d9bf1b8b888d6216c61605a2b6b",
+          "uses": [
+            {
+              "page_id": "butter-tea",
+              "section_key": "lovers-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B560225B9EA1618EDA72825C",
+          "locator": {
+            "heading": "The churn",
+            "section": "The churn",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b560225b9ea1618eda72825c14bf59b5dd494da93daeaa5e846c9c2d5b6846ba",
+          "uses": [
+            {
+              "page_id": "butter-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-542BB3C8B26CE657E50F39C0",
+          "locator": {
+            "heading": "Three drops",
+            "section": "Three drops",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "542bb3c8b26ce657e50f39c08e6711a3b27da80e01d800e317f2c7bbd658150a",
+          "uses": [
+            {
+              "page_id": "butter-tea",
+              "section_key": "guest-bowl"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-21C07B1862B918904720C1A4",
+          "locator": {
+            "heading": "Not all of it",
+            "section": "Not all of it",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "21c07b1862b918904720c1a4d618308ccffb75b9750a879aac3423a458ed13ae",
+          "uses": [
+            {
+              "page_id": "butter-tea",
+              "section_key": "guest-bowl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "china-news-four-churns-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China News Service",
+        "publisher_role_label": "News feature",
+        "title": "The four butter tea churns of Mima Dunzhu’s family",
+        "url": "https://m.163.com/dy/article/JRTHVPM4055040N3.html",
+        "author": "Gongsang Wangmu, Suolang Nima",
+        "published_date": "2025-03-29"
+      },
+      "original_title": "米玛顿珠家的四代酥油桶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-74A49EF8578E7634E4DFDA6E",
+          "locator": {
+            "heading": "The bottle",
+            "section": "The bottle",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "74a49ef8578e7634e4dfda6e0cdc12264edfb0d9423301e092a338431a5094ab",
+          "uses": [
+            {
+              "page_id": "butter-tea",
+              "section_key": "bottle-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2AAE297AD0821C1F65C825FF",
+          "locator": {
+            "heading": "In the case",
+            "section": "In the case",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2aae297ad0821c1f65c825ff3f4ea72a825e7e13f3718940f915f82f612b3710",
+          "uses": [
+            {
+              "page_id": "butter-tea",
+              "section_key": "bottle-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-en-butter-tea",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Butter tea",
+        "url": "https://en.wikipedia.org/wiki/Butter_tea",
+        "published_date": "2026"
+      },
+      "original_title": "Butter tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1877D2370F782E4FC4874081",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1877d2370f782e4fc4874081afbc2a31924aaf88e2ddd7b8dad07cf23b531fcb",
+          "uses": [
+            {
+              "page_id": "butter-tea",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "lin-jintuan-gong-mei",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China Tea Industry, on Sohu",
+        "publisher_role_label": "Local history study",
+        "title": "On Gong Mei white tea",
+        "url": "https://m.sohu.com/a/1003398381_123884",
+        "author": "Lin Jintuan",
+        "published_date": "2026-03-31"
+      },
+      "original_title": "关于贡眉白茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0632672CD89C37B81D870FB8",
+          "locator": {
+            "heading": "The Xiao family",
+            "section": "The Xiao family",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0632672cd89c37b81d870fb8986122a7361e4971ae7d6765d06a94f6ab19f3c8",
+          "uses": [
+            {
+              "page_id": "gong-mei",
+              "section_key": "nankeng-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9828650B0C00E7C8D1E4BD16",
+          "locator": {
+            "heading": "1953",
+            "section": "1953",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9828650b0c00e7c8d1e4bd16586d481d1a6029b261917f1ab650c36f4c4a2eda",
+          "uses": [
+            {
+              "page_id": "gong-mei",
+              "section_key": "name-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E1C14229E95F4FE33A434A13",
+          "locator": {
+            "heading": "Not tribute",
+            "section": "Not tribute",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e1c14229e95f4fe33a434a13734cd94c47a2429a8fc2609edeb75f3c0b1fb405",
+          "uses": [
+            {
+              "page_id": "gong-mei",
+              "section_key": "name-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CA3DA22FBF489918147765F4",
+          "locator": {
+            "heading": "Shui Xian white",
+            "section": "Shui Xian white",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ca3da22fbf489918147765f49c706e3c11f9131bc725e4ac06eba1d522cf3054",
+          "uses": [
+            {
+              "page_id": "gong-mei",
+              "section_key": "shui-xian-white"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-zhangdun-small-white-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shuo Cha, on Sohu",
+        "publisher_role_label": "Local essay",
+        "title": "The small white tea of Zhangdun",
+        "url": "https://www.sohu.com/a/405277700_100071536",
+        "author": "Chen Xueli",
+        "published_date": "2020-07-02"
+      },
+      "original_title": "漳墩小白茶：外形细秀，芽亳银白",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E2F6A5FE6383759AC7B38771",
+          "locator": {
+            "heading": "No two alike",
+            "section": "No two alike",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e2f6a5fe6383759ac7b3877167075df7805858691a1bccab570918ea00fe9d7c",
+          "uses": [
+            {
+              "page_id": "gong-mei",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-zhangdun-revival-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A local report, on Sohu",
+        "publisher_role_label": "Local report",
+        "title": "Looking for the way back for Zhangdun’s small white tea",
+        "url": "https://www.sohu.com/a/677925108_121117481",
+        "published_date": "2023-05-22"
+      },
+      "original_title": "探寻漳墩小白茶的复兴之路",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4CA6FE4F3CCF37A7B9D29733",
+          "locator": {
+            "heading": "1979",
+            "section": "1979",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4ca6fe4f3ccf37a7b9d29733d6c737234e6b70242c940a8c6c1f058e10a06e64",
+          "uses": [
+            {
+              "page_id": "gong-mei",
+              "section_key": "forgotten-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4B88DD7D19D89D6758278568",
+          "locator": {
+            "heading": "Nearly forgotten",
+            "section": "Nearly forgotten",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4b88dd7d19d89d67582785683f8a547bf1432c02994f957d12a00781ce3609c4",
+          "uses": [
+            {
+              "page_id": "gong-mei",
+              "section_key": "forgotten-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-jianyang-white-wu-lin-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A Jianyang tea writer, on Sohu",
+        "publisher_role_label": "Specialist essay",
+        "title": "The history of Jianyang’s white tea",
+        "url": "https://www.sohu.com/a/409591650_120051137",
+        "author": "Wu Lin",
+        "published_date": "2020-07-24"
+      },
+      "original_title": "建阳白茶的历史与发展",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F7749B2D29A005E286082F6E",
+          "locator": {
+            "heading": "Stars",
+            "section": "Stars",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f7749b2d29a005e286082f6e04df28218d8581a02633be9c26cc9aea9c8b5a61",
+          "uses": [
+            {
+              "page_id": "gong-mei",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-ABAD7B89C6F0B67EDA5100F8",
+          "locator": {
+            "heading": "The tall house",
+            "section": "The tall house",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "abad7b89c6f0b67eda5100f868a476191033b09c1bcd68e513456304fc8a86ca",
+          "uses": [
+            {
+              "page_id": "gong-mei",
+              "section_key": "shui-xian-white"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5984B40B00EFF24BB08998B8",
+          "locator": {
+            "heading": "Red in the sun",
+            "section": "Red in the sun",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5984b40b00eff24bb08998b809ffda9c889e30751369a736f2abfcb3194fec81",
+          "uses": [
+            {
+              "page_id": "gong-mei",
+              "section_key": "shui-xian-white"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-white-tea-cakes-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A tea seller’s notes, on Sohu",
+        "publisher_role_label": "Tea seller’s memoir",
+        "title": "Old white tea cakes you may not know",
+        "url": "https://www.sohu.com/a/128684978_394552",
+        "published_date": "2017-03-13"
+      },
+      "original_title": "绿雪芽老茶饼赏析，你可能不知道的那些年份白茶！",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3967059B5E6EAEBCBAF1B88E",
+          "locator": {
+            "heading": "Guangdong",
+            "section": "Guangdong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3967059b5e6eaebcbaf1b88eeb8a6435788f756276d38e7291041bbfed41968c",
+          "uses": [
+            {
+              "page_id": "aged-white-tea",
+              "section_key": "cake-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8E8E52C536B0BC6878E6D3D0",
+          "locator": {
+            "heading": "Eleven thousand",
+            "section": "Eleven thousand",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8e8e52c536b0bc6878e6d3d00754bedf6cac929e07c910275a2bff0c71747a5d",
+          "uses": [
+            {
+              "page_id": "aged-white-tea",
+              "section_key": "cake-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-90F00DF6E1EB9201F6EA0778",
+          "locator": {
+            "heading": "1994",
+            "section": "1994",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "90f00df6e1eb9201f6ea0778b5db72684140f2840f9eab30b3e22fe942522937",
+          "uses": [
+            {
+              "page_id": "aged-white-tea",
+              "section_key": "cake-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -67874,6 +69718,1264 @@
       },
       "original": "但销量最大的，却为安溪色种及乌龙茶",
       "english": "but what sells most is Anxi Se Zhong and oolong",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-CEE477EE4634EEE8F29E7577",
+      "source_id": "sohu-pingyang-visit-2023",
+      "locator": {
+        "heading": "Three yellows",
+        "section": "Three yellows",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "干茶显黄、汤色杏黄、叶底嫩黄",
+      "english": "the dry leaf yellow, the liquor apricot yellow, the wet leaf a tender yellow",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5E238C706564C83C1E444044",
+      "source_id": "sohu-pingyang-visit-2023",
+      "locator": {
+        "heading": "The workshop",
+        "section": "The workshop",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "把自己关在茶坊里烘一道、焖一道，经过千百遍的反复尝试",
+      "english": "He shut himself in the workshop, warmed it once and closed it up once, and tried it hundreds and thousands of times.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-282ABA56F901B0FE35F3B948",
+      "source_id": "sohu-pingyang-visit-2023",
+      "locator": {
+        "heading": "Lu Lihuan",
+        "section": "Lu Lihuan",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "平阳的绿茶没有优势，仅为人做嫁衣而已，想做大做强必须独树一帜",
+      "english": "Pingyang’s green tea had no advantage. It was only making the wedding dress for somebody else. To grow big and strong you have to stand alone.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5D0B3DC51B23BE72710AE93C",
+      "source_id": "netease-pingyang-2022",
+      "locator": {
+        "heading": "Forgotten in a corner",
+        "section": "Forgotten in a corner",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "它源于一名茶农将杀青完的绿茶遗忘在角落，一段时间后，茶叶被闷黄",
+      "english": "It began when a grower forgot some heated green tea in a corner. After a while it had yellowed.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-463F72EC4780D2C43A023DA7",
+      "source_id": "netease-pingyang-2022",
+      "locator": {
+        "heading": "Nine and nine",
+        "section": "Nine and nine",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "将自己发明的第一批“九闷九烘”平阳黄汤投向市场",
+      "english": "He put on the market the first Pingyang Huang Tang made by his own nine closings and nine warmings.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5890FDD238505EA3BC784A8A",
+      "source_id": "sohu-ten-yellow-teas-2020",
+      "locator": {
+        "heading": "Sent off damp",
+        "section": "Sent off damp",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "未干透的茶叶就被装货发出，长途运输中鲜碧的茶芽被闷成嫩黄色",
+      "english": "Tea that was not dry through was loaded and sent off, and on the long road the fresh green buds yellowed.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-AE277B7B0EEDA7231ACF2A56",
+      "source_id": "tea-museum-mogan-2020",
+      "locator": {
+        "heading": "Two teas",
+        "section": "Two teas",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "我们可能会买到两种品质完全不同的茶品",
+      "english": "We may come home with either of two completely different teas.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-18FE2EF4686CB4897C4D0E1A",
+      "source_id": "tea-museum-mogan-2020",
+      "locator": {
+        "heading": "1978",
+        "section": "1978",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "发现该茶干茶、茶汤色泽偏黄，具有黄茶类特色",
+      "english": "They found that the dry leaf and the liquor leaned towards yellow, as a yellow tea does.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-746944520824BA8119FCB217",
+      "source_id": "netease-mogan-2024",
+      "locator": {
+        "heading": "The poem",
+        "section": "The poem",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "塔山古产今何在?卖者何来实未明",
+      "english": "Where is the old tea of Tashan now? Where the seller came from, truly I don’t know.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-67736A39E85B62CCB97BBB3F",
+      "source_id": "huzhou-mogan-shen-2022",
+      "locator": {
+        "heading": "Turning",
+        "section": "Turning",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "每隔十分钟，沈云鹤就要打开茶包翻动",
+      "english": "Every ten minutes Shen Yunhe has to open the bundle of tea and turn it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-42173443370A257F197DA73F",
+      "source_id": "huzhou-mogan-shen-2022",
+      "locator": {
+        "heading": "Fifteen kilos",
+        "section": "Fifteen kilos",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "每名制茶者一天也只能制出15公斤莫干黄芽",
+      "english": "One maker can only turn out 15 kilos of Mogan Huangya in a day.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A0062B583E872B0752303B12",
+      "source_id": "wikipedia-zh-gan-jiang",
+      "locator": {
+        "heading": "The furnace",
+        "section": "The furnace",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "于是讓女人擔任 爐神",
+      "english": "So he had a woman serve as the god of the furnace.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5731F500C125CB22976C1806",
+      "source_id": "netease-small-yellow-2023",
+      "locator": {
+        "heading": "Ring feet",
+        "section": "Ring feet",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "条结弯曲呈环状，俗称“环子脚”",
+      "english": "The leaf is tight and bends into a ring, known as ring feet.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4C3CB6389F12CB57F3710F69",
+      "source_id": "netease-small-yellow-2023",
+      "locator": {
+        "heading": "Fish roe",
+        "section": "Fish roe",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "墨绿中泛金黄，略带鱼子泡",
+      "english": "dark green with gold in it, and a few fish roe blisters",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-75F5C14E385E8CD252D4DA5E",
+      "source_id": "tea-society-yellow-2021",
+      "locator": {
+        "heading": "Chestnuts",
+        "section": "Chestnuts",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶条紧结卷曲呈环状，熟栗香浓郁、味鲜醇回甘",
+      "english": "The leaf is tight and curls into a ring, it smells strongly of cooked chestnuts, and the taste is fresh, full and turns sweet.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-8DA21D6F52AFF43FE192443D",
+      "source_id": "hubei-daily-luyuan-2025",
+      "locator": {
+        "heading": "The deer",
+        "section": "The deer",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "全村因古时有鹿群栖息，呦呦鹿鸣声声不息而得名",
+      "english": "The village is named for the herds of deer that lived here long ago, calling and calling without a stop.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-989A2702F6925E4B279E48CA",
+      "source_id": "sohu-ten-yellow-teas-2020",
+      "locator": {
+        "heading": "1225",
+        "section": "1225",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "南宋宝庆元年（公元1225年）建寺，寺名鹿苑寺，茶名鹿苑茶",
+      "english": "The temple was built in 1225. It was called Luyuan temple, and the tea was called Luyuan tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-7820D2222B1F35D4EB413BCA",
+      "source_id": "sohu-yichang-yuanan-2016",
+      "locator": {
+        "heading": "The poem",
+        "section": "The poem",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "不但清心明目好，参禅能伏睡魔军",
+      "english": "It clears the heart and brightens the eyes, and in meditation it can put down the army of sleep.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-74EC20B283C1E0C7EE699362",
+      "source_id": "anqing-evening-huangdacha-2023",
+      "locator": {
+        "heading": "The joke",
+        "section": "The joke",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "杆子能撑船，叶子能包盐",
+      "english": "The stalk can pole a boat, and the leaf can wrap salt.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B3D3CB76488E50FF8598D048",
+      "source_id": "anqing-evening-huangdacha-2023",
+      "locator": {
+        "heading": "The last fire",
+        "section": "The last fire",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "由两人抬烘焙，几秒钟翻动一次",
+      "english": "Two people carry the basket to the fire, and it is turned every few seconds.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-DE6F496DE0F67AB36A2FA44C",
+      "source_id": "anqing-evening-huangdacha-2023",
+      "locator": {
+        "heading": "What it cost them",
+        "section": "What it cost them",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "踩篓子的人每天都是大花脸，一季下来，每人都要瘦 10 多斤",
+      "english": "The men treading the baskets had painted faces every day, and by the end of the season each had lost more than ten jin.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A8BD9B5CA527E4ECCD670E82",
+      "source_id": "anqing-evening-huangdacha-2023",
+      "locator": {
+        "heading": "Nobody knows it",
+        "section": "Nobody knows it",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "青年人都不认识它了，黄大茶成了老年人的记忆",
+      "english": "Young people don’t know it any more. It has become something old people remember.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-070EF6DA3664372338A35ACB",
+      "source_id": "tea-society-yellow-2021",
+      "locator": {
+        "heading": "Rice crust",
+        "section": "Rice crust",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "叶梗相连，色泽金黄，锅巴香高爽，味浓厚耐泡",
+      "english": "leaf and stalk together, golden, with a high smell of rice crust and a strong taste that lasts",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-1B31F496C029D712017BB588",
+      "source_id": "sohu-lao-gan-hong-2026",
+      "locator": {
+        "heading": "The rain",
+        "section": "The rain",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "一年运茶北归，连遇阴雨，茶包返潮",
+      "english": "One year he was taking tea home to the north and it rained and rained, and the bales grew damp.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-850BD4055610D8A0452FABA1",
+      "source_id": "sohu-lao-gan-hong-2026",
+      "locator": {
+        "heading": "The answer",
+        "section": "The answer",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "买者问是何茶，他随口答“老干烘”",
+      "english": "A buyer asked what tea it was, and he said without thinking: old dry roast.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-650CC13672FAC0A757B28C41",
+      "source_id": "sohu-lao-gan-hong-2026",
+      "locator": {
+        "heading": "The griddle",
+        "section": "The griddle",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "鏊子旁边常搁个砂罐，抓把黄大茶滚水一冲",
+      "english": "There was often a clay jar beside the griddle, and they threw in a handful of big yellow tea and poured boiling water on it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-896CA9D993C613D140CF578F",
+      "source_id": "sohu-yellow-tea-family-2019",
+      "locator": {
+        "heading": "Smoked",
+        "section": "Smoked",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "其中熏烟为沩山毛尖的独特之处",
+      "english": "Of these steps, the smoking is what sets Weishan Maojian apart.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-74EE0DA9722D6B0AB817C471",
+      "source_id": "sohu-hunan-small-yellow-2023",
+      "locator": {
+        "heading": "An orchid",
+        "section": "An orchid",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "叶缘微卷，自然开展呈朵，形似兰花",
+      "english": "The edges curl a little and it opens by itself like a flower, in the shape of an orchid.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C50E148401A47CD1FFD9A83B",
+      "source_id": "sohu-guishan-lingyou-2018",
+      "locator": {
+        "heading": "The tea bush",
+        "section": "The tea bush",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "终日摘茶，只闻子声，不见子形。”仰撼茶树",
+      "english": "“All day we have picked tea, and I have only heard your voice and not seen your form.” Yang shook the tea bush.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-CC11A04AA42C67F6B9B70A19",
+      "source_id": "sohu-guishan-lingyou-2018",
+      "locator": {
+        "heading": "Thirty blows",
+        "section": "Thirty blows",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "放子三十棒",
+      "english": "I let you off thirty blows.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-7EA8D85F8A0D02200A865AB6",
+      "source_id": "sohu-weishan-ningxiang-2016",
+      "locator": {
+        "heading": "The school",
+        "section": "The school",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "禅宗五派之一沩仰宗之祖庭",
+      "english": "the home temple of the Weiyang school, one of the five schools of Chan",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-83FAE59F774BFEFEC4103967",
+      "source_id": "sohu-weishan-ningxiang-2016",
+      "locator": {
+        "heading": "The gazetteer",
+        "section": "The gazetteer",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "商品销甘肃、新疆等省，久获厚利，密印寺院内数株尤佳",
+      "english": "It sells in Gansu, Xinjiang and other provinces and has long made good money. The few bushes inside Miyin temple are the best.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-56B853E34D8C45F1B72DC958",
+      "source_id": "sohu-hunan-small-yellow-2023",
+      "locator": {
+        "heading": "Five steps",
+        "section": "Five steps",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "鲜叶采摘后经分锅炒（杀青）、锅揉、拍汗（闷黄）、复炒和烘干5道工序制成",
+      "english": "The fresh leaf goes through five steps: panning, rolling in the pan, patting till it sweats (the yellowing), panning again and drying.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4DD3D77D39992D22C7204990",
+      "source_id": "tang-guoshi-bu",
+      "locator": {
+        "heading": "The king",
+        "section": "The king",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "贊普曰：「我此亦有。」遂命出之",
+      "english": "The tsenpo said: “I have that here too.” And he had it brought out.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-DE870F335888AE5A02864B0C",
+      "source_id": "tang-guoshi-bu",
+      "locator": {
+        "heading": "What tea is",
+        "section": "What tea is",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "滌煩療渴，所謂茶也",
+      "english": "It washes away trouble and cures thirst. It is called tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-176833038716EE16542C7976",
+      "source_id": "rmzxw-yonghu-2018",
+      "locator": {
+        "heading": "The Tang list",
+        "section": "The Tang list",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "岳州有灉湖之含膏",
+      "english": "Yuezhou has the hangao of Yonghu.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C54B6D69DC6049EA845FE0EA",
+      "source_id": "rmzxw-yonghu-2018",
+      "locator": {
+        "heading": "The monks",
+        "section": "The monks",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "山僧所货贡余茶，间以北港茶掺之",
+      "english": "Into the leftover tribute tea that the monks of the hill sell, they now and then mix some Beigang tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0516100109BB1CD339817092",
+      "source_id": "sohu-yellow-tea-family-2019",
+      "locator": {
+        "heading": "Withered first",
+        "section": "Withered first",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "制法是先萎凋，后杀青，再揉捻、闷堆，这与其它黄茶不同",
+      "english": "It is withered first, then heated, then rolled and heaped, which is unlike other yellow teas.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-540EE88EA8285B5A5CBEF1F2",
+      "source_id": "sohu-ten-yellow-teas-2020",
+      "locator": {
+        "heading": "Around 1570",
+        "section": "Around 1570",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "明朝隆庆年间创制，距今已有四百多年历史",
+      "english": "First made in the Longqing years of the Ming, more than four hundred years ago.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-96D45E4647DBCD5617E3CB8F",
+      "source_id": "sohu-mi-brick-2021",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "其原料所用茶未，细小如米粒，故称米砖",
+      "english": "The tea dust it is made of is as fine as grains of rice, so it is called rice brick.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-267995EEE7DCDAFC83ECA640",
+      "source_id": "sohu-mi-brick-2021",
+      "locator": {
+        "heading": "On the wall",
+        "section": "On the wall",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有些西方人在家中客厅将米砖配上框架，当作工艺品陈放",
+      "english": "Some people in the West frame a rice brick and put it up in the living room as a work of art.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B9DAE635CFF470E58161F181",
+      "source_id": "sohu-hankou-tea-port-2026",
+      "locator": {
+        "heading": "The move",
+        "section": "The move",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "俄商将顺丰、新泰、阜昌三个茶厂从羊楼洞迁入汉口",
+      "english": "Russian merchants moved three tea factories, Shunfeng, Xintai and Fuchang, from Yangloudong to Hankou.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-3AF49024B15D02998B06BA38",
+      "source_id": "wikipedia-zh-xintai-factory",
+      "locator": {
+        "heading": "Three shifts",
+        "section": "Three shifts",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "工作方式为三班 轮班 制",
+      "english": "They worked in three shifts.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-90F583B5CCBDDDF738497D97",
+      "source_id": "wikipedia-zh-xintai-factory",
+      "locator": {
+        "heading": "The manager",
+        "section": "The manager",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "工厂一切生产事故损失由买办承担",
+      "english": "If anything went wrong at the works, the comprador bore the loss.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-68EA4F3A2EEF7CE384C3B7A0",
+      "source_id": "wikipedia-zh-xintai-factory",
+      "locator": {
+        "heading": "The prince",
+        "section": "The prince",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当时还是俄国皇太子的 尼古拉二世 专程前来汉口视察茶厂",
+      "english": "Nicholas II, then still crown prince of Russia, came to Hankou to see the factory.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4885C246C5EADF044CE4677E",
+      "source_id": "national-humanity-history-yangloudong-2023",
+      "locator": {
+        "heading": "Bricks before money",
+        "section": "Bricks before money",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在出卖货物时，宁愿要砖茶而不要钱",
+      "english": "When they sell goods they would rather have brick tea than money.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4E244C77ACE79C649BDB06C9",
+      "source_id": "sina-flea-market-brick",
+      "locator": {
+        "heading": "Twenty pounds",
+        "section": "Twenty pounds",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "问摊主，这东西要卖多少钱？他说二十镑",
+      "english": "I asked the man at the stall how much it was. Twenty pounds, he said.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-24D9A92972B62A7543E4623B",
+      "source_id": "sina-flea-market-brick",
+      "locator": {
+        "heading": "The old mold",
+        "section": "The old mold",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "砖茶厂在92年以后也曾用同一模具生产过一批",
+      "english": "After 1992 the brick factory made another batch with the same mold.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-036220B3293EB811822AD718",
+      "source_id": "sohu-three-bricks-2020",
+      "locator": {
+        "heading": "Its size",
+        "section": "Its size",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "呈长方砖块形，长35厘米，宽18．5厘米，厚3．5厘米，砖面平整光滑",
+      "english": "a long brick, 35 centimetres by 18.5 by 3.5, with a flat smooth face",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B7073967F5604A628952794D",
+      "source_id": "sohu-three-bricks-2020",
+      "locator": {
+        "heading": "Hua",
+        "section": "Hua",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "一是由卷形改砖形，二是砖面四边有花纹",
+      "english": "first because the roll became a brick, second because of the pattern round the four sides",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-25A8E46793BA4DF758E45AB7",
+      "source_id": "sohu-peng-xianze",
+      "locator": {
+        "heading": "The doubters",
+        "section": "The doubters",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "一说安化水不好，二说容易发霉，三说技术条件差",
+      "english": "One said Anhua’s water was bad, another that it would go moldy, a third that they had not the skill.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-659D32670ADAC30BDED8A812",
+      "source_id": "sohu-peng-xianze",
+      "locator": {
+        "heading": "By his own hands",
+        "section": "By his own hands",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "彭亲自动手，反复试压",
+      "english": "Peng did it with his own hands, pressing again and again.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-9CE8F808AF679F5AA75CB56B",
+      "source_id": "sohu-peng-xianze",
+      "locator": {
+        "heading": "Two hundred",
+        "section": "Two hundred",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1939 年 12 月，初压制的 200 片黑砖制作成功",
+      "english": "In December 1939 the first 200 black bricks came out right.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-1CC5FC887B8F9D9D396C6FC4",
+      "source_id": "sohu-peng-xianze",
+      "locator": {
+        "heading": "Lanzhou",
+        "section": "Lanzhou",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "第一批砖茶十万运抵兰州",
+      "english": "The first hundred thousand bricks reached Lanzhou.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-6767B49724C8872953887886",
+      "source_id": "sohu-baishaxi-qianliang-2021",
+      "locator": {
+        "heading": "1958",
+        "section": "1958",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "改制成机压花砖茶，停止了千两茶的生产",
+      "english": "changed to a machine-pressed hua brick, and stopped making the thousand tael roll",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-87099538A3E4D52D0654B390",
+      "source_id": "sohu-butter-tea-legend-2022",
+      "locator": {
+        "heading": "Tea and salt",
+        "section": "Tea and salt",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "咱们到内地和羌塘，变成茶和盐再相会吧",
+      "english": "Let’s go to China and to the Changtang, turn into tea and salt, and meet again.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B560225B9EA1618EDA72825C",
+      "source_id": "sohu-butter-tea-legend-2022",
+      "locator": {
+        "heading": "The churn",
+        "section": "The churn",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "再把茶水倒入“董莫”，再放入酥油和食盐",
+      "english": "Then the tea is poured into the dongmo, and butter and salt are put in.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-542BB3C8B26CE657E50F39C0",
+      "source_id": "sohu-butter-tea-legend-2022",
+      "locator": {
+        "heading": "Three drops",
+        "section": "Three drops",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "用无名指沾茶少许，弹洒三次，奉献给神、龙和地灵",
+      "english": "Dip the ring finger in the tea and flick it three times, for the gods, the nagas and the spirits of the land.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-21C07B1862B918904720C1A4",
+      "source_id": "sohu-butter-tea-legend-2022",
+      "locator": {
+        "heading": "Not all of it",
+        "section": "Not all of it",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "可以连着多喝几口，但不能喝干",
+      "english": "You may drink several mouthfuls in a row, but you must not drink it dry.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-74A49EF8578E7634E4DFDA6E",
+      "source_id": "china-news-four-churns-2025",
+      "locator": {
+        "heading": "The bottle",
+        "section": "The bottle",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "清茶里滴几滴油，兑点糌粑，使劲晃啊晃，假装就是酥油茶了",
+      "english": "I dripped a few drops of oil into plain tea, added some tsampa, shook it as hard as I could, and pretended it was butter tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2AAE297AD0821C1F65C825FF",
+      "source_id": "china-news-four-churns-2025",
+      "locator": {
+        "heading": "In the case",
+        "section": "In the case",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这个陪伴了全家近四代人的老木桶，被郑重地摆在客厅的陈列柜上",
+      "english": "The old wooden churn that has been with the family for nearly four generations stands in the display cabinet in the living room.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E2F6A5FE6383759AC7B38771",
+      "source_id": "sohu-zhangdun-small-white-2020",
+      "locator": {
+        "heading": "No two alike",
+        "section": "No two alike",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "每一单株小白茶树无论是叶形、色泽、香气、滋味等特性都不尽相同",
+      "english": "No two of the small white bushes are the same in the shape of the leaf, color, scent or taste.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F7749B2D29A005E286082F6E",
+      "source_id": "sohu-jianyang-white-wu-lin-2020",
+      "locator": {
+        "heading": "Stars",
+        "section": "Stars",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "犹如入夜星空繁星点点",
+      "english": "like a night sky dotted with stars",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-ABAD7B89C6F0B67EDA5100F8",
+      "source_id": "sohu-jianyang-white-wu-lin-2020",
+      "locator": {
+        "heading": "The tall house",
+        "section": "The tall house",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "都有一座坐南朝北的二、三层楼的青楼",
+      "english": "each had a tall house for the leaf, two or three floors high",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5984B40B00EFF24BB08998B8",
+      "source_id": "sohu-jianyang-white-wu-lin-2020",
+      "locator": {
+        "heading": "Red in the sun",
+        "section": "Red in the sun",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "强烈的日光宜造成鲜叶红变",
+      "english": "Strong sunlight easily turns the fresh leaf red.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0632672CD89C37B81D870FB8",
+      "source_id": "lin-jintuan-gong-mei",
+      "locator": {
+        "heading": "The Xiao family",
+        "section": "The Xiao family",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "最早的白茶是萧苏伯和萧占高的父辈（萧乌奴的高祖）于清朝乾隆三十七至四十七年(1772-1782)创制的",
+      "english": "The first white tea was made between 1772 and 1782 by the generation of Xiao Wunu’s great-great-grandfather.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-9828650B0C00E7C8D1E4BD16",
+      "source_id": "lin-jintuan-gong-mei",
+      "locator": {
+        "heading": "1953",
+        "section": "1953",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "“贡眉”是1953年由省农林厅安排生产的",
+      "english": "Gong Mei was made from 1953, on the orders of the provincial farm office.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E1C14229E95F4FE33A434A13",
+      "source_id": "lin-jintuan-gong-mei",
+      "locator": {
+        "heading": "Not tribute",
+        "section": "Not tribute",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "就被说成是清朝的“贡品茶”，望文生义、其实误解",
+      "english": "It is said to be a tribute tea of the Qing. That is only reading the word, and it is a misunderstanding.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-CA3DA22FBF489918147765F4",
+      "source_id": "lin-jintuan-gong-mei",
+      "locator": {
+        "heading": "Shui Xian white",
+        "section": "Shui Xian white",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "从水仙茶树品种的幼嫩芽叶采制的“水仙白”。这就是最早的“白牡丹”",
+      "english": "Shui Xian white, made from the tender buds and leaves of the Shui Xian bush. This was the earliest White Peony.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4CA6FE4F3CCF37A7B9D29733",
+      "source_id": "sohu-zhangdun-revival-2023",
+      "locator": {
+        "heading": "1979",
+        "section": "1979",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "建阳白茶产量与出口量均达历史最高，漳墩占近80%",
+      "english": "Jianyang made and exported more white tea than ever before, and Zhangdun had nearly 80 percent of it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4B88DD7D19D89D6758278568",
+      "source_id": "sohu-zhangdun-revival-2023",
+      "locator": {
+        "heading": "Nearly forgotten",
+        "section": "Nearly forgotten",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "过于内敛寡言、温文尔雅而险被遗忘",
+      "english": "too reserved, too quiet and polite, and so nearly forgotten",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-3967059B5E6EAEBCBAF1B88E",
+      "source_id": "sohu-white-tea-cakes-2017",
+      "locator": {
+        "heading": "Guangdong",
+        "section": "Guangdong",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "广东把库存的白茶(牡丹，寿眉)压制了一批白茶饼，滞销",
+      "english": "In Guangdong they pressed the white tea they had in stock into cakes, and the cakes did not sell.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-8E8E52C536B0BC6878E6D3D0",
+      "source_id": "sohu-white-tea-cakes-2017",
+      "locator": {
+        "heading": "Eleven thousand",
+        "section": "Eleven thousand",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "于07年在云南压制了一万一千饼，偶然中还长了“金花”",
+      "english": "In 2007 eleven thousand cakes were pressed in Yunnan, and by chance some grew golden flowers.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-90F00DF6E1EB9201F6EA0778",
+      "source_id": "sohu-white-tea-cakes-2017",
+      "locator": {
+        "heading": "1994",
+        "section": "1994",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "此饼是“白印”后的第一批量产的饼，选料1994年牡丹",
+      "english": "This was the first cake made in quantity after the White Seal, of White Peony from 1994.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

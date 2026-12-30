@@ -541,6 +541,37 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "aged-white-tea:cake-story",
+    "pageId": "aged-white-tea",
+    "sectionKey": "cake-story",
+    "label": "The first cakes nobody wanted",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White"
+    },
+    "terms": [
+      {
+        "original": "白茶餅",
+        "pinyin": "bái chá bǐng",
+        "gloss": "white tea cake"
+      },
+      {
+        "original": "中國白茶第一餅",
+        "pinyin": "zhōngguó báichá dì yī bǐng",
+        "gloss": "China’s first white tea cake"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "White tea used to be sold loose. In the later 1990s somebody in Guangdong had a warehouse full that wasn’t moving, and pressed some of it into cakes, the way pu’er is pressed. The cakes didn’t move either. A tea company in Fuding took them off their hands in about 2000, cheap.\n\nSomebody else who liked old tea had bought leaf from about 2003 from the same company, and in 2007 had eleven thousand cakes pressed from it in Yunnan. Some of them grew golden flowers, which nobody had planned. Soon after, the Fuding company pressed cakes of its own from White Peony it had kept since 1994, and wrote on the wrapper: China’s first white tea cake.\n\nIt wasn’t, quite. But it was the first that shops could sell, and it sold out. That is how someone who later worked for the company tells it.",
+    "sourceIds": [
+      "sohu-white-tea-cakes-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "aged-white-tea:clock-why",
     "pageId": "aged-white-tea",
     "sectionKey": "clock-why",
@@ -914,46 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "qianjiazhai-laser-scan-2025",
       "wang-qianjiazhai-genes-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "alishan-zhulu:definition",
-    "pageId": "alishan-zhulu",
-    "sectionKey": "definition",
-    "label": "What Zhulu is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan",
-        "alishan",
-        "chiayi"
-      ],
-      "name_any": [
-        "zhulu",
-        "zhu lu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "珠露",
-        "pinyin": "zhū lù",
-        "gloss": "pearl dew"
-      },
-      {
-        "original": "石棹",
-        "pinyin": "shízhuō",
-        "gloss": "Shizhuo"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Tight green balls that open into whole leaves with their stems on, and a clean, sweet cup that smells of flowers. Zhulu is the Alishan tea of one village, Shizhuo, on the mountain road, from about 1,200 metres up. In 1997 eight tenths of it was Qingxin oolong and the rest Jin Xuan.",
-    "sourceIds": [
-      "ncmb-zhulu-1997"
     ],
     "reviewState": "approved"
   }

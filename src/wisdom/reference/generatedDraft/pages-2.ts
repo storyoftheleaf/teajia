@@ -5,6 +5,69 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ba-xian",
+    "slug": "ba-xian",
+    "kind": "cultivar",
+    "label": "Ba Xian (Eight Immortals Dancong)",
+    "visibility": "public",
+    "nativeName": "八仙",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2018-07-p4",
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast",
+      "oolong-multispectral-2023",
+      "wikipedia-zh-pinghe"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "An orchid strain",
+        "sourceIds": []
+      },
+      {
+        "key": "name",
+        "label": "Eight crossing the sea",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "Eight cuttings that lived",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "One name, many bushes",
+        "sourceIds": [
+          "global-tea-hut-2018-07-p4"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "What the mother line shows",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "The other Ba Xian",
+        "sourceIds": [
+          "oolong-multispectral-2023",
+          "wikipedia-zh-pinghe"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What to notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "bai-hao-yin-zhen",
     "slug": "bai-hao-yin-zhen",
     "kind": "tea_type",
@@ -667,6 +730,45 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "beigang-maojian",
+    "slug": "beigang-maojian",
+    "kind": "tea_type",
+    "label": "Beigang Maojian",
+    "visibility": "public",
+    "nativeName": "北港毛尖",
+    "parentId": "yellow",
+    "leaf": "yellow",
+    "sourceIds": [
+      "rmzxw-yonghu-2018",
+      "sohu-hunan-small-yellow-2023",
+      "tang-guoshi-bu"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The leaf that is patted till it sweats",
+        "sourceIds": [
+          "sohu-hunan-small-yellow-2023"
+        ]
+      },
+      {
+        "key": "king-story",
+        "label": "The king’s tea shelf",
+        "sourceIds": [
+          "rmzxw-yonghu-2018",
+          "tang-guoshi-bu"
+        ]
+      },
+      {
+        "key": "monks-story",
+        "label": "What the monks sold as leftovers",
+        "sourceIds": [
+          "rmzxw-yonghu-2018"
+        ]
+      }
+    ]
+  },
+  {
     "id": "beipu",
     "slug": "beipu",
     "kind": "tea_area",
@@ -836,117 +938,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A plant for Japanese black tea",
         "sourceIds": [
           "global-tea-hut-2016-05-p33"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bi-luo-chun",
-    "slug": "bi-luo-chun",
-    "kind": "tea_type",
-    "label": "Bi Luo Chun",
-    "visibility": "public",
-    "nativeName": "碧螺春",
-    "parentId": "green",
-    "leaf": "green",
-    "sourceIds": [
-      "cao-trichomes-2020",
-      "lei-biluochun-gwas-2023",
-      "wiki-biluochun-en",
-      "wiki-biluochun-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Bi Luo Chun is",
-        "sourceIds": [
-          "wiki-biluochun-zh"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "Scary fragrance and an emperor",
-        "sourceIds": [
-          "wiki-biluochun-en",
-          "wiki-biluochun-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Buds rubbed into snails",
-        "sourceIds": [
-          "wiki-biluochun-zh"
-        ]
-      },
-      {
-        "key": "gardens",
-        "label": "Tea under fruit trees",
-        "sourceIds": [
-          "wiki-biluochun-zh"
-        ]
-      },
-      {
-        "key": "bushes-why",
-        "label": "The bushes are a crowd",
-        "sourceIds": [
-          "lei-biluochun-gwas-2023"
-        ]
-      },
-      {
-        "key": "down-why",
-        "label": "What is in the white down",
-        "sourceIds": [
-          "cao-trichomes-2020"
-        ]
-      },
-      {
-        "key": "elsewhere",
-        "label": "The name in Yunnan, Taiwan and beyond",
-        "sourceIds": [
-          "wiki-biluochun-en"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "bi-luo-chun-qunti",
-    "slug": "bi-luo-chun-qunti",
-    "kind": "cultivar",
-    "label": "Bi Luo Chun Qunti (seed grown population)",
-    "visibility": "public",
-    "nativeName": "碧螺春群体种",
-    "growsIn": "dongting-mountains-suzhou",
-    "leaf": "green",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023",
-      "wiki-biluochun-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the Qunti is",
-        "sourceIds": [
-          "lei-biluochun-gwas-2023",
-          "wiki-biluochun-zh"
-        ]
-      },
-      {
-        "key": "spread-why",
-        "label": "How far apart the bushes are",
-        "sourceIds": [
-          "lei-biluochun-gwas-2023"
-        ]
-      },
-      {
-        "key": "breeding",
-        "label": "A store for breeders",
-        "sourceIds": [
-          "lei-biluochun-gwas-2023"
         ]
       }
     ]

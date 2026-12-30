@@ -3,6 +3,35 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "anji-county-zhejiang:mother-bush",
+    "pageId": "anji-county-zhejiang",
+    "sectionKey": "mother-bush",
+    "label": "The old bush above Daxi",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白茶祖",
+        "pinyin": "bai cha zu",
+        "gloss": "the white tea ancestor"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mother plant of the county white leaf tea; age disputed.",
+    "text": "Anji Baicha, the pale leaved green tea that carries the county name, is traced to a single mother bush in the Daxi hills, about 800 metres up. Tea travellers make the climb to drink beneath it. Local people give it more than a thousand years, while a Chinese account gives it about 150, so its age is better left open. The Anji Baicha grown today descends from that one plant.",
+    "sourceIds": [
+      "global-tea-hut-2019-07-p31",
+      "wiki-anji-county-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "anji-county-zhejiang:where-it-is",
     "pageId": "anji-county-zhejiang",
     "sectionKey": "where-it-is",
@@ -913,42 +942,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Meaning of the name, the pick, the bushes and the lookalikes",
     "text": "Silver Needle is white tea made only from the unopened leaf bud. The Chinese name, bai hao yin zhen, means white down silver needle, and it describes a straight, pointed bud under a coat of pale hairs. The classic bud comes from the large white bushes of Fujian, the Da Bai family, chiefly in Fuding and Zhenghe, though Yunnan and other places now pick white tea the same way. A downy, needle shaped bud is not enough on its own: most lookalikes are green teas, and Junshan Yinzhen, which shares the words silver needle, is a yellow tea.",
-    "sourceIds": [
-      "wikipedia-en-baihao-yinzhen-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-hao-yin-zhen:history",
-    "pageId": "bai-hao-yin-zhen",
-    "sectionKey": "history",
-    "label": "Older than its big buds",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "needle",
-        "yinzhen",
-        "zhen"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "菜茶",
-        "pinyin": "cai cha",
-        "gloss": "seed grown local bushes"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin date as tradition and the change of bush",
-    "text": "The usual account puts the first Silver Needle in Fuding in 1796, early in the Jiaqing reign, and makes it from cai cha, the small local bushes grown from seed. That date is a tradition repeated in reference books, and other tellings of how white tea began disagree on the year and the county. The change that followed is clearer. From the late nineteenth century Fuding and Zhenghe turned to their own large white bushes, whose buds are far plumper, and the needle took the shape people know today.",
     "sourceIds": [
       "wikipedia-en-baihao-yinzhen-2026"
     ],

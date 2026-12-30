@@ -5,957 +5,952 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "wuliang-mountain:name",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "name",
-    "label": "What the name means",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "claimId": "wenshan-baozhong:history",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "history",
+    "label": "From flower scent to leaf scent",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
+      "type": "Oolong",
       "origin_includes": [
-        "wuliang mountain"
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
       ]
     },
     "terms": [
       {
-        "original": "无量",
-        "pinyin": "wúliàng",
-        "gloss": "without measure"
+        "original": "南港式制茶法",
+        "pinyin": "Nangang shi zhicha fa",
+        "gloss": "the Nangang way of making tea"
+      },
+      {
+        "original": "魏静时",
+        "pinyin": "Wei Jingshi",
+        "gloss": "tea maker of Nangang"
+      },
+      {
+        "original": "王水锦",
+        "pinyin": "Wang Shuijin",
+        "gloss": "tea maker of Nangang"
       }
     ],
     "rev": 1,
-    "scope": "What the name Wuliang means; the timing of its use on wrappers is stated as not established",
-    "text": "Wuliang means “without measure.” The trade explains it as a name for a mountain too tall and wide to measure. When the name began to appear on tea wrappers is not established.",
-    "sourceIds": [],
+    "scope": "1873 to the 1920s",
+    "text": "Baozhong began in Taiwan as a rescue. When the island's oolong stopped selling in 1873, merchants sent it to Fuzhou to be scented with flowers, and by 1881 a Fujian merchant, Wu Fuyuan, was making such tea in Taipei. Around 1921 Wang Shuijin and Wei Jingshi, working at Nangang, worked out that careful withering and shaking brought out a flowery smell with no flowers at all. Tea seminars spread it from 1922. The colonial government engaged Wei to teach what became known as the Nangang method, which one account dates to 1916, so the years do not quite agree.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-baozhong"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What the name Wuliang means; the timing of its use on wrappers is stated as not established",
-        "text": "Wuliang means “without measure.” The trade explains it as a name for a mountain too tall and wide to measure. When the name began to appear on tea wrappers is not established.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "scope": "1873 to the 1920s",
+        "text": "Baozhong began in Taiwan as a rescue. When the island's oolong stopped selling in 1873, merchants sent it to Fuzhou to be scented with flowers, and by 1881 a Fujian merchant, Wu Fuyuan, was making such tea in Taipei. Around 1921 Wang Shuijin and Wei Jingshi, working at Nangang, worked out that careful withering and shaking brought out a flowery smell with no flowers at all. Tea seminars spread it from 1922. The colonial government engaged Wei to teach what became known as the Nangang method, which one account dates to 1916, so the years do not quite agree.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1873, 1881, 1921, 1922 and 1916 all read in the sources; the disagreement is stated",
+        "evidenceIds": [
+          "EVIDENCE-06D7E2A7CB2692AE580AE1F4",
+          "EVIDENCE-F2929439EC014C21C40DE690"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wuliang-mountain:on-a-label",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "on-a-label",
-    "label": "Wuliang on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
+    "claimId": "wenshan-baozhong:making",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "making",
+    "label": "Less sun, gentler hands",
+    "axis": "process",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Oolong",
       "origin_includes": [
-        "wuliang mountain"
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "What a Wuliang Mountain label does and does not tell the buyer, and how Kunlu and Qianjiazhai relate to the range",
-    "text": "Wuliang Mountain on a label points to a whole range, and a label rarely says which county or village the leaf came from. Kunlu Mountain in Ning’er is a spur of the same range and has its own page. Qianjiazhai in Zhenyuan, home of a famous wild tea tree, is most often placed in the Ailao Mountains, not in Wuliang, though Zhenyuan sits between the two ranges and the line is not always drawn the same way. The trade says much tea sold as Wuliang comes from the northern part, near Jingdong and Nanjian.",
+    "scope": "processing differences",
+    "text": "A description from the Japanese years sets out how it parts from the older Fujian-style oolong. The leaf is wilted in the sun only about half as much, rests longer indoors, and is tossed more gently, so it oxidises about half as far. It is then fired hotter and for a shorter time, which leaves a dark green leaf and a golden cup. The finished tea is a strip, green in colour, where balled oolongs are kneaded into pellets.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-wenshan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "processing differences",
+        "text": "A description from the Japanese years sets out how it parts from the older Fujian-style oolong. The leaf is wilted in the sun only about half as much, rests longer indoors, and is tossed more gently, so it oxidises about half as far. It is then fired hotter and for a shorter time, which leaves a dark green leaf and a golden cup. The finished tea is a strip, green in colour, where balled oolongs are kneaded into pellets.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Four differences read on GTH p54; last sentence rewritten to match its source",
+        "evidenceIds": [
+          "EVIDENCE-DBBDACF5E4DB351F1B6A0EF7",
+          "EVIDENCE-326714EABB7EC3907E07F295"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wenshan-baozhong:name",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "name",
+    "label": "A tea named for its parcel",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "包种",
+        "pinyin": "baozhong",
+        "gloss": "wrapped kind"
+      },
+      {
+        "original": "毛边纸",
+        "pinyin": "maobian zhi",
+        "gloss": "a rough bamboo writing paper"
+      }
+    ],
+    "rev": 1,
+    "scope": "the paper parcel and origin of the name",
+    "text": "Baozhong means wrapped kind. The finished tea was folded into two sheets of rough bamboo paper, four Chinese ounces at a time, in a square parcel stamped with the tea's name and the merchant's, to keep the scent in. A Japanese scholar traced the custom to a tea merchant from Anxi in Fujian named Wang Yicheng. The name was once wider than the shape. Balled tea from other districts has also been called Baozhong, though it is now sold as oolong.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-baozhong"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the paper parcel and origin of the name",
+        "text": "Baozhong means wrapped kind. The finished tea was folded into two sheets of rough bamboo paper, four Chinese ounces at a time, in a square parcel stamped with the tea's name and the merchant's, to keep the scent in. A Japanese scholar traced the custom to a tea merchant from Anxi in Fujian named Wang Yicheng. The name was once wider than the shape. Balled tea from other districts has also been called Baozhong, though it is now sold as oolong.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Parcel story verified; older wider use of the name added from GTH p56",
+        "evidenceIds": [
+          "EVIDENCE-525D32A589C0FE31FE3AF110",
+          "EVIDENCE-542DB3058A25800057CC4E33"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wenshan-baozhong:notice",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
+    "sourceIds": [
+      "wikipedia-zh-wenshan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "recognition",
+        "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Wrong advice on balled tea removed; wheel sentence dropped",
+        "evidenceIds": [
+          "EVIDENCE-F126FE90114F532F992A3DB6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:bushes",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "bushes",
+    "label": "Old mixed bushes and Number 43",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qunti zhong",
+        "gloss": "seed grown population"
+      },
+      {
+        "original": "龙井43",
+        "pinyin": "Longjing 43",
+        "gloss": "a clonal cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Plant material grown in West Lake",
+    "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Plant material grown in West Lake",
+        "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three plant types cited",
+        "evidenceIds": [
+          "EVIDENCE-8590309E4715544E76FAE024"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:emperor-and-spring-history",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "emperor-and-spring-history",
+    "label": "An emperor, eighteen bushes and a spring",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "History and legends of the West Lake tea ground",
+    "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
+    "sourceIds": [
+      "global-tea-hut-2015-04-p9",
+      "wiki-xihu-longjing-zh",
+      "wikipedia-longjing-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "History and legends of the West Lake tea ground",
+        "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legends told as legends; all three sources opened",
+        "evidenceIds": [
+          "EVIDENCE-B635ACBC0E8299B265A33B1B",
+          "EVIDENCE-F1D4E25B73163FDA4663DE50",
+          "EVIDENCE-7F8E096BEA925D5BF48B2ACA",
+          "EVIDENCE-E362F70CAF735337AB20B66D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:origin-why",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "origin-why",
+    "label": "Can the leaf prove where it grew?",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chemical and isotope tracing of Longjing origin",
+    "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
+    "sourceIds": [
+      "longjing-isotopes-2026",
+      "xihu-longjing-origin-metabolites-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chemical and isotope tracing of Longjing origin",
+        "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both studies opened; sample count added",
+        "evidenceIds": [
+          "EVIDENCE-4268DDFE25C3699D130C48E8",
+          "EVIDENCE-395AC0558A30BE6C12DC68B1",
+          "EVIDENCE-5541AC1FBDF207BBD0BD6258",
+          "EVIDENCE-017754F3A95B08838C15378D",
+          "EVIDENCE-85D2B25D11FDBC2F641BF615"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:the-name-rule",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "the-name-rule",
+    "label": "Who may use the name",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Protected origin rule for West Lake Longjing",
+    "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh",
+      "wikipedia-longjing-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Protected origin rule for West Lake Longjing",
+        "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rule cited on both pages",
+        "evidenceIds": [
+          "EVIDENCE-E7D5F589664AA69BAF74AF6B",
+          "EVIDENCE-54BDA285F02619FAC6C61EC7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:the-villages",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "the-villages",
+    "label": "Lion, Dragon, Cloud, Tiger",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [
+      {
+        "original": "狮峰",
+        "pinyin": "Shifeng",
+        "gloss": "Lion Peak"
+      },
+      {
+        "original": "云栖",
+        "pinyin": "Yunqi",
+        "gloss": "Cloud Rest"
+      },
+      {
+        "original": "虎跑",
+        "pinyin": "Hupao",
+        "gloss": "Tiger Pawing spring"
+      },
+      {
+        "original": "梅家坞",
+        "pinyin": "Meijiawu",
+        "gloss": "a tea village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sub areas within West Lake",
+    "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh",
+      "wikipedia-longjing-en",
+      "xihu-longjing-origin-metabolites-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sub areas within West Lake",
+        "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: A study's introduction had been called a research standard; corrected",
+        "evidenceIds": [
+          "EVIDENCE-6D2D41900968DA6F3E460E5A",
+          "EVIDENCE-214DBAF43036A4251A24339D",
+          "EVIDENCE-D707008C4C51E8575DF7B29B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "west-lake-hangzhou:where-it-is",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "where-it-is",
+    "label": "Hills beside a city lake",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙井",
+        "pinyin": "Longjing",
+        "gloss": "Dragon Well"
+      }
+    ],
+    "rev": 1,
+    "scope": "The protected West Lake growing area",
+    "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The protected West Lake growing area",
+        "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Areas checked on the Chinese page",
+        "evidenceIds": [
+          "EVIDENCE-DAC4DFAFFD6D3A2871B213BA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:definition",
+    "pageId": "wet-stored",
+    "sectionKey": "definition",
+    "label": "Damp on purpose",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "湿仓",
+        "pinyin": "shi cang",
+        "gloss": "wet store"
+      },
+      {
+        "original": "干仓",
+        "pinyin": "gan cang",
+        "gloss": "dry store"
+      }
+    ],
+    "rev": 1,
+    "scope": "The terms and their limits",
+    "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p49",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The terms and their limits",
+        "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-9DFA3E2764577D75BFB99A09",
+          "EVIDENCE-C442124031FC564C8C9A9D8F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:history",
+    "pageId": "wet-stored",
+    "sectionKey": "history",
+    "label": "The Hong Kong stores",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Hong Kong practice and the later reversal",
+    "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong practice and the later reversal",
+        "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (4 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-C8C795183E279AB50D8A08C7",
+          "EVIDENCE-0A1C2C01949ABBD70F3B5FD6",
+          "EVIDENCE-A2E8E083813EA5811219A8B3",
+          "EVIDENCE-18D041AE49208A573994209E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:making",
+    "pageId": "wet-stored",
+    "sectionKey": "making",
+    "label": "In, turned, and out again",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "退仓",
+        "pinyin": "tui cang",
+        "gloss": "retreat from the store"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hong Kong style practice; durations vary",
+    "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong style practice; durations vary",
+        "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2FC897FDE74E88AE1A5FB476",
+          "EVIDENCE-AE0A136C9EC56FBF7EC80F54"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:notice",
+    "pageId": "wet-stored",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sensory and visual signs",
+    "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What a Wuliang Mountain label does and does not tell the buyer, and how Kunlu and Qianjiazhai relate to the range",
-        "text": "Wuliang Mountain on a label points to a whole range, and a label rarely says which county or village the leaf came from. Kunlu Mountain in Ning’er is a spur of the same range and has its own page. Qianjiazhai in Zhenyuan, home of a famous wild tea tree, is most often placed in the Ailao Mountains, not in Wuliang, though Zhenyuan sits between the two ranges and the line is not always drawn the same way. The trade says much tea sold as Wuliang comes from the northern part, near Jingdong and Nanjian.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "Sensory and visual signs",
+        "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wuliang-mountain:pepper-tea-story",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "pepper-tea-story",
-    "label": "Boiled with pepper and ginger",
-    "axis": "maker_history",
+    "claimId": "wet-stored:water-why",
+    "pageId": "wet-stored",
+    "sectionKey": "water-why",
+    "label": "What the water switches on",
+    "axis": "grade",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
+      "grade": "wet-stored"
     },
-    "terms": [
-      {
-        "original": "银生",
-        "pinyin": "yínshēng",
-        "gloss": "Yinsheng"
-      },
-      {
-        "original": "蛮书",
-        "pinyin": "mán shū",
-        "gloss": "Fan Chuo’s book on the south"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "One passage of the Man Shu, and what the Yi of Wuliang say.",
-    "text": "Wuliang tea is known today for being fragrant and soft. In one of the oldest accounts of it, tea from these mountains was boiled with pepper, ginger and cinnamon.\n\nThat was in 864. A Chinese official named Fan Chuo was writing a book about the peoples of the south, and he gave their tea one short passage. It came from the mountains around Yinsheng, he said. It was picked loose, with no special way of making it. The Mengshe people cooked it with the spices and drank it.\n\nYinsheng was a seat of the Nanzhao kingdom, where the town of Jingdong is now. Wuliang rises on one side of the valley and Ailao on the other.\n\nThe Yi who live on Wuliang keep count in families. They say they have been there for fifty-seven generations.",
+    "scope": "Measured effects of humidity on raw pu'er",
+    "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
     "sourceIds": [
-      "sohu-wuliang-2016",
-      "thepaper-tea-mountains-2022"
+      "aw-puerh-storage-2026",
+      "zhang-storage-environments-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "One passage of the Man Shu, and what the Yi of Wuliang say.",
-        "text": "Wuliang tea is known today for being fragrant and soft. In one of the oldest accounts of it, tea from these mountains was boiled with pepper, ginger and cinnamon.\n\nThat was in 864. A Chinese official named Fan Chuo was writing a book about the peoples of the south, and he gave their tea one short passage. It came from the mountains around Yinsheng, he said. It was picked loose, with no special way of making it. The Mengshe people cooked it with the spices and drank it.\n\nYinsheng was a seat of the Nanzhao kingdom, where the town of Jingdong is now. Wuliang rises on one side of the valley and Ailao on the other.\n\nThe Yi who live on Wuliang keep count in families. They say they have been there for fifty-seven generations.",
+        "scope": "Measured effects of humidity on raw pu'er",
+        "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-52F54935958A6F8A90C39B08",
+          "EVIDENCE-8CF9A57BDFC034F49DCC53EE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wet-stored:year-unknown-story",
+    "pageId": "wet-stored",
+    "sectionKey": "year-unknown-story",
+    "label": "A tea called Year Unknown",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "不知年",
+        "pinyin": "bù zhī nián",
+        "gloss": "Year Unknown"
+      },
+      {
+        "original": "珍藏",
+        "pinyin": "zhēncáng",
+        "gloss": "Collector’s Treasure"
+      }
+    ],
+    "rev": 1,
+    "scope": "Small Hong Kong tea shops since the 1970s.",
+    "text": "Loose tea straight from a damp cellar smells of the cellar. Give it a few years somewhere drier and it turns rich and smooth.\n\nSmall shops in Hong Kong found that out through saving money. In the 1970s a shopkeeper noticed that the same batch of pu'er cost more two years later. So he bought ten sacks at a time, sold five and put five away for the next year, and thought of the difference as interest. The five that waited in his own dry store also tasted better.\n\nShops didn't sell pu'er by its factory number. They made up names, and the grandest names went to the oldest tea. One was Collector's Treasure. Another was Year Unknown, which is at least honest.\n\nOne cake from 1988 was made partly with raw leaf and was no pleasure to drink when it was new. Its owner put it in a damp store to hurry it along. It stayed there much longer than he had planned. By the time it came out it was very good.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Small Hong Kong tea shops since the 1970s.",
+        "text": "Loose tea straight from a damp cellar smells of the cellar. Give it a few years somewhere drier and it turns rich and smooth.\n\nSmall shops in Hong Kong found that out through saving money. In the 1970s a shopkeeper noticed that the same batch of pu'er cost more two years later. So he bought ten sacks at a time, sold five and put five away for the next year, and thought of the difference as interest. The five that waited in his own dry store also tasted better.\n\nShops didn't sell pu'er by its factory number. They made up names, and the grandest names went to the oldest tea. One was Collector's Treasure. Another was Year Unknown, which is at least honest.\n\nOne cake from 1988 was made partly with raw leaf and was no pleasure to drink when it was new. Its owner put it in a damp store to hurry it along. It stayed there much longer than he had planned. By the time it came out it was very good.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
         "evidenceIds": [
-          "EVIDENCE-B7A967225E5229E847A1CBF0",
-          "EVIDENCE-403A23EB88795A12F03F8F64",
-          "EVIDENCE-98E362294795C77960D84ADB"
+          "EVIDENCE-F9127B6785A4F9A53551E127",
+          "EVIDENCE-40B247C73E2E232E0ACDA76A",
+          "EVIDENCE-DD69146B8CBF1BAA43E62473",
+          "EVIDENCE-D2CB7C4FB41EE762F9087186"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wuliang-mountain:trees",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "trees",
-    "label": "Old trees, wild and planted",
-    "axis": "place",
-    "basis": "trade_knowledge",
+    "claimId": "white-needle-golden-lotus:aroma-why",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "aroma-why",
+    "label": "What a wet pile does to scent",
+    "axis": "grade",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
+      "grade": "white-needle-golden-lotus"
     },
     "terms": [
       {
-        "original": "古茶树",
-        "pinyin": "gǔ chá shù",
-        "gloss": "old tea trees"
+        "original": "荷香",
+        "pinyin": "he xiang",
+        "gloss": "lotus scent"
       }
     ],
     "rev": 1,
-    "scope": "That the range is known for old wild and planted trees, mainly around Jingdong and Zhenyuan; no tree counts or variety stated",
-    "text": "Wuliang Mountain is known for old tea trees, both wild ones in the forest and older planted ones in village gardens. Jingdong and Zhenyuan are the counties most often named for them. Tree age, leaf variety and garden height are quoted differently from seller to seller, so none of them is settled for the range as a whole.",
-    "sourceIds": [],
+    "scope": "Aroma chemistry of ripe pu-er and the lotus word",
+    "text": "Two forces work in a ripe pu'er pile: heat with moisture, and living microbes. A 2024 study by Li and colleagues separated them by fermenting one pile sterile and letting the other go naturally. Heat and moisture alone built plum like and sweet notes. Microbes brought the aged, stale smell, and when the authors added gallic acid, a compound found in tea leaf, they could show that microbes were the main makers of methoxybenzenes, the compounds behind much of that smell. The study did not look for lotus, so the scent in the name stays a drinker's word and not a measured one.",
+    "sourceIds": [
+      "li-pile-aroma-2024"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "That the range is known for old wild and planted trees, mainly around Jingdong and Zhenyuan; no tree counts or variety stated",
-        "text": "Wuliang Mountain is known for old tea trees, both wild ones in the forest and older planted ones in village gardens. Jingdong and Zhenyuan are the counties most often named for them. Tree age, leaf variety and garden height are quoted differently from seller to seller, so none of them is settled for the range as a whole.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "scope": "Aroma chemistry of ripe pu-er and the lotus word",
+        "text": "Two forces work in a ripe pu'er pile: heat with moisture, and living microbes. A 2024 study by Li and colleagues separated them by fermenting one pile sterile and letting the other go naturally. Heat and moisture alone built plum like and sweet notes. Microbes brought the aged, stale smell, and when the authors added gallic acid, a compound found in tea leaf, they could show that microbes were the main makers of methoxybenzenes, the compounds behind much of that smell. The study did not look for lotus, so the scent in the name stays a drinker's word and not a measured one.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; sterile and natural piles, gallic acid test match; lotus gloss citation dropped",
+        "evidenceIds": [
+          "EVIDENCE-A540ED5AA701B4B00FFDA650",
+          "EVIDENCE-FD257669E341703CDBFC34C1"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wuliang-mountain:where",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "where",
-    "label": "Where Wuliang Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "无量山",
-        "pinyin": "wúliàng shān",
-        "gloss": "Wuliang Mountain, literally 'without measure'"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where the Wuliang range lies and which counties it crosses; a range, not a single village; peak height only roughly",
-    "text": "Wuliang Mountain is a long mountain range in west-central Yunnan, not a single village or peak. It starts near Nanjian in Dali Prefecture, runs south through Jingdong, Zhenyuan and Jinggu in Pu’er City, and fades out toward Ning’er and the old tea mountains of Xishuangbanna. The Lancang River (the upper Mekong) lies on its west side, and the range runs beside the Ailao Mountains. Its highest peaks are a little over 3,000 metres, though places give different names and figures for the top.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where the Wuliang range lies and which counties it crosses; a range, not a single village; peak height only roughly",
-        "text": "Wuliang Mountain is a long mountain range in west-central Yunnan, not a single village or peak. It starts near Nanjian in Dali Prefecture, runs south through Jingdong, Zhenyuan and Jinggu in Pu’er City, and fades out toward Ning’er and the old tea mountains of Xishuangbanna. The Lancang River (the upper Mekong) lies on its west side, and the range runs beside the Ailao Mountains. Its highest peaks are a little over 3,000 metres, though places give different names and figures for the top.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuyi-cai-cha:definition",
-    "pageId": "wuyi-cai-cha",
+    "claimId": "white-needle-golden-lotus:definition",
+    "pageId": "white-needle-golden-lotus",
     "sectionKey": "definition",
-    "label": "The old seed-grown bushes of Wuyi",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and kind of plant",
-    "text": "Wuyi Cai Cha, vegetable tea, is the old mixed stock of small-leaf tea bushes of the Wuyi Mountains, grown from seed. It is not a cultivar in the narrow sense, because no two plants are copies of each other. The plain name sets it against the named bushes and the modern clones. Botanists call such a population a landrace: a crop shaped by long growing in one place.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "lapsang-longan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and kind of plant",
-        "text": "Wuyi Cai Cha, vegetable tea, is the old mixed stock of small-leaf tea bushes of the Wuyi Mountains, grown from seed. It is not a cultivar in the narrow sense, because no two plants are copies of each other. The plain name sets it against the named bushes and the modern clones. Botanists call such a population a landrace: a crop shaped by long growing in one place.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2026 study opened; landrace quoted",
-        "evidenceIds": [
-          "EVIDENCE-45D02A85C12D6B0829DB15D5",
-          "EVIDENCE-87454F8C188188B2D57B0ACE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuyi-cai-cha:origin-history",
-    "pageId": "wuyi-cai-cha",
-    "sectionKey": "origin-history",
-    "label": "Where the named bushes came from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
-    },
-    "terms": [
-      {
-        "original": "名丛",
-        "pinyin": "míng cóng",
-        "gloss": "named bush"
-      },
-      {
-        "original": "铁罗汉",
-        "pinyin": "tiě luóhàn",
-        "gloss": "Tie Luo Han, iron arhat"
-      },
-      {
-        "original": "水金龟",
-        "pinyin": "shuǐ jīnguī",
-        "gloss": "Shui Jin Gui, golden water turtle"
-      },
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      },
-      {
-        "original": "半天腰",
-        "pinyin": "bàntiān yāo",
-        "gloss": "Ban Tian Yao, halfway up the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "Selection of named bushes from the population",
-    "text": "Many of the named bushes of Wuyi began here. In the late Qing and early Republic, tea makers picked out single bushes in the mixed gardens that had a character of their own and gave them names, partly because a good name helped to sell the tea. Tie Luo Han, Shui Jin Gui, Bai Ji Guan and Ban Tian Yao were all selected from Wuyi Cai Cha. From then on each was multiplied by cuttings and stayed one plant, while the old gardens went on from seed.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "jiang-2024-fujian-snp"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Selection of named bushes from the population",
-        "text": "Many of the named bushes of Wuyi began here. In the late Qing and early Republic, tea makers picked out single bushes in the mixed gardens that had a character of their own and gave them names, partly because a good name helped to sell the tea. Tie Luo Han, Shui Jin Gui, Bai Ji Guan and Ban Tian Yao were all selected from Wuyi Cai Cha. From then on each was multiplied by cuttings and stayed one plant, while the old gardens went on from seed.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2024 genetics paper opened; matches the pages of those bushes",
-        "evidenceIds": [
-          "EVIDENCE-A48292ABFEDC8A0F84BA84C9",
-          "EVIDENCE-1EF326AB5493B85A787903B5",
-          "EVIDENCE-05EF2A623CF38A3EA2CFADCE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuyi-cai-cha:parentage",
-    "pageId": "wuyi-cai-cha",
-    "sectionKey": "parentage",
-    "label": "What the DNA says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
-    },
-    "terms": [
-      {
-        "original": "星村",
-        "pinyin": "Xīngcūn",
-        "gloss": "Xingcun, a town on the rock tea side"
-      },
-      {
-        "original": "桐木关",
-        "pinyin": "Tóngmù Guān",
-        "gloss": "Tongmu pass"
-      }
-    ],
-    "rev": 1,
-    "scope": "DNA study of Wuyi tea plants",
-    "text": "A population has no parents to name, but it does have a family shape. A 2022 study compared 137 tea plants from Wuyi and nearby by their DNA. The old seed-grown bushes of the mountain fell into two groups. One, which includes plants from Xingcun, on the rock tea side, had mixed with teas from elsewhere in Fujian. The other, from Tongmu Guan and the neighbouring counties, stood more on its own. Both were distinct from the wild tea sampled in Fujian.",
-    "sourceIds": [
-      "liu-2022-wuyi-snp"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "DNA study of Wuyi tea plants",
-        "text": "A population has no parents to name, but it does have a family shape. A 2022 study compared 137 tea plants from Wuyi and nearby by their DNA. The old seed-grown bushes of the mountain fell into two groups. One, which includes plants from Xingcun, on the rock tea side, had mixed with teas from elsewhere in Fujian. The other, from Tongmu Guan and the neighbouring counties, stood more on its own. Both were distinct from the wild tea sampled in Fujian.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: 137 plants, two groups, distinct from wild type; same wording as the Tongmu page",
-        "evidenceIds": [
-          "EVIDENCE-F9AE80FBC9192326B7DC4CC9",
-          "EVIDENCE-081BE2273F0EE8E16FFAA5C8",
-          "EVIDENCE-F8FB8C3110EF01646759CBF6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuyi-cai-cha:seed-why",
-    "pageId": "wuyi-cai-cha",
-    "sectionKey": "seed-why",
-    "label": "Why every seedling differs",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Self-incompatibility and seed variation",
-    "text": "A tea flower largely refuses its own pollen, a trait called self-incompatibility, so a seed almost always has two different parents. Each parent is itself mixed, with many genes that come in two unlike copies. The seeds of one bush therefore repeat neither the bush nor each other. A garden grown from seed is a crowd of siblings and cousins, each a little different in leaf and scent. That is also why it is good ground for finding something new: a fresh character can turn up in any seedling, and only a cutting will copy it unchanged.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "japan-ssr-parentage-2021",
-      "tea-self-incompatibility-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Self-incompatibility and seed variation",
-        "text": "A tea flower largely refuses its own pollen, a trait called self-incompatibility, so a seed almost always has two different parents. Each parent is itself mixed, with many genes that come in two unlike copies. The seeds of one bush therefore repeat neither the bush nor each other. A garden grown from seed is a crowd of siblings and cousins, each a little different in leaf and scent. That is also why it is good ground for finding something new: a fresh character can turn up in any seedling, and only a cutting will copy it unchanged.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two studies and Global Tea Hut opened; the claims about budding days removed",
-        "evidenceIds": [
-          "EVIDENCE-4B46DDDD83C6576AD2F106D8",
-          "EVIDENCE-A6B1B12CE57E479AE199CE12",
-          "EVIDENCE-9E04BB20496D001238634CA2",
-          "EVIDENCE-6F1CB8DF67BA832C21AF32D5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuyi-cai-cha:uses",
-    "pageId": "wuyi-cai-cha",
-    "sectionKey": "uses",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
-    },
-    "terms": [
-      {
-        "original": "桐木",
-        "pinyin": "Tóngmù",
-        "gloss": "Tongmu village"
-      },
-      {
-        "original": "正山小种",
-        "pinyin": "Zhèngshān Xiǎozhǒng",
-        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Red tea and rock oolong",
-    "text": "In Tongmu, high in the Wuyi nature reserve, Cai Cha is the leaf of Lapsang Souchong. A 2026 study of aged Lapsang took all its leaf from one Tongmu garden of Wuyi Cai Cha. Lower down among the cliffs it goes into rock oolong, and in the later twentieth century it and Shui Xian were the main materials there. Most rock gardens are now planted with chosen clones such as Rou Gui and Shui Xian.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p55",
-      "lapsang-longan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Red tea and rock oolong",
-        "text": "In Tongmu, high in the Wuyi nature reserve, Cai Cha is the leaf of Lapsang Souchong. A 2026 study of aged Lapsang took all its leaf from one Tongmu garden of Wuyi Cai Cha. Lower down among the cliffs it goes into rock oolong, and in the later twentieth century it and Shui Xian were the main materials there. Most rock gardens are now planted with chosen clones such as Rou Gui and Shui Xian.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study and Global Tea Hut opened; same wording as the Shui Xian page",
-        "evidenceIds": [
-          "EVIDENCE-202BACC2AD342B20C894DB4B",
-          "EVIDENCE-31EFF0704BCD0742646A6A00"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuyi-mountains:nature",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "nature",
-    "label": "Why tea grows well here",
-    "axis": "place",
+    "label": "What the name means",
+    "axis": "grade",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
+      "grade": "white-needle-golden-lotus"
     },
     "terms": [
       {
-        "original": "岩",
-        "pinyin": "yán",
-        "gloss": "rock; cliff"
+        "original": "白针金莲",
+        "pinyin": "bai zhen jin lian",
+        "gloss": "white needle, golden lotus"
+      },
+      {
+        "original": "熟茶",
+        "pinyin": "shu cha",
+        "gloss": "ripe tea"
+      },
+      {
+        "original": "荷香",
+        "pinyin": "he xiang",
+        "gloss": "lotus scent"
       }
     ],
     "rev": 1,
-    "scope": "The physical setting of Wuyi (rock, climate, fog) as the commonly given reason for its tea; not a claim about any single tea.",
-    "text": "Wuyi is steep, wet and misty. The mountains hold in warm air from the sea, so rain is heavy and fog is common through the year. In the eastern part, red sandstone peaks rise out of the Nine-Bend River gorge as cliffs with flat tops. The west is mostly volcanic rock and granite. Tea bushes grow in the thin, stony soil of the ravines, on ledges and between rocks, where the ground drains fast and mist settles on the slopes. This is the reason people give for the mineral, stony character they look for in Wuyi tea, and for the slow growth of the bushes.",
+    "scope": "Meaning of the name and what it is",
+    "text": "White Needle Golden Lotus, bai zhen jin lian, is a name for a ripe pu'er of small, bud rich leaf, tied to the Menghai Tea Factory. The needles are the thin, tight buds, and the lotus points to a scent drinkers look for in the cup. Ripe means the leaf was wet piled and fermented before it was sold. The name belongs to one family of recipes, not to a leaf grade or a kind of plant, and no lotus goes into the tea.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The physical setting of Wuyi (rock, climate, fog) as the commonly given reason for its tea; not a claim about any single tea.",
-        "text": "Wuyi is steep, wet and misty. The mountains hold in warm air from the sea, so rain is heavy and fog is common through the year. In the eastern part, red sandstone peaks rise out of the Nine-Bend River gorge as cliffs with flat tops. The west is mostly volcanic rock and granite. Tea bushes grow in the thin, stony soil of the ravines, on ledges and between rocks, where the ground drains fast and mist settles on the slopes. This is the reason people give for the mineral, stony character they look for in Wuyi tea, and for the slow growth of the bushes.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "Meaning of the name and what it is",
+        "text": "White Needle Golden Lotus, bai zhen jin lian, is a name for a ripe pu'er of small, bud rich leaf, tied to the Menghai Tea Factory. The needles are the thin, tight buds, and the lotus points to a scent drinkers look for in the cup. Ripe means the leaf was wet piled and fermented before it was sold. The name belongs to one family of recipes, not to a leaf grade or a kind of plant, and no lotus goes into the tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Five of six places agree that the name is a ripe tea",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wuyi-mountains:on-a-label",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "on-a-label",
-    "label": "Wuyi on a label",
-    "axis": "place",
+    "claimId": "white-needle-golden-lotus:lotus",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "lotus",
+    "label": "An older lotus",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
+      "grade": "white-needle-golden-lotus"
     },
-    "terms": [],
-    "rev": 2,
-    "scope": "What the word Wuyi on a tea's origin does and does not tell a buyer.",
-    "text": "Wuyi is a famous name, and it is used on a wide range of tea. As a protected name, Wuyi rock tea is oolong grown anywhere in Wuyishan City from suitable cultivars and made by the Wuyi method. The scenic area is a much smaller core inside that. Tea from other parts of Fujian can still be sold with a Wuyi style name, and the name Da Hong Pao in particular is used loosely. A label that says only Wuyi or Wuyi Mountains, without naming a zone or a pit, does not say how close to the core the tea grew. Ask for the zone and the cultivar when you want to know.",
+    "terms": [
+      {
+        "original": "芽茶",
+        "pinyin": "ya cha",
+        "gloss": "bud tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The lotus comparison in a book of 1775",
+    "text": "The lotus comparison is far older than ripe tea. A Qing book of 1775, retold by the writer Yang Kai, says that bud tea from the Puerh area, picked before Grain Rain and left unpressed, had a flavour as sweet as lotus flowers and a colour as green as lotus leaves. That was fresh, green leaf. The later name borrows the flower for a dark, fermented tea, so the old line is a cousin of the name and not proof of where the recipe came from.",
     "sourceIds": [
-      "rougui-origin-2023"
+      "global-tea-hut-2018-12-p19"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What the word Wuyi on a tea's origin does and does not tell a buyer.",
-        "text": "Wuyi is a famous name, and it is used on a wide range of tea. The strict meaning of Wuyi rock tea is tea grown inside the Wuyi scenic area from the local cultivars and made by the Wuyi method. Tea from the outer mountain, the river banks or other parts of Fujian can still be sold with a Wuyi style name, and the name Da Hong Pao in particular is used loosely. A label that says only Wuyi or Wuyi Mountains, without naming a zone or a pit, does not say how close to the core the tea grew. Ask for the zone and the cultivar when you want to know.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What the word Wuyi on a tea's origin does and does not tell a buyer.",
-        "text": "Wuyi is a famous name, and it is used on a wide range of tea. As a protected name, Wuyi rock tea is oolong grown anywhere in Wuyishan City from suitable cultivars and made by the Wuyi method. The scenic area is a much smaller core inside that. Tea from other parts of Fujian can still be sold with a Wuyi style name, and the name Da Hong Pao in particular is used loosely. A label that says only Wuyi or Wuyi Mountains, without naming a zone or a pit, does not say how close to the core the tea grew. Ask for the zone and the cultivar when you want to know.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "scope": "The lotus comparison in a book of 1775",
+        "text": "The lotus comparison is far older than ripe tea. A Qing book of 1775, retold by the writer Yang Kai, says that bud tea from the Puerh area, picked before Grain Rain and left unpressed, had a flavour as sweet as lotus flowers and a colour as green as lotus leaves. That was fresh, green leaf. The later name borrows the flower for a dark, fermented tea, so the old line is a cousin of the name and not proof of where the recipe came from.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Date and words opened in the 2018 history",
         "evidenceIds": [
-          "EVIDENCE-2BDB79158FCF4E262B802A21"
+          "EVIDENCE-6D50A62DFD4F00E07EC99147"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wuyi-mountains:two-teas",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "two-teas",
-    "label": "Two kinds of tea, two parts of the mountain",
-    "axis": "place",
+    "claimId": "white-needle-golden-lotus:notice",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
+      "grade": "white-needle-golden-lotus"
     },
-    "terms": [
-      {
-        "original": "桐木",
-        "pinyin": "Tóngmù",
-        "gloss": "Tongmu village, source of Lapsang Souchong"
-      },
-      {
-        "original": "正山小种",
-        "pinyin": "zhèngshān xiǎozhǒng",
-        "gloss": "Lapsang Souchong"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "That Wuyi covers both rock oolong and Lapsang from the northern edge, from different ground.",
-    "text": "Wuyi is known for two very different teas, and they come from different ground. Rock oolong, such as Da Hong Pao, Rougui and Shui Xian, comes from the rocky valleys and cliffs lower down. Lapsang Souchong, the original smoked black tea, comes from the high northern edge of the range around Tongmu village, close to the Jiangxi border, in forested country that is also protected. Tongmu is widely called the birthplace of Chinese black tea. Both are sold as Wuyi tea, so a Wuyi label does not tell you which kind you have. The pages on rock tea and Lapsang cover each.",
+    "scope": "Common impressions of teas under this name",
+    "text": "People often look for a lotus leaf or lotus flower scent, a soft and sweet cup, a deep red liquor and small, golden tipped leaf.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "That Wuyi covers both rock oolong and Lapsang from the northern edge, from different ground.",
-        "text": "Wuyi is known for two very different teas, and they come from different ground. Rock oolong, such as Da Hong Pao, Rougui and Shui Xian, comes from the rocky valleys and cliffs lower down. Lapsang Souchong, the original smoked black tea, comes from the high northern edge of the range around Tongmu village, close to the Jiangxi border, in forested country that is also protected. Tongmu is widely called the birthplace of Chinese black tea. Both are sold as Wuyi tea, so a Wuyi label does not tell you which kind you have. The pages on rock tea and Lapsang cover each.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "scope": "Common impressions of teas under this name",
+        "text": "People often look for a lotus leaf or lotus flower scent, a soft and sweet cup, a deep red liquor and small, golden tipped leaf.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four of six places agree",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wuyi-mountains:where-it-is",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "where-it-is",
-    "label": "Where the Wuyi Mountains are",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [
-      {
-        "original": "武夷山",
-        "pinyin": "Wǔyíshān",
-        "gloss": "Wuyi Mountains; also the city of Wuyishan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and protected status of the Wuyi Mountains as a tea place.",
-    "text": "The Wuyi Mountains run along the border of northern Fujian and Jiangxi in south-east China. The tea town is Wuyishan City, in Fujian. The range is a UNESCO World Heritage site, listed in 1999, and much of it is protected forest and nature reserve. Tea grows in several different parts of it, from the river valleys to the high northern edge, and the parts make different teas.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location and protected status of the Wuyi Mountains as a tea place.",
-        "text": "The Wuyi Mountains run along the border of northern Fujian and Jiangxi in south-east China. The tea town is Wuyishan City, in Fujian. The range is a UNESCO World Heritage site, listed in 1999, and much of it is protected forest and nature reserve. Tea grows in several different parts of it, from the river valleys to the high northern edge, and the parts make different teas.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuyi-mountains:zones",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "zones",
-    "label": "The core, the edge and the river banks",
-    "axis": "place",
-    "basis": "trade_knowledge",
+    "claimId": "white-needle-golden-lotus:raw-question",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "raw-question",
+    "label": "Why some old ripe tea is called raw",
+    "axis": "grade",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正岩",
-        "pinyin": "zhèngyán",
-        "gloss": "true rock; the core zone"
-      },
-      {
-        "original": "半岩",
-        "pinyin": "bànyán",
-        "gloss": "half rock; the ring around the core"
-      },
-      {
-        "original": "洲茶",
-        "pinyin": "zhōuchá",
-        "gloss": "river-bank or islet tea"
-      },
-      {
-        "original": "外山茶",
-        "pinyin": "wàishānchá",
-        "gloss": "outer-mountain tea"
-      },
-      {
-        "original": "三坑两涧",
-        "pinyin": "sān kēng liǎng jiàn",
-        "gloss": "three pits and two streams; the best-known core sites"
-      }
-    ],
-    "rev": 1,
-    "scope": "The trade's zone naming for rock tea within Wuyi; describes a classification habit, not the quality of any one lot.",
-    "text": "The trade sorts Wuyi tea by how stony the ground is and how close it is to the scenic core. Zheng yan, true rock, is the core of about 70 square kilometres, with steep rocky ground. Its best-known part is the three pits and two streams, among them Niulan Keng and Huiyuan Keng. Ban yan, half rock, is the ring around the core, with less rock in the soil. Zhou cha is tea from the flat, sandy ground along the river. Wai shan, outer mountain, is tea from farther away still. Most buyers and growers say the stony character fades with distance from the core, though the zones are a trade habit and not a guarantee of any one cup. The shop's page on Wuyi rock tea covers how these teas are made and judged.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The trade's zone naming for rock tea within Wuyi; describes a classification habit, not the quality of any one lot.",
-        "text": "The trade sorts Wuyi tea by how stony the ground is and how close it is to the scenic core. Zheng yan, true rock, is the core of about 70 square kilometres, with steep rocky ground. Its best-known part is the three pits and two streams, among them Niulan Keng and Huiyuan Keng. Ban yan, half rock, is the ring around the core, with less rock in the soil. Zhou cha is tea from the flat, sandy ground along the river. Wai shan, outer mountain, is tea from farther away still. Most buyers and growers say the stony character fades with distance from the core, though the zones are a trade habit and not a guarantee of any one cup. The shop's page on Wuyi rock tea covers how these teas are made and judged.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:on-a-label",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "on-a-label",
-    "label": "Reading it on a label",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "label reading",
-    "text": "Three Cranes or Wuzhou Tea Factory on a basket names the maker. It does not give an age, a garden or a grade. It also does not stand for every tea sold as Wuzhou Liu Bao, since several other brands come from the same city.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the factory or San He name on a label does and does not tell a buyer.",
-        "text": "A tea marked Wuzhou Tea Factory or San He names the maker. It does not name an age, a leaf source or a grade. It tells a buyer the tea was made in a factory, piled under control and aged in the maker's own warehouses, which is a different route from the farmhouse way. How a given cake or basket tastes still depends on its year and on where it was stored, so the maker is where reading a label starts, not where it ends.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "label reading",
-        "text": "Three Cranes or Wuzhou Tea Factory on a basket names the maker. It does not give an age, a garden or a grade. It also does not stand for every tea sold as Wuzhou Liu Bao, since several other brands come from the same city.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: list of Wuzhou brands opened",
-        "evidenceIds": [
-          "EVIDENCE-D4EB882302E7BA5029E4A83A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:piling-history",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "piling-history",
-    "label": "Building a better heap",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [
-      {
-        "original": "堆闷",
-        "pinyin": "dui men",
-        "gloss": "piling steamed leaf to ferment"
-      }
-    ],
-    "rev": 1,
-    "scope": "hot heaping in refining, 1950s",
-    "text": "In its early days the factory steamed the rough leaf and heaped it about a metre high to ferment. From 1956 it built the heap to about one and a half metres, adding steamed leaf layer by layer, walling it with boards of China fir and laying a wet straw mat over the top. After about a day the tea was ready for its second steaming.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "hot heaping in refining, 1950s",
-        "text": "In its early days the factory steamed the rough leaf and heaped it about a metre high to ferment. From 1956 it built the heap to about one and a half metres, adding steamed leaf layer by layer, walling it with boards of China fir and laying a wet straw mat over the top. After about a day the tea was ready for its second steaming.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1 m, 1.5 m, 1956 and 24 hours all opened; earlier than the 1958 cold water method on live pages, no conflict",
-        "evidenceIds": [
-          "EVIDENCE-D8D9D719AAB60333217D1439"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:piling-why",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "piling-why",
-    "label": "Why half a metre mattered",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
+      "grade": "white-needle-golden-lotus"
     },
     "terms": [],
     "rev": 1,
-    "scope": "why pile depth changes the result",
-    "text": "A heap of freshly steamed leaf ferments on the heat and water it can keep. At about a metre the Wuzhou pile was too shallow. The steam escaped, the leaf was often under fermented, and the liquor came out short of red with a bitter, drying edge that lingered. The taller pile answered each part of that. Every layer was pressed as it went on, though the middle was left loose enough not to turn solid. Water was sprinkled on the floor so the bottom layer stayed moist, and the boards and wet mat closed the sides and the top. More warmth and damp stayed where the change happens, and the fermentation came out fuller and more even.",
+    "scope": "Why old ripe tea can be taken for raw",
+    "text": "Early ripe tea was often fermented only part of the way, and such tea has been sold as raw to people who did not know the difference. Age blurs the line further, since old leaf of both kinds darkens. White Needle Golden Lotus is a ripe tea's name, so a raw label beside it is a contradiction to settle from the leaf and not from the wording.",
     "sourceIds": [
-      "global-tea-hut-2017-12-p41"
+      "global-tea-hut-2014-09-p15"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "why pile depth changes the result",
-        "text": "A heap of freshly steamed leaf ferments on the heat and water it can keep. At about a metre the Wuzhou pile was too shallow. The steam escaped, the leaf was often under fermented, and the liquor came out short of red with a bitter, drying edge that lingered. The taller pile answered each part of that. Every layer was pressed as it went on, though the middle was left loose enough not to turn solid. Water was sprinkled on the floor so the bottom layer stayed moist, and the boards and wet mat closed the sides and the top. More warmth and damp stayed where the change happens, and the fermentation came out fuller and more even.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: every step and the fault it fixed opened in the source",
+        "scope": "Why old ripe tea can be taken for raw",
+        "text": "Early ripe tea was often fermented only part of the way, and such tea has been sold as raw to people who did not know the difference. Age blurs the line further, since old leaf of both kinds darkens. White Needle Golden Lotus is a ripe tea's name, so a raw label beside it is a contradiction to settle from the leaf and not from the wording.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Partial fermentation line opened",
         "evidenceIds": [
-          "EVIDENCE-805769F6802A9F730D8A344A"
+          "EVIDENCE-EF941ED73B8686C7595AD52D"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wuzhou-tea-factory:state-era",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "state-era",
-    "label": "The finishing house of the planned years",
+    "claimId": "white-needle-golden-lotus:swapped-name-story",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "swapped-name-story",
+    "label": "The name that was the wrong way round",
     "axis": "maker_history",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "state buying from 1954",
-    "text": "In 1953 Wuzhou still had more than ten private tea firms, most of them family workshops. The next year the state began to stop private firms from buying rough leaf. A state supply department bought it at set grades and prices and sent all of it to the Wuzhou Tea Factory for finishing. For those years the story of the factory and the story of finished Liu Bao run very close together.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p43"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "state buying from 1954",
-        "text": "In 1953 Wuzhou still had more than ten private tea firms, most of them family workshops. The next year the state began to stop private firms from buying rough leaf. A state supply department bought it at set grades and prices and sent all of it to the Wuzhou Tea Factory for finishing. For those years the story of the factory and the story of finished Liu Bao run very close together.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: dates and arrangement opened",
-        "evidenceIds": [
-          "EVIDENCE-937E596FF5303547B3C5B1BD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:who",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "who",
-    "label": "Who the maker is",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
+      "grade": "white-needle-golden-lotus"
     },
     "terms": [
       {
-        "original": "三鹤",
-        "pinyin": "san he",
-        "gloss": "Three Cranes"
-      }
-    ],
-    "rev": 2,
-    "scope": "the factory, not Liu Bao as a whole",
-    "text": "Wuzhou Tea Factory is a Liu Bao maker in the river city of Wuzhou, Guangxi, known by its Three Cranes brand. It is where much of Liu Bao moved from small family workshops to factory production. It is one maker among many: a survey by the city's agricultural bureau, published in 2016, counted 24 Liu Bao producers in the area.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p21",
-      "global-tea-hut-2016-12-p43"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The factory as one maker: opened 1953 in Wuzhou, state or cooperative owned, sells under San He (Three Cranes). Not a statement about all Liu Bao.",
-        "text": "Wuzhou Tea Factory is a state-run Liu Bao factory in the city of Wuzhou, Guangxi, opened in 1953 as a tea works under the national tea company. It has stayed under state or cooperative ownership since, and was reorganised as a company in the 2020s. It is the best known single maker of Liu Bao, and it sells its tea under the San He brand, Three Cranes in English. Its own page covers the factory, not Liu Bao as a whole: farms in Cangwu and other makers in Wuzhou also make Liu Bao.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "original": "金针白莲",
+        "pinyin": "jīn zhēn bái lián",
+        "gloss": "Golden Needle White Lotus"
       },
       {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "the factory, not Liu Bao as a whole",
-        "text": "Wuzhou Tea Factory is a Liu Bao maker in the river city of Wuzhou, Guangxi, known by its Three Cranes brand. It is where much of Liu Bao moved from small family workshops to factory production. It is one maker among many: a survey by the city's agricultural bureau, published in 2016, counted 24 Liu Bao producers in the area.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: both articles opened; founding year left out because no openable source gives it",
-        "evidenceIds": [
-          "EVIDENCE-5F0FAEE4C6482F9DA1BE39C9",
-          "EVIDENCE-98D48C894263C24BBC6A114B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuzhou:history",
-    "pageId": "wuzhou",
-    "sectionKey": "history",
-    "label": "How the trade fell and came back",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuzhou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      },
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu County"
-      },
-      {
-        "original": "西江",
-        "pinyin": "Xījiāng",
-        "gloss": "Xi River"
+        "original": "女儿茶",
+        "pinyin": "nǚ’ér chá",
+        "gloss": "maidens’ tea"
       }
     ],
     "rev": 1,
-    "scope": "Decline and revival of Liu Bao trade centred on Wuzhou, not exact output figures",
-    "text": "Liu Bao sales were strong in the 1930s, then fell sharply after war reached the south in 1937 and the sea trade was cut. Later the planned economy and farmers leaving tea for other crops pushed output very low, and by the end of the 1980s very little was being made. Since the 1990s, and above all in the last fifteen years, Wuzhou has rebuilt the tea as a large local industry, with the city government backing it, new plantings, and a regional brand. Figures for output differ from one report to the next, so the size of the industry today is not settled here.",
-    "sourceIds": [],
+    "scope": "Two tellings of how the name came and changed.",
+    "text": "The tea is made of thin, tight buds with gold down on them, and the leaf around them is chestnut brown with a pale grey cast. People smell lotus in it.\n\nThe Menghai factory had an old tea in mind when they made it. In the Qing dynasty there was a pu'er called maidens' tea, picked by unmarried girls and sent to the palace.\n\nFor years the tea was sold loose, and people called it White Needle Golden Lotus. One writer says that Hong Kong tea merchants gave it the name. Then the blenders at Menghai looked again at what was in front of them. The needles were gold. The pale part was the leaf, and the leaf was where the lotus scent came from. The name had the colours on the wrong things.\n\nSo they swapped them, and registered it as Golden Needle White Lotus. In October 2005 it won a gold medal at a tea fair. Plenty of people still call it by the old name.",
+    "sourceIds": [
+      "sina-golden-needle-2013",
+      "sohu-human-puer-2019"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Decline and revival of Liu Bao trade centred on Wuzhou, not exact output figures",
-        "text": "Liu Bao sales were strong in the 1930s, then fell sharply after war reached the south in 1937 and the sea trade was cut. Later the planned economy and farmers leaving tea for other crops pushed output very low, and by the end of the 1980s very little was being made. Since the 1990s, and above all in the last fifteen years, Wuzhou has rebuilt the tea as a large local industry, with the city government backing it, new plantings, and a regional brand. Figures for output differ from one report to the next, so the size of the industry today is not settled here.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
+        "scope": "Two tellings of how the name came and changed.",
+        "text": "The tea is made of thin, tight buds with gold down on them, and the leaf around them is chestnut brown with a pale grey cast. People smell lotus in it.\n\nThe Menghai factory had an old tea in mind when they made it. In the Qing dynasty there was a pu'er called maidens' tea, picked by unmarried girls and sent to the palace.\n\nFor years the tea was sold loose, and people called it White Needle Golden Lotus. One writer says that Hong Kong tea merchants gave it the name. Then the blenders at Menghai looked again at what was in front of them. The needles were gold. The pale part was the leaf, and the leaf was where the lotus scent came from. The name had the colours on the wrong things.\n\nSo they swapped them, and registered it as Golden Needle White Lotus. In October 2005 it won a gold medal at a tea fair. Plenty of people still call it by the old name.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-8A64BFBAF30C5EF44643452A",
+          "EVIDENCE-9584CB92DFEE30D6DA2470BF",
+          "EVIDENCE-4DB0B54BF53FFCB32506FB5C",
+          "EVIDENCE-C4D5D3FC6327DF5B67C72771",
+          "EVIDENCE-C9CA0108BD67D5A57C398616"
+        ]
       }
     ],
     "pageVisibility": "public"

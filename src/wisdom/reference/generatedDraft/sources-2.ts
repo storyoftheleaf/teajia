@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "genomic-barcodes-thea-2025",
+    "publisher": "Peer-reviewed article",
+    "publisherRoleLabel": "Original research",
+    "title": "Genomic DNA barcodes provide novel insights into species delimitation in the complex Camellia sect. Thea (Theaceae)",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044775/"
+  },
+  {
+    "sourceId": "ginseng-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Ginseng",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Ginseng"
+  },
+  {
     "sourceId": "global-tea-hut-2012-06-p01",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -884,24 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: Pagoda, 2007 Qian Liang, Anhua, Hunan",
     "author": "",
     "publishedDate": "2019-04",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-04-p51",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Dark Horse of the Old Tea Road",
-    "author": "Luo Ying Yin",
-    "publishedDate": "2019-04",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-07-p31",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Anji and Jing Mountain",
-    "author": "Mascha Coetzee, Katrine Friis Olsen",
-    "publishedDate": "2019-07",
     "url": "https://globalteahut.org"
   }
 ];

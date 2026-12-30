@@ -5,6 +5,253 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "hei-brick",
+    "slug": "hei-brick",
+    "kind": "tea_type",
+    "label": "Hei brick",
+    "visibility": "public",
+    "nativeName": "黑磚",
+    "parentId": "dark",
+    "madeIn": [
+      "anhua"
+    ],
+    "leaf": "dark",
+    "sourceIds": [
+      "sohu-baishaxi-qianliang-2021",
+      "sohu-peng-xianze",
+      "sohu-three-bricks-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The plain black brick of Anhua",
+        "sourceIds": [
+          "sohu-three-bricks-2020"
+        ]
+      },
+      {
+        "key": "peng-story",
+        "label": "The man who proved them wrong",
+        "sourceIds": [
+          "sohu-peng-xianze"
+        ]
+      },
+      {
+        "key": "hua-brick",
+        "label": "Hua brick, the roll made flat",
+        "sourceIds": [
+          "sohu-baishaxi-qianliang-2021",
+          "sohu-three-bricks-2020"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hekai",
+    "slug": "hekai",
+    "kind": "tea_area",
+    "label": "Hekai",
+    "visibility": "public",
+    "nativeName": "贺开",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p39",
+      "global-tea-hut-2021-07-p41",
+      "global-tea-hut-2021-07-p45",
+      "zhang-puerh-raw-material-2022"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Hekai is",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "old-gardens",
+        "label": "A forest you can walk into",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "umbrella-trees",
+        "label": "Trees shaped by their pickers",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "people",
+        "label": "The Lahu and an older planting",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p39",
+          "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "lahu-story",
+        "label": "The people who came out of a gourd",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p39"
+        ]
+      },
+      {
+        "key": "banpen",
+        "label": "Banpen, the corner that leans to Bulang",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p45"
+        ]
+      },
+      {
+        "key": "old-gardens-why",
+        "label": "What separates old garden leaf from terrace leaf",
+        "sourceIds": [
+          "zhang-puerh-raw-material-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hengfengyuan",
+    "slug": "hengfengyuan",
+    "kind": "reference_topic",
+    "label": "Hengfengyuan",
+    "visibility": "draft",
+    "nativeName": "恒丰源",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "who",
+        "label": "Who Hengfengyuan is",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-brand",
+        "label": "A name for ripe tea",
+        "sourceIds": []
+      },
+      {
+        "key": "golden-bull",
+        "label": "Golden Bull is a separate mark",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "high-mountain",
+    "slug": "high-mountain",
+    "kind": "leaf_grade",
+    "label": "High mountain (gao shan)",
+    "visibility": "public",
+    "nativeName": "高山",
+    "classOf": "any",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "chen-altitude-2014",
+      "global-tea-hut-2016-09-p17",
+      "global-tea-hut-2018-06-p25",
+      "ren-altitude-2025",
+      "wikipedia-zh-gaoshan",
+      "wu-altitude-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What high mountain means",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p25"
+        ]
+      },
+      {
+        "key": "taiwan-line",
+        "label": "Taiwan's thousand metres",
+        "sourceIds": [
+          "wikipedia-zh-gaoshan"
+        ]
+      },
+      {
+        "key": "elsewhere",
+        "label": "Where it promises less",
+        "sourceIds": [
+          "ren-altitude-2025"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How Taiwan went uphill",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p17",
+          "wikipedia-zh-gaoshan"
+        ]
+      },
+      {
+        "key": "altitude-why",
+        "label": "Cool air and a gentler leaf",
+        "sourceIds": [
+          "chen-altitude-2014",
+          "wu-altitude-2025"
+        ]
+      },
+      {
+        "key": "more-than-height",
+        "label": "What height does not settle",
+        "sourceIds": [
+          "ren-altitude-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hojicha",
+    "slug": "hojicha",
+    "kind": "tea_type",
+    "label": "Hojicha",
+    "visibility": "public",
+    "nativeName": "ほうじ茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-hojicha-en",
+      "zhu-roasted-green-tea-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What hojicha is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-hojicha-en"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A Kyoto answer to leftover leaf",
+        "sourceIds": [
+          "wikipedia-hojicha-en"
+        ]
+      },
+      {
+        "key": "roast-why",
+        "label": "What the roast builds",
+        "sourceIds": [
+          "zhu-roasted-green-tea-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "honey-fragrance",
     "slug": "honey-fragrance",
     "kind": "leaf_grade",
@@ -709,275 +956,6 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2017-07-p3",
           "hsmf-volatiles-2025",
           "wikipedia-huangshan-maofeng-zh-zh"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "huangshan-qunti-zhong",
-    "slug": "huangshan-qunti-zhong",
-    "kind": "cultivar",
-    "label": "Huangshan Qunti (seed grown population)",
-    "visibility": "public",
-    "nativeName": "黄山群体种",
-    "growsIn": "huangshan",
-    "leaf": "green",
-    "sourceIds": [
-      "huangshan-landraces-2025",
-      "huangshanzhong-translocation-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the Qunti is",
-        "sourceIds": [
-          "huangshan-landraces-2025"
-        ]
-      },
-      {
-        "key": "genetics-why",
-        "label": "Two groups, much in common",
-        "sourceIds": [
-          "huangshan-landraces-2025"
-        ]
-      },
-      {
-        "key": "decline",
-        "label": "Giving way to clones",
-        "sourceIds": [
-          "huangshan-landraces-2025"
-        ]
-      },
-      {
-        "key": "place-why",
-        "label": "The same plant moved north",
-        "sourceIds": [
-          "huangshanzhong-translocation-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "huoshan-huangya",
-    "slug": "huoshan-huangya",
-    "kind": "tea_type",
-    "label": "Huoshan Huangya",
-    "visibility": "public",
-    "nativeName": "霍山黄芽",
-    "parentId": "yellow",
-    "madeIn": [
-      "anhui"
-    ],
-    "leaf": "yellow",
-    "sourceIds": [
-      "pingyang-yellowing-2025",
-      "wiki-huoshan-zh",
-      "wikipedia-huoshan-huangya-en",
-      "zhai-twelve-yellow-teas-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Huoshan's yellow sprout",
-        "sourceIds": [
-          "wiki-huoshan-zh",
-          "wikipedia-huoshan-huangya-en"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "An old name, a later tea",
-        "sourceIds": [
-          "wiki-huoshan-zh"
-        ]
-      },
-      {
-        "key": "cousin",
-        "label": "Not the large leaf yellow",
-        "sourceIds": [
-          "zhai-twelve-yellow-teas-2024"
-        ]
-      },
-      {
-        "key": "yellowing-why",
-        "label": "Warmer, damper, shorter",
-        "sourceIds": [
-          "pingyang-yellowing-2025"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wiki-huoshan-zh",
-          "wikipedia-huoshan-huangya-en"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "huqiu-township-anxi",
-    "slug": "huqiu-township-anxi",
-    "kind": "tea_area",
-    "label": "Huqiu",
-    "visibility": "public",
-    "nativeName": "虎邱镇",
-    "parentId": "anxi",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "wang-anxi-six-2026",
-      "wiki-huqiu-town-zh",
-      "wikipedia-en-huangjin-gui-2023"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "The town called Huqiu",
-        "sourceIds": [
-          "wiki-huqiu-town-zh"
-        ]
-      },
-      {
-        "key": "huang-jin-gui-history",
-        "label": "Where Huang Jin Gui began",
-        "sourceIds": [
-          "wikipedia-en-huangjin-gui-2023"
-        ]
-      },
-      {
-        "key": "one-garden-why",
-        "label": "One garden, six bushes",
-        "sourceIds": [
-          "wang-anxi-six-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "india",
-    "slug": "india",
-    "kind": "major_region",
-    "label": "India",
-    "visibility": "public",
-    "nativeName": "印度",
-    "leaf": "red",
-    "sourceIds": [
-      "three-domestications-plos-2016",
-      "wikipedia-history-tea-india",
-      "wikipedia-nilgiri-tea"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where India's tea grows",
-        "sourceIds": [
-          "wikipedia-history-tea-india"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "Three names, three landscapes",
-        "sourceIds": [
-          "wikipedia-history-tea-india",
-          "wikipedia-nilgiri-tea"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How an industry was built",
-        "sourceIds": [
-          "wikipedia-history-tea-india"
-        ]
-      },
-      {
-        "key": "two-teas-why",
-        "label": "Two teas domesticated apart",
-        "sourceIds": [
-          "three-domestications-plos-2016"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "insect-tea",
-    "slug": "insect-tea",
-    "kind": "leaf_grade",
-    "label": "Insect tea",
-    "visibility": "public",
-    "nativeName": "虫茶",
-    "classOf": "own",
-    "leaf": "dark",
-    "sourceIds": [
-      "insect-tea-hawk-tea-2026",
-      "liubao-insect-tea-2024",
-      "sina-lao-cha-po-2018"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Yes, it is droppings",
-        "sourceIds": [
-          "insect-tea-hawk-tea-2026"
-        ]
-      },
-      {
-        "key": "making-story",
-        "label": "A basket nobody opened",
-        "sourceIds": []
-      },
-      {
-        "key": "liubao",
-        "label": "The one that is really tea",
-        "sourceIds": [
-          "liubao-insect-tea-2024",
-          "sina-lao-cha-po-2018"
-        ]
-      },
-      {
-        "key": "science-why",
-        "label": "Fifty days of eating",
-        "sourceIds": [
-          "insect-tea-hawk-tea-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "inzatsu-131",
-    "slug": "inzatsu-131",
-    "kind": "cultivar",
-    "label": "Inzatsu 131",
-    "visibility": "public",
-    "nativeName": "印雑131",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "japan-volatiles-2026",
-      "seimei-genome-2024",
-      "tea-ssr-map-2014"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Inzatsu 131 is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "seimei-genome-2024"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "The grape note",
-        "sourceIds": [
-          "japan-volatiles-2026"
-        ]
-      },
-      {
-        "key": "mapping",
-        "label": "A parent of the first tea gene map",
-        "sourceIds": [
-          "tea-ssr-map-2014"
         ]
       }
     ]

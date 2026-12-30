@@ -240,6 +240,7 @@ export const PART: readonly DraftReferencePage[] = [
       "aged-new-white-mice-2026",
       "netease-fuding-white-2022",
       "sina-old-shoumei-2014",
+      "sohu-white-tea-cakes-2017",
       "white-tea-storage-years-2024",
       "xu-white-tea-storage-2019"
     ],
@@ -256,6 +257,13 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "The cheap tea in the back of the tea house",
         "sourceIds": [
           "sina-old-shoumei-2014"
+        ]
+      },
+      {
+        "key": "cake-story",
+        "label": "The first cakes nobody wanted",
+        "sourceIds": [
+          "sohu-white-tea-cakes-2017"
         ]
       },
       {
@@ -914,69 +922,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "common-impressions",
         "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ba-xian",
-    "slug": "ba-xian",
-    "kind": "cultivar",
-    "label": "Ba Xian (Eight Immortals Dancong)",
-    "visibility": "public",
-    "nativeName": "八仙",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2018-07-p4",
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast",
-      "oolong-multispectral-2023",
-      "wikipedia-zh-pinghe"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "An orchid strain",
-        "sourceIds": []
-      },
-      {
-        "key": "name",
-        "label": "Eight crossing the sea",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "Eight cuttings that lived",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "One name, many bushes",
-        "sourceIds": [
-          "global-tea-hut-2018-07-p4"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "What the mother line shows",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "The other Ba Xian",
-        "sourceIds": [
-          "oolong-multispectral-2023",
-          "wikipedia-zh-pinghe"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
         "sourceIds": []
       }
     ]

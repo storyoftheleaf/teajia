@@ -81,6 +81,15 @@
     "nativeName": "バタバタ茶"
   },
   {
+    "id": "beigang-maojian",
+    "parent": "yellow",
+    "word": "Beigang Maojian",
+    "names": [
+      "Beigang Maojian"
+    ],
+    "nativeName": "北港毛尖"
+  },
+  {
     "id": "bi-luo-chun",
     "parent": "green",
     "word": "Bi Luo Chun",
@@ -99,6 +108,15 @@
       "chuanhong"
     ],
     "nativeName": "川红"
+  },
+  {
+    "id": "da-ye-qing",
+    "parent": "yellow",
+    "word": "Da Ye Qing",
+    "names": [
+      "Da Ye Qing"
+    ],
+    "nativeName": "廣東大葉青"
   },
   {
     "id": "dancong",
@@ -189,6 +207,15 @@
     "nativeName": "碁石茶"
   },
   {
+    "id": "gong-mei",
+    "parent": "white",
+    "word": "Gong Mei",
+    "names": [
+      "Gong Mei"
+    ],
+    "nativeName": "貢眉"
+  },
+  {
     "id": "gui-fei",
     "parent": "oolong",
     "word": "Gui Fei",
@@ -227,6 +254,15 @@
     "nativeName": "玉露"
   },
   {
+    "id": "hei-brick",
+    "parent": "dark",
+    "word": "Hei brick",
+    "names": [
+      "Hei brick"
+    ],
+    "nativeName": "黑磚"
+  },
+  {
     "id": "hojicha",
     "parent": "green",
     "word": "Hojicha",
@@ -253,6 +289,15 @@
       "Huangshan Maofeng"
     ],
     "nativeName": "黄山毛峰"
+  },
+  {
+    "id": "huoshan-huangdacha",
+    "parent": "yellow",
+    "word": "Huoshan Huangdacha",
+    "names": [
+      "Huoshan Huangdacha"
+    ],
+    "nativeName": "霍山黃大茶"
   },
   {
     "id": "huoshan-huangya",
@@ -434,6 +479,24 @@
     "nativeName": "蒙顶黄芽"
   },
   {
+    "id": "mi-brick",
+    "parent": "red",
+    "word": "Mi brick",
+    "names": [
+      "Mi brick"
+    ],
+    "nativeName": "米磚"
+  },
+  {
+    "id": "mogan-huangya",
+    "parent": "yellow",
+    "word": "Mogan Huangya",
+    "names": [
+      "Mogan Huangya"
+    ],
+    "nativeName": "莫干黃芽"
+  },
+  {
     "id": "moonlight-white",
     "parent": "white",
     "word": "Moonlight White",
@@ -478,6 +541,15 @@
       "Oriental Beauty"
     ],
     "nativeName": "东方美人"
+  },
+  {
+    "id": "pingyang-huang-tang",
+    "parent": "yellow",
+    "word": "Pingyang Huang Tang",
+    "names": [
+      "Pingyang Huang Tang"
+    ],
+    "nativeName": "平陽黃湯"
   },
   {
     "id": "qing-zhuan",
@@ -634,6 +706,15 @@
     "nativeName": "铁观音"
   },
   {
+    "id": "weishan-maojian",
+    "parent": "yellow",
+    "word": "Weishan Maojian",
+    "names": [
+      "Weishan Maojian"
+    ],
+    "nativeName": "溈山毛尖"
+  },
+  {
     "id": "wenshan-baozhong",
     "parent": "oolong",
     "word": "Wenshan Baozhong",
@@ -701,6 +782,15 @@
       "Yongchun Fo Shou"
     ],
     "nativeName": "永春佛手"
+  },
+  {
+    "id": "yuan-an-luyuan",
+    "parent": "yellow",
+    "word": "Luyuan Maojian",
+    "names": [
+      "Luyuan Maojian"
+    ],
+    "nativeName": "遠安鹿苑"
   },
   {
     "id": "yunnan-white",

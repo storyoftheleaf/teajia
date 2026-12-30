@@ -68,6 +68,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9933740/"
   },
   {
+    "sourceId": "anqing-evening-huangdacha-2023",
+    "publisher": "Anqing Evening News",
+    "publisherRoleLabel": "Memoir",
+    "title": "The big yellow tea I remember",
+    "author": "",
+    "publishedDate": "2023-08-08",
+    "url": "https://blog.sina.com.cn/s/blog_614100d10102z22m.html"
+  },
+  {
     "sourceId": "assamica-ancient-trees-plant-diversity-2024",
     "publisher": "Plant Diversity",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -327,6 +336,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.chinacoop.gov.cn/news.html?aid=1752516"
+  },
+  {
+    "sourceId": "china-news-four-churns-2025",
+    "publisher": "China News Service",
+    "publisherRoleLabel": "News feature",
+    "title": "The four butter tea churns of Mima Dunzhu’s family",
+    "author": "Gongsang Wangmu, Suolang Nima",
+    "publishedDate": "2025-03-29",
+    "url": "https://m.163.com/dy/article/JRTHVPM4055040N3.html"
   },
   {
     "sourceId": "china-news-li-xingchang-2010",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Ge Y",
     "publishedDate": "2016-06",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4895823/"
-  },
-  {
-    "sourceId": "genomic-barcodes-thea-2025",
-    "publisher": "Peer-reviewed article",
-    "publisherRoleLabel": "Original research",
-    "title": "Genomic DNA barcodes provide novel insights into species delimitation in the complex Camellia sect. Thea (Theaceae)",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12044775/"
-  },
-  {
-    "sourceId": "ginseng-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Ginseng",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Ginseng"
   }
 ];

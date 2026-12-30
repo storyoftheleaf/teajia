@@ -5,6 +5,192 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "da-hong-pao",
+    "slug": "da-hong-pao",
+    "kind": "cultivar",
+    "label": "Da Hong Pao",
+    "visibility": "public",
+    "nativeName": "大红袍",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites",
+      "dahongpao-zhwiki",
+      "global-tea-hut-2015-06-p23",
+      "global-tea-hut-2019-09-p37",
+      "global-tea-hut-2019-09-p45",
+      "liu-2022-oolong-chloroplast",
+      "wang-ssr-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "One name, three meanings",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p37",
+          "global-tea-hut-2019-09-p45"
+        ]
+      },
+      {
+        "key": "legend",
+        "label": "The red robe",
+        "sourceIds": [
+          "dahongpao-zhwiki",
+          "global-tea-hut-2015-06-p23"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From cliff to gardens",
+        "sourceIds": [
+          "dahongpao-zhwiki"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "Qi Dan and Bei Dou",
+        "sourceIds": [
+          "chen-2018-wuyi-metabolites",
+          "global-tea-hut-2019-09-p37"
+        ]
+      },
+      {
+        "key": "blend",
+        "label": "Why so much of it is a blend",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p37"
+        ]
+      },
+      {
+        "key": "dna-why",
+        "label": "Why DNA has not tidied this up",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45",
+          "liu-2022-oolong-chloroplast",
+          "wang-ssr-2016"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "dahongpao-zhwiki",
+          "global-tea-hut-2019-09-p45"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "da-li-cha",
+    "slug": "da-li-cha",
+    "kind": "cultivar",
+    "label": "Dali tea (Camellia taliensis)",
+    "visibility": "public",
+    "nativeName": "大理茶",
+    "growsIn": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "dali-yunkang-2024",
+      "ddrad-yunnan-2024",
+      "enwiki-taliensis",
+      "gao-2008-taliensis",
+      "li-2024-two-camellia",
+      "liu-2012-taliensis",
+      "zhao-2014-taliensis",
+      "zhwiki-protected-plants-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Dali tea is",
+        "sourceIds": [
+          "zhao-2014-taliensis"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "How it is told from tea",
+        "sourceIds": [
+          "li-2024-two-camellia",
+          "liu-2012-taliensis",
+          "zhao-2014-taliensis"
+        ]
+      },
+      {
+        "key": "origin",
+        "label": "Planted trees from the forest",
+        "sourceIds": [
+          "zhao-2014-taliensis"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A wild cousin in the family tree",
+        "sourceIds": [
+          "assamica-ancient-trees-plant-diversity-2024",
+          "ddrad-yunnan-2024",
+          "liu-2012-taliensis"
+        ]
+      },
+      {
+        "key": "chemistry-why",
+        "label": "Caffeine, catechins and tannins",
+        "sourceIds": [
+          "dali-yunkang-2024",
+          "gao-2008-taliensis",
+          "li-2024-two-camellia"
+        ]
+      },
+      {
+        "key": "protection-history",
+        "label": "A protected plant",
+        "sourceIds": [
+          "enwiki-taliensis",
+          "liu-2012-taliensis",
+          "zhwiki-protected-plants-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "da-wu-ye",
+    "slug": "da-wu-ye",
+    "kind": "cultivar",
+    "label": "Da Wu Ye",
+    "visibility": "public",
+    "nativeName": "大乌叶",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The big dark leaf",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23",
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "ba-xian-story",
+        "label": "The tree behind Ba Xian",
+        "sourceIds": []
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
     "id": "da-xue-shan",
     "slug": "da-xue-shan",
     "kind": "tea_area",
@@ -50,6 +236,33 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Da Xue Shan on a label",
         "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "da-ye-qing",
+    "slug": "da-ye-qing",
+    "kind": "tea_type",
+    "label": "Da Ye Qing",
+    "visibility": "public",
+    "nativeName": "廣東大葉青",
+    "parentId": "yellow",
+    "madeIn": [
+      "guangdong"
+    ],
+    "leaf": "yellow",
+    "sourceIds": [
+      "sohu-ten-yellow-teas-2020",
+      "sohu-yellow-tea-family-2019"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Called green, made yellow",
+        "sourceIds": [
+          "sohu-ten-yellow-teas-2020",
+          "sohu-yellow-tea-family-2019"
+        ]
       }
     ]
   },
@@ -758,191 +971,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "liu-2022-oolong-chloroplast"
         ]
-      }
-    ]
-  },
-  {
-    "id": "dongting-mountains-suzhou",
-    "slug": "dongting-mountains-suzhou",
-    "kind": "major_region",
-    "label": "Dongting Mountains",
-    "visibility": "public",
-    "nativeName": "洞庭山",
-    "leaf": "green",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023",
-      "wiki-biluochun-en"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Two hills in Lake Tai",
-        "sourceIds": [
-          "lei-biluochun-gwas-2023",
-          "wiki-biluochun-en"
-        ]
-      },
-      {
-        "key": "local-bushes",
-        "label": "The hills keep their own bushes",
-        "sourceIds": [
-          "lei-biluochun-gwas-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "dry-stored",
-    "slug": "dry-stored",
-    "kind": "leaf_grade",
-    "label": "Dry storage",
-    "visibility": "public",
-    "nativeName": "干仓",
-    "classOf": "any",
-    "leaf": "dark",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p49",
-      "global-tea-hut-2017-05-p31",
-      "global-tea-hut-2017-05-p35",
-      "global-tea-hut-2017-05-p45",
-      "netease-storage-cities-2024",
-      "zhang-storage-environments-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Where a tea grew old",
-        "sourceIds": []
-      },
-      {
-        "key": "storeroom-story",
-        "label": "The customers who didn’t mind the dust",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p31"
-        ]
-      },
-      {
-        "key": "cities",
-        "label": "Hong Kong, Guangdong, Malaysia, Kunming",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p31",
-          "global-tea-hut-2017-05-p45",
-          "netease-storage-cities-2024",
-          "zhang-storage-environments-2026"
-        ]
-      },
-      {
-        "key": "director-story",
-        "label": "The maker who met her own tea again",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p45"
-        ]
-      },
-      {
-        "key": "too-dry",
-        "label": "When it is too dry",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p49",
-          "global-tea-hut-2017-05-p35"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "enshi-yulu",
-    "slug": "enshi-yulu",
-    "kind": "tea_type",
-    "label": "Enshi Yulu",
-    "visibility": "public",
-    "nativeName": "恩施玉露",
-    "parentId": "green",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "ihchina-enshi-yulu",
-      "peoples-daily-enshi-2023",
-      "tea-society-enshi-yulu-2020"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Enshi Yulu is",
-        "sourceIds": [
-          "ihchina-enshi-yulu",
-          "tea-society-enshi-yulu-2020"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "One word changed in the war",
-        "sourceIds": [
-          "ihchina-enshi-yulu",
-          "tea-society-enshi-yulu-2020"
-        ]
-      },
-      {
-        "key": "revival",
-        "label": "Go over the old",
-        "sourceIds": [
-          "peoples-daily-enshi-2023",
-          "tea-society-enshi-yulu-2020"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "farmhouse-liu-bao",
-    "slug": "farmhouse-liu-bao",
-    "kind": "leaf_grade",
-    "label": "Farmhouse Liu Bao",
-    "visibility": "public",
-    "nativeName": "农家六堡茶",
-    "parentId": "liu-bao",
-    "classOf": "liu-bao",
-    "leaf": "dark",
-    "sourceIds": [
-      "sina-lao-cha-po-2018",
-      "sohu-farmhouse-liubao-2017",
-      "sohu-farmhouse-market-2017"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Liu Bao that never went to a factory",
-        "sourceIds": [
-          "sohu-farmhouse-market-2017"
-        ]
-      },
-      {
-        "key": "chicken-story",
-        "label": "White chicken and soy sauce chicken",
-        "sourceIds": [
-          "sohu-farmhouse-market-2017"
-        ]
-      },
-      {
-        "key": "old-tea-wife",
-        "label": "The old tea wife",
-        "sourceIds": [
-          "sina-lao-cha-po-2018",
-          "sohu-farmhouse-liubao-2017"
-        ]
-      },
-      {
-        "key": "kitchen-smoke",
-        "label": "Smoke from the stove",
-        "sourceIds": [
-          "sohu-farmhouse-liubao-2017"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

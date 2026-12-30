@@ -5,6 +5,191 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "dongting-mountains-suzhou",
+    "slug": "dongting-mountains-suzhou",
+    "kind": "major_region",
+    "label": "Dongting Mountains",
+    "visibility": "public",
+    "nativeName": "洞庭山",
+    "leaf": "green",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023",
+      "wiki-biluochun-en"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Two hills in Lake Tai",
+        "sourceIds": [
+          "lei-biluochun-gwas-2023",
+          "wiki-biluochun-en"
+        ]
+      },
+      {
+        "key": "local-bushes",
+        "label": "The hills keep their own bushes",
+        "sourceIds": [
+          "lei-biluochun-gwas-2023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dry-stored",
+    "slug": "dry-stored",
+    "kind": "leaf_grade",
+    "label": "Dry storage",
+    "visibility": "public",
+    "nativeName": "干仓",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p49",
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-05-p35",
+      "global-tea-hut-2017-05-p45",
+      "netease-storage-cities-2024",
+      "zhang-storage-environments-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Where a tea grew old",
+        "sourceIds": []
+      },
+      {
+        "key": "storeroom-story",
+        "label": "The customers who didn’t mind the dust",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p31"
+        ]
+      },
+      {
+        "key": "cities",
+        "label": "Hong Kong, Guangdong, Malaysia, Kunming",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p31",
+          "global-tea-hut-2017-05-p45",
+          "netease-storage-cities-2024",
+          "zhang-storage-environments-2026"
+        ]
+      },
+      {
+        "key": "director-story",
+        "label": "The maker who met her own tea again",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p45"
+        ]
+      },
+      {
+        "key": "too-dry",
+        "label": "When it is too dry",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p49",
+          "global-tea-hut-2017-05-p35"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "enshi-yulu",
+    "slug": "enshi-yulu",
+    "kind": "tea_type",
+    "label": "Enshi Yulu",
+    "visibility": "public",
+    "nativeName": "恩施玉露",
+    "parentId": "green",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "ihchina-enshi-yulu",
+      "peoples-daily-enshi-2023",
+      "tea-society-enshi-yulu-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Enshi Yulu is",
+        "sourceIds": [
+          "ihchina-enshi-yulu",
+          "tea-society-enshi-yulu-2020"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "One word changed in the war",
+        "sourceIds": [
+          "ihchina-enshi-yulu",
+          "tea-society-enshi-yulu-2020"
+        ]
+      },
+      {
+        "key": "revival",
+        "label": "Go over the old",
+        "sourceIds": [
+          "peoples-daily-enshi-2023",
+          "tea-society-enshi-yulu-2020"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "farmhouse-liu-bao",
+    "slug": "farmhouse-liu-bao",
+    "kind": "leaf_grade",
+    "label": "Farmhouse Liu Bao",
+    "visibility": "public",
+    "nativeName": "农家六堡茶",
+    "parentId": "liu-bao",
+    "classOf": "liu-bao",
+    "leaf": "dark",
+    "sourceIds": [
+      "sina-lao-cha-po-2018",
+      "sohu-farmhouse-liubao-2017",
+      "sohu-farmhouse-market-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Liu Bao that never went to a factory",
+        "sourceIds": [
+          "sohu-farmhouse-market-2017"
+        ]
+      },
+      {
+        "key": "chicken-story",
+        "label": "White chicken and soy sauce chicken",
+        "sourceIds": [
+          "sohu-farmhouse-market-2017"
+        ]
+      },
+      {
+        "key": "old-tea-wife",
+        "label": "The old tea wife",
+        "sourceIds": [
+          "sina-lao-cha-po-2018",
+          "sohu-farmhouse-liubao-2017"
+        ]
+      },
+      {
+        "key": "kitchen-smoke",
+        "label": "Smoke from the stove",
+        "sourceIds": [
+          "sohu-farmhouse-liubao-2017"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "fengqing",
     "slug": "fengqing",
     "kind": "tea_area",
@@ -791,167 +976,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "common-impressions",
         "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "goko",
-    "slug": "goko",
-    "kind": "cultivar",
-    "label": "Goko",
-    "visibility": "public",
-    "nativeName": "ごこう",
-    "growsIn": "uji",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Goko is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "landrace",
-        "label": "Out of the seed gardens",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "golden-bull",
-    "slug": "golden-bull",
-    "kind": "leaf_grade",
-    "label": "Golden Bull",
-    "visibility": "draft",
-    "nativeName": "金牛",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "what-it-is",
-        "label": "A product name, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "maker",
-        "label": "Who Hengfengyuan is",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "golden-flower",
-    "slug": "golden-flower",
-    "kind": "leaf_grade",
-    "label": "Golden flowers",
-    "visibility": "public",
-    "nativeName": "金花",
-    "classOf": "any",
-    "leaf": "dark",
-    "sourceIds": [
-      "chen-2017",
-      "chinanews-fu-brick-2014",
-      "ge-2016",
-      "global-tea-hut-2015-12-p11",
-      "hu-2024",
-      "ma-2026",
-      "netease-fu-brick-2025",
-      "yan-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What golden flowers are",
-        "sourceIds": [
-          "ge-2016",
-          "global-tea-hut-2015-12-p11"
-        ]
-      },
-      {
-        "key": "fungus-name",
-        "label": "The name of the fungus",
-        "sourceIds": [
-          "chen-2017",
-          "hu-2024"
-        ]
-      },
-      {
-        "key": "flowering",
-        "label": "How the flowering is raised",
-        "sourceIds": [
-          "ge-2016",
-          "yan-2026"
-        ]
-      },
-      {
-        "key": "three-cannots-story",
-        "label": "Three reasons it could never be made in Hunan",
-        "sourceIds": [
-          "chinanews-fu-brick-2014",
-          "netease-fu-brick-2025"
-        ]
-      },
-      {
-        "key": "chemistry-why",
-        "label": "Why it changes the tea",
-        "sourceIds": [
-          "hu-2024",
-          "ma-2026",
-          "yan-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2015-12-p11",
-          "yan-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gong-jin",
-    "slug": "gong-jin",
-    "kind": "leaf_grade",
-    "label": "Gong Jin",
-    "visibility": "draft",
-    "nativeName": "贡金",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A selling name, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "where-seen",
-        "label": "Where the word turns up",
-        "sourceIds": []
-      },
-      {
-        "key": "not-gong-ting",
-        "label": "Do not read it as Gong Ting",
-        "sourceIds": []
-      },
-      {
-        "key": "not-established",
-        "label": "What is not established",
         "sourceIds": []
       }
     ]

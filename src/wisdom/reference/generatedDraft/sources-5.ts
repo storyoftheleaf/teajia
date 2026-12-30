@@ -5,6 +5,87 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "osmanthus-moisture-2026",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "A novel tea nurturing flowers perspective: tea dhool moisture-controlled preservation of Osmanthus vitality for superior scented tea aroma",
+    "author": "Pan Y and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269822/"
+  },
+  {
+    "sourceId": "ou-meizhan-2025",
+    "publisher": "Science and Technology of Food Industry",
+    "publisherRoleLabel": "Original research",
+    "title": "Key Aromatic Compounds Analysis of Meizhan Tea Based on SBSE-GC-O-MS Technology",
+    "author": "Ou Xiaoxi, Huang Huiqing et al.",
+    "publishedDate": "2025-01",
+    "url": "https://doaj.org/article/b6ba520b6db74b5da07494371c9f0a24"
+  },
+  {
+    "sourceId": "paper-bai-juyi-lushan",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "History feature",
+    "title": "Three dreams of you last night: Bai Juyi and Yuan Zhen",
+    "author": "",
+    "publishedDate": "2021-01-05",
+    "url": "https://www.thepaper.cn/newsDetail_forward_10595716"
+  },
+  {
+    "sourceId": "paper-dian-hong-war-2020",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "History feature",
+    "title": "Dian Hong, then and now, and its wartime story",
+    "author": "",
+    "publishedDate": "2020-12-22",
+    "url": "https://www.thepaper.cn/newsDetail_forward_10500451"
+  },
+  {
+    "sourceId": "paper-lushan-clouds-2024",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "Weather service article",
+    "title": "Lushan, China’s capital of cloud",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://m.thepaper.cn/newsDetail_forward_27211430"
+  },
+  {
+    "sourceId": "paper-tongmu-park-2019",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "News report",
+    "title": "Between the national park and the tea gardens of Wuyi",
+    "author": "",
+    "publishedDate": "2019-09-23",
+    "url": "https://www.thepaper.cn/newsDetail_forward_4479417"
+  },
+  {
+    "sourceId": "paper-yinghong-jinhao",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "Tea institute article",
+    "title": "From golden down to golden fur: the story of Yinghong No. 9",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://www.thepaper.cn/newsDetail_forward_22773700"
+  },
+  {
+    "sourceId": "peoples-daily-an-cha-2019",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "History feature",
+    "title": "An Cha, the fragrance picked up again",
+    "author": "Si Xiong",
+    "publishedDate": "2019-06-22",
+    "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm"
+  },
+  {
+    "sourceId": "peoples-daily-buyang-2019",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "Travel feature",
+    "title": "Buyang, a Dong village that smells of tea",
+    "author": "Wu Lianxun",
+    "publishedDate": "2019-11-15",
+    "url": "https://paper.people.com.cn/rmrbhwb/html/2019-11/15/content_1956041.htm"
+  },
+  {
     "sourceId": "peoples-daily-enshi-2023",
     "publisher": "People’s Daily",
     "publisherRoleLabel": "News report",
@@ -293,6 +374,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml"
   },
   {
+    "sourceId": "rmzxw-yonghu-2018",
+    "publisher": "People’s Political Consultative Conference Net",
+    "publisherRoleLabel": "News feature",
+    "title": "Wu Yinrong grows tribute tea on the shore of Yonghu",
+    "author": "",
+    "publishedDate": "2018-05-04",
+    "url": "https://www.rmzxw.com.cn/c/2018-05-04/2043589.shtml"
+  },
+  {
     "sourceId": "roast-volatiles-2023",
     "publisher": "Current Research in Food Science",
     "publisherRoleLabel": "Original research",
@@ -426,6 +516,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2015-07-06",
     "url": "https://blog.sina.com.cn/s/blog_98d238a90102vr0o.html"
+  },
+  {
+    "sourceId": "sina-flea-market-brick",
+    "publisher": "A traveller’s blog, on Sina",
+    "publisherRoleLabel": "Personal essay",
+    "title": "Zhaoliqiao brick tea",
+    "author": "",
+    "publishedDate": "2019-04-14",
+    "url": "https://blog.sina.com.cn/s/blog_40d0bd8d0102zmvf.html"
   },
   {
     "sourceId": "sina-ganpu-doubts-2022",
@@ -662,6 +761,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/279933785_99921346"
   },
   {
+    "sourceId": "sohu-baishaxi-qianliang-2021",
+    "publisher": "Baishaxi tea factory, on Sohu",
+    "publisherRoleLabel": "Factory history",
+    "title": "The thousand tael roll at Baishaxi",
+    "author": "",
+    "publishedDate": "2021-08-31",
+    "url": "https://www.sohu.com/a/486753228_99926623"
+  },
+  {
     "sourceId": "sohu-bamboo-tea-2016",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -669,6 +777,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2016-10-21",
     "url": "https://www.sohu.com/a/116795142_388929"
+  },
+  {
+    "sourceId": "sohu-butter-tea-legend-2022",
+    "publisher": "Qizheng Zangyu, on Sohu",
+    "publisherRoleLabel": "Food guide",
+    "title": "What Tibetans eat and drink",
+    "author": "",
+    "publishedDate": "2022-01-03",
+    "url": "https://www.sohu.com/a/514103926_120608505"
   },
   {
     "sourceId": "sohu-chuanhong-2023",
@@ -786,122 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026-10-21",
     "url": "https://www.sohu.com/a/1090789547_121123844"
-  },
-  {
-    "sourceId": "sohu-guiping-xishan-2020",
-    "publisher": "Guiping Jiefang, on Sohu",
-    "publisherRoleLabel": "Local history feature",
-    "title": "Guiping Xishan tea and its thousand years",
-    "author": "",
-    "publishedDate": "2020-11-12",
-    "url": "https://www.sohu.com/a/431402720_120053185"
-  },
-  {
-    "sourceId": "sohu-huang-pian-2018",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Yellow leaf from old trees",
-    "author": "",
-    "publishedDate": "2018-12-28",
-    "url": "https://www.sohu.com/a/775856882_121894856"
-  },
-  {
-    "sourceId": "sohu-human-puer-2019",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Book extract",
-    "title": "A tea light in taste and scented like lotus",
-    "author": "",
-    "publishedDate": "2019-01-05",
-    "url": "https://m.sohu.com/a/286925641_99926724/"
-  },
-  {
-    "sourceId": "sohu-jiuqu-2020",
-    "publisher": "Hanlin Tea House, on Sohu",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Jiu Qu Hong Mei, the red tea of the Republic years",
-    "author": "",
-    "publishedDate": "2020-05-21",
-    "url": "https://www.sohu.com/a/396642099_99909821"
-  },
-  {
-    "sourceId": "sohu-kunming-iron-cake-2024",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The Kunming iron cake",
-    "author": "",
-    "publishedDate": "2024-07-31",
-    "url": "https://m.sohu.com/a/797437355_563023/"
-  },
-  {
-    "sourceId": "sohu-kunming-ripe-tea-2025",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The first ripe tea, a taste from Kunming",
-    "author": "",
-    "publishedDate": "2025-03-04",
-    "url": "https://m.sohu.com/a/866519030_121124791/"
-  },
-  {
-    "sourceId": "sohu-li-guzhuang-2022",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea producer",
-    "title": "1900, the year Li Ji Gu Zhuang began",
-    "author": "",
-    "publishedDate": "2022-08-03",
-    "url": "https://www.sohu.com/a/570444880_120671058"
-  },
-  {
-    "sourceId": "sohu-lingyun-2022",
-    "publisher": "Guangxi Haoye, on Sohu",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Lingyun white down",
-    "author": "",
-    "publishedDate": "2022-05-13",
-    "url": "https://www.sohu.com/a/546717401_120077001"
-  },
-  {
-    "sourceId": "sohu-mangfei-name-2018",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Mangfei, the story of an odd name",
-    "author": "",
-    "publishedDate": "2018-06-12",
-    "url": "https://www.sohu.com/a/235222372_822855"
-  },
-  {
-    "sourceId": "sohu-mangfei-village-2022",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Mangfei, one of the four small dragons of Lincang",
-    "author": "",
-    "publishedDate": "2022-06-15",
-    "url": "https://www.sohu.com/a/557353040_121394196"
-  },
-  {
-    "sourceId": "sohu-moonlight-white-2016",
-    "publisher": "Qijian Tea, on Sohu",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Yunnan’s odd white teas: Moonlight White and dragon pearls",
-    "author": "Lao Yang",
-    "publishedDate": "2016-10-25",
-    "url": "https://www.sohu.com/a/117167897_388929"
-  },
-  {
-    "sourceId": "sohu-old-tie-guan-yin-2023",
-    "publisher": "Shenzhou Chayun, on Sohu",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "What is old Tie Guan Yin?",
-    "author": "",
-    "publishedDate": "2023-12-18",
-    "url": "https://www.sohu.com/a/744919220_99926623"
-  },
-  {
-    "sourceId": "sohu-pasha-2019",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The Pasha tea mountain",
-    "author": "",
-    "publishedDate": "2019-10-19",
-    "url": "https://www.sohu.com/a/348173654_275941"
   }
 ];

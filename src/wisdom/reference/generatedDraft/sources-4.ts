@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "leaf-size-gwas-2020",
+    "publisher": "PeerJ",
+    "publisherRoleLabel": "Original research",
+    "title": "Development of core-collections for Guizhou tea genetic resources and GWAS of leaf size using SNP developed by genotyping-by-sequencing",
+    "author": "Niu Suzhen and others",
+    "publishedDate": "2020",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7075365/"
+  },
+  {
+    "sourceId": "lee-its2-2017",
+    "publisher": "Journal of Food and Drug Analysis",
+    "publisherRoleLabel": "Original research",
+    "title": "DNA barcode and identification of the varieties and provenances of Taiwan domestic and imported made teas using ribosomal internal transcribed spacer 2 sequences",
+    "author": "Lee SC et al.",
+    "publishedDate": "2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9332525/"
+  },
+  {
+    "sourceId": "lei-biluochun-gwas-2023",
+    "publisher": "Plants",
+    "publisherRoleLabel": "Original research",
+    "title": "Genome-Wide Association Studies of Biluochun Tea Plant Populations in Dongting Mountain",
+    "author": "Lei Xiaogang et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10650078/"
+  },
+  {
+    "sourceId": "li-2016",
+    "publisher": "Plant Physiology and Biochemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Developmental changes in carbon and nitrogen metabolism affect tea quality in different leaf position",
+    "author": "Li Zhi-Xin",
+    "publishedDate": "2016-09",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27380366/"
+  },
+  {
     "sourceId": "li-2024-two-camellia",
     "publisher": "Biomolecules",
     "publisherRoleLabel": "Original research",
@@ -120,6 +156,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Lin Shaoxiong et al.",
     "publishedDate": "2026-07",
     "url": "https://www.mdpi.com/2311-7524/12/8/939"
+  },
+  {
+    "sourceId": "lin-jintuan-gong-mei",
+    "publisher": "China Tea Industry, on Sohu",
+    "publisherRoleLabel": "Local history study",
+    "title": "On Gong Mei white tea",
+    "author": "Lin Jintuan",
+    "publishedDate": "2026-03-31",
+    "url": "https://m.sohu.com/a/1003398381_123884"
   },
   {
     "sourceId": "lin-meizhan-2022",
@@ -572,6 +617,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.sina.com.cn/s/blog_485b612b0102vpij.html"
   },
   {
+    "sourceId": "national-humanity-history-yangloudong-2023",
+    "publisher": "National Humanity History, on The Paper",
+    "publisherRoleLabel": "Magazine history",
+    "title": "St Petersburg, ten thousand li away, once drank the tea of Chibi",
+    "author": "Guo Yemin",
+    "publishedDate": "2023-10-13",
+    "url": "https://m.thepaper.cn/newsDetail_forward_24907778"
+  },
+  {
     "sourceId": "ncmb-guifei",
     "publisher": "National Cultural Memory Bank, Taiwan",
     "publisherRoleLabel": "Museum record",
@@ -689,6 +743,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
   },
   {
+    "sourceId": "netease-mogan-2024",
+    "publisher": "Shenzhou Chayun, on NetEase",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "What kind of tea is Mogan Huangya?",
+    "author": "",
+    "publishedDate": "2024-06-19",
+    "url": "https://www.163.com/dy/article/J51KFKAP0518HKK2.html"
+  },
+  {
     "sourceId": "netease-ninghong-2026",
     "publisher": "Shenzhou Chayun, on NetEase",
     "publisherRoleLabel": "Specialist editorial",
@@ -705,6 +768,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025-10-10",
     "url": "https://www.163.com/dy/article/KBGE9G7C0518HKK2.html"
+  },
+  {
+    "sourceId": "netease-pingyang-2022",
+    "publisher": "Mingbian, on NetEase",
+    "publisherRoleLabel": "News feature",
+    "title": "Pingyang Huang Tang: an old craft made new",
+    "author": "",
+    "publishedDate": "2022-05-30",
+    "url": "https://m.163.com/dy/article/H8KPO64N05149VHU.html"
+  },
+  {
+    "sourceId": "netease-small-yellow-2023",
+    "publisher": "A tea writer on NetEase",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Small leaf yellow teas: Luyuan and Haimagong",
+    "author": "",
+    "publishedDate": "2023-07-16",
+    "url": "https://m.163.com/dy/article/I9NQCUKG0556337U.html"
   },
   {
     "sourceId": "netease-storage-cities-2024",
@@ -822,86 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Zhang J and others",
     "publishedDate": "2024",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11431753/"
-  },
-  {
-    "sourceId": "osmanthus-moisture-2026",
-    "publisher": "npj Science of Food",
-    "publisherRoleLabel": "Original research",
-    "title": "A novel tea nurturing flowers perspective: tea dhool moisture-controlled preservation of Osmanthus vitality for superior scented tea aroma",
-    "author": "Pan Y and others",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269822/"
-  },
-  {
-    "sourceId": "ou-meizhan-2025",
-    "publisher": "Science and Technology of Food Industry",
-    "publisherRoleLabel": "Original research",
-    "title": "Key Aromatic Compounds Analysis of Meizhan Tea Based on SBSE-GC-O-MS Technology",
-    "author": "Ou Xiaoxi, Huang Huiqing et al.",
-    "publishedDate": "2025-01",
-    "url": "https://doaj.org/article/b6ba520b6db74b5da07494371c9f0a24"
-  },
-  {
-    "sourceId": "paper-bai-juyi-lushan",
-    "publisher": "The Paper",
-    "publisherRoleLabel": "History feature",
-    "title": "Three dreams of you last night: Bai Juyi and Yuan Zhen",
-    "author": "",
-    "publishedDate": "2021-01-05",
-    "url": "https://www.thepaper.cn/newsDetail_forward_10595716"
-  },
-  {
-    "sourceId": "paper-dian-hong-war-2020",
-    "publisher": "The Paper",
-    "publisherRoleLabel": "History feature",
-    "title": "Dian Hong, then and now, and its wartime story",
-    "author": "",
-    "publishedDate": "2020-12-22",
-    "url": "https://www.thepaper.cn/newsDetail_forward_10500451"
-  },
-  {
-    "sourceId": "paper-lushan-clouds-2024",
-    "publisher": "The Paper",
-    "publisherRoleLabel": "Weather service article",
-    "title": "Lushan, China’s capital of cloud",
-    "author": "",
-    "publishedDate": "2024",
-    "url": "https://m.thepaper.cn/newsDetail_forward_27211430"
-  },
-  {
-    "sourceId": "paper-tongmu-park-2019",
-    "publisher": "The Paper",
-    "publisherRoleLabel": "News report",
-    "title": "Between the national park and the tea gardens of Wuyi",
-    "author": "",
-    "publishedDate": "2019-09-23",
-    "url": "https://www.thepaper.cn/newsDetail_forward_4479417"
-  },
-  {
-    "sourceId": "paper-yinghong-jinhao",
-    "publisher": "The Paper",
-    "publisherRoleLabel": "Tea institute article",
-    "title": "From golden down to golden fur: the story of Yinghong No. 9",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://www.thepaper.cn/newsDetail_forward_22773700"
-  },
-  {
-    "sourceId": "peoples-daily-an-cha-2019",
-    "publisher": "People’s Daily Overseas Edition",
-    "publisherRoleLabel": "History feature",
-    "title": "An Cha, the fragrance picked up again",
-    "author": "Si Xiong",
-    "publishedDate": "2019-06-22",
-    "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm"
-  },
-  {
-    "sourceId": "peoples-daily-buyang-2019",
-    "publisher": "People’s Daily Overseas Edition",
-    "publisherRoleLabel": "Travel feature",
-    "title": "Buyang, a Dong village that smells of tea",
-    "author": "Wu Lianxun",
-    "publishedDate": "2019-11-15",
-    "url": "https://paper.people.com.cn/rmrbhwb/html/2019-11/15/content_1956041.htm"
   }
 ];
