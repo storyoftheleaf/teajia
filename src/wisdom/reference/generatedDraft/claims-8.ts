@@ -5,6 +5,43 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "ben-shan:plant",
+    "pageId": "ben-shan",
+    "sectionKey": "plant",
+    "label": "How to tell the two bushes apart",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Field traits against Tie Guan Yin",
+    "text": "Side by side, Ben Shan wakes earlier in spring than Tie Guan Yin and is picked earlier. Its buds are light green where Tie Guan Yin's are purple, with less of the pigment anthocyanin, and its leaves are shorter and wider. The leaves are thick like Tie Guan Yin's, but the bush is described as less hardy and more particular about where it will thrive.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "guo-tieguanyin-benshan-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Field traits against Tie Guan Yin",
+        "text": "Side by side, Ben Shan wakes earlier in spring than Tie Guan Yin and is picked earlier. Its buds are light green where Tie Guan Yin's are purple, with less of the pigment anthocyanin, and its leaves are shorter and wider. The leaves are thick like Tie Guan Yin's, but the bush is described as less hardy and more particular about where it will thrive.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Measured side by side in 2019; hardiness from the 2018 article",
+        "evidenceIds": [
+          "EVIDENCE-E0CD346146A6BAB58DE74333",
+          "EVIDENCE-DBBA87A5C71BEC94348E304F",
+          "EVIDENCE-63323EE014E8DA24343243CB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "benifuki:catechins-why",
     "pageId": "benifuki",
     "sectionKey": "catechins-why",
@@ -921,49 +958,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
         "approvedAt": "2026-12-23",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Mengku large leaf raw pu’er, rock sugar sweetness, quick return, salivation and light bitterness are all in the agreed list (point 5), told as reputation.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bingdao:known-for-line",
-    "pageId": "bingdao",
-    "sectionKey": "known-for-line",
-    "label": "Bingdao in the cup",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
-    "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
-        "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Rock sugar sweetness and light bitterness are the reputation the research agrees on (5+ and 4 of 6), told as the village name, not a lot.",
         "evidenceIds": []
       }
     ],

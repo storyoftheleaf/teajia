@@ -216,7 +216,9 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "global-tea-hut-2014-09-p15",
       "global-tea-hut-2018-12-p19",
-      "li-pile-aroma-2024"
+      "li-pile-aroma-2024",
+      "sina-golden-needle-2013",
+      "sohu-human-puer-2019"
     ],
     "sections": [
       {
@@ -228,6 +230,14 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "two-names",
         "label": "Two orders of the same words",
         "sourceIds": []
+      },
+      {
+        "key": "swapped-name-story",
+        "label": "The name that was the wrong way round",
+        "sourceIds": [
+          "sina-golden-needle-2013",
+          "sohu-human-puer-2019"
+        ]
       },
       {
         "key": "lotus",
@@ -712,6 +722,8 @@ export const PART: readonly DraftReferencePage[] = [
     "classOf": "shou",
     "sourceIds": [
       "deng-2023",
+      "sina-ganpu-doubts-2022",
+      "sohu-ganpu-luo-tianchi-2018",
       "xiao-2021",
       "zheng-2021"
     ],
@@ -736,6 +748,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "An old pairing in a new shape",
         "sourceIds": [
           "xiao-2021"
+        ]
+      },
+      {
+        "key": "cold-in-autumn-story",
+        "label": "The wrong water in the pot",
+        "sourceIds": [
+          "sina-ganpu-doubts-2022",
+          "sohu-ganpu-luo-tianchi-2018"
         ]
       },
       {
@@ -767,13 +787,21 @@ export const PART: readonly DraftReferencePage[] = [
       "chen-2005-yunnan",
       "global-tea-hut-2018-06-p19",
       "global-tea-hut-2021-06-p31",
-      "jingmai-ancient-teagardens-jee-2023"
+      "jingmai-ancient-teagardens-jee-2023",
+      "sohu-standing-tea-2025"
     ],
     "sections": [
       {
         "key": "definition",
         "label": "What small leaf means in Yunnan",
         "sourceIds": []
+      },
+      {
+        "key": "standing-bud-story",
+        "label": "The bud that stood up in the jug",
+        "sourceIds": [
+          "sohu-standing-tea-2025"
+        ]
       },
       {
         "key": "plant",
@@ -939,22 +967,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice",
         "label": "What to notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "xinghai-tea-factory",
-    "slug": "xinghai-tea-factory",
-    "kind": "reference_topic",
-    "label": "Xinghai Tea Factory",
-    "visibility": "draft",
-    "nativeName": "兴海茶厂",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "maker-history",
-        "label": "A Menghai maker with a thin record",
         "sourceIds": []
       }
     ]

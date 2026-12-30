@@ -5,6 +5,856 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "xiao-ye-zhong:growing",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "growing",
+    "label": "Where it turns up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Distribution in Yunnan",
+    "text": "Yibang, one of the old Six Great Tea Mountains, probably holds more small leaf trees than any of the others. In neighbouring Yiwu they are a very small share. Small leaf tea also grows in Yunnan outside the old mountains, on plantations mostly making green and red tea. Jingmai is sometimes spoken of as a smaller leaf mountain, but a 2023 field study files the tea of its old gardens as the large leaf Assam variety.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "jingmai-ancient-teagardens-jee-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Distribution in Yunnan",
+        "text": "Yibang, one of the old Six Great Tea Mountains, probably holds more small leaf trees than any of the others. In neighbouring Yiwu they are a very small share. Small leaf tea also grows in Yunnan outside the old mountains, on plantations mostly making green and red tea. Jingmai is sometimes spoken of as a smaller leaf mountain, but a 2023 field study files the tea of its old gardens as the large leaf Assam variety.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yibang, Yiwu and Jingmai each read in the source",
+        "evidenceIds": [
+          "EVIDENCE-BB8EC9EBC28B976BC37AACB1",
+          "EVIDENCE-A342B14A37B3376860ED1BB3",
+          "EVIDENCE-8F4D5ACFC1B4627DEACA955B",
+          "EVIDENCE-0BDA82C1B8FC6057594CDDE2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:notice",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu'er made from Yibang small leaf",
+    "text": "Look for small, fine, dark strips beside the big leaf of most Yunnan tea, a high fragrance, a delicate liquor with less weight, and a fresh sweetness that lingers.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pu'er made from Yibang small leaf",
+        "text": "Look for small, fine, dark strips beside the big leaf of most Yunnan tea, a high fragrance, a delicate liquor with less weight, and a fresh sweetness that lingers.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common description, agrees with GTH on Yibang",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:origin-history",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "origin-history",
+    "label": "Did it come from Sichuan?",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "四川",
+        "pinyin": "si chuan",
+        "gloss": "Sichuan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of Yibang small leaf tea",
+    "text": "A much repeated account says that traders or settlers from Sichuan brought small leaf seed to Yibang around the change from the Ming to the Qing. The town did draw many people from Sichuan in the Qing. Others on the mountain hold that the trees were there before them, and at least one Yunnan tea scholar treats them as a small leaved form within the local large leaf population. Where they came from is still an open question.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin of Yibang small leaf tea",
+        "text": "A much repeated account says that traders or settlers from Sichuan brought small leaf seed to Yibang around the change from the Ming to the Qing. The town did draw many people from Sichuan in the Qing. Others on the mountain hold that the trees were there before them, and at least one Yunnan tea scholar treats them as a small leaved form within the local large leaf population. Where they came from is still an open question.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kept as a told account; Sichuan settlers read in GTH; origin left open as on the Yibang page",
+        "evidenceIds": [
+          "EVIDENCE-5C6B50C54F23458CB659200C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:parentage-why",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "parentage-why",
+    "label": "A switch near a leaf size gene",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "佛手",
+        "pinyin": "fo shou",
+        "gloss": "Buddha's hand, a large leaved cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of leaf size in tea; not tested on Yibang trees",
+    "text": "A 2022 study looked for genes behind leaf size and found a stretch of 184 letters of DNA just beside one gene of the OVATE family, a group that helps shape leaves and fruit. It checked 133 tea varieties. The large leaf Assam types carried the longer version, and the small leaf China types carried two copies of the shorter one. The exception was Fo Shou, a China type with a huge leaf, which had the long version too. The authors propose a link with leaf size rather than proving it, and the study does not say that any tree came from Yibang.",
+    "sourceIds": [
+      "an-2022-ovate"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetics of leaf size in tea; not tested on Yibang trees",
+        "text": "A 2022 study looked for genes behind leaf size and found a stretch of 184 letters of DNA just beside one gene of the OVATE family, a group that helps shape leaves and fruit. It checked 133 tea varieties. The large leaf Assam types carried the longer version, and the small leaf China types carried two copies of the shorter one. The exception was Fo Shou, a China type with a huge leaf, which had the long version too. The authors propose a link with leaf size rather than proving it, and the study does not say that any tree came from Yibang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 184 letters, 133 varieties and Fo Shou matched",
+        "evidenceIds": [
+          "EVIDENCE-F6BE843394DC5C40D72BA3B4",
+          "EVIDENCE-C826472B6B3D04654CE516CA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:plant",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "plant",
+    "label": "Cat's ear and its neighbours",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "猫耳朵",
+        "pinyin": "mao er duo",
+        "gloss": "cat's ear"
+      },
+      {
+        "original": "柳叶形",
+        "pinyin": "liu ye xing",
+        "gloss": "willow leaf shape"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old seed grown gardens of Yibang",
+    "text": "The smallest and roundest of these leaves is nicknamed cat's ear, mao er duo, for its short upright look. It is a form that turns up among seed grown trees around Yibang, not a registered variety. Seed grown gardens there hold cat's ear beside willow shaped leaf and large leaf, all crossing with one another. So two neighbouring trees can differ a great deal, and a batch sorted as small leaf is chosen tree by tree or leaf by leaf.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Old seed grown gardens of Yibang",
+        "text": "The smallest and roundest of these leaves is nicknamed cat's ear, mao er duo, for its short upright look. It is a form that turns up among seed grown trees around Yibang, not a registered variety. Seed grown gardens there hold cat's ear beside willow shaped leaf and large leaf, all crossing with one another. So two neighbouring trees can differ a great deal, and a batch sorted as small leaf is chosen tree by tree or leaf by leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Leaf shapes and crossing read in GTH",
+        "evidenceIds": [
+          "EVIDENCE-9B02AA48EA9C1E262A6513A5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:relatives-why",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "relatives-why",
+    "label": "How different is it really?",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Yunnan cultivated tea and wild relatives in the 2005 study",
+    "text": "Small leaf is easy to hear as a different kind of tea plant. A 2005 study of 87 Yunnan accessions, ten of them the China type and 64 large leaf Assam type, compared form, chemistry and enzyme markers across tea and its wild relatives. Flowers and leaves varied widely. Yet only 4.6% of the variation in the enzyme markers separated one kind from another, with the rest found within each kind. Those markers are an older and coarser tool than DNA sequencing. They do suggest that two Yunnan trees can look quite unlike and still be close relations.",
+    "sourceIds": [
+      "chen-2005-yunnan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yunnan cultivated tea and wild relatives in the 2005 study",
+        "text": "Small leaf is easy to hear as a different kind of tea plant. A 2005 study of 87 Yunnan accessions, ten of them the China type and 64 large leaf Assam type, compared form, chemistry and enzyme markers across tea and its wild relatives. Flowers and leaves varied widely. Yet only 4.6% of the variation in the enzyme markers separated one kind from another, with the rest found within each kind. Those markers are an older and coarser tool than DNA sequencing. They do suggest that two Yunnan trees can look quite unlike and still be close relations.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 87, 10, 64 and 4.6 percent matched; closing inference softened",
+        "evidenceIds": [
+          "EVIDENCE-405BCFCE9E80C5BBFEC9C093"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:standing-bud-story",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "standing-bud-story",
+    "label": "The bud that stood up in the jug",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "站茶",
+        "pinyin": "zhàn chá",
+        "gloss": "standing tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "One tea man’s account.",
+    "text": "Small leaf tea is sweet and soft, with little of the bitterness people expect from Yunnan.\n\nOne day a tea man was brewing old tree Mansong, and a single bud slipped into the serving jug. Leaves in a pot lie down as they open. This one stood upright in the tea, and it went on standing there.\n\nEveryone at the table was amazed. The farmer told them it was standing tea, the tea that used to go to the emperor, and that only real Mansong could do it.\n\nIt isn't only Mansong, he writes. Some of the small leaf from Yibang's old trees stands up too, and he thinks that is why people used to say: for Yibang, look.",
+    "sourceIds": [
+      "sohu-standing-tea-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One tea man’s account.",
+        "text": "Small leaf tea is sweet and soft, with little of the bitterness people expect from Yunnan.\n\nOne day a tea man was brewing old tree Mansong, and a single bud slipped into the serving jug. Leaves in a pot lie down as they open. This one stood upright in the tea, and it went on standing there.\n\nEveryone at the table was amazed. The farmer told them it was standing tea, the tea that used to go to the emperor, and that only real Mansong could do it.\n\nIt isn't only Mansong, he writes. Some of the small leaf from Yibang's old trees stands up too, and he thinks that is why people used to say: for Yibang, look.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-C77A8E4D0276B98C1767A4EE",
+          "EVIDENCE-D5EEBBA4CCE0DA27DDEBF61F",
+          "EVIDENCE-A731257AD9CE737D12ABDF79"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xigui:altar-story",
+    "pageId": "xigui",
+    "sectionKey": "altar-story",
+    "label": "Tea for the altar",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "xigui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "昔归团茶",
+        "pinyin": "xīguī tuánchá",
+        "gloss": "Xigui ball tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Xigui’s ball tea and ferry, told by people of the trade there.",
+    "text": "Before Xigui's tea was pressed into cakes it was made into balls. The leaf was steamed soft, mixed with the water rice was boiled in, and kneaded by hand until it kept its shape. The balls were made for the altar, to set out at ceremonies.\n\nThe Su family, who are Yi, made them first. Later the Ruan family, who are Dai, began to make them too. Su Qiliang still does. In 2017 he made 1,600, and it took fourteen days from the first ball to the last one dried and wrapped.\n\nXigui is a Dai name, and it means the place where they twist hemp rope. When the ferry was busy there were inns, tea houses and a market here for people crossing between Lincang and Pu'er. Around 1970 the village had to send a hundred kilos of its old-tree tea to the county every year. People called it the county committee's tea.",
+    "sourceIds": [
+      "sohu-xigui-tuancha-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Xigui’s ball tea and ferry, told by people of the trade there.",
+        "text": "Before Xigui's tea was pressed into cakes it was made into balls. The leaf was steamed soft, mixed with the water rice was boiled in, and kneaded by hand until it kept its shape. The balls were made for the altar, to set out at ceremonies.\n\nThe Su family, who are Yi, made them first. Later the Ruan family, who are Dai, began to make them too. Su Qiliang still does. In 2017 he made 1,600, and it took fourteen days from the first ball to the last one dried and wrapped.\n\nXigui is a Dai name, and it means the place where they twist hemp rope. When the ferry was busy there were inns, tea houses and a market here for people crossing between Lincang and Pu'er. Around 1970 the village had to send a hundred kilos of its old-tree tea to the county every year. People called it the county committee's tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-30F98D378DFE5A5BFDB0CE75",
+          "EVIDENCE-28AC1E1AE9344B98CEED4245",
+          "EVIDENCE-E4040EDD419A70DA3CC4EDF4",
+          "EVIDENCE-748A030A80E840819B2457C2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xigui:aroma-why",
+    "pageId": "xigui",
+    "sectionKey": "aroma-why",
+    "label": "Why a floral note might show",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "xigui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One study, three Xigui samples.",
+    "text": "A 2025 study compared raw pu'er from five producing areas, with three samples from Manglu Mountain at Xigui. Beta-ionone, a compound that smells of violets and forms as the orange carotenoid pigments in the leaf break down, was highest in the Xigui tea, at 4.93 percent of the aroma against about 3.9 to 4 percent in Menghai and Yiwu. A related compound from the same breakdown was highest there too. The well known floral compounds linalool and geraniol were lowest at Xigui. So if Xigui smells of flowers, violet-like notes may be doing more of the work than usual. A person smells the whole mixture, though, and not one compound.",
+    "sourceIds": [
+      "puerh-aroma-regions-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One study, three Xigui samples.",
+        "text": "A 2025 study compared raw pu'er from five producing areas, with three samples from Manglu Mountain at Xigui. Beta-ionone, a compound that smells of violets and forms as the orange carotenoid pigments in the leaf break down, was highest in the Xigui tea, at 4.93 percent of the aroma against about 3.9 to 4 percent in Menghai and Yiwu. A related compound from the same breakdown was highest there too. The well known floral compounds linalool and geraniol were lowest at Xigui. So if Xigui smells of flowers, violet-like notes may be doing more of the work than usual. A person smells the whole mixture, though, and not one compound.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Percentages and sample count checked in the open paper.",
+        "evidenceIds": [
+          "EVIDENCE-5DAF79FC0B2167AB83364DD9",
+          "EVIDENCE-2EFAD63E135D3649B5551F3F",
+          "EVIDENCE-5D13BC9B9605DAB8F58700E0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xigui:history",
+    "pageId": "xigui",
+    "sectionKey": "history",
+    "label": "An old name on the river",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "xigui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蛮鹿",
+        "pinyin": "Mánlù",
+        "gloss": "an older spelling of Manglu"
+      },
+      {
+        "original": "锡规",
+        "pinyin": "Xīguī",
+        "gloss": "an older spelling of Xigui"
+      },
+      {
+        "original": "缅宁",
+        "pinyin": "Miǎnníng",
+        "gloss": "the old county name for Linxiang"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two names in older county records.",
+    "text": "The name has been around for some time. The county gazetteers of the Qing and Republican years are said to have noted the teas of Manglu and Xigui, written then with different characters, as good local tea. There was also an old ferry crossing on the Lancang below the village, so tea and travellers passed the same way.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two names in older county records.",
+        "text": "The name has been around for some time. The county gazetteers of the Qing and Republican years are said to have noted the teas of Manglu and Xigui, written then with different characters, as good local tea. There was also an old ferry crossing on the Lancang below the village, so tea and travellers passed the same way.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three places agree; kept as reported by later accounts.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xigui:known-for",
+    "pageId": "xigui",
+    "sectionKey": "known-for",
+    "label": "Orchid aroma",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "xigui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "兰香",
+        "pinyin": "lán xiāng",
+        "gloss": "orchid aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Reputation of Xigui raw pu'er.",
+    "text": "In the usual short descriptions, raw pu'er from Xigui is the one with a strong orchid scent, set against the honey note people give Bingdao. It is also described as firm in the mouth, and some people find a mushroom note alongside the flowers.",
+    "sourceIds": [
+      "puerh-aroma-regions-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Reputation of Xigui raw pu'er.",
+        "text": "In the usual short descriptions, raw pu'er from Xigui is the one with a strong orchid scent, set against the honey note people give Bingdao. It is also described as firm in the mouth, and some people find a mushroom note alongside the flowers.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Orchid and honey contrast is in the study introduction.",
+        "evidenceIds": [
+          "EVIDENCE-E3265CB304B827A8642FF0CC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xigui:land",
+    "pageId": "xigui",
+    "sectionKey": "land",
+    "label": "Low by the river",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "xigui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "邦东大叶种",
+        "pinyin": "Bāngdōng dàyè zhǒng",
+        "gloss": "Bangdong large-leaf type"
+      }
+    ],
+    "rev": 1,
+    "scope": "Heights are approximate and tree ages are estimates.",
+    "text": "Xigui sits low for Yunnan pu'er. The tea gardens stand at roughly 750 to 900 metres, in the warm river valley, on red soil, with tea mixed among other trees. That is well below most of Lincang's better known mountain teas. The growers use the local Bangdong large leaf, and the old trees are often put at around 200 years, by local estimate.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Heights are approximate and tree ages are estimates.",
+        "text": "Xigui sits low for Yunnan pu'er. The tea gardens stand at roughly 750 to 900 metres, in the warm river valley, on red soil, with tea mixed among other trees. That is well below most of Lincang's better known mountain teas. The growers use the local Bangdong large leaf, and the old trees are often put at around 200 years, by local estimate.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agreed across three places; tree age kept as an estimate.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xigui:origins-why",
+    "pageId": "xigui",
+    "sectionKey": "origins-why",
+    "label": "What the genomes suggest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "xigui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "那罕",
+        "pinyin": "Nàhǎn",
+        "gloss": "Nahan tea mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "One genetic study of Lincang tea.",
+    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang, and sorted the Lincang tea into three genetic groups. It named Xigui, together with the Nahan tea mountain nearby, as the likely birthplace of one of those groups. The same study found the groups widely interbred, with little separating one district from another. The birthplace is inferred from the pattern in living plants, and it says that this stretch of river has been tea country for a very long time.",
+    "sourceIds": [
+      "lincang-genomes-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One genetic study of Lincang tea.",
+        "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang, and sorted the Lincang tea into three genetic groups. It named Xigui, together with the Nahan tea mountain nearby, as the likely birthplace of one of those groups. The same study found the groups widely interbred, with little separating one district from another. The birthplace is inferred from the pattern in living plants, and it says that this stretch of river has been tea country for a very long time.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected: 1,235 of the 1,350 plants came from Lincang, not all of them.",
+        "evidenceIds": [
+          "EVIDENCE-957C9D52C1978D4C79353007",
+          "EVIDENCE-0EA380DAEE57E8090B77D232"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xigui:vine-pruning",
+    "pageId": "xigui",
+    "sectionKey": "vine-pruning",
+    "label": "Vine pruning",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "xigui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "藤条茶",
+        "pinyin": "téngtiáo chá",
+        "gloss": "vine-branch tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "A practice at Xigui and nearby.",
+    "text": "One habit sets Xigui and a few Lincang neighbours apart to the eye. In vine pruning, the lower leaves and side shoots are stripped from long branches so that only the tips carry leaf, and the tree looks like a set of bare canes, each with a tuft at the end. New shoots come from the tips. Banuo, in Mengku, does the same.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A practice at Xigui and nearby.",
+        "text": "One habit sets Xigui and a few Lincang neighbours apart to the eye. In vine pruning, the lower leaves and side shoots are stripped from long branches so that only the tips carry leaf, and the tree looks like a set of bare canes, each with a tuft at the end. New shoots come from the tips. Banuo, in Mengku, does the same.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agreed across four places in the note.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xigui:where",
+    "pageId": "xigui",
+    "sectionKey": "where",
+    "label": "Where Xigui is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "xigui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "昔归",
+        "pinyin": "Xīguī",
+        "gloss": "Xigui, the village"
+      },
+      {
+        "original": "忙麓山",
+        "pinyin": "Mánglù Shān",
+        "gloss": "Manglu Mountain"
+      },
+      {
+        "original": "邦东",
+        "pinyin": "Bāngdōng",
+        "gloss": "Bangdong Township"
+      },
+      {
+        "original": "澜沧江",
+        "pinyin": "Láncāng Jiāng",
+        "gloss": "Lancang River, the upper Mekong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and the two names.",
+    "text": "Xigui is a small tea place in Bangdong township, Linxiang District, Lincang, beside the Lancang, the river that becomes the Mekong. The old tea grows on Manglu Mountain, which rises from the river, and the two names are often written together. Tea from the wider Bangdong slopes is close by but is not the same place, so it helps to know which one a label means.",
+    "sourceIds": [
+      "puerh-aroma-regions-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and the two names.",
+        "text": "Xigui is a small tea place in Bangdong township, Linxiang District, Lincang, beside the Lancang, the river that becomes the Mekong. The old tea grows on Manglu Mountain, which rises from the river, and the two names are often written together. Tea from the wider Bangdong slopes is close by but is not the same place, so it helps to know which one a label means.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study places Xigui Manglu in Linxiang; river side claim dropped as uncited.",
+        "evidenceIds": [
+          "EVIDENCE-7B28D08CF4849E639A3CCE0A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xing-ren-xiang:aroma-why",
+    "pageId": "xing-ren-xiang",
+    "sectionKey": "aroma-why",
+    "label": "Looking for the almond molecule",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xing-ren-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample of each scent type in the 2020 study",
+    "text": "The obvious suspect is benzaldehyde, the compound with a plain almond smell. A 2020 study measured nine Dancong scent types and found it in all of them, but its almond scented sample had only 0.73% of the measured volatiles as benzaldehyde, the third lowest of the nine. That sample also showed the fewest compounds, 40, and its overall profile sat closest to the orchid sample, with 95.9% similarity. One sample of each cannot settle a strain, and shares are not smell strength. It does warn against putting the almond scent down to one molecule.",
+    "sourceIds": [
+      "dancong-aroma-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample of each scent type in the 2020 study",
+        "text": "The obvious suspect is benzaldehyde, the compound with a plain almond smell. A 2020 study measured nine Dancong scent types and found it in all of them, but its almond scented sample had only 0.73% of the measured volatiles as benzaldehyde, the third lowest of the nine. That sample also showed the fewest compounds, 40, and its overall profile sat closest to the orchid sample, with 95.9% similarity. One sample of each cannot settle a strain, and shares are not smell strength. It does warn against putting the almond scent down to one molecule.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 0.73 percent, 40 compounds and 95.9 percent matched in the study",
+        "evidenceIds": [
+          "EVIDENCE-90D38DE5B31BD0F75722B85B",
+          "EVIDENCE-C5156F6ABB8556BC977BDF94",
+          "EVIDENCE-2FFD9CED837B6576B01D8042",
+          "EVIDENCE-0FF9784C77C966B76BAB36A6",
+          "EVIDENCE-353C5E671298503C3BCBC581"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xing-ren-xiang:definition",
+    "pageId": "xing-ren-xiang",
+    "sectionKey": "definition",
+    "label": "The almond scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xing-ren-xiang"
+    },
+    "terms": [
+      {
+        "original": "杏仁香",
+        "pinyin": "xing ren xiang",
+        "gloss": "apricot kernel fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "The almond aroma group",
+    "text": "Xing Ren Xiang, almond fragrance, is one of the ten scent groups of Phoenix Dancong. The Chinese almond here is the apricot kernel, xing ren, so the reference is the sweet, nutty smell of that kernel more than a roasted dessert almond. Nothing is added. Like the other scent names it describes what the finished leaf gives, and more than one bush can be sold under it.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The almond aroma group",
+        "text": "Xing Ren Xiang, almond fragrance, is one of the ten scent groups of Phoenix Dancong. The Chinese almond here is the apricot kernel, xing ren, so the reference is the sweet, nutty smell of that kernel more than a roasted dessert almond. Nothing is added. Like the other scent names it describes what the finished leaf gives, and more than one bush can be sold under it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ten scent groups read in GTH",
+        "evidenceIds": [
+          "EVIDENCE-7CBA93EE2B3515F330EEDF82"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xing-ren-xiang:notice",
+    "pageId": "xing-ren-xiang",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xing-ren-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Almond aroma Dancong in general",
+    "text": "Look for a sweet apricot kernel or almond smell, sometimes with ripe fruit and flowers, a smooth, thick liquor and a sweetness that returns after swallowing.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Almond aroma Dancong in general",
+        "text": "Look for a sweet apricot kernel or almond smell, sometimes with ripe fruit and flowers, a smooth, thick liquor and a sweetness that returns after swallowing.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common description in four of five places",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xing-ren-xiang:parentage-why",
+    "pageId": "xing-ren-xiang",
+    "sectionKey": "parentage-why",
+    "label": "Its place among the Dancong",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xing-ren-xiang"
+    },
+    "terms": [
+      {
+        "original": "乌叶",
+        "pinyin": "wu ye",
+        "gloss": "black leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chloroplast results for the Ju Duo Zai sample",
+    "text": "Dancong strains were picked by growers out of the Phoenix Shuixian population, and nobody recorded the parents. A 2022 study read the chloroplast genome of 30 kinds, a small loop of DNA that comes down the mother's side. Ju Duo Zai was among them, and its closest partner was a bush called Wu Ye, black leaf, rather than any strain named for a similar scent. That is a hint about a shared mother line and not a parentage: the genomes were all very alike, and the pollen parent cannot be seen. For now both parents are unknown.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chloroplast results for the Ju Duo Zai sample",
+        "text": "Dancong strains were picked by growers out of the Phoenix Shuixian population, and nobody recorded the parents. A 2022 study read the chloroplast genome of 30 kinds, a small loop of DNA that comes down the mother's side. Ju Duo Zai was among them, and its closest partner was a bush called Wu Ye, black leaf, rather than any strain named for a similar scent. That is a hint about a shared mother line and not a parentage: the genomes were all very alike, and the pollen parent cannot be seen. For now both parents are unknown.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Pairing with Wu Ye matched; parents left unknown",
+        "evidenceIds": [
+          "EVIDENCE-A16DBA18ECD4734C4AD4B8B8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xing-ren-xiang:plant",
+    "pageId": "xing-ren-xiang",
+    "sectionKey": "plant",
+    "label": "The saw toothed bush",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xing-ren-xiang"
+    },
+    "terms": [
+      {
+        "original": "锯朵仔",
+        "pinyin": "ju duo zai",
+        "gloss": "little saw toothed bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ju Duo Zai",
+    "text": "The strain most often tied to the scent is Ju Duo Zai, roughly the little saw toothed one, named for the teeth along the edge of its leaf, which recall a small saw blade. Its tea is often written with both names, the bush first and the scent after it. The scent name alone does not promise that bush.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ju Duo Zai",
+        "text": "The strain most often tied to the scent is Ju Duo Zai, roughly the little saw toothed one, named for the teeth along the edge of its leaf, which recall a small saw blade. Its tea is often written with both names, the bush first and the scent after it. The scent name alone does not promise that bush.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common naming in four of five places; village and age claims removed",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xing-ren-xiang:relatives",
+    "pageId": "xing-ren-xiang",
+    "sectionKey": "relatives",
+    "label": "Names that sit close",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xing-ren-xiang"
+    },
+    "terms": [
+      {
+        "original": "桃仁香",
+        "pinyin": "tao ren xiang",
+        "gloss": "peach kernel fragrance"
+      },
+      {
+        "original": "杏仁茶",
+        "pinyin": "xing ren cha",
+        "gloss": "almond tea, an Anxi cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Neighbouring names",
+    "text": "Two names are easily mixed up with Xing Ren Xiang. Xingren Cha, almond tea, is a different plant: a cultivar bred by the Anxi Tea Research Institute in Fujian in 1998, not a Phoenix bush. Tao Ren Xiang, peach kernel fragrance, is another way the almond scent of Phoenix Mountain is sometimes written.",
+    "sourceIds": [
+      "global-tea-hut-2018-07-p4",
+      "global-tea-hut-2018-08-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Neighbouring names",
+        "text": "Two names are easily mixed up with Xing Ren Xiang. Xingren Cha, almond tea, is a different plant: a cultivar bred by the Anxi Tea Research Institute in Fujian in 1998, not a Phoenix bush. Tao Ren Xiang, peach kernel fragrance, is another way the almond scent of Phoenix Mountain is sometimes written.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Almond tea of Anxi added from GTH; mountain-list talk removed",
+        "evidenceIds": [
+          "EVIDENCE-186344103671E09C70D480F5",
+          "EVIDENCE-E4EE388A789B71E75F71EED4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "xinghai-tea-factory:maker-history",
     "pageId": "xinghai-tea-factory",
     "sectionKey": "maker-history",
@@ -123,816 +973,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-76CAE9D0AC40CD9BF99A3D64",
           "EVIDENCE-0A6A043740AF540451809462"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xinyang-maojian:definition",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "definition",
-    "label": "What Xinyang Maojian is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "车云山",
-        "pinyin": "Che Yun Shan",
-        "gloss": "Cart Cloud Mountain"
-      },
-      {
-        "original": "黑龙潭",
-        "pinyin": "Hei Long Tan",
-        "gloss": "Black Dragon Pool"
-      }
-    ],
-    "rev": 1,
-    "scope": "The tea and its core hills",
-    "text": "Xinyang Maojian is a green tea from Xinyang in the south of Henan, made into thin, tight, round, straight strips with plenty of white down. The hills usually named for it lie to the south west of the city, among them Cheyun, Jiyun and Yunwu mountains and the Black and White Dragon pools. Since the 1990s the name has covered tea made to the same method across all of Xinyang's counties.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The tea and its core hills",
-        "text": "Xinyang Maojian is a green tea from Xinyang in the south of Henan, made into thin, tight, round, straight strips with plenty of white down. The hills usually named for it lie to the south west of the city, among them Cheyun, Jiyun and Yunwu mountains and the Black and White Dragon pools. Since the 1990s the name has covered tea made to the same method across all of Xinyang's counties.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Core hills, shape and the 1994 widening read in the entry",
-        "evidenceIds": [
-          "EVIDENCE-F3ED2C32A3A43C4726CC215B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xinyang-maojian:land",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "land",
-    "label": "Tea north of the Yangtze",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大别山",
-        "pinyin": "Da Bie Shan",
-        "gloss": "Dabie Mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "The setting of the growing area",
-    "text": "Xinyang is a main tea area north of the Yangtze, set between the Huai River and the Tongbai and Dabie mountains, where the subtropics give way to the temperate north. The land falls from mountains in the south to plain in the north. Gardens near the city stand on low hills at about 150 to 300 metres, while those in Shangcheng and Gushi counties grow on mountain ground at about 550.",
-    "sourceIds": [
-      "xinyang-population-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The setting of the growing area",
-        "text": "Xinyang is a main tea area north of the Yangtze, set between the Huai River and the Tongbai and Dabie mountains, where the subtropics give way to the temperate north. The land falls from mountains in the south to plain in the north. Gardens near the city stand on low hills at about 150 to 300 metres, while those in Shangcheng and Gushi counties grow on mountain ground at about 550.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Setting and heights quoted from the 2023 study",
-        "evidenceIds": [
-          "EVIDENCE-A99E3D96812627ED43D87DCF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xinyang-maojian:making",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "making",
-    "label": "Two pans and two bakes",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "生锅",
-        "pinyin": "sheng guo",
-        "gloss": "raw pan"
-      },
-      {
-        "original": "熟锅",
-        "pinyin": "shu guo",
-        "gloss": "ripe pan"
-      },
-      {
-        "original": "理条",
-        "pinyin": "li tiao",
-        "gloss": "setting the strips straight"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional hand method; much is now made by machine",
-    "text": "By hand, the tea is made in two tilted iron pans set side by side. In the first, hot one, a broom of fine bamboo twigs tosses the leaf to fix it and begins to gather it into strips. In the second, cooler pan the strips are chased straight and then worked by hand, grasped and flung, until thin and glossy. Two slow bakes over covered charcoal finish it, with a rest between.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Traditional hand method; much is now made by machine",
-        "text": "By hand, the tea is made in two tilted iron pans set side by side. In the first, hot one, a broom of fine bamboo twigs tosses the leaf to fix it and begins to gather it into strips. In the second, cooler pan the strips are chased straight and then worked by hand, grasped and flung, until thin and glossy. Two slow bakes over covered charcoal finish it, with a rest between.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hand process read step by step in the opened entry",
-        "evidenceIds": [
-          "EVIDENCE-CA5AE42D899BD0098CDAAFC8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xinyang-maojian:shaping-why",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "shaping-why",
-    "label": "Why the shaping pan matters",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "炒条",
-        "pinyin": "chao tiao",
-        "gloss": "stir fried strip shaping"
-      }
-    ],
-    "rev": 1,
-    "scope": "Three machine shaping methods and an unshaped control in one trial",
-    "text": "A 2026 study took one batch of fixed and rolled leaf, shaped it three ways by machine and left a fourth part unshaped. The method closest to the old hand work, a rolling stir fry in the pan, gave the strongest chestnut and bean aromas, the most savour and the least bitterness. The unshaped tea smelt the most floral, fresh and grassy, and tasted thin. The three shaping machines ran at similar heat, so the authors credit the difference mostly to how the leaf was moved and pressed. Shaping is part of the flavour as well as the look.",
-    "sourceIds": [
-      "xinyang-shaping-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Three machine shaping methods and an unshaped control in one trial",
-        "text": "A 2026 study took one batch of fixed and rolled leaf, shaped it three ways by machine and left a fourth part unshaped. The method closest to the old hand work, a rolling stir fry in the pan, gave the strongest chestnut and bean aromas, the most savour and the least bitterness. The unshaped tea smelt the most floral, fresh and grassy, and tasted thin. The three shaping machines ran at similar heat, so the authors credit the difference mostly to how the leaf was moved and pressed. Shaping is part of the flavour as well as the look.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Corrected: study credits mechanical action, not extra heat",
-        "evidenceIds": [
-          "EVIDENCE-3DBFF34CA9B0D3487549F890"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiong-di-zai:definition",
-    "pageId": "xiong-di-zai",
-    "sectionKey": "definition",
-    "label": "Two trees picked as one",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiong-di-zai"
-    },
-    "terms": [
-      {
-        "original": "兄弟仔",
-        "pinyin": "xiong di zai",
-        "gloss": "the brothers"
-      },
-      {
-        "original": "兄弟茶",
-        "pinyin": "xiong di cha",
-        "gloss": "brothers tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name story, place and scent families",
-    "text": "Xiong Di Zai, the brothers, is a Phoenix Mountain tea that began as two trees and not one. They grew close together at Li Zai Ping on Wudong, with leaves so alike that growers picked and made them as a single tea. One of the pair has since died, and the tea on sale is grown from cuttings. A Phoenix Mountain scholar counts it among the few strains with a name of their own kind, taken from neither scent nor leaf. Lists place it under gardenia or under orchid.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name story, place and scent families",
-        "text": "Xiong Di Zai, the brothers, is a Phoenix Mountain tea that began as two trees and not one. They grew close together at Li Zai Ping on Wudong, with leaves so alike that growers picked and made them as a single tea. One of the pair has since died, and the tea on sale is grown from cuttings. A Phoenix Mountain scholar counts it among the few strains with a name of their own kind, taken from neither scent nor leaf. Lists place it under gardenia or under orchid.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the name read in the Phoenix Mountain article; both scent placings are given because lists differ",
-        "evidenceIds": [
-          "EVIDENCE-FB241E2B910BB28657B02639"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xishuangbanna-prefecture:climate",
-    "pageId": "xishuangbanna-prefecture",
-    "sectionKey": "climate",
-    "label": "Warm, wet and sheltered",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xishuangbanna"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate, forest and large-leaf tea across the prefecture",
-    "text": "The prefecture sits at the northern edge of the tropics. The Ailao and Wuliang ranges to the north hold back cold air, and the summer monsoon brings warmth and rain from the south, so the year turns on a dry season from November to April and a wet one from May to October. Rainforest still survives in protected reserves, and the region counts as a home of the large-leaf tea of Asia.",
-    "sourceIds": [
-      "zhwiki-xishuangbanna-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Climate, forest and large-leaf tea across the prefecture",
-        "text": "The prefecture sits at the northern edge of the tropics. The Ailao and Wuliang ranges to the north hold back cold air, and the summer monsoon brings warmth and rain from the south, so the year turns on a dry season from November to April and a wet one from May to October. Rainforest still survives in protected reserves, and the region counts as a home of the large-leaf tea of Asia.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Seasons and ranges read in the prefecture article",
-        "evidenceIds": [
-          "EVIDENCE-E065AD336FDFD32B42C101DA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xishuangbanna-prefecture:history",
-    "pageId": "xishuangbanna-prefecture",
-    "sectionKey": "history",
-    "label": "From twelve panna to a prefecture",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xishuangbanna"
-      ]
-    },
-    "terms": [
-      {
-        "original": "普洱府",
-        "pinyin": "Pu'er fu",
-        "gloss": "Pu'er Prefecture of the Qing"
-      }
-    ],
-    "rev": 1,
-    "scope": "Administrative history as it bears on the tea name",
-    "text": "The area was long ruled by its own Tai lords, who submitted to the Ming in 1382 and were kept on as native officials. In 1729 the Qing placed the six divisions east of the Lancang under a new Pu'er Prefecture, which is one reason tea from these hills went out under the name of a town to the north. The autonomous area was set up in 1953 and became a prefecture in 1956.",
-    "sourceIds": [
-      "zhwiki-xishuangbanna-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Administrative history as it bears on the tea name",
-        "text": "The area was long ruled by its own Tai lords, who submitted to the Ming in 1382 and were kept on as native officials. In 1729 the Qing placed the six divisions east of the Lancang under a new Pu'er Prefecture, which is one reason tea from these hills went out under the name of a town to the north. The autonomous area was set up in 1953 and became a prefecture in 1956.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1382, 1729, 1953 and 1956 read in the prefecture article; stray 1955 removed",
-        "evidenceIds": [
-          "EVIDENCE-C80DDADF9A650D7136A8E7FF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xishuangbanna-prefecture:old-trees-why",
-    "pageId": "xishuangbanna-prefecture",
-    "sectionKey": "old-trees-why",
-    "label": "Why its old trees sit between two bloodlines",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xishuangbanna"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetics of sampled ancient trees, not of every garden",
-    "text": "What do the old tea trees here carry in their genes? A 2024 study read 16 DNA markers in ancient trees from across Yunnan, 381 of them large-leaf tea and 88 from its wild relatives. The large-leaf trees sorted into three gene pools, named for Pu'er, Lincang and Xishuangbanna. Yet by one test, 68% of those from Xishuangbanna were intermediates between the Pu'er and Lincang pools. The authors point to old tea trade, with seed and plants carried between places, as a likely reason. Their wider reading is that large-leaf tea was domesticated separately in all three.",
-    "sourceIds": [
-      "li-ancient-tea-trees-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetics of sampled ancient trees, not of every garden",
-        "text": "What do the old tea trees here carry in their genes? A 2024 study read 16 DNA markers in ancient trees from across Yunnan, 381 of them large-leaf tea and 88 from its wild relatives. The large-leaf trees sorted into three gene pools, named for Pu'er, Lincang and Xishuangbanna. Yet by one test, 68% of those from Xishuangbanna were intermediates between the Pu'er and Lincang pools. The authors point to old tea trade, with seed and plants carried between places, as a likely reason. Their wider reading is that large-leaf tea was domesticated separately in all three.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; tree count corrected and a wrong claim of richest gene mix removed",
-        "evidenceIds": [
-          "EVIDENCE-4C1C745B2C7458BE717ED93B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xishuangbanna-prefecture:river-sides",
-    "pageId": "xishuangbanna-prefecture",
-    "sectionKey": "river-sides",
-    "label": "Two sides of the river",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xishuangbanna"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六大茶山",
-        "pinyin": "liu da cha shan",
-        "gloss": "the Six Famous Tea Mountains"
-      },
-      {
-        "original": "南糯",
-        "pinyin": "nan nuo",
-        "gloss": "Nannuo"
-      },
-      {
-        "original": "巴达",
-        "pinyin": "ba da",
-        "gloss": "Bada"
-      },
-      {
-        "original": "老班章",
-        "pinyin": "lao ban zhang",
-        "gloss": "Lao Ban Zhang"
-      },
-      {
-        "original": "勐海",
-        "pinyin": "meng hai",
-        "gloss": "Menghai"
-      }
-    ],
-    "rev": 1,
-    "scope": "East and west tea mountains relative to the Lancang",
-    "text": "Tea people read the prefecture by the Lancang. The old Six Famous Tea Mountains cluster north east of the river, and in the early days of pu'er almost all tea of commerce is said to have come from Xishuangbanna. South west of the river lie Nannuo, Bada, Lao Ban Zhang and the rest of the Menghai hills, many of them sought after today. A tea labelled only Xishuangbanna could come from either side.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p11"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "East and west tea mountains relative to the Lancang",
-        "text": "Tea people read the prefecture by the Lancang. The old Six Famous Tea Mountains cluster north east of the river, and in the early days of pu'er almost all tea of commerce is said to have come from Xishuangbanna. South west of the river lie Nannuo, Bada, Lao Ban Zhang and the rest of the Menghai hills, many of them sought after today. A tea labelled only Xishuangbanna could come from either side.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine pages 11 and 12 opened",
-        "evidenceIds": [
-          "EVIDENCE-2F73E26B6C95A25E40799933"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xishuangbanna-prefecture:where-it-is",
-    "pageId": "xishuangbanna-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Xishuangbanna is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xishuangbanna"
-      ]
-    },
-    "terms": [
-      {
-        "original": "西双版纳",
-        "pinyin": "Xishuangbanna",
-        "gloss": "twelve thousand fields, the Dai name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, borders, river, meaning of the name",
-    "text": "Xishuangbanna is an autonomous prefecture of the Dai people in the far south west of Yunnan, with its seat at Jinghong. It meets Pu'er City to the north, Myanmar to the south west and Laos to the south east. The Lancang, the upper Mekong, runs down the length of it, with mountains to the east and west and valleys and basins between. Its name in the Dai language means twelve thousand rice fields, after an old land division.",
-    "sourceIds": [
-      "zhwiki-xishuangbanna-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location, borders, river, meaning of the name",
-        "text": "Xishuangbanna is an autonomous prefecture of the Dai people in the far south west of Yunnan, with its seat at Jinghong. It meets Pu'er City to the north, Myanmar to the south west and Laos to the south east. The Lancang, the upper Mekong, runs down the length of it, with mountains to the east and west and valleys and basins between. Its name in the Dai language means twelve thousand rice fields, after an old land division.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Borders, river and name read in the prefecture article",
-        "evidenceIds": [
-          "EVIDENCE-6B9C22E319C7A377B8C2544E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xishuangbanna-tea-mountains:living-culture",
-    "pageId": "xishuangbanna-tea-mountains",
-    "sectionKey": "living-culture",
-    "label": "Living tea culture",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Xishuangbanna Tea Mountains",
-    "text": "Tea in Xishuangbanna is inseparable from the knowledge and daily work of communities including Bulang, Hani, and Dai peoples. Trade routes, tribute history, cultivation, processing, and contemporary protection efforts all contribute to the region’s place in Pu’er culture.",
-    "sourceIds": [
-      "ctma-xishuangbanna-twelve-mountains-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Xishuangbanna Tea Mountains",
-        "text": "Tea in Xishuangbanna is inseparable from the knowledge and daily work of communities including Bulang, Hani, and Dai peoples. Trade routes, tribute history, cultivation, processing, and contemporary protection efforts all contribute to the region’s place in Pu’er culture.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-AD2CD7E1D773CA0EE7D5748E"
-        ]
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "xishuangbanna-tea-mountains:living-culture-why",
-    "pageId": "xishuangbanna-tea-mountains",
-    "sectionKey": "living-culture-why",
-    "label": "What old tea gardens shelter",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "What old tea gardens shelter",
-    "text": "Old tea gardens do ecological work. A 2023 study in the Journal of Ethnobiology and Ethnomedicine compared the ancient gardens of Jingmai, in neighbouring Lancang County just outside Xishuangbanna, with monoculture ones. The ancient gardens had 136 plant species to 29, and the study credits the Bulang and Dai peoples, who domesticated and managed these trees over generations, and their traditional care.",
-    "sourceIds": [
-      "jingmai-ancient-teagardens-jee-2023",
-      "jingmai-bulang-dai-jee-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What old tea gardens shelter",
-        "text": "Old tea gardens do ecological work. A 2023 study in the Journal of Ethnobiology and Ethnomedicine compared the ancient gardens of Jingmai, in neighbouring Lancang County just outside Xishuangbanna, with monoculture ones. The ancient gardens had 136 plant species to 29, and the study credits the Bulang and Dai peoples, who domesticated and managed these trees over generations, and their traditional care.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Ethnobiology and Ethnomedicine 2023-07-01, Journal of Ethnobiology and Ethnomedicine 2023-07-01).",
-        "evidenceIds": [
-          "EVIDENCE-073B9A7A812A56A935617AE9"
-        ]
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "xishuangbanna-tea-mountains:mountain-names",
-    "pageId": "xishuangbanna-tea-mountains",
-    "sectionKey": "mountain-names",
-    "label": "Mountain names",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Xishuangbanna Tea Mountains",
-    "text": "One contemporary grouping names Youle, Gedeng, Yibang, Mangzhi, Manzhuan, Yiwu, Xiao Mengsong, Nannuo, Hekai, Mengsong, Bulang, and Bada. Some names denote mountains, others broader tea areas, and their scale should remain visible whenever they are connected to an individual tea.",
-    "sourceIds": [
-      "ctma-xishuangbanna-twelve-mountains-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Xishuangbanna Tea Mountains",
-        "text": "One contemporary grouping names Youle, Gedeng, Yibang, Mangzhi, Manzhuan, Yiwu, Xiao Mengsong, Nannuo, Hekai, Mengsong, Bulang, and Bada. Some names denote mountains, others broader tea areas, and their scale should remain visible whenever they are connected to an individual tea.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-AD2CD7E1D773CA0EE7D5748E"
-        ]
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "xishuangbanna-tea-mountains:regional-grouping",
-    "pageId": "xishuangbanna-tea-mountains",
-    "sectionKey": "regional-grouping",
-    "label": "A regional grouping",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Xishuangbanna Tea Mountains",
-    "text": "Xishuangbanna is a warm, humid southern prefecture whose tea history is often introduced through a group of old tea mountains. The familiar list joins places across the prefecture for orientation; it should not be mistaken for a single administrative level or one continuous origin.",
-    "sourceIds": [
-      "ctma-xishuangbanna-twelve-mountains-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Xishuangbanna Tea Mountains",
-        "text": "Xishuangbanna is a warm, humid southern prefecture whose tea history is often introduced through a group of old tea mountains. The familiar list joins places across the prefecture for orientation; it should not be mistaken for a single administrative level or one continuous origin.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-AD2CD7E1D773CA0EE7D5748E"
-        ]
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "y562:designers",
-    "pageId": "y562",
-    "sectionKey": "designers",
-    "label": "A tiger and a hand-painted carton",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "y562"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Designer Yin Huize recalled taking hand-painted cartons to the spring Canton Fair with his colleague Tang Zheng. Buyers placed orders from the samples. Tang drew on an openwork jade tiger pendant for the Jixing mark. Yin framed the lettering on the black box with patterns inspired by Chinese lacquerware. The design later appeared on a miniature 15 g carton that airlines gave to passengers.",
-    "sourceIds": [
-      "puer-magazine-export-cartons",
-      "puer-magazine-jixing-design"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Jixing Y562 export tea and its documented historical versions.",
-        "text": "Designer Yin Huize recalled taking hand-painted cartons to the spring Canton Fair with his colleague Tang Zheng. Buyers placed orders from the samples. Tang drew on an openwork jade tiger pendant for the Jixing mark. Yin framed the lettering on the black box with patterns inspired by Chinese lacquerware. The design later appeared on a miniature 15 g carton that airlines gave to passengers.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the researched Y562 story for Tea Wisdom and matching listings.",
-        "evidenceIds": [
-          "EVIDENCE-6C6F4F073EDB7261F39C85AB",
-          "EVIDENCE-F630243D3CB7302997F8EC8E",
-          "EVIDENCE-2410F22AE4B69A942FA64699"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "y562:export-trade",
-    "pageId": "y562",
-    "sectionKey": "export-trade",
-    "label": "The box was part of the tea’s story",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "y562"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Much of Yunnan’s loose pu’er once travelled in bulk. In Japan, importers repacked it under their own labels. In 1980, Yunnan brought packaging and tea export designers together so a box could reach a shop counter carrying the province’s own brand. Y562 had Chinese lettering on the front and the English name “Superior Yunnan Pu-erh Tea” on the back. Its companion in the range was Y671, the “little yellow box.”",
-    "sourceIds": [
-      "puer-magazine-export-cartons"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Jixing Y562 export tea and its documented historical versions.",
-        "text": "Much of Yunnan’s loose pu’er once travelled in bulk. In Japan, importers repacked it under their own labels. In 1980, Yunnan brought packaging and tea export designers together so a box could reach a shop counter carrying the province’s own brand. Y562 had Chinese lettering on the front and the English name “Superior Yunnan Pu-erh Tea” on the back. Its companion in the range was Y671, the “little yellow box.”",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the researched Y562 story for Tea Wisdom and matching listings.",
-        "evidenceIds": [
-          "EVIDENCE-F15BA92DF3957EB2BB4959D9",
-          "EVIDENCE-55FC506828F74D8F0C72ADAB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "y562:little-black-box",
-    "pageId": "y562",
-    "sectionKey": "little-black-box",
-    "label": "Yunnan’s little black box",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "y562"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Y562 is the export code for a loose ripe pu’er from Yunnan. Drinkers nicknamed it the “little black box” after its carton. The Jixing brand mark on the front shows a tiger coming downhill. China Tea’s catalogue lists Y562 in the classic 100 g format.",
-    "sourceIds": [
-      "china-tea-catalogue-y562",
-      "puer-magazine-jixing-design"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Jixing Y562 export tea and its documented historical versions.",
-        "text": "Y562 is the export code for a loose ripe pu’er from Yunnan. Drinkers nicknamed it the “little black box” after its carton. The Jixing brand mark on the front shows a tiger coming downhill. China Tea’s catalogue lists Y562 in the classic 100 g format.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the researched Y562 story for Tea Wisdom and matching listings.",
-        "evidenceIds": [
-          "EVIDENCE-99F92222EEA66297BE2ECBA5",
-          "EVIDENCE-E21387EE2A807C8BD28E7236",
-          "EVIDENCE-6C6F4F073EDB7261F39C85AB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "y562:original-blend",
-    "pageId": "y562",
-    "sectionKey": "original-blend",
-    "label": "The tea behind the code",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "y562"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jixing Y562 export tea and its documented historical versions.",
-    "text": "Pu’er magazine describes the original Y562 blend as grades five and six of ripe tea supplied by Menghai Tea Factory. Its yellow-box companion, Y671, used grades six and seven supplied by Kunming Tea Factory. These grades describe how the leaf was sorted for the original blends.",
-    "sourceIds": [
-      "puer-magazine-jixing-design"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Jixing Y562 export tea and its documented historical versions.",
-        "text": "Pu’er magazine describes the original Y562 blend as grades five and six of ripe tea supplied by Menghai Tea Factory. Its yellow-box companion, Y671, used grades six and seven supplied by Kunming Tea Factory. These grades describe how the leaf was sorted for the original blends.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the researched Y562 story for Tea Wisdom and matching listings.",
-        "evidenceIds": [
-          "EVIDENCE-A4817C0FA41A69E66E2BF23B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-an:climate",
-    "pageId": "ya-an",
-    "sectionKey": "climate",
-    "label": "Why tea grows well in Ya'an",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yaan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雨城",
-        "pinyin": "Yǔchéng",
-        "gloss": "Rain City, a nickname for Ya'an"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why the climate suits tea around Ya'an",
-    "text": "Ya'an is nicknamed the Rain City. Rain falls on most days of the year, the air stays damp and mist hangs on the hills, and the winters are mild because the mountains to the north shield it from cold air. Tea likes that: steady moisture, cloud cover and no hard frost. The hills around Mengding Shan are also heavily forested, and the soils are acidic yellow and red earths, which suit the tea bush.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why the climate suits tea around Ya'an",
-        "text": "Ya'an is nicknamed the Rain City. Rain falls on most days of the year, the air stays damp and mist hangs on the hills, and the winters are mild because the mountains to the north shield it from cold air. Tea likes that: steady moisture, cloud cover and no hard frost. The hills around Mengding Shan are also heavily forested, and the soils are acidic yellow and red earths, which suit the tea bush.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ya-an:known-for",
-    "pageId": "ya-an",
-    "sectionKey": "known-for",
-    "label": "The two teas Ya'an is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yaan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雅安藏茶",
-        "pinyin": "Yǎ'ān Zàngchá",
-        "gloss": "Ya'an Tibetan tea, the modern name for Sichuan border tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two kinds of tea Ya'an is known for",
-    "text": "Ya'an is known for two quite different kinds of tea. One is the green tea of Mengding Shan, made from young spring leaf and sold as a fine tea. The other is dark tea for Tibet, made from mature leaf and pressed into bricks. The city's tea trade today carries both names, Mengding Shan tea and Ya'an Tibetan tea. They share a place but not a market, a leaf grade or a way of drinking.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two kinds of tea Ya'an is known for",
-        "text": "Ya'an is known for two quite different kinds of tea. One is the green tea of Mengding Shan, made from young spring leaf and sold as a fine tea. The other is dark tea for Tibet, made from mature leaf and pressed into bricks. The city's tea trade today carries both names, Mengding Shan tea and Ya'an Tibetan tea. They share a place but not a market, a leaf grade or a way of drinking.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

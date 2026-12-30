@@ -244,6 +244,51 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "bamboo-tube:girls-tea-story",
+    "pageId": "bamboo-tube",
+    "sectionKey": "girls-tea-story",
+    "label": "The girls' tea",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [
+      {
+        "original": "姑娘茶",
+        "pinyin": "gūniang chá",
+        "gloss": "girls’ tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The girls’ tea of Guangnan, and the Lahu use of the name.",
+    "text": "It tastes of young leaf, green bamboo and a little sticky rice. In Guangnan, in the east of Yunnan, they call it girls' tea.\n\nZhuang girls there made it in spring. They picked the tips, dried and steamed them over rice, packed them into young golden bamboo and roasted the tube slowly by the fire. Then they gave it to the boy they liked.\n\nIn 2020 a reporter met Liang Luming, a tea maker of 51 in Guangnan. He still had the tube his wife gave him when they were courting, 33 years before. They drank some of it at the wedding. He is keeping the rest.\n\nAnother explanation comes from the weddings themselves. A Zhuang bride used to go back to her parents a few days after the wedding and live there until the first child was coming. She went back and forth between the two houses, and she often brought home tea in bamboo. Her family told everyone that it was the girl's own tea.\n\nThe Lahu, further west, also have a girls' tea in bamboo. Theirs is called that because the leaf is so tender.",
+    "sourceIds": [
+      "sina-girls-tea-2020",
+      "sohu-bamboo-tea-2016",
+      "sohu-wenshan-tea-customs-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The girls’ tea of Guangnan, and the Lahu use of the name.",
+        "text": "It tastes of young leaf, green bamboo and a little sticky rice. In Guangnan, in the east of Yunnan, they call it girls' tea.\n\nZhuang girls there made it in spring. They picked the tips, dried and steamed them over rice, packed them into young golden bamboo and roasted the tube slowly by the fire. Then they gave it to the boy they liked.\n\nIn 2020 a reporter met Liang Luming, a tea maker of 51 in Guangnan. He still had the tube his wife gave him when they were courting, 33 years before. They drank some of it at the wedding. He is keeping the rest.\n\nAnother explanation comes from the weddings themselves. A Zhuang bride used to go back to her parents a few days after the wedding and live there until the first child was coming. She went back and forth between the two houses, and she often brought home tea in bamboo. Her family told everyone that it was the girl's own tea.\n\nThe Lahu, further west, also have a girls' tea in bamboo. Theirs is called that because the leaf is so tender.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-64A6560286BB8C2A11B12120",
+          "EVIDENCE-6956E0CB04A309ABD67C4466",
+          "EVIDENCE-5DA8D25FBCF77EB0236E1BC1",
+          "EVIDENCE-C056D5DF34FE7BDC5D10E8A2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bamboo-tube:history",
     "pageId": "bamboo-tube",
     "sectionKey": "history",
@@ -896,54 +941,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "banzhang",
         "text": "Xin Banzhang means New Banzhang. It was founded by people who moved out of the old village. The two are priced very differently, with Lao Banzhang far higher. Sellers say Xin Banzhang is less bitter, but too few places agree on that to treat it as settled.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "banzhang:on-a-label",
-    "pageId": "banzhang",
-    "sectionKey": "on-a-label",
-    "label": "Banzhang on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "banzhang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "班章",
-        "pinyin": "Bānzhāng",
-        "gloss": "Banzhang"
-      },
-      {
-        "original": "老班章",
-        "pinyin": "Lǎo Bānzhāng",
-        "gloss": "Old Banzhang"
-      },
-      {
-        "original": "新班章",
-        "pinyin": "Xīn Bānzhāng",
-        "gloss": "New Banzhang"
-      }
-    ],
-    "rev": 1,
-    "scope": "banzhang",
-    "text": "Banzhang on a label is a market name, and it is not proof that the leaf came from the village. The village makes a small amount of tea, and its name sells at a high price, so fakes and blends are widely reported. Some cakes sold under a Banzhang name blend in leaf from other Bulang villages. Lao Banzhang, Xin Banzhang and the wider Banzhang name are three different claims, and a label rarely says which one is meant.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "banzhang",
-        "text": "Banzhang on a label is a market name, and it is not proof that the leaf came from the village. The village makes a small amount of tea, and its name sells at a high price, so fakes and blends are widely reported. Some cakes sold under a Banzhang name blend in leaf from other Bulang villages. Lao Banzhang, Xin Banzhang and the wider Banzhang name are three different claims, and a label rarely says which one is meant.",
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []

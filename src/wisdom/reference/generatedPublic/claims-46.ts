@@ -3,6 +3,246 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "wuzhou-tea-factory:who",
+    "pageId": "wuzhou-tea-factory",
+    "sectionKey": "who",
+    "label": "Who the maker is",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "sanhe",
+        "cranes"
+      ]
+    },
+    "terms": [
+      {
+        "original": "三鹤",
+        "pinyin": "san he",
+        "gloss": "Three Cranes"
+      }
+    ],
+    "rev": 2,
+    "scope": "the factory, not Liu Bao as a whole",
+    "text": "Wuzhou Tea Factory is a Liu Bao maker in the river city of Wuzhou, Guangxi, known by its Three Cranes brand. It is where much of Liu Bao moved from small family workshops to factory production. It is one maker among many: a survey by the city's agricultural bureau, published in 2016, counted 24 Liu Bao producers in the area.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p21",
+      "global-tea-hut-2016-12-p43"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuzhou:history",
+    "pageId": "wuzhou",
+    "sectionKey": "history",
+    "label": "How the trade fell and came back",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "Decline and revival of Liu Bao trade centred on Wuzhou, not exact output figures",
+    "text": "Liu Bao sales were strong in the 1930s, then fell sharply after war reached the south in 1937 and the sea trade was cut. Later the planned economy and farmers leaving tea for other crops pushed output very low, and by the end of the 1980s very little was being made. Since the 1990s, and above all in the last fifteen years, Wuzhou has rebuilt the tea as a large local industry, with the city government backing it, new plantings, and a regional brand. Figures for output differ from one report to the next, so the size of the industry today is not settled here.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuzhou:liu-bao-trade",
+    "pageId": "wuzhou",
+    "sectionKey": "liu-bao-trade",
+    "label": "Wuzhou and Liu Bao",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wuzhou's role in the Liu Bao trade, apart from any single factory",
+    "text": "Liu Bao is named for the town of Liubao, which lies in Cangwu County under Wuzhou, so the tea is grown and first made in the countryside around the city and not in the city itself. Wuzhou was where it was gathered, finished and sent on. Tea came down from the hills by small boat and raft to the river, then by larger boat to Guangzhou, and from there by sea to the Chinese communities of Malaya and Southeast Asia. The trade still calls this the old tea-boat road. This is why Liu Bao is commonly called a Wuzhou tea even though Liubao town is the source of its name.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuzhou:on-a-label",
+    "pageId": "wuzhou",
+    "sectionKey": "on-a-label",
+    "label": "Wuzhou on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the word Wuzhou does and does not tell a buyer on a Liu Bao label",
+    "text": "Wuzhou on a label names a city and its tea area, not a single maker. A Liu Bao sold as Wuzhou can come from a farm in Cangwu, from a factory in the city, or from one of the other counties around it, and the word alone does not say which. Liubao or Cangwu is the narrower claim and points to the original home of the tea. The Wuzhou Tea Factory is one maker in the city and has its own page, so its history is not the history of every Wuzhou tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuzhou:river-port",
+    "pageId": "wuzhou",
+    "sectionKey": "river-port",
+    "label": "The river port",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wuzhou as a river port and gateway to the coast",
+    "text": "Wuzhou is the gate between Guangxi and the coast. Goods from the hills of eastern Guangxi came down the rivers to its port and went on by water to Guangzhou, Hong Kong and the sea. It was opened to foreign trade as a treaty port in 1897, and it is still described as the main river port of Guangxi. For tea this meant a simple thing: leaf made in the hills had to reach Wuzhou to reach the world.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wuzhou:where-it-is",
+    "pageId": "wuzhou",
+    "sectionKey": "where-it-is",
+    "label": "Where Wuzhou is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 2,
+    "scope": "Wuzhou's position in Guangxi and on the rivers",
+    "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Gui and Xun rivers meet to form the Xi, the river road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
+    "sourceIds": [
+      "wikipedia-wuzhou-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "xiaguan-tea-factory:france-story",
     "pageId": "xiaguan-tea-factory",
     "sectionKey": "france-story",
@@ -181,6 +421,33 @@ export const PART: readonly PublicClaim[] = [
     "text": "Production stopped in 1949, and in 1950 the works became a factory of the state tea company. From 1952 it used the Zhong Cha mark, and in 1955 the old private tea firms of Xiaguan were folded into it. Its own pine and crane mark for tuo came in 1992. It became a joint stock company two years later and passed into private hands in 2004. A piece from the state years and a recent one share a place and a name under very different owners.",
     "sourceIds": [
       "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "xiao-qing-gan:cold-in-autumn-story",
+    "pageId": "xiao-qing-gan",
+    "sectionKey": "cold-in-autumn-story",
+    "label": "The wrong water in the pot",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "xiao-qing-gan"
+    },
+    "terms": [
+      {
+        "original": "罗天池",
+        "pinyin": "luó tiānchí",
+        "gloss": "Luo Tianchi"
+      }
+    ],
+    "rev": 1,
+    "scope": "A local legend, with one writer’s doubts.",
+    "text": "The green skin is full of bright, sharp oil, and it goes surprisingly well with dark, earthy tea. The story says that somebody found this out by mistake.\n\nLuo Tianchi was a painter and an official from Xinhui. He retired in 1847, and he brought home very little apart from a lot of pu'er. That autumn he caught a cold. He sat in his study with a book, and his wife boiled dried mandarin peel for his cough and carried it in.\n\nHe didn't look up. He thought it was hot water for his tea, and he poured it into the pot. Then he smelled it. He couldn't bear to throw away good pu'er, so he tasted it, and he liked it. The next day he asked his wife to make the peel water again.\n\nLater a cousin brought him mandarins. He tried wrapping tea in the peel, but it fell out. So he cut a lid in the fruit, took out the flesh, filled it with tea, put the lid back and left it in the sun.\n\nThat is the story told about his village, and not everyone believes it. One writer on mandarin peel went looking in the old medical books and the histories, and found no full account of stuffed fruit in either.",
+    "sourceIds": [
+      "sina-ganpu-doubts-2022",
+      "sohu-ganpu-luo-tianchi-2018"
     ],
     "reviewState": "approved"
   },
@@ -483,6 +750,32 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "xiao-ye-zhong:standing-bud-story",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "standing-bud-story",
+    "label": "The bud that stood up in the jug",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "站茶",
+        "pinyin": "zhàn chá",
+        "gloss": "standing tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "One tea man’s account.",
+    "text": "Small leaf tea is sweet and soft, with little of the bitterness people expect from Yunnan.\n\nOne day a tea man was brewing old tree Mansong, and a single bud slipped into the serving jug. Leaves in a pot lie down as they open. This one stood upright in the tea, and it went on standing there.\n\nEveryone at the table was amazed. The farmer told them it was standing tea, the tea that used to go to the emperor, and that only real Mansong could do it.\n\nIt isn't only Mansong, he writes. Some of the small leaf from Yibang's old trees stands up too, and he thinks that is why people used to say: for Yibang, look.",
+    "sourceIds": [
+      "sohu-standing-tea-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "xigui:altar-story",
     "pageId": "xigui",
     "sectionKey": "altar-story",
@@ -674,292 +967,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "A practice at Xigui and nearby.",
     "text": "One habit sets Xigui and a few Lincang neighbours apart to the eye. In vine pruning, the lower leaves and side shoots are stripped from long branches so that only the tips carry leaf, and the tree looks like a set of bare canes, each with a tuft at the end. New shoots come from the tips. Banuo, in Mengku, does the same.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xigui:where",
-    "pageId": "xigui",
-    "sectionKey": "where",
-    "label": "Where Xigui is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "昔归",
-        "pinyin": "Xīguī",
-        "gloss": "Xigui, the village"
-      },
-      {
-        "original": "忙麓山",
-        "pinyin": "Mánglù Shān",
-        "gloss": "Manglu Mountain"
-      },
-      {
-        "original": "邦东",
-        "pinyin": "Bāngdōng",
-        "gloss": "Bangdong Township"
-      },
-      {
-        "original": "澜沧江",
-        "pinyin": "Láncāng Jiāng",
-        "gloss": "Lancang River, the upper Mekong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and the two names.",
-    "text": "Xigui is a small tea place in Bangdong township, Linxiang District, Lincang, beside the Lancang, the river that becomes the Mekong. The old tea grows on Manglu Mountain, which rises from the river, and the two names are often written together. Tea from the wider Bangdong slopes is close by but is not the same place, so it helps to know which one a label means.",
-    "sourceIds": [
-      "puerh-aroma-regions-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xing-ren-xiang:aroma-why",
-    "pageId": "xing-ren-xiang",
-    "sectionKey": "aroma-why",
-    "label": "Looking for the almond molecule",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xing-ren-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample of each scent type in the 2020 study",
-    "text": "The obvious suspect is benzaldehyde, the compound with a plain almond smell. A 2020 study measured nine Dancong scent types and found it in all of them, but its almond scented sample had only 0.73% of the measured volatiles as benzaldehyde, the third lowest of the nine. That sample also showed the fewest compounds, 40, and its overall profile sat closest to the orchid sample, with 95.9% similarity. One sample of each cannot settle a strain, and shares are not smell strength. It does warn against putting the almond scent down to one molecule.",
-    "sourceIds": [
-      "dancong-aroma-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xing-ren-xiang:definition",
-    "pageId": "xing-ren-xiang",
-    "sectionKey": "definition",
-    "label": "The almond scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xing-ren-xiang"
-    },
-    "terms": [
-      {
-        "original": "杏仁香",
-        "pinyin": "xing ren xiang",
-        "gloss": "apricot kernel fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "The almond aroma group",
-    "text": "Xing Ren Xiang, almond fragrance, is one of the ten scent groups of Phoenix Dancong. The Chinese almond here is the apricot kernel, xing ren, so the reference is the sweet, nutty smell of that kernel more than a roasted dessert almond. Nothing is added. Like the other scent names it describes what the finished leaf gives, and more than one bush can be sold under it.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xing-ren-xiang:notice",
-    "pageId": "xing-ren-xiang",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xing-ren-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Almond aroma Dancong in general",
-    "text": "Look for a sweet apricot kernel or almond smell, sometimes with ripe fruit and flowers, a smooth, thick liquor and a sweetness that returns after swallowing.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xing-ren-xiang:parentage-why",
-    "pageId": "xing-ren-xiang",
-    "sectionKey": "parentage-why",
-    "label": "Its place among the Dancong",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xing-ren-xiang"
-    },
-    "terms": [
-      {
-        "original": "乌叶",
-        "pinyin": "wu ye",
-        "gloss": "black leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Chloroplast results for the Ju Duo Zai sample",
-    "text": "Dancong strains were picked by growers out of the Phoenix Shuixian population, and nobody recorded the parents. A 2022 study read the chloroplast genome of 30 kinds, a small loop of DNA that comes down the mother's side. Ju Duo Zai was among them, and its closest partner was a bush called Wu Ye, black leaf, rather than any strain named for a similar scent. That is a hint about a shared mother line and not a parentage: the genomes were all very alike, and the pollen parent cannot be seen. For now both parents are unknown.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xing-ren-xiang:plant",
-    "pageId": "xing-ren-xiang",
-    "sectionKey": "plant",
-    "label": "The saw toothed bush",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xing-ren-xiang"
-    },
-    "terms": [
-      {
-        "original": "锯朵仔",
-        "pinyin": "ju duo zai",
-        "gloss": "little saw toothed bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ju Duo Zai",
-    "text": "The strain most often tied to the scent is Ju Duo Zai, roughly the little saw toothed one, named for the teeth along the edge of its leaf, which recall a small saw blade. Its tea is often written with both names, the bush first and the scent after it. The scent name alone does not promise that bush.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xing-ren-xiang:relatives",
-    "pageId": "xing-ren-xiang",
-    "sectionKey": "relatives",
-    "label": "Names that sit close",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xing-ren-xiang"
-    },
-    "terms": [
-      {
-        "original": "桃仁香",
-        "pinyin": "tao ren xiang",
-        "gloss": "peach kernel fragrance"
-      },
-      {
-        "original": "杏仁茶",
-        "pinyin": "xing ren cha",
-        "gloss": "almond tea, an Anxi cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Neighbouring names",
-    "text": "Two names are easily mixed up with Xing Ren Xiang. Xingren Cha, almond tea, is a different plant: a cultivar bred by the Anxi Tea Research Institute in Fujian in 1998, not a Phoenix bush. Tao Ren Xiang, peach kernel fragrance, is another way the almond scent of Phoenix Mountain is sometimes written.",
-    "sourceIds": [
-      "global-tea-hut-2018-07-p4",
-      "global-tea-hut-2018-08-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xinyang-maojian:bushes",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "bushes",
-    "label": "A mixed family of bushes",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "信阳10号",
-        "pinyin": "xin yang shi hao",
-        "gloss": "a registered Xinyang cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic relations among the plants sampled",
-    "text": "No single plant stands behind the name. A 2023 study read the active genes of 59 tea plants from around Xinyang and found their sources wide and tangled. The authors suggest that Shihe and Gushi were the two earliest tea areas there. The cultivar Xinyang Number 10 grouped with plants from neighbouring Anhui.",
-    "sourceIds": [
-      "xinyang-population-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xinyang-maojian:common-impressions",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas of this type, no one lot",
-    "text": "People often notice a smell of cooked chestnut, a full, fresh taste with a sweet return, a bright yellow green liquor, and small, even, tender leaf left in the cup.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang",
-      "xinyang-compare-2026",
-      "xinyang-shaping-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xinyang-maojian:definition",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "definition",
-    "label": "What Xinyang Maojian is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "车云山",
-        "pinyin": "Che Yun Shan",
-        "gloss": "Cart Cloud Mountain"
-      },
-      {
-        "original": "黑龙潭",
-        "pinyin": "Hei Long Tan",
-        "gloss": "Black Dragon Pool"
-      }
-    ],
-    "rev": 1,
-    "scope": "The tea and its core hills",
-    "text": "Xinyang Maojian is a green tea from Xinyang in the south of Henan, made into thin, tight, round, straight strips with plenty of white down. The hills usually named for it lie to the south west of the city, among them Cheyun, Jiyun and Yunwu mountains and the Black and White Dragon pools. Since the 1990s the name has covered tea made to the same method across all of Xinyang's counties.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang"
-    ],
     "reviewState": "approved"
   }
 ];

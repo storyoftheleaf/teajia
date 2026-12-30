@@ -3,6 +3,219 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "nara-prefecture:where-it-is",
+    "pageId": "nara-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Nara tea grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nara"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大和茶",
+        "pinyin": "Yamato-cha",
+        "gloss": "Yamato tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nara tea area",
+    "text": "Nara lies inland, south of Kyoto, and its tea is known as Yamato tea after the old province. One of its tea places is Tsukigase, a village in the mountains just over the border from the southernmost tea village of Kyoto. Gardens there sit at about 300 to 500 metres, which is high for Japanese tea.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p03"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nara-prefecture:yamatomidori",
+    "pageId": "nara-prefecture",
+    "sectionKey": "yamatomidori",
+    "label": "Yamatomidori, Nara's bush",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nara"
+      ]
+    },
+    "terms": [
+      {
+        "original": "やまとみどり",
+        "pinyin": "Yamatomidori",
+        "gloss": "Yamato green"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yamatomidori",
+    "text": "Nara has its own cultivar, Yamatomidori, developed from tea bushes growing wild in the region. It also turns up in another family tree: a 2021 DNA study of Japanese cultivars identified Yamatomidori as a parent, until then unknown, of the cultivar Mie Ryokuho No. 1.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p03",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nishio-city-aichi:matcha",
+    "pageId": "nishio-city-aichi",
+    "sectionKey": "matcha",
+    "label": "A matcha town",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nishio"
+      ]
+    },
+    "terms": [
+      {
+        "original": "西尾の抹茶",
+        "pinyin": "Nishio no matcha",
+        "gloss": "Nishio matcha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nishio matcha",
+    "text": "Nishio is one of the old names in Japanese matcha, beside Uji. The work here is specialised: bushes are shaded, the leaf is steamed and dried flat into tencha, stems and veins are taken out, and the flakes are ground slowly between granite stones. Uji has the longer history. Nishio built its name on doing this one thing, and it did so before the recent rush for matcha turned Kagoshima into the largest grower of the leaf.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p41",
+      "wikipedia-en-nishio-2026",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nishio-city-aichi:tencha-why",
+    "pageId": "nishio-city-aichi",
+    "sectionKey": "tencha-why",
+    "label": "Why the leaf is left flat",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nishio"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "flat shaded leaf for grinding"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tencha processing generally",
+    "text": "Sencha is rolled hard to break the cells, so that the juices come to the surface and the leaf gives up its flavour quickly to water. Tencha skips all of that. It is going to be milled and the whole leaf drunk, so nothing needs to be pressed out in advance. After steaming, the leaves are blown upward in the air, which cools them and parts any that have folded or stuck together, and then they dry open and flat. The stems and tougher veins can then be separated from the thin blade, and only the blade goes to the stone.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p41",
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nishio-city-aichi:where-it-is",
+    "pageId": "nishio-city-aichi",
+    "sectionKey": "where-it-is",
+    "label": "Where Nishio is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nishio"
+      ]
+    },
+    "terms": [
+      {
+        "original": "矢作川",
+        "pinyin": "Yahagi-gawa",
+        "gloss": "the Yahagi river"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nishio city",
+    "text": "Nishio is a city on the coast of Mikawa Bay in Aichi Prefecture, not far from Nagoya. It lies on the fertile plain of the Yahagi river, sheltered by two peninsulas, in a mild climate where rice, tea and cotton have long been farmed. It earns most of its living from manufacturing and trade, and powdered green tea is what carries its name abroad.",
+    "sourceIds": [
+      "wikipedia-en-nishio-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:beside-yunnan",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "beside-yunnan",
+    "label": "Why it is set beside Yunnan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Why the trade compares the highlands with Yunnan; the history and size of cross-border trade is not covered",
+    "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:old-trees",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "old-trees",
+    "label": "Shan Tuyet old trees",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [
+      {
+        "original": "山雪茶",
+        "pinyin": "shānxuě chá",
+        "gloss": "Shan Tuyet (snow mountain) tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Shan Tuyet means and how the trade describes its old trees and who tends them; ages are local estimates",
+    "text": "Shan Tuyet means snow mountain, a name that comes from the fine white down on the buds. It names a family of large-leaf Shan tea trees and not one single cultivar. Many of the trees are old, with some said to be several hundred years, though ages are mostly local estimates and not measured. Mông and Dao communities look after many of the groves, and a number of old stands have been listed as Vietnam heritage trees. People value the tea for these old, lightly managed trees on forested slopes, in the same way they value old-tree leaf in Yunnan.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:on-a-label",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "on-a-label",
+    "label": "The pu'er name on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How to read a pu'er or Shan Tuyet name on a Vietnamese ripe cake; makes no legal claim about the name",
+    "text": "Whether a ripe cake from Vietnam may be called pu'er is not agreed. Many people hold that the name belongs to tea grown in Yunnan, and some sellers of these teas say so themselves, calling the tea a Vietnamese dark tea made in the pu'er style. Others use the pu'er name freely. A label that says Ha Giang or Shan Tuyet gives a place and a tree type, and not a legal grade, a recipe or an age.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "northern-vietnam-highlands:ripe-tea",
     "pageId": "northern-vietnam-highlands",
     "sectionKey": "ripe-tea",
@@ -746,197 +959,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows.",
     "sourceIds": [
       "global-tea-hut-2018-09-p61"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "organic:testing-why",
-    "pageId": "organic",
-    "sectionKey": "testing-why",
-    "label": "What a test can and cannot show",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "organic"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "limits of testing",
-    "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p17",
-      "li-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "oriental-beauty:beauty-history",
-    "pageId": "oriental-beauty",
-    "sectionKey": "beauty-history",
-    "label": "The queen in the name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "膨风茶",
-        "pinyin": "pengfeng cha",
-        "gloss": "braggart's tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The naming legends, told as legend.",
-    "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
-    "sourceIds": [
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "oriental-beauty:definition",
-    "pageId": "oriental-beauty",
-    "sectionKey": "definition",
-    "label": "What Oriental Beauty is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "东方美人",
-        "pinyin": "Dongfang Meiren",
-        "gloss": "Oriental Beauty"
-      },
-      {
-        "original": "白毫乌龙",
-        "pinyin": "bai hao wulong",
-        "gloss": "white-down oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity of the style and where it is made.",
-    "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
-    "sourceIds": [
-      "cho-2007",
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "oriental-beauty:leafhopper-name",
-    "pageId": "oriental-beauty",
-    "sectionKey": "leafhopper-name",
-    "label": "One insect under three names",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Scientific naming of the tea green leafhopper.",
-    "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
-    "sourceIds": [
-      "cho-2007",
-      "qin-2015"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "oriental-beauty:leafhopper-why",
-    "pageId": "oriental-beauty",
-    "sectionKey": "leafhopper-why",
-    "label": "Why a bite makes it smell of honey",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小绿叶蝉",
-        "pinyin": "xiao lu yechan",
-        "gloss": "small green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "What three studies measured after leafhopper feeding and during making.",
-    "text": "The plant answers the feeding. A 2017 study found that leafhopper attack switched on the genes that make linalool, a floral compound, and raised the amount the leaves gave off. Repeated mechanical wounding did much the same, so steady wounding was judged the key. Making the tea builds on this: benzyl alcohol, 2-phenylethanol and oxides of linalool increase from step to step. The number of insects matters. In potted plants, many of the scent changes set in at about one leafhopper for every two leaves. Heavier damage to the leaf lowered its total polyphenols and the catechin EGCG.",
-    "sourceIds": [
-      "cho-2007",
-      "mei-2017",
-      "scott-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "oriental-beauty:making",
-    "pageId": "oriental-beauty",
-    "sectionKey": "making",
-    "label": "How it is made",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "静置回润",
-        "pinyin": "jingzhi huirun",
-        "gloss": "resting the fired leaf to soften it"
-      }
-    ],
-    "rev": 1,
-    "scope": "Processing steps and the range of oxidation.",
-    "text": "The shoots are withered, shaken, left to oxidise, then fired to stop oxidation and rolled. One step is unusual: after firing, the hot leaf is wrapped in cloth and rested, so that it softens before rolling. Oxidation runs high for an oolong. Taiwan's tea research station gives 60%, while growers in Hsinchu and Miaoli are reported to take it to between 75% and 85%. Some makers finish it with little or no roast, and others roast it in stages.",
-    "sourceIds": [
-      "global-tea-hut-2012-06-p1",
-      "wikipedia-zh-oriental-beauty-2026"
     ],
     "reviewState": "approved"
   }

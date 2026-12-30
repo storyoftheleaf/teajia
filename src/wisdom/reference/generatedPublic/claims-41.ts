@@ -3,6 +3,189 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "taiwanese-wild-tea:history",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "history",
+    "label": "Picked before there were gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [
+      {
+        "original": "水沙连",
+        "pinyin": "Shuishalian",
+        "gloss": "old name for the hill district around Sun Moon Lake"
+      }
+    ],
+    "rev": 1,
+    "scope": "Qing-era records of wild tea at Shuishalian",
+    "text": "Written records put people drinking this leaf early. Han settlers were going into the Shuishalian hills, around today's Lugu, Yuchi and Puli, to make tea from wild trees before 1697, and the tea took the district's name. A county history of 1717 describes a great quantity of tea on those inner mountains, green in colour and grown in steep, cold ravines. The wild tree of those records is not the same as the bushes farmed in Nantou since, which came from elsewhere.",
+    "sourceIds": [
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiwanese-wild-tea:made-into",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "made-into",
+    "label": "Red tea, and Ruby",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [
+      {
+        "original": "红玉",
+        "pinyin": "Hong Yu",
+        "gloss": "Ruby"
+      }
+    ],
+    "rev": 1,
+    "scope": "uses of the leaf and breeding",
+    "text": "Some growers make the wild leaf into red tea from forest trees, and the oldest trees can pass ten metres in height. Its wider mark is through breeding. The Yuchi station crossed Taiwan's mountain tea with a large-leaf tea from Burma and released the result as TTES 18, known as Hong Yu or Ruby.",
+    "sourceIds": [
+      "global-tea-hut-2020-06-p3",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiwanese-wild-tea:notice",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for the words mountain tea or wild tea beside Taiwan, a large leaf with a ridged midrib, and a smooth, hairless tip bud where one survives. The leaf is often made as red tea.",
+    "sourceIds": [
+      "global-tea-hut-2020-06-p3",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiwanese-wild-tea:taitung",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "taitung",
+    "label": "A Taitung branch",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [
+      {
+        "original": "永康山茶",
+        "pinyin": "Yongkang shancha",
+        "gloss": "Yongkang mountain tea"
+      },
+      {
+        "original": "台茶24号",
+        "pinyin": "Taicha ershisi hao",
+        "gloss": "TTES 24"
+      }
+    ],
+    "rev": 1,
+    "scope": "regional variety and diversity within the wild group",
+    "text": "Not every wild tree on the island looks alike. The population in Taitung, in the southeast, differs enough in its outward form to have been named a variety of its own, the Yongkang mountain tea. The government tea station has since bred a cultivar, TTES 24, from that population alone. Across the island the wild plants in the 2014 collection were closer to one another than the cultivated Chinese and Assam types were among themselves.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "taiwanese-wild-tea:tell-apart",
+    "pageId": "taiwanese-wild-tea",
+    "sectionKey": "tell-apart",
+    "label": "Bare buds",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "taiwanese-wild-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "botanical features against Assam and cultivated tea",
+    "text": "The plain way to tell it from garden tea is to look closely at the growing tip. Its winter buds and the ovaries of its flowers are smooth, without hair. The leaf has a midrib with two raised edges, much like Assam tea, which makes the two easy to confuse until you see the bud: Assam's carries fine hairs and the wild tea's does not.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-zh-formosensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "takachiho:definition",
+    "pageId": "takachiho",
+    "sectionKey": "definition",
+    "label": "What Takachiho is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "takachiho"
+    },
+    "terms": [
+      {
+        "original": "高千穂",
+        "pinyin": "Takachiho",
+        "gloss": "cultivar name, from a town in Miyazaki"
+      },
+      {
+        "original": "釜炒り茶",
+        "pinyin": "kamairicha",
+        "gloss": "green tea fired in a hot pan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, home, use",
+    "text": "Takachiho is a tea cultivar from Miyazaki in Kyushu, named for the mountain town of Takachiho and chosen from the local seed-grown tea for kamairicha, the Japanese green tea whose leaf is fixed in a hot pan where most is steamed. Pan firing is a small craft in Japan, and Kyushu is its home.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "takachiho:relatives",
+    "pageId": "takachiho",
+    "sectionKey": "relatives",
+    "label": "A parent of Unkai",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "takachiho"
+    },
+    "terms": [
+      {
+        "original": "うんかい",
+        "pinyin": "Unkai",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Offspring and name confusion",
+    "text": "Its child of note is Unkai, released in 1970, another Miyazaki cultivar bred for pan-fired tea. Unkai has Takachiho on one side and a hybrid with Assam blood on the other. The name of the town and the name of the plant are separate things: tea from Takachiho can come from any cultivar.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tay-con-linh:kept-over-the-fire",
     "pageId": "tay-con-linh",
     "sectionKey": "kept-over-the-fire",
@@ -504,6 +687,32 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "tie-bing:closed-factory-story",
+    "pageId": "tie-bing",
+    "sectionKey": "closed-factory-story",
+    "label": "The factory that closed and kept working",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tie-bing"
+    },
+    "terms": [
+      {
+        "original": "十里铺",
+        "pinyin": "shílǐpù",
+        "gloss": "Shilipu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Kunming factory between 1995 and 2004, by one account.",
+    "text": "An iron cake from Kunming is strong tea, with camphor and honey in the scent. It is so hard and flat that you look for a way in and there isn't one.\n\nThe Kunming factory was making them in the 1960s, when most people knew it for bricks. In 1995 it went bankrupt. That should have been the end of the Kunming iron cake, but there are Kunming iron cakes from 2001.\n\nSome of the workers had rented a building on the edge of the city, at a place called Shilipu. They used the factory's name, took orders and went on pressing tea until 2004. A year later the provincial company took the name back and opened a new factory.\n\nSo for nine years there was a Kunming Tea Factory that had closed and was still making tea. A cake from those years was pressed by some of the same people as before, in a factory that officially wasn't there.",
+    "sourceIds": [
+      "sohu-kunming-iron-cake-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tie-bing:definition",
     "pageId": "tie-bing",
     "sectionKey": "definition",
@@ -738,214 +947,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2018-08-p4",
       "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:taiwan",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "taiwan",
-    "label": "The bush and the name in Taiwan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "张迺妙",
-        "pinyin": "Zhang Naimiao",
-        "gloss": "the tea master credited with bringing the bush to Muzha"
-      },
-      {
-        "original": "硬枝红心",
-        "pinyin": "ying zhi hong xin",
-        "gloss": "hard stem red heart, a separate cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Muzha arrival and the Taiwanese use of the name",
-    "text": "The bush crossed to Muzha, in the hills of Taipei, during the years of Japanese rule, and the tea master Zhang Naimiao is credited with bringing it. In Taiwan the word Tieguanyin also came to mean a way of making oolong, rolled into balls in cloth, so the leaf may be from another bush. In Shimen, on the north coast, it has been made since the 1960s from a different cultivar, Ying Zhi Hong Xin, hard stem red heart.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-tieguanyin-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-luo-han:aroma",
-    "pageId": "tie-luo-han",
-    "sectionKey": "aroma",
-    "label": "Roast ahead of perfume",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "For a 2023 study one tea master made rock tea from 16 cultivars. Tie Luo Han, grouped there with the older Wuyi varieties, came out low in floral, fruity and sweet smell and high in roasted smell, and its aroma compounds added up to less than those of most of the newer bushes. One set of teas cannot speak for every garden or roast, but it fits a bush that is valued for body more than for perfume.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-luo-han:definition",
-    "pageId": "tie-luo-han",
-    "sectionKey": "definition",
-    "label": "The Iron Arhat",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "铁罗汉",
-        "pinyin": "tiě luóhàn",
-        "gloss": "Tie Luo Han, iron arhat"
-      },
-      {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Da Hong Pao, big red robe"
-      },
-      {
-        "original": "水金龟",
-        "pinyin": "shuǐ jīnguī",
-        "gloss": "Shui Jin Gui, golden water turtle"
-      },
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      },
-      {
-        "original": "四大名丛",
-        "pinyin": "sì dà míng cóng",
-        "gloss": "four great named bushes"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wuyi cultivar and the oolong made from it",
-    "text": "Tie Luo Han, the Iron Arhat, is one of Wuyi's four famous bushes, with Da Hong Pao, Shui Jin Gui and Bai Ji Guan. An arhat is an awakened disciple of the Buddha. The bush belongs to the small-leaf kind of tea, is grown from cuttings, and is made into Wuyi rock oolong. Legend ties the name to a warrior monk with golden-bronze skin.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "wikipedia-tieluohan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-luo-han:leaf-why",
-    "pageId": "tie-luo-han",
-    "sectionKey": "leaf-why",
-    "label": "What the leaf carries",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh leaf of the cultivar as measured in one study",
-    "text": "A 2018 study measured the fresh leaf of 14 Wuyi cultivars grown under the same conditions. Tie Luo Han was low in free amino acids, the compounds behind a brothy sweetness: 6 milligrams per gram, against 21 in Bai Ji Guan. Its total catechins sat near the middle of the group. It also carried a fair amount, more than 6 milligrams per gram, of a methylated form of EGCG, a catechin that some of the other cultivars barely had at all. Fresh leaf is only the starting point: withering, shaking and roasting remake much of it.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-luo-han:notice",
-    "pageId": "tie-luo-han",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the style, never one lot",
-    "text": "People often notice a scent of roasted bamboo, a thick, sweet liquor, a fresh aftertaste and a very clean feel in the mouth.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-luo-han:origin",
-    "pageId": "tie-luo-han",
-    "sectionKey": "origin",
-    "label": "Where the first bush stood",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "内鬼洞",
-        "pinyin": "Nèiguǐ Dòng",
-        "gloss": "inner ghost cave"
-      },
-      {
-        "original": "慧苑坑",
-        "pinyin": "Huìyuàn Kēng",
-        "gloss": "Huiyuan ravine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional origin of the cultivar",
-    "text": "The first bushes are placed at the Inner Ghost Cave in Huiyuan Keng, in the heart of the rock country, where they grow in a long, narrow belt beside a small ravine with cliffs on both sides. By tradition Tie Luo Han was named in the Song dynasty, before any other Wuyi bush. That is old lore, and no dated record of the plant goes with it.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-luo-han:parentage-why",
-    "pageId": "tie-luo-han",
-    "sectionKey": "parentage-why",
-    "label": "What the DNA says about its family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "半天腰",
-        "pinyin": "bàntiān yāo",
-        "gloss": "Ban Tian Yao, halfway up the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
-    "text": "Nobody bred Tie Luo Han by a recorded cross. It was picked out of Wuyi Cai Cha, the mixed seed-grown tea of these mountains, where every seedling is a new combination. A 2022 study compared chloroplast DNA, which passes down the mother's side only. Da Hong Pao, Rou Gui, Bai Ji Guan and Ban Tian Yao all sat on branches within the group named for Tie Luo Han, and the authors count it, with Shui Xian and Shui Jin Gui, among the oolong lines that branched off early. That shows shared mother lines. It does not show who was whose parent.",
-    "sourceIds": [
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast"
     ],
     "reviewState": "approved"
   }

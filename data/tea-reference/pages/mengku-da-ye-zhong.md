@@ -11,6 +11,8 @@ visibility: public
 source_ids:
   - lincang-resequencing-frontiers-2022
   - mengku-daye-zhwiki
+  - sina-bingdao-origins
+  - sohu-tea-notes-bingdao-2023
 ---
 
 ## What Mengku large leaf is {#definition}
@@ -24,6 +26,18 @@ It grows as a tall tree with a plain main trunk and sprouts early in the spring.
 ## The Bingdao gardens {#origin}
 
 The source is placed in Bingdao village, above Mengku town. [cite:mengku-daye-zhwiki] The usual story is that the Dai chief of Mengmeng had tea seed planted there in the late fifteenth century, and that those gardens later supplied seed across Mengku. Where Bingdao's own first seed came from is argued.
+
+## Seeds inside a carrying pole {#carrying-pole-story}
+
+The leaf is long, thick and very large, and the tea is strong. The story says that it was smuggled in.
+
+A trader called Li San lived at Bingdao in the 1480s. He had been in the south, where he saw people growing tea, and as he crossed the famous tea mountains he picked up some seeds. At the river crossing on the way home the guards searched him and took them.
+
+The Dai chief at Mengmeng heard about it. In 1485 he sent Li San back with four other men, Yan Xin, Yan Zhuang, San Pa and Ni Bo. This time they brought their loads home on bamboo carrying poles. They had knocked through the joints inside the bamboo, and the poles were full of seeds.
+
+There were a little over 200. At Bingdao about 150 of them grew. [cite:sohu-tea-notes-bingdao-2023]
+
+The seeds travelled again in 1761, and nobody had to hide them. A later chief's daughter married the chief at Fengqing, and her dowry included several hundred pounds of tea seed. The large leaf tea of Fengqing is said to come from it. [cite:sina-bingdao-origins]
 
 ## A trail in the genome {#spread-why}
 

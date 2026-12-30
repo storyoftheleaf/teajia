@@ -12,6 +12,7 @@ source_ids:
   - global-tea-hut-2014-09-p29
   - global-tea-hut-2014-09-p49
   - global-tea-hut-2018-12-p53
+  - sina-small-yellow-mark-2013
 ---
 
 ## What the name means {#definition}
@@ -21,6 +22,14 @@ Small Yellow Mark, xiao huang yin, is a collectors' name for a raw pu'er cake of
 ## Between two eras {#history}
 
 Collectors split the state years in two. The Masterpiece Era is the 1950s and 1960s, the time of the Red Mark and Blue Mark round cakes. The Seven Sons Era opens in 1972, when a new export company took charge. Era names like these were mostly coined by writers in the 1990s. [cite:global-tea-hut-2014-09-p29] Yellow Mark cakes belong to the second: one published example is dated to the middle or late 1970s. [cite:global-tea-hut-2014-09-p49] No record from the factory fixes the first or last year of the Small Yellow Mark.
+
+## It used to be green {#faded-ink-story}
+
+This is a thick, sweet old tea, with a clear camphor scent when it has been stored well. The yellow it is named after wasn't meant to be there.
+
+When these cakes were wrapped in the 1970s, the character for tea in the middle of the mark was printed in green. Over the years the ink reacted with the air and turned yellow. Collectors already named cakes by the colour of that character, so this became a Yellow Mark. It was pressed in a smaller mould than the older cakes, so it became the small one.
+
+Nothing on the wrapper says so. It says Yunnan Seven Sons Tea Cake, like many others. That is useful to know, because once the name was famous other people began to print Small Yellow Mark on their own wrappers, in large characters, for buyers who were looking for one. [cite:sina-small-yellow-mark-2013]
 
 ## Small, large and the recipe numbers {#small-and-large}
 

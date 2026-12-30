@@ -11,6 +11,7 @@ visibility: public
 source_ids:
   - global-tea-hut-2014-12-p3
   - raw-puer-ageing-markers-2025
+  - sina-deng-shihai-interview
   - wikipedia-camphor-2026
   - wikipedia-puer
   - zhou-2026
@@ -19,6 +20,18 @@ source_ids:
 ## What camphor aroma means {#definition}
 
 Camphor aroma, zhang xiang, is one of the named scents of old tea, set beside ginseng, jujube and plain old age when people describe pu'er. [cite:wikipedia-puer] It is a cool, clear, woody smell with some of the lift of a camphor chest, and some drinkers feel it as a mint-like freshness in the mouth. The word is used for aged Liu Bao too. It describes a smell and names no ingredient: no camphor goes into the tea, and the word alone does not prove a tea's age or where it grew.
+
+## The teacher who said it was there {#teacher-story}
+
+Very old pu'er can lose almost all its taste. You swallow something close to warm water, and then a cool, woody scent stays in your mouth.
+
+Deng Shihai wrote that this was camphor, and he was told he was wrong. He was a teacher in Taiwan who also taught tai chi, and he had grown up in Malaysia, where old tea was what people drank. He liked to say that he was 66 and had been drinking pu'er for 67 years.
+
+His book on pu'er came out in 1995. It said that pu'er gets better with age, and that some of it smells of camphor. Tea experts objected strongly to the camphor. He had no proof. He said he could smell it.
+
+Years later researchers found that some pu'er contains linalool. It smells of flowers, but its Chinese name has the word for the camphor tree in it, and Deng took it as his answer. He also said that science and art are two different things, and that he was talking about art.
+
+He had a reason for insisting. New pu'er has many scents, he said, and one by one they all go. Camphor is the one that is still there at the end. [cite:sina-deng-shihai-interview]
 
 ## The smell it borrows {#camphor-substance}
 

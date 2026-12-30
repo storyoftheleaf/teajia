@@ -3,6 +3,91 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dali:flowering-tea-story",
+    "pageId": "dali",
+    "sectionKey": "flowering-tea-story",
+    "label": "The horse that neighed and the tree that flowered",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "感通寺",
+        "pinyin": "gǎntōng sì",
+        "gloss": "Gantong temple"
+      }
+    ],
+    "rev": 1,
+    "scope": "Xu Xiake’s own diary; the horse and the flower are a legend he retells.",
+    "text": "In 1639 the tea at Gantong temple, on the mountain above Dali, came out rather dark. The monks fired it and then dried it in the sun. The traveller Xu Xiake drank it there and thought it tasted very good.\n\nHe had walked in while it was being picked. The tea trees in the courtyard stood among tall pines and bamboo and were about ten metres high, and every picker was up a ladder.\n\nIn front of the hall was a stone pavilion with twelve poems in it. They had been written by an emperor. Some 250 years before, when the first Ming emperor had just taken Yunnan, a monk from this temple travelled to the capital with two presents, a white horse and a tea tree. The emperor came out to look at them. At that moment, the story goes, the horse neighed and the tea tree burst into flower.\n\nThe emperor was delighted. When the monk went home by river, he wrote him a poem for each place the boat would pass, and he told his scholars to write some too. By Xu Xiake's time the emperor's own handwriting was lost, but the poems were still there, cut in stone.",
+    "sourceIds": [
+      "xu-xiake-diary-dian-8"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dali:grown-in-dali",
+    "pageId": "dali",
+    "sectionKey": "grown-in-dali",
+    "label": "Tea grown in Dali",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理",
+        "pinyin": "Dàlǐ",
+        "gloss": "Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
+    "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dali:on-a-label",
+    "pageId": "dali",
+    "sectionKey": "on-a-label",
+    "label": "Pressed in Dali, grown elsewhere",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuóchá",
+        "gloss": "bowl tea, a bowl shaped compressed tea"
+      },
+      {
+        "original": "下关",
+        "pinyin": "Xiàguān",
+        "gloss": "Xiaguan, the tea town of Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "A Dali or Xiaguan name on pressed pu'er; not a statement about any one maker's blends.",
+    "text": "Dali on a tuocha or cake says where the tea was pressed, not where the leaf grew. The Xiaguan trade has long blended leaf brought in from other parts of Yunnan, with Lincang counties such as Fengqing often named among them. Reading a Xiaguan tuocha as Dali leaf is a mistake. It is better read as a Dali pressing of Yunnan leaf, and the maker is a separate question from the place.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dali:tuocha-trade",
     "pageId": "dali",
     "sectionKey": "tuocha-trade",
@@ -876,86 +961,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-darjeeling-tea"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "darjeeling:season-why",
-    "pageId": "darjeeling",
-    "sectionKey": "season-why",
-    "label": "What the season changes in the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Six samples from two gardens in one study",
-    "text": "How different are the seasons chemically? A 2026 study profiled six samples of Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year. ",
-    "sourceIds": [
-      "de-darjeeling-seasons-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "darjeeling:where-it-is",
-    "pageId": "darjeeling",
-    "sectionKey": "where-it-is",
-    "label": "Where Darjeeling is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Location, height, climate and protected name",
-    "text": "Darjeeling tea comes from the hill country of Darjeeling and Kalimpong in the north of West Bengal, on the Himalayan slopes between Nepal, Bhutan and Sikkim. The gardens lie between about 600 and 2,000 metres. Winters are cool and dry, the monsoon is heavy, cloud often hangs on the slopes and the steep ground drains fast. The name is a registered geographical indication, India's first, granted in 2004.",
-    "sourceIds": [
-      "wikipedia-darjeeling-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:ageing",
-    "pageId": "dark",
-    "sectionKey": "ageing",
-    "label": "Dark tea and age",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea is made to be kept, and the trade values it more with age. Over years it turns darker and redder in the cup and grows mellower and sweeter. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, others warmer and more humid for a faster, deeper one. When a tea counts as young or aged differs from style to style, so each style sets its own measure.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:brewing",
-    "pageId": "dark",
-    "sectionKey": "brewing",
-    "label": "Brewing dark tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Dark tea in general",
-    "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

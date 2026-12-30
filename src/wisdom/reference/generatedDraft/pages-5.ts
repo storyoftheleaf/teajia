@@ -503,10 +503,12 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "dark",
     "sourceIds": [
       "chen-2017",
+      "chinanews-fu-brick-2014",
       "ge-2016",
       "global-tea-hut-2015-12-p11",
       "hu-2024",
       "ma-2026",
+      "netease-fu-brick-2025",
       "yan-2026"
     ],
     "sections": [
@@ -532,6 +534,14 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "ge-2016",
           "yan-2026"
+        ]
+      },
+      {
+        "key": "three-cannots-story",
+        "label": "Three reasons it could never be made in Hunan",
+        "sourceIds": [
+          "chinanews-fu-brick-2014",
+          "netease-fu-brick-2025"
         ]
       },
       {
@@ -807,6 +817,7 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "huang-2025",
       "li-amino-2025",
+      "sina-gu-hua-cha-2015",
       "wikipedia-zh-puer"
     ],
     "sections": [
@@ -822,6 +833,13 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Its place in the year",
         "sourceIds": [
           "wikipedia-zh-puer"
+        ]
+      },
+      {
+        "key": "dry-rice-story",
+        "label": "Named by the rice in the next field",
+        "sourceIds": [
+          "sina-gu-hua-cha-2015"
         ]
       },
       {

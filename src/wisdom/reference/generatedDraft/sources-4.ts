@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "lincang-genomes-2022",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Whole-genome resequencing reveals the origin of tea in Lincang",
+    "author": "Yahui Lei, Ling Yang and colleagues",
+    "publishedDate": "2022",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.984422/full"
+  },
+  {
     "sourceId": "lincang-resequencing-frontiers-2022",
     "publisher": "Frontiers in Plant Science",
     "publisherRoleLabel": "Original research",
@@ -410,6 +419,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.163.com/dy/article/IQ8T350N055074ZM.html"
   },
   {
+    "sourceId": "netease-fu-brick-2025",
+    "publisher": "NetEase",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Fu brick, Jingyang or Anhua?",
+    "author": "",
+    "publishedDate": "2025-07-16",
+    "url": "https://www.163.com/dy/article/K4K8ROQ10514CN0M.html"
+  },
+  {
     "sourceId": "netease-fuding-white-2022",
     "publisher": "Guo’ang, on NetEase",
     "publisherRoleLabel": "Tea company article",
@@ -426,6 +444,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.163.com/dy/article/FV3DP03L0532B0PR.html"
+  },
+  {
+    "sourceId": "netease-lincang-journey-2022",
+    "publisher": "NetEase",
+    "publisherRoleLabel": "Tea writer",
+    "title": "A tea journey through Lincang, 2022",
+    "author": "",
+    "publishedDate": "2022",
+    "url": "https://www.163.com/dy/article/H59HBCV005428KWP.html"
   },
   {
     "sourceId": "netease-manzhuan-2021",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Sandasi et al.",
     "publishedDate": "2016",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273312"
-  },
-  {
-    "sourceId": "sanlian-tongmu-red-2014",
-    "publisher": "Sanlian Life Week, carried by CPPCC Daily",
-    "publisherRoleLabel": "Magazine report",
-    "title": "The mountain character of Chinese red tea",
-    "author": "",
-    "publishedDate": "2014-06-03",
-    "url": "https://www.rmzxw.com.cn/c/2014-06-03/332021_1.shtml"
-  },
-  {
-    "sourceId": "scott-2020",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Changes in tea plant secondary metabolite profiles as a function of leafhopper density and damage",
-    "author": "Scott ER",
-    "publishedDate": "2020",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7272924/"
-  },
-  {
-    "sourceId": "seimei-genome-2024",
-    "publisher": "Plant and Cell Physiology",
-    "publisherRoleLabel": "Original research",
-    "title": "Chromosome-scale genome assembly and characterization of the Japanese green tea cultivar Seimei",
-    "author": "Kawahara, Y. et al.",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369818/"
   }
 ];

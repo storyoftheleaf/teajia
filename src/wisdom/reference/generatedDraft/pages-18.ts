@@ -5,6 +5,22 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "xinghai-tea-factory",
+    "slug": "xinghai-tea-factory",
+    "kind": "reference_topic",
+    "label": "Xinghai Tea Factory",
+    "visibility": "draft",
+    "nativeName": "兴海茶厂",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "maker-history",
+        "label": "A Menghai maker with a thin record",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "xinyang-maojian",
     "slug": "xinyang-maojian",
     "kind": "tea_type",
@@ -278,13 +294,21 @@ export const PART: readonly DraftReferencePage[] = [
     "classOf": "own",
     "leaf": "sheng",
     "sourceIds": [
-      "camellia-purine-alkaloids-foods-2022"
+      "camellia-purine-alkaloids-foods-2022",
+      "sina-bud-tea-brewing"
     ],
     "sections": [
       {
         "key": "definition",
         "label": "What Ya Bao is",
         "sourceIds": []
+      },
+      {
+        "key": "used-buds-story",
+        "label": "The buds that were sold twice",
+        "sourceIds": [
+          "sina-bud-tea-brewing"
+        ]
       },
       {
         "key": "how-made-and-sold",

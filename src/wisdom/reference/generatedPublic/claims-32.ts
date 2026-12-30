@@ -3,6 +3,197 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "organic:testing-why",
+    "pageId": "organic",
+    "sectionKey": "testing-why",
+    "label": "What a test can and cannot show",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "organic"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "limits of testing",
+    "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others.",
+    "sourceIds": [
+      "global-tea-hut-2018-09-p17",
+      "li-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oriental-beauty:beauty-history",
+    "pageId": "oriental-beauty",
+    "sectionKey": "beauty-history",
+    "label": "The queen in the name",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "膨风茶",
+        "pinyin": "pengfeng cha",
+        "gloss": "braggart's tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The naming legends, told as legend.",
+    "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
+    "sourceIds": [
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oriental-beauty:definition",
+    "pageId": "oriental-beauty",
+    "sectionKey": "definition",
+    "label": "What Oriental Beauty is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "东方美人",
+        "pinyin": "Dongfang Meiren",
+        "gloss": "Oriental Beauty"
+      },
+      {
+        "original": "白毫乌龙",
+        "pinyin": "bai hao wulong",
+        "gloss": "white-down oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity of the style and where it is made.",
+    "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
+    "sourceIds": [
+      "cho-2007",
+      "wikipedia-dongfang-meiren-2026",
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oriental-beauty:leafhopper-name",
+    "pageId": "oriental-beauty",
+    "sectionKey": "leafhopper-name",
+    "label": "One insect under three names",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Scientific naming of the tea green leafhopper.",
+    "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
+    "sourceIds": [
+      "cho-2007",
+      "qin-2015"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oriental-beauty:leafhopper-why",
+    "pageId": "oriental-beauty",
+    "sectionKey": "leafhopper-why",
+    "label": "Why a bite makes it smell of honey",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小绿叶蝉",
+        "pinyin": "xiao lu yechan",
+        "gloss": "small green leafhopper"
+      }
+    ],
+    "rev": 1,
+    "scope": "What three studies measured after leafhopper feeding and during making.",
+    "text": "The plant answers the feeding. A 2017 study found that leafhopper attack switched on the genes that make linalool, a floral compound, and raised the amount the leaves gave off. Repeated mechanical wounding did much the same, so steady wounding was judged the key. Making the tea builds on this: benzyl alcohol, 2-phenylethanol and oxides of linalool increase from step to step. The number of insects matters. In potted plants, many of the scent changes set in at about one leafhopper for every two leaves. Heavier damage to the leaf lowered its total polyphenols and the catechin EGCG.",
+    "sourceIds": [
+      "cho-2007",
+      "mei-2017",
+      "scott-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oriental-beauty:making",
+    "pageId": "oriental-beauty",
+    "sectionKey": "making",
+    "label": "How it is made",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "静置回润",
+        "pinyin": "jingzhi huirun",
+        "gloss": "resting the fired leaf to soften it"
+      }
+    ],
+    "rev": 1,
+    "scope": "Processing steps and the range of oxidation.",
+    "text": "The shoots are withered, shaken, left to oxidise, then fired to stop oxidation and rolled. One step is unusual: after firing, the hot leaf is wrapped in cloth and rested, so that it softens before rolling. Oxidation runs high for an oolong. Taiwan's tea research station gives 60%, while growers in Hsinchu and Miaoli are reported to take it to between 75% and 85%. Some makers finish it with little or no roast, and others roast it in stages.",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p1",
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "oriental-beauty:notice",
     "pageId": "oriental-beauty",
     "sectionKey": "notice",
@@ -753,187 +944,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. ",
     "sourceIds": [
       "baiyaqilan-grades-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinghe-county-fujian:the-teas",
-    "pageId": "pinghe-county-fujian",
-    "sectionKey": "the-teas",
-    "label": "An oolong county",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白芽奇兰",
-        "pinyin": "bai ya qi lan",
-        "gloss": "White Bud Qi Lan"
-      },
-      {
-        "original": "黄旦",
-        "pinyin": "huang dan",
-        "gloss": "Huang Dan"
-      },
-      {
-        "original": "奇兰",
-        "pinyin": "qi lan",
-        "gloss": "Qi Lan"
-      },
-      {
-        "original": "八仙茶",
-        "pinyin": "ba xian cha",
-        "gloss": "Eight Immortals"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas of the county.",
-    "text": "Pinghe is chiefly an oolong county, growing Huang Dan, Qi Lan and Ba Xian. The name it is known by beyond the county is Bai Ya Qi Lan, White Bud Qi Lan, an oolong that is withered, turned, fired, rolled, rolled again in cloth and then roasted. The county runs its own quality contest for it, which drew 215 entries at the seventeenth round in 2024.",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "wikipedia-zh-pinghe"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinghe-county-fujian:where-it-is",
-    "pageId": "pinghe-county-fujian",
-    "sectionKey": "where-it-is",
-    "label": "Hill county of south western Zhangzhou",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinghe"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Position and crops.",
-    "text": "Pinghe is a county in the south west of Zhangzhou in southern Fujian, on the Guangdong side, with Zhao'an to the south. Most people speak Southern Min, with Hakka the second tongue. The county grows the Guanxi pomelo, a protected fruit, as well as tea.",
-    "sourceIds": [
-      "wikipedia-zh-pinghe"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:history",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "history",
-    "label": "From indigo to tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大菁",
-        "pinyin": "da jing",
-        "gloss": "Assam indigo, a dye plant"
-      },
-      {
-        "original": "南港",
-        "pinyin": "Nan Gang",
-        "gloss": "Taipei district where fragrant Baozhong was worked out"
-      }
-    ],
-    "rev": 1,
-    "scope": "Settlement, crops and markets",
-    "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
-    "sourceIds": [
-      "gth-tw-history-2016",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:land",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "land",
-    "label": "Mist on acid slopes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Soil, weather and the look of the gardens",
-    "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
-    "sourceIds": [
-      "gth-north-2016",
-      "li-water-2024",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:water",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water",
-    "label": "Tea above the city's water",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "翡翠水库",
-        "pinyin": "Fei Cui Shui Ku",
-        "gloss": "Feitsui, or Jade, Reservoir"
-      },
-      {
-        "original": "水源保护区",
-        "pinyin": "shui yuan bao hu qu",
-        "gloss": "water source protection area"
-      }
-    ],
-    "rev": 1,
-    "scope": "Reservoir watershed and farming",
-    "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
-    "sourceIds": [
-      "gth-north-2016",
-      "hsieh-lowp-2014",
-      "li-water-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:water-why",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water-why",
-    "label": "Less phosphorus, same harvest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One fertiliser trial in the Feitsui watershed",
-    "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
-    "sourceIds": [
-      "hsieh-lowp-2014"
     ],
     "reviewState": "approved"
   }

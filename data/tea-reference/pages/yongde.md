@@ -11,12 +11,27 @@ source_ids:
   - assamica-ancient-trees-plant-diversity-2024
   - lincang-resequencing-frontiers-2022
   - liu-2012-taliensis
+  - sina-yongde-tasting
+  - sohu-mangfei-name-2018
+  - sohu-mangfei-village-2022
   - wikipedia-zh-yongde-2026
 ---
 
 ## Where Yongde is {#where-it-is}
 
 Yongde is a county of Lincang, in western Yunnan. [cite:wikipedia-zh-yongde-2026] Its own Da Xue Shan, big snow mountain, is one of several in Lincang with that name, and one of the county's townships is called after it. Tea grows here both in old village gardens and in newer plantings. A tea that names the county alone has not said which village or slope it came from.
+
+## Three friends sent away to die {#three-friends-story}
+
+Mangfei is the best known tea of Yongde. It is thick and strong, bitter and drying at first, and then the sweetness comes back. [cite:sina-yongde-tasting] The two characters of its name read as busy and lung.
+
+They tell a story about that. Three friends from Mengban had no work, so they went to Burma and got jobs growing hemp. The air there was dry and full of dust. After some years all three were coughing, and they came home with tuberculosis.
+
+People were afraid of catching it. The three were sent to live by themselves at the foot of Dajian hill. They knew they did not have long, and that made them calm. They cleared some land and planted it, and now and then they brought back wild tea from behind the hill and boiled it.
+
+They didn't die. They got stronger, noticed it, and drank more of the tea. In time all three were well, and the village that grew up there was called the place where tea cured the lungs.
+
+That is the legend. The name itself is Dai, and it has been explained as a ridge between river valleys, [cite:sohu-mangfei-name-2018] or as a village that dammed a stream to bring water in. [cite:sohu-mangfei-village-2022]
 
 ## Mangfei {#mangfei}
 

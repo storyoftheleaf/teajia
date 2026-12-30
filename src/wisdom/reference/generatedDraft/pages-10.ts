@@ -900,7 +900,9 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "sheng",
     "sourceIds": [
       "lincang-resequencing-frontiers-2022",
-      "mengku-daye-zhwiki"
+      "mengku-daye-zhwiki",
+      "sina-bingdao-origins",
+      "sohu-tea-notes-bingdao-2023"
     ],
     "sections": [
       {
@@ -922,6 +924,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "The Bingdao gardens",
         "sourceIds": [
           "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "carrying-pole-story",
+        "label": "Seeds inside a carrying pole",
+        "sourceIds": [
+          "sina-bingdao-origins",
+          "sohu-tea-notes-bingdao-2023"
         ]
       },
       {

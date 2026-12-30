@@ -9,6 +9,8 @@ class: shou
 visibility: public
 source_ids:
   - deng-2023
+  - sina-ganpu-doubts-2022
+  - sohu-ganpu-luo-tianchi-2018
   - xiao-2021
   - zheng-2021
 ---
@@ -24,6 +26,18 @@ A hole about 2 centimetres wide is cut in the top of the fresh fruit and the fle
 ## An old pairing in a new shape {#popularity-history}
 
 Citrus peel and tea were already drunk together in the Tang dynasty, in the eighth century, and dried mandarin peel has a long life of its own in Chinese medicine and cooking. The stuffed fruit as a tea to buy is much newer. It took off in China from about 2015: the value of Ganpu tea made in 2016 was put at about 1.6 billion yuan, nearly three times the year before, and in 2017 more than 2,000 new Ganpu businesses were registered in Xinhui. [cite:xiao-2021]
+
+## The wrong water in the pot {#cold-in-autumn-story}
+
+The green skin is full of bright, sharp oil, and it goes surprisingly well with dark, earthy tea. The story says that somebody found this out by mistake.
+
+Luo Tianchi was a painter and an official from Xinhui. He retired in 1847, and he brought home very little apart from a lot of pu'er. That autumn he caught a cold. He sat in his study with a book, and his wife boiled dried mandarin peel for his cough and carried it in.
+
+He didn't look up. He thought it was hot water for his tea, and he poured it into the pot. Then he smelled it. He couldn't bear to throw away good pu'er, so he tasted it, and he liked it. The next day he asked his wife to make the peel water again.
+
+Later a cousin brought him mandarins. He tried wrapping tea in the peel, but it fell out. So he cut a lid in the fruit, took out the flesh, filled it with tea, put the lid back and left it in the sun. [cite:sohu-ganpu-luo-tianchi-2018]
+
+That is the story told about his village, and not everyone believes it. One writer on mandarin peel went looking in the old medical books and the histories, and found no full account of stuffed fruit in either. [cite:sina-ganpu-doubts-2022]
 
 ## What a green peel has more of {#peel-why}
 

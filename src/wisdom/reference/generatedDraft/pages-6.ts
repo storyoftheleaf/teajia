@@ -936,7 +936,9 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "global-tea-hut-2015-05-p21",
       "global-tea-hut-2019-04-p4",
-      "li-2016"
+      "li-2016",
+      "sina-huang-pian-2017",
+      "sohu-huang-pian-2018"
     ],
     "sections": [
       {
@@ -952,6 +954,14 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2015-05-p21",
           "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "shennong-story",
+        "label": "What fell into Shennong's pot",
+        "sourceIds": [
+          "sina-huang-pian-2017",
+          "sohu-huang-pian-2018"
         ]
       },
       {

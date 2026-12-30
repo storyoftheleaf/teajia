@@ -245,7 +245,8 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2014-09-p15",
       "global-tea-hut-2014-09-p29",
       "global-tea-hut-2014-09-p49",
-      "global-tea-hut-2018-12-p53"
+      "global-tea-hut-2018-12-p53",
+      "sina-small-yellow-mark-2013"
     ],
     "sections": [
       {
@@ -262,6 +263,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2014-09-p29",
           "global-tea-hut-2014-09-p49"
+        ]
+      },
+      {
+        "key": "faded-ink-story",
+        "label": "It used to be green",
+        "sourceIds": [
+          "sina-small-yellow-mark-2013"
         ]
       },
       {

@@ -72,6 +72,9 @@ export const PART: readonly DraftReferencePage[] = [
       "assamica-ancient-trees-plant-diversity-2024",
       "lincang-resequencing-frontiers-2022",
       "liu-2012-taliensis",
+      "sina-yongde-tasting",
+      "sohu-mangfei-name-2018",
+      "sohu-mangfei-village-2022",
       "wikipedia-zh-yongde-2026"
     ],
     "sections": [
@@ -80,6 +83,15 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Where Yongde is",
         "sourceIds": [
           "wikipedia-zh-yongde-2026"
+        ]
+      },
+      {
+        "key": "three-friends-story",
+        "label": "Three friends sent away to die",
+        "sourceIds": [
+          "sina-yongde-tasting",
+          "sohu-mangfei-name-2018",
+          "sohu-mangfei-village-2022"
         ]
       },
       {
@@ -897,81 +909,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-zh-taiwan-tea"
         ]
-      }
-    ]
-  },
-  {
-    "id": "zi-juan",
-    "slug": "zi-juan",
-    "kind": "cultivar",
-    "label": "Zi Juan",
-    "visibility": "public",
-    "nativeName": "紫娟",
-    "growsIn": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3",
-      "thepaper-tea-mountains-2022",
-      "thepaper-zijuan-ctss-2021",
-      "zijuan-f1-2022",
-      "zijuan-metabolites-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zi Juan is",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "zijuan-metabolites-2021"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "One plant among 600,000",
-        "sourceIds": [
-          "csan1-zijuan-scirep-2016",
-          "global-tea-hut-2017-08-p15",
-          "global-tea-hut-2017-08-p3"
-        ]
-      },
-      {
-        "key": "purple-tip-story",
-        "label": "First it was called Purple Tip",
-        "sourceIds": [
-          "thepaper-tea-mountains-2022",
-          "thepaper-zijuan-ctss-2021"
-        ]
-      },
-      {
-        "key": "colour-why",
-        "label": "Why it is purple",
-        "sourceIds": [
-          "csan1-zijuan-scirep-2016"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "In the leaf and the cup",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "zijuan-metabolites-2021"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not every purple tea",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "global-tea-hut-2017-08-p3",
-          "zijuan-f1-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

@@ -12,6 +12,8 @@ source_ids:
   - global-tea-hut-2015-05-p21
   - global-tea-hut-2019-04-p4
   - li-2016
+  - sina-huang-pian-2017
+  - sohu-huang-pian-2018
 ---
 
 ## What huang pian is {#definition}
@@ -21,6 +23,16 @@ Huang pian means yellow piece. It is the name for the bigger, older leaves set a
 ## Where it comes from {#sorting}
 
 A grown leaf is stretched thin, less juicy than a shoot and more brittle once dry, and it tends to turn yellow in the making. Pickers are usually paid by weight, so more of these leaves reach the basket than were asked for, and sorters take them out afterwards. Farmers often keep them for the household pot. [cite:global-tea-hut-2019-04-p4] They are not always left out: one ripe brick from Mengku blended them with smaller grades for depth and balance. [cite:global-tea-hut-2015-05-p21]
+
+## What fell into Shennong's pot {#shennong-story}
+
+These are the big, loose, yellowish leaves that won't roll up. They are sweet and hardly bitter at all.
+
+They are picked out of the good tea one by one with chopsticks, because they spoil the look of it. They never sold for much. Tea farmers put a handful in their own big mugs every day and drank it themselves. [cite:sina-huang-pian-2017]
+
+There is a joke about them in the pu'er world, and a Taiwanese tea man is supposed to have started it. Everyone knows how tea was discovered. Shennong, who tasted every plant to find out what it did, had poisoned himself. He drank from a pot of water where some leaves had blown in from a tree, and he got better.
+
+So which leaves were they? Nobody had picked them. They had come down by themselves, and young buds don't do that. The first tea anyone ever drank, he said, must have been huang pian. [cite:sohu-huang-pian-2018]
 
 ## What changes as a leaf grows old {#leaf-age-why}
 

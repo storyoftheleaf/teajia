@@ -12,6 +12,7 @@ source_ids:
   - aw-puerh-storage-2026
   - global-tea-hut-2014-09-p15
   - ma-storage-2026
+  - sohu-kunming-iron-cake-2024
   - wikipedia-puer
 ---
 
@@ -22,6 +23,16 @@ An iron cake, tie bing, is pu'er pressed very hard into a flat disc. The leaf go
 ## Metal in place of cloth {#making}
 
 Most cakes are steamed, gathered into a cloth bag, twisted shut and pressed under a stone block, traditionally with someone standing on it. [cite:global-tea-hut-2014-09-p15] The knot of cloth leaves a hollow in the back. An iron cake skips the bag, so steamed leaf meets metal and there is no knot to leave its mark. [cite:wikipedia-puer] The back comes out flat, and the edge stands squarer than the soft, rounded rim of a cake shaped in cloth.
+
+## The factory that closed and kept working {#closed-factory-story}
+
+An iron cake from Kunming is strong tea, with camphor and honey in the scent. It is so hard and flat that you look for a way in and there isn't one.
+
+The Kunming factory was making them in the 1960s, when most people knew it for bricks. In 1995 it went bankrupt. That should have been the end of the Kunming iron cake, but there are Kunming iron cakes from 2001.
+
+Some of the workers had rented a building on the edge of the city, at a place called Shilipu. They used the factory's name, took orders and went on pressing tea until 2004. A year later the provincial company took the name back and opened a new factory.
+
+So for nine years there was a Kunming Tea Factory that had closed and was still making tea. A cake from those years was pressed by some of the same people as before, in a factory that officially wasn't there. [cite:sohu-kunming-iron-cake-2024]
 
 ## Why a dense disc keeps its youth {#ageing-why}
 

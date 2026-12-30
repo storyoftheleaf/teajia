@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2020-06-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Shan Cha, Wild Red Tea, Nantou, Taiwan",
+    "author": "",
+    "publishedDate": "2020-06",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2020-07-p03",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Lin Yanping, Huang Yibiao",
     "publishedDate": "2022-02",
     "url": "https://doaj.org/article/306b0e2b34b44250ac3a649b16fb4bd9"
-  },
-  {
-    "sourceId": "lincang-genomes-2022",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Whole-genome resequencing reveals the origin of tea in Lincang",
-    "author": "Yahui Lei, Ling Yang and colleagues",
-    "publishedDate": "2022",
-    "url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.984422/full"
   }
 ];

@@ -347,6 +347,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://productandservice.cofco.com/upload/1/zl/platform/1993169302277591040.pdf"
   },
   {
+    "sourceId": "chinanews-fu-brick-2014",
+    "publisher": "China News Service",
+    "publisherRoleLabel": "News report",
+    "title": "Fu brick, the first dark tea of the Silk Road",
+    "author": "",
+    "publishedDate": "2014-11-28",
+    "url": "https://www.chinanews.com.cn/cul/2014/11-28/6824443.shtml"
+  },
+  {
     "sourceId": "chinanews-li-mingshan-2023",
     "publisher": "China News Service",
     "publisherRoleLabel": "News report",
@@ -893,15 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Liu Bao Cha, by Luo Ying Yin, Global Tea Hut, February 2014",
     "author": "",
     "publishedDate": "2014-02",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2014-08-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Spring 2014 Tsui Yu Oolong, Ming Jian, Taiwan",
-    "author": "",
-    "publishedDate": "2014-08",
     "url": "https://globalteahut.org"
   }
 ];

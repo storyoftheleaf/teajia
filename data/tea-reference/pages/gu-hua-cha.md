@@ -11,6 +11,7 @@ visibility: public
 source_ids:
   - huang-2025
   - li-amino-2025
+  - sina-gu-hua-cha-2015
   - wikipedia-zh-puer
 ---
 
@@ -21,6 +22,16 @@ Gu hua, grain flower, is the Yunnan name for the autumn picking of pu'er leaf. [
 ## Its place in the year {#seasons}
 
 The rough leaf of pu'er is sorted by three seasons. Spring comes first and is split into early, middle and late, the earliest being chun jian, spring tips. Summer leaf is called er shui, second water. Autumn follows as gu hua. Spring tips and gu hua are the two named together as the fragrant leaf of the year. [cite:wikipedia-zh-puer]
+
+## Named by the rice in the next field {#dry-rice-story}
+
+Autumn leaf has gold on its tips and a lighter, more fragrant cup than spring. Farmers named it after what was flowering nearby.
+
+That was rice, but not the kind that stands in water. In the Yunnan hills people grew dry rice on the slopes, near the tea. When the rice came into flower the tea trees put out new shoots, so the tea was called grain flower.
+
+The other seasons had plain names. After spring came second water, then third water. Those are the wet months, when the leaf grows large and thin and the tea is rough. Grain flower is what comes when the rain stops.
+
+In 1958 the state did away with all the season names. From then on tea was bought by how tender it was, in five grades, whatever season it came from. People went on saying grain flower all the same. [cite:sina-gu-hua-cha-2015]
 
 ## Why autumn leaf differs from spring {#season-why}
 

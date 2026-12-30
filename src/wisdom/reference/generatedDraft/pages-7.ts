@@ -654,6 +654,7 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2018-06-p25",
       "global-tea-hut-2018-06-p37",
       "puer-mountain-aroma-2024",
+      "sina-jiangcheng-houses-2014",
       "zhwiki-jiangcheng-county-2026"
     ],
     "sections": [
@@ -663,6 +664,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "cao-jiangcheng-plants-2020",
           "zhwiki-jiangcheng-county-2026"
+        ]
+      },
+      {
+        "key": "stone-lion-story",
+        "label": "The stone lion on the hill",
+        "sourceIds": [
+          "sina-jiangcheng-houses-2014"
         ]
       },
       {
