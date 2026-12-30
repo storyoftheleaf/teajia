@@ -69,10 +69,12 @@ const MUSEUM: Record<string, MuseumClay[]> = {
   'qing-hui-ni': [{ id: 12, chinese: '青灰紫泥', english: 'Blue-grey purple clay', from: 'The Great Pool' }],
 };
 export const museumClays = (clay: string): MuseumClay[] => MUSEUM[clay] ?? [];
-export const museumRock = (id: number) => `${DIR}/museum/${id}-rock.webp`;
-export const museumFired = (id: number) => `${DIR}/museum/${id}-fired.webp`;
+/** The pictures keep their names when they are made again, so this moves on and a returning reader sees the new ones. */
+const MUSEUM_CUT = '?v=2';
+export const museumRock = (id: number) => `${DIR}/museum/${id}-rock.webp${MUSEUM_CUT}`;
+export const museumFired = (id: number) => `${DIR}/museum/${id}-fired.webp${MUSEUM_CUT}`;
 /** The fired picture for a small card. */
-export const museumCard = (piece: MuseumClay) => (piece.close ? `${DIR}/museum/${piece.id}-close.webp` : museumFired(piece.id));
+export const museumCard = (piece: MuseumClay) => (piece.close ? `${DIR}/museum/${piece.id}-close.webp${MUSEUM_CUT}` : museumFired(piece.id));
 
 // ─── What could my pot be? ───────────────────────────────────────────────────
 

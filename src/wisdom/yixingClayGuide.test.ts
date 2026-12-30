@@ -6,7 +6,7 @@ import { CLAY_PAIRS, FIRST_FIVE, POT_COLORS, POT_FEELS, claySurface, couldBe, mu
 import { YIXING_CLAYS, YIXING_WHEEL, yixingClayById } from './yixingClays';
 
 const stories = file as unknown as ClayStories;
-const onDisk = (path?: string) => Boolean(path) && existsSync(`public${path}`);
+const onDisk = (path?: string) => Boolean(path) && existsSync(`public${path?.split('?')[0]}`);
 
 describe('The Yixing clay guide', () => {
   it('answers every color and touch with clays that have a page and a picture', () => {
