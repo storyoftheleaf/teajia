@@ -3,6 +3,120 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "guangdong:trade-hub",
+    "pageId": "guangdong",
+    "sectionKey": "trade-hub",
+    "label": "A trading province",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芳村",
+        "pinyin": "Fāngcūn",
+        "gloss": "Fangcun, tea market in Guangzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "Guangzhou and Fangcun as a tea trading centre; not a statement about where tea is grown",
+    "text": "Guangdong's weight in tea comes as much from its ports and markets as from its gardens. Guangzhou has been a gateway for tea leaving China, and its Fangcun market is described as the largest tea trading centre in the south, with thousands of shops and merchants from many provinces, Hong Kong and Taiwan. Pu'er in particular moves through Guangzhou, and for most of the last century its main buyers were in Hong Kong and Taiwan. A tea sold in Guangzhou is therefore not a tea grown in Guangdong.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:where-it-is",
+    "pageId": "guangdong",
+    "sectionKey": "where-it-is",
+    "label": "Where Guangdong is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "广东",
+        "pinyin": "Guǎngdōng",
+        "gloss": "Guangdong"
+      },
+      {
+        "original": "广州",
+        "pinyin": "Guǎngzhōu",
+        "gloss": "Guangzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "Guangdong as a province: position, climate, where tea is grown",
+    "text": "Guangdong is a large province on the south coast of China, built around the Pearl River Delta. Its capital is Guangzhou, the old Canton, and Hong Kong and Macao sit beside it. The climate is hot and humid, with a rainy season and a drier one. Tea is grown mostly in the hills of the east and the north, away from the delta.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:yingde-black",
+    "pageId": "guangdong",
+    "sectionKey": "yingde-black",
+    "label": "Yingde black tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "英德红茶",
+        "pinyin": "Yīngdé hóngchá",
+        "gloss": "Yingde black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yingde black tea only; not Guangdong's other teas",
+    "text": "Yingde, north of Guangzhou, makes the province's black tea. It is a young style by Chinese standards: machine production began in the late 1950s, and much of it has been sold abroad. Writers describe it as sweet, with a cocoa or chocolate note, and a malty, slightly peppery finish. It is not a mountain tea in the way Phoenix oolong is, and it should not be read as a fact about the province's other teas.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangxi:hengzhou-jasmine",
+    "pageId": "guangxi",
+    "sectionKey": "hengzhou-jasmine",
+    "label": "Hengzhou jasmine tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "横州",
+        "pinyin": "Héngzhōu",
+        "gloss": "Hengzhou"
+      },
+      {
+        "original": "茉莉花茶",
+        "pinyin": "mòlìhuā chá",
+        "gloss": "jasmine tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hengzhou jasmine scenting and flower growing; not Guangxi's other teas",
+    "text": "The other tea Guangxi is known for is jasmine tea from Hengzhou, a county-level city. Hengzhou is described as the largest jasmine growing area in China, and a very large part of the country's jasmine flowers are picked there, which is why so much scented tea starts from its flowers. This is a scented tea of a different kind from Liu Bao, and the two share nothing but the province.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "guangxi:hengzhou-jasmine-history",
     "pageId": "guangxi",
     "sectionKey": "hengzhou-jasmine-history",
@@ -819,134 +933,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The first tea of the year had to be in the capital, Chang’an, by the Qingming festival, because the emperor offered it to his ancestors. It was four thousand li away. Riders took it in ten days, changing horses on the way, each packet sealed with white clay and a red stamp. People called it jicheng cha, the tea in a hurry. The rest could go slowly, by boat. At its height the court took more than eighteen thousand strings, and thirty thousand people worked on it.\n\nAround 840 a governor asked for three to five more days. He got them.",
     "sourceIds": [
       "huzhou-guzhu-governors-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guzhu-zisun:party-story",
-    "pageId": "guzhu-zisun",
-    "sectionKey": "party-story",
-    "label": "The party Bai Juyi missed",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guzhu",
-        "changxing",
-        "huzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "zisun",
-        "zi sun",
-        "guzhu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "境會亭",
-        "pinyin": "jìng huì tíng",
-        "gloss": "the pavilion where the borders meet"
-      },
-      {
-        "original": "白居易",
-        "pinyin": "bái jūyì",
-        "gloss": "Bai Juyi"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The tea grew on both sides of a ridge, and the ridge was the border between two prefectures. Every spring the two governors met on top. There was a pavilion for it. They tasted each other’s tea to see whose was better, and there was music and dancing.\n\nIn the 820s the poet Bai Juyi was governor of Suzhou, not far away. The governor of Huzhou was a good friend of his. Bai Juyi was ill that spring and couldn’t go. So he lay by the north window with his medicine wine and wrote them a poem about the party: the dancers, the two governors’ tea side by side, everybody one family under the lamps. And here I am, it ends, asleep and sick, with the flowers out.",
-    "sourceIds": [
-      "huzhou-guzhu-governors-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guzhu-zisun:poem-story",
-    "pageId": "guzhu-zisun",
-    "sectionKey": "poem-story",
-    "label": "What the governor packed in with the tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guzhu",
-        "changxing",
-        "huzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "zisun",
-        "zi sun",
-        "guzhu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "袁高",
-        "pinyin": "yuán gāo",
-        "gloss": "Yuan Gao"
-      },
-      {
-        "original": "茶山詩",
-        "pinyin": "chá shān shī",
-        "gloss": "Poem of the Tea Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the 780s the governor of Huzhou was a man called Yuan Gao. Every spring the governor had to go up Guzhu mountain himself and see to it that the emperor got his tea. It had just gone up to 3,600 strings.\n\nHe wrote down what he saw there. When one person was called up to pick, the whole household had to come. They pulled themselves up the cliffs on vines, and went into the thorns with their hair in tangles. They picked all morning and didn’t have a handful. Their hands and feet were cracked like fish scales. The buds on the shady side weren’t even out, and the messengers had already come, one after another, to ask where the tea was. All night long you could hear the pounding.\n\nAnd when the emperor has had his, he wrote, who gets to share what’s left?\n\nThen he packed the poem in with the tea and sent them both to the emperor. The story goes that the emperor was moved, and gave them a little longer.\n\nA few years later there was a new governor, and he had Yuan Gao’s poem cut into stone again. The words that Yuan Gao left on the rock in 784, to record that he had been there, are still on the mountain.",
-    "sourceIds": [
-      "huzhou-guzhu-governors-2022",
-      "yuan-gao-tea-mountain-poem"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gyokuro:definition",
-    "pageId": "gyokuro",
-    "sectionKey": "definition",
-    "label": "What gyokuro is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "jade dew"
-      },
-      {
-        "original": "かぶせ茶",
-        "pinyin": "kabusecha",
-        "gloss": "covered tea, shaded more briefly"
-      },
-      {
-        "original": "八女",
-        "pinyin": "Yame",
-        "gloss": "district in Fukuoka"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition, shading period, regions",
-    "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-gyokuro"
     ],
     "reviewState": "approved"
   }

@@ -3,6 +3,134 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "guzhu-zisun:party-story",
+    "pageId": "guzhu-zisun",
+    "sectionKey": "party-story",
+    "label": "The party Bai Juyi missed",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guzhu",
+        "changxing",
+        "huzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "zisun",
+        "zi sun",
+        "guzhu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "境會亭",
+        "pinyin": "jìng huì tíng",
+        "gloss": "the pavilion where the borders meet"
+      },
+      {
+        "original": "白居易",
+        "pinyin": "bái jūyì",
+        "gloss": "Bai Juyi"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The tea grew on both sides of a ridge, and the ridge was the border between two prefectures. Every spring the two governors met on top. There was a pavilion for it. They tasted each other’s tea to see whose was better, and there was music and dancing.\n\nIn the 820s the poet Bai Juyi was governor of Suzhou, not far away. The governor of Huzhou was a good friend of his. Bai Juyi was ill that spring and couldn’t go. So he lay by the north window with his medicine wine and wrote them a poem about the party: the dancers, the two governors’ tea side by side, everybody one family under the lamps. And here I am, it ends, asleep and sick, with the flowers out.",
+    "sourceIds": [
+      "huzhou-guzhu-governors-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guzhu-zisun:poem-story",
+    "pageId": "guzhu-zisun",
+    "sectionKey": "poem-story",
+    "label": "What the governor packed in with the tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guzhu",
+        "changxing",
+        "huzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "zisun",
+        "zi sun",
+        "guzhu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "袁高",
+        "pinyin": "yuán gāo",
+        "gloss": "Yuan Gao"
+      },
+      {
+        "original": "茶山詩",
+        "pinyin": "chá shān shī",
+        "gloss": "Poem of the Tea Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 780s the governor of Huzhou was a man called Yuan Gao. Every spring the governor had to go up Guzhu mountain himself and see to it that the emperor got his tea. It had just gone up to 3,600 strings.\n\nHe wrote down what he saw there. When one person was called up to pick, the whole household had to come. They pulled themselves up the cliffs on vines, and went into the thorns with their hair in tangles. They picked all morning and didn’t have a handful. Their hands and feet were cracked like fish scales. The buds on the shady side weren’t even out, and the messengers had already come, one after another, to ask where the tea was. All night long you could hear the pounding.\n\nAnd when the emperor has had his, he wrote, who gets to share what’s left?\n\nThen he packed the poem in with the tea and sent them both to the emperor. The story goes that the emperor was moved, and gave them a little longer.\n\nA few years later there was a new governor, and he had Yuan Gao’s poem cut into stone again. The words that Yuan Gao left on the rock in 784, to record that he had been there, are still on the mountain.",
+    "sourceIds": [
+      "huzhou-guzhu-governors-2022",
+      "yuan-gao-tea-mountain-poem"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gyokuro:definition",
+    "pageId": "gyokuro",
+    "sectionKey": "definition",
+    "label": "What gyokuro is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "gyokuro"
+      ]
+    },
+    "terms": [
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "jade dew"
+      },
+      {
+        "original": "かぶせ茶",
+        "pinyin": "kabusecha",
+        "gloss": "covered tea, shaded more briefly"
+      },
+      {
+        "original": "八女",
+        "pinyin": "Yame",
+        "gloss": "district in Fukuoka"
+      }
+    ],
+    "rev": 1,
+    "scope": "definition, shading period, regions",
+    "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-gyokuro"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "gyokuro:history",
     "pageId": "gyokuro",
     "sectionKey": "history",
@@ -118,6 +246,153 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Name and what is not agreed",
     "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
     "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hadong-tea:belly-story",
+    "pageId": "hadong-tea",
+    "sectionKey": "belly-story",
+    "label": "“It wets my belly”",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "眞鑑",
+        "pinyin": "jingam",
+        "gloss": "Jingam"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Above the tea valley of Hadong, in the south of Korea, there is a temple called Ssanggyesa. A monk named Jingam lived there in the 800s, and people came to him with presents. Some brought tea from China.\n\nIn those days you ground tea to powder before you boiled it. Jingam put it in a stone pot whole and boiled it like that.\n\n“I don’t know what it tastes like,” he said. “It wets my belly.”\n\nThey carved that on his memorial stone.",
+    "sourceIds": [
+      "liu-mingshan-korea-tea-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hadong-tea:definition",
+    "pageId": "hadong-tea",
+    "sectionKey": "definition",
+    "label": "Korea’s half-wild tea valley",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "河東",
+        "pinyin": "hadong",
+        "gloss": "Hadong"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hadong is in the south of Korea, at the foot of a mountain called Jirisan. Tea came here from Tang China. In one side valley, Hwagae, the bushes don’t stand in rows. They grow among other trees and out of cracks in the rock, wherever there’s room.\n\nThe best known tea from here is green, fired by hand in an iron cauldron.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27",
+      "liu-mingshan-korea-tea-2021",
+      "peoples-daily-tea-landscapes-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hadong-tea:infant-story",
+    "pageId": "hadong-tea",
+    "sectionKey": "infant-story",
+    "label": "Tea like a baby’s milk",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "孺茶",
+        "pinyin": "yucha",
+        "gloss": "infant’s tea"
+      },
+      {
+        "original": "李奎報",
+        "pinyin": "yi gyubo",
+        "gloss": "Yi Gyubo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Later the kings of Korea had their own tea garden in the valley. It was miles across. The tea was soft and thick, like the milk a baby drinks, and so they called it infant’s tea.\n\nYi Gyubo, one of the great poets of the time, once saw some fresh spring tea and thought about the people who had picked it. They had pushed their way through vines, with wild animals about. And the first picking always went to the king.\n\nBurn the hills, he wrote, burn the fields, and stop the tax on tea.",
+    "sourceIds": [
+      "netease-yi-kyubo-2024",
+      "sina-jeonnam-tea-2013"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hadong-tea:left-alone-story",
+    "pageId": "hadong-tea",
+    "sectionKey": "left-alone-story",
+    "label": "Left alone for three hundred years",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "From the late 1600s Korea’s rulers had little time for Buddhism. The temples emptied, and the tea gardens had belonged to the temples. The bushes were left to themselves.\n\nMonks came back in the 1960s and began to make tea again. By then the bushes had been growing as they liked for a very long time. Nobody had pulled them out to plant neat rows for machines, so the old way of growing was still there. In 2017 the United Nations put it on its list of the world’s important farming heritage.\n\nOne tree in Hadong is said to be more than eight hundred years old, the oldest tea tree in Korea. People call it the thousand year tea.",
+    "sourceIds": [
+      "hadong-chloroplast-2024",
+      "peoples-daily-tea-landscapes-2020"
+    ],
     "reviewState": "approved"
   },
   {
@@ -686,285 +961,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2016-05-p33",
       "wikipedia-hojicha-en"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hojicha:history",
-    "pageId": "hojicha",
-    "sectionKey": "history",
-    "label": "A Kyoto answer to leftover leaf",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "origin story, told as an account",
-    "text": "The usual account places the beginning in Kyoto around 1920, when a merchant roasted bancha that would not sell and found he had something new. That makes it a young tea by Japanese standards, two centuries younger than sencha.",
-    "sourceIds": [
-      "wikipedia-hojicha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hojicha:notice",
-    "pageId": "hojicha",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general character of the type",
-    "text": "People often notice brown leaf and stem, a smell of toast, roasted nuts and caramel, a light reddish brown liquor, and very little bitterness or astringency.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hojicha:roast-why",
-    "pageId": "hojicha",
-    "sectionKey": "roast-why",
-    "label": "What the roast builds",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "roast chemistry from one study",
-    "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
-    "sourceIds": [
-      "zhu-roasted-green-tea-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "honey-fragrance:definition",
-    "pageId": "honey-fragrance",
-    "sectionKey": "definition",
-    "label": "A scent asked of the leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [
-      {
-        "original": "蜜香",
-        "pinyin": "mi xiang",
-        "gloss": "honey fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "honey aroma as a named quality, with its bug bitten form",
-    "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
-    "sourceIds": [
-      "cicada-black-2026",
-      "scott-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "honey-fragrance:diol-why",
-    "pageId": "honey-fragrance",
-    "sectionKey": "diol-why",
-    "label": "From a bite to a honeyed molecule",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "diendiol I and hotrienol in bug bitten tea",
-    "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-    "sourceIds": [
-      "scott-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "honey-fragrance:farming",
-    "pageId": "honey-fragrance",
-    "sectionKey": "farming",
-    "label": "A pest that growers keep",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "growing for leafhopper teas",
-    "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p61",
-      "qin-2015",
-      "scott-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "honey-fragrance:how-much",
-    "pageId": "honey-fragrance",
-    "sectionKey": "how-much",
-    "label": "More bites are not more honey",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "degree of leafhopper damage and quality",
-    "text": "The bite has a useful range. When Tieguanyin leaf was made in the Beauty style at different degrees of damage, the lightly bitten batch was judged superior, with a richer and longer lasting scent than the heavily bitten one, though both smelled of honey. With two other oolong cultivars, medium damage suited one and light damage the other. In the living leaf, compounds that smell green and musty also climb as insects multiply, some faster than the ones a maker wants.",
-    "sourceIds": [
-      "kong-jinguanyin-2025",
-      "li-beauty-2023",
-      "scott-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "honey-fragrance:notice",
-    "pageId": "honey-fragrance",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of honey fragrance teas",
-    "text": "People often notice a smell of honey, sometimes with rose beside it in red teas, and a sweet, brisk, mellow cup where the same leaf unbitten tasted stronger and slightly bitter.",
-    "sourceIds": [
-      "cicada-black-2026",
-      "li-beauty-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "honey-fragrance:red-why",
-    "pageId": "honey-fragrance",
-    "sectionKey": "red-why",
-    "label": "What happens when it is made red",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Guangdong study of bug bitten red tea",
-    "text": "A 2026 study followed red tea made from bitten leaf against red tea made from leaf that had not been attacked. The authors grouped some compounds as honey like, benzyl alcohol and phenylethyl alcohol among them, and in the bitten tea their combined aroma value was more than twice that of the ordinary tea. The strongest single player was beta damascenone, which smells of honey and rose and comes from the breakdown of carotenoid pigments. Time mattered too. Five hours of oxidation gave the highest honey and fruit scores, while seven hours brought up grassy and floral notes and the honey faded. So the insect loads the leaf, but the maker can still keep or lose what it gave.",
-    "sourceIds": [
-      "cicada-black-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hong-shui:definition",
-    "pageId": "hong-shui",
-    "sectionKey": "definition",
-    "label": "Red water",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan",
-        "lugu",
-        "nantou"
-      ],
-      "name_any": [
-        "hong shui",
-        "hongshui",
-        "red water"
-      ]
-    },
-    "terms": [
-      {
-        "original": "紅水",
-        "pinyin": "hóng shuǐ",
-        "gloss": "red water"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Hong shui means red water, water being what tea people call the liquor in the cup. It is Dong Ding the way it was before Taiwan’s oolong went green: riper leaf, oxidised further and roasted over charcoal. The cup isn’t simply red. It goes from red in the middle to orange, gold and yellow at the edge. The scent is somewhere between fruit and flowers, the taste stays in the throat, and the tea keeps well.",
-    "sourceIds": [
-      "global-tea-hut-2016-01-p11",
-      "wikipedia-zh-hongshui"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hong-shui:not-red-oolong",
-    "pageId": "hong-shui",
-    "sectionKey": "not-red-oolong",
-    "label": "Not red oolong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan",
-        "lugu",
-        "nantou"
-      ],
-      "name_any": [
-        "hong shui",
-        "hongshui",
-        "red water"
-      ]
-    },
-    "terms": [
-      {
-        "original": "紅烏龍",
-        "pinyin": "hóng wūlóng",
-        "gloss": "red oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Red oolong, hong wulong, is a different tea. It is from Taitung in the south-east, it is newer, and it is oxidised so far that it is nearly a red tea.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

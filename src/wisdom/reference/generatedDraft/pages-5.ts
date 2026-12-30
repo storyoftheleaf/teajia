@@ -943,45 +943,5 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       }
     ]
-  },
-  {
-    "id": "ginseng-oolong",
-    "slug": "ginseng-oolong",
-    "kind": "tea_type",
-    "label": "Ginseng oolong",
-    "visibility": "public",
-    "nativeName": "人参乌龙",
-    "parentId": "oolong",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "sandasi-2016",
-      "stavrianidi-2018"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What ginseng oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "coating",
-        "label": "The coating",
-        "sourceIds": []
-      },
-      {
-        "key": "sweetness-why",
-        "label": "Why the sweetness lasts",
-        "sourceIds": [
-          "stavrianidi-2018"
-        ]
-      },
-      {
-        "key": "ginseng-name",
-        "label": "Which ginseng",
-        "sourceIds": [
-          "sandasi-2016"
-        ]
-      }
-    ]
   }
 ];

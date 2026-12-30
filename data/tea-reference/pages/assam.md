@@ -14,6 +14,7 @@ source_ids:
   - three-domestications-plos-2016
   - wambulwa-africa-2017
   - wikipedia-assam
+  - wikipedia-maniram-dewan
   - wikipedia-zh-assam
 ---
 
@@ -24,6 +25,20 @@ Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists
 ## How the British met it {#history}
 
 In 1823 the Scottish trader Robert Bruce was shown the plant by the Singpho people, who already made a drink from it. Samples sent on by his brother reached the botanist Nathaniel Wallich, who took them for a different camellia, and more than a decade passed before the bush was accepted as true tea. Assam leaf from the company's experimental garden was auctioned in London in January 1839. [cite:wikipedia-assam] Chinese plants brought in alongside suited the hot climate less well, and the local kind won out. [cite:wikipedia-zh-assam]
+
+## The man who showed them the tea, and was hanged {#maniram-story}
+
+It was Maniram Dewan who told Robert Bruce to go and see the Singpho chief. He was an Assamese nobleman, and for years he worked with the British.
+
+In 1839 the new tea company in Assam gave him a job, at two hundred rupees a month. He learned the business. Then he left and planted two gardens of his own. No Indian had grown tea to sell in Assam before him, and the European planters didn’t like it. In 1851 a British officer called Holroyd took away everything the government had given him, over a quarrel about a garden. There were 185 people in his family.
+
+He wrote to a judge in Calcutta. The people of Assam, he said, had been brought to “the most abject and hopeless state of misery”. He asked for their old kings back. The judge called him clever but not to be trusted.
+
+In 1857 soldiers rose against the British all over the north of India. Maniram was in Calcutta. He sent letters home in code, carried by men dressed up as holy beggars, and told the prince to join in.
+
+The letters were caught. The man who tried him was Holroyd. Maniram was hanged in public on 26 February 1858.
+
+Workers in the tea gardens went on strike. His gardens were sold at auction to an Englishman. People in Assam made songs about him. [cite:wikipedia-maniram-dewan]
 
 ## Why Cambod is a mixture {#cambod-why}
 

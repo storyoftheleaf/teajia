@@ -5,6 +5,114 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-en-anji-bai-cha-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Anji bai cha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Anji_bai_cha"
+  },
+  {
+    "sourceId": "wikipedia-en-baihao-yinzhen-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Baihao Yinzhen",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Baihao_Yinzhen"
+  },
+  {
+    "sourceId": "wikipedia-en-baimudan-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Baimudan tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Baimudan_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-butter-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Butter tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Butter_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-gan-jiang",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Gan Jiang and Mo Ye",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Gan_Jiang_and_Mo_Ye"
+  },
+  {
+    "sourceId": "wikipedia-en-history-of-tea-in-japan-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "History of tea in Japan",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/History_of_tea_in_Japan"
+  },
+  {
+    "sourceId": "wikipedia-en-huangjin-gui-2023",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Huangjin Gui",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://en.wikipedia.org/wiki/Huangjin_Gui"
+  },
+  {
+    "sourceId": "wikipedia-en-iruma-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Iruma, Saitama",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Iruma,_Saitama"
+  },
+  {
+    "sourceId": "wikipedia-en-jasmine-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jasmine tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Jasmine_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-jian-ware-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jian ware",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Jian_ware"
+  },
+  {
+    "sourceId": "wikipedia-en-kagoshima-prefecture-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Kagoshima Prefecture",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Kagoshima_Prefecture"
+  },
+  {
+    "sourceId": "wikipedia-en-kamairicha-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Kamairicha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Kamairicha"
+  },
+  {
     "sourceId": "wikipedia-en-maojian",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -102,6 +210,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E9%BC%8E%E5%A4%A7%E7%99%BD%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-gajraj-thapa",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Gajraj Singh Thapa",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Gajraj_Singh_Thapa"
   },
   {
     "sourceId": "wikipedia-genmaicha-en",
@@ -239,6 +356,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Jin_Xuan_tea"
   },
   {
+    "sourceId": "wikipedia-kashef",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Kashef as-Saltaneh",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Kashef_as-Saltaneh"
+  },
+  {
     "sourceId": "wikipedia-korean-tea",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -273,6 +399,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/La_Cumbre,_Valle_del_Cauca"
+  },
+  {
+    "sourceId": "wikipedia-lahijan",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Lahijan",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Lahijan"
   },
   {
     "sourceId": "wikipedia-lahpet-2026",
@@ -338,6 +473,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Maghrebi_mint_tea"
   },
   {
+    "sourceId": "wikipedia-maniram-dewan",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Maniram Dewan",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Maniram_Dewan"
+  },
+  {
     "sourceId": "wikipedia-matcha-en",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -374,6 +518,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/M%E1%BB%99c_Ch%C3%A2u_district"
   },
   {
+    "sourceId": "wikipedia-naduvattam",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Naduvattam",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Naduvattam,_Tamil_Nadu"
+  },
+  {
+    "sourceId": "wikipedia-nepali-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Nepali tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Nepali_tea"
+  },
+  {
     "sourceId": "wikipedia-nilgiri-tea",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -381,6 +543,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Nilgiri_tea"
+  },
+  {
+    "sourceId": "wikipedia-nilgiris-district",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Nilgiris district",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Nilgiris_district"
   },
   {
     "sourceId": "wikipedia-nuwara-eliya",
@@ -437,6 +608,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Sencha"
   },
   {
+    "sourceId": "wikipedia-singpho",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jingpo people",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Singpho_people"
+  },
+  {
     "sourceId": "wikipedia-son-la",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -462,6 +642,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026-12",
     "url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E5%B9%B3%E7%8C%B4%E9%AD%81"
+  },
+  {
+    "sourceId": "wikipedia-tamaryokucha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tamaryokucha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Tamaryokucha"
   },
   {
     "sourceId": "wikipedia-tea-sri-lanka",
@@ -507,6 +696,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E8%8C%B618%E8%99%9F"
+  },
+  {
+    "sourceId": "wikipedia-turkish-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tea in Turkey",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Turkish_tea"
   },
   {
     "sourceId": "wikipedia-valle-del-cauca",
@@ -705,203 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E9%98%B3%E5%8C%BA"
-  },
-  {
-    "sourceId": "wikipedia-zh-jinggu-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jinggu Dai and Yi Autonomous County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E8%B0%B7%E5%82%A3%E6%97%8F%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF"
-  },
-  {
-    "sourceId": "wikipedia-zh-kunming-factory-2026",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kunming Tea Factory",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%98%86%E6%98%8E%E8%8C%B6%E5%8E%82"
-  },
-  {
-    "sourceId": "wikipedia-zh-lishan-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Li Shan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-tw/%E6%A2%A8%E5%B1%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-maojian",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Maojian tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E5%B0%96"
-  },
-  {
-    "sourceId": "wikipedia-zh-maoxie-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Maoxie (tea)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E8%9F%B9%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-meishan",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Meishan Township, Chiayi",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%A2%85%E5%B1%B1%E9%84%89_%28%E8%87%BA%E7%81%A3%29"
-  },
-  {
-    "sourceId": "wikipedia-zh-miaoli",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Miaoli County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%8B%97%E6%A0%97%E7%B8%A3"
-  },
-  {
-    "sourceId": "wikipedia-zh-mingjian-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mingjian Township",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%90%8D%E9%96%93%E9%84%89"
-  },
-  {
-    "sourceId": "wikipedia-zh-nangang",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Nangang District",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%8D%97%E6%B8%AF%E5%8D%80"
-  },
-  {
-    "sourceId": "wikipedia-zh-oriental-beauty-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Oriental Beauty tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E7%BE%8E%E4%BA%BA%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-pinghe",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pinghe County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%B9%B3%E5%92%8C%E5%8E%BF"
-  },
-  {
-    "sourceId": "wikipedia-zh-puer",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Chinese Wikipedia)",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026-12",
-    "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E6%B4%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-qizi-bing",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Seven-son cake tea (Chinese Wikipedia)",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026-12",
-    "url": "https://zh.wikipedia.org/wiki/%E4%B8%83%E5%AD%90%E9%A4%85%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-ruisui",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Ruisui Township",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%91%9E%E7%A9%97%E9%84%89"
-  },
-  {
-    "sourceId": "wikipedia-zh-sanxia",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Sanxia District",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E5%B3%BD%E5%8D%80"
-  },
-  {
-    "sourceId": "wikipedia-zh-shuijingui",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Shui Jin Gui",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E9%87%91%E9%BE%9F"
-  },
-  {
-    "sourceId": "wikipedia-zh-taiwan-tea",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiwanese tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-taiwan-tieguanyin",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiwan Tie Guan Yin",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-tw/%E8%87%BA%E7%81%A3%E9%90%B5%E8%A7%80%E9%9F%B3"
-  },
-  {
-    "sourceId": "wikipedia-zh-tbrs-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tea and Beverage Research Station",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%8C%B6%E6%A5%AD%E6%94%B9%E8%89%AF%E5%A0%B4"
-  },
-  {
-    "sourceId": "wikipedia-zh-tibetan-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tibetan tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%97%8F%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-tieguanyin-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tieguanyin",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%93%81%E8%A7%82%E9%9F%B3"
-  },
-  {
-    "sourceId": "wikipedia-zh-tuocha",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tuocha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B2%B1%E8%8C%B6"
   }
 ];

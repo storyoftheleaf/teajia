@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2019-03-p17",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Lao Banzhang: The Prince of Yunnan",
+    "author": "Luo Yingyin",
+    "publishedDate": "2019-03",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-04-p33",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Story of Anhua and Qian Liang Tea",
+    "author": "Zeng Zhi Xian",
+    "publishedDate": "2019-04",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-04-p39",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Qian Liang Tea in Taiwan",
+    "author": "He Jian",
+    "publishedDate": "2019-04",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2019-04-p4",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -446,6 +473,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446291/"
   },
   {
+    "sourceId": "hadong-chloroplast-2024",
+    "publisher": "Current Issues in Molecular Biology",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparative phylogenetic analysis of ancient Korean tea ‘Hadong Cheon-Nyeon Cha’ using complete chloroplast genome sequences",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10888334/"
+  },
+  {
     "sourceId": "hangzhou-gongmei-2025",
     "publisher": "Foods",
     "publisherRoleLabel": "Original research",
@@ -867,41 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9589173/"
-  },
-  {
-    "sourceId": "keemun-drying-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Time-dependent changes of aroma and volatile compounds during drying of Keemun black tea",
-    "author": "Otgonbat Erdenechimeg",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13671055/"
-  },
-  {
-    "sourceId": "keemun-process-2023",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Manufacturing process differences give Keemun black teas their distinctive aromas",
-    "author": "Xu Yujie",
-    "publishedDate": "2023-09",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/37780253/"
-  },
-  {
-    "sourceId": "kong-jinguanyin-2025",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Impact of tea green leafhopper puncturing on the aroma profile of high-aroma oolong tea cultivars Jinguanyin and Jinmudan",
-    "author": "Kong and others",
-    "publishedDate": "2025-10",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550191/"
-  },
-  {
-    "sourceId": "kuo-2011",
-    "publisher": "Journal of the Science of Food and Agriculture",
-    "publisherRoleLabel": "Original research",
-    "title": "Changes in volatile compounds upon aging and drying in oolong tea production",
-    "author": "Kuo et al.",
-    "publishedDate": "2011",
-    "url": "https://europepmc.org/article/MED/20945506"
   }
 ];

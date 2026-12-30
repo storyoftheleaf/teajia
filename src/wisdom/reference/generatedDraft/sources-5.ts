@@ -5,6 +5,60 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "netease-xishan-nuns-2025",
+    "publisher": "Xunzhoufu, on NetEase",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Guiping Xishan: the nuns who changed how a convent lived",
+    "author": "",
+    "publishedDate": "2025-08-14",
+    "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html"
+  },
+  {
+    "sourceId": "netease-yi-kyubo-2024",
+    "publisher": "NetEase",
+    "publisherRoleLabel": "Literary essay",
+    "title": "Yi Gyubo, who wrote poems for the people",
+    "author": "",
+    "publishedDate": "2024-03-11",
+    "url": "https://www.163.com/dy/article/IT17N70805563FPE.html"
+  },
+  {
+    "sourceId": "ningde-tanyang-2022",
+    "publisher": "Ningde Radio and Television, on Sohu",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Tanyang and the weight of its history",
+    "author": "Lin Haoyun, Qiu Shutian",
+    "publishedDate": "2022-06-28",
+    "url": "https://www.sohu.com/a/561801060_121087783"
+  },
+  {
+    "sourceId": "niu-three-black-teas-2022",
+    "publisher": "Molecules",
+    "publisherRoleLabel": "Original research",
+    "title": "Characterization of the Key Aroma Compounds of Three Kinds of Chinese Representative Black Tea",
+    "author": "Niu Yunwei et al.",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8911931/"
+  },
+  {
+    "sourceId": "oolong-multispectral-2023",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Oolong tea cultivars categorization and germination period classification based on multispectral information",
+    "author": "Cao Q and others",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10495989/"
+  },
+  {
+    "sourceId": "oolong-shaking-2016",
+    "publisher": "Journal of Food and Drug Analysis",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Effect of shaking process on correlations between catechins and volatiles in oolong tea (Lin, Lo, Chen, Chen)",
+    "author": "",
+    "publishedDate": "2016-04-12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9336668/"
+  },
+  {
     "sourceId": "oolong-storage-2021",
     "publisher": "Molecules",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -246,6 +300,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2023-06-08",
     "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"
+  },
+  {
+    "sourceId": "peoples-daily-tea-landscapes-2020",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "Heritage feature",
+    "title": "Tea gardens of the East",
+    "author": "Xie Li",
+    "publishedDate": "2020-09-14",
+    "url": "https://paper.people.com.cn/rmrbhwb/html/2020-09/14/content_2008620.htm"
   },
   {
     "sourceId": "peoples-daily-yibang-steles-2022",
@@ -617,6 +680,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369818/"
   },
   {
+    "sourceId": "shanxi-daily-georgia-tea-2017",
+    "publisher": "Shanxi Daily, on NetEase",
+    "publisherRoleLabel": "News report",
+    "title": "Zhang Wanhu grows tea in Georgia",
+    "author": "Zhang Xiaomin",
+    "publishedDate": "2017-06-21",
+    "url": "https://www.163.com/news/article/CNEAECQF00018AOP.html"
+  },
+  {
     "sourceId": "shimen-taihehe-2020",
     "publisher": "Shimen county media, on Sohu",
     "publisherRoleLabel": "Local history essay",
@@ -752,6 +824,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html"
   },
   {
+    "sourceId": "sina-japanese-tea-places",
+    "publisher": "Sina",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Yame tea, and the other tea places of Japan",
+    "author": "",
+    "publishedDate": "2009-09-18",
+    "url": "https://blog.sina.com.cn/s/blog_4b222c0f0100f6b7.html"
+  },
+  {
+    "sourceId": "sina-jeonnam-tea-2013",
+    "publisher": "South Jeolla travel notes, on Sina",
+    "publisherRoleLabel": "Travel essay",
+    "title": "Understanding Korea through tea",
+    "author": "",
+    "publishedDate": "2013-01-09",
+    "url": "https://blog.sina.com.cn/s/blog_7f09352f0101cvq8.html"
+  },
+  {
     "sourceId": "sina-jiangcheng-houses-2014",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Local history",
@@ -813,95 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://blog.sina.com.cn/s/blog_4bbf94590102edvb.html"
-  },
-  {
-    "sourceId": "sina-moonlight-white-2019",
-    "publisher": "Aqiu, on Sina",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "What is Moonlight White?",
-    "author": "",
-    "publishedDate": "2019-12-15",
-    "url": "https://k.sina.cn/article_6920531390_19c7eedbe00100lp59.html"
-  },
-  {
-    "sourceId": "sina-old-shoumei-2014",
-    "publisher": "Siyi Tea House, on Sina",
-    "publisherRoleLabel": "Collector’s account",
-    "title": "A 1990s Shou Mei from the Fujian tea company",
-    "author": "",
-    "publishedDate": "2014-12-11",
-    "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vaih.html"
-  },
-  {
-    "sourceId": "sina-palace-puer",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The palace’s pu’er, with Wang Yufeng’s account",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
-  },
-  {
-    "sourceId": "sina-pasha-visit-2011",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "A visit to Middle Pasha",
-    "author": "",
-    "publishedDate": "2011-10-31",
-    "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
-  },
-  {
-    "sourceId": "sina-shiya-tea-2019",
-    "publisher": "A reader’s column, on Sina",
-    "publisherRoleLabel": "Personal essay",
-    "title": "The tea only monkeys could pick",
-    "author": "",
-    "publishedDate": "2019-12-05",
-    "url": "https://k.sina.cn/article_7068915843_1a557188300100m98c.html"
-  },
-  {
-    "sourceId": "sina-small-yellow-mark-2013",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea collector",
-    "title": "The Small Yellow Mark of the 1970s",
-    "author": "",
-    "publishedDate": "2013-05-29",
-    "url": "https://blog.sina.com.cn/s/blog_6748e7fe0101dmym.html"
-  },
-  {
-    "sourceId": "sina-tiger-alley-2009",
-    "publisher": "A tea room’s blog, on Sina",
-    "publisherRoleLabel": "Tea writer’s blog",
-    "title": "Hundred-year Fo Shou from Tiger Alley, Yongchun",
-    "author": "",
-    "publishedDate": "2009-12-20",
-    "url": "https://blog.sina.com.cn/s/blog_6057b1780100hp5l.html"
-  },
-  {
-    "sourceId": "sina-tuo-origins-2017",
-    "publisher": "Pu’er magazine, on Sina News",
-    "publisherRoleLabel": "Tea writer",
-    "title": "How tuo cha began and got its name",
-    "author": "",
-    "publishedDate": "2017-05-09",
-    "url": "https://k.sina.cn/article_2123370462_7e900fde001002syz.html"
-  },
-  {
-    "sourceId": "sina-yongde-tasting",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Tasting the teas of Yongde",
-    "author": "",
-    "publishedDate": "2019-02-25",
-    "url": "https://blog.sina.com.cn/s/blog_bf5e98f10102yij9.html"
-  },
-  {
-    "sourceId": "sina-zhen-chun-ya",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea collector",
-    "title": "The 1996 Zhen Chun Ya cakes",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
   }
 ];

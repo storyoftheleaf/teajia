@@ -5,6 +5,95 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "goishi-cha:definition",
+    "pageId": "goishi-cha",
+    "sectionKey": "definition",
+    "label": "The black stones on the mat",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "goishi"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碁石茶",
+        "pinyin": "goishicha",
+        "gloss": "go stone tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Goishi are the black stones used in the board game go. Laid out in rows on straw mats to dry in the sun, that is just what this tea looks like: small, thick, black squares.\n\nIt is made in Otoyo, deep in the mountains of Kochi, on the Japanese island of Shikoku. Whole branches are cut in summer and steamed. The leaves then lie under mats for about a week, until mould grows on them. After that they are packed into a wooden tub under heavy stones, where they turn sour like pickles. The pressed block is cut into squares with a knife. The cup is yellow brown and tart, a little like dried plum.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Goishi are the black stones used in the board game go. Laid out in rows on straw mats to dry in the sun, that is just what this tea looks like: small, thick, black squares.\n\nIt is made in Otoyo, deep in the mountains of Kochi, on the Japanese island of Shikoku. Whole branches are cut in summer and steamed. The leaves then lie under mats for about a week, until mould grows on them. After that they are packed into a wooden tub under heavy stones, where they turn sour like pickles. The pressed block is cut into squares with a knife. The cup is yellow brown and tart, a little like dried plum.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "goishi-cha:salt-story",
+    "pageId": "goishi-cha",
+    "sectionKey": "salt-story",
+    "label": "The tea its own village didn’t drink",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "goishi"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小笠原",
+        "pinyin": "ogasawara",
+        "gloss": "the Ogasawara family"
+      },
+      {
+        "original": "茶粥",
+        "pinyin": "chagayu",
+        "gloss": "tea porridge"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The people of Otoyo hardly drank it. They made it to trade.\n\nIn the mountains there was no salt. On the small islands of the Inland Sea there was plenty, and even the well water tasted of it. The islanders cooked their rice porridge in tea, and with that water this sour tea made the better porridge. So the black squares went over the mountains and across the sea, and salt came back.\n\nSailors cooked the same porridge on board, with water carried from land and nothing in it but rice. The strong brown tea was also used to keep fishing nets and ropes from rotting.\n\nHundreds of farms once made it. By the 1970s there was one left, the Ogasawara family. They kept on, others learned it again, and a few households make it today.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The people of Otoyo hardly drank it. They made it to trade.\n\nIn the mountains there was no salt. On the small islands of the Inland Sea there was plenty, and even the well water tasted of it. The islanders cooked their rice porridge in tea, and with that water this sour tea made the better porridge. So the black squares went over the mountains and across the sea, and salt came back.\n\nSailors cooked the same porridge on board, with water carried from land and nothing in it but rice. The strong brown tea was also used to keep fishing nets and ropes from rotting.\n\nHundreds of farms once made it. By the 1970s there was one left, the Ogasawara family. They kept on, others learned it again, and a few households make it today.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "goko:definition",
     "pageId": "goko",
     "sectionKey": "definition",
@@ -857,105 +946,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "gong-ting",
         "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:common-impressions",
-    "pageId": "gong-ting",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "People often notice a smooth, soft and sweet cup with a deep red liquor. Next to coarser grades it is lighter in body and gives fewer good steeps, and a very fine young Gong Ting can show a green or bitter edge. Its small leaf gives up flavour quickly, so short pours suit it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "People often notice a smooth, soft and sweet cup with a deep red liquor. Next to coarser grades it is lighter in body and gives fewer good steeps, and a very fine young Gong Ting can show a green or bitter edge. Its small leaf gives up flavour quickly, so short pours suit it.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:definition",
-    "pageId": "gong-ting",
-    "sectionKey": "definition",
-    "label": "What Gong Ting means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [
-      {
-        "original": "宫廷",
-        "pinyin": "gōngtíng",
-        "gloss": "palace; used as a grade name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Loose ripe pu’er grading",
-    "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Loose ripe pu’er grading",
-        "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
-        "approvedAt": "2026-11-23",
-        "reason": "Narrowed to loose ripe pu’er grading (pilot correction demo; awaiting Adrian’s review)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:grade-and-quality",
-    "pageId": "gong-ting",
-    "sectionKey": "grade-and-quality",
-    "label": "Grade is not quality",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []

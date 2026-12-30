@@ -5,6 +5,90 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "huang-pian",
+    "slug": "huang-pian",
+    "kind": "leaf_grade",
+    "label": "Huang pian, yellow leaf",
+    "visibility": "public",
+    "nativeName": "黄片",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2015-05-p21",
+      "global-tea-hut-2019-04-p4",
+      "li-2016",
+      "sina-huang-pian-2017",
+      "sohu-huang-pian-2018"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What huang pian is",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "sorting",
+        "label": "Where it comes from",
+        "sourceIds": [
+          "global-tea-hut-2015-05-p21",
+          "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "shennong-story",
+        "label": "What fell into Shennong's pot",
+        "sourceIds": [
+          "sina-huang-pian-2017",
+          "sohu-huang-pian-2018"
+        ]
+      },
+      {
+        "key": "leaf-age-why",
+        "label": "What changes as a leaf grows old",
+        "sourceIds": [
+          "li-2016"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "huang-zhi-xiang",
+    "slug": "huang-zhi-xiang",
+    "kind": "cultivar",
+    "label": "Huang Zhi Xiang",
+    "visibility": "public",
+    "nativeName": "黄枝香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The gardenia scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "The largest of the families",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "huangshan",
     "slug": "huangshan",
     "kind": "tea_area",
@@ -308,6 +392,44 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "One garden, six bushes",
         "sourceIds": [
           "wang-anxi-six-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ilam-tea",
+    "slug": "ilam-tea",
+    "kind": "tea_type",
+    "label": "Ilam tea",
+    "visibility": "public",
+    "nativeName": "伊拉姆茶",
+    "parentId": "red",
+    "leaf": "red",
+    "sourceIds": [
+      "wikipedia-gajraj-thapa",
+      "wikipedia-nepali-tea"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The other side of the hill from Darjeeling",
+        "sourceIds": [
+          "wikipedia-nepali-tea"
+        ]
+      },
+      {
+        "key": "son-in-law-story",
+        "label": "A cup of tea everywhere he went",
+        "sourceIds": [
+          "wikipedia-gajraj-thapa",
+          "wikipedia-nepali-tea"
+        ]
+      },
+      {
+        "key": "border-story",
+        "label": "Tea that became Darjeeling",
+        "sourceIds": [
+          "wikipedia-nepali-tea"
         ]
       }
     ]
@@ -841,103 +963,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Its nearest match on paper",
         "sourceIds": [
           "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jin-jun-mei",
-    "slug": "jin-jun-mei",
-    "kind": "tea_type",
-    "label": "Jin Jun Mei",
-    "visibility": "public",
-    "nativeName": "金骏眉",
-    "parentId": "red",
-    "madeIn": [
-      "tongmu-village-wuyi"
-    ],
-    "leaf": "red",
-    "sourceIds": [
-      "niu-three-black-teas-2022",
-      "sanlian-tongmu-red-2014",
-      "wiki-jinjunmei-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Jin Jun Mei is",
-        "sourceIds": [
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "One yuan more for a kilo",
-        "sourceIds": [
-          "sanlian-tongmu-red-2014",
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "buds",
-        "label": "One bud at a time",
-        "sourceIds": [
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "name-ruling",
-        "label": "When a brand became a kind of tea",
-        "sourceIds": [
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "What the buds smell of",
-        "sourceIds": [
-          "niu-three-black-teas-2022"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "jin-mu-dan",
-    "slug": "jin-mu-dan",
-    "kind": "cultivar",
-    "label": "Jin Mu Dan",
-    "visibility": "public",
-    "nativeName": "金牡丹",
-    "growsIn": "wuyi-mountains",
-    "bredFrom": [
-      "tie-guan-yin",
-      "huang-jin-gui"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A glossy leaf with a purple bud",
-        "sourceIds": []
-      },
-      {
-        "key": "story",
-        "label": "The flower that refused an empress",
-        "sourceIds": []
-      },
-      {
-        "key": "aroma",
-        "label": "Flowers and fruit over the roast",
-        "sourceIds": [
-          "yue-2023-wuyi-aroma"
         ]
       }
     ]

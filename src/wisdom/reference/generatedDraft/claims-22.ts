@@ -615,6 +615,155 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "georgian-tea:definition",
+    "pageId": "georgian-tea",
+    "sectionKey": "definition",
+    "label": "Red tea from the Black Sea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "georgia"
+      ],
+      "name_any": [
+        "georgian",
+        "liu cha",
+        "lao jin jao",
+        "chakvi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "劉茶",
+        "pinyin": "liú chá",
+        "gloss": "Liu’s tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Georgia grows red tea along its Black Sea coast and in the hills behind it, where it’s warm and rains a lot. The bushes came from China. The old ones grew from seed.\n\nPeople there still call the tea after the man who brought it, Liu’s tea. At one time Georgia grew more than nine tenths of all the tea in the Soviet Union.",
+    "sourceIds": [
+      "cppcc-liu-junzhou-2017",
+      "shanxi-daily-georgia-tea-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Georgia grows red tea along its Black Sea coast and in the hills behind it, where it’s warm and rains a lot. The bushes came from China. The old ones grew from seed.\n\nPeople there still call the tea after the man who brought it, Liu’s tea. At one time Georgia grew more than nine tenths of all the tea in the Soviet Union.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-1EDDE0D91D3DD917BAADD7F9",
+          "EVIDENCE-D0C7AC1C452B9BF5F370D71B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "georgian-tea:ferns-story",
+    "pageId": "georgian-tea",
+    "sectionKey": "ferns-story",
+    "label": "Under the ferns",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "georgia"
+      ],
+      "name_any": [
+        "georgian",
+        "liu cha",
+        "lao jin jao",
+        "chakvi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "When the Soviet Union fell apart, hardly anybody bought Georgian tea any more. The gardens were left alone. Wild ferns grew over them.\n\nIn 2016 a tea maker from China, Zhang Wanhu, came to bring some of them back. In one of them he could hardly see a tea bush. Most people who lived around it didn’t know what one looked like. He pushed the tall ferns aside, and there they were, full of green leaves.\n\nFor a while people had thought of digging the old bushes out and planting new ones. Then they saw the tea he made from them. Soon farmers were bringing him leaf from gardens fifteen and twenty kilometers away.\n\nBefore the pandemic, thirty or forty thousand Georgians went over the border every year to pick tea in Turkey. A hundred years earlier it was the Turks who came to Georgia for work. Turkey’s tea bushes came from Georgia. The page on Rize tea has that story.",
+    "sourceIds": [
+      "china-history-turkish-tea-2021",
+      "shanxi-daily-georgia-tea-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "When the Soviet Union fell apart, hardly anybody bought Georgian tea any more. The gardens were left alone. Wild ferns grew over them.\n\nIn 2016 a tea maker from China, Zhang Wanhu, came to bring some of them back. In one of them he could hardly see a tea bush. Most people who lived around it didn’t know what one looked like. He pushed the tall ferns aside, and there they were, full of green leaves.\n\nFor a while people had thought of digging the old bushes out and planting new ones. Then they saw the tea he made from them. Soon farmers were bringing him leaf from gardens fifteen and twenty kilometers away.\n\nBefore the pandemic, thirty or forty thousand Georgians went over the border every year to pick tea in Turkey. A hundred years earlier it was the Turks who came to Georgia for work. Turkey’s tea bushes came from Georgia. The page on Rize tea has that story.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-CC5EEE797CA0A7401653B54E",
+          "EVIDENCE-175487DE3FD22FBDABC5AEB7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "georgian-tea:liu-story",
+    "pageId": "georgian-tea",
+    "sectionKey": "liu-story",
+    "label": "The Chinese house by the sea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "georgia"
+      ],
+      "name_any": [
+        "georgian",
+        "liu cha",
+        "lao jin jao",
+        "chakvi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "劉峻周",
+        "pinyin": "liú jùnzhōu",
+        "gloss": "Liu Junzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1893 a Russian tea merchant called Popov wanted to grow tea of his own in Georgia, on the Black Sea. He asked a young man in China who knew how, Liu Junzhou, twenty-three years old.\n\nLiu came with twelve tea workers and a great load of seeds and young plants. They were at sea for more than three months. Two of the twelve died of malaria while they were still building the factory. After three years they had tea.\n\nIn 1900 it won a gold medal at the world’s fair in Paris. The czar’s government gave Liu a medal, and after the revolution the Soviet government gave him another. People kept asking him to become a citizen. He kept saying no. In 1925 he took his whole family home to China, and he died in Harbin in 1939.\n\nHis house is still there, in Chakvi. The neighbors call it the Chinese house. You can still see him, too. In 1910 the Russian photographer Sergei Prokudin-Gorsky took a picture of him among his young tea plants. He had brought the bamboo behind him from China too.",
+    "sourceIds": [
+      "china-pictorial-liu-tea-2016",
+      "cppcc-liu-junzhou-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1893 a Russian tea merchant called Popov wanted to grow tea of his own in Georgia, on the Black Sea. He asked a young man in China who knew how, Liu Junzhou, twenty-three years old.\n\nLiu came with twelve tea workers and a great load of seeds and young plants. They were at sea for more than three months. Two of the twelve died of malaria while they were still building the factory. After three years they had tea.\n\nIn 1900 it won a gold medal at the world’s fair in Paris. The czar’s government gave Liu a medal, and after the revolution the Soviet government gave him another. People kept asking him to become a citizen. He kept saying no. In 1925 he took his whole family home to China, and he died in Harbin in 1939.\n\nHis house is still there, in Chakvi. The neighbors call it the Chinese house. You can still see him, too. In 1910 the Russian photographer Sergei Prokudin-Gorsky took a picture of him among his young tea plants. He had brought the bamboo behind him from China too.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-0C4B115C1BE545D8F3F8AECC",
+          "EVIDENCE-735EF2620C86E9E019830DAF",
+          "EVIDENCE-4FD6469487ACD1C5D408BAC4",
+          "EVIDENCE-CB54888864AAF0B47CF2B444"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "ginseng-oolong:coating",
     "pageId": "ginseng-oolong",
     "sectionKey": "coating",
@@ -824,95 +973,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "public Tea Wisdom page",
         "text": "People often notice a clear sourness, dried plum, a whiff of pickle or straw, and very little bitterness.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "goishi-cha:definition",
-    "pageId": "goishi-cha",
-    "sectionKey": "definition",
-    "label": "The black stones on the mat",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "goishi"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "碁石茶",
-        "pinyin": "goishicha",
-        "gloss": "go stone tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Goishi are the black stones used in the board game go. Laid out in rows on straw mats to dry in the sun, that is just what this tea looks like: small, thick, black squares.\n\nIt is made in Otoyo, deep in the mountains of Kochi, on the Japanese island of Shikoku. Whole branches are cut in summer and steamed. The leaves then lie under mats for about a week, until mould grows on them. After that they are packed into a wooden tub under heavy stones, where they turn sour like pickles. The pressed block is cut into squares with a knife. The cup is yellow brown and tart, a little like dried plum.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Goishi are the black stones used in the board game go. Laid out in rows on straw mats to dry in the sun, that is just what this tea looks like: small, thick, black squares.\n\nIt is made in Otoyo, deep in the mountains of Kochi, on the Japanese island of Shikoku. Whole branches are cut in summer and steamed. The leaves then lie under mats for about a week, until mould grows on them. After that they are packed into a wooden tub under heavy stones, where they turn sour like pickles. The pressed block is cut into squares with a knife. The cup is yellow brown and tart, a little like dried plum.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "goishi-cha:salt-story",
-    "pageId": "goishi-cha",
-    "sectionKey": "salt-story",
-    "label": "The tea its own village didn’t drink",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "goishi"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小笠原",
-        "pinyin": "ogasawara",
-        "gloss": "the Ogasawara family"
-      },
-      {
-        "original": "茶粥",
-        "pinyin": "chagayu",
-        "gloss": "tea porridge"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The people of Otoyo hardly drank it. They made it to trade.\n\nIn the mountains there was no salt. On the small islands of the Inland Sea there was plenty, and even the well water tasted of it. The islanders cooked their rice porridge in tea, and with that water this sour tea made the better porridge. So the black squares went over the mountains and across the sea, and salt came back.\n\nSailors cooked the same porridge on board, with water carried from land and nothing in it but rice. The strong brown tea was also used to keep fishing nets and ropes from rotting.\n\nHundreds of farms once made it. By the 1970s there was one left, the Ogasawara family. They kept on, others learned it again, and a few households make it today.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The people of Otoyo hardly drank it. They made it to trade.\n\nIn the mountains there was no salt. On the small islands of the Inland Sea there was plenty, and even the well water tasted of it. The islanders cooked their rice porridge in tea, and with that water this sour tea made the better porridge. So the black squares went over the mountains and across the sea, and salt came back.\n\nSailors cooked the same porridge on board, with water carried from land and nothing in it but rice. The strong brown tea was also used to keep fishing nets and ropes from rotting.\n\nHundreds of farms once made it. By the 1970s there was one left, the Ogasawara family. They kept on, others learned it again, and a few households make it today.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": []

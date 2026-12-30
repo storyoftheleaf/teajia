@@ -5,6 +5,105 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "tang-guoshi-bu",
+    "publisher": "Wikisource, after Li Zhao",
+    "publisherRoleLabel": "Tang dynasty book of notes",
+    "title": "Supplement to the History of the Tang",
+    "author": "Li Zhao",
+    "publishedDate": "800s",
+    "url": "https://zh.wikisource.org/wiki/%E5%94%90%E5%9C%8B%E5%8F%B2%E8%A3%9C"
+  },
+  {
+    "sourceId": "tang-shaping-2025",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Influence of Different Shaping Techniques on the Aroma Quality and Volatile Metabolites of Green Tea",
+    "author": "Tang Junjie et al.",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898589/"
+  },
+  {
+    "sourceId": "tanyang-aroma-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Characterization of aroma profiles of Tanyang Congou black tea with flowery-fruity flavor",
+    "author": "Zhou D et al.",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163174/"
+  },
+  {
+    "sourceId": "tao-fu-trial-1954",
+    "publisher": "Tea Industry Guide, reprinted on Sohu",
+    "publisherRoleLabel": "Factory report of 1954",
+    "title": "How the Anhua tea factory tried to make Fu brick",
+    "author": "Tao Shunong",
+    "publishedDate": "1954-10",
+    "url": "https://www.sohu.com/a/1116100077_121124791"
+  },
+  {
+    "sourceId": "tea-catechin-oxidation-2022",
+    "publisher": "Molecules (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Enzymatic Oxidation of Tea Catechins and Its Mechanism (Abudureheman, Yu, Fang, Zhang)",
+    "author": "",
+    "publishedDate": "2022-01-29",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840101/"
+  },
+  {
+    "sourceId": "tea-chloroplast-2011",
+    "publisher": "Journal of the Science of Food and Agriculture",
+    "publisherRoleLabel": "Original research",
+    "title": "Molecular evidence for maternal inheritance of the chloroplast genome in tea",
+    "author": "Kaundun, S. S. and Matsumoto, S.",
+    "publishedDate": "2011",
+    "url": "https://europepmc.org/article/MED/21769876"
+  },
+  {
+    "sourceId": "tea-cold-hardiness-2021",
+    "publisher": "Annals of Botany",
+    "publisherRoleLabel": "Original research",
+    "title": "Dynamic modelling of cold-hardiness in tea buds by imitating past temperature memory",
+    "author": "Kimura, K. et al.",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7872117/"
+  },
+  {
+    "sourceId": "tea-domestication-frontiers-2018",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Domestication Origin and Breeding History of the Tea Plant in China and India Based on Nuclear Microsatellites and cpDNA Sequence Data",
+    "author": "Meegahakumbura et al.",
+    "publishedDate": "2018-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788969/"
+  },
+  {
+    "sourceId": "tea-museum-mogan-2020",
+    "publisher": "China National Tea Museum",
+    "publisherRoleLabel": "Museum article",
+    "title": "Learning Chinese tea with the Tea Museum: Mogan Huangya",
+    "author": "Zixi",
+    "publishedDate": "2020-06-19",
+    "url": "https://www.sohu.com/a/403068973_349225"
+  },
+  {
+    "sourceId": "tea-self-incompatibility-2016",
+    "publisher": "Scientific Reports (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Transcriptome analysis reveals self-incompatibility in the tea plant might be under gametophytic control",
+    "author": "",
+    "publishedDate": "2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869358/"
+  },
+  {
+    "sourceId": "tea-shading-2022",
+    "publisher": "International Journal of Molecular Sciences",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Effect of Shading on the Morphological, Physiological, and Biochemical Characteristics as Well as the Transcriptome of Matcha Green Tea",
+    "author": "",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9696345/"
+  },
+  {
     "sourceId": "tea-shoot-angle-2021",
     "publisher": "BMC Plant Biology (PMC)",
     "publisherRoleLabel": "Original research",
@@ -734,6 +833,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
   },
   {
+    "sourceId": "wikipedia-chindians",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Chinese in India",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Chindians"
+  },
+  {
     "sourceId": "wikipedia-cho-ui",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -795,113 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Dongfang_meiren"
-  },
-  {
-    "sourceId": "wikipedia-en-anji-bai-cha-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Anji bai cha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Anji_bai_cha"
-  },
-  {
-    "sourceId": "wikipedia-en-baihao-yinzhen-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Baihao Yinzhen",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Baihao_Yinzhen"
-  },
-  {
-    "sourceId": "wikipedia-en-baimudan-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Baimudan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Baimudan_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-butter-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Butter tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Butter_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-gan-jiang",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Gan Jiang and Mo Ye",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Gan_Jiang_and_Mo_Ye"
-  },
-  {
-    "sourceId": "wikipedia-en-history-of-tea-in-japan-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "History of tea in Japan",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/History_of_tea_in_Japan"
-  },
-  {
-    "sourceId": "wikipedia-en-huangjin-gui-2023",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangjin Gui",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://en.wikipedia.org/wiki/Huangjin_Gui"
-  },
-  {
-    "sourceId": "wikipedia-en-iruma-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Iruma, Saitama",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Iruma,_Saitama"
-  },
-  {
-    "sourceId": "wikipedia-en-jasmine-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jasmine tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jasmine_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-jian-ware-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jian ware",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jian_ware"
-  },
-  {
-    "sourceId": "wikipedia-en-kagoshima-prefecture-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kagoshima Prefecture",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Kagoshima_Prefecture"
-  },
-  {
-    "sourceId": "wikipedia-en-kamairicha-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kamairicha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Kamairicha"
   }
 ];

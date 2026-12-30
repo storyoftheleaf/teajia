@@ -198,6 +198,15 @@
     "nativeName": "玄米茶"
   },
   {
+    "id": "georgian-tea",
+    "parent": "red",
+    "word": "Georgian tea",
+    "names": [
+      "Georgian tea"
+    ],
+    "nativeName": "格魯吉亞紅茶"
+  },
+  {
     "id": "ginseng-oolong",
     "parent": "oolong",
     "word": "Ginseng oolong",
@@ -272,6 +281,15 @@
     "nativeName": "玉露"
   },
   {
+    "id": "hadong-tea",
+    "parent": "green",
+    "word": "Hadong tea",
+    "names": [
+      "Hadong tea"
+    ],
+    "nativeName": "河東茶"
+  },
+  {
     "id": "hei-brick",
     "parent": "dark",
     "word": "Hei brick",
@@ -325,6 +343,15 @@
       "Huoshan Huangya"
     ],
     "nativeName": "霍山黄芽"
+  },
+  {
+    "id": "ilam-tea",
+    "parent": "red",
+    "word": "Ilam tea",
+    "names": [
+      "Ilam tea"
+    ],
+    "nativeName": "伊拉姆茶"
   },
   {
     "id": "ishizuchi-kurocha",
@@ -390,6 +417,16 @@
     "nativeName": "開化龍頂"
   },
   {
+    "id": "kamairicha",
+    "parent": "green",
+    "word": "Kamairicha",
+    "names": [
+      "Kamairicha",
+      "kamairicha"
+    ],
+    "nativeName": "釜炒り茶"
+  },
+  {
     "id": "keemun",
     "parent": "red",
     "word": "Keemun",
@@ -401,6 +438,15 @@
     "nativeName": "祁门红茶"
   },
   {
+    "id": "korean-coin-tea",
+    "parent": "dark",
+    "word": "Korean coin tea",
+    "names": [
+      "Korean coin tea"
+    ],
+    "nativeName": "靑苔錢"
+  },
+  {
     "id": "korean-green-tea",
     "parent": "green",
     "word": "Korean green tea",
@@ -408,6 +454,15 @@
       "Korean green tea"
     ],
     "nativeName": "녹차"
+  },
+  {
+    "id": "lahijan-tea",
+    "parent": "red",
+    "word": "Lahijan tea",
+    "names": [
+      "Lahijan tea"
+    ],
+    "nativeName": "拉希詹茶"
   },
   {
     "id": "laoshan-green",
@@ -587,6 +642,15 @@
     "nativeName": "南山白毛茶"
   },
   {
+    "id": "nilgiri-tea",
+    "parent": "red",
+    "word": "Nilgiri tea",
+    "names": [
+      "Nilgiri tea"
+    ],
+    "nativeName": "尼爾吉里茶"
+  },
+  {
     "id": "ninghong",
     "parent": "red",
     "word": "Ninghong",
@@ -604,6 +668,16 @@
       "Oriental Beauty"
     ],
     "nativeName": "东方美人"
+  },
+  {
+    "id": "phalap",
+    "parent": "dark",
+    "word": "Phalap",
+    "names": [
+      "Phalap",
+      "phalap"
+    ],
+    "nativeName": "景頗竹筒茶"
   },
   {
     "id": "pingyang-huang-tang",
@@ -631,6 +705,15 @@
       "Red oolong"
     ],
     "nativeName": "紅烏龍"
+  },
+  {
+    "id": "rize-tea",
+    "parent": "red",
+    "word": "Rize tea",
+    "names": [
+      "Rize tea"
+    ],
+    "nativeName": "里澤茶"
   },
   {
     "id": "rose-red",

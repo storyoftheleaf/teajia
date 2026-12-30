@@ -5,6 +5,103 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "jin-jun-mei",
+    "slug": "jin-jun-mei",
+    "kind": "tea_type",
+    "label": "Jin Jun Mei",
+    "visibility": "public",
+    "nativeName": "金骏眉",
+    "parentId": "red",
+    "madeIn": [
+      "tongmu-village-wuyi"
+    ],
+    "leaf": "red",
+    "sourceIds": [
+      "niu-three-black-teas-2022",
+      "sanlian-tongmu-red-2014",
+      "wiki-jinjunmei-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Jin Jun Mei is",
+        "sourceIds": [
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "One yuan more for a kilo",
+        "sourceIds": [
+          "sanlian-tongmu-red-2014",
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "buds",
+        "label": "One bud at a time",
+        "sourceIds": [
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "name-ruling",
+        "label": "When a brand became a kind of tea",
+        "sourceIds": [
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "What the buds smell of",
+        "sourceIds": [
+          "niu-three-black-teas-2022"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "jin-mu-dan",
+    "slug": "jin-mu-dan",
+    "kind": "cultivar",
+    "label": "Jin Mu Dan",
+    "visibility": "public",
+    "nativeName": "金牡丹",
+    "growsIn": "wuyi-mountains",
+    "bredFrom": [
+      "tie-guan-yin",
+      "huang-jin-gui"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A glossy leaf with a purple bud",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "The flower that refused an empress",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma",
+        "label": "Flowers and fruit over the roast",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jin-xuan",
     "slug": "jin-xuan",
     "kind": "cultivar",
@@ -712,6 +809,41 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "kamairicha",
+    "slug": "kamairicha",
+    "kind": "tea_type",
+    "label": "Kamairicha",
+    "visibility": "public",
+    "nativeName": "釜炒り茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "sina-japanese-tea-places",
+      "sohu-oura-kei-2018",
+      "wikipedia-tamaryokucha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Japanese green tea from a hot pan",
+        "sourceIds": [
+          "sina-japanese-tea-places",
+          "wikipedia-tamaryokucha"
+        ]
+      },
+      {
+        "key": "oura-story",
+        "label": "The oil seller’s daughter",
+        "sourceIds": [
+          "sohu-oura-kei-2018"
+        ]
+      }
+    ]
+  },
+  {
     "id": "kanayamidori",
     "slug": "kanayamidori",
     "kind": "cultivar",
@@ -779,183 +911,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What old leaf stores",
         "sourceIds": [
           "cao-1998"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "keemun",
-    "slug": "keemun",
-    "kind": "tea_type",
-    "label": "Keemun (Qimen red tea)",
-    "visibility": "public",
-    "nativeName": "祁门红茶",
-    "parentId": "red",
-    "madeIn": [
-      "qimen"
-    ],
-    "leaf": "red-dark",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3",
-      "global-tea-hut-2017-06-p37",
-      "netease-keemun-origins",
-      "wiki-keemun-en",
-      "wiki-qihong-zh",
-      "xinhua-keemun-2023",
-      "xu-keemun-processing-2023"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Keemun is",
-        "sourceIds": [
-          "wiki-keemun-en"
-        ]
-      },
-      {
-        "key": "leaf",
-        "label": "Many mountains and little sun",
-        "sourceIds": [
-          "xinhua-keemun-2023"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The two men behind Keemun",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p37",
-          "netease-keemun-origins",
-          "wiki-qihong-zh",
-          "xinhua-keemun-2023"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Why it is called gongfu",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p3"
-        ]
-      },
-      {
-        "key": "shapes",
-        "label": "Congou, Hao Ya and the newer shapes",
-        "sourceIds": [
-          "xu-keemun-processing-2023"
-        ]
-      },
-      {
-        "key": "shapes-why",
-        "label": "Same leaf, different scent",
-        "sourceIds": [
-          "xu-keemun-processing-2023"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "kirari-31",
-    "slug": "kirari-31",
-    "kind": "cultivar",
-    "label": "Kirari 31",
-    "visibility": "public",
-    "nativeName": "きらり31",
-    "growsIn": "miyazaki-prefecture",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Kirari 31 is",
-        "sourceIds": []
-      },
-      {
-        "key": "family",
-        "label": "Three generations of southern breeding",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "komakage",
-    "slug": "komakage",
-    "kind": "cultivar",
-    "label": "Komakage",
-    "visibility": "public",
-    "nativeName": "こまかげ",
-    "growsIn": "uji",
-    "leaf": "green",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Komakage is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "Tea seeds in a horse’s hoofprints",
-        "sourceIds": []
-      },
-      {
-        "key": "kyoto-list-history",
-        "label": "On the Kyoto list of 1954",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "korean-green-tea",
-    "slug": "korean-green-tea",
-    "kind": "tea_type",
-    "label": "Korean green tea",
-    "visibility": "public",
-    "nativeName": "녹차",
-    "parentId": "green",
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p27",
-      "wikipedia-cho-ui",
-      "wikipedia-chong-yagyong",
-      "wikipedia-korean-tea",
-      "wikipedia-korean-tea-ceremony"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Korean green tea is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p27"
-        ]
-      },
-      {
-        "key": "forgotten",
-        "label": "A tea a king did not know",
-        "sourceIds": [
-          "wikipedia-korean-tea",
-          "wikipedia-korean-tea-ceremony"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The man who begged for tea in a poem",
-        "sourceIds": [
-          "wikipedia-cho-ui",
-          "wikipedia-chong-yagyong"
         ]
       }
     ]

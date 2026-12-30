@@ -5,6 +5,96 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-moonlight-white-2019",
+    "publisher": "Aqiu, on Sina",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "What is Moonlight White?",
+    "author": "",
+    "publishedDate": "2019-12-15",
+    "url": "https://k.sina.cn/article_6920531390_19c7eedbe00100lp59.html"
+  },
+  {
+    "sourceId": "sina-old-shoumei-2014",
+    "publisher": "Siyi Tea House, on Sina",
+    "publisherRoleLabel": "Collector’s account",
+    "title": "A 1990s Shou Mei from the Fujian tea company",
+    "author": "",
+    "publishedDate": "2014-12-11",
+    "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vaih.html"
+  },
+  {
+    "sourceId": "sina-palace-puer",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The palace’s pu’er, with Wang Yufeng’s account",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
+  },
+  {
+    "sourceId": "sina-pasha-visit-2011",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "A visit to Middle Pasha",
+    "author": "",
+    "publishedDate": "2011-10-31",
+    "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
+  },
+  {
+    "sourceId": "sina-shiya-tea-2019",
+    "publisher": "A reader’s column, on Sina",
+    "publisherRoleLabel": "Personal essay",
+    "title": "The tea only monkeys could pick",
+    "author": "",
+    "publishedDate": "2019-12-05",
+    "url": "https://k.sina.cn/article_7068915843_1a557188300100m98c.html"
+  },
+  {
+    "sourceId": "sina-small-yellow-mark-2013",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea collector",
+    "title": "The Small Yellow Mark of the 1970s",
+    "author": "",
+    "publishedDate": "2013-05-29",
+    "url": "https://blog.sina.com.cn/s/blog_6748e7fe0101dmym.html"
+  },
+  {
+    "sourceId": "sina-tiger-alley-2009",
+    "publisher": "A tea room’s blog, on Sina",
+    "publisherRoleLabel": "Tea writer’s blog",
+    "title": "Hundred-year Fo Shou from Tiger Alley, Yongchun",
+    "author": "",
+    "publishedDate": "2009-12-20",
+    "url": "https://blog.sina.com.cn/s/blog_6057b1780100hp5l.html"
+  },
+  {
+    "sourceId": "sina-tuo-origins-2017",
+    "publisher": "Pu’er magazine, on Sina News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "How tuo cha began and got its name",
+    "author": "",
+    "publishedDate": "2017-05-09",
+    "url": "https://k.sina.cn/article_2123370462_7e900fde001002syz.html"
+  },
+  {
+    "sourceId": "sina-yongde-tasting",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Tasting the teas of Yongde",
+    "author": "",
+    "publishedDate": "2019-02-25",
+    "url": "https://blog.sina.com.cn/s/blog_bf5e98f10102yij9.html"
+  },
+  {
+    "sourceId": "sina-zhen-chun-ya",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea collector",
+    "title": "The 1996 Zhen Chun Ya cakes",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
+  },
+  {
     "sourceId": "sina-zhen-chun-ya-lin",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea collector",
@@ -455,6 +545,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/744919220_99926623"
   },
   {
+    "sourceId": "sohu-oura-kei-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Biographical essay",
+    "title": "One of the three great women of Nagasaki",
+    "author": "",
+    "publishedDate": "2018-05-24",
+    "url": "https://www.sohu.com/a/232711859_115867"
+  },
+  {
     "sourceId": "sohu-pasha-2019",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -804,104 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025-08-06",
     "url": "https://blog.udn.com/tea520/183170811"
-  },
-  {
-    "sourceId": "tang-guoshi-bu",
-    "publisher": "Wikisource, after Li Zhao",
-    "publisherRoleLabel": "Tang dynasty book of notes",
-    "title": "Supplement to the History of the Tang",
-    "author": "Li Zhao",
-    "publishedDate": "800s",
-    "url": "https://zh.wikisource.org/wiki/%E5%94%90%E5%9C%8B%E5%8F%B2%E8%A3%9C"
-  },
-  {
-    "sourceId": "tang-shaping-2025",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Influence of Different Shaping Techniques on the Aroma Quality and Volatile Metabolites of Green Tea",
-    "author": "Tang Junjie et al.",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898589/"
-  },
-  {
-    "sourceId": "tanyang-aroma-2025",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of aroma profiles of Tanyang Congou black tea with flowery-fruity flavor",
-    "author": "Zhou D et al.",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163174/"
-  },
-  {
-    "sourceId": "tao-fu-trial-1954",
-    "publisher": "Tea Industry Guide, reprinted on Sohu",
-    "publisherRoleLabel": "Factory report of 1954",
-    "title": "How the Anhua tea factory tried to make Fu brick",
-    "author": "Tao Shunong",
-    "publishedDate": "1954-10",
-    "url": "https://www.sohu.com/a/1116100077_121124791"
-  },
-  {
-    "sourceId": "tea-catechin-oxidation-2022",
-    "publisher": "Molecules (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Enzymatic Oxidation of Tea Catechins and Its Mechanism (Abudureheman, Yu, Fang, Zhang)",
-    "author": "",
-    "publishedDate": "2022-01-29",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840101/"
-  },
-  {
-    "sourceId": "tea-chloroplast-2011",
-    "publisher": "Journal of the Science of Food and Agriculture",
-    "publisherRoleLabel": "Original research",
-    "title": "Molecular evidence for maternal inheritance of the chloroplast genome in tea",
-    "author": "Kaundun, S. S. and Matsumoto, S.",
-    "publishedDate": "2011",
-    "url": "https://europepmc.org/article/MED/21769876"
-  },
-  {
-    "sourceId": "tea-cold-hardiness-2021",
-    "publisher": "Annals of Botany",
-    "publisherRoleLabel": "Original research",
-    "title": "Dynamic modelling of cold-hardiness in tea buds by imitating past temperature memory",
-    "author": "Kimura, K. et al.",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7872117/"
-  },
-  {
-    "sourceId": "tea-domestication-frontiers-2018",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Domestication Origin and Breeding History of the Tea Plant in China and India Based on Nuclear Microsatellites and cpDNA Sequence Data",
-    "author": "Meegahakumbura et al.",
-    "publishedDate": "2018-01",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788969/"
-  },
-  {
-    "sourceId": "tea-museum-mogan-2020",
-    "publisher": "China National Tea Museum",
-    "publisherRoleLabel": "Museum article",
-    "title": "Learning Chinese tea with the Tea Museum: Mogan Huangya",
-    "author": "Zixi",
-    "publishedDate": "2020-06-19",
-    "url": "https://www.sohu.com/a/403068973_349225"
-  },
-  {
-    "sourceId": "tea-self-incompatibility-2016",
-    "publisher": "Scientific Reports (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Transcriptome analysis reveals self-incompatibility in the tea plant might be under gametophytic control",
-    "author": "",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869358/"
-  },
-  {
-    "sourceId": "tea-shading-2022",
-    "publisher": "International Journal of Molecular Sciences",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Effect of Shading on the Morphological, Physiological, and Biochemical Characteristics as Well as the Transcriptome of Matcha Green Tea",
-    "author": "",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9696345/"
   }
 ];

@@ -798,6 +798,14 @@
       ]
     },
     {
+      "id": "georgian-tea",
+      "label": "Georgian tea",
+      "kind": "tea_type",
+      "cn": "格魯吉亞紅茶",
+      "leaf": "red",
+      "parent": "red"
+    },
+    {
       "id": "ginseng-oolong",
       "label": "Ginseng oolong",
       "kind": "tea_type",
@@ -992,6 +1000,14 @@
       "cn": "蛤古捞",
       "leaf": "oolong-dark",
       "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "hadong-tea",
+      "label": "Hadong tea",
+      "kind": "tea_type",
+      "cn": "河東茶",
+      "leaf": "green",
+      "parent": "green"
     },
     {
       "id": "hai-di-lao-zhen",
@@ -1190,6 +1206,14 @@
       "cn": "虎邱镇",
       "leaf": "oolong-rolled",
       "parent": "anxi"
+    },
+    {
+      "id": "ilam-tea",
+      "label": "Ilam tea",
+      "kind": "tea_type",
+      "cn": "伊拉姆茶",
+      "leaf": "red",
+      "parent": "red"
     },
     {
       "id": "india",
@@ -1432,6 +1456,17 @@
       ]
     },
     {
+      "id": "kamairicha",
+      "label": "Kamairicha",
+      "kind": "tea_type",
+      "cn": "釜炒り茶",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "japan"
+      ]
+    },
+    {
       "id": "kanayamidori",
       "label": "Kanayamidori",
       "kind": "cultivar",
@@ -1475,6 +1510,14 @@
       "growsIn": "uji"
     },
     {
+      "id": "korean-coin-tea",
+      "label": "Korean coin tea",
+      "kind": "tea_type",
+      "cn": "靑苔錢",
+      "leaf": "dark",
+      "parent": "dark"
+    },
+    {
       "id": "korean-green-tea",
       "label": "Korean green tea",
       "kind": "tea_type",
@@ -1504,6 +1547,14 @@
       "kind": "producer",
       "cn": "昆明茶厂",
       "leaf": "shou"
+    },
+    {
+      "id": "lahijan-tea",
+      "label": "Lahijan tea",
+      "kind": "tea_type",
+      "cn": "拉希詹茶",
+      "leaf": "red",
+      "parent": "red"
     },
     {
       "id": "lam-dong-province",
@@ -2067,6 +2118,17 @@
       "parent": "japan"
     },
     {
+      "id": "nilgiri-tea",
+      "label": "Nilgiri tea",
+      "kind": "tea_type",
+      "cn": "尼爾吉里茶",
+      "leaf": "red",
+      "parent": "red",
+      "madeIn": [
+        "india"
+      ]
+    },
+    {
       "id": "ninghong",
       "label": "Ninghong",
       "kind": "tea_type",
@@ -2172,6 +2234,14 @@
       "cn": "帕沙",
       "leaf": "sheng",
       "parent": "menghai-county"
+    },
+    {
+      "id": "phalap",
+      "label": "Phalap",
+      "kind": "tea_type",
+      "cn": "景頗竹筒茶",
+      "leaf": "dark",
+      "parent": "dark"
     },
     {
       "id": "phoenix-mountain",
@@ -2380,6 +2450,14 @@
       "leaf": "sheng",
       "parent": "sheng",
       "kindOf": "sheng"
+    },
+    {
+      "id": "rize-tea",
+      "label": "Rize tea",
+      "kind": "tea_type",
+      "cn": "里澤茶",
+      "leaf": "red-dark",
+      "parent": "red"
     },
     {
       "id": "rose-red",

@@ -53,6 +53,108 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "georgian-tea:definition",
+    "pageId": "georgian-tea",
+    "sectionKey": "definition",
+    "label": "Red tea from the Black Sea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "georgia"
+      ],
+      "name_any": [
+        "georgian",
+        "liu cha",
+        "lao jin jao",
+        "chakvi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "劉茶",
+        "pinyin": "liú chá",
+        "gloss": "Liu’s tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Georgia grows red tea along its Black Sea coast and in the hills behind it, where it’s warm and rains a lot. The bushes came from China. The old ones grew from seed.\n\nPeople there still call the tea after the man who brought it, Liu’s tea. At one time Georgia grew more than nine tenths of all the tea in the Soviet Union.",
+    "sourceIds": [
+      "cppcc-liu-junzhou-2017",
+      "shanxi-daily-georgia-tea-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "georgian-tea:ferns-story",
+    "pageId": "georgian-tea",
+    "sectionKey": "ferns-story",
+    "label": "Under the ferns",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "georgia"
+      ],
+      "name_any": [
+        "georgian",
+        "liu cha",
+        "lao jin jao",
+        "chakvi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "When the Soviet Union fell apart, hardly anybody bought Georgian tea any more. The gardens were left alone. Wild ferns grew over them.\n\nIn 2016 a tea maker from China, Zhang Wanhu, came to bring some of them back. In one of them he could hardly see a tea bush. Most people who lived around it didn’t know what one looked like. He pushed the tall ferns aside, and there they were, full of green leaves.\n\nFor a while people had thought of digging the old bushes out and planting new ones. Then they saw the tea he made from them. Soon farmers were bringing him leaf from gardens fifteen and twenty kilometers away.\n\nBefore the pandemic, thirty or forty thousand Georgians went over the border every year to pick tea in Turkey. A hundred years earlier it was the Turks who came to Georgia for work. Turkey’s tea bushes came from Georgia. The page on Rize tea has that story.",
+    "sourceIds": [
+      "china-history-turkish-tea-2021",
+      "shanxi-daily-georgia-tea-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "georgian-tea:liu-story",
+    "pageId": "georgian-tea",
+    "sectionKey": "liu-story",
+    "label": "The Chinese house by the sea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "georgia"
+      ],
+      "name_any": [
+        "georgian",
+        "liu cha",
+        "lao jin jao",
+        "chakvi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "劉峻周",
+        "pinyin": "liú jùnzhōu",
+        "gloss": "Liu Junzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1893 a Russian tea merchant called Popov wanted to grow tea of his own in Georgia, on the Black Sea. He asked a young man in China who knew how, Liu Junzhou, twenty-three years old.\n\nLiu came with twelve tea workers and a great load of seeds and young plants. They were at sea for more than three months. Two of the twelve died of malaria while they were still building the factory. After three years they had tea.\n\nIn 1900 it won a gold medal at the world’s fair in Paris. The czar’s government gave Liu a medal, and after the revolution the Soviet government gave him another. People kept asking him to become a citizen. He kept saying no. In 1925 he took his whole family home to China, and he died in Harbin in 1939.\n\nHis house is still there, in Chakvi. The neighbors call it the Chinese house. You can still see him, too. In 1910 the Russian photographer Sergei Prokudin-Gorsky took a picture of him among his young tea plants. He had brought the bamboo behind him from China too.",
+    "sourceIds": [
+      "china-pictorial-liu-tea-2016",
+      "cppcc-liu-junzhou-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ginseng-oolong:coating",
     "pageId": "ginseng-oolong",
     "sectionKey": "coating",
@@ -850,117 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "gong-ting",
     "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-ting:reference-samples-2004-history",
-    "pageId": "gong-ting",
-    "sectionKey": "reference-samples-2004-history",
-    "label": "How two fine grades were compared",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
-    "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
-    "sourceIds": [
-      "food-science-puer-reference-grades-2008"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gongjian:among-three-tips",
-    "pageId": "gongjian",
-    "sectionKey": "among-three-tips",
-    "label": "Where it sits among the three tips",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip; the middle grade of the three Anhua tips"
-      },
-      {
-        "original": "天尖",
-        "pinyin": "tiānjiān",
-        "gloss": "heavenly tip, the finest of the three"
-      },
-      {
-        "original": "生尖",
-        "pinyin": "shēngjiān",
-        "gloss": "the coarsest of the three tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gongjian",
-    "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gongjian:definition",
-    "pageId": "gongjian",
-    "sectionKey": "definition",
-    "label": "What Gongjian means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian"
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip, a grade of basket dark tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "Gongjian",
-    "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it is met mostly in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gongjian:on-an-cha",
-    "pageId": "gongjian",
-    "sectionKey": "on-an-cha",
-    "label": "Gongjian on An Cha",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian",
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "特贡",
-        "pinyin": "tègòng",
-        "gloss": "special tribute, the grade above Gongjian on An Cha"
-      },
-      {
-        "original": "毛尖",
-        "pinyin": "máojiān",
-        "gloss": "the plain grade below Gongjian on An Cha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gongjian",
-    "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
     "sourceIds": [],
     "reviewState": "approved"
   }

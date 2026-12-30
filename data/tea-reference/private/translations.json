@@ -27900,6 +27900,23 @@
               "section_key": "notice"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4823FB705E94E00E9FA08D98",
+          "locator": {
+            "heading": "Not tea",
+            "section": "Not tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4823fb705e94e00e9fa08d987aaeb934ad330609b65877a61728284858dfe49d",
+          "uses": [
+            {
+              "page_id": "phalap",
+              "section_key": "botanist-story"
+            }
+          ]
         }
       ]
     },
@@ -41373,6 +41390,40 @@
               "section_key": "known-for"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-ADD35F5177AE7DCA06B7AA3F",
+          "locator": {
+            "heading": "Frost tea",
+            "section": "Frost tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "add35f5177ae7dca06b7aa3f2eaadffb1f79e87585fb489631d529d25a12fff0",
+          "uses": [
+            {
+              "page_id": "nilgiri-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A4120758BFCEE76F7CB29E08",
+          "locator": {
+            "heading": "The Soviet bloc",
+            "section": "The Soviet bloc",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a4120758bfcee76f7cb29e08bb601b30a3f58ca6cdba90b84f593c0f0927b9c1",
+          "uses": [
+            {
+              "page_id": "nilgiri-tea",
+              "section_key": "moscow-story"
+            }
+          ]
         }
       ]
     },
@@ -45689,6 +45740,40 @@
               "section_key": "definition"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4E7C5D1CF91D0517DAD5FA3F",
+          "locator": {
+            "heading": "page 32",
+            "section": "page 32",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4e7c5d1cf91d0517dad5fa3fa2163da27a52f3dd76f9bf71bb5654961bcd2540",
+          "uses": [
+            {
+              "page_id": "korean-coin-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-30FF824E9D9C21B568F749E3",
+          "locator": {
+            "heading": "page 27",
+            "section": "page 27",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "30ff824e9d9c21b568f749e34d26023d63e75386e80b15d08d3a2050a7931cf1",
+          "uses": [
+            {
+              "page_id": "hadong-tea",
+              "section_key": "definition"
+            }
+          ]
         }
       ]
     },
@@ -45719,6 +45804,23 @@
             {
               "page_id": "korean-green-tea",
               "section_key": "forgotten"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A574E0D0447DEE442471A756",
+          "locator": {
+            "heading": "Until the 19th century",
+            "section": "Until the 19th century",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a574e0d0447dee442471a7565f9baa638bf468e9c43aad43ea8237e396e261bf",
+          "uses": [
+            {
+              "page_id": "korean-coin-tea",
+              "section_key": "definition"
             }
           ]
         }
@@ -59296,6 +59398,1140 @@
             {
               "page_id": "tangerine-peel",
               "section_key": "house-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cppcc-liu-junzhou-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "CPPCC Daily",
+        "publisher_role_label": "Feature",
+        "title": "Across the sea to grow tea: Liu Junzhou, Georgia’s king of tea",
+        "url": "https://www.rmzxw.com.cn/c/2017-02-10/1332264.shtml",
+        "author": "Li Ming",
+        "published_date": "2017-02-10"
+      },
+      "original_title": "漂洋过海去种茶——记格鲁吉亚“茶王”刘峻周的故事",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0C4B115C1BE545D8F3F8AECC",
+          "locator": {
+            "heading": "Three months at sea",
+            "section": "Three months at sea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0c4b115c1be545d8f3f8aeccad4a1ba7b8c48d21717405efef9e75e03f1f5a2d",
+          "uses": [
+            {
+              "page_id": "georgian-tea",
+              "section_key": "liu-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-735EF2620C86E9E019830DAF",
+          "locator": {
+            "heading": "Malaria",
+            "section": "Malaria",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "735ef2620c86e9e019830daf500c9fdbe9e2576ca575a792f56e0008deea84c0",
+          "uses": [
+            {
+              "page_id": "georgian-tea",
+              "section_key": "liu-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4FD6469487ACD1C5D408BAC4",
+          "locator": {
+            "heading": "The house",
+            "section": "The house",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4fd6469487acd1c5d408bac40bee29027e7fc4023cf42c4d37fe22f221ee76f2",
+          "uses": [
+            {
+              "page_id": "georgian-tea",
+              "section_key": "liu-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1EDDE0D91D3DD917BAADD7F9",
+          "locator": {
+            "heading": "Soviet tea",
+            "section": "Soviet tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1edde0d91d3dd917baadd7f90963c0d5800d9b36561f3a80fc1227c180c17bf9",
+          "uses": [
+            {
+              "page_id": "georgian-tea",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "china-pictorial-liu-tea-2016",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China Pictorial, on Sohu",
+        "publisher_role_label": "Photo essay",
+        "title": "The story of Liu’s tea",
+        "url": "https://www.sohu.com/a/70873450_117977",
+        "author": "Ma Jianwei",
+        "published_date": "2016-04-22"
+      },
+      "original_title": "“刘茶”的故事",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CB54888864AAF0B47CF2B444",
+          "locator": {
+            "heading": "The photograph",
+            "section": "The photograph",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cb54888864aaf0b47cf2b444d4fb25e2ca00a1859da0cc39abb755f887cf1580",
+          "uses": [
+            {
+              "page_id": "georgian-tea",
+              "section_key": "liu-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "shanxi-daily-georgia-tea-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shanxi Daily, on NetEase",
+        "publisher_role_label": "News report",
+        "title": "Zhang Wanhu grows tea in Georgia",
+        "url": "https://www.163.com/news/article/CNEAECQF00018AOP.html",
+        "author": "Zhang Xiaomin",
+        "published_date": "2017-06-21"
+      },
+      "original_title": "张万虎格鲁吉亚种茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CC5EEE797CA0A7401653B54E",
+          "locator": {
+            "heading": "Ferns",
+            "section": "Ferns",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cc5eee797ca0a7401653b54e2791befd8f5653b819382b78ce7669a4bfdc8443",
+          "uses": [
+            {
+              "page_id": "georgian-tea",
+              "section_key": "ferns-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D0C7AC1C452B9BF5F370D71B",
+          "locator": {
+            "heading": "From seed",
+            "section": "From seed",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d0c7ac1c452b9bf5f370d71b4fef0d7c85ba33fe6c425e521624716129bd79c8",
+          "uses": [
+            {
+              "page_id": "georgian-tea",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "china-history-turkish-tea-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China National History, on Sohu",
+        "publisher_role_label": "History essay",
+        "title": "How tea came to Turkey",
+        "url": "https://www.sohu.com/a/470313735_486911",
+        "published_date": "2021-06-03"
+      },
+      "original_title": "土耳其茶文化与种植历史",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-175487DE3FD22FBDABC5AEB7",
+          "locator": {
+            "heading": "Pickers",
+            "section": "Pickers",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "175487de3fd22fbdabc5aeb7e7bfc7ead89ef99276e240afc8006edac0a92767",
+          "uses": [
+            {
+              "page_id": "georgian-tea",
+              "section_key": "ferns-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7BF2553675EE01F24608D6D4",
+          "locator": {
+            "heading": "Rabbit’s blood",
+            "section": "Rabbit’s blood",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7bf2553675ee01f24608d6d4d952b1bbafe14e3a69a092c698f86460876d3cbb",
+          "uses": [
+            {
+              "page_id": "rize-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7EA9321A8790FA35EA45F3D2",
+          "locator": {
+            "heading": "The string",
+            "section": "The string",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7ea9321a8790fa35ea45f3d209c57634cba451270004e18ceadd7df969759c66",
+          "uses": [
+            {
+              "page_id": "rize-tea",
+              "section_key": "string-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A286A359EFB74BAB86876ED4",
+          "locator": {
+            "heading": "Barefoot",
+            "section": "Barefoot",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a286a359efb74bab86876ed42cd8bc10f076c82142e1111d4b44810b5f8d63f9",
+          "uses": [
+            {
+              "page_id": "rize-tea",
+              "section_key": "string-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DB5AFCBCEECB6AD5AE3EA3F4",
+          "locator": {
+            "heading": "138 kilos",
+            "section": "138 kilos",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "db5afcbceecb6ad5ae3ea3f40a491143fc8272f4c18229720666f3eae7805640",
+          "uses": [
+            {
+              "page_id": "rize-tea",
+              "section_key": "string-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F20DA945BF9C7AAF5022E263",
+          "locator": {
+            "heading": "A fake",
+            "section": "A fake",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f20da945bf9c7aaf5022e263d1639698b002f3cf40bbf6c4c41db33be3b022c9",
+          "uses": [
+            {
+              "page_id": "rize-tea",
+              "section_key": "string-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-turkish-tea",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Tea in Turkey",
+        "url": "https://en.wikipedia.org/wiki/Turkish_tea",
+        "published_date": "2026"
+      },
+      "original_title": "Tea in Turkey",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5EDAB6D3F8FF396EB0477713",
+          "locator": {
+            "heading": "Yemen",
+            "section": "Yemen",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5edab6d3f8ff396eb04777133ab133dea0b7ee9064c50b4948b9487230d6beb7",
+          "uses": [
+            {
+              "page_id": "rize-tea",
+              "section_key": "coffee-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5183310DF4B265C2F0913962",
+          "locator": {
+            "heading": "The towns",
+            "section": "The towns",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5183310df4b265c2f0913962b87a6b180e5f90861f6f92fa52a6d17c623bd9d5",
+          "uses": [
+            {
+              "page_id": "rize-tea",
+              "section_key": "coffee-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0B98A069C7638BF1CAFA6704",
+          "locator": {
+            "heading": "The tower",
+            "section": "The tower",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0b98a069c7638bf1cafa6704860352d837b5563e4e91b13074fe0fd85157a135",
+          "uses": [
+            {
+              "page_id": "rize-tea",
+              "section_key": "coffee-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-kashef",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Kashef as-Saltaneh",
+        "url": "https://en.wikipedia.org/wiki/Kashef_as-Saltaneh",
+        "published_date": "2026"
+      },
+      "original_title": "Kashef as-Saltaneh",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6E1EC31AF54D0FA9A7B3A56C",
+          "locator": {
+            "heading": "A French merchant",
+            "section": "A French merchant",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6e1ec31af54d0fa9a7b3a56cc145e868444c4b356ca0f429a162b5e2b4c3e369",
+          "uses": [
+            {
+              "page_id": "lahijan-tea",
+              "section_key": "prince-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1347954DD1D1C5C31351E293",
+          "locator": {
+            "heading": "300,000 plants",
+            "section": "300,000 plants",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1347954dd1d1c5c31351e2930a85fefca0e12ad7e3cd8e6fc10c9628137f0814",
+          "uses": [
+            {
+              "page_id": "lahijan-tea",
+              "section_key": "prince-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BB7E73D6D4A978EE1CF42DB9",
+          "locator": {
+            "heading": "The saplings",
+            "section": "The saplings",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bb7e73d6d4a978ee1cf42db96859a28dc3e8499b304cded56a6bbb5842b49dad",
+          "uses": [
+            {
+              "page_id": "lahijan-tea",
+              "section_key": "prince-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-lahijan",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Lahijan",
+        "url": "https://en.wikipedia.org/wiki/Lahijan",
+        "published_date": "2026"
+      },
+      "original_title": "Lahijan",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-ED3ADC835A440B3CA47446DF",
+          "locator": {
+            "heading": "Immunity",
+            "section": "Immunity",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ed3adc835a440b3ca47446df76e87d3635af66a4e112b65f1b84a304dd7949b0",
+          "uses": [
+            {
+              "page_id": "lahijan-tea",
+              "section_key": "prince-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D638BD47754621F0AC6540AC",
+          "locator": {
+            "heading": "Kangra",
+            "section": "Kangra",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d638bd47754621f0ac6540aca4762b0a9afcbd8699298186a07afebc4d1944a9",
+          "uses": [
+            {
+              "page_id": "lahijan-tea",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-naduvattam",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Naduvattam",
+        "url": "https://en.wikipedia.org/wiki/Naduvattam,_Tamil_Nadu",
+        "published_date": "2026"
+      },
+      "original_title": "Naduvattam",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E892C82BD5A0FE93BA3274BB",
+          "locator": {
+            "heading": "The photographs",
+            "section": "The photographs",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e892c82bd5a0fe93ba3274bba7418bbb31ff0dc504f7727c9aa09d40792bb453",
+          "uses": [
+            {
+              "page_id": "nilgiri-tea",
+              "section_key": "prisoners-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-chindians",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Chinese in India",
+        "url": "https://en.wikipedia.org/wiki/Chindians",
+        "published_date": "2026"
+      },
+      "original_title": "Chinese in India",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E2F5464FE093158D003FE666",
+          "locator": {
+            "heading": "In a row",
+            "section": "In a row",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e2f5464fe093158d003fe666cfb52df9c43cc395e811b21d087e2003636b1035",
+          "uses": [
+            {
+              "page_id": "nilgiri-tea",
+              "section_key": "prisoners-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-nilgiris-district",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Nilgiris district",
+        "url": "https://en.wikipedia.org/wiki/Nilgiris_district",
+        "published_date": "2026"
+      },
+      "original_title": "Nilgiris district",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-37C6B40187CA822847F34ED1",
+          "locator": {
+            "heading": "The gardener",
+            "section": "The gardener",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "37c6b40187ca822847f34ed16ef86533d6ece4a5cf4076b9eba9ab10f309c2b6",
+          "uses": [
+            {
+              "page_id": "nilgiri-tea",
+              "section_key": "prisoners-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-gajraj-thapa",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Gajraj Singh Thapa",
+        "url": "https://en.wikipedia.org/wiki/Gajraj_Singh_Thapa",
+        "published_date": "2026"
+      },
+      "original_title": "Gajraj Singh Thapa",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D3B2E20FB6305865224DE6C9",
+          "locator": {
+            "heading": "The visit",
+            "section": "The visit",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d3b2e20fb6305865224de6c94f9f7b6e11a32b6e0878acc87ae6a3be941096b1",
+          "uses": [
+            {
+              "page_id": "ilam-tea",
+              "section_key": "son-in-law-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-nepali-tea",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Nepali tea",
+        "url": "https://en.wikipedia.org/wiki/Nepali_tea",
+        "published_date": "2026"
+      },
+      "original_title": "Nepali tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D25F2EDACEDD038DB2BD7AC4",
+          "locator": {
+            "heading": "Over the border",
+            "section": "Over the border",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d25f2edacedd038db2bd7ac4d1b83c746c02614fa5cb7437d673f18e0de36941",
+          "uses": [
+            {
+              "page_id": "ilam-tea",
+              "section_key": "border-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4C2E57560ACF021DD1F01A34",
+          "locator": {
+            "heading": "Around 1863",
+            "section": "Around 1863",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4c2e57560acf021dd1f01a344fc5559b5ade77a5fa60f3fc469144bf2d830070",
+          "uses": [
+            {
+              "page_id": "ilam-tea",
+              "section_key": "son-in-law-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3AC18DCB76F57C92AE216D47",
+          "locator": {
+            "heading": "The first picking",
+            "section": "The first picking",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3ac18dcb76f57c92ae216d47e6e2f8df88985cadb31981ab4d65e0a44fdfb993",
+          "uses": [
+            {
+              "page_id": "ilam-tea",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-singpho",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Jingpo people",
+        "url": "https://en.wikipedia.org/wiki/Singpho_people",
+        "published_date": "2026"
+      },
+      "original_title": "Jingpo people",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-ACA2344007A71538B350575D",
+          "locator": {
+            "heading": "How it is made",
+            "section": "How it is made",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "aca2344007a71538b350575d6df63cfc9e1dac62c05f836f4b69c92655bd7495",
+          "uses": [
+            {
+              "page_id": "phalap",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-72B194DF16132D4387C0F68F",
+          "locator": {
+            "heading": "Growing tea",
+            "section": "Growing tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "72b194df16132d4387c0f68ff7d332ac05ba576ba13908a170fefce849a72671",
+          "uses": [
+            {
+              "page_id": "phalap",
+              "section_key": "botanist-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-maniram-dewan",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Maniram Dewan",
+        "url": "https://en.wikipedia.org/wiki/Maniram_Dewan",
+        "published_date": "2026"
+      },
+      "original_title": "Maniram Dewan",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-BA3791E17EF0E10369095219",
+          "locator": {
+            "heading": "The first planter",
+            "section": "The first planter",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ba3791e17ef0e103690952193a848f88ccc12b238ecd279983b4c863ede71b17",
+          "uses": [
+            {
+              "page_id": "assam",
+              "section_key": "maniram-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-90ABCCBB9EFD997A1F388829",
+          "locator": {
+            "heading": "The letters",
+            "section": "The letters",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "90abccbb9efd997a1f388829362f08db9f1d9a84851efd258b097cae67dc8e89",
+          "uses": [
+            {
+              "page_id": "assam",
+              "section_key": "maniram-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FB394C479A24CF18ED4A087F",
+          "locator": {
+            "heading": "The letter to the judge",
+            "section": "The letter to the judge",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fb394c479a24cf18ed4a087ffa0309e91cfb555d763a1b4f8d4a6dc9b163ed36",
+          "uses": [
+            {
+              "page_id": "assam",
+              "section_key": "maniram-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-tamaryokucha",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Tamaryokucha",
+        "url": "https://en.wikipedia.org/wiki/Tamaryokucha",
+        "published_date": "2026"
+      },
+      "original_title": "Tamaryokucha",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5FA58B3E8591BBBED922FE17",
+          "locator": {
+            "heading": "The curl",
+            "section": "The curl",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5fa58b3e8591bbbed922fe17b6d0724c9e01ee9755baf4406261e5952cdc2e17",
+          "uses": [
+            {
+              "page_id": "kamairicha",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-oura-kei-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Biographical essay",
+        "title": "One of the three great women of Nagasaki",
+        "url": "https://www.sohu.com/a/232711859_115867",
+        "published_date": "2018-05-24"
+      },
+      "original_title": "日本女子偷渡中国学得高超技艺，死后被称为长崎三女杰之一",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-257A21C7E21375A317E23ABA",
+          "locator": {
+            "heading": "The ship",
+            "section": "The ship",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "257a21c7e21375a317e23aba815525c8ee59af24cf75ff8a10bbf618d4a2c06d",
+          "uses": [
+            {
+              "page_id": "kamairicha",
+              "section_key": "oura-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7A13A9BC1DE4BDF86F1F0BA4",
+          "locator": {
+            "heading": "The dinner",
+            "section": "The dinner",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7a13a9bc1de4bdf86f1f0ba47585f4102f0aaffa0cded78c2cb1a6a59b514ec1",
+          "uses": [
+            {
+              "page_id": "kamairicha",
+              "section_key": "oura-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DAE3A1547754521AE8166E95",
+          "locator": {
+            "heading": "The award",
+            "section": "The award",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dae3a1547754521ae8166e95f6a8d7782ebc0ae4b28d16e55cdcdfb62e589bc9",
+          "uses": [
+            {
+              "page_id": "kamairicha",
+              "section_key": "oura-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-japanese-tea-places",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina",
+        "publisher_role_label": "Tea guide",
+        "title": "Yame tea, and the other tea places of Japan",
+        "url": "https://blog.sina.com.cn/s/blog_4b222c0f0100f6b7.html",
+        "published_date": "2009-09-18"
+      },
+      "original_title": "日本八女茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-08459A58F58A4875D2A8DE89",
+          "locator": {
+            "heading": "Ureshino",
+            "section": "Ureshino",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "08459a58f58a4875d2a8de89eac1f6172cc2ccd39ebafcfd57970b695bf4be64",
+          "uses": [
+            {
+              "page_id": "kamairicha",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "peoples-daily-tea-landscapes-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People’s Daily Overseas Edition",
+        "publisher_role_label": "Heritage feature",
+        "title": "Tea gardens of the East",
+        "url": "https://paper.people.com.cn/rmrbhwb/html/2020-09/14/content_2008620.htm",
+        "author": "Xie Li",
+        "published_date": "2020-09-14"
+      },
+      "original_title": "东方茶园",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E7B3329A692AC403E8CA5C16",
+          "locator": {
+            "heading": "Among the rocks",
+            "section": "Among the rocks",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e7b3329a692ac403e8ca5c16a86cbe7d3af33d1fb94c3cee80c8532fb62d3d36",
+          "uses": [
+            {
+              "page_id": "hadong-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AD831ACB081E7487CF3EA29C",
+          "locator": {
+            "heading": "The return",
+            "section": "The return",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ad831acb081e7487cf3ea29c8660a0f2e35429cb81d2135c897465fa8706dba7",
+          "uses": [
+            {
+              "page_id": "hadong-tea",
+              "section_key": "left-alone-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-yi-kyubo-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "NetEase",
+        "publisher_role_label": "Literary essay",
+        "title": "Yi Gyubo, who wrote poems for the people",
+        "url": "https://www.163.com/dy/article/IT17N70805563FPE.html",
+        "published_date": "2024-03-11"
+      },
+      "original_title": "李奎报：域外汉诗领域的集大成者，用诗为民请愿劝君廉政",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8D06B9E32AF451E900558CF8",
+          "locator": {
+            "heading": "The tax",
+            "section": "The tax",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8d06b9e32af451e900558cf85be8b31e73c3c445492065ac1ef6ce6ab9d4ae95",
+          "uses": [
+            {
+              "page_id": "hadong-tea",
+              "section_key": "infant-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "liu-mingshan-korea-tea-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Academic essay",
+        "title": "How Tang and Song tea reached the Korean peninsula",
+        "url": "https://www.sohu.com/a/484710965_772510",
+        "author": "Liu Mingshan",
+        "published_date": "2021-08-21"
+      },
+      "original_title": "刘明杉《唐宋茶文化和茶器在朝鲜半岛的传播及影响》",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4215172E73AFB0AA8E39F88B",
+          "locator": {
+            "heading": "The letter",
+            "section": "The letter",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4215172e73afb0aa8e39f88ba71a5c95f46435b52f805a37843c7680fd4f7225",
+          "uses": [
+            {
+              "page_id": "korean-coin-tea",
+              "section_key": "wages-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-383C38DF1EF9BEA0E94160D2",
+          "locator": {
+            "heading": "Eighteen years",
+            "section": "Eighteen years",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "383c38df1ef9bea0e94160d264fb93f9f5783ee5ddf754a1d105a5a1360d52ea",
+          "uses": [
+            {
+              "page_id": "korean-coin-tea",
+              "section_key": "wages-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F4688E62FD218201741096DA",
+          "locator": {
+            "heading": "Jirisan",
+            "section": "Jirisan",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f4688e62fd218201741096daae73db2cee88b4ff68a697764700138f5815b562",
+          "uses": [
+            {
+              "page_id": "hadong-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-86AF72008FF4094458CD1BF7",
+          "locator": {
+            "heading": "The monk",
+            "section": "The monk",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "86af72008ff4094458cd1bf72508c7463c153b7da8e8e262de382d74e971a6b2",
+          "uses": [
+            {
+              "page_id": "hadong-tea",
+              "section_key": "belly-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-jeonnam-tea-2013",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "South Jeolla travel notes, on Sina",
+        "publisher_role_label": "Travel essay",
+        "title": "Understanding Korea through tea",
+        "url": "https://blog.sina.com.cn/s/blog_7f09352f0101cvq8.html",
+        "published_date": "2013-01-09"
+      },
+      "original_title": "品茶，喝懂韩国",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-884ACA6DB55CCF8CDC3AA7EE",
+          "locator": {
+            "heading": "Infant’s tea",
+            "section": "Infant’s tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "884aca6db55ccf8cdc3aa7ee20bbea918ab8b578c51c2264c271a7e61dceea25",
+          "uses": [
+            {
+              "page_id": "hadong-tea",
+              "section_key": "infant-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "hadong-chloroplast-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Current Issues in Molecular Biology",
+        "publisher_role_label": "Original research",
+        "title": "Comparative phylogenetic analysis of ancient Korean tea ‘Hadong Cheon-Nyeon Cha’ using complete chloroplast genome sequences",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10888334/",
+        "published_date": "2024"
+      },
+      "original_title": "Comparative phylogenetic analysis of ancient Korean tea ‘Hadong Cheon-Nyeon Cha’ using complete chloroplast genome sequences",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C998FBDA95F3E2ECB04DD357",
+          "locator": {
+            "heading": "The oldest",
+            "section": "The oldest",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c998fbda95f3e2ecb04dd357901c582a864e0d26655e52b21a6e3b6e5a434c5e",
+          "uses": [
+            {
+              "page_id": "hadong-tea",
+              "section_key": "left-alone-story"
             }
           ]
         }
@@ -74734,6 +75970,431 @@
       },
       "original": "大不了就跟过去一样，卖不掉的皮就自己存吧",
       "english": "At worst it is the same as before. The peel I can’t sell, I’ll keep.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0C4B115C1BE545D8F3F8AECC",
+      "source_id": "cppcc-liu-junzhou-2017",
+      "locator": {
+        "heading": "Three months at sea",
+        "section": "Three months at sea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "刘峻周带领12名茶工携带大量茶籽、茶苗，从广州港出发，历经三个多月海上颠簸",
+      "english": "Liu Junzhou set out from Guangzhou with twelve tea workers and a great many tea seeds and seedlings, and was tossed about at sea for more than three months.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-735EF2620C86E9E019830DAF",
+      "source_id": "cppcc-liu-junzhou-2017",
+      "locator": {
+        "heading": "Malaria",
+        "section": "Malaria",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "就有两名中国茶工因感染疟疾不治身亡",
+      "english": "two of the Chinese tea workers died of malaria",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4FD6469487ACD1C5D408BAC4",
+      "source_id": "cppcc-liu-junzhou-2017",
+      "locator": {
+        "heading": "The house",
+        "section": "The house",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当地居民称它为“中国房子”",
+      "english": "The people there call it “the Chinese house”.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-1EDDE0D91D3DD917BAADD7F9",
+      "source_id": "cppcc-liu-junzhou-2017",
+      "locator": {
+        "heading": "Soviet tea",
+        "section": "Soviet tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "其产量一度占整个前苏联茶叶产量的95%以上",
+      "english": "At one time it grew more than 95 percent of all the tea of the Soviet Union.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-CB54888864AAF0B47CF2B444",
+      "source_id": "china-pictorial-liu-tea-2016",
+      "locator": {
+        "heading": "The photograph",
+        "section": "The photograph",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "他身后的竹子也由他自中国带来",
+      "english": "The bamboo behind him was also brought from China by him.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-CC5EEE797CA0A7401653B54E",
+      "source_id": "shanxi-daily-georgia-tea-2017",
+      "locator": {
+        "heading": "Ferns",
+        "section": "Ferns",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶园就成了野蕨菜的乐园，周围的居民已大多不认识茶树",
+      "english": "The tea garden became a paradise for wild ferns, and most of the people around it no longer knew a tea bush when they saw one.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-D0C7AC1C452B9BF5F370D71B",
+      "source_id": "shanxi-daily-georgia-tea-2017",
+      "locator": {
+        "heading": "From seed",
+        "section": "From seed",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "是群体种，也叫 土茶",
+      "english": "It is a mixed population grown from seed, also called local tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-175487DE3FD22FBDABC5AEB7",
+      "source_id": "china-history-turkish-tea-2021",
+      "locator": {
+        "heading": "Pickers",
+        "section": "Pickers",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "每年大约有3~4万名格鲁吉亚人来到土耳其做季节性采茶工",
+      "english": "Every year some thirty to forty thousand Georgians come to Turkey to pick tea for the season.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-7BF2553675EE01F24608D6D4",
+      "source_id": "china-history-turkish-tea-2021",
+      "locator": {
+        "heading": "Rabbit’s blood",
+        "section": "Rabbit’s blood",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这种茶水被叫做“野兔的血”",
+      "english": "Tea like this is called “rabbit’s blood”.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-7EA9321A8790FA35EA45F3D2",
+      "source_id": "china-history-turkish-tea-2021",
+      "locator": {
+        "heading": "The string",
+        "section": "The string",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "它被绑在一根绳子上，悬挂在炉子的一侧",
+      "english": "It was tied to a string and hung at the side of the stove.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A286A359EFB74BAB86876ED4",
+      "source_id": "china-history-turkish-tea-2021",
+      "locator": {
+        "heading": "Barefoot",
+        "section": "Barefoot",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "去市场的大多数妇女都是赤脚行走，到了城镇之后聚集在喷泉旁洗脚",
+      "english": "Most of the women who went to market walked barefoot, and when they reached town they gathered at the fountain to wash their feet.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-DB5AFCBCEECB6AD5AE3EA3F4",
+      "source_id": "china-history-turkish-tea-2021",
+      "locator": {
+        "heading": "138 kilos",
+        "section": "138 kilos",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1937年，里泽省收获了第一批鲜茶，制成了138公斤干茶",
+      "english": "In 1937 Rize picked its first fresh leaf and made 138 kilos of dry tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F20DA945BF9C7AAF5022E263",
+      "source_id": "china-history-turkish-tea-2021",
+      "locator": {
+        "heading": "A fake",
+        "section": "A fake",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "认为这是一种“假冒和仿制”的茶，然后才承认这是真正的优质茶叶",
+      "english": "took it for “fake and imitation” tea, and only then admitted that it was real tea of good quality",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-08459A58F58A4875D2A8DE89",
+      "source_id": "sina-japanese-tea-places",
+      "locator": {
+        "heading": "Ureshino",
+        "section": "Ureshino",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "其后传来釜炒茶叶的制作方法",
+      "english": "Later the way of firing tea in a pan was brought over.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-257A21C7E21375A317E23ABA",
+      "source_id": "sohu-oura-kei-2018",
+      "locator": {
+        "heading": "The ship",
+        "section": "The ship",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "藏在商船角落里，成功偷渡到了上海",
+      "english": "She hid in a corner of a merchant ship and got to Shanghai.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-7A13A9BC1DE4BDF86F1F0BA4",
+      "source_id": "sohu-oura-kei-2018",
+      "locator": {
+        "heading": "The dinner",
+        "section": "The dinner",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "成为唯一受邀上船参加宴会的日本女性",
+      "english": "She was the only Japanese woman invited on board for the banquet.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-DAE3A1547754521AE8166E95",
+      "source_id": "sohu-oura-kei-2018",
+      "locator": {
+        "heading": "The award",
+        "section": "The award",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "获得荣誉一周之后，大浦庆就去世了",
+      "english": "A week after she received the honor, Oura Kei died.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4215172E73AFB0AA8E39F88B",
+      "source_id": "liu-mingshan-korea-tea-2021",
+      "locator": {
+        "heading": "The letter",
+        "section": "The letter",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "今有本国使船过海，某欲买茶药寄附家信",
+      "english": "Now an envoy’s ship from my own country is crossing the sea, and I should like to buy tea and medicine and send them with a letter home.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-383C38DF1EF9BEA0E94160D2",
+      "source_id": "liu-mingshan-korea-tea-2021",
+      "locator": {
+        "heading": "Eighteen years",
+        "section": "Eighteen years",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "别庭闱已十八年",
+      "english": "It is eighteen years since I left my parents.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F4688E62FD218201741096DA",
+      "source_id": "liu-mingshan-korea-tea-2021",
+      "locator": {
+        "heading": "Jirisan",
+        "section": "Jirisan",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "位于今韩国智异山南双溪寺一带",
+      "english": "in the country around the temple Ssanggyesa, on the south side of Jirisan in today’s Korea",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E7B3329A692AC403E8CA5C16",
+      "source_id": "peoples-daily-tea-landscapes-2020",
+      "locator": {
+        "heading": "Among the rocks",
+        "section": "Among the rocks",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "沿着坡地和岩石裂隙不规则分布",
+      "english": "scattered without any pattern over the slopes and in the cracks of the rock",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-AD831ACB081E7487CF3EA29C",
+      "source_id": "peoples-daily-tea-landscapes-2020",
+      "locator": {
+        "heading": "The return",
+        "section": "The return",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "直至20世纪60年代，当地佛教寺院才开始重新回归",
+      "english": "It was not until the 1960s that the temples there began to come back.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-86AF72008FF4094458CD1BF7",
+      "source_id": "liu-mingshan-korea-tea-2021",
+      "locator": {
+        "heading": "The monk",
+        "section": "The monk",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "不为屑而煮之。曰吾不识是何味，濡腹而已",
+      "english": "He boiled it without grinding it. “I do not know what this tastes like,” he said. “It wets my belly, that is all.”",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-884ACA6DB55CCF8CDC3AA7EE",
+      "source_id": "sina-jeonnam-tea-2013",
+      "locator": {
+        "heading": "Infant’s tea",
+        "section": "Infant’s tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "所产茶叶滋味柔美浓稠有如孺儿吸吮的乳汁，所以称为「孺茶」",
+      "english": "The tea it gave was soft and thick, like the milk an infant sucks, and so it was called infant’s tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-8D06B9E32AF451E900558CF8",
+      "source_id": "netease-yi-kyubo-2024",
+      "locator": {
+        "heading": "The tax",
+        "section": "The tax",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "焚山燎野禁税茶",
+      "english": "Burn the hills, set fire to the fields, forbid the tax on tea.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",
