@@ -137,7 +137,7 @@ export const START_WAYS: StartWay[] = [
     lede: 'Old and rare lots found by hand, a journal for your tastings, and a chest that remembers what you have drunk.',
     action: 'Go to the shelf',
     to: '/shop',
-    photo: '/read/essay/yixing-pot.jpg',
+    photo: '/photos/table/yixing-pot.jpg',
     position: '50% 45%',
     things: [
       { title: 'On the shelf', line: 'fine tea and teaware, old and new', to: '/shop', photo: row('practice', 1) },
