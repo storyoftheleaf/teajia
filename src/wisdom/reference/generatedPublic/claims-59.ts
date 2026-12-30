@@ -3,6 +3,238 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "yutakamidori:parentage",
+    "pageId": "yutakamidori",
+    "sectionKey": "parentage",
+    "label": "A daughter of Asatsuyu",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yutakamidori"
+    },
+    "terms": [
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage",
+    "text": "Yutakamidori was selected from a seedling of Asatsuyu, one of the cultivars registered in 1953. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zairai:definition",
+    "pageId": "zairai",
+    "sectionKey": "definition",
+    "label": "What zairai is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zairai"
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning and kind",
+    "text": "Zairai, native, is Japan’s word for tea grown from seed, the mixed local bushes that filled the gardens before named cultivars. It is a way of propagating and a kind of population, not a cultivar. Within one plot, and even within one basket of fresh leaf, shoots can differ in size, shape and colour.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zairai:genetics-why",
+    "pageId": "zairai",
+    "sectionKey": "genetics-why",
+    "label": "Uji and Shizuoka seed teas differ",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zairai"
+    },
+    "terms": [
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetic structure of landraces",
+    "text": "Seed tea is not one stock. A 2019 study read thousands of single-letter DNA differences in 96 Japanese tea plants, old seed-grown lines among them. The seed teas of Uji, the oldest tea district, fell into their own group, and those of Shizuoka formed two more. So zairai from one region carries a different inheritance from zairai elsewhere. These old gardens are also what the first cultivars were picked out of: Asahi, Samidori and Goko from Uji seed, Yabukita from a Shizuoka garden, though its genes look unlike its neighbours’.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "yabukita-snp-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zairai:history",
+    "pageId": "zairai",
+    "sectionKey": "history",
+    "label": "How cuttings took over",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zairai"
+    },
+    "terms": [
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Replacement by clones",
+    "text": "Japan began registering cultivars in 1953, and by the 1970s most new and replanted gardens were set with cuttings. Shizuoka made the largest change, moving from seed-grown bushes to Yabukita mainly between 1975 and 1980, and the rest of the country followed. The seed gardens that remain are few.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p13"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zairai:seed-why",
+    "pageId": "zairai",
+    "sectionKey": "seed-why",
+    "label": "Why no two bushes match",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zairai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Outcrossing",
+    "text": "A tea bush usually cannot set seed with its own pollen, so every seed has two different parents and draws its own mix from them. Sisters from one bush differ from each other and from their mother. That is the charm and the trouble of a seed garden: its yield shifts from year to year, and its taste is hard to keep to a standard. A grower who wants more of one good bush cannot sow it. The only way to keep it as it is, is to take cuttings, and that is how a zairai garden gives birth to a cultivar.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhangping-shui-xian:common-impressions",
+    "pageId": "zhangping-shui-xian",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "zhangping"
+      ],
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice orchid and osmanthus, a little honey, and a smooth, light, sweet cup. Squares roasted longer turn warmer, with toast and caramel.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhangping-shui-xian:definition",
+    "pageId": "zhangping-shui-xian",
+    "sectionKey": "definition",
+    "label": "The oolong in a paper packet",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "zhangping"
+      ],
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "漳平水仙",
+        "pinyin": "zhāngpíng shuǐxiān",
+        "gloss": "Zhangping Shui Xian"
+      },
+      {
+        "original": "纸包茶",
+        "pinyin": "zhǐ bāo chá",
+        "gloss": "paper-wrapped tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "This oolong comes as a small square, about as wide as a matchbox is long, folded in white paper. While the leaf is still damp it goes into a wooden mould and is pounded flat with a mallet. Then it is wrapped, and it dries slowly over charcoal in its paper.\n\nIt is made in Zhangping, in the hills of south west Fujian, from the Shui Xian bush. In the pot the square opens into big whole leaves, green in the middle with red edges, and the cup smells of orchids.",
+    "sourceIds": [
+      "fujian-daily-zhangping-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhangping-shui-xian:half-day-sun",
+    "pageId": "zhangping-shui-xian",
+    "sectionKey": "half-day-sun",
+    "label": "Half a day of sun",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "zhangping"
+      ],
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Deng left a description of where the bush likes to live. He wanted a slope with sun for half the day and shade for the other half, trees around it to break the wind, cloud to keep the soil from drying, and loose earth that holds water without drowning the roots.\n\nOn a mountain above Zhongcun there are a few dozen old Shui Xian trees. The tallest is over seven metres.",
+    "sourceIds": [
+      "fujian-daily-zhangping-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "zhangping-shui-xian:two-villages-story",
     "pageId": "zhangping-shui-xian",
     "sectionKey": "two-villages-story",
@@ -684,280 +916,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2019-09-p37",
       "ye-rock-zones-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:pits-and-gullies",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "pits-and-gullies",
-    "label": "Three pits and two streams",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "三坑两涧",
-        "pinyin": "sān kēng liǎng jiàn",
-        "gloss": "three pits and two streams"
-      },
-      {
-        "original": "慧苑坑",
-        "pinyin": "Huìyuàn Kēng",
-        "gloss": "Huiyuan ravine"
-      },
-      {
-        "original": "牛栏坑",
-        "pinyin": "Niúlán Kēng",
-        "gloss": "cattle pen ravine"
-      },
-      {
-        "original": "倒水坑",
-        "pinyin": "Dàoshuǐ Kēng",
-        "gloss": "pouring water ravine"
-      },
-      {
-        "original": "流香涧",
-        "pinyin": "Liúxiāng Jiàn",
-        "gloss": "flowing fragrance stream"
-      },
-      {
-        "original": "悟源涧",
-        "pinyin": "Wùyuán Jiàn",
-        "gloss": "awakening to the source stream"
-      },
-      {
-        "original": "竹窠",
-        "pinyin": "Zhú Kē",
-        "gloss": "bamboo hollow"
-      },
-      {
-        "original": "九龙窠",
-        "pinyin": "Jiǔlóng Kē",
-        "gloss": "Jiulongke, nine dragons hollow"
-      }
-    ],
-    "rev": 1,
-    "scope": "The named sites inside the core",
-    "text": "The names most often given for the heart of the core are the three pits and two streams. A keng is a narrow ravine, and a jian is a gully with a stream in it. The pits are Huiyuan Keng, Niulan Keng and Daoshui Keng, and the streams are Liuxiang Jian and Wuyuan Jian. Zhu Ke and Jiulongke are often named beside them, and the six old Da Hong Pao bushes stand at Jiulongke.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:same-hand-why",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "same-hand-why",
-    "label": "The same maker, four places",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "One study of two cultivars across four areas",
-    "text": "To separate the ground from the hand, a 2024 study had one tea maker work Rou Gui and Shui Xian leaf from four areas: the core, the half rock ring, high gardens at about 1,000 metres, and the outer hills. The tasting panel put the core teas first, then half rock, then the high gardens, then the outer hills. The core teas were also the thickest in the mouth. The study counted 680 aroma compounds, and what changed from place to place was mainly how much of each there was. In other words, the ground turned the volume up or down more than it added new notes.",
-    "sourceIds": [
-      "zhang-wuyi-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:soil-why",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "soil-why",
-    "label": "What the soil studies find",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Soil and leaf chemistry by zone",
-    "text": "Three recent studies compared the core, the half rock ring and the flats outside, and all of them found leaf of higher quality in the core. They do not agree on why. A 2024 study found more organic matter and potassium in core soil, and more nitrogen and phosphorus outside it. A 2025 study found nearly the reverse: the core had the most available nitrogen and phosphorus, and the outer zone the most organic matter. A 2026 study of 180 gardens pointed instead to how well the roots take up manganese, phosphorus and sulfur and move them to the leaf, and a test in water culture backed it, with phosphorus having the strongest effect. No single soil figure explains the core.",
-    "sourceIds": [
-      "jia-rhizosphere-2025",
-      "lin-elements-2026",
-      "ye-rock-zones-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:the-ground",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "the-ground",
-    "label": "Cliffs, gravel and shade",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "坑",
-        "pinyin": "keng",
-        "gloss": "ravine"
-      },
-      {
-        "original": "涧",
-        "pinyin": "jian",
-        "gloss": "gully stream"
-      }
-    ],
-    "rev": 1,
-    "scope": "Landform, soil, light and water of the core",
-    "text": "What people value here is how the land looks after a bush. The soil is so loose and gravelly that many gardens had to be built up on rock terraces. The cliffs shield the bushes from wind and hard sun, keep mist in the ravines, and give back the day's warmth through the night. Water running down the rock on both sides carries minerals to the roots and keeps the soil open.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:the-line",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "the-line",
-    "label": "Where the line runs",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正岩",
-        "pinyin": "zhèng yán",
-        "gloss": "true rock, the core area"
-      },
-      {
-        "original": "半岩",
-        "pinyin": "bàn yán",
-        "gloss": "half rock"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the boundary is drawn",
-    "text": "The edge of the core has moved. About 2016, by Global Tea Hut's account, the local government redrew the line, so that everything inside the road around the park counts as zheng yan, including gardens that used to be sold as half rock. The park covers about 70 square kilometres, and the pits and streams are only a small part of it. Some gardens just outside the line give better tea than the poorer ones inside, among them those beside the busy visitor paths. The name of a ravine therefore tells you more than the word zheng yan does.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhi-lan-xiang:definition",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "definition",
-    "label": "A scent, not one bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "芝兰香",
-        "pinyin": "zhi lan xiang",
-        "gloss": "orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the name covers",
-    "text": "Zhi Lan Xiang, orchid aroma, describes how a Dancong smells. It is shared by several strains, each a plant of its own. Inside one scent group the strains can differ in leaf shape, in how early they are ready to pick and in how strong the fragrance runs. A label that says only Zhi Lan therefore tells you what the tea is expected to smell of, and leaves open which plant it came from. When a strain name stands beside it, that name is the plant.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhi-lan-xiang:notice",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the scent group, not of one lot",
-    "text": "A clear orchid scent, quiet rather than loud, that lasts; a sweet liquor with little drying bite; a smooth feeling in the throat, and a sweetness that returns and stays.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhi-lan-xiang:orchid-why",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "orchid-why",
-    "label": "What makes the orchid",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Compounds reported in Zhi Lan samples",
-    "text": "There is no single orchid molecule. A 2026 study that compared three Dancong plants found its Zhi Lan tea defined mostly by myrcene and ocimene, which smell fresh, green and sweet, by linalool, the note of lily of the valley, and by methyl salicylate, the cool note of wintergreen. An earlier study, from 2020, compared nine scent types. Ocimene stood out in its Zhi Lan too, while nerolidol, a heavier, woody flower note, was the lowest of all nine. The two studies used different leaf and different methods, so the numbers cannot be laid side by side. What they share is a scent built from light molecules that rise quickly from the cup.",
-    "sourceIds": [
-      "dancong-aroma-2020",
-      "he-shaking-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhi-lan-xiang:relatives-why",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "relatives-why",
-    "label": "What the DNA does and does not show",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chloroplast study of 30 Dancong kinds",
-    "text": "If Zhi Lan were one family, its strains should sit together on a family tree. A 2022 study read the whole chloroplast genome of 30 Dancong kinds, and the closest pairs cut across the scent names: Ba Xian paired with Lei Kou Chai, and Jilong Kan with a strain called Lan Ren Xiang. Neither paired with the other, or with the bush sampled as Zhi Lan Xiang. This is thin evidence on its own. Chloroplast DNA passes down the mother’s side only and changes very slowly, all 30 genomes were nearly the same, and the authors ask for nuclear DNA before the tree is drawn for good. But nothing in it points to a single orchid line. The scent is something several bushes arrived at.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
     ],
     "reviewState": "approved"
   }

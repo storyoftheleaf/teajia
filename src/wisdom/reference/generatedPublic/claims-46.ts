@@ -3,6 +3,170 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "sichuan-dark:making",
+    "pageId": "sichuan-dark",
+    "sectionKey": "making",
+    "label": "How Sichuan border tea is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "渥堆",
+        "pinyin": "wò duī",
+        "gloss": "wet piling"
+      },
+      {
+        "original": "拼配",
+        "pinyin": "pīn pèi",
+        "gloss": "blending"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "The making has two stages. First comes rough tea. The mature leaf is heated to stop its own enzymes, then steamed, rolled and piled in repeated rounds, so that warmth, moisture and microbes darken and mellow it. Accounts count the steps differently, from about 18 to more than 30. Then comes the brick. The rough tea is sorted and blended for the style, steamed, pressed and dried, and rested in a pile so that it keeps changing around the pressing. Accounts differ on whether the rest comes before or after the press. The steam softens the coarse leaf so that it holds together as a brick, and the blend is how the maker sets how much leaf and how much red moss go in.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sichuan-dark:notice-aged",
+    "pageId": "sichuan-dark",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in Sichuan border tea kept for years",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "A redder, browner liquor, a rounder body and a medicinal edge, often with wood and a dark sweetness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sichuan-dark:packing",
+    "pageId": "sichuan-dark",
+    "sectionKey": "packing",
+    "label": "Strip packs and yak hide",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "条包",
+        "pinyin": "tiáo bāo",
+        "gloss": "strip pack"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "The bricks did not travel loose. They were bound into long packs of woven bamboo strips, called strip packs, and several were tied together for the road. At Kangding, tea going far into Tibet was sewn into yak hide. The hide was soaked, sewn around the load and hardened as it dried, which kept the tea dry and tight on a long journey.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sichuan-dark:tea-horse-road",
+    "pageId": "sichuan-dark",
+    "sectionKey": "tea-horse-road",
+    "label": "The Tea Horse Road",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶马互市",
+        "pinyin": "chá mǎ hù shì",
+        "gloss": "the tea-for-horses trade"
+      },
+      {
+        "original": "康定",
+        "pinyin": "kāng dìng",
+        "gloss": "Kangding"
+      },
+      {
+        "original": "背夫",
+        "pinyin": "bèi fū",
+        "gloss": "porter"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "Tea from Ya'an went west for about a thousand years. Under the Tang and Song dynasties it was traded for Tibetan horses, and in the Song the state set up offices to run that trade. The Sichuan road ran from Ya'an to Kangding and on to Lhasa. Porters carried the bricks on their backs from Ya'an to Kangding, a walk of more than ten days, because the mountain track was too steep for loaded horses. At Kangding the tea was repacked and went on by mule and yak. Tibetans needed it every day, in a cold land where the diet is meat, butter and barley. Porters gave way to trucks in the middle of the twentieth century, when the highway to Tibet opened.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "single-bush:definition",
+    "pageId": "single-bush",
+    "sectionKey": "definition",
+    "label": "What single bush means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "single-bush"
+    },
+    "terms": [
+      {
+        "original": "单株",
+        "pinyin": "dānzhū",
+        "gloss": "single plant"
+      },
+      {
+        "original": "单丛",
+        "pinyin": "dāncóng",
+        "gloss": "single bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "What single bush means",
+    "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "single-bush:why-valued",
+    "pageId": "single-bush",
+    "sectionKey": "why-valued",
+    "label": "Why one bush stands apart",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "single-bush"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why one bush stands apart",
+    "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "small-yellow-mark:dating-why",
     "pageId": "small-yellow-mark",
     "sectionKey": "dating-why",
@@ -800,157 +964,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "public Tea Wisdom page",
     "text": "Taiwan’s own red tea, from the hills around the lake in Yuchi. It comes in two main kinds. One is from Assam bushes, strong and malty. The other is Ruby, a cross of Burmese tea and Taiwan’s wild mountain tea, and it smells of cinnamon and mint. The leaf is long, dark and twisted, left whole.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sun-moon-lake-red:earthquake-story",
-    "pageId": "sun-moon-lake-red",
-    "sectionKey": "earthquake-story",
-    "label": "The earthquake that brought it back",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "taiwan",
-        "nantou",
-        "yuchi",
-        "sun moon lake"
-      ],
-      "name_any": [
-        "sun moon lake",
-        "riyuetan",
-        "ri yue tan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "九二一",
-        "pinyin": "jiǔ èr yī",
-        "gloss": "9 21, the earthquake of 21 September 1999"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "By the 1980s hardly anyone made it. Wages had gone up, red tea from elsewhere was cheap, and growers pulled out the bushes and put in betel nut palms.\n\nOn 21 September 1999 the ground shook for about a hundred seconds. The centre was close to the lake, and Yuchi was one of the places hit hardest. What could the town live on now? There were still old Assam bushes on the hills. And that same year the station had brought out a new plant it had been working on for about fifty years, the one now called Ruby. Yuchi went back to red tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tai-di-cha:definition",
-    "pageId": "tai-di-cha",
-    "sectionKey": "definition",
-    "label": "What garden bushes means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tai-di-cha"
-    },
-    "terms": [
-      {
-        "original": "台地茶",
-        "pinyin": "táidìchá",
-        "gloss": "terrace tea; garden bushes"
-      }
-    ],
-    "rev": 1,
-    "scope": "What garden bushes means",
-    "text": "Garden bushes, tai di cha in Chinese, terrace tea, are low tea plants set close in rows on terraces and kept clipped to about waist height, planted for yield and easy picking. In Yunnan most were planted from about the 1970s. They are the other end of the range from gushu, old trees left to grow tall.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tai-di-cha:reading",
-    "pageId": "tai-di-cha",
-    "sectionKey": "reading",
-    "label": "Reading the word",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tai-di-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading the word",
-    "text": "Garden does not mean poor tea. Most of the world's fine green, oolong and red tea is picked from garden bushes, where the care of the garden and the making decide the cup. In pu'er, where the age of the tree is prized, the word marks the plain end of the range.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tai-di-cha:salt-officer-story",
-    "pageId": "tai-di-cha",
-    "sectionKey": "salt-officer-story",
-    "label": "The salt officer who planted tea in rows",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "tai-di-cha"
-    },
-    "terms": [
-      {
-        "original": "白孟愚",
-        "pinyin": "bái mèngyú",
-        "gloss": "Bai Mengyu"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bai Mengyu’s planting of 1938 and what followed.",
-    "text": "Rows of clipped bushes look like the oldest way to grow tea. In Yunnan they are newer than the radio.\n\nIn 1932 the province sent a man called Bai Mengyu to its far south to look after salt and taxes. He looked around and decided that the place should live from tea. He went to Hunan and Hubei to see how it was grown there, then to Japan to study. In 1938 he planted 100,000 tea plants on Nannuo Mountain, most of them in level rows along the slope. The old trees of Nannuo stood scattered in the forest. His are said to be the first tea rows in Yunnan.\n\nThe rows spread twenty years later. In 1958 Mao Zedong visited a commune in Anhui, pointed at the hills and said that more tea should be planted on the slopes. After that it was planted everywhere. At first about a thousand bushes went into one mu, a plot of about 670 square metres. Later it was three to five thousand.\n\nNow some of that is being undone. On Jingmai Mountain, from 2010, farmers cut out every second bush or more, planted shade trees between the rest and let them grow up.",
-    "sourceIds": [
-      "sohu-terrace-tea-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiping-county-anhui:houkeng-villages",
-    "pageId": "taiping-county-anhui",
-    "sectionKey": "houkeng-villages",
-    "label": "Houkeng, Hougang and Yanjia",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiping county"
-      ]
-    },
-    "terms": [
-      {
-        "original": "猴坑",
-        "pinyin": "Hou Keng",
-        "gloss": "monkey hollow"
-      },
-      {
-        "original": "猴岗",
-        "pinyin": "Hou Gang",
-        "gloss": "Hougang"
-      },
-      {
-        "original": "颜家",
-        "pinyin": "Yan Jia",
-        "gloss": "Yanjia"
-      },
-      {
-        "original": "新明乡",
-        "pinyin": "Xinming Xiang",
-        "gloss": "Xinming township"
-      },
-      {
-        "original": "太平猴魁",
-        "pinyin": "tai ping hou kui",
-        "gloss": "Taiping Houkui"
-      }
-    ],
-    "rev": 1,
-    "scope": "Core villages of Houkui.",
-    "text": "The county's tea is Taiping Houkui, first made around 1900. Its home ground is a small cluster of villages in Xinming township around Houkeng, the monkey hollow, with Hougang and Yanjia among them. Those names on a packet point to the small core, while Taiping alone speaks for the wider county.",
-    "sourceIds": [
-      "wikipedia-taiping-houkui-zh"
-    ],
     "reviewState": "approved"
   }
 ];

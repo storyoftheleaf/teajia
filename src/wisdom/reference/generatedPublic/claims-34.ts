@@ -3,6 +3,138 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "mengsong:three-sides",
+    "pageId": "mengsong",
+    "sectionKey": "three-sides",
+    "label": "Three sides of one mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "滑竹梁子",
+        "pinyin": "Huazhu Liangzi",
+        "gloss": "the peak above Mengsong, named for a smooth bamboo"
+      },
+      {
+        "original": "保塘",
+        "pinyin": "Baotang",
+        "gloss": "a village on the southern slope"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
+    "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengsong:tree-picker-story",
+    "pageId": "mengsong",
+    "sectionKey": "tree-picker-story",
+    "label": "The old man in the tea tree",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Old Baotang as visitors saw it in 2009.",
+    "text": "Tea from Old Baotang smells of nectar before you even drink it. It has a light bitterness that turns sweet and stays. The trees are tall, and the Lahu who pick them climb up with no ladder and drop the leaves to the ground.\n\nIn 2009 some visitors walking there saw something move in a tree. It was an old man, picking. He took no notice of them. After a while he slid down and stirred a small pile of ashes with a twig until a flame came up. Then he burst out laughing, clapped his hands and lit his silver pipe. He kept the ashes going so that he never had to make a new fire for his smoke.\n\nThe government had given the village a row of concrete houses. Nobody moved in. The bamboo houses they had built themselves were cooler. It had also given every home a television. The visitors were shown one, sitting on a cabinet in an empty concrete house. Nobody had ever watched it, and they weren't sure the village had electricity.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p25"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mi-brick:definition",
+    "pageId": "mi-brick",
+    "sectionKey": "definition",
+    "label": "A brick with a picture on it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "chibi",
+        "zhaoliqiao"
+      ],
+      "name_any": [
+        "mi brick",
+        "mi zhuan",
+        "rice brick"
+      ]
+    },
+    "terms": [
+      {
+        "original": "米磚",
+        "pinyin": "mǐ zhuān",
+        "gloss": "rice brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Mi zhuan means rice brick. There is no rice in it. It is red tea, the fine dust and broken bits left when leaf tea is sifted, and the grains are about the size of rice. Steam it, press it hard, and it comes out black, shiny and as sharp at the edges as a bar of chocolate.\n\nBecause the grains are so fine, the press can leave a picture on it, an archway for example. Some people in the West have framed it and put it on the wall. If you break off a piece and brew it, the cup is deep red and mild.\n\nIt comes from the south of Hubei, from the same place as the green brick, Qing zhuan. That one is dark tea. This one is red all the way through.",
+    "sourceIds": [
+      "sohu-mi-brick-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mi-brick:flea-market-story",
+    "pageId": "mi-brick",
+    "sectionKey": "flea-market-story",
+    "label": "Twenty pounds",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "chibi",
+        "zhaoliqiao"
+      ],
+      "name_any": [
+        "mi brick",
+        "mi zhuan",
+        "rice brick"
+      ]
+    },
+    "terms": [
+      {
+        "original": "趙李橋",
+        "pinyin": "zhàolǐqiáo",
+        "gloss": "Zhaoliqiao, the town of the brick factory"
+      },
+      {
+        "original": "牌坊",
+        "pinyin": "páifāng",
+        "gloss": "a memorial archway"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A Chinese traveller was going round a flea market in England, where hardly anything had Chinese writing on it. Almost at the last table there was a flat brown thing like a wooden mold, the size of a book. It had stars on it, an archway, and a line of old characters: China Tea Company, Zhaoliqiao Brick Tea Factory.\n\nThe traveller couldn’t work out what it was. If it was a mold, the writing should be backwards. How much? Twenty pounds. Five, maybe, said the traveller, and nobody answered.\n\nSo the traveller took a photograph, went home and looked it up. It was tea. One just like it had sold at an auction in China for more than 1,700 yuan. Then again, some time after 1992 the factory had made another batch with the same mold.",
+    "sourceIds": [
+      "sina-flea-market-brick"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "mi-brick:hankou-story",
     "pageId": "mi-brick",
     "sectionKey": "hankou-story",
@@ -261,6 +393,64 @@ export const PART: readonly PublicClaim[] = [
     "scope": "The name story of one old tree, told as a story",
     "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
     "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "miang:backup-plan-story",
+    "pageId": "miang",
+    "sectionKey": "backup-plan-story",
+    "label": "The tea in their backup plan",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "thailand",
+        "northern thailand"
+      ],
+      "name_any": [
+        "miang",
+        "mieng",
+        "meang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Mae Kampong is a village of about four hundred people in the mountains near Chiang Mai, in the north of Thailand. The first families came more than a hundred years ago, looking for a good place to grow tea. They chew it. It’s called miang.\n\nWhen researchers asked people there, more than nine people in ten said they had some every day. Most of them were old. One woman remembered that her parents kept it in their mouths while they smoked, “just like a lollipop”. A man said that sour miang and a cigarette belonged together. He’d given up smoking, and after that he didn’t chew nearly as much.\n\nThe big leaves go into pillows. If you’re tired, a woman explained, you just sleep on it.\n\nNow tourists come to the village. One day a woman had gone out to pick tea, and around noon the village chief called her. Somebody wanted a room. She had to run home and clean it.\n\nShe liked the money. But tourists come and go, she said, and miang is always there. You put it away for a year, and when you sell it, you have savings.\n\nFewer people want it than before. One of the farmers knows that, and he still won’t clear his field. “Miang is my backup plan,” he said.",
+    "sourceIds": [
+      "miang-mae-kampong-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "miang:definition",
+    "pageId": "miang",
+    "sectionKey": "definition",
+    "label": "The tea you chew",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "thailand",
+        "northern thailand"
+      ],
+      "name_any": [
+        "miang",
+        "mieng",
+        "meang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Miang is tea that people in northern Thailand chew instead of drinking. The leaves are the big ones of the Assam kind. They grow in the mountain forest, in among the other trees.\n\nThe leaves are tied into small bundles with a strip of bamboo and steamed for an hour or two. Then they’re packed away to ferment, for five days or for years. The longer they’re left, the sourer they get.\n\nOver the border in Myanmar people eat their tea as well. There it’s called lahpet.",
+    "sourceIds": [
+      "miang-mae-kampong-2021"
+    ],
     "reviewState": "approved"
   },
   {
@@ -774,173 +964,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Shen Yunhe’s father made tea in a state factory. In the 1980s Shen took over a hilltop on Mogan Mountain and made his own garden there.\n\nHe does the yellowing by hand. The leaf is wrapped in cotton cloth and set over charcoal, and every ten minutes he opens the bundle and turns it. That goes on for five hours or more. A maker who is good at it can finish fifteen kilos in a day. The pan before that is over 200 degrees and he uses no gloves, so his hands are all calluses and scars.",
     "sourceIds": [
       "huzhou-mogan-shen-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mogan-huangya:definition",
-    "pageId": "mogan-huangya",
-    "sectionKey": "definition",
-    "label": "Two teas with one name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "mogan",
-        "deqing",
-        "huzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "mogan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "莫干黃芽",
-        "pinyin": "mògān huángyá",
-        "gloss": "Mogan yellow bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Mogan Mountain is in the north of Zhejiang and covered in bamboo. Its tea is small and curled, with a pale yellow cup and a mild, sweet taste. As a yellow tea it smells like soft, sticky corn.\n\nBut look at what you are buying, because two teas are sold under this name. One is yellow, closed up warm until it turns. The other is green. In the 1990s people who didn’t know yellow tea took it for old green tea that had been lying about, so many growers left out the yellowing and kept the name. The green one gives a clear green cup, the yellow one a yellow cup and a yellow leaf.",
-    "sourceIds": [
-      "tea-museum-mogan-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mogan-huangya:seller-story",
-    "pageId": "mogan-huangya",
-    "sectionKey": "seller-story",
-    "label": "Who was the seller?",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "mogan",
-        "deqing",
-        "huzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "mogan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "莊晚芳",
-        "pinyin": "zhuāng wǎnfāng",
-        "gloss": "Zhuang Wanfang"
-      },
-      {
-        "original": "張堂恒",
-        "pinyin": "zhāng tánghéng",
-        "gloss": "Zhang Tangheng"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1956 the tea professor Zhuang Wanfang came up the mountain for a rest. In the street he found somebody selling a tea that smelled wonderful, as good as any famous tea he knew. He wrote a poem about it. Where is the old tea of Tashan now, it asks at the end, and where did the seller come from? I still don’t know.\n\nTwenty-two years later he came back with another professor, Zhang Tangheng. This time they noticed that the leaf and the cup were a little yellow. That is a yellow tea, they thought. The next spring, in 1979, they helped the growers work out how to make it again.",
-    "sourceIds": [
-      "netease-mogan-2024",
-      "tea-museum-mogan-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mogan-huangya:swords-story",
-    "pageId": "mogan-huangya",
-    "sectionKey": "swords-story",
-    "label": "The mountain of two swords",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "mogan",
-        "deqing",
-        "huzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "mogan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "干將",
-        "pinyin": "gān jiāng",
-        "gloss": "Gan Jiang"
-      },
-      {
-        "original": "莫邪",
-        "pinyin": "mò yé",
-        "gloss": "Mo Ye"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The mountain is named after a husband and wife. Gan Jiang was a swordsmith and Mo Ye was his wife, and the king of Wu ordered a sword from them. They built the fire, and the iron wouldn’t melt.\n\nMo Ye asked what could be done. When this happened to the old master Ou Yezi, said Gan Jiang, he gave a woman to the god of the furnace, and then the iron ran. In the gentler telling, Mo Ye cut off her hair and her nails and threw them in. In the other one she jumped. The iron ran, and it made two swords. They were called Gan Jiang and Mo Ye.\n\nIn some tellings he gave the king one and hid the other, and the king had him killed for it.\n\nThe mountain’s name, Mogan, is Mo Ye and Gan Jiang put together.\n\nPeople on the mountain say this is where they built the fire.",
-    "sourceIds": [
-      "wikipedia-en-gan-jiang",
-      "wikipedia-zh-gan-jiang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "moonlight-white:common-impressions",
-    "pageId": "moonlight-white",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "moonlight"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice honey, apricot or other ripe fruit, flowers and a little hay, in a soft, full cup with very little bitterness.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "moonlight-white:darker-cup",
-    "pageId": "moonlight-white",
-    "sectionKey": "darker-cup",
-    "label": "Why some of it pours almost red",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "moonlight"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "How long the leaf is left to wither decides the colour of the cup. A batch left longer comes out darker and redder, somewhere between a white tea and a red one.",
-    "sourceIds": [
-      "global-tea-hut-2016-04-p03"
     ],
     "reviewState": "approved"
   }

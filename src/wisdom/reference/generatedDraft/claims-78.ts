@@ -5,6 +5,646 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "valle-del-cauca:where-it-is",
+    "pageId": "valle-del-cauca",
+    "sectionKey": "where-it-is",
+    "label": "Where Valle del Cauca is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "valle del cauca"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The department's location and land",
+    "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
+    "sourceIds": [
+      "wikipedia-valle-del-cauca"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The department's location and land",
+        "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Department article opened",
+        "evidenceIds": [
+          "EVIDENCE-F447D79F4CF50553C200C477"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wangong-and-bohetang:forest-and-cup",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "forest-and-cup",
+    "label": "Slow trees, small harvests",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Growing conditions and reported character",
+    "text": "The trees are too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p37"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Growing conditions and reported character",
+        "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Shade, slow growth and rice scent cited",
+        "evidenceIds": [
+          "EVIDENCE-1203ADE27D94F9BFD945422E",
+          "EVIDENCE-80D9EC2180F2D3BB2E386C83"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Growing conditions and reported character",
+        "text": "The trees are too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+        "evidenceIds": [
+          "EVIDENCE-1203ADE27D94F9BFD945422E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wangong-and-bohetang:forest-and-cup-why",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "forest-and-cup-why",
+    "label": "What forest changes in the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
+    "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
+    "sourceIds": [
+      "forest-terrace-tea-sandu-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
+        "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; its own limits stated",
+        "evidenceIds": [
+          "EVIDENCE-38D0A41A5EAF97802FD8B6BC",
+          "EVIDENCE-B7FE05E3C9881E4E29867CB5",
+          "EVIDENCE-DC8C316D92EBD56878AAF720"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wangong-and-bohetang:found-again-history",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "found-again-history",
+    "label": "Who picks it now",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Modern harvest at Wangong",
+    "text": "Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Modern harvest at Wangong",
+        "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
+        "evidenceIds": [
+          "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Modern harvest at Wangong",
+        "text": "Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+        "evidenceIds": [
+          "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wangong-and-bohetang:leaf",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "leaf",
+    "label": "Mansa: tea from deep forest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old trees here are scattered through deep forest, under much taller trees, so they get little sun and grow slowly. The tea is thick and sweet, very fragrant, and it tastes wild.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The old trees here are scattered through deep forest, under much taller trees, so they get little sun and grow slowly. The tea is thick and sweet, very fragrant, and it tastes wild.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "evidenceIds": [
+          "EVIDENCE-042CEF5ED8BA6A3C6D9BD3AE",
+          "EVIDENCE-A769A8FFC5DA1017F9745B86"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wangong-and-bohetang:story",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "story",
+    "label": "The mountain that lost its name to Yiwu",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曼撒",
+        "pinyin": "mànsā",
+        "gloss": "Mansa"
+      },
+      {
+        "original": "弯弓",
+        "pinyin": "wāngōng",
+        "gloss": "Wangong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "evidenceIds": [
+          "EVIDENCE-4B793B68403427DAA377F67F",
+          "EVIDENCE-C5C481CF66B3903930A68928",
+          "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6",
+          "EVIDENCE-1E7BD0662C240ACF65A732B6",
+          "EVIDENCE-A48CB6418FE17ED757A4E147"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wangong-and-bohetang:wangong-history",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "wangong-history",
+    "label": "",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Qing period Wangong village",
+    "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
+    "sourceIds": [],
+    "reviewState": "withdrawn",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Qing period Wangong village",
+        "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source; ethnic strife softened to unrest",
+        "evidenceIds": [
+          "EVIDENCE-4B793B68403427DAA377F67F",
+          "EVIDENCE-C5C481CF66B3903930A68928"
+        ]
+      }
+    ],
+    "withdrawn": {
+      "at": "2026-12-29",
+      "reason": "Told in full by the story Adrian approved on 2026-12-29."
+    }
+  },
+  {
+    "claimId": "wangong-and-bohetang:where-they-are",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "where-they-are",
+    "label": "Two forest grounds of old Mansa",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "弯弓",
+        "pinyin": "Wangong",
+        "gloss": "bent bow"
+      },
+      {
+        "original": "薄荷塘",
+        "pinyin": "Bohetang",
+        "gloss": "mint pond"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two forest tea grounds and who holds them",
+    "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two forest tea grounds and who holds them",
+        "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ownership and tree count read in the source",
+        "evidenceIds": [
+          "EVIDENCE-3DD9928B3374F6F88FD53F73",
+          "EVIDENCE-8D8847D9947FFF5EBA7578EC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wangong-and-bohetang:yao-story",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "yao-story",
+    "label": "The soybeans and the watermelon",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "李志明",
+        "pinyin": "lǐ zhìmíng",
+        "gloss": "Li Zhiming"
+      },
+      {
+        "original": "瑶族",
+        "pinyin": "yáozú",
+        "gloss": "Yao people"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Yao of Dingjia, and Li Zhiming's own memory.",
+    "text": "The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.\n\nLi Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Yao of Dingjia, and Li Zhiming's own memory.",
+        "text": "The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.\n\nLi Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": [
+          "EVIDENCE-C43CD113FBFF892D5C97C6CF",
+          "EVIDENCE-D15D854ECA129B35AA4F080B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wazuka-town-kyoto:history",
+    "pageId": "wazuka-town-kyoto",
+    "sectionKey": "history",
+    "label": "Temple tea on the mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wazuka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "海住山寺",
+        "pinyin": "Kaijusen-ji",
+        "gloss": "the temple credited with the first planting"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wazuka tea history as told",
+    "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
+    "sourceIds": [
+      "wikipedia-en-uji-tea-2026",
+      "wikipedia-en-wazuka-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wazuka tea history as told",
+        "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; told as local tradition",
+        "evidenceIds": [
+          "EVIDENCE-648BC686E3805ABEA35CE893",
+          "EVIDENCE-54044108C4C58C287107B677"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wazuka-town-kyoto:known-for",
+    "pageId": "wazuka-town-kyoto",
+    "sectionKey": "known-for",
+    "label": "What Wazuka grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wazuka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wazuka's role in Kyoto tea",
+    "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
+    "sourceIds": [
+      "wikipedia-en-wazuka-2026",
+      "wikipedia-zh-wazuka-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wazuka's role in Kyoto tea",
+        "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-F1C91B2B0339E68D97C56B15",
+          "EVIDENCE-3EFB39C8F6009C29F70C4319"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wazuka-town-kyoto:where-it-is",
+    "pageId": "wazuka-town-kyoto",
+    "sectionKey": "where-it-is",
+    "label": "Where Wazuka is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wazuka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "和束茶",
+        "pinyin": "Wazuka-cha",
+        "gloss": "Wazuka tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wazuka town",
+    "text": "Wazuka is a small hill town in Soraku District, in the southeast of Kyoto Prefecture, next to Shiga. It is not part of Uji city, but it is one of the main places where Uji tea is grown, and its leaf also goes under its own name, Wazuka tea. Fewer than 4,000 people live there, and roughly 300 families grow tea.",
+    "sourceIds": [
+      "wikipedia-en-wazuka-2026",
+      "wikipedia-zh-wazuka-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wazuka town",
+        "text": "Wazuka is a small hill town in Soraku District, in the southeast of Kyoto Prefecture, next to Shiga. It is not part of Uji city, but it is one of the main places where Uji tea is grown, and its leaf also goes under its own name, Wazuka tea. Fewer than 4,000 people live there, and roughly 300 families grow tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-A464FAB059D1BF49BA03DFB3",
+          "EVIDENCE-3944905A0520FA241959CC42"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "weishan-maojian:definition",
+    "pageId": "weishan-maojian",
+    "sectionKey": "definition",
+    "label": "Yellow, and smoked",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "ningxiang",
+        "weishan",
+        "hunan"
+      ],
+      "name_any": [
+        "weishan",
+        "wei shan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "溈山",
+        "pinyin": "wéishān",
+        "gloss": "Weishan"
+      },
+      {
+        "original": "熏煙",
+        "pinyin": "xūn yān",
+        "gloss": "smoking the leaf"
+      },
+      {
+        "original": "松煙香",
+        "pinyin": "sōngyān xiāng",
+        "gloss": "the smell of pine smoke"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Weishan is a high basin in the mountains of Ningxiang in Hunan, and it is nearly always in cloud. The tea is a bud with one or two leaves. They stay joined and open out, with the edges just curling, so a dry leaf looks a little like an orchid flower.\n\nWhat nobody expects is the smoke. It is warmed and closed up to yellow like other yellow teas, and right at the end it is smoked. That is what sets it apart from the other yellow teas. The cup is orange yellow, sweet, and smells of pine.",
+    "sourceIds": [
+      "sohu-hunan-small-yellow-2023",
+      "sohu-yellow-tea-family-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Weishan is a high basin in the mountains of Ningxiang in Hunan, and it is nearly always in cloud. The tea is a bud with one or two leaves. They stay joined and open out, with the edges just curling, so a dry leaf looks a little like an orchid flower.\n\nWhat nobody expects is the smoke. It is warmed and closed up to yellow like other yellow teas, and right at the end it is smoked. That is what sets it apart from the other yellow teas. The cup is orange yellow, sweet, and smells of pine.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-74EE0DA9722D6B0AB817C471",
+          "EVIDENCE-896CA9D993C613D140CF578F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "weishan-maojian:koan-story",
+    "pageId": "weishan-maojian",
+    "sectionKey": "koan-story",
+    "label": "Shaking the tea bush",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "ningxiang",
+        "weishan",
+        "hunan"
+      ],
+      "name_any": [
+        "weishan",
+        "wei shan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "溈山靈祐",
+        "pinyin": "wéishān língyòu",
+        "gloss": "Lingyou of Weishan, called Guishan in many English books"
+      },
+      {
+        "original": "仰山慧寂",
+        "pinyin": "yǎngshān huìjì",
+        "gloss": "Huiji of Yangshan"
+      },
+      {
+        "original": "溈仰宗",
+        "pinyin": "wéiyǎng zōng",
+        "gloss": "the Weiyang school"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the ninth century the Chan master Lingyou lived on this mountain, and the monks picked their own tea. One day he was out picking with his student Huiji.\n\nAll day long I have heard your voice, said the master, and I haven’t seen you. Show yourself.\n\nHuiji shook a tea bush.\n\nYou have shown me what it does, said the master. You haven’t shown me what it is.\n\nAnd you, Master? asked Huiji.\n\nThe master said nothing for a long time.\n\nYou have shown me what it is, said Huiji, and not what it does.\n\nI’ll let you off thirty blows, said the master.\n\nHuiji later taught on a mountain called Yangshan. One of the five schools of Chan is named after the two mountains, Wei and Yang.",
+    "sourceIds": [
+      "sohu-guishan-lingyou-2018",
+      "sohu-weishan-ningxiang-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the ninth century the Chan master Lingyou lived on this mountain, and the monks picked their own tea. One day he was out picking with his student Huiji.\n\nAll day long I have heard your voice, said the master, and I haven’t seen you. Show yourself.\n\nHuiji shook a tea bush.\n\nYou have shown me what it does, said the master. You haven’t shown me what it is.\n\nAnd you, Master? asked Huiji.\n\nThe master said nothing for a long time.\n\nYou have shown me what it is, said Huiji, and not what it does.\n\nI’ll let you off thirty blows, said the master.\n\nHuiji later taught on a mountain called Yangshan. One of the five schools of Chan is named after the two mountains, Wei and Yang.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-7EA8D85F8A0D02200A865AB6",
+          "EVIDENCE-C50E148401A47CD1FFD9A83B",
+          "EVIDENCE-CC11A04AA42C67F6B9B70A19"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "weishan-maojian:temple-story",
     "pageId": "weishan-maojian",
     "sectionKey": "temple-story",
@@ -299,647 +939,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-525D32A589C0FE31FE3AF110",
           "EVIDENCE-542DB3058A25800057CC4E33"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wenshan-baozhong:notice",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
-    "sourceIds": [
-      "wikipedia-zh-wenshan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "recognition",
-        "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Wrong advice on balled tea removed; wheel sentence dropped",
-        "evidenceIds": [
-          "EVIDENCE-F126FE90114F532F992A3DB6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:bushes",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "bushes",
-    "label": "Old mixed bushes and Number 43",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "群体种",
-        "pinyin": "qunti zhong",
-        "gloss": "seed grown population"
-      },
-      {
-        "original": "龙井43",
-        "pinyin": "Longjing 43",
-        "gloss": "a clonal cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Plant material grown in West Lake",
-    "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Plant material grown in West Lake",
-        "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three plant types cited",
-        "evidenceIds": [
-          "EVIDENCE-8590309E4715544E76FAE024"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:emperor-and-spring-history",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "emperor-and-spring-history",
-    "label": "An emperor, eighteen bushes and a spring",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "History and legends of the West Lake tea ground",
-    "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "History and legends of the West Lake tea ground",
-        "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legends told as legends; all three sources opened",
-        "evidenceIds": [
-          "EVIDENCE-B635ACBC0E8299B265A33B1B",
-          "EVIDENCE-F1D4E25B73163FDA4663DE50",
-          "EVIDENCE-7F8E096BEA925D5BF48B2ACA",
-          "EVIDENCE-E362F70CAF735337AB20B66D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:origin-why",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "origin-why",
-    "label": "Can the leaf prove where it grew?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chemical and isotope tracing of Longjing origin",
-    "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
-    "sourceIds": [
-      "longjing-isotopes-2026",
-      "xihu-longjing-origin-metabolites-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chemical and isotope tracing of Longjing origin",
-        "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both studies opened; sample count added",
-        "evidenceIds": [
-          "EVIDENCE-4268DDFE25C3699D130C48E8",
-          "EVIDENCE-395AC0558A30BE6C12DC68B1",
-          "EVIDENCE-5541AC1FBDF207BBD0BD6258",
-          "EVIDENCE-017754F3A95B08838C15378D",
-          "EVIDENCE-85D2B25D11FDBC2F641BF615"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:the-name-rule",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "the-name-rule",
-    "label": "Who may use the name",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Protected origin rule for West Lake Longjing",
-    "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Protected origin rule for West Lake Longjing",
-        "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rule cited on both pages",
-        "evidenceIds": [
-          "EVIDENCE-E7D5F589664AA69BAF74AF6B",
-          "EVIDENCE-54BDA285F02619FAC6C61EC7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:the-villages",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "the-villages",
-    "label": "Lion, Dragon, Cloud, Tiger",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狮峰",
-        "pinyin": "Shifeng",
-        "gloss": "Lion Peak"
-      },
-      {
-        "original": "云栖",
-        "pinyin": "Yunqi",
-        "gloss": "Cloud Rest"
-      },
-      {
-        "original": "虎跑",
-        "pinyin": "Hupao",
-        "gloss": "Tiger Pawing spring"
-      },
-      {
-        "original": "梅家坞",
-        "pinyin": "Meijiawu",
-        "gloss": "a tea village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sub areas within West Lake",
-    "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en",
-      "xihu-longjing-origin-metabolites-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sub areas within West Lake",
-        "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: A study's introduction had been called a research standard; corrected",
-        "evidenceIds": [
-          "EVIDENCE-6D2D41900968DA6F3E460E5A",
-          "EVIDENCE-214DBAF43036A4251A24339D",
-          "EVIDENCE-D707008C4C51E8575DF7B29B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:where-it-is",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "where-it-is",
-    "label": "Hills beside a city lake",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [
-      {
-        "original": "龙井",
-        "pinyin": "Longjing",
-        "gloss": "Dragon Well"
-      }
-    ],
-    "rev": 1,
-    "scope": "The protected West Lake growing area",
-    "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The protected West Lake growing area",
-        "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Areas checked on the Chinese page",
-        "evidenceIds": [
-          "EVIDENCE-DAC4DFAFFD6D3A2871B213BA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wet-stored:definition",
-    "pageId": "wet-stored",
-    "sectionKey": "definition",
-    "label": "Damp on purpose",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [
-      {
-        "original": "湿仓",
-        "pinyin": "shi cang",
-        "gloss": "wet store"
-      },
-      {
-        "original": "干仓",
-        "pinyin": "gan cang",
-        "gloss": "dry store"
-      }
-    ],
-    "rev": 1,
-    "scope": "The terms and their limits",
-    "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p49",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The terms and their limits",
-        "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-9DFA3E2764577D75BFB99A09",
-          "EVIDENCE-C442124031FC564C8C9A9D8F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wet-stored:history",
-    "pageId": "wet-stored",
-    "sectionKey": "history",
-    "label": "The Hong Kong stores",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Hong Kong practice and the later reversal",
-    "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p45",
-      "global-tea-hut-2017-05-p31",
-      "global-tea-hut-2017-11-p49",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hong Kong practice and the later reversal",
-        "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (4 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-C8C795183E279AB50D8A08C7",
-          "EVIDENCE-0A1C2C01949ABBD70F3B5FD6",
-          "EVIDENCE-A2E8E083813EA5811219A8B3",
-          "EVIDENCE-18D041AE49208A573994209E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wet-stored:making",
-    "pageId": "wet-stored",
-    "sectionKey": "making",
-    "label": "In, turned, and out again",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [
-      {
-        "original": "退仓",
-        "pinyin": "tui cang",
-        "gloss": "retreat from the store"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hong Kong style practice; durations vary",
-    "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p31",
-      "global-tea-hut-2017-11-p49"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hong Kong style practice; durations vary",
-        "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-2FC897FDE74E88AE1A5FB476",
-          "EVIDENCE-AE0A136C9EC56FBF7EC80F54"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wet-stored:notice",
-    "pageId": "wet-stored",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sensory and visual signs",
-    "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sensory and visual signs",
-        "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wet-stored:water-why",
-    "pageId": "wet-stored",
-    "sectionKey": "water-why",
-    "label": "What the water switches on",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Measured effects of humidity on raw pu'er",
-    "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
-    "sourceIds": [
-      "aw-puerh-storage-2026",
-      "zhang-storage-environments-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Measured effects of humidity on raw pu'er",
-        "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-52F54935958A6F8A90C39B08",
-          "EVIDENCE-8CF9A57BDFC034F49DCC53EE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wet-stored:year-unknown-story",
-    "pageId": "wet-stored",
-    "sectionKey": "year-unknown-story",
-    "label": "A tea called Year Unknown",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [
-      {
-        "original": "不知年",
-        "pinyin": "bù zhī nián",
-        "gloss": "Year Unknown"
-      },
-      {
-        "original": "珍藏",
-        "pinyin": "zhēncáng",
-        "gloss": "Collector’s Treasure"
-      }
-    ],
-    "rev": 1,
-    "scope": "Small Hong Kong tea shops since the 1970s.",
-    "text": "Loose tea straight from a damp cellar smells of the cellar. Give it a few years somewhere drier and it turns rich and smooth.\n\nSmall shops in Hong Kong found that out through saving money. In the 1970s a shopkeeper noticed that the same batch of pu'er cost more two years later. So he bought ten sacks at a time, sold five and put five away for the next year, and thought of the difference as interest. The five that waited in his own dry store also tasted better.\n\nShops didn't sell pu'er by its factory number. They made up names, and the grandest names went to the oldest tea. One was Collector's Treasure. Another was Year Unknown, which is at least honest.\n\nOne cake from 1988 was made partly with raw leaf and was no pleasure to drink when it was new. Its owner put it in a damp store to hurry it along. It stayed there much longer than he had planned. By the time it came out it was very good.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p49"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Small Hong Kong tea shops since the 1970s.",
-        "text": "Loose tea straight from a damp cellar smells of the cellar. Give it a few years somewhere drier and it turns rich and smooth.\n\nSmall shops in Hong Kong found that out through saving money. In the 1970s a shopkeeper noticed that the same batch of pu'er cost more two years later. So he bought ten sacks at a time, sold five and put five away for the next year, and thought of the difference as interest. The five that waited in his own dry store also tasted better.\n\nShops didn't sell pu'er by its factory number. They made up names, and the grandest names went to the oldest tea. One was Collector's Treasure. Another was Year Unknown, which is at least honest.\n\nOne cake from 1988 was made partly with raw leaf and was no pleasure to drink when it was new. Its owner put it in a damp store to hurry it along. It stayed there much longer than he had planned. By the time it came out it was very good.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-F9127B6785A4F9A53551E127",
-          "EVIDENCE-40B247C73E2E232E0ACDA76A",
-          "EVIDENCE-DD69146B8CBF1BAA43E62473",
-          "EVIDENCE-D2CB7C4FB41EE762F9087186"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "white-needle-golden-lotus:aroma-why",
-    "pageId": "white-needle-golden-lotus",
-    "sectionKey": "aroma-why",
-    "label": "What a wet pile does to scent",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "white-needle-golden-lotus"
-    },
-    "terms": [
-      {
-        "original": "荷香",
-        "pinyin": "he xiang",
-        "gloss": "lotus scent"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aroma chemistry of ripe pu-er and the lotus word",
-    "text": "Two forces work in a ripe pu'er pile: heat with moisture, and living microbes. A 2024 study by Li and colleagues separated them by fermenting one pile sterile and letting the other go naturally. Heat and moisture alone built plum like and sweet notes. Microbes brought the aged, stale smell, and when the authors added gallic acid, a compound found in tea leaf, they could show that microbes were the main makers of methoxybenzenes, the compounds behind much of that smell. The study did not look for lotus, so the scent in the name stays a drinker's word and not a measured one.",
-    "sourceIds": [
-      "li-pile-aroma-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aroma chemistry of ripe pu-er and the lotus word",
-        "text": "Two forces work in a ripe pu'er pile: heat with moisture, and living microbes. A 2024 study by Li and colleagues separated them by fermenting one pile sterile and letting the other go naturally. Heat and moisture alone built plum like and sweet notes. Microbes brought the aged, stale smell, and when the authors added gallic acid, a compound found in tea leaf, they could show that microbes were the main makers of methoxybenzenes, the compounds behind much of that smell. The study did not look for lotus, so the scent in the name stays a drinker's word and not a measured one.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; sterile and natural piles, gallic acid test match; lotus gloss citation dropped",
-        "evidenceIds": [
-          "EVIDENCE-A540ED5AA701B4B00FFDA650",
-          "EVIDENCE-FD257669E341703CDBFC34C1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "white-needle-golden-lotus:definition",
-    "pageId": "white-needle-golden-lotus",
-    "sectionKey": "definition",
-    "label": "What the name means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "white-needle-golden-lotus"
-    },
-    "terms": [
-      {
-        "original": "白针金莲",
-        "pinyin": "bai zhen jin lian",
-        "gloss": "white needle, golden lotus"
-      },
-      {
-        "original": "熟茶",
-        "pinyin": "shu cha",
-        "gloss": "ripe tea"
-      },
-      {
-        "original": "荷香",
-        "pinyin": "he xiang",
-        "gloss": "lotus scent"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name and what it is",
-    "text": "White Needle Golden Lotus, bai zhen jin lian, is a name for a ripe pu'er of small, bud rich leaf, tied to the Menghai Tea Factory. The needles are the thin, tight buds, and the lotus points to a scent drinkers look for in the cup. Ripe means the leaf was wet piled and fermented before it was sold. The name belongs to one family of recipes, not to a leaf grade or a kind of plant, and no lotus goes into the tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the name and what it is",
-        "text": "White Needle Golden Lotus, bai zhen jin lian, is a name for a ripe pu'er of small, bud rich leaf, tied to the Menghai Tea Factory. The needles are the thin, tight buds, and the lotus points to a scent drinkers look for in the cup. Ripe means the leaf was wet piled and fermented before it was sold. The name belongs to one family of recipes, not to a leaf grade or a kind of plant, and no lotus goes into the tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Five of six places agree that the name is a ripe tea",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

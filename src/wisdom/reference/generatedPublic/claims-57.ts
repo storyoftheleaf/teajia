@@ -3,6 +3,258 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "yi-bang-village-yunnan:story",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "story",
+    "label": "Where the rules were carved in stone",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Yibang was the town that ran the tea mountains, and most of the emperor's pu'er was its own. In the good years about 90,000 people lived on the mountain. By the start of the twentieth century, fewer than a thousand were left on its main street.\n\nWhat those years were like is written on three stones. A local family, the Xus, gathered them from the ruins of the old government office and guild hall and kept them against a wall in their yard.\n\nThe first is from 1738. Officials and soldiers had been forcing growers to sell cheap, and the stone forbids it. The land is thin and grows no rice, it says. The people are poor, and tea is all they have to live on.\n\nThe second is from 1848. Sickness had come through two years running, and two out of every three pickers were dead. The tribute tea could not be sent on time, so every load sold was charged a little silver to help pay for it.\n\nThe third is from 1888. Fever, wild animals and bandits killed many of the hired men who carried the tea, and families and bosses argued over the money. The stone settles it: a dead man's wages stop on the day the news reaches his family.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31",
+      "peoples-daily-yibang-steles-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-bang-village-yunnan:where-it-is",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "where-it-is",
+    "label": "Where Yibang is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "倚邦",
+        "pinyin": "Yǐbāng",
+        "gloss": "Yibang"
+      },
+      {
+        "original": "磨臘倚邦",
+        "pinyin": "Mólà Yǐbāng",
+        "gloss": "the Ming name of Yibang"
+      },
+      {
+        "original": "象明",
+        "pinyin": "Xiàngmíng",
+        "gloss": "Xiangming township"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mountain, its township and its name",
+    "text": "Yibang is one of the old Six Great Tea Mountains, in the north of Mengla County in Xishuangbanna. It lies in Xiangming township with three others of the six, Manzhuan, Gedeng and Mangzhi. The name covers both the mountain and its old market town. In the Ming it was Mola Yibang, which in the Dai language means a place with tea trees and water wells. A later legend gives another origin: Zhuge Liang, the minister of the Three Kingdoms, left a wooden clapper here and the mountain was named for it.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p31",
+      "global-tea-hut-2021-06-p9"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-ji:definition",
+    "pageId": "yi-ji",
+    "sectionKey": "definition",
+    "label": "What Yi Ji means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [
+      {
+        "original": "一级",
+        "pinyin": "yi ji",
+        "gloss": "first grade"
+      },
+      {
+        "original": "特级",
+        "pinyin": "te ji",
+        "gloss": "premium or special grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "meaning of the grade in Anhua raw leaf",
+    "text": "Yi Ji is Chinese for first grade. On Anhua dark tea it refers to the raw leaf, sorted by how young the shoot was when it was picked. It is a high grade but not always the top one. In the four grades a 2026 study used, taken from a Hunan standard, a premium grade stood above first, and second and third came below. The word describes the leaf that went in, not how well the tea was made.",
+    "sourceIds": [
+      "food-chemistry-x-fu-brick-grade-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-ji:grade-why",
+    "pageId": "yi-ji",
+    "sectionKey": "grade-why",
+    "label": "Why the grade changes the cup",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [
+      {
+        "original": "发花",
+        "pinyin": "fa hua",
+        "gloss": "flowering, the growth of golden mould"
+      }
+    ],
+    "rev": 1,
+    "scope": "Liu et al. 2026, Fu brick from four grades",
+    "text": "Young and older leaf start out with different chemistry, and pressing does not erase it. Researchers made Fu bricks from the four Anhua grades by one shared method and followed them through fifteen days of flowering, the stage when the golden mould grows. The premium and first grade bricks came out richer, more savoury and smoother. The grades also kept different timetables: the lower two made their main changes between days 3 and 9, the upper two between days 9 and 12. The authors suspect that tender leaf packs into a denser brick and lets in less oxygen, which they have still to test. All of this was measured in Fu brick from a single batch, so it does not rank every Anhua tea.",
+    "sourceIds": [
+      "food-chemistry-x-fu-brick-grade-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-ji:leaf",
+    "pageId": "yi-ji",
+    "sectionKey": "leaf",
+    "label": "What is in the grade",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "leaf standard in one study, and its limits",
+    "text": "In that study, premium leaf was mainly one bud with one leaf, first grade one bud with two, second grade one bud with three and third grade one bud with four. All four came from one cultivar, one year and one growing area, Anhua. Those counts describe one graded set. Makers do not all draw the lines in the same place, so first grade from two of them need not look alike.",
+    "sourceIds": [
+      "food-chemistry-x-fu-brick-grade-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-ji:other-meanings",
+    "pageId": "yi-ji",
+    "sectionKey": "other-meanings",
+    "label": "First grade on other teas",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "other numbered grade schemes",
+    "text": "The same two characters are a grade name well beyond Hunan, and each scheme sets its own lines. In pu'er the grade numbers follow leaf size, with low numbers for buds and small leaves, and factories have not all drawn them alike. First grade on another kind of tea follows that tea's rules, not Anhua's.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yihong:definition",
+    "pageId": "yihong",
+    "sectionKey": "definition",
+    "label": "What Yihong is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "hunan",
+        "yichang",
+        "enshi"
+      ],
+      "name_any": [
+        "yihong",
+        "yi hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "宜红",
+        "pinyin": "yí hóng",
+        "gloss": "Yi red"
+      },
+      {
+        "original": "宜昌",
+        "pinyin": "yíchāng",
+        "gloss": "Yichang"
+      },
+      {
+        "original": "宜市",
+        "pinyin": "yí shì",
+        "gloss": "Yishi, now part of Hupingshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The red tea of the mountains where Hubei and Hunan meet, a poor, steep country west of Dongting Lake. The leaf is thin and dark with some gold, the cup is red and brisk. When it cools it often turns cloudy, and tea people take that as a good sign.\n\nYi is for Yishi, the small town in Hunan where the man who gave it the name had his tea house. It is for Yichang too, the river port in Hubei, because all these hills counted as Yichang tea country. Another town, Yuyangguan in Hubei, says it was making red tea long before him, with a merchant from Guangdong in 1824.",
+    "sourceIds": [
+      "shimen-taihehe-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yihong:lu-story",
+    "pageId": "yihong",
+    "sectionKey": "lu-story",
+    "label": "Empty hands",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "hunan",
+        "yichang",
+        "enshi"
+      ],
+      "name_any": [
+        "yihong",
+        "yi hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "卢次伦",
+        "pinyin": "lú cìlún",
+        "gloss": "Lu Cilun"
+      },
+      {
+        "original": "泰和合",
+        "pinyin": "tài hé hé",
+        "gloss": "Taihehe, his tea house"
+      },
+      {
+        "original": "空手来，空手去",
+        "pinyin": "kōng shǒu lái, kōng shǒu qù",
+        "gloss": "empty hands coming, empty hands going"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lu Cilun came to these mountains in 1889 to dig copper. He was from Xiangshan in Guangdong, the same village as Sun Yat-sen. The mine failed. He was stuck in Yishi, a small place at the end of a goat path, and one day the owner of a shop gave him a cup of the local tea.\n\nHe went home for money and came back with a plan. The farmers made a plain tea for themselves. He wanted red, for England. They didn’t trust it. So he told them that if they lost anything by it, he would pay. He brought masters from Keemun to teach them.\n\nIt worked. By the third year he was buying across the border in five counties of Hubei as well. He called the house Taihehe. There was still no road, so he built one, hundreds of kilometres of stone slabs wide enough for a sedan chair and a horse to pass, and blew up the rocks in the river that wrecked the boats. A thousand mules carried his tea. He paid for a school, free ferries, rice in bad years and coffins for the poor.\n\nOnce the English buyers in Hankou tried to force his price down. He burned the whole shipment on the wharf.\n\nIn 1916 bandits came, three times. The last time there were five hundred of them. They burned the tea house and half the street and seized his whole family. Meanwhile India was selling more tea than China.\n\nIn 1917 he left the tea house in the care of his best pupil and got on a boat with his family. Several hundred people came down to the river. He never came back. When he died in Guangdong in 1929 the pupil sent a couplet for the funeral. He came with empty hands, it said, and he left with empty hands.",
+    "sourceIds": [
+      "shimen-taihehe-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "yihong:song-of-the-sorters",
     "pageId": "yihong",
     "sectionKey": "song-of-the-sorters",
@@ -703,244 +955,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "sina-tiger-alley-2009",
       "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongde:genes-why",
-    "pageId": "yongde",
-    "sectionKey": "genes-why",
-    "label": "Why the genes do not stop at the county line",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lincang tea plants sampled in the study, Yongde among them",
-    "text": "For a 2022 study researchers read the genomes of 1,350 tea plants, most of them from the eight tea areas of Lincang and 187 from Yongde. They could sort Lincang tea into three groups, but those groups did not follow the county lines. Plants from the eight areas had crossed so much that the differences between one county and the next were too small to count. Tea sets seed mostly with pollen from another plant, and seed travels with people, so neighbouring gardens keep mixing. Yongde tea is better understood as a place and the hands that make it than as a separate breed of bush.",
-    "sourceIds": [
-      "lincang-resequencing-frontiers-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongde:mangfei",
-    "pageId": "yongde",
-    "sectionKey": "mangfei",
-    "label": "Mangfei",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [
-      {
-        "original": "忙肺",
-        "pinyin": "Mangfei",
-        "gloss": "the village name"
-      },
-      {
-        "original": "勐板",
-        "pinyin": "Mengban",
-        "gloss": "the township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mangfei village",
-    "text": "The village name met most from Yongde is Mangfei, in Mengban township. Its tea is a local large-leaf population grown from seed and known by the village's own name. Old trees stand there beside much newer planting, so a Mangfei label gives the place and the local leaf, and says nothing on its own about the age of the trees.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongde:three-friends-story",
-    "pageId": "yongde",
-    "sectionKey": "three-friends-story",
-    "label": "Three friends sent away to die",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [
-      {
-        "original": "忙肺",
-        "pinyin": "mángfèi",
-        "gloss": "Mangfei"
-      }
-    ],
-    "rev": 1,
-    "scope": "A local legend about the name Mangfei.",
-    "text": "Mangfei is the best known tea of Yongde. It is thick and strong, bitter and drying at first, and then the sweetness comes back. The two characters of its name read as busy and lung.\n\nThey tell a story about that. Three friends from Mengban had no work, so they went to Burma and got jobs growing hemp. The air there was dry and full of dust. After some years all three were coughing, and they came home with tuberculosis.\n\nPeople were afraid of catching it. The three were sent to live by themselves at the foot of Dajian hill. They knew they did not have long, and that made them calm. They cleared some land and planted it, and now and then they brought back wild tea from behind the hill and boiled it.\n\nThey didn't die. They got stronger, noticed it, and drank more of the tea. In time all three were well, and the village that grew up there was called the place where tea cured the lungs.\n\nThat is the legend. The name itself is Dai, and it has been explained as a ridge between river valleys, or as a village that dammed a stream to bring water in.",
-    "sourceIds": [
-      "sina-yongde-tasting",
-      "sohu-mangfei-name-2018",
-      "sohu-mangfei-village-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongde:where-it-is",
-    "pageId": "yongde",
-    "sectionKey": "where-it-is",
-    "label": "Where Yongde is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永德",
-        "pinyin": "Yongde",
-        "gloss": "the county"
-      },
-      {
-        "original": "大雪山",
-        "pinyin": "Da Xue Shan",
-        "gloss": "big snow mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "county location",
-    "text": "Yongde is a county of Lincang, in western Yunnan. Its own Da Xue Shan, big snow mountain, is one of several in Lincang with that name, and one of the county's townships is called after it. Tea grows here both in old village gardens and in newer plantings. A tea that names the county alone has not said which village or slope it came from.",
-    "sourceIds": [
-      "wikipedia-zh-yongde-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongde:wild-cousin",
-    "pageId": "yongde",
-    "sectionKey": "wild-cousin",
-    "label": "A wild cousin in the forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大理茶",
-        "pinyin": "Dali cha",
-        "gloss": "Dali tea, Camellia taliensis"
-      }
-    ],
-    "rev": 1,
-    "scope": "wild C. taliensis in Yongde",
-    "text": "Yongde's hills are home to Camellia taliensis, a wild relative of the tea plant, known in Chinese as Dali tea. A 2012 study of the species across its range sampled a population at Tanglishan in the county. It is a different species from the large-leaf bushes of the gardens, though the two can cross: a 2024 genetic study of old Yunnan tea trees found one in ten to be hybrids of the two. So a tea sold as wild may come from a different plant, and the word is worth a question.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "liu-2012-taliensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongxi-huoqing:definition",
-    "pageId": "yongxi-huoqing",
-    "sectionKey": "definition",
-    "label": "Mouse droppings",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jing county",
-        "jingxian",
-        "yongxi",
-        "xuancheng",
-        "anhui"
-      ],
-      "name_any": [
-        "huo qing",
-        "huoqing",
-        "yongxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "湧溪火青",
-        "pinyin": "yǒngxī huǒ qīng",
-        "gloss": "Yongxi Huo Qing"
-      },
-      {
-        "original": "老鼠屎",
-        "pinyin": "lǎoshǔ shǐ",
-        "gloss": "mouse droppings"
-      },
-      {
-        "original": "掰老鍋",
-        "pinyin": "bāi lǎo guō",
-        "gloss": "the long turning in the old pan"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "They’re tiny, hard, dark green beads. They ring when you drop them in a cup, and they sink. In hot water each one opens into two leaves and a bud, like an orchid. The cup is a bright apricot yellow, and it smells of orchids. People there call it lao shu shi, mouse droppings.\n\nIt takes about twenty hours. For twelve to fourteen of them, someone presses, pushes and rolls the leaf round a warm pan by hand. The growers have a line for it: work all day, then add the whole night, till your muscles ache and there’s nothing left in you.\n\nHuo qing looks as if it means fire green. That word huo used to be another one, xia, for this slow turning in the pan. In the dialect of Jing county they sound the same.",
-    "sourceIds": [
-      "sohu-huoqing-2025",
-      "sohu-jingxian-teas-2025",
-      "sohu-liu-kui-huoqing-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongxi-huoqing:hill-story",
-    "pageId": "yongxi-huoqing",
-    "sectionKey": "hill-story",
-    "label": "The wrong hill",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jing county",
-        "jingxian",
-        "yongxi",
-        "xuancheng",
-        "anhui"
-      ],
-      "name_any": [
-        "huo qing",
-        "huoqing",
-        "yongxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "劉奎",
-        "pinyin": "liú kuí",
-        "gloss": "Liu Kui"
-      },
-      {
-        "original": "雲霧罩",
-        "pinyin": "yún wù zhào",
-        "gloss": "the cloud cover"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Liu Kui was called the man who couldn’t be killed. In the 1940s he led a band of guerrillas in the hills of southern Anhui. He was wounded several times, and each time the villagers nursed him.\n\nWhile he was up there he got a taste for their tea, and for one tea most of all. It grew wild halfway up a cliff in Yongxi, where there were monkeys and no path. People let themselves down on ropes to pick it. They called it Yun Wu Zhao, the cloud cover.\n\nAfter the war he was a general, and nearly every spring he bought some. He could tell the real one by looking. Once he asked the two people who made it to come and eat with him, poured them his own Maotai and stood up to drink to them. We’ve drunk with Commander Liu, they told everybody afterwards.\n\nIn 1979 he was in hospital in Shanghai and couldn’t go. Somebody bought him two packets, and his son brought him one. He got out of bed, made a cup and took a sip.\n\nThis isn’t the cloud cover, he said. It’s the wrong hill. Don’t try to fool me.\n\nThey looked into it. There had been only one packet of the real one to be had that year. The other was from the next hill.",
-    "sourceIds": [
-      "sohu-liu-kui-huoqing-2022"
     ],
     "reviewState": "approved"
   }

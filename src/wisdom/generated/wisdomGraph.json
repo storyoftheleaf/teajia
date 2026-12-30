@@ -1018,6 +1018,13 @@
       "growsIn": "phoenix-mountain"
     },
     {
+      "id": "hanoi-lotus-tea",
+      "label": "Hanoi lotus tea",
+      "kind": "tea_type",
+      "leaf": "green",
+      "parent": "green"
+    },
+    {
       "id": "hei-brick",
       "label": "Hei brick",
       "kind": "tea_type",
@@ -1557,6 +1564,14 @@
       "parent": "red"
     },
     {
+      "id": "lahpet",
+      "label": "Lahpet",
+      "kind": "tea_type",
+      "cn": "လက်ဖက်",
+      "leaf": "dark",
+      "parent": "dark"
+    },
+    {
       "id": "lam-dong-province",
       "label": "Lam Dong",
       "kind": "major_region",
@@ -1944,6 +1959,14 @@
       "cn": "蜜兰香",
       "leaf": "oolong-dark",
       "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "miang",
+      "label": "Miang",
+      "kind": "tea_type",
+      "cn": "เมี่ยง",
+      "leaf": "dark",
+      "parent": "dark"
     },
     {
       "id": "miaoli-county",
@@ -2871,6 +2894,13 @@
       "foundOn": [
         "shou"
       ]
+    },
+    {
+      "id": "thai-nguyen-tea",
+      "label": "Thai Nguyen tea",
+      "kind": "tea_type",
+      "leaf": "green",
+      "parent": "green"
     },
     {
       "id": "three-cranes",

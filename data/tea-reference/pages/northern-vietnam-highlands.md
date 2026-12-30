@@ -25,6 +25,16 @@ Shan Tuyet means snow mountain, a name that comes from the fine white down on th
 
 The best known old trees are at Suoi Giang, looked after by Hmong families who hold a ceremony for them every year. A Soviet tea scientist, Djemukhadze, came in 1960. The village's visitors' book is said to record that he had been to 120 tea-growing countries and had seen no trees like these.
 
+## The old trees they used for firewood {#ta-xua-story}
+
+Ta Xua, in Son La, is so high that the clouds lie below it. There are nearly three thousand old tea trees around one of its Hmong villages.
+
+They weren’t worth much. In the hungry months before the harvest people cut some of them down to plant sweet potatoes. Before winter they cut more, dried the wood and burned it to keep warm.
+
+In 2005 a car mechanic called Pham Vu Khanh gave up his job to make tea. When he came to Ta Xua, the first thing he did was learn Hmong. Then he began to buy leaf from the old trees.
+
+In 2019 two hundred of the trees were put on Vietnam’s list of heritage trees.
+
 ## Why it is set beside Yunnan {#beside-yunnan}
 
 The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. [cite:global-tea-hut-2017-11-p49] The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.

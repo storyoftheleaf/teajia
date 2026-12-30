@@ -60,6 +60,7 @@ const OTHER_BEFORE = 'Dao|Ye|ye|Fo';
 /** Pages that say a name and mean something else by it: Alishan's own village of Taiping and the Taiping war, a Lion Peak in Yongchun, leaf that smells of rice, Assam the Indian state where the page is the plant, Menghai the factory where the page is the county,
  * a green character for tea on a wrapper, a Cantonese shop's wet "red tea". */
 const NOT_HERE: Record<string, string[]> = {
+  'hanoi-lotus-tea': ['west-lake-hangzhou'],
   alishan: ['taiping-county-anhui'], 'jiu-qu-hong-mei': ['taiping-county-anhui'], 'yongchun-fo-shou': ['shifeng-mountain-hangzhou'], 'shui-xian': ['sticky-rice'], india: ['assam'], red: ['assam'],
   '7572': ['menghai-county'], shou: ['menghai-county'], 'kunming-tea-factory': ['menghai-county', 'red'], 'zhong-cha-pai': ['green'],
 };

@@ -5,6 +5,92 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "kunming-tea-factory:maker-history",
+    "pageId": "kunming-tea-factory",
+    "sectionKey": "maker-history",
+    "label": "A city factory that is gone",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "kunming"
+      ]
+    },
+    "terms": [
+      {
+        "original": "复兴茶厂",
+        "pinyin": "fuxing chachang",
+        "gloss": "revival tea factory"
+      }
+    ],
+    "rev": 1,
+    "scope": "the factory from founding to closure",
+    "text": "Kunming Tea Factory began in 1938 as the Fuxing Tea Factory and was named the Kunming factory in 1960, under the Yunnan branch of the state tea company. It made brick tea for northern Yunnan and some Tibetan areas, and later ripe bricks for export. It stopped production in 1992 and closed for good in 1994, once its stock was cleared.",
+    "sourceIds": [
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the factory from founding to closure",
+        "text": "Kunming Tea Factory began in 1938 as the Fuxing Tea Factory and was named the Kunming factory in 1960, under the Yunnan branch of the state tea company. It made brick tea for northern Yunnan and some Tibetan areas, and later ripe bricks for export. It stopped production in 1992 and closed for good in 1994, once its stock was cleared.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: dates opened in the encyclopedia entry; export of ripe bricks also in Ho King Shing",
+        "evidenceIds": [
+          "EVIDENCE-F919930A9DC9854AD503D699"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kunming-tea-factory:piling-why",
+    "pageId": "kunming-tea-factory",
+    "sectionKey": "piling-why",
+    "label": "Why copying Guangzhou was not enough",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "kunming"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "climate and method",
+    "text": "A ripe pile is a living fermentation. Water wakes the microbes, their work makes heat, and the maker has to manage both. Guangzhou is low, warm and humid, while Kunming sits on a high plateau in cooler, drier air, so a pile there loses warmth and water faster. The Yunnan factories had learned the technique, but they had to adjust it to their own temperature and moisture by experiment. The Chinese encyclopedia describes Xiaguan working out a first stage of ripening and Kunming finishing the method with added moisture and warmth. The lesson was shared, and the working recipe had to be found again in each place.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p23",
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "climate and method",
+        "text": "A ripe pile is a living fermentation. Water wakes the microbes, their work makes heat, and the maker has to manage both. Guangzhou is low, warm and humid, while Kunming sits on a high plateau in cooler, drier air, so a pile there loses warmth and water faster. The Yunnan factories had learned the technique, but they had to adjust it to their own temperature and moisture by experiment. The Chinese encyclopedia describes Xiaguan working out a first stage of ripening and Kunming finishing the method with added moisture and warmth. The lesson was shared, and the working recipe had to be found again in each place.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: adjustment and moisture steps opened; climate contrast is common knowledge and on the live shou page",
+        "evidenceIds": [
+          "EVIDENCE-0B07F60A6D40D65EC6C87731",
+          "EVIDENCE-3AA20C9C5198217AD972F126"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "kunming-tea-factory:reading-the-name",
     "pageId": "kunming-tea-factory",
     "sectionKey": "reading-the-name",
@@ -231,6 +317,144 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-1347954DD1D1C5C31351E293",
           "EVIDENCE-BB7E73D6D4A978EE1CF42DB9",
           "EVIDENCE-ED3ADC835A440B3CA47446DF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lahpet:definition",
+    "pageId": "lahpet",
+    "sectionKey": "definition",
+    "label": "The tea Myanmar eats",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "myanmar",
+        "burma"
+      ],
+      "name_any": [
+        "lahpet",
+        "laphet",
+        "lephet",
+        "lahpet thoke"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lahpet is pickled tea. The youngest leaves are steamed for about five minutes, packed into bamboo vats or clay pots and pressed down in a pit under heavy weights. After three or four months they’re soft and golden green.\n\nYou eat it with fried garlic, roasted nuts, sesame, dried shrimp and chilli. In a dish made for guests, each has its own little compartment, and the tea is in the middle. Mixed with tomato, cabbage and lime, it’s the tea leaf salad you find in Burmese restaurants.",
+    "sourceIds": [
+      "wikipedia-lahpet-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Lahpet is pickled tea. The youngest leaves are steamed for about five minutes, packed into bamboo vats or clay pots and pressed down in a pit under heavy weights. After three or four months they’re soft and golden green.\n\nYou eat it with fried garlic, roasted nuts, sesame, dried shrimp and chilli. In a dish made for guests, each has its own little compartment, and the tea is in the middle. Mixed with tomato, cabbage and lime, it’s the tea leaf salad you find in Burmese restaurants.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-EE425293F1383F0862BB4FCA",
+          "EVIDENCE-62E1B29EA3EFFF9F7CE0309B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lahpet:trembling-water-story",
+    "pageId": "lahpet",
+    "sectionKey": "trembling-water-story",
+    "label": "The kingdom that lived on tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "myanmar",
+        "burma"
+      ],
+      "name_any": [
+        "lahpet",
+        "laphet",
+        "lephet",
+        "lahpet thoke"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Namhsan is a town in the tea hills in the north of Myanmar. The name means trembling water. The town was built on a marsh, and when it rains hard it floods.\n\nMost of the people around here are Palaung. They call themselves Ta’ang. From 1753 they had a small kingdom of their own up here, called Tawngpeng, and it lived on tea.\n\nIt wasn’t a safe place to be king. Before the British came, two of its rulers were executed, one after the other, and another was murdered.\n\nIn December 2023 a Ta’ang army fought Myanmar’s soldiers for two weeks and took the town.",
+    "sourceIds": [
+      "wikipedia-namhsan",
+      "wikipedia-tawngpeng"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Namhsan is a town in the tea hills in the north of Myanmar. The name means trembling water. The town was built on a marsh, and when it rains hard it floods.\n\nMost of the people around here are Palaung. They call themselves Ta’ang. From 1753 they had a small kingdom of their own up here, called Tawngpeng, and it lived on tea.\n\nIt wasn’t a safe place to be king. Before the British came, two of its rulers were executed, one after the other, and another was murdered.\n\nIn December 2023 a Ta’ang army fought Myanmar’s soldiers for two weeks and took the town.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-ED3CE24AE804F0EE737EB0C0",
+          "EVIDENCE-E8F2BA095BB2FEE433E4E581",
+          "EVIDENCE-429526FD4D8EC0CFD1C2D704"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lahpet:yes-story",
+    "pageId": "lahpet",
+    "sectionKey": "yes-story",
+    "label": "If you eat some, you’re coming",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "myanmar",
+        "burma"
+      ],
+      "name_any": [
+        "lahpet",
+        "laphet",
+        "lephet",
+        "lahpet thoke"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In Myanmar someone may come to your door with a lacquer box of pickled tea. It’s an invitation. A boy in the family is going to become a novice monk, and there’ll be a ceremony. If you eat some of the tea, you’ve said yes.\n\nThere used to be alcohol at ceremonies like that. Around 1600 a movement of monks and ordinary people, who wanted a stricter Buddhism, put a stop to it. They ate pickled tea instead. As more people wanted it, tea gardens spread through the northern Shan hills.\n\nIt keeps you awake, too. Students eat it before their exams. People take it along to plays that last all night, and to a house where someone has died, when they sit up beside the coffin.\n\nAnd it’s given to the spirits of the forest, the river and the fields.",
+    "sourceIds": [
+      "wikipedia-lahpet-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In Myanmar someone may come to your door with a lacquer box of pickled tea. It’s an invitation. A boy in the family is going to become a novice monk, and there’ll be a ceremony. If you eat some of the tea, you’ve said yes.\n\nThere used to be alcohol at ceremonies like that. Around 1600 a movement of monks and ordinary people, who wanted a stricter Buddhism, put a stop to it. They ate pickled tea instead. As more people wanted it, tea gardens spread through the northern Shan hills.\n\nIt keeps you awake, too. Students eat it before their exams. People take it along to plays that last all night, and to a house where someone has died, when they sit up beside the coffin.\n\nAnd it’s given to the spirits of the forest, the river and the fields.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-31073D7FFB36B65B049F848D",
+          "EVIDENCE-DEB2CCD5EE85FCDE43674CCC",
+          "EVIDENCE-49D79B8524B5D3CFC0B1A8F7"
         ]
       }
     ],
@@ -714,249 +938,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-A7649D68E928E2824AAE3FC2"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "laoshan-green:definition",
-    "pageId": "laoshan-green",
-    "sectionKey": "definition",
-    "label": "It tastes of peas",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "laoshan",
-        "qingdao",
-        "shandong"
-      ],
-      "name_any": [
-        "laoshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "嶗山",
-        "pinyin": "láoshān",
-        "gloss": "Laoshan"
-      },
-      {
-        "original": "豌豆香",
-        "pinyin": "wāndòu xiāng",
-        "gloss": "the smell of peas"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Laoshan is a mountain on the sea at Qingdao in Shandong, a long way north for tea. It’s cold, so the leaf grows slowly and comes thick. Dried, it’s short, dark green and not very tidy. The cup smells of fresh peas, and by the third pour it smells of them more.",
-    "sourceIds": [
-      "paper-laoshan-spring-2020",
-      "sohu-laoshan-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Laoshan is a mountain on the sea at Qingdao in Shandong, a long way north for tea. It’s cold, so the leaf grows slowly and comes thick. Dried, it’s short, dark green and not very tidy. The cup smells of fresh peas, and by the third pour it smells of them more.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-58A4DA57C11311F76FC2084A",
-          "EVIDENCE-71B62D8D4C211BC3F28B953B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "laoshan-green:mother-story",
-    "pageId": "laoshan-green",
-    "sectionKey": "mother-story",
-    "label": "Three years of dead tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "laoshan",
-        "qingdao",
-        "shandong"
-      ],
-      "name_any": [
-        "laoshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "魯琦",
-        "pinyin": "lǔ qí",
-        "gloss": "Lu Qi"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Lu Qi grew up in a tea garden in Laoshan, by the sea in Shandong. When she was small she went out picking with her parents, with a basket on her arm, and thought that tea must be very precious, because in a whole day you only got a little.\n\nHer mother had made up her mind that tea would pay better than grain. Hardly anyone there grew it. In 1992 her parents went round the neighbors and scraped together a thousand yuan, and bought seed.\n\nIt died. They sowed again the next year and it died, and the year after that it died too. In the fourth year it grew.\n\nThen the neighbors wanted to grow tea as well. Her mother showed everybody how, for nothing. Then she went away to learn how to make the leaf into tea, and when she came back she showed them that too. Her father built the first tea machine in Laoshan himself.",
-    "sourceIds": [
-      "paper-lu-qi-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Lu Qi grew up in a tea garden in Laoshan, by the sea in Shandong. When she was small she went out picking with her parents, with a basket on her arm, and thought that tea must be very precious, because in a whole day you only got a little.\n\nHer mother had made up her mind that tea would pay better than grain. Hardly anyone there grew it. In 1992 her parents went round the neighbors and scraped together a thousand yuan, and bought seed.\n\nIt died. They sowed again the next year and it died, and the year after that it died too. In the fourth year it grew.\n\nThen the neighbors wanted to grow tea as well. Her mother showed everybody how, for nothing. Then she went away to learn how to make the leaf into tea, and when she came back she showed them that too. Her father built the first tea machine in Laoshan himself.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-FB03061EED25484A2D046913",
-          "EVIDENCE-C40CCC1CC08A1E9257931344"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "laoshan-green:north-story",
-    "pageId": "laoshan-green",
-    "sectionKey": "north-story",
-    "label": "Five thousand plants, all dead",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "laoshan",
-        "qingdao",
-        "shandong"
-      ],
-      "name_any": [
-        "laoshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南茶北引",
-        "pinyin": "nán chá běi yǐn",
-        "gloss": "bringing the southern tea north"
-      },
-      {
-        "original": "太清宮",
-        "pinyin": "tàiqīng gōng",
-        "gloss": "the Taiqing Palace"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Until the 1950s nobody grew tea here. It was too far north, everyone said. Then Mao, on a visit to Qingdao, asked whether it might be a place for tea. The province went looking in old books, found that there had once been tea and bamboo along the Yellow River, and decided to try.\n\nIn 1956 five thousand young plants came from Huangshan, two years old, and went into a nursery in a park in Qingdao. They’d been sent at the wrong time and their roots were badly damaged. By the next spring every one was dead.\n\nIn 1959 they tried again, more than fifty thousand this time, in front of the old Daoist temple by the sea, the Taiqing Palace. Something between five and ten thousand lived. It was enough to show that it could be done.\n\nThere’s another story, that Daoist masters brought tea here from the south hundreds of years ago and kept it to themselves. No old book mentions it.",
-    "sourceIds": [
-      "peoples-daily-laoshan-2023",
-      "sohu-laoshan-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Until the 1950s nobody grew tea here. It was too far north, everyone said. Then Mao, on a visit to Qingdao, asked whether it might be a place for tea. The province went looking in old books, found that there had once been tea and bamboo along the Yellow River, and decided to try.\n\nIn 1956 five thousand young plants came from Huangshan, two years old, and went into a nursery in a park in Qingdao. They’d been sent at the wrong time and their roots were badly damaged. By the next spring every one was dead.\n\nIn 1959 they tried again, more than fifty thousand this time, in front of the old Daoist temple by the sea, the Taiqing Palace. Something between five and ten thousand lived. It was enough to show that it could be done.\n\nThere’s another story, that Daoist masters brought tea here from the south hundreds of years ago and kept it to themselves. No old book mentions it.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-88808F981A403BC8248AF459",
-          "EVIDENCE-F50065B51D2099BCF46B9D05",
-          "EVIDENCE-F7FA2EDBCAEA5EBA2CAD9453"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lapsang:ageing",
-    "pageId": "lapsang",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Lapsang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lapsang:brewing",
-    "pageId": "lapsang",
-    "sectionKey": "brewing",
-    "label": "Brewing Lapsang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "In a cup or pot, use about 3 grams for 240 ml, with water at 90 to 100°C, and steep about two to five minutes, usually around three. Gongfu style, use about 5 grams in a 100 to 110 ml gaiwan or pot, with short steeps that grow a little longer each round. Too hot or too long and the smoke turns harsh and bitter and covers the tea.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

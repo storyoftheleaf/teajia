@@ -189,6 +189,35 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "miang",
+    "slug": "miang",
+    "kind": "tea_type",
+    "label": "Miang",
+    "visibility": "public",
+    "nativeName": "เมี่ยง",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "miang-mae-kampong-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The tea you chew",
+        "sourceIds": [
+          "miang-mae-kampong-2021"
+        ]
+      },
+      {
+        "key": "backup-plan-story",
+        "label": "The tea in their backup plan",
+        "sourceIds": [
+          "miang-mae-kampong-2021"
+        ]
+      }
+    ]
+  },
+  {
     "id": "miaoli-county",
     "slug": "miaoli-county",
     "kind": "tea_area",
@@ -924,46 +953,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "ctma-nanqiao-company"
         ]
-      }
-    ]
-  },
-  {
-    "id": "nanshan-bai-mao",
-    "slug": "nanshan-bai-mao",
-    "kind": "tea_type",
-    "label": "Nanshan Bai Mao",
-    "visibility": "public",
-    "nativeName": "南山白毛茶",
-    "parentId": "green",
-    "madeIn": [
-      "guangxi"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-jianwen"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "White hair tea from the jasmine town",
-        "sourceIds": []
-      },
-      {
-        "key": "emperor-story",
-        "label": "The emperor who may have got away",
-        "sourceIds": [
-          "wikipedia-jianwen"
-        ]
-      },
-      {
-        "key": "medal",
-        "label": "The medal from a fair that wasn’t there",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

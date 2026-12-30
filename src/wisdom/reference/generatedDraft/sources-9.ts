@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-zh-hongshui",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Red water oolong",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%B4%85%E6%B0%B4%E7%83%8F%E9%BE%8D%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-huacha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Scented and flower tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-hualien",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Hualien County",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E8%93%AE%E7%B8%A3"
+  },
+  {
+    "sourceId": "wikipedia-zh-jasmine-tea-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jasmine tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8C%89%E8%8E%89%E8%8A%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-jianyang-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jianyang District",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E9%98%B3%E5%8C%BA"
+  },
+  {
     "sourceId": "wikipedia-zh-jinggu-2026",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Zheng Guodong",
     "publishedDate": "2021-06",
     "url": "https://pubmed.ncbi.nlm.nih.gov/33222189/"
-  },
-  {
-    "sourceId": "zheng-aroma-types-2024",
-    "publisher": "Scientific Reports",
-    "publisherRoleLabel": "Original research",
-    "title": "Exploring aromatic components differences and composition regularity of 5 kinds of these 4 aroma types Phoenix Dancong tea",
-    "author": "Xiao-Ting Zheng et al.",
-    "publishedDate": "2024-02",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834424/"
-  },
-  {
-    "sourceId": "zheng-foshou-2025",
-    "publisher": "npj Science of Food",
-    "publisherRoleLabel": "Original research",
-    "title": "Key compounds responsible for the flavor diversity of Yongchun Foshou oolong tea of different grades and in different seasons",
-    "author": "Zheng and others",
-    "publishedDate": "2025-12",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12816659/"
-  },
-  {
-    "sourceId": "zheng-laocong-2025",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "The New Aristocrat of Wuyi Rock Tea: Chemical Basis of the Unique Aroma Quality of Laocong Shuixian",
-    "author": "Yucheng Zheng et al.",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12111090/"
-  },
-  {
-    "sourceId": "zhenghe-peony-storage-2026",
-    "publisher": "npj Science of Food",
-    "publisherRoleLabel": "Original research",
-    "title": "Volatile flavoromics and metabolomics reveal quality evolution mechanism of Zhenghe white peony tea during storage",
-    "author": "Li Wenlong et al.",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720022/"
-  },
-  {
-    "sourceId": "zhou-2023-shidacha",
-    "publisher": "Shipin Kexue (Food Science)",
-    "publisherRoleLabel": "Original research",
-    "title": "Identification of Volatile and Non-Volatile Components in Taiping Houkui Tea Made from Shidacha and Non-Shidacha Tea Varieties and Phylogenetic Analysis",
-    "author": "Zhou Hanchen et al.",
-    "publishedDate": "2023",
-    "url": "https://doaj.org/article/384e13744eab4b7a8bfaa7bc810693ea"
   }
 ];

@@ -5,6 +5,79 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "phongsali",
+    "slug": "phongsali",
+    "kind": "major_region",
+    "label": "Phongsali",
+    "visibility": "public",
+    "nativeName": "ຜົ້ງສາລີ",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2012-11-p02",
+      "global-tea-hut-2015-10-p03",
+      "global-tea-hut-2018-12-p19"
+    ],
+    "sections": [
+      {
+        "key": "border-story",
+        "label": "The trees that ended up in another country",
+        "sourceIds": [
+          "global-tea-hut-2012-11-p02",
+          "global-tea-hut-2015-10-p03"
+        ]
+      },
+      {
+        "key": "where-it-is",
+        "label": "Where Phongsali is",
+        "sourceIds": [
+          "global-tea-hut-2015-10-p03"
+        ]
+      },
+      {
+        "key": "caravan-history",
+        "label": "On the road out of Yiwu",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phou-san",
+    "slug": "phou-san",
+    "kind": "major_region",
+    "label": "Phou San",
+    "visibility": "public",
+    "leaf": "sheng",
+    "sourceIds": [
+      "wikipedia-xiangkhouang-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Phou San is",
+        "sourceIds": []
+      },
+      {
+        "key": "emperor-legend",
+        "label": "Three stories about an emperor",
+        "sourceIds": []
+      },
+      {
+        "key": "war-history",
+        "label": "What the old trees stood through",
+        "sourceIds": [
+          "wikipedia-xiangkhouang-2026"
+        ]
+      },
+      {
+        "key": "whole-trees",
+        "label": "When buyers wanted the whole tree",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "pinghe-county-fujian",
     "slug": "pinghe-county-fujian",
     "kind": "tea_area",
@@ -876,38 +949,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Yangloudong and the road north",
         "sourceIds": [
           "zh-wikipedia-yangloudong-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "que-she",
-    "slug": "que-she",
-    "kind": "cultivar",
-    "label": "Que She",
-    "visibility": "public",
-    "nativeName": "雀舌",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Que She is",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage",
-        "label": "A child of the Red Robe",
-        "sourceIds": []
-      },
-      {
-        "key": "leaf-why",
-        "label": "Small leaf, rich in theanine",
-        "sourceIds": [
-          "chen-2018-wuyi-metabolites"
         ]
       }
     ]

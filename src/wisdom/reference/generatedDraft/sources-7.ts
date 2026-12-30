@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "taiwan-tea-news-tieguanyin-2025",
+    "publisher": "Taiwan Tea News",
+    "publisherRoleLabel": "Tea writer’s blog",
+    "title": "Taiwan’s Tie Guan Yin",
+    "author": "",
+    "publishedDate": "2025-08-06",
+    "url": "https://blog.udn.com/tea520/183170811"
+  },
+  {
     "sourceId": "tang-guoshi-bu",
     "publisher": "Wikisource, after Li Zhao",
     "publisherRoleLabel": "Tang dynasty book of notes",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Doi_Mae_Salong"
-  },
-  {
-    "sourceId": "wikipedia-dongfang-meiren-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Dongfang meiren",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Dongfang_meiren"
   }
 ];

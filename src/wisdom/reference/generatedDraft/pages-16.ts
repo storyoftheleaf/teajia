@@ -5,6 +5,38 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "que-she",
+    "slug": "que-she",
+    "kind": "cultivar",
+    "label": "Que She",
+    "visibility": "public",
+    "nativeName": "雀舌",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Que She is",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage",
+        "label": "A child of the Red Robe",
+        "sourceIds": []
+      },
+      {
+        "key": "leaf-why",
+        "label": "Small leaf, rich in theanine",
+        "sourceIds": [
+          "chen-2018-wuyi-metabolites"
+        ]
+      }
+    ]
+  },
+  {
     "id": "red",
     "slug": "red",
     "kind": "tea_family",

@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-menghai-factory-history",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The past of the Menghai Tea Factory",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_4bbf94590102edvb.html"
+  },
+  {
     "sourceId": "sina-moonlight-white-2019",
     "publisher": "Aqiu, on Sina",
     "publisherRoleLabel": "Specialist editorial",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Lin Zhihuang",
     "publishedDate": "2014-06-15",
     "url": "https://blog.udn.com/tea520/14197756"
-  },
-  {
-    "sourceId": "taiwan-tea-news-tieguanyin-2025",
-    "publisher": "Taiwan Tea News",
-    "publisherRoleLabel": "Tea writer’s blog",
-    "title": "Taiwan’s Tie Guan Yin",
-    "author": "",
-    "publishedDate": "2025-08-06",
-    "url": "https://blog.udn.com/tea520/183170811"
   }
 ];

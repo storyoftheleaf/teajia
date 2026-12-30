@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "zheng-aroma-types-2024",
+    "publisher": "Scientific Reports",
+    "publisherRoleLabel": "Original research",
+    "title": "Exploring aromatic components differences and composition regularity of 5 kinds of these 4 aroma types Phoenix Dancong tea",
+    "author": "Xiao-Ting Zheng et al.",
+    "publishedDate": "2024-02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834424/"
+  },
+  {
+    "sourceId": "zheng-foshou-2025",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "Key compounds responsible for the flavor diversity of Yongchun Foshou oolong tea of different grades and in different seasons",
+    "author": "Zheng and others",
+    "publishedDate": "2025-12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12816659/"
+  },
+  {
+    "sourceId": "zheng-laocong-2025",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "The New Aristocrat of Wuyi Rock Tea: Chemical Basis of the Unique Aroma Quality of Laocong Shuixian",
+    "author": "Yucheng Zheng et al.",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12111090/"
+  },
+  {
+    "sourceId": "zhenghe-peony-storage-2026",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "Volatile flavoromics and metabolomics reveal quality evolution mechanism of Zhenghe white peony tea during storage",
+    "author": "Li Wenlong et al.",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720022/"
+  },
+  {
+    "sourceId": "zhou-2023-shidacha",
+    "publisher": "Shipin Kexue (Food Science)",
+    "publisherRoleLabel": "Original research",
+    "title": "Identification of Volatile and Non-Volatile Components in Taiping Houkui Tea Made from Shidacha and Non-Shidacha Tea Varieties and Phylogenetic Analysis",
+    "author": "Zhou Hanchen et al.",
+    "publishedDate": "2023",
+    "url": "https://doaj.org/article/384e13744eab4b7a8bfaa7bc810693ea"
+  },
+  {
     "sourceId": "zhou-2026",
     "publisher": "Foods",
     "publisherRoleLabel": "Original research",

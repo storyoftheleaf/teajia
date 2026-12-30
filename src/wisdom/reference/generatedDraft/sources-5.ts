@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "netease-xishan-letters-2025",
+    "publisher": "Xunzhoufu, on NetEase",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Guiping Xishan: the tea sent to Beijing and the letters that came back",
+    "author": "",
+    "publishedDate": "2025-02-14",
+    "url": "https://www.163.com/dy/article/JOD0VDNU0543HBSA.html"
+  },
+  {
     "sourceId": "netease-xishan-nuns-2025",
     "publisher": "Xunzhoufu, on NetEase",
     "publisherRoleLabel": "Local history feature",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2018-03-21",
     "url": "https://k.sina.cn/article_6442675747_180036e230010074rd.html"
-  },
-  {
-    "sourceId": "sina-menghai-factory-history",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The past of the Menghai Tea Factory",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_4bbf94590102edvb.html"
   }
 ];

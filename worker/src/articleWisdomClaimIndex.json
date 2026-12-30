@@ -6717,6 +6717,28 @@
     ]
   },
   {
+    "id": "hanoi-lotus-tea:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "This is Vietnamese green tea that has been given the smell of lotus flowers from West Lake, in Hanoi. The part that matters most is the small white tips on the threads inside the flower. People call them lotus rice.\n\nThe tips are spread between layers of dry tea, left there for a day or more, sifted out and replaced with fresh ones. That’s done five to eight times and can take weeks. A kilo of the best tea needs about a thousand flowers.\n\nThere’s a quick way too. You put a little tea inside a whole flower, close it, and leave it for a day or two."
+      }
+    ]
+  },
+  {
+    "id": "hanoi-lotus-tea:dew-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Hanoi’s lotus tea is green tea that takes its smell from lotus flowers. People like to say that Tu Duc, who was emperor of Vietnam in the 1800s, sent boats out on the city’s West Lake at dawn to collect the dew from the lotus leaves. He wanted it for his tea. No palace record has been found that says so.\n\nOne of the people who make it is Nguyen Thi Dan. She was nine when she began to carry lotus flowers into the old town and sell them. The rich families there bought them to scent their own tea at home. She taught herself to do it too.\n\nIn her family they pick the flowers before the sun is up, because that’s when the smell is strongest. Then they pull off the petals and take out the white tips by hand.\n\nAt a hundred and one she was still at it, together with her family."
+      }
+    ]
+  },
+  {
     "id": "hei-brick:definition",
     "public": true,
     "withdrawn": false,
@@ -9662,6 +9684,39 @@
     ]
   },
   {
+    "id": "lahpet:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Lahpet is pickled tea. The youngest leaves are steamed for about five minutes, packed into bamboo vats or clay pots and pressed down in a pit under heavy weights. After three or four months they’re soft and golden green.\n\nYou eat it with fried garlic, roasted nuts, sesame, dried shrimp and chilli. In a dish made for guests, each has its own little compartment, and the tea is in the middle. Mixed with tomato, cabbage and lime, it’s the tea leaf salad you find in Burmese restaurants."
+      }
+    ]
+  },
+  {
+    "id": "lahpet:trembling-water-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Namhsan is a town in the tea hills in the north of Myanmar. The name means trembling water. The town was built on a marsh, and when it rains hard it floods.\n\nMost of the people around here are Palaung. They call themselves Ta’ang. From 1753 they had a small kingdom of their own up here, called Tawngpeng, and it lived on tea.\n\nIt wasn’t a safe place to be king. Before the British came, two of its rulers were executed, one after the other, and another was murdered.\n\nIn December 2023 a Ta’ang army fought Myanmar’s soldiers for two weeks and took the town."
+      }
+    ]
+  },
+  {
+    "id": "lahpet:yes-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "In Myanmar someone may come to your door with a lacquer box of pickled tea. It’s an invitation. A boy in the family is going to become a novice monk, and there’ll be a ceremony. If you eat some of the tea, you’ve said yes.\n\nThere used to be alcohol at ceremonies like that. Around 1600 a movement of monks and ordinary people, who wanted a stricter Buddhism, put a stop to it. They ate pickled tea instead. As more people wanted it, tea gardens spread through the northern Shan hills.\n\nIt keeps you awake, too. Students eat it before their exams. People take it along to plays that last all night, and to a house where someone has died, when they sit up beside the coffin.\n\nAnd it’s given to the spirits of the forest, the river and the fields."
+      }
+    ]
+  },
+  {
     "id": "lam-dong-province:bao-loc",
     "public": true,
     "withdrawn": false,
@@ -12487,6 +12542,28 @@
     ]
   },
   {
+    "id": "miang:backup-plan-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Mae Kampong is a village of about four hundred people in the mountains near Chiang Mai, in the north of Thailand. The first families came more than a hundred years ago, looking for a good place to grow tea. They chew it. It’s called miang.\n\nWhen researchers asked people there, more than nine people in ten said they had some every day. Most of them were old. One woman remembered that her parents kept it in their mouths while they smoked, “just like a lollipop”. A man said that sour miang and a cigarette belonged together. He’d given up smoking, and after that he didn’t chew nearly as much.\n\nThe big leaves go into pillows. If you’re tired, a woman explained, you just sleep on it.\n\nNow tourists come to the village. One day a woman had gone out to pick tea, and around noon the village chief called her. Somebody wanted a room. She had to run home and clean it.\n\nShe liked the money. But tourists come and go, she said, and miang is always there. You put it away for a year, and when you sell it, you have savings.\n\nFewer people want it than before. One of the farmers knows that, and he still won’t clear his field. “Miang is my backup plan,” he said."
+      }
+    ]
+  },
+  {
+    "id": "miang:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Miang is tea that people in northern Thailand chew instead of drinking. The leaves are the big ones of the Assam kind. They grow in the mountain forest, in among the other trees.\n\nThe leaves are tied into small bundles with a strip of bamboo and steamed for an hour or two. Then they’re packed away to ferment, for five days or for years. The longer they’re left, the sourer they get.\n\nOver the border in Myanmar people eat their tea as well. There it’s called lahpet."
+      }
+    ]
+  },
+  {
     "id": "miaoli-county:history",
     "public": true,
     "withdrawn": false,
@@ -13500,6 +13577,17 @@
       {
         "rev": 1,
         "text": "The best known old trees are at Suoi Giang, looked after by Hmong families who hold a ceremony for them every year. A Soviet tea scientist, Djemukhadze, came in 1960. The village's visitors' book is said to record that he had been to 120 tea-growing countries and had seen no trees like these."
+      }
+    ]
+  },
+  {
+    "id": "northern-vietnam-highlands:ta-xua-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Ta Xua, in Son La, is so high that the clouds lie below it. There are nearly three thousand old tea trees around one of its Hmong villages.\n\nThey weren’t worth much. In the hungry months before the harvest people cut some of them down to plant sweet potatoes. Before winter they cut more, dried the wood and burned it to keep warm.\n\nIn 2005 a car mechanic called Pham Vu Khanh gave up his job to make tea. When he came to Ta Xua, the first thing he did was learn Hmong. Then he began to buy leaf from the old trees.\n\nIn 2019 two hundred of the trees were put on Vietnam’s list of heritage trees."
       }
     ]
   },
@@ -18188,6 +18276,28 @@
       {
         "rev": 2,
         "text": "Young shoots hold more of the free amino acids that taste soft and savoury, and more of the catechins that bring bitterness and a drying grip as well. How sweet a bud tea drinks depends on that balance and on how it is made. The buds also carry a fine coat of white or golden down, which shows in the dry leaf. One study found that down rich in amino acids, while another found far less in it than in the leaf. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher."
+      }
+    ]
+  },
+  {
+    "id": "thai-nguyen-tea:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Thai Nguyen is a province north of Hanoi, and many people say it has the finest tea in Vietnam. It’s a strong green tea. The good ones come from a place called Tan Cuong. The first taste is bitter, right on the tip of the tongue, and then a long sweetness comes up behind it.\n\nThe leaves are rolled until they curl. One grade is called fish hook."
+      }
+    ]
+  },
+  {
+    "id": "thai-nguyen-tea:sergeant-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The tea of Thai Nguyen goes back to a man everybody called Sergeant Five. His real name was Vu Van Hiet. In the First World War the French took him to France with thousands of other Vietnamese, to work for the army. He was good at it and came home a sergeant.\n\nHe was given wild land at Tan Cuong, and he had to find something that would grow there. Around 1920 he and some others went over to Phu Tho, where there was tea already, and came back with seed.\n\nIn 1925 he built a workshop. He sold his tea with two cranes on the label. In 1935 he took it to the big trade fair in Hanoi, and it won first prize.\n\nIn Tan Cuong they honor him as the father of their tea. About a hectare of his old bushes is still there. Three families look after them."
       }
     ]
   },
