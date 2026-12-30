@@ -178,6 +178,7 @@ describe('sellable Tea Reference catalogue', () => {
 
     expect(result.pages.map(page => page.id)).toEqual([
       '7572',
+      'aged-liu-bao',
       'aged-oolong',
       'ailao-mountain',
       'alishan',

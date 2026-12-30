@@ -3,6 +3,223 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "fujian:word-tea",
+    "pageId": "fujian",
+    "sectionKey": "word-tea",
+    "label": "The word tea",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶",
+        "pinyin": "chá",
+        "gloss": "tea; the Mandarin word"
+      },
+      {
+        "original": "茶",
+        "pinyin": "tê",
+        "gloss": "tea; the southern Fujian pronunciation"
+      }
+    ],
+    "rev": 1,
+    "scope": "The southern Fujian origin of the English word tea",
+    "text": "The English word tea comes from the southern Fujian pronunciation of the Chinese word, close to te, which Dutch traders carried home from the coast around Xiamen. Languages that received tea by sea mostly say some form of tea, and those that received it overland say some form of cha. It is a small reason people link Fujian with the early overseas tea trade.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fukuoka-prefecture:finishing",
+    "pageId": "fukuoka-prefecture",
+    "sectionKey": "finishing",
+    "label": "A warmer finishing fire",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fukuoka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "火入れ",
+        "pinyin": "hiire",
+        "gloss": "the finishing fire"
+      }
+    ],
+    "rev": 1,
+    "scope": "Regional finishing style",
+    "text": "Japanese makers give finished leaf a last drying heat, called hiire, and regions differ in how far they take it. Around Kyoto it is kept moderate and discreet. Around Yame it is meant to be clearly noticed, adding a toasted, nutty, sweet note over the green of the leaf. It is a regional habit more than a rule, and each maker decides.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fukuoka-prefecture:shaded-teas",
+    "pageId": "fukuoka-prefecture",
+    "sectionKey": "shaded-teas",
+    "label": "A home of shaded tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fukuoka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "jade dew"
+      },
+      {
+        "original": "かぶせ茶",
+        "pinyin": "kabusecha",
+        "gloss": "covered tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Gyokuro and kabusecha in Fukuoka",
+    "text": "Yame is the largest home of gyokuro, the shaded leaf rolled into needles: more than 40 percent of Japan's comes from here, and Uji is the other great name for it. Fukuoka is also one of the two chief prefectures, with Mie, for kabusecha, which is shaded for a shorter time and less heavily. Both rest on the same idea: less light before picking keeps more of the sweet amino acids in the leaf and checks the catechins.",
+    "sourceIds": [
+      "japan-green-tea-compounds-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-gyokuro"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fukuoka-prefecture:where-it-is",
+    "pageId": "fukuoka-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Yame is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fukuoka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "八女茶",
+        "pinyin": "Yame-cha",
+        "gloss": "Yame tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yame and Fukuoka",
+    "text": "Fukuoka is the northern prefecture of Kyushu, and its tea name is Yame, a city in the mountainous south of the prefecture. Yame tea is grown in the city and the land around it and is known throughout Japan. On a label the word Yame usually says more than the word Fukuoka.",
+    "sourceIds": [
+      "wikipedia-en-yame-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gaba:brewing",
+    "pageId": "gaba",
+    "sectionKey": "brewing",
+    "label": "Brewing GABA oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "GABA oolong process kit",
+    "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gaba:common-impressions",
+    "pageId": "gaba",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "GABA oolong process kit",
+    "text": "Ripe, dried or stewed fruit such as apricot, honeyed sweetness, a smooth, round body, and little bitterness or astringency; often brown sugar or roasted grain, sometimes wood or spice, and a light fruity sourness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gaba:definition",
+    "pageId": "gaba",
+    "sectionKey": "definition",
+    "label": "What GABA oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [
+      {
+        "original": "佳葉龍茶",
+        "pinyin": "jiāyèlóng chá",
+        "gloss": "Jiayelong tea"
+      },
+      {
+        "original": "γ-氨基丁酸",
+        "pinyin": "γ ānjī dīngsuān",
+        "gloss": "gamma-aminobutyric acid"
+      }
+    ],
+    "rev": 1,
+    "scope": "GABA oolong process kit",
+    "text": "GABA tea names a way of making tea, not a plant or a place. GABA, gamma-aminobutyric acid, is an amino acid found in tea leaf, and the leaf is treated so that the finished tea holds much more of it than ordinary tea. It can be made as green, oolong or red tea; oolong is the form Taiwan is best known for, where the tea research station named its version GABA oolong. In Japan, where the method began, it was called Gabaron, and in Taiwan the trade name is Jiayelong.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gaba:history",
+    "pageId": "gaba",
+    "sectionKey": "history",
+    "label": "How GABA tea began",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "process_in_name": [
+        "gaba"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "GABA oolong process kit",
+    "text": "The method was found in Japan, by Dr Tsushida and colleagues at the government tea research institute, and the finding is dated to 1987. The first Japanese teas had a stuffy, sour smell and taste, and Taiwan's tea research station changed the method and adapted it to oolong. It spread among Taiwanese makers, and Taiwan is now a main source of GABA tea sold abroad. It needs no special leaf: ordinary oolong types serve.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "gaba:making",
     "pageId": "gaba",
     "sectionKey": "making",
@@ -560,9 +777,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "cultivar name; can be read as light of Uji"
       }
     ],
-    "rev": 1,
-    "scope": "Origin and use",
-    "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.\n\nThe name is said to mean the halo of light behind a Buddha.",
     "sourceIds": [
       "japan-ssr-parentage-2021"
     ],
@@ -729,232 +946,6 @@ export const PART: readonly PublicClaim[] = [
       "chen-2017",
       "hu-2024"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "golden-flower:notice",
-    "pageId": "golden-flower",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions, not a promise for any lot",
-    "text": "In teas with golden flowers, people often notice a note of dried mushroom and herbs, a sweeter and rounder cup, and the yellow specks themselves where a brick is broken open.",
-    "sourceIds": [
-      "global-tea-hut-2015-12-p11",
-      "yan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-ting:appearance",
-    "pageId": "gong-ting",
-    "sectionKey": "appearance",
-    "label": "Reading the leaf",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-ting:common-impressions",
-    "pageId": "gong-ting",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "People often notice a smooth, soft and sweet cup with a deep red liquor. Next to coarser grades it is lighter in body and gives fewer good steeps, and a very fine young Gong Ting can show a green or bitter edge. Its small leaf gives up flavour quickly, so short pours suit it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-ting:definition",
-    "pageId": "gong-ting",
-    "sectionKey": "definition",
-    "label": "What Gong Ting means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [
-      {
-        "original": "宫廷",
-        "pinyin": "gōngtíng",
-        "gloss": "palace; used as a grade name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Loose ripe pu’er grading",
-    "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-ting:grade-and-quality",
-    "pageId": "gong-ting",
-    "sectionKey": "grade-and-quality",
-    "label": "Grade is not quality",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-ting:name-on-the-label",
-    "pageId": "gong-ting",
-    "sectionKey": "name-on-the-label",
-    "label": "A grade, and a selling word",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-ting:other-names",
-    "pageId": "gong-ting",
-    "sectionKey": "other-names",
-    "label": "Other names and other teas",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [
-      {
-        "original": "宫廷",
-        "pinyin": "gōngtíng",
-        "gloss": "palace; Palace Grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-ting:reference-samples-2004-history",
-    "pageId": "gong-ting",
-    "sectionKey": "reference-samples-2004-history",
-    "label": "How two fine grades were compared",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
-    "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
-    "sourceIds": [
-      "food-science-puer-reference-grades-2008"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gongjian:among-three-tips",
-    "pageId": "gongjian",
-    "sectionKey": "among-three-tips",
-    "label": "Where it sits among the three tips",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip; the middle grade of the three Anhua tips"
-      },
-      {
-        "original": "天尖",
-        "pinyin": "tiānjiān",
-        "gloss": "heavenly tip, the finest of the three"
-      },
-      {
-        "original": "生尖",
-        "pinyin": "shēngjiān",
-        "gloss": "the coarsest of the three tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gongjian",
-    "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gongjian:definition",
-    "pageId": "gongjian",
-    "sectionKey": "definition",
-    "label": "What Gongjian means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian"
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip, a grade of basket dark tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "Gongjian",
-    "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it is met mostly in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

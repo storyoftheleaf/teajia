@@ -3,6 +3,195 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "chiang-rai-province:where-it-is",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "where-it-is",
+    "label": "Thailand's northern corner",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Location and terrain",
+    "text": "Chiang Rai is Thailand's northernmost province, with Myanmar's Shan State to the north and Laos to the east, across the Mekong in part. The east is mostly flat river plain, while the north and west are hill country, where the Daen Lao range runs along the Myanmar side. Its tea grows in those hills, at places such as Doi Mae Salong.",
+    "sourceIds": [
+      "wikipedia-chiang-rai-province",
+      "wikipedia-santikhiri"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "chiayi-county:high-ground",
+    "pageId": "chiayi-county",
+    "sectionKey": "high-ground",
+    "label": "One of the two high tea counties",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "High mountain tea acreage in Chiayi and Nantou",
+    "text": "Together with Nantou, Chiayi has most of the newer gardens between about 1,000 and 1,400 metres that made high mountain tea a Taiwan style of its own. The county name says where a tea grew and leaves the height open: a Chiayi tea may come from any of its hill townships, low slope or high.",
+    "sourceIds": [
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "chiayi-county:meishan-history",
+    "pageId": "chiayi-county",
+    "sectionKey": "meishan-history",
+    "label": "Bamboo hills turned to tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梅山",
+        "pinyin": "mei shan",
+        "gloss": "Meishan, plum mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of high mountain tea planting in Meishan",
+    "text": "In the 1960s and 1970s the hill farmers of Meishan, who had lived by longan and bamboo, fell on hard times as demand for bamboo dropped. Seeing what tea had done for Lugu, local government helped them plant it. Their gardens stood around 1,100 metres against Lugu's 700, and the oolong was an immediate success. Orchard and bamboo slopes turned to high mountain tea.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p17",
+      "wikipedia-zh-meishan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "chiayi-county:where-it-is",
+    "pageId": "chiayi-county",
+    "sectionKey": "where-it-is",
+    "label": "From the coast to Yushan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "阿里山",
+        "pinyin": "a li shan",
+        "gloss": "Alishan"
+      },
+      {
+        "original": "竹崎",
+        "pinyin": "zhu qi",
+        "gloss": "Zhuqi township"
+      },
+      {
+        "original": "番路",
+        "pinyin": "fan lu",
+        "gloss": "Fanlu township"
+      },
+      {
+        "original": "梅山",
+        "pinyin": "mei shan",
+        "gloss": "Meishan township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chiayi County geography and tea townships",
+    "text": "Chiayi is in southwestern Taiwan and stretches from a flat western coast to high mountains in the east, where the land belongs to the Yushan group of the central ranges. The tea is in the eastern hills, in Meishan, Zhuqi, Fanlu and Alishan townships, and much of it travels under the mountain name Alishan rather than the county's.",
+    "sourceIds": [
+      "wikipedia-zh-chiayi"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "chin-hsin:definition",
+    "pageId": "chin-hsin",
+    "sectionKey": "definition",
+    "label": "Number 22",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "chin-hsin"
+    },
+    "terms": [
+      {
+        "original": "沁玉",
+        "pinyin": "qin yu",
+        "gloss": "seeping jade"
+      }
+    ],
+    "rev": 1,
+    "scope": "TTES 22",
+    "text": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
+    "sourceIds": [
+      "hu-taiwan-ssr-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "chin-hsin:not-qing-xin",
+    "pageId": "chin-hsin",
+    "sectionKey": "not-qing-xin",
+    "label": "Not Chin Hsin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "chin-hsin"
+    },
+    "terms": [
+      {
+        "original": "青心",
+        "pinyin": "qing xin",
+        "gloss": "green heart"
+      }
+    ],
+    "rev": 1,
+    "scope": "The spelling confusion between Chin Hsin and Qin Yu",
+    "text": "Chin Hsin, also written Chin Shin or Ching Shin, is an older spelling of Qing Xin, the green heart oolong bush that came from the mainland and fills much of Taiwan's high mountain gardens. Qin Yu only looks like it on the page. It is a modern hybrid with a number of its own, and a tea labelled Chin Hsin is the old bush.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p7"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "chin-hsin:protected",
+    "pageId": "chin-hsin",
+    "sectionKey": "protected",
+    "label": "A protected variety",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "chin-hsin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Legal and DNA identification of TTES 22",
+    "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
+    "sourceIds": [
+      "hu-taiwan-ssr-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "china-national-tea-corporation:many-factories",
     "pageId": "china-national-tea-corporation",
     "sectionKey": "many-factories",
@@ -749,211 +938,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Da Wu Ye was one of 30 Dancong kinds in a 2022 study of the chloroplast, the part of the leaf cell whose DNA comes down from the seed parent alone. Its closest partner was Tuo Fu Hou, another gardenia bush. It did not pair with Ba Xian, whose neighbour was Lei Kou Chai, although the story says Ba Xian grew from Da Wu Ye cuttings. The genomes of all these teas are very alike, and the bush sampled need not be the old tree in the story, so the study neither proves the story nor ends it.",
     "sourceIds": [
       "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:dry-year-story",
-    "pageId": "da-xue-shan",
-    "sectionKey": "dry-year-story",
-    "label": "The year the bamboo died",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大户赛",
-        "pinyin": "dàhùsài",
-        "gloss": "Dahusai"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Mengku mountain in 1997, and a wartime story told of the Yongde one.",
-    "text": "The wild tea on Da Xue Shan grows high and in thick forest, and until 1997 hardly anyone knew how much of it there was.\n\nBamboo was the reason. It grew so densely across the mountain above Mengku that it worked like a wall. In 1997 there was a drought. The bamboo dried up and died, and gaps opened. People from Dahusai, the village below, began to go up through them. Behind the bamboo they found wild tea trees, and more behind those, across about 850 hectares. Scientists who came to see it said it was the highest, largest and densest wild tea forest then known.\n\nIt is hot country, with mangoes and walnuts in the valleys, so a big snow mountain sounds like a joke. But the tops are over 3,000 metres and in winter they turn white. People were wary of going up. In Yongde, on another of the mountains with this name, they tell of an American Flying Tigers plane that was shot down in the war. Everyone on board lived through the crash, the story says, and nobody ever walked out of the forest.",
-    "sourceIds": [
-      "jiemian-lincang-2017",
-      "thepaper-tea-mountains-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:on-a-label",
-    "pageId": "da-xue-shan",
-    "sectionKey": "on-a-label",
-    "label": "Da Xue Shan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading Da Xue Shan on a label",
-    "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:where-it-is",
-    "pageId": "da-xue-shan",
-    "sectionKey": "where-it-is",
-    "label": "One name, several mountains",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大雪山",
-        "pinyin": "dàxuěshān",
-        "gloss": "Big Snow Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
-    "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:which-one",
-    "pageId": "da-xue-shan",
-    "sectionKey": "which-one",
-    "label": "The one the trade usually means",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
-    "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:wild-and-old",
-    "pageId": "da-xue-shan",
-    "sectionKey": "wild-and-old",
-    "label": "Wild tea is not the same as old garden tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
-    "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:wild-trees",
-    "pageId": "da-xue-shan",
-    "sectionKey": "wild-trees",
-    "label": "Wild trees in the forest",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
-    "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-ye-zhong:definition",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "definition",
-    "label": "What Yunnan large leaf is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [
-      {
-        "original": "云南大叶种",
-        "pinyin": "yunnan da ye zhong",
-        "gloss": "Yunnan large-leaf kind"
-      },
-      {
-        "original": "普洱茶树",
-        "pinyin": "pu er cha shu",
-        "gloss": "pu'er tea tree, another name for the variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
-    "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
-    "sourceIds": [
-      "dayecha-zhwiki"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-ye-zhong:notice",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of teas from Yunnan large leaf.",
-    "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-ye-zhong:origin-why",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "origin-why",
-    "label": "More than one birth",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
-    "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
-    "sourceIds": [
-      "tea-domestication-frontiers-2018",
-      "three-domestications-plos-2016"
     ],
     "reviewState": "approved"
   }

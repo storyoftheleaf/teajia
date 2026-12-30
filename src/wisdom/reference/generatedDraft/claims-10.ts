@@ -5,6 +5,482 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "charcoal-roast:charcoal",
+    "pageId": "charcoal-roast",
+    "sectionKey": "charcoal",
+    "label": "Embers under ash",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "traditional charcoal roasting in Taiwan",
+    "text": "In a traditional charcoal roast the tea sits in a bamboo tray or basket over a pit where embers glow beneath a thin layer of ash. The roaster keeps adjusting the fire, and may watch a batch for eight or ten hours. Taiwan is known for a smokeless charcoal made from longan wood, which has grown costly. The ash is there for a reason: it covers the open fire and leaves a slow, gentle heat.",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p01",
+      "global-tea-hut-2013-11-p03"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "traditional charcoal roasting in Taiwan",
+        "text": "In a traditional charcoal roast the tea sits in a bamboo tray or basket over a pit where embers glow beneath a thin layer of ash. The roaster keeps adjusting the fire, and may watch a batch for eight or ten hours. Taiwan is known for a smokeless charcoal made from longan wood, which has grown costly. The ash is there for a reason: it covers the open fire and leaves a slow, gentle heat.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-001C2EAC83CE613B51296F8B",
+          "EVIDENCE-F1900DD4646EAF396FEC8242"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:definition",
+    "pageId": "charcoal-roast",
+    "sectionKey": "definition",
+    "label": "A second craft after making",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [
+      {
+        "original": "焙火",
+        "pinyin": "bei huo",
+        "gloss": "roasting tea"
+      },
+      {
+        "original": "炭焙",
+        "pinyin": "tan bei",
+        "gloss": "charcoal roasting"
+      }
+    ],
+    "rev": 1,
+    "scope": "roasting of finished oolong",
+    "text": "Roasting here means the slow heat given to a finished oolong, bei huo, after the leaf has been made and dried into rough tea. It is a craft of its own, and in Taiwan it often sat with the tea merchant more than the farmer. It can change a tea so much that the lot judged highest before roasting may lose that place afterwards. The heat may come from charcoal, tan bei, or from electricity.",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "roasting of finished oolong",
+        "text": "Roasting here means the slow heat given to a finished oolong, bei huo, after the leaf has been made and dried into rough tea. It is a craft of its own, and in Taiwan it often sat with the tea merchant more than the farmer. It can change a tea so much that the lot judged highest before roasting may lose that place afterwards. The heat may come from charcoal, tan bei, or from electricity.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-D406F874433135A32053FC55"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:electric",
+    "pageId": "charcoal-roast",
+    "sectionKey": "electric",
+    "label": "Charcoal and electric",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the two heat sources",
+    "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p01",
+      "global-tea-hut-2015-01-p19",
+      "graphene-reheat-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the two heat sources",
+        "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-E8EA4520FA1B8EF823D179BB",
+          "EVIDENCE-04B280ED09FCCA3AE118FB79",
+          "EVIDENCE-80D62352F9DAAEFEE3BC2687"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:heat-why",
+    "pageId": "charcoal-roast",
+    "sectionKey": "heat-why",
+    "label": "What a hotter fire trades away",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "Tieguanyin",
+        "gloss": "oolong cultivar and tea"
+      },
+      {
+        "original": "奇丹",
+        "pinyin": "Qidan",
+        "gloss": "Wuyi tea bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "volatile changes with roasting temperature and time in two studies",
+    "text": "A 2021 study roasted Tieguanyin at 105 °C for up to five hours, then gave one batch an extra hour at 130 °C. The long, low roast left the main flower compounds unchanged. The short, hot one cut beta ionone, nerolidol and others sharply, and brought up pyrazines, pyrroles and furans, the family that smells roasted. So a hotter fire is not just a faster one. A 2025 study of the Wuyi tea Qidan found that its pyrazines built up at a steady pace set by both the heat and the time. A roaster choosing a gentle fire over many hours or a fierce one over few is choosing between two different sets of aromas.",
+    "sourceIds": [
+      "qidan-kinetics-2025",
+      "tieguanyin-roast-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "volatile changes with roasting temperature and time in two studies",
+        "text": "A 2021 study roasted Tieguanyin at 105 °C for up to five hours, then gave one batch an extra hour at 130 °C. The long, low roast left the main flower compounds unchanged. The short, hot one cut beta ionone, nerolidol and others sharply, and brought up pyrazines, pyrroles and furans, the family that smells roasted. So a hotter fire is not just a faster one. A 2025 study of the Wuyi tea Qidan found that its pyrazines built up at a steady pace set by both the heat and the time. A roaster choosing a gentle fire over many hours or a fierce one over few is choosing between two different sets of aromas.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-30A76BE37879E45EC8366D8B",
+          "EVIDENCE-D4586211C5F8B3B8A8CE017F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:history",
+    "pageId": "charcoal-roast",
+    "sectionKey": "history",
+    "label": "From the shop to the farm",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [
+      {
+        "original": "冻顶",
+        "pinyin": "Dong Ding",
+        "gloss": "Frozen Summit"
+      }
+    ],
+    "rev": 1,
+    "scope": "roasting practice in Taiwan",
+    "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
+    "sourceIds": [
+      "global-tea-hut-2013-11-p03",
+      "global-tea-hut-2015-01-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "roasting practice in Taiwan",
+        "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-CC6FDE87B6A894B49610FA8E",
+          "EVIDENCE-388026C06C91B7247A0899AA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:notice",
+    "pageId": "charcoal-roast",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general impressions of roasted oolong",
+    "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p19",
+      "qidan-kinetics-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general impressions of roasted oolong",
+        "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-507B8F61300AACD99D31AEAB",
+          "EVIDENCE-143D47DBDFE208927BAAD796"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:theanine-why",
+    "pageId": "charcoal-roast",
+    "sectionKey": "theanine-why",
+    "label": "Where the theanine goes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "theanine loss on roasting",
+    "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
+    "sourceIds": [
+      "qidan-kinetics-2025",
+      "tieguanyin-roast-2021",
+      "wuyi-roast-levels-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "theanine loss on roasting",
+        "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-3D6E09E64C1772B3C2C71F43",
+          "EVIDENCE-25AA1C861A012FCF965E6064",
+          "EVIDENCE-B0F0E91912C35E26A53506B7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiang-rai-province:assam-and-miang",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "assam-and-miang",
+    "label": "An older tea that is eaten",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Miang across northern Thailand, not only this province",
+    "text": "Tea in northern Thailand is older than the oolong gardens. The large-leaf Assam variety grows here, and its leaves have long been steamed and fermented into miang, a tea that is eaten. Ways of making it differ across the old Lanna country. In the west, where Chiang Rai lies, young leaves are fermented without filamentous fungi, while in the east, at Phrae and Nan, mature leaves are fermented with them. It remains part of local culture and income.",
+    "sourceIds": [
+      "unban-miang-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Miang across northern Thailand, not only this province",
+        "text": "Tea in northern Thailand is older than the oolong gardens. The large-leaf Assam variety grows here, and its leaves have long been steamed and fermented into miang, a tea that is eaten. Ways of making it differ across the old Lanna country. In the west, where Chiang Rai lies, young leaves are fermented without filamentous fungi, while in the east, at Phrae and Nan, mature leaves are fermented with them. It remains part of local culture and income.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; the province placed on the western side as the study has it",
+        "evidenceIds": [
+          "EVIDENCE-ECF6560F76C97A1B7228DEF5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiang-rai-province:opium-to-tea",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "opium-to-tea",
+    "label": "From poppies to tea and coffee",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Crop substitution in the hills",
+    "text": "This corner is part of what was called the Golden Triangle, where opium poppies were a main crop of the hills. From the 1970s the Thai government pushed hill communities toward other livelihoods, such as fruit, vegetables and crafts, alongside drug enforcement, and work led by the late princess mother reforested slopes and turned hill people from opium to crops such as coffee. Around Mae Salong tea was one of the main replacements.",
+    "sourceIds": [
+      "wikipedia-chiang-rai-province",
+      "wikipedia-santikhiri",
+      "zhwiki-chiang-rai-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Crop substitution in the hills",
+        "text": "This corner is part of what was called the Golden Triangle, where opium poppies were a main crop of the hills. From the 1970s the Thai government pushed hill communities toward other livelihoods, such as fruit, vegetables and crafts, alongside drug enforcement, and work led by the late princess mother reforested slopes and turned hill people from opium to crops such as coffee. Around Mae Salong tea was one of the main replacements.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three articles opened and in agreement",
+        "evidenceIds": [
+          "EVIDENCE-20F75E8C887BDF8DC4131364",
+          "EVIDENCE-5041FE0693C9E9B14927D576",
+          "EVIDENCE-C7812BB33A0B26351C6C8BEB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiang-rai-province:where-it-is",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "where-it-is",
+    "label": "Thailand's northern corner",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Location and terrain",
+    "text": "Chiang Rai is Thailand's northernmost province, with Myanmar's Shan State to the north and Laos to the east, across the Mekong in part. The east is mostly flat river plain, while the north and west are hill country, where the Daen Lao range runs along the Myanmar side. Its tea grows in those hills, at places such as Doi Mae Salong.",
+    "sourceIds": [
+      "wikipedia-chiang-rai-province",
+      "wikipedia-santikhiri"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and terrain",
+        "text": "Chiang Rai is Thailand's northernmost province, with Myanmar's Shan State to the north and Laos to the east, across the Mekong in part. The east is mostly flat river plain, while the north and west are hill country, where the Daen Lao range runs along the Myanmar side. Its tea grows in those hills, at places such as Doi Mae Salong.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened",
+        "evidenceIds": [
+          "EVIDENCE-A11583D4A685449E173F0D19",
+          "EVIDENCE-48A3AA98391852CACC634FD9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiayi-county:high-ground",
+    "pageId": "chiayi-county",
+    "sectionKey": "high-ground",
+    "label": "One of the two high tea counties",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "High mountain tea acreage in Chiayi and Nantou",
+    "text": "Together with Nantou, Chiayi has most of the newer gardens between about 1,000 and 1,400 metres that made high mountain tea a Taiwan style of its own. The county name says where a tea grew and leaves the height open: a Chiayi tea may come from any of its hill townships, low slope or high.",
+    "sourceIds": [
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "High mountain tea acreage in Chiayi and Nantou",
+        "text": "Together with Nantou, Chiayi has most of the newer gardens between about 1,000 and 1,400 metres that made high mountain tea a Taiwan style of its own. The county name says where a tea grew and leaves the height open: a Chiayi tea may come from any of its hill townships, low slope or high.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height band and counties read in the Taiwan tea article",
+        "evidenceIds": [
+          "EVIDENCE-63DFAA1446572E2B072EFD7A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiayi-county:meishan-history",
+    "pageId": "chiayi-county",
+    "sectionKey": "meishan-history",
+    "label": "Bamboo hills turned to tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梅山",
+        "pinyin": "mei shan",
+        "gloss": "Meishan, plum mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of high mountain tea planting in Meishan",
+    "text": "In the 1960s and 1970s the hill farmers of Meishan, who had lived by longan and bamboo, fell on hard times as demand for bamboo dropped. Seeing what tea had done for Lugu, local government helped them plant it. Their gardens stood around 1,100 metres against Lugu's 700, and the oolong was an immediate success. Orchard and bamboo slopes turned to high mountain tea.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p17",
+      "wikipedia-zh-meishan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin of high mountain tea planting in Meishan",
+        "text": "In the 1960s and 1970s the hill farmers of Meishan, who had lived by longan and bamboo, fell on hard times as demand for bamboo dropped. Seeing what tea had done for Lugu, local government helped them plant it. Their gardens stood around 1,100 metres against Lugu's 700, and the oolong was an immediate success. Orchard and bamboo slopes turned to high mountain tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page and township article both opened",
+        "evidenceIds": [
+          "EVIDENCE-55DE5F68241F1049C4123D04",
+          "EVIDENCE-95DCFC909C924787875C1CCF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "chiayi-county:where-it-is",
     "pageId": "chiayi-county",
     "sectionKey": "where-it-is",
@@ -458,484 +934,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-FAF061B78D0A839E55F362C1",
           "EVIDENCE-A37A8F29F6EAF9B109D1242F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cui-yu:definition",
-    "pageId": "cui-yu",
-    "sectionKey": "definition",
-    "label": "What Cui Yu is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [
-      {
-        "original": "翠玉",
-        "pinyin": "cui yu",
-        "gloss": "kingfisher jade"
-      },
-      {
-        "original": "台茶13号",
-        "pinyin": "tai cha shi san hao",
-        "gloss": "Taiwan Tea No. 13"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity and name",
-    "text": "Cui Yu is TTES 13, a small-leaf cultivar named in 1981 alongside Jin Xuan. Growers call it number 29, after its trial code 2029. Its breeder, Wu Zhenduo, gave it his mother's name, as he had given Jin Xuan his grandmother's. Cui is the blue green of a kingfisher's feathers and yu is jade, a fair description of the cast on the bushes.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p3",
-      "wikipedia-wu-zhenduo"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Identity and name",
-        "text": "Cui Yu is TTES 13, a small-leaf cultivar named in 1981 alongside Jin Xuan. Growers call it number 29, after its trial code 2029. Its breeder, Wu Zhenduo, gave it his mother's name, as he had given Jin Xuan his grandmother's. Cui is the blue green of a kingfisher's feathers and yu is jade, a fair description of the cast on the bushes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Naming, year and trial code quoted; meaning of the name opened",
-        "evidenceIds": [
-          "EVIDENCE-75CA5A3B52759BA97913A95D",
-          "EVIDENCE-7DE821BB21F7579E3CE18287"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cui-yu:made-into",
-    "pageId": "cui-yu",
-    "sectionKey": "made-into",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Cui Yu is usually made as a lightly oxidised, rolled oolong with only a drying roast, which leaves its scent forward. Growers keep it for that scent, strongly floral with fruit behind. It also suits Baozhong, the lightly oxidised strip oolong of the north.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p3",
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made from this cultivar",
-        "text": "Cui Yu is usually made as a lightly oxidised, rolled oolong with only a drying roast, which leaves its scent forward. Growers keep it for that scent, strongly floral with fruit behind. It also suits Baozhong, the lightly oxidised strip oolong of the north.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Making and suitability for both teas opened in two sources",
-        "evidenceIds": [
-          "EVIDENCE-8FAC87A160EC670FC73FF04E",
-          "EVIDENCE-E3CD8E23AA076BB8BA5E7884"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cui-yu:notice",
-    "pageId": "cui-yu",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [
-      {
-        "original": "野姜花",
-        "pinyin": "ye jiang hua",
-        "gloss": "ginger lily flower"
-      }
-    ],
-    "rev": 1,
-    "scope": "Common impressions of light Cui Yu oolong",
-    "text": "Light Cui Yu oolong is noted for wildflowers, sometimes likened to lilac, ginger lily or magnolia, with fresh fruit in the aftertaste and a smooth liquor.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of light Cui Yu oolong",
-        "text": "Light Cui Yu oolong is noted for wildflowers, sometimes likened to lilac, ginger lily or magnolia, with fresh fruit in the aftertaste and a smooth liquor.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Flowers and fruit quoted; finer likenesses agreed in the note",
-        "evidenceIds": [
-          "EVIDENCE-8FAC87A160EC670FC73FF04E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cui-yu:parentage-why",
-    "pageId": "cui-yu",
-    "sectionKey": "parentage-why",
-    "label": "Half sister to Jin Xuan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [
-      {
-        "original": "硬枝红心",
-        "pinyin": "ying zhi hong xin",
-        "gloss": "hard-stem red heart, the mother"
-      },
-      {
-        "original": "台农80号",
-        "pinyin": "tai nong ba shi hao",
-        "gloss": "the father line"
-      }
-    ],
-    "rev": 1,
-    "scope": "Breeding record and DNA grouping",
-    "text": "Cui Yu's mother was Ying Zhi Hong Xin, the same old strain that fathered Jin Xuan. Its father was Tai Nong 80, a line selected from tea of Hankou stock. So the two bushes named together share one parent and differ in the other. DNA shows the split: in a 2014 comparison Cui Yu sat on the branch with its mother, Ying Zhi Hong Xin, while Jin Xuan sat on another with Huang Gan, from its mother's side. Unlike Jin Xuan, Cui Yu has no Qing Xin in its recorded pedigree.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Breeding record and DNA grouping",
-        "text": "Cui Yu's mother was Ying Zhi Hong Xin, the same old strain that fathered Jin Xuan. Its father was Tai Nong 80, a line selected from tea of Hankou stock. So the two bushes named together share one parent and differ in the other. DNA shows the split: in a 2014 comparison Cui Yu sat on the branch with its mother, Ying Zhi Hong Xin, while Jin Xuan sat on another with Huang Gan, from its mother's side. Unlike Jin Xuan, Cui Yu has no Qing Xin in its recorded pedigree.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cross, Hankou line and branches checked in the 2014 table and tree",
-        "evidenceIds": [
-          "EVIDENCE-ED49A9756568B0F596609813",
-          "EVIDENCE-3D27B87BC0FDBB44D37FC1F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cui-yu:plant",
-    "pageId": "cui-yu",
-    "sectionKey": "plant",
-    "label": "The bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Habit and where it grows",
-    "text": "The leaves are long and pointed, with side veins that leave the midrib nearly at a right angle, and a field of Cui Yu looks lush and blue green. It dislikes cold, so it is not found very high; most grows in the low country of Ming Jian and around Zhushan in Nantou. It is planted far less than Qing Xin or Jin Xuan, though it ranked among Taiwan's first five cultivars in 2011.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Habit and where it grows",
-        "text": "The leaves are long and pointed, with side veins that leave the midrib nearly at a right angle, and a field of Cui Yu looks lush and blue green. It dislikes cold, so it is not found very high; most grows in the low country of Ming Jian and around Zhushan in Nantou. It is planted far less than Qing Xin or Jin Xuan, though it ranked among Taiwan's first five cultivars in 2011.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cold dislike and top five ranking both quoted",
-        "evidenceIds": [
-          "EVIDENCE-D57984BE005BB0EBB298A5E1",
-          "EVIDENCE-C2C50DFC43247F2BFC78AE24"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:blend",
-    "pageId": "da-hong-pao",
-    "sectionKey": "blend",
-    "label": "Why so much of it is a blend",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "拼配",
-        "pinyin": "pīn pèi",
-        "gloss": "blending"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Blended and single-strain tea",
-    "text": "Most tea sold as Da Hong Pao is a blend of several rock cultivars, often with Shui Xian and Rou Gui among them, put together so that one gives weight and another scent. Some houses use the name for their own blend and others for their top tea of the year. It has also covered mixed, sorted-out leaf roasted hard to hide the differences. The name alone therefore does not tell you whether a tea comes from one bush or from many.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Blended and single-strain tea",
-        "text": "Most tea sold as Da Hong Pao is a blend of several rock cultivars, often with Shui Xian and Rou Gui among them, put together so that one gives weight and another scent. Some houses use the name for their own blend and others for their top tea of the year. It has also covered mixed, sorted-out leaf roasted hard to hide the differences. The name alone therefore does not tell you whether a tea comes from one bush or from many.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut 2019 opened for the uses of the name; common blend partners agreed by 5 of 6 places",
-        "evidenceIds": [
-          "EVIDENCE-CEDD3496D61BC0EED414DE4B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:definition",
-    "pageId": "da-hong-pao",
-    "sectionKey": "definition",
-    "label": "One name, three meanings",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Da Hong Pao, big red robe"
-      },
-      {
-        "original": "九龙窠",
-        "pinyin": "Jiǔlóng Kē",
-        "gloss": "Jiulongke, nine dragons hollow"
-      },
-      {
-        "original": "母树",
-        "pinyin": "mǔ shù",
-        "gloss": "mother tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Senses of the name",
-    "text": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p37",
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Senses of the name",
-        "text": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Global Tea Hut articles opened; six bushes and Jiulongke match the live pages",
-        "evidenceIds": [
-          "EVIDENCE-38C80112EF7EF2A3C009301C",
-          "EVIDENCE-593FE9647F5948C50C445FE1",
-          "EVIDENCE-F0BD2813971DE29078BEA6F6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:dna-why",
-    "pageId": "da-hong-pao",
-    "sectionKey": "dna-why",
-    "label": "Why DNA has not tidied this up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the name",
-    "text": "Tea crosses with its neighbours, so every seedling is different, and a named bush can only be copied by taking cuttings. A laboratory sample labelled Da Hong Pao is therefore only as sure as the bush it was cut from. A 2016 study that sorted 66 tea cultivars by DNA markers placed its Da Hong Pao beside Bai Ji Guan, the pale-leafed Wuyi bush. A 2022 study of chloroplast DNA, which follows the mother's line only, put it beside Rou Gui instead. The two methods read different parts of the plant's inheritance, so both can be right, and neither names its parents.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "liu-2022-oolong-chloroplast",
-      "wang-ssr-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic evidence on the name",
-        "text": "Tea crosses with its neighbours, so every seedling is different, and a named bush can only be copied by taking cuttings. A laboratory sample labelled Da Hong Pao is therefore only as sure as the bush it was cut from. A 2016 study that sorted 66 tea cultivars by DNA markers placed its Da Hong Pao beside Bai Ji Guan, the pale-leafed Wuyi bush. A 2022 study of chloroplast DNA, which follows the mother's line only, put it beside Rou Gui instead. The two methods read different parts of the plant's inheritance, so both can be right, and neither names its parents.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened and quotes matched; muddled last sentence rewritten",
-        "evidenceIds": [
-          "EVIDENCE-2E08F36973D8A0A4C33CE086",
-          "EVIDENCE-339B12CE22770552E72EF2AC",
-          "EVIDENCE-62B2AC37D813CAC1CA2573ED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:history",
-    "pageId": "da-hong-pao",
-    "sectionKey": "history",
-    "label": "From cliff to gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "九龙窠",
-        "pinyin": "Jiǔlóng Kē",
-        "gloss": "Jiulongke, nine dragons hollow"
-      }
-    ],
-    "rev": 1,
-    "scope": "Propagation and protection",
-    "text": "The mother bushes grow on the cliff at Jiulongke, with the name carved in the rock beside them. Plants rooted from cuttings were released in 1982, and in 1988 professional tasters judged their tea a match for that of the mother bushes, which opened the way to wider planting. In 2006 the city of Wuyishan stopped the picking of the mother bushes and put them under protection.",
-    "sourceIds": [
-      "dahongpao-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Propagation and protection",
-        "text": "The mother bushes grow on the cliff at Jiulongke, with the name carved in the rock beside them. Plants rooted from cuttings were released in 1982, and in 1988 professional tasters judged their tea a match for that of the mother bushes, which opened the way to wider planting. In 2006 the city of Wuyishan stopped the picking of the mother bushes and put them under protection.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia opened for 1982, 1988 and 2006; the 1985 Fuan account cut, seen only in search",
-        "evidenceIds": [
-          "EVIDENCE-1272E92B895712B01FB220A6",
-          "EVIDENCE-7358E2BC008DD56E6EA8FE41"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:legend",
-    "pageId": "da-hong-pao",
-    "sectionKey": "legend",
-    "label": "The red robe",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Da Hong Pao, big red robe"
-      }
-    ],
-    "rev": 1,
-    "scope": "Legend and name",
-    "text": "The legends share a shape. Someone gravely ill is cured by tea from the cliff, and red robes are laid over the bushes in thanks. In one, a court scholar recovers first and an emperor after him. In another, a poor scholar falls ill on his way to the imperial examinations, is cured by a temple's tea, and later cures the empress with it. A plainer explanation is that the bushes' spring buds open purplish red.",
-    "sourceIds": [
-      "dahongpao-zhwiki",
-      "global-tea-hut-2015-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Legend and name",
-        "text": "The legends share a shape. Someone gravely ill is cured by tea from the cliff, and red robes are laid over the bushes in thanks. In one, a court scholar recovers first and an emperor after him. In another, a poor scholar falls ill on his way to the imperial examinations, is cured by a temple's tea, and later cures the empress with it. A plainer explanation is that the bushes' spring buds open purplish red.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both tellings and the bud explanation opened and matched",
-        "evidenceIds": [
-          "EVIDENCE-E541D08D60CD09286D59E6C7",
-          "EVIDENCE-9147BB9E4958E90A2905FD0C",
-          "EVIDENCE-B99176E2880D98FD60B0E238"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:notice",
-    "pageId": "da-hong-pao",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "General impressions, not one lot",
-    "text": "People often notice a high, lasting scent of orchid or osmanthus, sometimes with a touch of orange peel, a full liquor, and a long sweet aftertaste felt high in the mouth.",
-    "sourceIds": [
-      "dahongpao-zhwiki",
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "General impressions, not one lot",
-        "text": "People often notice a high, lasting scent of orchid or osmanthus, sometimes with a touch of orange peel, a full liquor, and a long sweet aftertaste felt high in the mouth.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Orchid from the Chinese encyclopedia, osmanthus and citrus from Global Tea Hut, both opened",
-        "evidenceIds": [
-          "EVIDENCE-FBE640C08F6AE1B6BF99E2DA",
-          "EVIDENCE-9BF6064ABAB31FEE32E54E00",
-          "EVIDENCE-1031C85395FBF9CEB0D6CD41"
         ]
       }
     ],

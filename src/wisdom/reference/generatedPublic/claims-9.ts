@@ -3,6 +3,214 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dancong:name",
+    "pageId": "dancong",
+    "sectionKey": "name",
+    "label": "Single bush",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "单丛",
+        "pinyin": "dāncóng",
+        "gloss": "single bush"
+      },
+      {
+        "original": "单枞",
+        "pinyin": "dāncōng",
+        "gloss": "single bush, other spelling"
+      }
+    ],
+    "rev": 1,
+    "scope": "Phoenix Dancong style kit",
+    "text": "Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:notice-aged",
+    "pageId": "dancong",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged Dancong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What people often notice in aged Dancong",
+    "text": "A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood or dried fruit, and a deeper amber liquor.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:old-bushes",
+    "pageId": "dancong",
+    "sectionKey": "old-bushes",
+    "label": "Old bushes and Song tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老丛",
+        "pinyin": "lǎocóng",
+        "gloss": "old bush"
+      },
+      {
+        "original": "宋种",
+        "pinyin": "sòngzhǒng",
+        "gloss": "Song variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Phoenix Dancong style kit",
+    "text": "Old bushes, laocong, are prized for depth and a lasting sweetness, and give little leaf; no age is agreed for when a bush counts as old. Song variety, songzhong, is a market label for the oldest named lines, Huangzhi above all, not a proven age. A legend gives the old trees their name: the last Song emperor, fleeing as a boy, was given tea on the mountain by a phoenix.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:strain-count",
+    "pageId": "dancong",
+    "sectionKey": "strain-count",
+    "label": "How many there are",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Counts of names and trees",
+    "text": "There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:strain-names",
+    "pageId": "dancong",
+    "sectionKey": "strain-names",
+    "label": "How the bushes got their names",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "娘仔伞",
+        "pinyin": "niang zai san",
+        "gloss": "a bride's umbrella, a tree name"
+      },
+      {
+        "original": "竹叶",
+        "pinyin": "zhu ye",
+        "gloss": "bamboo leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Dancong strains are named",
+    "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:ya-shi-xiang",
+    "pageId": "dancong",
+    "sectionKey": "ya-shi-xiang",
+    "label": "Ya Shi Xiang",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "name_any": [
+        "ya",
+        "duck"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鸭屎香",
+        "pinyin": "yā shǐ xiāng",
+        "gloss": "duck shit aroma"
+      },
+      {
+        "original": "银花香",
+        "pinyin": "yínhuā xiāng",
+        "gloss": "silver flower aroma"
+      }
+    ],
+    "rev": 2,
+    "scope": "Phoenix Dancong style kit",
+    "text": "Ya Shi Xiang, duck shit aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck shit soil, and that duck shit lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dancong:zhi-lan-xiang",
     "pageId": "dancong",
     "sectionKey": "zhi-lan-xiang",
@@ -737,221 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2016-01-p11",
       "global-tea-hut-2022-12-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:definition",
-    "pageId": "dong-ding",
-    "sectionKey": "definition",
-    "label": "A hill's oolong",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冻顶乌龙",
-        "pinyin": "Dongding wulong",
-        "gloss": "Dong Ding oolong"
-      },
-      {
-        "original": "青心乌龙",
-        "pinyin": "qingxin wulong",
-        "gloss": "Green Heart oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "identity and bushes",
-    "text": "Dong Ding is the rolled oolong of Lugu in Nantou, named for a hill above the Qilin pond. Green Heart oolong is its classic bush, though Wuyi stock, Four Seasons Spring and TTES 12 and 13 are also used. The finished leaf is kneaded into tight, partly rounded pellets and then dried and roasted. The older style was let oxidise past flowers toward ripe fruit, and the roast added an aroma of its own.",
-    "sourceIds": [
-      "global-tea-hut-2022-12-p23",
-      "wikipedia-zh-dongding"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:name",
-    "pageId": "dong-ding",
-    "sectionKey": "name",
-    "label": "Frozen peak, or just the top",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "崠顶",
-        "pinyin": "dongding",
-        "gloss": "mountain summit, older spelling"
-      },
-      {
-        "original": "冻脚",
-        "pinyin": "dongjiao",
-        "gloss": "frozen feet"
-      }
-    ],
-    "rev": 1,
-    "scope": "the place name and its early spelling",
-    "text": "The characters read as frozen top, which has given rise to the tale that early settlers climbed it barefoot on stiffened toes. A county survey of the Guangxu years spells it differently, with a character from Hakka speech for a mountain summit. An 1878 family inheritance paper uses that older spelling too, and lists old Dong Ding tea bushes among the property.",
-    "sourceIds": [
-      "global-tea-hut-2022-12-p23",
-      "wikipedia-zh-dongding"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:notice",
-    "pageId": "dong-ding",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for tight dark green pellets with an oily shine, leaf and young stem joined when they open, a liquor anywhere from golden to orange, and a roast that lingers in the throat. Light and traditional versions share the name.",
-    "sourceIds": [
-      "global-tea-hut-2016-01-p11",
-      "wikipedia-zh-dongding"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:roast-why",
-    "pageId": "dong-ding",
-    "sectionKey": "roast-why",
-    "label": "What the roast adds",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "焙火",
-        "pinyin": "beihuo",
-        "gloss": "roasting over heat"
-      }
-    ],
-    "rev": 1,
-    "scope": "roast chemistry and key aroma compounds",
-    "text": "A 2023 study compared 153 oolongs and found that compounds with ring structures and roasted smells turned up only in the roasted ones, while unroasted teas were marked by fresh-smelling alcohols. A second team took 27 Dong Ding teas apart and picked out three pyrazines, roast compounds, behind their caramel smell: leaving them out of a rebuilt aroma weakened it. Only about a third of the teas smelled clearly of caramel. The teas graded higher contained more of those pyrazines. The middle grades had more of the flowery compounds nerolidol, linalool and geraniol. Floral notes come from the leaf and its shaking, and the caramel from the fire.",
-    "sourceIds": [
-      "dongding-aroma-2023",
-      "roast-volatiles-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:rolling",
-    "pageId": "dong-ding",
-    "sectionKey": "rolling",
-    "label": "Cloth rolling arrives from Anxi",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "热团揉",
-        "pinyin": "re tuanrou",
-        "gloss": "warm ball rolling"
-      },
-      {
-        "original": "王友泰",
-        "pinyin": "Wang Youtai",
-        "gloss": "Anxi tea maker"
-      }
-    ],
-    "rev": 1,
-    "scope": "origin of the balled shape",
-    "text": "The tight shape came from across the strait by way of two men from Anxi, Wang Youtai and Wang De, who brought the cloth-wrapped rolling of Tieguanyin to Taiwan in 1939. It reached Mingjian and then, after 1941, Dong Ding. A local machine for rolling the cloth bundles followed in 1973. The leaf is still bundled, kneaded warm and broken open again and again to let off heat, until it curls close.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-dongding"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-fang-hong:definition",
-    "pageId": "dong-fang-hong",
-    "sectionKey": "definition",
-    "label": "The Song tree with a modern name",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "dong-fang-hong"
-    },
-    "terms": [
-      {
-        "original": "东方红",
-        "pinyin": "dong fang hong",
-        "gloss": "the East is red"
-      },
-      {
-        "original": "宋种1号",
-        "pinyin": "song zhong yi hao",
-        "gloss": "Song variety number one"
-      },
-      {
-        "original": "李仔坪",
-        "pinyin": "li zai ping",
-        "gloss": "a village on Wudong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity, place and name",
-    "text": "Dong Fang Hong, the East is Red, is the later name of one of the old Song trees of Phoenix Mountain, also called Song Zhong number one. The tree stood at Li Zai Ping village on Wudong and was a gardenia tea. The name is the title of a song in praise of Mao that was sung all over China in those years, and the tree was given it in that period; accounts differ on the year. Tea sold under it now comes from bushes grown from the old tree.",
-    "sourceIds": [
-      "liu-isotope-2025"
     ],
     "reviewState": "approved"
   }

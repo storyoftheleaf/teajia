@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-pasha-visit-2011",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "A visit to Middle Pasha",
+    "author": "",
+    "publishedDate": "2011-10-31",
+    "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
+  },
+  {
+    "sourceId": "sina-zhen-chun-ya",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea collector",
+    "title": "The 1996 Zhen Chun Ya cakes",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
+  },
+  {
+    "sourceId": "sina-zhen-chun-ya-lin",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea collector",
+    "title": "Zhen Chun Ya, with an interview with Lin Zongqi",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_70a43ce2010180rm.html"
+  },
+  {
+    "sourceId": "six-tea-mountains-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (Six Great Tea Mountains; Tribute tea)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "six-tea-mountains-names-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (Six Great Tea Mountains)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
     "sourceId": "sohu-chuncheng-factory-2024",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea producer",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Taiwanese_tea"
-  },
-  {
-    "sourceId": "wiki-wuyi-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Wuyi Mountains",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Wuyi_Mountains"
-  },
-  {
-    "sourceId": "wiki-xiaozhong-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhengshan Xiaozhong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AD%A3%E5%B1%B1%E5%B0%8F%E7%A8%AE"
-  },
-  {
-    "sourceId": "wiki-xihu-longjing-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "West Lake Longjing (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-cn/%E8%A5%BF%E6%B9%96%E9%BE%99%E4%BA%95"
-  },
-  {
-    "sourceId": "wiki-zhang-tianfu-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhang Tianfu",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%BC%A0%E5%A4%A9%E7%A6%8F"
-  },
-  {
-    "sourceId": "wiki-zhaoan-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhao'an County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%AF%8F%E5%AE%89%E5%8E%BF"
   }
 ];

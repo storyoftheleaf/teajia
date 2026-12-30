@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wiki-wuyi-en",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Wuyi Mountains",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Wuyi_Mountains"
+  },
+  {
+    "sourceId": "wiki-xiaozhong-zh",
+    "publisher": "Wikipedia (Chinese)",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhengshan Xiaozhong",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%AD%A3%E5%B1%B1%E5%B0%8F%E7%A8%AE"
+  },
+  {
+    "sourceId": "wiki-xihu-longjing-zh",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "West Lake Longjing (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-cn/%E8%A5%BF%E6%B9%96%E9%BE%99%E4%BA%95"
+  },
+  {
+    "sourceId": "wiki-zhang-tianfu-zh",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhang Tianfu",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%BC%A0%E5%A4%A9%E7%A6%8F"
+  },
+  {
+    "sourceId": "wiki-zhaoan-zh",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhao'an County",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%AF%8F%E5%AE%89%E5%8E%BF"
+  },
+  {
     "sourceId": "wikipedia-assam",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E6%98%86%E6%98%8E%E8%8C%B6%E5%8E%82"
-  },
-  {
-    "sourceId": "wikipedia-zh-maojian",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Maojian tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E5%B0%96"
-  },
-  {
-    "sourceId": "wikipedia-zh-maoxie-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Maoxie (tea)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E8%9F%B9%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-meishan",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Meishan Township, Chiayi",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%A2%85%E5%B1%B1%E9%84%89_%28%E8%87%BA%E7%81%A3%29"
-  },
-  {
-    "sourceId": "wikipedia-zh-miaoli",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Miaoli County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%8B%97%E6%A0%97%E7%B8%A3"
-  },
-  {
-    "sourceId": "wikipedia-zh-mingjian-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mingjian Township",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%90%8D%E9%96%93%E9%84%89"
   }
 ];

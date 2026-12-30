@@ -19,6 +19,8 @@ source_ids:
 
 Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use. [cite:japan-breeding-review-2026] [cite:global-tea-hut-2016-05-p33]
 
+The name is rich, plentiful green. At first it was only Y-2, a number in a trial garden in Shizuoka. It was Kagoshima, in the far south, that gave it the name in 1966.
+
 ## A daughter of Asatsuyu {#parentage}
 
 Yutakamidori was selected from a seedling of Asatsuyu, one of the cultivars registered in 1953. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself. [cite:japan-breeding-review-2026] [cite:japan-ssr-parentage-2021] [cite:global-tea-hut-2016-05-p33]

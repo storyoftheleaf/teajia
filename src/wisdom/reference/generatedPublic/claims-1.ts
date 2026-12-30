@@ -101,6 +101,185 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "aged-liu-bao:betel-nut",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "betel-nut",
+    "label": "What the betel nut scent is like",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "槟榔香",
+        "pinyin": "bīnláng xiāng",
+        "gloss": "betel nut aroma"
+      },
+      {
+        "original": "怡保",
+        "pinyin": "yíbǎo",
+        "gloss": "Ipoh"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Liao Jinliang comes from Ipoh, a Malaysian mining town where his family has drunk Liu Bao since his grandfather’s time. He once tried to describe the old tea that drinkers there count closest to betel nut. To him it smells like rain landing on hot sand, after a long day of fierce sun.",
+    "sourceIds": [
+      "rmzxw-ipoh-liubao-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-liu-bao:dating",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "dating",
+    "label": "Why its age is so hard to prove",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Even experts struggle to date an old basket. When the tea came in, nobody thought its papers or dates were worth keeping. Some of it was packed in Hong Kong, or in Ipoh itself, by firms whose codes no one can read any more. After 1958, when Wuzhou made little tea, Hong Kong firms packed leaf from Yunnan and Sichuan under the Liu Bao name, and in the 1980s Malaysian shops did the same with leaf from Thailand and Myanmar.\n\nThe basket is one clue. The better it is made, the older it tends to be. But there is a saying: you can’t tell the year from the package, and you can’t tell new from old by the leaves.",
+    "sourceIds": [
+      "global-tea-hut-2015-12-p25"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-liu-bao:definition",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "definition",
+    "label": "What aged Liu Bao is",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "陈年六堡",
+        "pinyin": "chénnián liùbǎo",
+        "gloss": "aged Liu Bao"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Aged Liu Bao is dark tea from Guangxi that has rested for about ten years or more. The leaf is black-brown and often still packed the way it travelled, pressed into a bamboo basket. The cup is deep red, smooth and sweet, with old wood and herbs in it, and at its best a scent the trade calls betel nut.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-liu-bao:ipoh-history",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "ipoh-history",
+    "label": "The canteen vat",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "锡矿",
+        "pinyin": "xī kuàng",
+        "gloss": "tin mine"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the tin mines of Ipoh, in Malaysia, the canteen cook boiled a great vat of Liu Bao each day and let it cool. Every man filled his flask before he went down. A miner from Sungai Lembing, on the other coast, said that an owner who gave no tea could find nobody to work for him.\n\nLiao’s grandfather brewed his at home, in a clay pot with a single hole the size of a teacup. Leaf and water went in through it, and the inside could never be washed. Liao never worked out how he got the used leaves out.\n\nFrom the late 1970s the tin stopped selling and the mines closed, one after another. The tea sat where it was. Some thirty years later people understood what that had done to it, and the hunt began: medicine shops and grocers first, then old collectors and the storerooms of restaurants. One man Liao met had dozens of baskets put away.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p29",
+      "rmzxw-ipoh-liubao-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-liu-bao:labels",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "labels",
+    "label": "Reading an old box",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "广西陈茶",
+        "pinyin": "guǎngxī chénchá",
+        "gloss": "Guangxi aged tea"
+      },
+      {
+        "original": "无土",
+        "pinyin": "wú tǔ",
+        "gloss": "without earth"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "On Wuzhou’s old export codes, GX stands for Guangxi aged tea, which is what Hong Kong called Liu Bao. The last number is the grade: GX801 is first grade, GX802 second, GX803 third.\n\nOne tea in a black box is known as Liu Bao without earth. It was made for Japan, where the tea sold as a slimming tea, and the boxes were printed there. The character bao, fort, has the sign for earth at its foot. The Japanese printers left it off, and drinkers in China have called the tea by the missing piece ever since.",
+    "sourceIds": [
+      "jiemian-liubao-labels-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-liu-bao:shelters",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "shelters",
+    "label": "Rafts, then air raid shelters",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "防空洞",
+        "pinyin": "fángkōngdòng",
+        "gloss": "air raid shelter"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the old days the ageing began on the journey. The tea left the hills on bamboo rafts, splashed by the river and warmed by the sun, and arrived a little changed.\n\nIn Wuzhou, where it is finished, the tea is usually rested for two or three years in old air raid shelters, where the air stays cool and damp.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-liu-bao:taste-why",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "taste-why",
+    "label": "Three teas, up to twenty years old",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In 2026 researchers compared three Liu Baos from one Wuzhou company, all kept in the same kind of shelter for 8, 13 and 20 years. An electronic tongue, a set of sensors that reads taste, found the oldest the sweetest, and the least sour and bitter.\n\nNot everything rose or fell steadily, though. Catechins, which taste bitter, and amino acids, which taste savoury, were highest in the middle tea, at 13 years, and lower on both sides of it. Caffeine hardly changed. The liquor grew brighter with age, and less red, where earlier studies had found it turning redder. It is only three teas, as the authors point out themselves.",
+    "sourceIds": [
+      "liupao-aging-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "aged-oolong:definition",
     "pageId": "aged-oolong",
     "sectionKey": "definition",
@@ -769,193 +948,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Anhua dark tea style kit",
     "text": "Anhua became a county in 1072, in the Northern Song, and tea from the area is mentioned from the Tang on, though as tea from the place, not yet as dark tea. In 1595, in the Ming, Anhua tea became an official tea, sold to the north-west. In the Qing, Shanxi merchants and others took over the border trade, and the loose tips and the large rolls grew out of that trade; the rolls are a Qing product, not a Ming one. Fu brick was first made in Anhua itself in 1953, at the Baishaxi factory, after Fu bricks had long been pressed in Shaanxi from Anhua raw tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhua-dark:making",
-    "pageId": "anhua-dark",
-    "sectionKey": "making",
-    "label": "How Anhua tea is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黑毛茶",
-        "pinyin": "hēi máochá",
-        "gloss": "dark raw tea"
-      },
-      {
-        "original": "松烟香",
-        "pinyin": "sōngyān xiāng",
-        "gloss": "pine-smoke aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "Every Anhua tea starts as one raw tea, heimaocha, made from large Anhua leaf. The leaf is fixed, rolled, piled, rolled again and dried over a wood fire, and in Anhua that fire burns pine. The pine fire gives the tea its smell of pine smoke or pine resin, which sets it apart from dark teas dried another way; some newer lines dry by machine instead. The raw tea is then steamed soft and pressed: lightly for the loose tips, in moulds for the bricks, and by hand for the rolls.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhua-dark:notice-aged",
-    "pageId": "anhua-dark",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in Anhua tea kept for years",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "A redder liquor, a sweeter, mellower cup, and sometimes a medicinal or herbal note.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhua-dark:rolls",
-    "pageId": "anhua-dark",
-    "sectionKey": "rolls",
-    "label": "The rolls",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "A roll is packed into its basket and pressed tight by treading and twisting with long bars, then left to dry slowly in sun and night air for weeks rather than in a dryer. Rolls are usually kept whole to age, and reach drinkers later as slices, discs or small cut pieces, since a whole roll is far too big to buy or brew.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhua:history",
-    "pageId": "anhua",
-    "sectionKey": "history",
-    "label": "How Anhua became a tea county",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "唐家观",
-        "pinyin": "Tángjiāguān",
-        "gloss": "Tangjiaguan, old tea trading town"
-      }
-    ],
-    "rev": 2,
-    "scope": "How Anhua became a county and a tea county, in outline; the tea's own history is on the Anhua dark tea page",
-    "text": "Anhua was set up as a county in the Northern Song, after the Meishan hill country was opened to the outside world, and tea has been recorded in the area since the Tang. The trade grew under the Ming and Qing, when Anhua tea went by river and road to the north-west and on to Russia. Old stone paths and merchant towns such as Tangjiaguan, a stop on the long tea road, still show where that trade passed. For the tea itself, how it was made and what it became, see the Anhua dark tea page.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhua:tea-today",
-    "pageId": "anhua",
-    "sectionKey": "tea-today",
-    "label": "Tea in the county today",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea as the main industry of Anhua County today, in general terms",
-    "text": "Tea is the main industry of Anhua. Tea gardens cover a large part of the hills, more than two hundred firms process the leaf, and hundreds of thousands of people in and around the county make a living from tea in some way. Visitors come to the tea museum, the old tea roads and the tea farms on Yuntai Mountain, so the place is also a destination in its own right.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhua:where-it-is",
-    "pageId": "anhua",
-    "sectionKey": "where-it-is",
-    "label": "Where Anhua is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "安化",
-        "pinyin": "Ānhuà",
-        "gloss": "Anhua"
-      },
-      {
-        "original": "益阳",
-        "pinyin": "Yìyáng",
-        "gloss": "Yiyang"
-      },
-      {
-        "original": "资江",
-        "pinyin": "Zījiāng",
-        "gloss": "Zi river"
-      },
-      {
-        "original": "雪峰山",
-        "pinyin": "Xuěfēng Shān",
-        "gloss": "Xuefeng mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhua County as a place: province, city, river, mountains, terrain",
-    "text": "Anhua is a mountain county in north-central Hunan, in the city of Yiyang. It lies on the middle stretch of the Zi river, at the northern foot of the Xuefeng mountains, and is the southernmost and westernmost county of Yiyang. Most of the land is hills and steep valleys, with streams running down to the river. It is a place where rice is hard to grow and tea does well.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhua:why-people-value-it",
-    "pageId": "anhua",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Anhua",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "云台山",
-        "pinyin": "Yúntái Shān",
-        "gloss": "Yuntai Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhua County's climate, soil, forest and local large-leaf tea, and why the trade ties dark tea character to the place",
-    "text": "People value Anhua first as the home of Chinese dark tea, and then for the ground the tea grows in. The county is warm and very wet, with four clear seasons, a short cold spell, and cloud and mist on the high mountains such as Yuntai. The slopes on both sides of the river are deep, loose, slightly acidic soil weathered from shale, which drains well. A large share of the county is forest, and the tea sits among it, not on cleared plains. The local large-leaf tea, best known from Yuntai Mountain, has thick, soft leaf that suits dark tea making. In Anhua the same wet, warm air that helps the tea grow is also the air the tea is piled, pressed and aged in, which is why the trade ties the character of the finished tea to the place and not only to the method.",
     "sourceIds": [],
     "reviewState": "approved"
   }

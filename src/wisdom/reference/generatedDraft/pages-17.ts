@@ -5,6 +5,152 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "wuyi-cai-cha",
+    "slug": "wuyi-cai-cha",
+    "kind": "cultivar",
+    "label": "Wuyi Cai Cha",
+    "visibility": "public",
+    "nativeName": "武夷菜茶",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p29",
+      "global-tea-hut-2019-09-p45",
+      "global-tea-hut-2019-09-p55",
+      "japan-ssr-parentage-2021",
+      "jiang-2024-fujian-snp",
+      "lapsang-longan-2026",
+      "liu-2022-wuyi-snp",
+      "tea-self-incompatibility-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The old seed-grown bushes of Wuyi",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p29",
+          "lapsang-longan-2026"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "Where the named bushes came from",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p29",
+          "jiang-2024-fujian-snp"
+        ]
+      },
+      {
+        "key": "seed-why",
+        "label": "Why every seedling differs",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45",
+          "japan-ssr-parentage-2021",
+          "tea-self-incompatibility-2016"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "What the DNA says",
+        "sourceIds": [
+          "liu-2022-wuyi-snp"
+        ]
+      },
+      {
+        "key": "uses",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p55",
+          "lapsang-longan-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wuyi-mountains",
+    "slug": "wuyi-mountains",
+    "kind": "major_region",
+    "label": "Wuyi Mountains",
+    "visibility": "public",
+    "nativeName": "武夷山",
+    "parentId": "fujian",
+    "photo": "/photos/wisdom/wuyi-mountains.webp",
+    "sourceIds": [
+      "rougui-origin-2023"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where the Wuyi Mountains are",
+        "sourceIds": []
+      },
+      {
+        "key": "nature",
+        "label": "Why tea grows well here",
+        "sourceIds": []
+      },
+      {
+        "key": "zones",
+        "label": "The core, the edge and the river banks",
+        "sourceIds": []
+      },
+      {
+        "key": "two-teas",
+        "label": "Two kinds of tea, two parts of the mountain",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Wuyi on a label",
+        "sourceIds": [
+          "rougui-origin-2023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wuzhou",
+    "slug": "wuzhou",
+    "kind": "major_region",
+    "label": "Wuzhou",
+    "visibility": "public",
+    "nativeName": "梧州",
+    "parentId": "guangxi",
+    "leaf": "dark",
+    "sourceIds": [
+      "wikipedia-wuzhou-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Wuzhou is",
+        "sourceIds": [
+          "wikipedia-wuzhou-2026"
+        ]
+      },
+      {
+        "key": "river-port",
+        "label": "The river port",
+        "sourceIds": []
+      },
+      {
+        "key": "liu-bao-trade",
+        "label": "Wuzhou and Liu Bao",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How the trade fell and came back",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Wuzhou on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "wuzhou-tea-factory",
     "slug": "wuzhou-tea-factory",
     "kind": "producer",
@@ -767,213 +913,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice",
         "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yabukita",
-    "slug": "yabukita",
-    "kind": "cultivar",
-    "label": "Yabukita",
-    "visibility": "public",
-    "nativeName": "薮北",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p13",
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021",
-      "yabukita-snp-2019"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yabukita is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "global-tea-hut-2020-07-p13",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "first-bush-history",
-        "label": "The bush beside the bamboo",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p13"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A Shizuoka seedling with an unusual ancestry",
-        "sourceIds": [
-          "yabukita-snp-2019"
-        ]
-      },
-      {
-        "key": "spread",
-        "label": "Why growers took it up",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p13",
-          "japan-breeding-review-2026",
-          "yabukita-snp-2019"
-        ]
-      },
-      {
-        "key": "weakness",
-        "label": "The cost of one bush everywhere",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Its family",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yancha",
-    "slug": "yancha",
-    "kind": "tea_type",
-    "label": "Wuyi rock tea (yancha)",
-    "visibility": "public",
-    "nativeName": "武夷岩茶",
-    "parentId": "oolong",
-    "madeIn": [
-      "wuyi-mountains"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2018-10-p35",
-      "qidan-roast-aroma-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Wuyi rock tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "rock-rhyme",
-        "label": "Rock rhyme",
-        "sourceIds": []
-      },
-      {
-        "key": "growing-areas",
-        "label": "Where in Wuyi it grows",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Wuyi rock tea is made",
-        "sourceIds": []
-      },
-      {
-        "key": "roast-levels",
-        "label": "Light, medium and full roast",
-        "sourceIds": []
-      },
-      {
-        "key": "roast-levels-why",
-        "label": "Roast and the smell of baking",
-        "sourceIds": [
-          "qidan-roast-aroma-2024"
-        ]
-      },
-      {
-        "key": "da-hong-pao",
-        "label": "Da Hong Pao",
-        "sourceIds": []
-      },
-      {
-        "key": "rougui",
-        "label": "Rougui",
-        "sourceIds": []
-      },
-      {
-        "key": "shui-xian",
-        "label": "Shui Xian",
-        "sourceIds": []
-      },
-      {
-        "key": "zhuangyuan-hong",
-        "label": "Zhuangyuan Hong",
-        "sourceIds": []
-      },
-      {
-        "key": "meizhan",
-        "label": "Meizhan",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Wuyi rock tea began",
-        "sourceIds": []
-      },
-      {
-        "key": "history-history",
-        "label": "The poet who disliked Wuyi tea",
-        "sourceIds": [
-          "global-tea-hut-2018-10-p35"
-        ]
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Wuyi rock tea",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Wuyi rock tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Wuyi rock tea",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ye-lai-xiang",
-    "slug": "ye-lai-xiang",
-    "kind": "cultivar",
-    "label": "Ye Lai Xiang",
-    "visibility": "public",
-    "nativeName": "夜来香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The scent that comes at night",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "Why the night",
         "sourceIds": []
       }
     ]

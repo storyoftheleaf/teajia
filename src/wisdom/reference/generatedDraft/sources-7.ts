@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-zh-maojian",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Maojian tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E5%B0%96"
+  },
+  {
+    "sourceId": "wikipedia-zh-maoxie-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Maoxie (tea)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E8%9F%B9%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-meishan",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Meishan Township, Chiayi",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%A2%85%E5%B1%B1%E9%84%89_%28%E8%87%BA%E7%81%A3%29"
+  },
+  {
+    "sourceId": "wikipedia-zh-miaoli",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Miaoli County",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8B%97%E6%A0%97%E7%B8%A3"
+  },
+  {
+    "sourceId": "wikipedia-zh-mingjian-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Mingjian Township",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%90%8D%E9%96%93%E9%84%89"
+  },
+  {
     "sourceId": "wikipedia-zh-nangang",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -336,6 +381,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Xiang et al.",
     "publishedDate": "2022",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261264"
+  },
+  {
+    "sourceId": "xiangcun-zhu-xuelan-2026",
+    "publisher": "China Rural Revitalization, carried by NetEase",
+    "publisherRoleLabel": "Profile",
+    "title": "Zhu Xuelan, the tea basket girl of Shanping",
+    "author": "",
+    "publishedDate": "2026-08-09",
+    "url": "https://c.m.163.com/news/a/L3SLQE0L0514BL38.html"
   },
   {
     "sourceId": "xiao-2021",
@@ -849,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Feiyi Huang et al.",
     "publishedDate": "2022",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9532865/"
-  },
-  {
-    "sourceId": "zijuan-metabolites-2021",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Analysis of Differentiated Chemical Components between Zijuan Purple Tea and Yunkang Green Tea by UHPLC-Orbitrap-MS/MS Combined with Chemometrics",
-    "author": "Mengwan Li et al.",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8151513/"
-  },
-  {
-    "sourceId": "zisun-zhwiki",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zisun (purple bamboo shoot) tea",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://zh.wikipedia.org/wiki/%E7%B4%AB%E7%AC%8B%E8%8C%B6"
-  },
-  {
-    "sourceId": "ziyan-uv-2020",
-    "publisher": "Molecules",
-    "publisherRoleLabel": "Original research",
-    "title": "The Effects of Ultraviolet A/B Treatments on Anthocyanin Accumulation and Gene Expression in Dark-Purple Tea Cultivar Ziyan",
-    "author": "Wei Li et al.",
-    "publishedDate": "2020",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7024295/"
   }
 ];

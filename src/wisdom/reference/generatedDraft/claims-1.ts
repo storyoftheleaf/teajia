@@ -166,6 +166,376 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "aged-liu-bao:betel-nut",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "betel-nut",
+    "label": "What the betel nut scent is like",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "槟榔香",
+        "pinyin": "bīnláng xiāng",
+        "gloss": "betel nut aroma"
+      },
+      {
+        "original": "怡保",
+        "pinyin": "yíbǎo",
+        "gloss": "Ipoh"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Liao Jinliang comes from Ipoh, a Malaysian mining town where his family has drunk Liu Bao since his grandfather’s time. He once tried to describe the old tea that drinkers there count closest to betel nut. To him it smells like rain landing on hot sand, after a long day of fierce sun.",
+    "sourceIds": [
+      "rmzxw-ipoh-liubao-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Few people outside Asia have ever smelled a betel nut, so the word doesn’t help much. Liao Jinliang, whose family has lived in the Malaysian mining town of Ipoh since his grandfather’s time, puts it another way. It is sandy ground that has baked all day in a fierce sun, at the moment a sudden shower hits it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-0D4A8367D4CFDAD9794C9A11"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Liao Jinliang comes from Ipoh, a Malaysian mining town where his family has drunk Liu Bao since his grandfather’s time. He once tried to describe the old tea that drinkers there count closest to betel nut. To him it smells like rain landing on hot sand, after a long day of fierce sun.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-0D4A8367D4CFDAD9794C9A11"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-liu-bao:dating",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "dating",
+    "label": "Why its age is so hard to prove",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Even experts struggle to date an old basket. When the tea came in, nobody thought its papers or dates were worth keeping. Some of it was packed in Hong Kong, or in Ipoh itself, by firms whose codes no one can read any more. After 1958, when Wuzhou made little tea, Hong Kong firms packed leaf from Yunnan and Sichuan under the Liu Bao name, and in the 1980s Malaysian shops did the same with leaf from Thailand and Myanmar.\n\nThe basket is one clue. The better it is made, the older it tends to be. But there is a saying: you can’t tell the year from the package, and you can’t tell new from old by the leaves.",
+    "sourceIds": [
+      "global-tea-hut-2015-12-p25"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Ask three experts how old a basket is and you may hear three answers. Nobody wrote dates down when the tea was cheap. Some of it was packed in Hong Kong, or in Ipoh itself, by firms whose codes no one can read any more. In the lean years after 1958 Hong Kong firms packed leaf from Yunnan and Sichuan under the Liu Bao name, and in the 1980s Malaysian shops did the same with leaf from Thailand and Myanmar.\n\nThe basket is one clue. The finer the weaving, the older it tends to be. But the old drinkers have a saying: you can’t tell the year from the package, and you can’t tell new from old by the leaves.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-6FCE1B07F2E7C55A129B63C1",
+          "EVIDENCE-0649080BD630CE39AC3C9BA9",
+          "EVIDENCE-06563740FA28DF6E378EDB6D"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Even experts struggle to date an old basket. When the tea came in, nobody thought its papers or dates were worth keeping. Some of it was packed in Hong Kong, or in Ipoh itself, by firms whose codes no one can read any more. After 1958, when Wuzhou made little tea, Hong Kong firms packed leaf from Yunnan and Sichuan under the Liu Bao name, and in the 1980s Malaysian shops did the same with leaf from Thailand and Myanmar.\n\nThe basket is one clue. The better it is made, the older it tends to be. But there is a saying: you can’t tell the year from the package, and you can’t tell new from old by the leaves.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-6FCE1B07F2E7C55A129B63C1",
+          "EVIDENCE-0649080BD630CE39AC3C9BA9",
+          "EVIDENCE-06563740FA28DF6E378EDB6D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-liu-bao:definition",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "definition",
+    "label": "What aged Liu Bao is",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "陈年六堡",
+        "pinyin": "chénnián liùbǎo",
+        "gloss": "aged Liu Bao"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Aged Liu Bao is dark tea from Guangxi that has rested for about ten years or more. The leaf is black-brown and often still packed the way it travelled, pressed into a bamboo basket. The cup is deep red, smooth and sweet, with old wood and herbs in it, and at its best a scent the trade calls betel nut.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Aged Liu Bao is dark tea from Guangxi that has rested for about ten years or more. The leaf is black-brown and often still packed the way it travelled, pressed into a bamboo basket. The cup is deep red, smooth and sweet, with old wood and herbs in it, and at its best a scent the trade calls betel nut.\n\nMost teas are kept in spite of the damp. This one was made for it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Aged Liu Bao is dark tea from Guangxi that has rested for about ten years or more. The leaf is black-brown and often still packed the way it travelled, pressed into a bamboo basket. The cup is deep red, smooth and sweet, with old wood and herbs in it, and at its best a scent the trade calls betel nut.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-liu-bao:ipoh-history",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "ipoh-history",
+    "label": "The canteen vat",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "锡矿",
+        "pinyin": "xī kuàng",
+        "gloss": "tin mine"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the tin mines of Ipoh, in Malaysia, the canteen cook boiled a great vat of Liu Bao each day and let it cool. Every man filled his flask before he went down. A miner from Sungai Lembing, on the other coast, said that an owner who gave no tea could find nobody to work for him.\n\nLiao’s grandfather brewed his at home, in a clay pot with a single hole the size of a teacup. Leaf and water went in through it, and the inside could never be washed. Liao never worked out how he got the used leaves out.\n\nFrom the late 1970s the tin stopped selling and the mines closed, one after another. The tea sat where it was. Some thirty years later people understood what that had done to it, and the hunt began: medicine shops and grocers first, then old collectors and the storerooms of restaurants. One man Liao met had dozens of baskets put away.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p29",
+      "rmzxw-ipoh-liubao-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In Ipoh’s tin mines the canteen cook boiled a great vat of Liu Bao each day and let it cool. Every man filled his flask before he went down. A miner from Sungai Lembing, on the other coast, said that an owner who gave no tea could find nobody to work for him.\n\nLiao’s grandfather brewed his at home, in a clay pot with a single hole the size of a teacup. Leaf and water went in through it, and the inside could never be washed. Liao never worked out how he got the old leaves out.\n\nFrom the late 1970s the tin stopped selling and the mines closed, one after another. The tea sat where it was. Some thirty years later people understood what that had done to it, and the hunt began: medicine shops first, then grocers, then the storerooms of old restaurants. One man Liao met had dozens of baskets put away.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-F2AA60C62F671172D64BF8BD",
+          "EVIDENCE-D1245D5B3FAF543484CAEA5A",
+          "EVIDENCE-DDD6BA13066AA91D006F612E",
+          "EVIDENCE-19AAEA4C595EB4A42023235A",
+          "EVIDENCE-BA0F77795CDAA5CB6189B3D1"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the tin mines of Ipoh, in Malaysia, the canteen cook boiled a great vat of Liu Bao each day and let it cool. Every man filled his flask before he went down. A miner from Sungai Lembing, on the other coast, said that an owner who gave no tea could find nobody to work for him.\n\nLiao’s grandfather brewed his at home, in a clay pot with a single hole the size of a teacup. Leaf and water went in through it, and the inside could never be washed. Liao never worked out how he got the used leaves out.\n\nFrom the late 1970s the tin stopped selling and the mines closed, one after another. The tea sat where it was. Some thirty years later people understood what that had done to it, and the hunt began: medicine shops and grocers first, then old collectors and the storerooms of restaurants. One man Liao met had dozens of baskets put away.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-F2AA60C62F671172D64BF8BD",
+          "EVIDENCE-D1245D5B3FAF543484CAEA5A",
+          "EVIDENCE-DDD6BA13066AA91D006F612E",
+          "EVIDENCE-19AAEA4C595EB4A42023235A",
+          "EVIDENCE-BA0F77795CDAA5CB6189B3D1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-liu-bao:labels",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "labels",
+    "label": "Reading an old box",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "广西陈茶",
+        "pinyin": "guǎngxī chénchá",
+        "gloss": "Guangxi aged tea"
+      },
+      {
+        "original": "无土",
+        "pinyin": "wú tǔ",
+        "gloss": "without earth"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "On Wuzhou’s old export codes, GX stands for Guangxi aged tea, which is what Hong Kong called Liu Bao. The last number is the grade: GX801 is first grade, GX802 second, GX803 third.\n\nOne tea in a black box is known as Liu Bao without earth. It was made for Japan, where the tea sold as a slimming tea, and the boxes were printed there. The character bao, fort, has the sign for earth at its foot. The Japanese printers left it off, and drinkers in China have called the tea by the missing piece ever since.",
+    "sourceIds": [
+      "jiemian-liubao-labels-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "GX on a label is Guangxi aged tea, the name Hong Kong traders gave it. The last number is the grade: GX801 is first grade, GX802 second, GX803 third.\n\nOne black box is known as Liu Bao without earth. It was made for Japan, where the tea sold as a slimming tea, and the boxes were printed there. The character bao, fort, has the sign for earth at its foot. The Japanese printers left it off, and drinkers in China have called the tea by the missing piece ever since.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-EB0DA038C39A8484FF279276",
+          "EVIDENCE-3B2879201D168A8062BAECB6",
+          "EVIDENCE-058221BCC76B63A56B25BD63"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "On Wuzhou’s old export codes, GX stands for Guangxi aged tea, which is what Hong Kong called Liu Bao. The last number is the grade: GX801 is first grade, GX802 second, GX803 third.\n\nOne tea in a black box is known as Liu Bao without earth. It was made for Japan, where the tea sold as a slimming tea, and the boxes were printed there. The character bao, fort, has the sign for earth at its foot. The Japanese printers left it off, and drinkers in China have called the tea by the missing piece ever since.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-EB0DA038C39A8484FF279276",
+          "EVIDENCE-3B2879201D168A8062BAECB6",
+          "EVIDENCE-058221BCC76B63A56B25BD63"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-liu-bao:shelters",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "shelters",
+    "label": "Rafts, then air raid shelters",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "防空洞",
+        "pinyin": "fángkōngdòng",
+        "gloss": "air raid shelter"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the old days the ageing began on the journey. The tea left the hills on bamboo rafts, splashed by the river and warmed by the sun, and arrived a little changed.\n\nIn Wuzhou, where it is finished, the tea is usually rested for two or three years in old air raid shelters, where the air stays cool and damp.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The tea began ageing before it was sold. It left the hills on bamboo rafts, splashed by the river and warmed by the sun, and arrived a little changed.\n\nIn Wuzhou, where it is finished, the tea is rested for two or three years in old air raid shelters, which stay cool, damp and dark.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-47DBD5C026767ECBF4170BCE",
+          "EVIDENCE-D868983C1B3BC6A007DB2E77"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the old days the ageing began on the journey. The tea left the hills on bamboo rafts, splashed by the river and warmed by the sun, and arrived a little changed.\n\nIn Wuzhou, where it is finished, the tea is usually rested for two or three years in old air raid shelters, where the air stays cool and damp.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-47DBD5C026767ECBF4170BCE",
+          "EVIDENCE-D868983C1B3BC6A007DB2E77"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-liu-bao:taste-why",
+    "pageId": "aged-liu-bao",
+    "sectionKey": "taste-why",
+    "label": "Three teas, up to twenty years old",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-liu-bao"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In 2026 researchers compared three Liu Baos from one Wuzhou company, all kept in the same kind of shelter for 8, 13 and 20 years. An electronic tongue, a set of sensors that reads taste, found the oldest the sweetest, and the least sour and bitter.\n\nNot everything rose or fell steadily, though. Catechins, which taste bitter, and amino acids, which taste savoury, were highest in the middle tea, at 13 years, and lower on both sides of it. Caffeine hardly changed. The liquor grew brighter with age, and less red, where earlier studies had found it turning redder. It is only three teas, as the authors point out themselves.",
+    "sourceIds": [
+      "liupao-aging-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 2026 researchers compared three Liu Baos from one Wuzhou company, all kept in the same kind of shelter for 8, 13 and 20 years. An electronic tongue, a set of sensors that reads taste, found the oldest the sweetest, and the least sour and bitter.\n\nThe years did not work in a straight line, though. Catechins and amino acids were highest in the middle tea, at 13 years, and lower on both sides of it. Caffeine hardly changed. The liquor grew brighter with age, and less red, which is not what the trade usually says. It is only three teas, as the authors point out themselves.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-FE1EADE17000784F19653384",
+          "EVIDENCE-D0FE1847AA5C6744E1A73E78"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 2026 researchers compared three Liu Baos from one Wuzhou company, all kept in the same kind of shelter for 8, 13 and 20 years. An electronic tongue, a set of sensors that reads taste, found the oldest the sweetest, and the least sour and bitter.\n\nNot everything rose or fell steadily, though. Catechins, which taste bitter, and amino acids, which taste savoury, were highest in the middle tea, at 13 years, and lower on both sides of it. Caffeine hardly changed. The liquor grew brighter with age, and less red, where earlier studies had found it turning redder. It is only three teas, as the authors point out themselves.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-FE1EADE17000784F19653384",
+          "EVIDENCE-D0FE1847AA5C6744E1A73E78"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "aged-oolong:definition",
     "pageId": "aged-oolong",
     "sectionKey": "definition",
@@ -597,382 +967,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-2CB8C5084DC09A48FBD28506",
           "EVIDENCE-45BEEB51711C96E0205D920E"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ailao-mountain:wild-forest",
-    "pageId": "ailao-mountain",
-    "sectionKey": "wild-forest",
-    "label": "The wild tea forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "ailao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大理茶",
-        "pinyin": "Dàlǐ chá",
-        "gloss": "Dali tea, Camellia taliensis"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Qianjiazhai forest and its wild tea species.",
-    "text": "The old trees at Qianjiazhai are Camellia taliensis, a wild relative of the tea plant and not the Camellia sinensis of ordinary tea. They are the dominant plants of the reserve, growing mainly between 2,000 and 2,500 metres, and are put at mostly about 1,000 years old. The forest is cool and wet, 10 to 12 degrees Celsius on average, with more than 1,500 millimetres of rain.",
-    "sourceIds": [
-      "qianjiazhai-laser-scan-2025",
-      "wang-qianjiazhai-genes-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Qianjiazhai forest and its wild tea species.",
-        "text": "The old trees at Qianjiazhai are Camellia taliensis, a wild relative of the tea plant and not the Camellia sinensis of ordinary tea. They are the dominant plants of the reserve, growing mainly between 2,000 and 2,500 metres, and are put at mostly about 1,000 years old. The forest is cool and wet, 10 to 12 degrees Celsius on average, with more than 1,500 millimetres of rain.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in both studies; the general age moved here from the cut section.",
-        "evidenceIds": [
-          "EVIDENCE-8BD29ED8CA00B1BABBFC68EF",
-          "EVIDENCE-8859E109A601DC0A6DF1FF7B",
-          "EVIDENCE-232452ED3A9CB8082E0D533D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "alishan:cultivars",
-    "pageId": "alishan",
-    "sectionKey": "cultivars",
-    "label": "The cultivars grown",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "青心烏龍",
-        "pinyin": "qīngxīn wūlóng",
-        "gloss": "Qingxin oolong, a cultivar"
-      },
-      {
-        "original": "金萱",
-        "pinyin": "jīnxuān",
-        "gloss": "Jin Xuan, a cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two cultivars most often grown in Alishan; says nothing about any single garden",
-    "text": "Qingxin oolong is the main cultivar, and it is the one people most often mean by classic Alishan, with orchid-like or osmanthus-like fragrance and lasting sweetness. Jin Xuan, the milky cultivar also sold as TTES No. 12, is grown too, mostly on the lower and middle ground. Which cultivar a tea is, and how high it grew, changes the cup more than the name Alishan does.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two cultivars most often grown in Alishan; says nothing about any single garden",
-        "text": "Qingxin oolong is the main cultivar, and it is the one people most often mean by classic Alishan, with orchid-like or osmanthus-like fragrance and lasting sweetness. Jin Xuan, the milky cultivar also sold as TTES No. 12, is grown too, mostly on the lower and middle ground. Which cultivar a tea is, and how high it grew, changes the cup more than the name Alishan does.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "alishan:on-a-label",
-    "pageId": "alishan",
-    "sectionKey": "on-a-label",
-    "label": "Alishan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿里山",
-        "pinyin": "Ālǐshān",
-        "gloss": "Ali Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the name Alishan is used on labels and what a fuller claim looks like",
-    "text": "Alishan on a label is a market name that covers a lot of ground, and it does not say which township, garden or height the tea came from. Tea from outside Taiwan, including high-altitude oolong from other countries, is sometimes sold as Alishan, so a bare name with no garden, height or cultivar is the weaker claim. Fenqihu is a related case: it is a tourist town with only a few tea gardens, and much tea sold under its name comes from nearby areas such as Shizhuo. A named village, a stated height and a cultivar make the fuller claim.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the name Alishan is used on labels and what a fuller claim looks like",
-        "text": "Alishan on a label is a market name that covers a lot of ground, and it does not say which township, garden or height the tea came from. Tea from outside Taiwan, including high-altitude oolong from other countries, is sometimes sold as Alishan, so a bare name with no garden, height or cultivar is the weaker claim. Fenqihu is a related case: it is a tourist town with only a few tea gardens, and much tea sold under its name comes from nearby areas such as Shizhuo. A named village, a stated height and a cultivar make the fuller claim.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "alishan:sub-areas",
-    "pageId": "alishan",
-    "sectionKey": "sub-areas",
-    "label": "Townships and sub-areas",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梅山",
-        "pinyin": "Méishān",
-        "gloss": "Meishan Township"
-      },
-      {
-        "original": "竹崎",
-        "pinyin": "Zhúqí",
-        "gloss": "Zhuqi Township"
-      },
-      {
-        "original": "阿里山鄉",
-        "pinyin": "Ālǐshān xiāng",
-        "gloss": "Alishan Township"
-      },
-      {
-        "original": "石棹",
-        "pinyin": "Shízhuō",
-        "gloss": "Shizhuo, a sub-area"
-      }
-    ],
-    "rev": 2,
-    "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
-    "text": "The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
-    "sourceIds": [
-      "wikipedia-zh-gaoshan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
-        "text": "The tea area is wider than Alishan Township. Tea grows in three townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
-        "text": "The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": [
-          "EVIDENCE-28C35F2D9EC359ACDC8DD789"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "alishan:where-it-is",
-    "pageId": "alishan",
-    "sectionKey": "where-it-is",
-    "label": "Where Alishan is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿里山",
-        "pinyin": "Ālǐshān",
-        "gloss": "Ali Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where the Alishan tea area is and the range of heights quoted for its gardens; not a statement about any one garden",
-    "text": "Alishan is a mountain range and tea area in Chiayi County, in the southwest of central Taiwan. It is one of the three best known high mountain tea areas on the island, with Lishan and Shanlinxi. Its gardens sit on the western and southern slopes, mostly at about 1,000 to 1,600 metres, though places quote the range differently, from about 700 up to 1,800 metres. On a tea record, Alishan names the mountain area. The county is Chiayi, and some records file Alishan under Nantou, which is not where it is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where the Alishan tea area is and the range of heights quoted for its gardens; not a statement about any one garden",
-        "text": "Alishan is a mountain range and tea area in Chiayi County, in the southwest of central Taiwan. It is one of the three best known high mountain tea areas on the island, with Lishan and Shanlinxi. Its gardens sit on the western and southern slopes, mostly at about 1,000 to 1,600 metres, though places quote the range differently, from about 700 up to 1,800 metres. On a tea record, Alishan names the mountain area. The county is Chiayi, and some records file Alishan under Nantou, which is not where it is.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "alishan:why-people-value-it",
-    "pageId": "alishan",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Alishan tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿里山",
-        "pinyin": "Ālǐshān",
-        "gloss": "Ali Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the trade says about Alishan high mountain oolong as a style of place: climate, slow growth, light oxidation; general, not any one lot",
-    "text": "Alishan matters to a buyer for its air and its approachability. Cloud and fog cover the gardens for much of the day, the sun is filtered, and nights are cool, so the leaf grows slowly and comes out thick and soft with little bitterness. The trade explains the cup this way: sweet, smooth and light in astringency, with a floral aroma that lasts through many infusions. Most Alishan tea is lightly oxidised, ball-rolled oolong with little or no roast. It is often the first high mountain oolong people try, and the style most buyers picture when they say high mountain tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the trade says about Alishan high mountain oolong as a style of place: climate, slow growth, light oxidation; general, not any one lot",
-        "text": "Alishan matters to a buyer for its air and its approachability. Cloud and fog cover the gardens for much of the day, the sun is filtered, and nights are cool, so the leaf grows slowly and comes out thick and soft with little bitterness. The trade explains the cup this way: sweet, smooth and light in astringency, with a floral aroma that lasts through many infusions. Most Alishan tea is lightly oxidised, ball-rolled oolong with little or no roast. It is often the first high mountain oolong people try, and the style most buyers picture when they say high mountain tea.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:ageing",
-    "pageId": "anhua-dark",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Anhua tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "Anhua tea is kept for years and said to improve: the liquor turns redder and the taste sweeter and mellower, with a fuller scent. No agreed count of years marks it as aged. Keep it clean, dry and aired, away from mould and other smells.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "Anhua tea is kept for years and said to improve: the liquor turns redder and the taste sweeter and mellower, with a fuller scent. No agreed count of years marks it as aged. Keep it clean, dry and aired, away from mould and other smells.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:brewing",
-    "pageId": "anhua-dark",
-    "sectionKey": "brewing",
-    "label": "Brewing Anhua tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Anhua dark tea style kit",
-    "text": "Anhua tea takes water at a full boil, ideally in a thick clay pot that keeps the heat in. Use about 5 to 6 grams to 100 ml, eased off the brick just before you brew. Rinse once or twice, quickly. Start with 10 to 30 seconds; a tight or old brick can take the longer end at first, and once the leaf loosens after the second steep, pour faster. Then add about 10 seconds each round. A good Fu brick or Qian Liang gives ten infusions or more.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "In a small pot or gaiwan, use water at the boil and start with a steep of about 15 to 30 seconds, a little longer each round. Pressed and aged Anhua tea is also commonly simmered in a pot.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "Anhua tea takes water at a full boil, ideally in a thick clay pot that keeps the heat in. Use about 5 to 6 grams to 100 ml, eased off the brick just before you brew. Rinse once or twice, quickly. Start with 10 to 30 seconds; a tight or old brick can take the longer end at first, and once the leaf loosens after the second steep, pour faster. Then add about 10 seconds each round. A good Fu brick or Qian Liang gives ten infusions or more.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:common-impressions",
-    "pageId": "anhua-dark",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "Pine smoke or pine resin above all, a sweet taste and aftertaste, and a mellow, thick, smooth cup; a liquor from yellow and orange to orange-red. Young tea is often smokier in the first infusions and a little bitter, sweetening as the infusions go on.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "Pine smoke or pine resin above all, a sweet taste and aftertaste, and a mellow, thick, smooth cup; a liquor from yellow and orange to orange-red. Young tea is often smokier in the first infusions and a little bitter, sweetening as the infusions go on.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

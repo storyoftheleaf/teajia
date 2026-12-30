@@ -5,6 +5,145 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tongqinghao",
+    "slug": "tongqinghao",
+    "kind": "producer",
+    "label": "Tongqinghao",
+    "visibility": "public",
+    "nativeName": "同慶號",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "sections": [
+      {
+        "key": "who",
+        "label": "A Yiwu house of the Liu family",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43",
+          "wikipedia-tongqinghao-zh"
+        ]
+      },
+      {
+        "key": "cakes-history",
+        "label": "Loose pressing, a white horse and two lions",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43",
+          "wikipedia-tongqinghao-zh"
+        ]
+      },
+      {
+        "key": "bridge-story",
+        "label": "The bridge that kept washing away",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43"
+        ]
+      },
+      {
+        "key": "old-and-new",
+        "label": "The old house and the name today",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p19",
+          "wikipedia-tongqinghao-zh"
+        ]
+      },
+      {
+        "key": "antique-cakes",
+        "label": "Antique cakes and the price of the name",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p19",
+          "global-tea-hut-2018-06-p43"
+        ]
+      },
+      {
+        "key": "who-holds-the-name",
+        "label": "When the name is on a label",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43",
+          "wikipedia-tongqinghao-zh"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tribute-tea",
+    "slug": "tribute-tea",
+    "kind": "leaf_grade",
+    "label": "Tribute tea",
+    "visibility": "public",
+    "nativeName": "贡茶",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-04-p21",
+      "global-tea-hut-2017-04-p53",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31",
+      "sina-palace-puer",
+      "wikipedia-zh-gongcha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea sent to the court",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53",
+          "wikipedia-zh-gongcha"
+        ]
+      },
+      {
+        "key": "song-history",
+        "label": "The cakes of Beiyuan",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p21",
+          "global-tea-hut-2017-04-p53"
+        ]
+      },
+      {
+        "key": "ming-history",
+        "label": "The order to stop the cakes",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53",
+          "wikipedia-zh-gongcha"
+        ]
+      },
+      {
+        "key": "puer-history",
+        "label": "Pu'er on the road to Beijing",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p25",
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "palace-story",
+        "label": "The emperor's leftover tea",
+        "sourceIds": [
+          "sina-palace-puer"
+        ]
+      },
+      {
+        "key": "burden-why",
+        "label": "Why an honour was a burden",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53"
+        ]
+      },
+      {
+        "key": "on-a-label",
+        "label": "What the word on a label means now",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35"
+        ]
+      }
+    ]
+  },
+  {
     "id": "tuo-cha",
     "slug": "tuo-cha",
     "kind": "leaf_grade",
@@ -815,152 +954,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "common-impressions",
         "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "wuyi-cai-cha",
-    "slug": "wuyi-cai-cha",
-    "kind": "cultivar",
-    "label": "Wuyi Cai Cha",
-    "visibility": "public",
-    "nativeName": "武夷菜茶",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "global-tea-hut-2019-09-p45",
-      "global-tea-hut-2019-09-p55",
-      "japan-ssr-parentage-2021",
-      "jiang-2024-fujian-snp",
-      "lapsang-longan-2026",
-      "liu-2022-wuyi-snp",
-      "tea-self-incompatibility-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The old seed-grown bushes of Wuyi",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p29",
-          "lapsang-longan-2026"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "Where the named bushes came from",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p29",
-          "jiang-2024-fujian-snp"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why every seedling differs",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45",
-          "japan-ssr-parentage-2021",
-          "tea-self-incompatibility-2016"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "What the DNA says",
-        "sourceIds": [
-          "liu-2022-wuyi-snp"
-        ]
-      },
-      {
-        "key": "uses",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p55",
-          "lapsang-longan-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wuyi-mountains",
-    "slug": "wuyi-mountains",
-    "kind": "major_region",
-    "label": "Wuyi Mountains",
-    "visibility": "public",
-    "nativeName": "武夷山",
-    "parentId": "fujian",
-    "photo": "/photos/wisdom/wuyi-mountains.webp",
-    "sourceIds": [
-      "rougui-origin-2023"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where the Wuyi Mountains are",
-        "sourceIds": []
-      },
-      {
-        "key": "nature",
-        "label": "Why tea grows well here",
-        "sourceIds": []
-      },
-      {
-        "key": "zones",
-        "label": "The core, the edge and the river banks",
-        "sourceIds": []
-      },
-      {
-        "key": "two-teas",
-        "label": "Two kinds of tea, two parts of the mountain",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Wuyi on a label",
-        "sourceIds": [
-          "rougui-origin-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wuzhou",
-    "slug": "wuzhou",
-    "kind": "major_region",
-    "label": "Wuzhou",
-    "visibility": "public",
-    "nativeName": "梧州",
-    "parentId": "guangxi",
-    "leaf": "dark",
-    "sourceIds": [
-      "wikipedia-wuzhou-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Wuzhou is",
-        "sourceIds": [
-          "wikipedia-wuzhou-2026"
-        ]
-      },
-      {
-        "key": "river-port",
-        "label": "The river port",
-        "sourceIds": []
-      },
-      {
-        "key": "liu-bao-trade",
-        "label": "Wuzhou and Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade fell and came back",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Wuzhou on a label",
         "sourceIds": []
       }
     ]

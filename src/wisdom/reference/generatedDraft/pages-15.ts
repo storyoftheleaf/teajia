@@ -5,6 +5,147 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "sticky-rice",
+    "slug": "sticky-rice",
+    "kind": "leaf_grade",
+    "label": "Sticky rice",
+    "visibility": "public",
+    "nativeName": "糯米香",
+    "classOf": "any",
+    "leaf": "shou",
+    "sourceIds": [
+      "sohu-sticky-rice-herb-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What sticky rice means on a tea",
+        "sourceIds": []
+      },
+      {
+        "key": "the-herb",
+        "label": "The herb",
+        "sourceIds": []
+      },
+      {
+        "key": "beside-the-house-story",
+        "label": "Growing beside the house",
+        "sourceIds": [
+          "sohu-sticky-rice-herb-2017"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "suan-gan-cha",
+    "slug": "suan-gan-cha",
+    "kind": "leaf_grade",
+    "label": "Suan Gan Cha",
+    "visibility": "public",
+    "nativeName": "酸柑茶",
+    "classOf": "own",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "moa-suan-gan-cha-2014"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Suan Gan Cha is",
+        "sourceIds": []
+      },
+      {
+        "key": "how-made",
+        "label": "How it is made",
+        "sourceIds": []
+      },
+      {
+        "key": "altar-fruit-story",
+        "label": "The fruit nobody could eat",
+        "sourceIds": [
+          "moa-suan-gan-cha-2014"
+        ]
+      },
+      {
+        "key": "what-it-tells",
+        "label": "What the name does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "tai-di-cha",
+    "slug": "tai-di-cha",
+    "kind": "leaf_grade",
+    "label": "Garden bushes",
+    "visibility": "public",
+    "nativeName": "台地茶",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "sohu-terrace-tea-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What garden bushes means",
+        "sourceIds": []
+      },
+      {
+        "key": "salt-officer-story",
+        "label": "The salt officer who planted tea in rows",
+        "sourceIds": [
+          "sohu-terrace-tea-2017"
+        ]
+      },
+      {
+        "key": "reading",
+        "label": "Reading the word",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "taiping-county-anhui",
+    "slug": "taiping-county-anhui",
+    "kind": "tea_area",
+    "label": "Taiping",
+    "visibility": "public",
+    "nativeName": "太平县",
+    "parentId": "huangshan",
+    "leaf": "green",
+    "sourceIds": [
+      "wiki-huangshan-district-zh",
+      "wikipedia-taiping-houkui-zh"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A county that changed its name",
+        "sourceIds": [
+          "wiki-huangshan-district-zh"
+        ]
+      },
+      {
+        "key": "houkeng-villages",
+        "label": "Houkeng, Hougang and Yanjia",
+        "sourceIds": [
+          "wikipedia-taiping-houkui-zh"
+        ]
+      }
+    ]
+  },
+  {
     "id": "taiping-houkui",
     "slug": "taiping-houkui",
     "kind": "tea_type",
@@ -798,145 +939,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What the DNA of the old bushes shows",
         "sourceIds": [
           "liu-2022-wuyi-snp"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tongqinghao",
-    "slug": "tongqinghao",
-    "kind": "producer",
-    "label": "Tongqinghao",
-    "visibility": "public",
-    "nativeName": "同慶號",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "global-tea-hut-2018-06-p43",
-      "wikipedia-tongqinghao-zh"
-    ],
-    "sections": [
-      {
-        "key": "who",
-        "label": "A Yiwu house of the Liu family",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "wikipedia-tongqinghao-zh"
-        ]
-      },
-      {
-        "key": "cakes-history",
-        "label": "Loose pressing, a white horse and two lions",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "wikipedia-tongqinghao-zh"
-        ]
-      },
-      {
-        "key": "bridge-story",
-        "label": "The bridge that kept washing away",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43"
-        ]
-      },
-      {
-        "key": "old-and-new",
-        "label": "The old house and the name today",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p19",
-          "wikipedia-tongqinghao-zh"
-        ]
-      },
-      {
-        "key": "antique-cakes",
-        "label": "Antique cakes and the price of the name",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p19",
-          "global-tea-hut-2018-06-p43"
-        ]
-      },
-      {
-        "key": "who-holds-the-name",
-        "label": "When the name is on a label",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "wikipedia-tongqinghao-zh"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tribute-tea",
-    "slug": "tribute-tea",
-    "kind": "leaf_grade",
-    "label": "Tribute tea",
-    "visibility": "public",
-    "nativeName": "贡茶",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2017-04-p21",
-      "global-tea-hut-2017-04-p53",
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31",
-      "sina-palace-puer",
-      "wikipedia-zh-gongcha"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Tea sent to the court",
-        "sourceIds": [
-          "global-tea-hut-2017-04-p53",
-          "wikipedia-zh-gongcha"
-        ]
-      },
-      {
-        "key": "song-history",
-        "label": "The cakes of Beiyuan",
-        "sourceIds": [
-          "global-tea-hut-2017-04-p21",
-          "global-tea-hut-2017-04-p53"
-        ]
-      },
-      {
-        "key": "ming-history",
-        "label": "The order to stop the cakes",
-        "sourceIds": [
-          "global-tea-hut-2017-04-p53",
-          "wikipedia-zh-gongcha"
-        ]
-      },
-      {
-        "key": "puer-history",
-        "label": "Pu'er on the road to Beijing",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p25",
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "palace-story",
-        "label": "The emperor's leftover tea",
-        "sourceIds": [
-          "sina-palace-puer"
-        ]
-      },
-      {
-        "key": "burden-why",
-        "label": "Why an honour was a burden",
-        "sourceIds": [
-          "global-tea-hut-2017-04-p53"
-        ]
-      },
-      {
-        "key": "on-a-label",
-        "label": "What the word on a label means now",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p35"
         ]
       }
     ]

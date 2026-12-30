@@ -16,6 +16,8 @@ source_ids:
 
 Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.
 
+The name is tea green. Mei is an old word for tea, and ryoku is one way of saying the character for green.
+
 ## What growers see in it {#plant}
 
 Growers value Meiryoku for vigorous growth and a heavy yield, and for taking less harm from anthracnose, the fungus that troubles Yabukita. Its weak point is a particular kind of winter damage, the frost that splits the bark at the foot of the bush.

@@ -51,6 +51,81 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "aged-liu-bao",
+      "slug": "aged-liu-bao",
+      "kind": "leaf_grade",
+      "label": "Aged Liu Bao",
+      "nativeName": "陈年六堡",
+      "parentId": "liu-bao",
+      "classOf": "liu-bao",
+      "leaf": "dark",
+      "sourceIds": [
+        "global-tea-hut-2015-12-p25",
+        "global-tea-hut-2016-12-p29",
+        "global-tea-hut-2016-12-p45",
+        "jiemian-liubao-labels-2017",
+        "liupao-aging-2026",
+        "rmzxw-ipoh-liubao-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What aged Liu Bao is",
+          "text": "Aged Liu Bao is dark tea from Guangxi that has rested for about ten years or more. The leaf is black-brown and often still packed the way it travelled, pressed into a bamboo basket. The cup is deep red, smooth and sweet, with old wood and herbs in it, and at its best a scent the trade calls betel nut.",
+          "sourceIds": []
+        },
+        {
+          "key": "betel-nut",
+          "label": "What the betel nut scent is like",
+          "text": "Liao Jinliang comes from Ipoh, a Malaysian mining town where his family has drunk Liu Bao since his grandfather’s time. He once tried to describe the old tea that drinkers there count closest to betel nut. To him it smells like rain landing on hot sand, after a long day of fierce sun.",
+          "sourceIds": [
+            "rmzxw-ipoh-liubao-2021"
+          ]
+        },
+        {
+          "key": "ipoh-history",
+          "label": "The canteen vat",
+          "text": "In the tin mines of Ipoh, in Malaysia, the canteen cook boiled a great vat of Liu Bao each day and let it cool. Every man filled his flask before he went down. A miner from Sungai Lembing, on the other coast, said that an owner who gave no tea could find nobody to work for him.\n\nLiao’s grandfather brewed his at home, in a clay pot with a single hole the size of a teacup. Leaf and water went in through it, and the inside could never be washed. Liao never worked out how he got the used leaves out.\n\nFrom the late 1970s the tin stopped selling and the mines closed, one after another. The tea sat where it was. Some thirty years later people understood what that had done to it, and the hunt began: medicine shops and grocers first, then old collectors and the storerooms of restaurants. One man Liao met had dozens of baskets put away.",
+          "sourceIds": [
+            "global-tea-hut-2016-12-p29",
+            "rmzxw-ipoh-liubao-2021"
+          ]
+        },
+        {
+          "key": "shelters",
+          "label": "Rafts, then air raid shelters",
+          "text": "In the old days the ageing began on the journey. The tea left the hills on bamboo rafts, splashed by the river and warmed by the sun, and arrived a little changed.\n\nIn Wuzhou, where it is finished, the tea is usually rested for two or three years in old air raid shelters, where the air stays cool and damp.",
+          "sourceIds": [
+            "global-tea-hut-2016-12-p45"
+          ]
+        },
+        {
+          "key": "labels",
+          "label": "Reading an old box",
+          "text": "On Wuzhou’s old export codes, GX stands for Guangxi aged tea, which is what Hong Kong called Liu Bao. The last number is the grade: GX801 is first grade, GX802 second, GX803 third.\n\nOne tea in a black box is known as Liu Bao without earth. It was made for Japan, where the tea sold as a slimming tea, and the boxes were printed there. The character bao, fort, has the sign for earth at its foot. The Japanese printers left it off, and drinkers in China have called the tea by the missing piece ever since.",
+          "sourceIds": [
+            "jiemian-liubao-labels-2017"
+          ]
+        },
+        {
+          "key": "dating",
+          "label": "Why its age is so hard to prove",
+          "text": "Even experts struggle to date an old basket. When the tea came in, nobody thought its papers or dates were worth keeping. Some of it was packed in Hong Kong, or in Ipoh itself, by firms whose codes no one can read any more. After 1958, when Wuzhou made little tea, Hong Kong firms packed leaf from Yunnan and Sichuan under the Liu Bao name, and in the 1980s Malaysian shops did the same with leaf from Thailand and Myanmar.\n\nThe basket is one clue. The better it is made, the older it tends to be. But there is a saying: you can’t tell the year from the package, and you can’t tell new from old by the leaves.",
+          "sourceIds": [
+            "global-tea-hut-2015-12-p25"
+          ]
+        },
+        {
+          "key": "taste-why",
+          "label": "Three teas, up to twenty years old",
+          "text": "In 2026 researchers compared three Liu Baos from one Wuzhou company, all kept in the same kind of shelter for 8, 13 and 20 years. An electronic tongue, a set of sensors that reads taste, found the oldest the sweetest, and the least sour and bitter.\n\nNot everything rose or fell steadily, though. Catechins, which taste bitter, and amino acids, which taste savoury, were highest in the middle tea, at 13 years, and lower on both sides of it. Caffeine hardly changed. The liquor grew brighter with age, and less red, where earlier studies had found it turning redder. It is only three teas, as the authors point out themselves.",
+          "sourceIds": [
+            "liupao-aging-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "aged-oolong",
       "slug": "aged-oolong",
       "kind": "tea_type",
@@ -553,7 +628,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Asahi is",
-          "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.",
+          "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.\n\nAsahi asks a lot of its growers. They speak of a modest crop and a short time to pick it, and in Uji the leaf is picked by hand. Kyoto Prefecture notes that it is much used for competition teas.",
           "sourceIds": [
             "japan-ssr-parentage-2021",
             "wikipedia-gyokuro"
@@ -1429,6 +1504,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "benifuki-catechins-2019"
           ]
+        },
+        {
+          "key": "red-tea-history",
+          "label": "A red tea that began with a trip to India",
+          "text": "Beni is red. One way of writing the rest of the name uses the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea, black tea to most of the West, was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, just outside the city of Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
+          "sourceIds": []
         },
         {
           "key": "catechins-why",
@@ -4198,7 +4279,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Goko is",
-          "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
+          "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.\n\nThe name is said to mean the halo of light behind a Buddha.",
           "sourceIds": [
             "japan-ssr-parentage-2021"
           ]
@@ -7333,7 +7414,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Kirari 31 is",
-          "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
+          "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The 31 is from its trial name, Miyazaki 31.",
           "sourceIds": []
         },
         {
@@ -7366,6 +7447,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "japan-ssr-parentage-2021"
           ]
+        },
+        {
+          "key": "name-history",
+          "label": "Tea seeds in a horse’s hoofprints",
+          "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
+          "sourceIds": []
         },
         {
           "key": "kyoto-list-history",
@@ -7435,7 +7522,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Koshun is",
-          "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
+          "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.\n\nThe name is the fragrance of Suruga. The first character is scent, and the second comes from Suruga, the old name for the middle of Shizuoka.",
           "sourceIds": [
             "japan-ssr-parentage-2021"
           ]
@@ -8222,6 +8309,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2017-12-p15",
         "global-tea-hut-2017-12-p29",
         "wiki-liubao-town-zh",
+        "xiangcun-zhu-xuelan-2026",
         "yao-liupao-2025"
       ],
       "sections": [
@@ -8232,6 +8320,22 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2017-12-p15",
             "wiki-liubao-town-zh"
+          ]
+        },
+        {
+          "key": "black-stone-story",
+          "label": "The two trees at Black Stone",
+          "text": "Heishi, which means Black Stone, is the most famous tea hill in Liubao. It stands in Tangping village. The people there tell how it got its tea.\n\nThe Jade Emperor, who rules heaven, sent the Queen Mother of the West down to see how people lived. She is one of China’s most ancient goddesses. She was tired and thirsty, and the spring at Heishi was so good that she decided to build the villagers a dam. Her fairies worked through the night, moving stones that glowed in every colour, and the sky grew so bright that a woman in the village thought it was morning. She got up and started beating out her dustpan. The fairies heard it, took it for dawn and fled, and the stones dropped beside the village.\n\nSo the village got a cliff and no dam. To make up for it the goddess had two tea seeds put into a crack in the rock, with a dog to guard them. Rain and sun turned the bright stone black, and the two trees grew. Some old people in Heishi say they are still up there, somewhere, and hard to find.",
+          "sourceIds": [
+            "global-tea-hut-2016-12-p17"
+          ]
+        },
+        {
+          "key": "shanping-history",
+          "label": "The girl who was not meant to learn",
+          "text": "Shanping is a Yao village high above the town. Zhu Xuelan was born there in 1971, into a family with its own way of making Liu Bao, and a rule about it. It was never taught to outsiders, and it went to sons, never to daughters.\n\nAt sixteen she learned it anyway, from her mother’s father. She picked before daylight and sat up nights beside the heaped leaf, feeling how warm it was.\n\nThen she broke the other half of the rule and taught anyone who asked, for nothing. If a family had nowhere to work, she brought the lesson to them. When people asked how she would earn a living once everyone knew how, she said that if only she got rich, that was no kind of rich. More than eighty tea makers have learned from her.",
+          "sourceIds": [
+            "xiangcun-zhu-xuelan-2026"
           ]
         },
         {
@@ -9259,7 +9363,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Meiryoku is",
-          "text": "Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.",
+          "text": "Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.\n\nThe name is tea green. Mei is an old word for tea, and ryoku is one way of saying the character for green.",
           "sourceIds": []
         },
         {
@@ -10756,7 +10860,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Okuhikari is",
-          "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.",
+          "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.\n\nHikari is light, so the name reads as late light.",
           "sourceIds": []
         },
         {
@@ -12696,7 +12800,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Saemidori is",
-          "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
+          "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.\n\nThe name is clear green. Sae is brightness and midori is green, for the colour of the young leaf and of the finished tea.",
           "sourceIds": [
             "japan-breeding-review-2026"
           ]
@@ -12777,7 +12881,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Samidori is",
-          "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
+          "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.\n\nThe name is early green, the fresh green of new leaves.\n\nKoyama was the third head of the Uji tea house Yamamasa Koyamaen, and he picked the plant out together with a farmer, Hirano Jinnojo.",
           "sourceIds": [
             "japan-breeding-review-2026",
             "japan-ssr-parentage-2021"
@@ -13316,10 +13420,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "A cultivar with a number for a name",
-          "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.",
+          "text": "Shizu-7132 is a Shizuoka tea plant that officially still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.\n\nThe stalks are thick, which makes the leaf hard to roll.",
           "sourceIds": [
             "coumarin-japan-green-tea-2009"
           ]
+        },
+        {
+          "key": "name-history",
+          "label": "The picker who gave it her name",
+          "text": "A farmer in the hills of Shimizu, Mochizuki Tetsuro, planted this one from the trial gardens because it stood up to disease. The cherry scent was noticed later.\n\nA woman who came to help with the picking heard that the plant had no name. She felt sorry for it, and gave it hers. In Shimizu the tea is still sold as Machiko.",
+          "sourceIds": []
         },
         {
           "key": "aroma-why",
@@ -13994,7 +14104,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Sofu is",
-          "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
+          "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.\n\nThe name is green wind, or fresh breeze.",
           "sourceIds": []
         },
         {
@@ -15403,7 +15513,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Ujihikari is",
-          "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
+          "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.\n\nThe name is light of Uji.",
           "sourceIds": [
             "japan-ssr-parentage-2021"
           ]
@@ -17075,7 +17185,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "first-bush-history",
           "label": "The bush beside the bamboo",
-          "text": "Sugiyama Hikosaburo, a private breeder in Shizuoka, looked for single plants that did better than their neighbours. In 1908 he marked two beside a bamboo grove, one on the north side and one on the south. They became Yabukita, north of the grove, and Yabuminami, south of the grove, and it was the north one that conquered Japan. He had also seen that a good bush’s character is lost when its seed is sown, so that the only way to keep it is to grow it on from cuttings.",
+          "text": "Sugiyama Hikosaburo walked the tea fields in Shizuoka at the end of the 1800s, going from bush to bush, looking for the one better than its neighbours. He crawled about among the bushes so much that people mocked him as the weasel.\n\nIn 1908 he marked two beside a bamboo grove, one on the north side and one on the south. They became Yabukita, north of the grove, and Yabuminami, south of the grove, and it was the north one that conquered Japan. He had also seen that a good bush’s character is lost when its seed is sown, so that the only way to keep it is to grow it on from cuttings.\n\nA rich tea merchant, Otani Kahei, had paid for land where he could test his plants. In 1934, after that support had ended, the land went to the prefecture. Sugiyama was 77. The bushes he had raised there for more than twenty years were pulled up. Accounts say they were burned, or carried off for firewood. He bought land with his own money and began again.\n\nHe died in 1941, before Yabukita was registered, and never saw it cover Japan. The first bush had stood on his family’s own land. It was made a natural monument of the prefecture in 1963, and it now grows near the Shizuoka Prefectural Museum of Art.",
           "sourceIds": [
             "global-tea-hut-2020-07-p13"
           ]
@@ -17922,7 +18032,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Yutakamidori is",
-          "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.",
+          "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.\n\nThe name is rich, plentiful green. At first it was only Y-2, a number in a trial garden in Shizuoka. It was Kagoshima, in the far south, that gave it the name in 1966.",
           "sourceIds": [
             "global-tea-hut-2016-05-p33",
             "japan-breeding-review-2026"
@@ -19517,6 +19627,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2015-12-p25",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "In Search of Liu Bao; Nostalgia in Malaysia",
+      "author": "",
+      "publishedDate": "2015-12",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2016-01-p11",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
@@ -19621,6 +19740,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "publisherRoleLabel": "Specialist editorial",
       "title": "Modern Liu Bao Tea",
       "author": "Wuzhou City Agricultural Bureau",
+      "publishedDate": "2016-12",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2016-12-p29",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "In Search of Liu Bao",
+      "author": "Su Yangchun",
       "publishedDate": "2016-12",
       "url": "https://globalteahut.org"
     },
@@ -20813,6 +20941,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.jiemian.com/article/1880121.html"
     },
     {
+      "sourceId": "jiemian-liubao-labels-2017",
+      "publisher": "Jiemian News",
+      "publisherRoleLabel": "Trade feature",
+      "title": "The famous Liu Bao teas and their codes",
+      "author": "",
+      "publishedDate": "2017-09-02",
+      "url": "https://www.jiemian.com/article/1594587.html"
+    },
+    {
       "sourceId": "jiemian-tea-heads-2017",
       "publisher": "Jiemian News",
       "publisherRoleLabel": "Tea writer",
@@ -21162,6 +21299,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Liu Zhi-Wei and colleagues",
       "publishedDate": "2017",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
+    },
+    {
+      "sourceId": "liupao-aging-2026",
+      "publisher": "Foods",
+      "publisherRoleLabel": "Peer reviewed study",
+      "title": "Sensory and Metabolomic Analysis Reveal the Quality Evolution of Liupao Tea During Long-Term Aging",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://www.mdpi.com/2304-8158/15/11/1851"
     },
     {
       "sourceId": "liupao-piling-du-2022",
@@ -21864,6 +22010,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Ren Xirong and colleagues",
       "publishedDate": "2025",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12157788/"
+    },
+    {
+      "sourceId": "rmzxw-ipoh-liubao-2021",
+      "publisher": "People’s Political Consultative Daily",
+      "publisherRoleLabel": "First-hand account",
+      "title": "Liu Bao in Ipoh, by Liao Jinliang",
+      "author": "Liao Jinliang",
+      "publishedDate": "2021-08-20",
+      "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml"
     },
     {
       "sourceId": "roast-volatiles-2023",
@@ -24123,6 +24278,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Xiang et al.",
       "publishedDate": "2022",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261264"
+    },
+    {
+      "sourceId": "xiangcun-zhu-xuelan-2026",
+      "publisher": "China Rural Revitalization, carried by NetEase",
+      "publisherRoleLabel": "Profile",
+      "title": "Zhu Xuelan, the tea basket girl of Shanping",
+      "author": "",
+      "publishedDate": "2026-08-09",
+      "url": "https://c.m.163.com/news/a/L3SLQE0L0514BL38.html"
     },
     {
       "sourceId": "xiao-2021",

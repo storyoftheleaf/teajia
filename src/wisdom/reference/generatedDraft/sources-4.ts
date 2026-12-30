@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "liu-isotope-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of harvest season and altitude on the traceability of Fenghuang Dancong tea",
+    "author": "Wenwen Liu et al.",
+    "publishedDate": "2025-05",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145680/"
+  },
+  {
+    "sourceId": "liu-theanine-2017",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "L-Theanine Content and Related Gene Expression among Different Tea Plant Tissues and Cultivars",
+    "author": "Liu Zhi-Wei and colleagues",
+    "publishedDate": "2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
+  },
+  {
+    "sourceId": "liubao-zhwiki",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Liupao tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6"
+  },
+  {
+    "sourceId": "liupao-aging-2026",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Peer reviewed study",
+    "title": "Sensory and Metabolomic Analysis Reveal the Quality Evolution of Liupao Tea During Long-Term Aging",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://www.mdpi.com/2304-8158/15/11/1851"
+  },
+  {
     "sourceId": "liupao-aspergillus-cristatus-wang-2022",
     "publisher": "Foods",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -725,6 +761,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12157788/"
   },
   {
+    "sourceId": "rmzxw-ipoh-liubao-2021",
+    "publisher": "People’s Political Consultative Daily",
+    "publisherRoleLabel": "First-hand account",
+    "title": "Liu Bao in Ipoh, by Liao Jinliang",
+    "author": "Liao Jinliang",
+    "publishedDate": "2021-08-20",
+    "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml"
+  },
+  {
     "sourceId": "roast-volatiles-2023",
     "publisher": "Current Research in Food Science",
     "publisherRoleLabel": "Original research",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
-  },
-  {
-    "sourceId": "sina-pasha-visit-2011",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "A visit to Middle Pasha",
-    "author": "",
-    "publishedDate": "2011-10-31",
-    "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
-  },
-  {
-    "sourceId": "sina-zhen-chun-ya",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea collector",
-    "title": "The 1996 Zhen Chun Ya cakes",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
-  },
-  {
-    "sourceId": "sina-zhen-chun-ya-lin",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea collector",
-    "title": "Zhen Chun Ya, with an interview with Lin Zongqi",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_70a43ce2010180rm.html"
-  },
-  {
-    "sourceId": "six-tea-mountains-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Six Great Tea Mountains; Tribute tea)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
-  },
-  {
-    "sourceId": "six-tea-mountains-names-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Six Great Tea Mountains)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
   }
 ];

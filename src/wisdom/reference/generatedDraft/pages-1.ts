@@ -47,6 +47,75 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "aged-liu-bao",
+    "slug": "aged-liu-bao",
+    "kind": "leaf_grade",
+    "label": "Aged Liu Bao",
+    "visibility": "public",
+    "nativeName": "陈年六堡",
+    "parentId": "liu-bao",
+    "classOf": "liu-bao",
+    "leaf": "dark",
+    "sourceIds": [
+      "global-tea-hut-2015-12-p25",
+      "global-tea-hut-2016-12-p29",
+      "global-tea-hut-2016-12-p45",
+      "jiemian-liubao-labels-2017",
+      "liupao-aging-2026",
+      "rmzxw-ipoh-liubao-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What aged Liu Bao is",
+        "sourceIds": []
+      },
+      {
+        "key": "betel-nut",
+        "label": "What the betel nut scent is like",
+        "sourceIds": [
+          "rmzxw-ipoh-liubao-2021"
+        ]
+      },
+      {
+        "key": "ipoh-history",
+        "label": "The canteen vat",
+        "sourceIds": [
+          "global-tea-hut-2016-12-p29",
+          "rmzxw-ipoh-liubao-2021"
+        ]
+      },
+      {
+        "key": "shelters",
+        "label": "Rafts, then air raid shelters",
+        "sourceIds": [
+          "global-tea-hut-2016-12-p45"
+        ]
+      },
+      {
+        "key": "labels",
+        "label": "Reading an old box",
+        "sourceIds": [
+          "jiemian-liubao-labels-2017"
+        ]
+      },
+      {
+        "key": "dating",
+        "label": "Why its age is so hard to prove",
+        "sourceIds": [
+          "global-tea-hut-2015-12-p25"
+        ]
+      },
+      {
+        "key": "taste-why",
+        "label": "Three teas, up to twenty years old",
+        "sourceIds": [
+          "liupao-aging-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "aged-oolong",
     "slug": "aged-oolong",
     "kind": "tea_type",
@@ -893,42 +962,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What people often notice",
         "sourceIds": [
           "wikipedia-en-baimudan-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bai-wen",
-    "slug": "bai-wen",
-    "kind": "cultivar",
-    "label": "Bai Lu",
-    "visibility": "public",
-    "nativeName": "白鷺",
-    "growsIn": "taiwan",
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Bai Lu is",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "Two breeding lines",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "distance-why",
-        "label": "Why it stands apart from Qing Xin",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
         ]
       }
     ]

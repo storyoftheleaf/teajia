@@ -5,6 +5,145 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "oriental-beauty",
+    "slug": "oriental-beauty",
+    "kind": "tea_type",
+    "label": "Oriental Beauty",
+    "visibility": "public",
+    "nativeName": "东方美人",
+    "parentId": "oolong",
+    "madeIn": [
+      "hsinchu"
+    ],
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "cho-2007",
+      "global-tea-hut-2012-06-p1",
+      "mei-2017",
+      "qin-2015",
+      "scott-2020",
+      "wikipedia-dongfang-meiren-2026",
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Oriental Beauty is",
+        "sourceIds": [
+          "cho-2007",
+          "wikipedia-dongfang-meiren-2026",
+          "wikipedia-zh-oriental-beauty-2026"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How it is made",
+        "sourceIds": [
+          "global-tea-hut-2012-06-p1",
+          "wikipedia-zh-oriental-beauty-2026"
+        ]
+      },
+      {
+        "key": "leafhopper-why",
+        "label": "Why a bite makes it smell of honey",
+        "sourceIds": [
+          "cho-2007",
+          "mei-2017",
+          "scott-2020"
+        ]
+      },
+      {
+        "key": "leafhopper-name",
+        "label": "One insect under three names",
+        "sourceIds": [
+          "cho-2007",
+          "qin-2015"
+        ]
+      },
+      {
+        "key": "beauty-history",
+        "label": "The queen in the name",
+        "sourceIds": [
+          "wikipedia-zh-oriental-beauty-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wikipedia-dongfang-meiren-2026",
+          "wikipedia-zh-oriental-beauty-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "osmanthus-scented",
+    "slug": "osmanthus-scented",
+    "kind": "leaf_grade",
+    "label": "Osmanthus scented tea",
+    "visibility": "public",
+    "nativeName": "桂花茶",
+    "classOf": "any",
+    "leaf": "oolong",
+    "sourceIds": [
+      "beta-ionone-2021",
+      "global-tea-hut-2017-04-p21",
+      "osmanthus-black-2026",
+      "osmanthus-longjing-2024",
+      "osmanthus-moisture-2026",
+      "wikipedia-zh-huacha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Flowers lending their scent",
+        "sourceIds": [
+          "osmanthus-longjing-2024",
+          "wikipedia-zh-huacha"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Scenting, yin zhi",
+        "sourceIds": [
+          "osmanthus-black-2026",
+          "wikipedia-zh-huacha"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A Ming recipe",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p21",
+          "wikipedia-zh-huacha"
+        ]
+      },
+      {
+        "key": "living-flower-why",
+        "label": "The flower is still working",
+        "sourceIds": [
+          "osmanthus-moisture-2026"
+        ]
+      },
+      {
+        "key": "natural-why",
+        "label": "Osmanthus smell without osmanthus",
+        "sourceIds": [
+          "beta-ionone-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "osmanthus-black-2026",
+          "osmanthus-longjing-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "pasha",
     "slug": "pasha",
     "kind": "tea_area",
@@ -802,176 +941,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Keemun on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qing-xin",
-    "slug": "qing-xin",
-    "kind": "cultivar",
-    "label": "Qing Xin",
-    "visibility": "public",
-    "nativeName": "青心乌龙",
-    "growsIn": "fujian",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "chen-tea-ppo-2022",
-      "global-tea-hut-2016-09-p29",
-      "global-tea-hut-2018-09-p45",
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-qing-xin"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Qing Xin is",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-qing-xin"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "How it reached Taiwan",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-qing-xin"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "A delicate bush",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p29",
-          "global-tea-hut-2018-09-p45"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p29",
-          "hung-taiwan-native-teas-2026"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Names that look alike",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "hung-taiwan-native-teas-2026"
-        ]
-      },
-      {
-        "key": "altitude-why",
-        "label": "Why the cold matters",
-        "sourceIds": [
-          "chen-tea-ppo-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qing-xin-da-mao",
-    "slug": "qing-xin-da-mao",
-    "kind": "cultivar",
-    "label": "Qing Xin Da Mao",
-    "visibility": "public",
-    "nativeName": "青心大冇",
-    "growsIn": "hsinchu",
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "cho-2007",
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-qing-xin"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Qing Xin Da Mao is",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "An old strain of the north",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-qing-xin"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Oriental Beauty and more",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "hung-taiwan-native-teas-2026"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not a form of Qing Xin",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "leafhopper-why",
-        "label": "What the making adds to a bitten leaf",
-        "sourceIds": [
-          "cho-2007"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qing-xin-gan-zhi",
-    "slug": "qing-xin-gan-zhi",
-    "kind": "cultivar",
-    "label": "Qing Xin Gan Zi",
-    "visibility": "public",
-    "nativeName": "青心柑仔",
-    "growsIn": "taiwan",
-    "leaf": "green",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-zh-sanxia"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The green tea bush of Sanxia",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "sanxia-history",
-        "label": "How Sanxia turned it green",
-        "sourceIds": [
-          "wikipedia-zh-sanxia"
-        ]
-      },
-      {
-        "key": "amino-why",
-        "label": "Full of the savoury acids",
-        "sourceIds": [
-          "hung-taiwan-native-teas-2026"
-        ]
       }
     ]
   }
