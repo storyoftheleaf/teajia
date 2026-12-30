@@ -3,6 +3,35 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "single-bush:definition",
+    "pageId": "single-bush",
+    "sectionKey": "definition",
+    "label": "What single bush means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "single-bush"
+    },
+    "terms": [
+      {
+        "original": "单株",
+        "pinyin": "dānzhū",
+        "gloss": "single plant"
+      },
+      {
+        "original": "单丛",
+        "pinyin": "dāncóng",
+        "gloss": "single bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "What single bush means",
+    "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "single-bush:why-valued",
     "pageId": "single-bush",
     "sectionKey": "why-valued",

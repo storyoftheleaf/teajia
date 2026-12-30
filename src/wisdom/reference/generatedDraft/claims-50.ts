@@ -5,6 +5,47 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "meiryoku:parentage-why",
+    "pageId": "meiryoku",
+    "sectionKey": "parentage-why",
+    "label": "A father who may not be the one on record",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "meiryoku"
+    },
+    "terms": [
+      {
+        "original": "やまとみどり",
+        "pinyin": "Yamatomidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage as read by DNA",
+    "text": "Meiryoku was recorded as Yabukita crossed with Yamatomidori. A tea flower is nearly always fertilised by another bush, though, and a breeder can be surer of the bush the seed was picked from than of the pollen that reached it. DNA markers test the record: at each point on the genome a child must share one copy with each parent. For Meiryoku the mother stands, but the father seems to be Z1, a numbered breeding plant, and not Yamatomidori. Mistakes of this kind are usually on the father’s side, for the simple reason that pollen moves and seed does not.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Parentage as read by DNA",
+        "text": "Meiryoku was recorded as Yabukita crossed with Yamatomidori. A tea flower is nearly always fertilised by another bush, though, and a breeder can be surer of the bush the seed was picked from than of the pollen that reached it. DNA markers test the record: at each point on the genome a child must share one copy with each parent. For Meiryoku the mother stands, but the father seems to be Z1, a numbered breeding plant, and not Yamatomidori. Mistakes of this kind are usually on the father’s side, for the simple reason that pollen moves and seed does not.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study text opened: Yabukita x Z1, and paternal errors commoner than maternal",
+        "evidenceIds": [
+          "EVIDENCE-AE1BFECAE462C816908ED33A",
+          "EVIDENCE-3E70FF2F32FC777A00D17B88"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "meiryoku:plant",
     "pageId": "meiryoku",
     "sectionKey": "plant",
@@ -906,49 +947,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-5F496A300F5E710FC8FA80B0"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "menghai-county:county-and-factory",
-    "pageId": "menghai-county",
-    "sectionKey": "county-and-factory",
-    "label": "Menghai the place, Menghai Tea Factory the maker",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "menghai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "勐海茶厂",
-        "pinyin": "Měnghǎi Cháchǎng",
-        "gloss": "Menghai Tea Factory"
-      },
-      {
-        "original": "大益",
-        "pinyin": "Dàyì",
-        "gloss": "Dayi"
-      }
-    ],
-    "rev": 1,
-    "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
-    "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
-        "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

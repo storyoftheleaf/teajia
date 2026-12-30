@@ -3,6 +3,27 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "qi-lan:travels",
+    "pageId": "qi-lan",
+    "sectionKey": "travels",
+    "label": "Up into Wuyi and south to Hainan",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "spread and other uses",
+    "text": "Qi Lan has since moved well away from home. In the Wuyi Mountains it is made as rock oolong, a mild cup with a sweet, nutty smell. It is also grown on Hainan island, far to the south, where one study made it into red tea. Qi Lan on a label therefore does not say by itself where the leaf grew or how it was made, and the origin is worth reading beside the name.",
+    "sourceIds": [
+      "qilan-wuyi-hainan-2026",
+      "wikipedia-qilan"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "qi-lan:white-bud",
     "pageId": "qi-lan",
     "sectionKey": "white-bud",
@@ -923,38 +944,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2016-09-p29",
       "global-tea-hut-2018-09-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin:relatives",
-    "pageId": "qing-xin",
-    "sectionKey": "relatives",
-    "label": "Names that look alike",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "青心大冇",
-        "pinyin": "qing xin da mao",
-        "gloss": "the Oriental Beauty bush"
-      },
-      {
-        "original": "青心柑仔",
-        "pinyin": "qing xin gan zi",
-        "gloss": "the Sanxia green tea bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lookalike names and relatives",
-    "text": "Three Taiwan bushes begin with the words Qing Xin and are different plants: this one, Qing Xin Da Mao of Oriental Beauty, and Qing Xin Gan Zi of Sanxia green tea. A closer relative goes by another name. In DNA tests Si Ji Chun sits much nearer to Qing Xin than Taiwan's teas usually sit to each other. Qing Xin is also the father of TTES 19 and TTES 20, two oolong cultivars released in 2004.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026"
     ],
     "reviewState": "approved"
   }

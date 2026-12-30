@@ -5,6 +5,51 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "lao-xian-weng:definition",
+    "pageId": "lao-xian-weng",
+    "sectionKey": "definition",
+    "label": "The old immortal",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "lao-xian-weng"
+    },
+    "terms": [
+      {
+        "original": "老仙翁",
+        "pinyin": "lao xian weng",
+        "gloss": "old immortal"
+      }
+    ],
+    "rev": 2,
+    "scope": "Name, scent family and the mother tree",
+    "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, scent family and the mother tree",
+        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on name, scent family and the loss of the tree",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Name, scent family and the mother tree",
+        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reports conflict on the mother tree, so the page now says so; wording suggested by the reader",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "lao-xian-weng:dna-why",
     "pageId": "lao-xian-weng",
     "sectionKey": "dna-why",
@@ -911,64 +956,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "li-shan:soldiers-story",
-    "pageId": "li-shan",
-    "sectionKey": "soldiers-story",
-    "label": "A hundred soldiers on foot",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan",
-        "lishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福壽山農場",
-        "pinyin": "fúshòushān nóngchǎng",
-        "gloss": "Fushoushan Farm"
-      },
-      {
-        "original": "榮民",
-        "pinyin": "róngmín",
-        "gloss": "retired soldiers"
-      },
-      {
-        "original": "總統茶",
-        "pinyin": "zǒngtǒng chá",
-        "gloss": "the president’s tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the autumn of 1957, before the road was open, a party of old soldiers walked up here from Guguan. A hundred was the official number, though there were really fewer. They had come to Taiwan with the army that lost the war in China, most of them were single, and they couldn’t go home. They had been picked for being strong, and each man carried dry food for three days. On the third day they came out onto open grassland and stopped.\n\nThey split into five groups, built huts, and named their camps after the great dynasties: Zhou, Han, Tang, Song and Ming. The first job was vegetables, to feed the men who were building the road up behind them. Then they tried fruit, and failed for years. In the early 1960s the peaches, plums and pears did well at last, and Li Shan was known for them all over Taiwan.\n\nThe place is called Fushoushan Farm. It planted tea too, in the 1970s or in 1980, depending on who is telling it, and others on the mountain followed. One president after another served the farm’s tea to guests from abroad, so people call it the president’s tea.",
-    "sourceIds": [
-      "taiwan-tea-news-dayuling-2014",
-      "wikipedia-zh-fushoushan",
-      "wikipedia-zh-lishan-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In the autumn of 1957, before the road was open, a party of old soldiers walked up here from Guguan. A hundred was the official number, though there were really fewer. They had come to Taiwan with the army that lost the war in China, most of them were single, and they couldn’t go home. They had been picked for being strong, and each man carried dry food for three days. On the third day they came out onto open grassland and stopped.\n\nThey split into five groups, built huts, and named their camps after the great dynasties: Zhou, Han, Tang, Song and Ming. The first job was vegetables, to feed the men who were building the road up behind them. Then they tried fruit, and failed for years. In the early 1960s the peaches, plums and pears did well at last, and Li Shan was known for them all over Taiwan.\n\nThe place is called Fushoushan Farm. It planted tea too, in the 1970s or in 1980, depending on who is telling it, and others on the mountain followed. One president after another served the farm’s tea to guests from abroad, so people call it the president’s tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-A2E2B8A2E7A5C93F24ABD490",
-          "EVIDENCE-A990AB65D866DE5FA9623D3A",
-          "EVIDENCE-3DD0595FAB5B4F85A9D9860A",
-          "EVIDENCE-0725E5F24AA4A62E435EC3AF"
-        ]
       }
     ],
     "pageVisibility": "public"

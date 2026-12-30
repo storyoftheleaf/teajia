@@ -3,6 +3,30 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "oil-tea:one-chopstick",
+    "pageId": "oil-tea",
+    "sectionKey": "one-chopstick",
+    "label": "One chopstick",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "oil-tea"
+    },
+    "terms": [
+      {
+        "original": "一空二圆三方四甜",
+        "pinyin": "yī kōng èr yuán sān fāng sì tián",
+        "gloss": "one empty, two round, three square, four sweet"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In a Dong house in Sanjiang you can’t have just one bowl. One is an insult. Three is the least a guest can drink.\n\nThe hostess fills the bowls and passes them round, and as soon as yours is empty it is filled again. To say you have had enough, you lay your chopstick across the top. Leave it anywhere else and another bowl is coming.\n\nIt really is one chopstick. In the old days a guest was given just one, to say that everyone at the fire was of one heart.\n\nAt New Year there are four bowls, and they have names. The first is empty, just the broth with its puffed rice. The second is round, with little rice balls in it. The third is square, with pieces of rice cake. The fourth is sweet.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "oil-tea:other-oil-tea",
     "pageId": "oil-tea",
     "sectionKey": "other-oil-tea",
@@ -916,33 +940,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-dongfang-meiren-2026",
       "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "osmanthus-scented:definition",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "definition",
-    "label": "Flowers lending their scent",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [
-      {
-        "original": "桂花",
-        "pinyin": "gui hua",
-        "gloss": "sweet osmanthus"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea scented with Osmanthus fragrans",
-    "text": "Osmanthus tea is finished tea that has taken up the smell of fresh sweet osmanthus, gui hua, a small flower with a strong sweet scent. Tea leaf readily absorbs odours, and scenting puts that habit to work: tea and fresh flowers are shut in together, and the spent flowers are then sifted out. It is a second making, done on a tea that was already complete.",
-    "sourceIds": [
-      "osmanthus-longjing-2024",
-      "wikipedia-zh-huacha"
     ],
     "reviewState": "approved"
   }

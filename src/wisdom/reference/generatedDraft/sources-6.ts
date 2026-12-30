@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-huang-pian-2017",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Plain on the outside, gentle inside: yellow leaf",
+    "author": "",
+    "publishedDate": "2017-12-21",
+    "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html"
+  },
+  {
     "sourceId": "sina-japanese-tea-places",
     "publisher": "Sina",
     "publisherRoleLabel": "Tea guide",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017-10-21",
     "url": "https://www.sohu.com/a/199275563_488807"
-  },
-  {
-    "sourceId": "sohu-yuhua-sixty-2019",
-    "publisher": "Nanjing tea fair report, on Sohu",
-    "publisherRoleLabel": "News feature",
-    "title": "Sixty years of Yuhua tea",
-    "author": "",
-    "publishedDate": "2019-05-03",
-    "url": "https://www.sohu.com/a/311610595_120010786"
   }
 ];

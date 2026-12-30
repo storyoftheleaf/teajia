@@ -190,12 +190,21 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "南投",
     "parentId": "taiwan",
     "leaf": "oolong-rolled",
-    "sourceIds": [],
+    "sourceIds": [
+      "peoples-daily-veterans-2013"
+    ],
     "sections": [
       {
         "key": "where-it-is",
         "label": "Where Nantou is",
         "sourceIds": []
+      },
+      {
+        "key": "road-story",
+        "label": "The soldiers who stayed on the mountain",
+        "sourceIds": [
+          "peoples-daily-veterans-2013"
+        ]
       },
       {
         "key": "why-people-value-it",

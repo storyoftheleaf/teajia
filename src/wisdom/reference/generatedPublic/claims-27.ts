@@ -3,6 +3,69 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "kunming-tea-factory:chen-peiren-story",
+    "pageId": "kunming-tea-factory",
+    "sectionKey": "chen-peiren-story",
+    "label": "The man they left off the list",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "kunming"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陈佩仁",
+        "pinyin": "chén pèirén",
+        "gloss": "Chen Peiren"
+      }
+    ],
+    "rev": 1,
+    "scope": "Told by a later factory where Chen worked, with a second account beside it.",
+    "text": "People who drink a lot of ripe pu'er talk about two old tastes, Menghai's and Kunming's. Kunming's first tonne was made by a man who wasn't allowed to go and learn how.\n\nChen Peiren grew up in his father's tea shop in Kunming. In the 1940s they noticed another shop selling a strange red tea that the city's Cantonese loved. It looked like tea that had been rained on. The Chens bought some, decided somebody had done it on purpose, and worked out how to make it themselves. But they had nobody to sell it to.\n\nIn 1956 the shop was folded into the state factory. The father went to the warehouse and the son to the tasting room.\n\nIn 1973 the province chose people to go to Guangdong and learn wet piling. The Kunming factory put Chen on its list. The company crossed him off, because his family had owned a shop and that made him a capitalist.\n\nSo he asked the factory for a tonne of old, coarse leaf that had gone damp in storage, and he did what he had done as a young man. It worked, and the tea was sold to Hong Kong. The people who had made the trip came home and failed several times, until they changed the warm water for cold.\n\nThe story of the list comes from a later Kunming factory where Chen was chief tea maker. A second account agrees that he went first, and that the group went to Guangdong because one man's tonne wasn't enough.",
+    "sourceIds": [
+      "sohu-chuncheng-factory-2024",
+      "sohu-kunming-ripe-tea-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kunming-tea-factory:maker-history",
+    "pageId": "kunming-tea-factory",
+    "sectionKey": "maker-history",
+    "label": "A city factory that is gone",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "kunming"
+      ]
+    },
+    "terms": [
+      {
+        "original": "复兴茶厂",
+        "pinyin": "fuxing chachang",
+        "gloss": "revival tea factory"
+      }
+    ],
+    "rev": 1,
+    "scope": "the factory from founding to closure",
+    "text": "Kunming Tea Factory began in 1938 as the Fuxing Tea Factory and was named the Kunming factory in 1960, under the Yunnan branch of the state tea company. It made brick tea for northern Yunnan and some Tibetan areas, and later ripe bricks for export. It stopped production in 1992 and closed for good in 1994, once its stock was cleared.",
+    "sourceIds": [
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "kunming-tea-factory:piling-why",
     "pageId": "kunming-tea-factory",
     "sectionKey": "piling-why",
@@ -902,41 +965,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, though the dates given for it differ. Late in the Ming, they say, an army passed through Tongmu in picking season and stopped for the night. The soldiers slept on the fresh leaf. By morning it had begun to turn red. The villagers had little choice, so they rolled it, dried it over burning pine, and carried it 45 kilometres to the market at Xingcun, where they sold it cheaply. The next year a buyer came back asking for more, and offered two or three times the price. In some tellings the leaf had spoiled, and the buyers were Dutch. The story is told, not recorded.\n\nA reporter who went to the village thought the weather explained more than the soldiers. A tea maker there told of one season with two clear days in a month. Leaf that has to be dried needs a fire, and pine is what grows on the mountain.\n\nThe tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
     "sourceIds": [
       "sanlian-tongmu-red-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lapsang:leaf",
-    "pageId": "lapsang",
-    "sectionKey": "leaf",
-    "label": "Tea trees that grow half wild",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Red",
-      "name_any": [
-        "lapsang",
-        "zhengshan",
-        "souchong",
-        "xiaozhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "野茶",
-        "pinyin": "yě chá",
-        "gloss": "wild tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "The tea trees around Tongmu, high in the Wuyi reserve, grow scattered on the slopes among the forest, more like something wild than a garden. People there call it ye cha, wild tea.",
-    "sourceIds": [
-      "paper-tongmu-park-2019"
     ],
     "reviewState": "approved"
   }

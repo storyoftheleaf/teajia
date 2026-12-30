@@ -3,6 +3,44 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "huang-pian:leaf-age-why",
+    "pageId": "huang-pian",
+    "sectionKey": "leaf-age-why",
+    "label": "What changes as a leaf grows old",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chemistry of fresh leaf by position on the shoot; not a test of finished huang pian.",
+    "text": "A leaf's chemistry shifts with its place on the shoot. A 2016 study compared tea leaves from young to mature and found that nitrogen fell steadily, mainly because caffeine and amino acids dropped away. Soluble sugar fell as well, while starch built up. Less caffeine, which is bitter, fits the mild cup people describe in yellow leaf. The sweetness they also describe is harder to explain, because the mature leaf in that study had less free sugar than the young, not more. It may simply be easier to taste when there is less bitterness in the way. The study measured fresh leaf, not finished huang pian.",
+    "sourceIds": [
+      "li-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-pian:notice",
+    "pageId": "huang-pian",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "In huang pian people often notice a mild, sweet cup with little bitterness and a lighter body than the same tea made from young shoots.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "huang-pian:shennong-story",
     "pageId": "huang-pian",
     "sectionKey": "shennong-story",
@@ -922,35 +960,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Huqiu is a town of Anxi county in southern Fujian. Its name began with the village where the town government sits, Hu Qiu, lake mound, a spot ringed by hills on four sides like a lake. It was later dressed up into the characters that echo Tiger Hill, the well known sight at Suzhou. Luoyan and Meizhuang are among its eighteen villages.",
     "sourceIds": [
       "wiki-huqiu-town-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ilam-tea:border-story",
-    "pageId": "ilam-tea",
-    "sectionKey": "border-story",
-    "label": "Tea that became Darjeeling",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "nepal",
-        "ilam"
-      ],
-      "name_any": [
-        "ilam",
-        "nepal",
-        "nepali"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "For more than a hundred years Ilam had tea gardens and no factory. The leaf was taken over the border and sold in Darjeeling. The bushes there were getting old, and the factories were glad to have it.\n\nSo some of what people drank as Darjeeling had grown in Nepal, and hardly anyone had heard of Ilam. It got its first factory in 1978.",
-    "sourceIds": [
-      "wikipedia-nepali-tea"
     ],
     "reviewState": "approved"
   }

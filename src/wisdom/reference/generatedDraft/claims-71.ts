@@ -5,6 +5,91 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "shui-xian:old-bush-why",
+    "pageId": "shui-xian",
+    "sectionKey": "old-bush-why",
+    "label": "What the old bushes smell of",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "老丛",
+        "pinyin": "lǎo cóng",
+        "gloss": "old bush"
+      },
+      {
+        "original": "丛味",
+        "pinyin": "cóng wèi",
+        "gloss": "cong flavour, old-bush flavour"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma chemistry of old-bush Wuyi Shui Xian",
+    "text": "The scent people look for in old-bush Shui Xian is called cong flavour. A 2025 study had a trained panel taste 12 such Wuyi teas, and they described it as woody, like the leaf that wraps rice dumplings, and like sticky rice. Earlier papers also speak of moss, but this panel found none. When the compounds were smelled one at a time, none was the flavour on its own. Theaspirone and delta-decalactone gave the woody side and 2-acetylpyrrole the rice. The paper calls the flavour especially typical of Shui Xian over 50 years old, without showing what age does to make it.",
+    "sourceIds": [
+      "zheng-laocong-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma chemistry of old-bush Wuyi Shui Xian",
+        "text": "The scent people look for in old-bush Shui Xian is called cong flavour. A 2025 study had a trained panel taste 12 such Wuyi teas, and they described it as woody, like the leaf that wraps rice dumplings, and like sticky rice. Earlier papers also speak of moss, but this panel found none. When the compounds were smelled one at a time, none was the flavour on its own. Theaspirone and delta-decalactone gave the woody side and 2-acetylpyrrole the rice. The paper calls the flavour especially typical of Shui Xian over 50 years old, without showing what age does to make it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: panel, 12 samples, no moss, compounds and 50 years checked",
+        "evidenceIds": [
+          "EVIDENCE-4F4BD8FD10242CC73A356CDC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-xian:parentage-why",
+    "pageId": "shui-xian",
+    "sectionKey": "parentage-why",
+    "label": "Three sets of chromosomes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "三倍体",
+        "pinyin": "sān bèi tǐ",
+        "gloss": "triploid"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetic make-up and ancestry",
+    "text": "Most tea plants carry two sets of chromosomes. Shui Xian is a natural triploid, with three. A 2021 study read its chloroplast DNA, which passes down the mother's side, and found it very close to ordinary small-leaf Chinese tea, so the mother's line is Camellia sinensis. Yet it lacked a stretch of 335 letters that none of 292 other tea cultivars lacked, while four other Camellia species lacked it too. The authors concluded that the bush arose from a cross between two parental species, with some exchange between camellias along the way. Which plants they were is still unknown.",
+    "sourceIds": [
+      "li-cp-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic make-up and ancestry",
+        "text": "Most tea plants carry two sets of chromosomes. Shui Xian is a natural triploid, with three. A 2021 study read its chloroplast DNA, which passes down the mother's side, and found it very close to ordinary small-leaf Chinese tea, so the mother's line is Camellia sinensis. Yet it lacked a stretch of 335 letters that none of 292 other tea cultivars lacked, while four other Camellia species lacked it too. The authors concluded that the bush arose from a cross between two parental species, with some exchange between camellias along the way. Which plants they were is still unknown.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: 292 cultivars, 335 letters, two parental species",
+        "evidenceIds": [
+          "EVIDENCE-7A2A1E52978BAAA77F468F43"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "shui-xian:plant",
     "pageId": "shui-xian",
     "sectionKey": "plant",
@@ -864,95 +949,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-20959E5CD5C6BC9E336AC30D",
           "EVIDENCE-05DBBAECE52E1A188487AE13",
           "EVIDENCE-0A41C6DD1CE29749930A1D49"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "small-yellow-mark:definition",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "definition",
-    "label": "What the name means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "small-yellow-mark"
-    },
-    "terms": [
-      {
-        "original": "小黄印",
-        "pinyin": "xiao huang yin",
-        "gloss": "small yellow mark"
-      },
-      {
-        "original": "印级茶",
-        "pinyin": "yin ji cha",
-        "gloss": "mark grade tea, the colour named cakes"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name",
-    "text": "Small Yellow Mark, xiao huang yin, is a collectors' name for a raw pu'er cake of the state factory years, told apart by a yellow print on the wrapper. The state tea company's emblem is a ring of characters with the character for tea in the middle. On the older mark cakes the colour of that middle character helped tell one family from another: red on the Red Mark, green on the cakes called Blue Mark. Yellow Mark is a wrapper name of the same sort. It does not tell you the mountain, the age of the trees or the grade of the leaf.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2018-12-p53"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the name",
-        "text": "Small Yellow Mark, xiao huang yin, is a collectors' name for a raw pu'er cake of the state factory years, told apart by a yellow print on the wrapper. The state tea company's emblem is a ring of characters with the character for tea in the middle. On the older mark cakes the colour of that middle character helped tell one family from another: red on the Red Mark, green on the cakes called Blue Mark. Yellow Mark is a wrapper name of the same sort. It does not tell you the mountain, the age of the trees or the grade of the leaf.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Emblem and colour of the middle character opened in two articles; yellow print agreed in three places",
-        "evidenceIds": [
-          "EVIDENCE-9DB117A631E8F4BF82ADD376",
-          "EVIDENCE-4EBB68A2AA4770AE9B03ABA7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "small-yellow-mark:faded-ink-story",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "faded-ink-story",
-    "label": "It used to be green",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "small-yellow-mark"
-    },
-    "terms": [
-      {
-        "original": "小黄印",
-        "pinyin": "xiǎo huáng yìn",
-        "gloss": "Small Yellow Mark"
-      }
-    ],
-    "rev": 1,
-    "scope": "One collector’s explanation of the name.",
-    "text": "This is a thick, sweet old tea, with a clear camphor scent when it has been stored well. The yellow it is named after wasn't meant to be there.\n\nWhen these cakes were wrapped in the 1970s, the character for tea in the middle of the mark was printed in green. Over the years the ink reacted with the air and turned yellow. Collectors already named cakes by the colour of that character, so this became a Yellow Mark. It was pressed in a smaller mould than the older cakes, so it became the small one.\n\nNothing on the wrapper says so. It says Yunnan Seven Sons Tea Cake, like many others. That is useful to know, because once the name was famous other people began to print Small Yellow Mark on their own wrappers, in large characters, for buyers who were looking for one.",
-    "sourceIds": [
-      "sina-small-yellow-mark-2013"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One collector’s explanation of the name.",
-        "text": "This is a thick, sweet old tea, with a clear camphor scent when it has been stored well. The yellow it is named after wasn't meant to be there.\n\nWhen these cakes were wrapped in the 1970s, the character for tea in the middle of the mark was printed in green. Over the years the ink reacted with the air and turned yellow. Collectors already named cakes by the colour of that character, so this became a Yellow Mark. It was pressed in a smaller mould than the older cakes, so it became the small one.\n\nNothing on the wrapper says so. It says Yunnan Seven Sons Tea Cake, like many others. That is useful to know, because once the name was famous other people began to print Small Yellow Mark on their own wrappers, in large characters, for buyers who were looking for one.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-D4497768E246CC05A683E4D4",
-          "EVIDENCE-DD555D861D8DE1A8FC387572",
-          "EVIDENCE-C02635B0BB0752B096A9FA60"
         ]
       }
     ],

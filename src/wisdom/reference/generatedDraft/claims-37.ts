@@ -5,6 +5,99 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jingmai:listing",
+    "pageId": "jingmai",
+    "sectionKey": "listing",
+    "label": "The road to World Heritage",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶林",
+        "pinyin": "gǔ chálín",
+        "gloss": "old tea forest"
+      },
+      {
+        "original": "世界文化遗产",
+        "pinyin": "shìjiè wénhuà yíchǎn",
+        "gloss": "World Cultural Heritage"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dates and counts of the listing",
+    "text": "It took Jingmai thirteen years to be listed. In 2012 the old tea farming of Pu'er, Jingmai's gardens with it, was named a globally important agricultural heritage system. The mountain joined China's waiting list that same year and became a nationally protected monument in 2013. On 17 September 2023 it was inscribed, the first World Heritage site with tea as its subject. The old tea trees inside the listed ground are estimated at more than 1.2 million.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "zhwiki-jingmai-landscape-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dates and counts of the listing",
+        "text": "It took Jingmai thirteen years to be listed. In 2012 the old tea farming of Pu'er, Jingmai's gardens with it, was named a globally important agricultural heritage system. The mountain joined China's waiting list that same year and became a nationally protected monument in 2013. On 17 September 2023 it was inscribed, the first World Heritage site with tea as its subject. The old tea trees inside the listed ground are estimated at more than 1.2 million.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Dates checked in the current entry; the 2012 farming listing corrected to all of Puer",
+        "evidenceIds": [
+          "EVIDENCE-D14F5C6923D7CC5209CB8A2D",
+          "EVIDENCE-C0C7C2C54C48054AF7677803",
+          "EVIDENCE-0364AA4CD4474332D911B17D",
+          "EVIDENCE-89E342D08E0882B8FED815D7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:nearly-lost",
+    "pageId": "jingmai",
+    "sectionKey": "nearly-lost",
+    "label": "The elder who said stop",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "苏国文",
+        "pinyin": "sū guówén",
+        "gloss": "Su Guowen"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-98877FFBDD48CE86F555E7A3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jingmai:pests-why",
     "pageId": "jingmai",
     "sectionKey": "pests-why",
@@ -884,60 +977,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
         "evidenceIds": [
           "EVIDENCE-7D4EC4BBB1F89DE76CFF467B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jinuo-mountain:story",
-    "pageId": "jinuo-mountain",
-    "sectionKey": "story",
-    "label": "The people who were left behind",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "攸乐",
-        "pinyin": "yōulè",
-        "gloss": "Youle"
-      },
-      {
-        "original": "操腰",
-        "pinyin": "cāoyāo",
-        "gloss": "Caoyao"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
-    "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p41",
-      "jino-people-zhwiki",
-      "sina-jino-mountain"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
-        "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
-        "evidenceIds": [
-          "EVIDENCE-01270B6FA3FF6B6E1833178A",
-          "EVIDENCE-A8FD7122811327628B68341A",
-          "EVIDENCE-625906A4FE1E6FB638F65957",
-          "EVIDENCE-F27E242C161462AE3AF22B4C",
-          "EVIDENCE-66AF31F99A215A0BBD1EDF51"
         ]
       }
     ],

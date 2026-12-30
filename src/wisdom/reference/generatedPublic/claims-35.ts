@@ -3,6 +3,35 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "miang:backup-plan-story",
+    "pageId": "miang",
+    "sectionKey": "backup-plan-story",
+    "label": "The tea in their backup plan",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "thailand",
+        "northern thailand"
+      ],
+      "name_any": [
+        "miang",
+        "mieng",
+        "meang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Mae Kampong is a village of about four hundred people in the mountains near Chiang Mai, in the north of Thailand. The first families came more than a hundred years ago, looking for a good place to grow tea. They chew it. It’s called miang.\n\nWhen researchers asked people there, more than nine people in ten said they had some every day. Most of them were old. One woman remembered that her parents kept it in their mouths while they smoked, “just like a lollipop”. A man said that sour miang and a cigarette belonged together. He’d given up smoking, and after that he didn’t chew nearly as much.\n\nThe big leaves go into pillows. If you’re tired, a woman explained, you just sleep on it.\n\nNow tourists come to the village. One day a woman had gone out to pick tea, and around noon the village chief called her. Somebody wanted a room. She had to run home and clean it.\n\nShe liked the money. But tourists come and go, she said, and miang is always there. You put it away for a year, and when you sell it, you have savings.\n\nFewer people want it than before. One of the farmers knows that, and he still won’t clear his field. “Miang is my backup plan,” he said.",
+    "sourceIds": [
+      "miang-mae-kampong-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "miang:definition",
     "pageId": "miang",
     "sectionKey": "definition",

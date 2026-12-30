@@ -5,6 +5,49 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "phoenix-mountain:old-trees",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "old-trees",
+    "label": "The old trees",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶树",
+        "pinyin": "gǔ cháshù",
+        "gloss": "old tea tree"
+      },
+      {
+        "original": "宋种",
+        "pinyin": "Sòngzhǒng",
+        "gloss": "Song variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
+    "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
+        "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "phoenix-mountain:people",
     "pageId": "phoenix-mountain",
     "sectionKey": "people",
@@ -916,66 +959,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-821949965B7D23438E8D9262",
           "EVIDENCE-56BBAE079847F4E73A577425"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pingyang-huang-tang:definition",
-    "pageId": "pingyang-huang-tang",
-    "sectionKey": "definition",
-    "label": "Yellow three times",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "pingyang",
-        "wenzhou"
-      ],
-      "name_any": [
-        "huang tang",
-        "pingyang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "平陽黃湯",
-        "pinyin": "píngyáng huáng tāng",
-        "gloss": "Pingyang yellow soup"
-      },
-      {
-        "original": "九烘九悶",
-        "pinyin": "jiǔ hōng jiǔ mèn",
-        "gloss": "nine warmings, nine closings"
-      },
-      {
-        "original": "悶黃",
-        "pinyin": "mèn huáng",
-        "gloss": "closing the leaf up warm until it yellows"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The name means Pingyang yellow soup, and soup is just the old word for the liquor. The leaf is small, a bud with one or two leaves, thin and tight. The dry leaf is yellow, the cup is the color of apricots and the wet leaf is a soft yellow too. It smells of young sweet corn.\n\nYellow tea is green tea that has been shut up warm and damp until it turns. Most makers do that once or a few times. Here one maker does it nine times, warming the leaf over the fire and then closing it up again, nine rounds in all.",
-    "sourceIds": [
-      "netease-pingyang-2022",
-      "sohu-pingyang-visit-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The name means Pingyang yellow soup, and soup is just the old word for the liquor. The leaf is small, a bud with one or two leaves, thin and tight. The dry leaf is yellow, the cup is the color of apricots and the wet leaf is a soft yellow too. It smells of young sweet corn.\n\nYellow tea is green tea that has been shut up warm and damp until it turns. Most makers do that once or a few times. Here one maker does it nine times, warming the leaf over the fire and then closing it up again, nine rounds in all.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-463F72EC4780D2C43A023DA7",
-          "EVIDENCE-CEE477EE4634EEE8F29E7577"
         ]
       }
     ],

@@ -3,6 +3,35 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "ilam-tea:border-story",
+    "pageId": "ilam-tea",
+    "sectionKey": "border-story",
+    "label": "Tea that became Darjeeling",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "nepal",
+        "ilam"
+      ],
+      "name_any": [
+        "ilam",
+        "nepal",
+        "nepali"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "For more than a hundred years Ilam had tea gardens and no factory. The leaf was taken over the border and sold in Darjeeling. The bushes there were getting old, and the factories were glad to have it.\n\nSo some of what people drank as Darjeeling had grown in Nepal, and hardly anyone had heard of Ilam. It got its first factory in 1978.",
+    "sourceIds": [
+      "wikipedia-nepali-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ilam-tea:definition",
     "pageId": "ilam-tea",
     "sectionKey": "definition",
@@ -903,62 +932,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2017-04-p53",
       "wiki-jianou-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiang-hua-xiang:definition",
-    "pageId": "jiang-hua-xiang",
-    "sectionKey": "definition",
-    "label": "The ginger flower scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jiang-hua-xiang"
-    },
-    "terms": [
-      {
-        "original": "姜花香",
-        "pinyin": "jiang hua xiang",
-        "gloss": "ginger flower fragrance"
-      },
-      {
-        "original": "姜母香",
-        "pinyin": "jiang mu xiang",
-        "gloss": "ginger root fragrance"
-      },
-      {
-        "original": "通天香",
-        "pinyin": "tong tian xiang",
-        "gloss": "fragrance that reaches the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, meaning and the strain named for it",
-    "text": "Jiang Hua Xiang is the ginger flower scent of Phoenix Dancong, one of the ten the trade counts. The flower is the white ginger lily, not the kitchen root. Some lists call the same scent Jiang Mu Xiang, after mature ginger root, for the light warmth some people find in the liquor, while others keep the root and the flower apart as different bushes. Tong Tian Xiang, the scent that reaches the sky, is the strain most often named for it.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiang-hua-xiang:strains",
-    "pageId": "jiang-hua-xiang",
-    "sectionKey": "strains",
-    "label": "Two plants behind one scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jiang-hua-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two strains in one isotope study",
-    "text": "A 2025 study compared twelve Dancong plants and placed two of them under ginger flower: Xia Pu Jiang Xiang and Nan Jiang Xiang. They fell into one group with the orchid plant Zhi Lan Xiang, apart from the gardenia bushes. The measure was the balance of light and heavy atoms in the leaf, which is used to tell where and how a tea grew, so it shows likeness and not family.",
-    "sourceIds": [
-      "liu-isotope-2025"
     ],
     "reviewState": "approved"
   }

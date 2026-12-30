@@ -3,6 +3,41 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "lapsang:leaf",
+    "pageId": "lapsang",
+    "sectionKey": "leaf",
+    "label": "Tea trees that grow half wild",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Red",
+      "name_any": [
+        "lapsang",
+        "zhengshan",
+        "souchong",
+        "xiaozhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "野茶",
+        "pinyin": "yě chá",
+        "gloss": "wild tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The tea trees around Tongmu, high in the Wuyi reserve, grow scattered on the slopes among the forest, more like something wild than a garden. People there call it ye cha, wild tea.",
+    "sourceIds": [
+      "paper-tongmu-park-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "lapsang:making",
     "pageId": "lapsang",
     "sectionKey": "making",
@@ -923,45 +958,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-ionone-2026",
       "yao-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "liu-an:an-cha-wild",
-    "pageId": "liu-an",
-    "sectionKey": "an-cha-wild",
-    "label": "What wild means on An Cha",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "liu",
-        "luan",
-        "an"
-      ]
-    },
-    "terms": [
-      {
-        "original": "荒野",
-        "pinyin": "huang ye",
-        "gloss": "wild, often said of gardens left untended"
-      },
-      {
-        "original": "谷雨",
-        "pinyin": "gu yu",
-        "gloss": "Grain Rain, a solar term in late April"
-      }
-    ],
-    "rev": 1,
-    "scope": "The word wild on an An Cha label",
-    "text": "Wild is not one of the An Cha grades, and it has no fixed meaning on a basket. An old belief says the leaf comes from old mountain trees. A Luxi maker has said plainly that it does not: it is picked in the ten or so days around Grain Rain, in late April and early May. Where wild does appear, it often speaks of how a garden was kept, bushes that were planted and then left alone for some years. It does not date the bushes, and on its own it does not show that they were never planted.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p35"
     ],
     "reviewState": "approved"
   }

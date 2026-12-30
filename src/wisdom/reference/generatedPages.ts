@@ -6943,13 +6943,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "新竹",
       "parentId": "taiwan",
       "leaf": "oolong-tippy",
-      "sourceIds": [],
+      "sourceIds": [
+        "udn-guanxi-tea-works-2023"
+      ],
       "sections": [
         {
           "key": "where-it-is",
           "label": "Where Hsinchu is",
           "text": "Hsinchu is a county in the north west of Taiwan, with Taoyuan to the north, Miaoli to the south and the Taiwan Strait to the west. Most of it is hills and uplands, rising to the Xueshan and Dabajian ranges in the east. Most of its people are Hakka. Hsinchu City is a separate city and not part of the county, so on a tea record Hsinchu normally means the county, and a township such as Emei or Beipu is the finer place.",
           "sourceIds": []
+        },
+        {
+          "key": "antelope-story",
+          "label": "Two antelopes on the box",
+          "text": "In 1937 a tea company was set up in Guanxi, a small town in Hsinchu. It made red tea, and it sent it all over the world, to more than eighty ports. The works are still there, though they mostly make green tea now, and you can book a tour.\n\nThe guide there tells this story. One wall upstairs is full of thin metal plates with letters cut out of them. They were laid on the wooden tea boxes and brushed over with ink, so that every box said what was in it and where it was going.\n\nBut the men who carried the boxes in the harbours mostly couldn’t read well. They took the wrong ones, and the tea got delayed. So somebody at the other end said, why don’t you put a picture on it? After that the boxes from Guanxi had two antelopes on them, and the men knew them as soon as they saw them.",
+          "sourceIds": [
+            "udn-guanxi-tea-works-2023"
+          ]
         },
         {
           "key": "why-people-value-it",
@@ -6984,7 +6994,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "on-a-label",
           "label": "Hsinchu on a label",
-          "text": "Hsinchu on a label names the county, and it does not by itself say which township or what kind of tea. Oriental Beauty is not made only in Hsinchu, and accounts say that production has spread to nearby areas such as Miaoli and Taoyuan, so the county name is part of what a buyer is paying for. A county name with a township, such as Emei or Beipu, says more. Whether Hsinchu makes other teas in quantity, such as green or red tea, is not established here, though small amounts of Baozhong, high mountain oolong and black tea are served at local tea events.",
+          "text": "Hsinchu on a label names the county, and it does not by itself say which township or what kind of tea. Oriental Beauty is not made only in Hsinchu, and accounts say that production has spread to nearby areas such as Miaoli and Taoyuan, so the county name is part of what a buyer is paying for. A county name with a township, such as Emei or Beipu, says more. Other teas come from the county too: the works in Guanxi made red tea for export and mostly makes green tea now, and small amounts of Baozhong and high mountain oolong are served at local tea events.",
           "sourceIds": []
         }
       ]
@@ -13384,13 +13394,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "南投",
       "parentId": "taiwan",
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "peoples-daily-veterans-2013"
+      ],
       "sections": [
         {
           "key": "where-it-is",
           "label": "Where Nantou is",
           "text": "Nantou is a county in the middle of Taiwan, and the only one that does not touch the sea. About four fifths of it is hills and mountains, rising to the Central Mountain Range in the east and to Yushan, the island's highest peak, in the south. Sun Moon Lake, the island's largest lake, lies in the middle. On a tea record, Nantou usually names the county as a whole, and a township or mountain inside it, such as Lugu or Shan Lin Xi, is the finer place.",
           "sourceIds": []
+        },
+        {
+          "key": "road-story",
+          "label": "The soldiers who stayed on the mountain",
+          "text": "Taiwan has a wall of mountains down the middle, and Nantou lies up against it. Once there was no road across. The one they built climbs from the plain to more than three thousand metres, and in some places it’s cut through sheer rock.\n\nTen thousand former soldiers built it. They had come over from China around 1949 with the army that lost the civil war. They thought they’d be home in three years. They waited for forty. They had left mothers there, and wives. Now they were out of the army, and they went up the mountain with pickaxes and dynamite and hardly any machines. Two hundred and twelve of them died on that road.\n\nWhen it was done, some of them stayed up there. They cleared the ground along the road and planted fruit and tea, and lived from it. One of the farms they started is Qingjing, in the hills of Nantou. People go there on holiday now, and many of them don’t know who made it.",
+          "sourceIds": [
+            "peoples-daily-veterans-2013"
+          ]
         },
         {
           "key": "why-people-value-it",
@@ -26672,6 +26692,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://paper.people.com.cn/rmrbhwb/html/2020-09/14/content_2008620.htm"
     },
     {
+      "sourceId": "peoples-daily-veterans-2013",
+      "publisher": "People’s Daily Overseas Edition",
+      "publisherRoleLabel": "News report",
+      "title": "Taiwan’s old soldiers",
+      "author": "",
+      "publishedDate": "2013-11-22",
+      "url": "https://paper.people.com.cn/rmrbhwb/html/2013-11/22/content_1328381.htm"
+    },
+    {
       "sourceId": "peoples-daily-yibang-steles-2022",
       "publisher": "People's Daily Overseas Edition",
       "publisherRoleLabel": "News report",
@@ -28533,6 +28562,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2022-06-14",
       "url": "https://blog.udn.com/Kevin218/175149290"
+    },
+    {
+      "sourceId": "udn-guanxi-tea-works-2023",
+      "publisher": "A visitor’s blog, on UDN",
+      "publisherRoleLabel": "Visit report",
+      "title": "A visit to the old tea works in Guanxi, Hsinchu",
+      "author": "",
+      "publishedDate": "2023-04-13",
+      "url": "https://blog.udn.com/SmileTang/179036337"
     },
     {
       "sourceId": "unban-miang-2026",

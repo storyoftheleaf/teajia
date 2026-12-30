@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-tencha-en",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tencha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Tencha"
+  },
+  {
+    "sourceId": "wikipedia-tieluohan",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tieluohan tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Tieluohan_tea"
+  },
+  {
     "sourceId": "wikipedia-tongqinghao-zh",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Peng L. et al.",
     "publishedDate": "2026",
     "url": "https://europepmc.org/article/MED/42995392"
-  },
-  {
-    "sourceId": "xinyang-population-2023",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Transcriptome-based variations in the Xinyang Maojian tea population",
-    "author": "Cheng L. et al.",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986275/"
-  },
-  {
-    "sourceId": "xinyang-shaping-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Effects of different shaping processes on the quality of Xinyang Maojian green tea",
-    "author": "Luo J. et al.",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13742501/"
   }
 ];

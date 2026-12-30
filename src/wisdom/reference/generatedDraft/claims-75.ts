@@ -5,6 +5,104 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tangerine-peel:collapse-story",
+    "pageId": "tangerine-peel",
+    "sectionKey": "collapse-story",
+    "label": "From 136,000 to 700",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tangerine-peel"
+    },
+    "terms": [
+      {
+        "original": "潘華金",
+        "pinyin": "pān huájīn",
+        "gloss": "Pan Huajin"
+      },
+      {
+        "original": "支農柑",
+        "pinyin": "zhī nóng gān",
+        "gloss": "mandarins bought to help the farmers"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Xinhui in Guangdong grows the mandarin whose dried peel goes into tea. In 1988 Pan Huajin finished agricultural college and went home there to work with the trees. He walked into a disaster. Nobody was buying the fruit. Everyone who worked for the government was buying some, to help the farmers. And a disease had got into the orchards and was turning the trees yellow. Xinhui had had 136,000 mu of mandarins, more than 20,000 acres. It came down to 700, a bit over a hundred acres.\n\nHe spent twelve years out in the orchards, growing young trees that didn’t have the disease and learning how to graft them. Local people didn’t think much of him to begin with. Then a man pumped too much river mud on his field and drowned his trees. Pan showed him how to open up the soil and bring them round, and they fruited that same year.\n\nIt was the peel that brought the trees back. In 2002 he and the farmers set up an association, and a few years later it decided to sell peel, and peel with pu’er. By 2020 there were 100,000 mu again, about 16,000 acres.",
+    "sourceIds": [
+      "paper-pan-huajin-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Xinhui in Guangdong grows the mandarin whose dried peel goes into tea. In 1988 Pan Huajin finished agricultural college and went home there to work with the trees. He walked into a disaster. Nobody was buying the fruit. Everyone who worked for the government was buying some, to help the farmers. And a disease had got into the orchards and was turning the trees yellow. Xinhui had had 136,000 mu of mandarins, more than 20,000 acres. It came down to 700, a bit over a hundred acres.\n\nHe spent twelve years out in the orchards, growing young trees that didn’t have the disease and learning how to graft them. Local people didn’t think much of him to begin with. Then a man pumped too much river mud on his field and drowned his trees. Pan showed him how to open up the soil and bring them round, and they fruited that same year.\n\nIt was the peel that brought the trees back. In 2002 he and the farmers set up an association, and a few years later it decided to sell peel, and peel with pu’er. By 2020 there were 100,000 mu again, about 16,000 acres.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-95ACF33772EAC5233EC15C1A",
+          "EVIDENCE-FD1DDAC197D599647D1A752B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tangerine-peel:definition",
+    "pageId": "tangerine-peel",
+    "sectionKey": "definition",
+    "label": "The fruit is what they throw away",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tangerine-peel"
+    },
+    "terms": [
+      {
+        "original": "陳皮",
+        "pinyin": "chén pí",
+        "gloss": "old peel"
+      },
+      {
+        "original": "新會",
+        "pinyin": "xīnhuì",
+        "gloss": "Xinhui"
+      },
+      {
+        "original": "茶枝柑",
+        "pinyin": "cházhī gān",
+        "gloss": "the chazhi mandarin"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Chen pi means old peel. The kind that tea people talk about comes from Xinhui in Guangdong, from one local mandarin, the chazhi. The peel is opened in three petals, dried in the sun and put away. At three years it may be called chen pi, and people keep it for ten or twenty. A young one smells sharp, like lemon and sweet orange. That goes, and an old, deeper smell comes up, sometimes with a cool edge like mint.\n\nTea people often drink it with ripe pu’er, broken up and mixed in with the leaf. When a small green mandarin is stuffed with the tea whole, that’s xiao qing gan.",
+    "sourceIds": [
+      "netease-old-peel-2024",
+      "paper-pan-huajin-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Chen pi means old peel. The kind that tea people talk about comes from Xinhui in Guangdong, from one local mandarin, the chazhi. The peel is opened in three petals, dried in the sun and put away. At three years it may be called chen pi, and people keep it for ten or twenty. A young one smells sharp, like lemon and sweet orange. That goes, and an old, deeper smell comes up, sometimes with a cool edge like mint.\n\nTea people often drink it with ripe pu’er, broken up and mixed in with the leaf. When a small green mandarin is stuffed with the tea whole, that’s xiao qing gan.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-96C1A5B8A67E48C5EE04C134",
+          "EVIDENCE-05C3F0F9B1E213F89609D8F9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tangerine-peel:emperor-story",
     "pageId": "tangerine-peel",
     "sectionKey": "emperor-story",
@@ -858,115 +956,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
           "EVIDENCE-D537708299BAA7BC39A74713"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "thai-nguyen-tea:sergeant-story",
-    "pageId": "thai-nguyen-tea",
-    "sectionKey": "sergeant-story",
-    "label": "Sergeant Five and the two cranes",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "thai nguyen",
-        "vietnam"
-      ],
-      "name_any": [
-        "thai nguyen",
-        "tan cuong",
-        "moc cau"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The tea of Thai Nguyen goes back to a man everybody called Sergeant Five. His real name was Vu Van Hiet. In the First World War the French took him to France with thousands of other Vietnamese, to work for the army. He was good at it and came home a sergeant.\n\nHe was given wild land at Tan Cuong, and he had to find something that would grow there. Around 1920 he and some others went over to Phu Tho, where there was tea already, and came back with seed.\n\nIn 1925 he built a workshop. He sold his tea with two cranes on the label. In 1935 he took it to the big trade fair in Hanoi, and it won first prize.\n\nIn Tan Cuong they honor him as the father of their tea. About a hectare of his old bushes is still there. Three families look after them.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The tea of Thai Nguyen goes back to a man everybody called Sergeant Five. His real name was Vu Van Hiet. In the First World War the French took him to France with thousands of other Vietnamese, to work for the army. He was good at it and came home a sergeant.\n\nHe was given wild land at Tan Cuong, and he had to find something that would grow there. Around 1920 he and some others went over to Phu Tho, where there was tea already, and came back with seed.\n\nIn 1925 he built a workshop. He sold his tea with two cranes on the label. In 1935 he took it to the big trade fair in Hanoi, and it won first prize.\n\nIn Tan Cuong they honor him as the father of their tea. About a hectare of his old bushes is still there. Three families look after them.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "three-cranes:definition",
-    "pageId": "three-cranes",
-    "sectionKey": "definition",
-    "label": "A factory's mark, not a style or a place",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "three-cranes"
-    },
-    "terms": [
-      {
-        "original": "三鹤",
-        "pinyin": "sānhè",
-        "gloss": "three cranes; the Wuzhou Tea Factory trademark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Three Cranes as the trademark of Wuzhou Tea Factory; says nothing about any single tea.",
-    "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Three Cranes as the trademark of Wuzhou Tea Factory; says nothing about any single tea.",
-        "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "three-cranes:own-money-story",
-    "pageId": "three-cranes",
-    "sectionKey": "own-money-story",
-    "label": "When the workers paid for the leaf",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "three-cranes"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Three Cranes is the name on the Liu Bao of one factory, in Wuzhou, in the south of China. Liu Bao is a dark tea, and most of it went abroad, to the Chinese who worked in the tin mines of Malaysia. When the mines closed, most of the buyers were gone.\n\nIn the 1990s people were cutting down the tea bushes around Wuzhou and planting pines. In the worst years the factory couldn’t pay its people. There was no money to buy leaf either, so the workers put in their own.\n\nThat’s how it kept going until people wanted Liu Bao again.",
-    "sourceIds": [
-      "sohu-liubao-revival-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Three Cranes is the name on the Liu Bao of one factory, in Wuzhou, in the south of China. Liu Bao is a dark tea, and most of it went abroad, to the Chinese who worked in the tin mines of Malaysia. When the mines closed, most of the buyers were gone.\n\nIn the 1990s people were cutting down the tea bushes around Wuzhou and planting pines. In the worst years the factory couldn’t pay its people. There was no money to buy leaf either, so the workers put in their own.\n\nThat’s how it kept going until people wanted Liu Bao again.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4B5034313D14BCE7399C18E4"
         ]
       }
     ],

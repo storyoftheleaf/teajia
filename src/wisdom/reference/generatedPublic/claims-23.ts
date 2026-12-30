@@ -3,6 +3,62 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jiang-hua-xiang:definition",
+    "pageId": "jiang-hua-xiang",
+    "sectionKey": "definition",
+    "label": "The ginger flower scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jiang-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "姜花香",
+        "pinyin": "jiang hua xiang",
+        "gloss": "ginger flower fragrance"
+      },
+      {
+        "original": "姜母香",
+        "pinyin": "jiang mu xiang",
+        "gloss": "ginger root fragrance"
+      },
+      {
+        "original": "通天香",
+        "pinyin": "tong tian xiang",
+        "gloss": "fragrance that reaches the sky"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, meaning and the strain named for it",
+    "text": "Jiang Hua Xiang is the ginger flower scent of Phoenix Dancong, one of the ten the trade counts. The flower is the white ginger lily, not the kitchen root. Some lists call the same scent Jiang Mu Xiang, after mature ginger root, for the light warmth some people find in the liquor, while others keep the root and the flower apart as different bushes. Tong Tian Xiang, the scent that reaches the sky, is the strain most often named for it.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jiang-hua-xiang:strains",
+    "pageId": "jiang-hua-xiang",
+    "sectionKey": "strains",
+    "label": "Two plants behind one scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jiang-hua-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two strains in one isotope study",
+    "text": "A 2025 study compared twelve Dancong plants and placed two of them under ginger flower: Xia Pu Jiang Xiang and Nan Jiang Xiang. They fell into one group with the orchid plant Zhi Lan Xiang, apart from the gardenia bushes. The measure was the balance of light and heavy atoms in the leaf, which is used to tell where and how a tea grew, so it shows likeness and not family.",
+    "sourceIds": [
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jiangcheng:beside-yiwu",
     "pageId": "jiangcheng",
     "sectionKey": "beside-yiwu",
@@ -896,71 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A 2024 study set Jinggu white tea beside white teas from elsewhere in Yunnan and from Fujian. Its trained panel found the Jinggu teas fruitier and sweeter. The chemists picked out ten compounds that carried the smell, then added single compounds back to the tea to see which ones people could notice. Two led. Linalool, which smells of citrus and lily of the valley, drove the fruit. Benzeneacetaldehyde, which smells of honey, drove the sweetness. The balance between alcohols like the first and aldehydes like the second is what the authors think sets one white tea's scent apart from another. It is a finding about the teas they sampled, not a promise about every tea from the county.",
     "sourceIds": [
       "jinggu-white-aroma-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinggu:kuzhushan",
-    "pageId": "jinggu",
-    "sectionKey": "kuzhushan",
-    "label": "Kuzhushan and Xiaojinggu",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinggu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦竹山",
-        "pinyin": "Kuzhushan",
-        "gloss": "Bitter Bamboo Mountain"
-      },
-      {
-        "original": "小景谷",
-        "pinyin": "Xiaojinggu",
-        "gloss": "Little Jinggu"
-      }
-    ],
-    "rev": 1,
-    "scope": "Kuzhushan",
-    "text": "Inside the county, the name heard most for old gardens is Kuzhushan, Bitter Bamboo Mountain, in the Xiaojinggu area. Its old tea trees were planted by people and stand among mixed woodland. Accounts of their height and age do not agree. A tea that names Kuzhushan claims a single mountain, which is a narrower claim than Jinggu alone.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinggu:mooncake-story",
-    "pageId": "jinggu",
-    "sectionKey": "mooncake-story",
-    "label": "The tea that stopped rolling away",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinggu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "李文相",
-        "pinyin": "lǐ wénxiàng",
-        "gloss": "Li Wenxiang"
-      },
-      {
-        "original": "谷茶",
-        "pinyin": "gǔ chá",
-        "gloss": "the Jinggu mooncake tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Li family firm’s own telling; Xiaguan’s is given beside it.",
-    "text": "Jinggu's leaf used to be pressed into balls. When a horse stumbled on a mountain path, the balls fell out and rolled down the cliff. That is how the Li family of Jinggu tell it.\n\nLi Wenxiang had followed the caravans since he was a boy, selling salt on the border and tea in Burma and Tibet. In 1900 he opened a workshop in Jinggu and steamed the leaf into a flat round, like a mooncake. Each one was wrapped in oiled paper, and a row of them was packed in straw. They were smaller than a brick or a big cake, so they were easier to buy.\n\nThey sold well as far as Xiaguan. Two trading houses there copied them and pressed them into a bowl shape. That bowl became the tuo cha.\n\nIn Xiaguan they tell it differently. There, the tuo cha was born in 1902, in a trading house called Yongchangxiang.",
-    "sourceIds": [
-      "sohu-li-guzhuang-2022",
-      "wikipedia-zh-xiaguan-tuocha-2026"
     ],
     "reviewState": "approved"
   }

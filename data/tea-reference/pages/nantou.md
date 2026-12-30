@@ -7,11 +7,21 @@ native_name: 南投
 parent: taiwan
 leaf: oolong-rolled
 visibility: public
+source_ids:
+  - peoples-daily-veterans-2013
 ---
 
 ## Where Nantou is {#where-it-is}
 
 Nantou is a county in the middle of Taiwan, and the only one that does not touch the sea. About four fifths of it is hills and mountains, rising to the Central Mountain Range in the east and to Yushan, the island's highest peak, in the south. Sun Moon Lake, the island's largest lake, lies in the middle. On a tea record, Nantou usually names the county as a whole, and a township or mountain inside it, such as Lugu or Shan Lin Xi, is the finer place.
+
+## The soldiers who stayed on the mountain {#road-story}
+
+Taiwan has a wall of mountains down the middle, and Nantou lies up against it. Once there was no road across. The one they built climbs from the plain to more than three thousand metres, and in some places it’s cut through sheer rock.
+
+Ten thousand former soldiers built it. They had come over from China around 1949 with the army that lost the civil war. They thought they’d be home in three years. They waited for forty. They had left mothers there, and wives. Now they were out of the army, and they went up the mountain with pickaxes and dynamite and hardly any machines. Two hundred and twelve of them died on that road.
+
+When it was done, some of them stayed up there. They cleared the ground along the road and planted fruit and tea, and lived from it. One of the farms they started is Qingjing, in the hills of Nantou. People go there on holiday now, and many of them don’t know who made it. [cite:peoples-daily-veterans-2013]
 
 ## Why people value Nantou tea {#why-people-value-it}
 
