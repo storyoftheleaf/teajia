@@ -5,6 +5,264 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "muzha-tie-guan-yin:definition",
+    "pageId": "muzha-tie-guan-yin",
+    "sectionKey": "definition",
+    "label": "The dark one",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "muzha",
+        "taipei"
+      ],
+      "name_any": [
+        "muzha",
+        "mu zha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "木柵鐵觀音",
+        "pinyin": "mùzhà tiěguānyīn",
+        "gloss": "Muzha Tie Guan Yin"
+      },
+      {
+        "original": "紅心歪尾桃",
+        "pinyin": "hóng xīn wāi wěi táo",
+        "gloss": "red heart, crooked tail peach"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "If the Tie Guan Yin you know is green and smells of flowers, this will surprise you. Muzha’s is brown, heavy and roasted, with a cup the color of amber. It tastes of ripe fruit and fire, with a little sourness that turns sweet.\n\nThe leaf is wrapped in a square of cloth and squeezed into a ball. The ball is rolled by hand and then put over a slow fire, still in its cloth. Then it is opened and wrapped again. This goes on over and over while the leaves curl up tight, and today few people still do all of it.\n\nThe bush has a nickname, red heart, crooked tail peach, for its purple red buds and the leaf tip that bends to one side.",
+    "sourceIds": [
+      "ncmb-muzha-1997",
+      "ncmb-muzha-zhengcong"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "If the Tie Guan Yin you know is green and smells of flowers, this will surprise you. Muzha’s is brown, heavy and roasted, with a cup the color of amber. It tastes of ripe fruit and fire, with a little sourness that turns sweet.\n\nThe leaf is wrapped in a square of cloth and squeezed into a ball. The ball is rolled by hand and then put over a slow fire, still in its cloth. Then it is opened and wrapped again. This goes on over and over while the leaves curl up tight, and today few people still do all of it.\n\nThe bush has a nickname, red heart, crooked tail peach, for its purple red buds and the leaf tip that bends to one side.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-9FF592E67485D2D2D097A569",
+          "EVIDENCE-1B741312932878FF27D10A99"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "muzha-tie-guan-yin:mayor-story",
+    "pageId": "muzha-tie-guan-yin",
+    "sectionKey": "mayor-story",
+    "label": "The mayor opens the hills",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "muzha",
+        "taipei"
+      ],
+      "name_any": [
+        "muzha",
+        "mu zha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "貓空",
+        "pinyin": "māokōng",
+        "gloss": "Maokong, the best known tea hill of Muzha"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Muzha is part of Taipei, and the city wanted its people to come up and drink the tea where it grows. In 1980 the mayor opened the first gardens to visitors, with fifty three families. Now there is a cable car, and people go up at night to drink tea and look down at the lights.\n\nThe mayor was Lee Teng-hui. Eight years later he was president of Taiwan.",
+    "sourceIds": [
+      "taiwan-tea-news-tieguanyin-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Muzha is part of Taipei, and the city wanted its people to come up and drink the tea where it grows. In 1980 the mayor opened the first gardens to visitors, with fifty three families. Now there is a cable car, and people go up at night to drink tea and look down at the lights.\n\nThe mayor was Lee Teng-hui. Eight years later he was president of Taiwan.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-F0A04FEA96F614BBDF469315"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "muzha-tie-guan-yin:twelve-bushes-story",
+    "pageId": "muzha-tie-guan-yin",
+    "sectionKey": "twelve-bushes-story",
+    "label": "Twelve bushes in the rock",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "muzha",
+        "taipei"
+      ],
+      "name_any": [
+        "muzha",
+        "mu zha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "張迺妙",
+        "pinyin": "zhāng nǎimiào",
+        "gloss": "Zhang Naimiao"
+      },
+      {
+        "original": "張迺乾",
+        "pinyin": "zhāng nǎiqián",
+        "gloss": "Zhang Naiqian, his cousin"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Zhang Naimiao was born in the hills above Muzha in 1875. His family had come over from Anxi in Fujian, and he went back to visit his relatives. There he tasted Tie Guan Yin. He liked it so much that he asked for twelve bushes to take home.\n\nHe planted them behind his house, in the cracks of the rock. One of Anxi’s two legends says the first Tie Guan Yin was found just like that, growing from a crack in the rocks.\n\nThe head of the local tea company liked good tea, and he saw what this could be. He sent Zhang back to Anxi with his cousin Naiqian to buy a thousand more. They were planted on the hill opposite the school, and once there were enough of them they were shared out among the growers of Muzha.\n\nEveryone agrees about the man. The year is another matter. Some say the first bushes came in 1895. Taiwan’s own tea research station says 1919.",
+    "sourceIds": [
+      "ncmb-muzha-1997",
+      "taiwan-tea-news-tieguanyin-2025",
+      "wikipedia-zh-taiwan-tieguanyin"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Zhang Naimiao was born in the hills above Muzha in 1875. His family had come over from Anxi in Fujian, and he went back to visit his relatives. There he tasted Tie Guan Yin. He liked it so much that he asked for twelve bushes to take home.\n\nHe planted them behind his house, in the cracks of the rock. One of Anxi’s two legends says the first Tie Guan Yin was found just like that, growing from a crack in the rocks.\n\nThe head of the local tea company liked good tea, and he saw what this could be. He sent Zhang back to Anxi with his cousin Naiqian to buy a thousand more. They were planted on the hill opposite the school, and once there were enough of them they were shared out among the growers of Muzha.\n\nEveryone agrees about the man. The year is another matter. Some say the first bushes came in 1895. Taiwan’s own tea research station says 1919.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-C4FE827130E9941EFD78ACB5",
+          "EVIDENCE-1905486635AD797529047662",
+          "EVIDENCE-3143CF1AF8DAC17902903B25",
+          "EVIDENCE-5F93DEFF3FE46A00FF6146A0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "muzha-tie-guan-yin:what-is-left",
+    "pageId": "muzha-tie-guan-yin",
+    "sectionKey": "what-is-left",
+    "label": "What is in the packet",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "muzha",
+        "taipei"
+      ],
+      "name_any": [
+        "muzha",
+        "mu zha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "正欉",
+        "pinyin": "zhèng cóng",
+        "gloss": "true bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 2019 there were only about thirty hectares of it. In Taiwan the name has come to mean the way it is made as well. Leaf from other bushes, Jin Xuan or Four Seasons Spring, is rolled and roasted the same way and sold as Tie Guan Yin. Tea from the real bush is called zheng cong, true bush, and that is the word to look for.",
+    "sourceIds": [
+      "ncmb-muzha-1997",
+      "wikipedia-zh-taiwan-tieguanyin"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 2019 there were only about thirty hectares of it. In Taiwan the name has come to mean the way it is made as well. Leaf from other bushes, Jin Xuan or Four Seasons Spring, is rolled and roasted the same way and sold as Tie Guan Yin. Tea from the real bush is called zheng cong, true bush, and that is the word to look for.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-22E221A1E006695B246FDC45",
+          "EVIDENCE-0C9E3AD6750D66BDBFE49FEC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "muzha:history",
+    "pageId": "muzha",
+    "sectionKey": "history",
+    "label": "How Tieguanyin came to Muzha",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "muzha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "張迺妙",
+        "pinyin": "Zhāng Nǎimiào",
+        "gloss": "Zhang Naimiao, the tea master named for bringing Tieguanyin to Muzha"
+      },
+      {
+        "original": "安溪",
+        "pinyin": "Ānxī",
+        "gloss": "Anxi, Fujian, the home of Tieguanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Tieguanyin reached Muzha from Anxi, with the 1895 Zhang Naimiao account as the commonly named start. Later plant shipments are left out.",
+    "text": "Tieguanyin reached Muzha from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and planted them in the Zhanghu part of Muzha. Many tea families in the hills still carry the Zhang name. Later shipments of plants are reported, but the years and numbers differ from place to place, so they are not settled here.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How Tieguanyin reached Muzha from Anxi, with the 1895 Zhang Naimiao account as the commonly named start. Later plant shipments are left out.",
+        "text": "Tieguanyin reached Muzha from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and planted them in the Zhanghu part of Muzha. Many tea families in the hills still carry the Zhang name. Later shipments of plants are reported, but the years and numbers differ from place to place, so they are not settled here.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "muzha:known-for",
     "pageId": "muzha",
     "sectionKey": "known-for",
@@ -693,283 +951,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Village phrase is verbatim in Global Tea Hut; the rest matches the live Menghai page.",
         "evidenceIds": [
           "EVIDENCE-C105779A3C091DD440D0DE38"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nannuo-mountain:elevation-why",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "elevation-why",
-    "label": "What height does on Nannuo",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two Nannuo villages at two heights, June 2014.",
-    "text": "Nannuo lets you watch height at work on one mountain. A 2019 study took June leaf, made by farmers as pu'er, from two Nannuo villages at 1162 and 1651 metres, a difference of about 3 degrees. The higher tea showed 317 aroma compounds to the lower tea's 280. It had far more of the linalool oxides, molecules that smell sweet and floral, while the lower tea leaned earthy and harsher. Cooler air is the likely reason, since the leaf was made the same way in both places. That is two teas from one June, so it shows what height can do and not what every Nannuo tea does.",
-    "sourceIds": [
-      "morimoto-nannuo-volatiles-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two Nannuo villages at two heights, June 2014.",
-        "text": "Nannuo lets you watch height at work on one mountain. A 2019 study took June leaf, made by farmers as pu'er, from two Nannuo villages at 1162 and 1651 metres, a difference of about 3 degrees. The higher tea showed 317 aroma compounds to the lower tea's 280. It had far more of the linalool oxides, molecules that smell sweet and floral, while the lower tea leaned earthy and harsher. Cooler air is the likely reason, since the leaf was made the same way in both places. That is two teas from one June, so it shows what height can do and not what every Nannuo tea does.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every figure checked in the open paper; two samples only is now plain.",
-        "evidenceIds": [
-          "EVIDENCE-2E0D41C573382BC668E705FE",
-          "EVIDENCE-7B154A971F2847820CBA67C7",
-          "EVIDENCE-D305F3F6CECB723A42028D72"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nannuo-mountain:hani-story",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "hani-story",
-    "label": "The cabin beside the house",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "哈尼族",
-        "pinyin": "hānízú",
-        "gloss": "Hani people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hani courtship and the tea that goes with it.",
-    "text": "Beside many Hani houses stands a small cabin. The family builds it so a young couple can be together before they marry. When he asks for her hand he brings tea, and she brings tea in her dowry, because tea grows stronger the longer it brews. After the wedding, husband and wife have separate bedrooms, and in some houses separate stairs.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p13"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hani courtship and the tea that goes with it.",
-        "text": "Beside many Hani houses stands a small cabin. The family builds it so a young couple can be together before they marry. When he asks for her hand he brings tea, and she brings tea in her dowry, because tea grows stronger the longer it brews. After the wedding, husband and wife have separate bedrooms, and in some houses separate stairs.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
-        "evidenceIds": [
-          "EVIDENCE-032CAC2C6A4A8E688CACAE4C",
-          "EVIDENCE-DC58FE55610F719F72AB01AC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nannuo-mountain:history",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "history",
-    "label": "A seed garden and a factory",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Seed movement, the 1930s factory and the old king tree.",
-    "text": "Nannuo turns up in other mountains' stories. The Lahu of Hekai are said to have carried Nannuo seed home to enlarge their own old forest. In the late 1930s one of Yunnan's early machine tea factories was built on the mountain. In the 1950s a very old planted tea tree was recorded here and became known as the tea king. It died in the 1990s, and another old tree near Banpo now carries the name.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Seed movement, the 1930s factory and the old king tree.",
-        "text": "Nannuo turns up in other mountains' stories. The Lahu of Hekai are said to have carried Nannuo seed home to enlarge their own old forest. In the late 1930s one of Yunnan's early machine tea factories was built on the mountain. In the 1950s a very old planted tea tree was recorded here and became known as the tea king. It died in the 1990s, and another old tree near Banpo now carries the name.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Seed story cited; factory and king tree agree across the note and the live tea king page.",
-        "evidenceIds": [
-          "EVIDENCE-5396CDEAB2DA404D1B680F06"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nannuo-mountain:old-gardens",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "old-gardens",
-    "label": "Old gardens on the slopes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The kind of gardens and trees on Nannuo.",
-    "text": "The old tea here is planted tea, set out by people and then left to grow into trees among the forest. The trunks are the thing to notice: Nannuo's old trees are known for being tall, straight and thick. Large stretches of old garden survive beside newer terraced and pruned planting, so one mountain name covers very different plants.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The kind of gardens and trees on Nannuo.",
-        "text": "The old tea here is planted tea, set out by people and then left to grow into trees among the forest. The trunks are the thing to notice: Nannuo's old trees are known for being tall, straight and thick. Large stretches of old garden survive beside newer terraced and pruned planting, so one mountain name covers very different plants.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Removed the claim that growers elsewhere say it; the description is the magazine own.",
-        "evidenceIds": [
-          "EVIDENCE-9227AD605E903EEEAF3881BB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nannuo-mountain:people",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "people",
-    "label": "The Hani of Nannuo",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "僾尼",
-        "pinyin": "Aini",
-        "gloss": "a branch of the Hani people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hani tea customs and recent change in Nannuo villages.",
-    "text": "Most of the tea here is tended by the Aini, a branch of the Hani, and the Bulang are said to have planted the first trees. For the Hani, tea belongs to the whole of life. It is offered in rituals and at funerals, it marks the first days of a new house, and at a wedding both families bring it. As pu'er prices rose after 2000, villas took the place of the older houses on Nannuo.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p13"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hani tea customs and recent change in Nannuo villages.",
-        "text": "Most of the tea here is tended by the Aini, a branch of the Hani, and the Bulang are said to have planted the first trees. For the Hani, tea belongs to the whole of life. It is offered in rituals and at funerals, it marks the first days of a new house, and at a wedding both families bring it. As pu'er prices rose after 2000, villas took the place of the older houses on Nannuo.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Customs and village change checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-7F196E63925C1B7BEB901C50"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nannuo-mountain:where-it-is",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Where Nannuo is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "格朗和",
-        "pinyin": "Gelanghe",
-        "gloss": "the Hani township the mountain sits in"
-      },
-      {
-        "original": "半坡",
-        "pinyin": "Banpo",
-        "gloss": "mid slope, the village of the old trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and named villages of Nannuo Mountain.",
-    "text": "Nannuo is a tea mountain in Gelanghe township, in the Hani country of Menghai County. It looks across the Liusha river to the Mengsong mountains. It is a whole mountain with many villages on it, so the name is wider than any one garden. Banpo is the village most often named, for its old cultivated trees.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location and named villages of Nannuo Mountain.",
-        "text": "Nannuo is a tea mountain in Gelanghe township, in the Hani country of Menghai County. It looks across the Liusha river to the Mengsong mountains. It is a whole mountain with many villages on it, so the name is wider than any one garden. Banpo is the village most often named, for its old cultivated trees.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location checked in Global Tea Hut; village names agree across the note.",
-        "evidenceIds": [
-          "EVIDENCE-CDBEE00F1D41487697A7DCBC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nanqiao-ruigong-brick:malaysian-tea-fair",
-    "pageId": "nanqiao-ruigong-brick",
-    "sectionKey": "malaysian-tea-fair",
-    "label": "A brick on the Malaysian tea market",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "nanqiao-ruigong-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "A 2008 Ruigong product shown at the 2022 fair.",
-    "text": "In the catalogue for a Malaysian tea fair in 2022, a dark rectangle of pressed tea sits among four cream wrappers printed in red. The exhibitor, Quanyuxuan, offered five Ruigong bricks together at stall 27. The caption identifies that particular offering as ripe tea from 2008, with 250 grams in each brick.",
-    "sourceIds": [
-      "dahonghua-ruigong-brick"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A 2008 Ruigong product shown at the 2022 fair.",
-        "text": "In the catalogue for a Malaysian tea fair in 2022, a dark rectangle of pressed tea sits among four cream wrappers printed in red. The exhibitor, Quanyuxuan, offered five Ruigong bricks together at stall 27. The caption identifies that particular offering as ripe tea from 2008, with 250 grams in each brick.",
-        "approvedAt": "2026-11-23",
-        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
-        "evidenceIds": [
-          "EVIDENCE-0621572B10EDCD30C5521E55",
-          "EVIDENCE-12982E87A3E2D326852D474A"
         ]
       }
     ],

@@ -5,6 +5,257 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "phoenix-mountain:mist-and-climate",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "mist-and-climate",
+    "label": "Mist, cool air and slow leaf",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "山韵",
+        "pinyin": "shān yùn",
+        "gloss": "mountain rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "The climate of the tea gardens on Phoenix Mountain, and why the trade values it.",
+    "text": "People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The climate of the tea gardens on Phoenix Mountain, and why the trade values it.",
+        "text": "People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phoenix-mountain:mist-and-climate-why",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "mist-and-climate-why",
+    "label": "What mist does to the leaf",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What mist and soft light do to tea leaf",
+    "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
+    "sourceIds": [
+      "tea-shading-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What mist and soft light do to tea leaf",
+        "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof. Chen et al., IJMS 2022 (PMC9696345) abstract: shading increased theanine and caffeine, decreased epicatechin and epigallocatechin. The cloud comparison is the page's own reasoning.",
+        "evidenceIds": [
+          "EVIDENCE-F4A21463550ECEE9BEDD388F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phoenix-mountain:old-trees",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "old-trees",
+    "label": "The old trees",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶树",
+        "pinyin": "gǔ cháshù",
+        "gloss": "old tea tree"
+      },
+      {
+        "original": "宋种",
+        "pinyin": "Sòngzhǒng",
+        "gloss": "Song variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
+    "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
+        "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phoenix-mountain:people",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "people",
+    "label": "The people of the mountain",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "畲族",
+        "pinyin": "Shēzú",
+        "gloss": "She people"
+      },
+      {
+        "original": "潮州工夫茶",
+        "pinyin": "Cháozhōu gōngfū chá",
+        "gloss": "Chaozhou gongfu tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The She people and Chaozhou gongfu tea in relation to the mountain; no start date for tea is established.",
+    "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The She people and Chaozhou gongfu tea in relation to the mountain; no start date for tea is established.",
+        "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phoenix-mountain:where-it-is",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Phoenix Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凤凰山",
+        "pinyin": "Fènghuáng Shān",
+        "gloss": "Phoenix Mountain"
+      },
+      {
+        "original": "凤凰镇",
+        "pinyin": "Fènghuáng zhèn",
+        "gloss": "Fenghuang town"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where the Phoenix Mountain range lies and what a Phoenix Mountain label refers to.",
+    "text": "Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao'an district of Chaozhou, in eastern Guangdong. It is the high ground of the Chaoshan region, with its top peak rising to about 1,500 metres. Tea grows on its slopes from low foothills up to roughly 1,100 metres, and the name on a tea label usually means this range as a whole rather than one village.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where the Phoenix Mountain range lies and what a Phoenix Mountain label refers to.",
+        "text": "Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao'an district of Chaozhou, in eastern Guangdong. It is the high ground of the Chaoshan region, with its top peak rising to about 1,500 metres. Tea grows on its slopes from low foothills up to roughly 1,100 metres, and the name on a tea label usually means this range as a whole rather than one village.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phoenix-mountain:wudong-and-villages",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "wudong-and-villages",
+    "label": "Wudong and the other gardens",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "乌岽",
+        "pinyin": "Wūdōng",
+        "gloss": "Wudong"
+      },
+      {
+        "original": "大庵",
+        "pinyin": "Dà'ān",
+        "gloss": "Da'an"
+      },
+      {
+        "original": "石古坪",
+        "pinyin": "Shígǔpíng",
+        "gloss": "Shiguping"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
+    "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
+        "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "phoenix-shui-xian:classes",
     "pageId": "phoenix-shui-xian",
     "sectionKey": "classes",
@@ -697,254 +948,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-D2DDB2A8259F3D1BA7BFD906",
           "EVIDENCE-6C3A50992897D482DB9E15F9",
           "EVIDENCE-48D5089AC0FAA44B33BDE006"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:water-why",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water-why",
-    "label": "Less phosphorus, same harvest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One fertiliser trial in the Feitsui watershed",
-    "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
-    "sourceIds": [
-      "hsieh-lowp-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One fertiliser trial in the Feitsui watershed",
-        "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fertiliser, run-off, yield, theanine and scores checked in the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-0CA1E8621BD3673008C7CCC4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:where-it-is",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "where-it-is",
-    "label": "Where Pinglin is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北势溪",
-        "pinyin": "Bei Shi Xi",
-        "gloss": "north stream"
-      },
-      {
-        "original": "文山",
-        "pinyin": "Wen Shan",
-        "gloss": "old district name covering Pinglin and neighbours"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and the Wenshan name",
-    "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
-    "sourceIds": [
-      "gth-north-2016",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location and the Wenshan name",
-        "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location quoted; the share of Baozhong quoted from the 2016 article",
-        "evidenceIds": [
-          "EVIDENCE-821949965B7D23438E8D9262",
-          "EVIDENCE-56BBAE079847F4E73A577425"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pingyang-huang-tang:definition",
-    "pageId": "pingyang-huang-tang",
-    "sectionKey": "definition",
-    "label": "Yellow three times",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "pingyang",
-        "wenzhou"
-      ],
-      "name_any": [
-        "huang tang",
-        "pingyang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "平陽黃湯",
-        "pinyin": "píngyáng huáng tāng",
-        "gloss": "Pingyang yellow soup"
-      },
-      {
-        "original": "九烘九悶",
-        "pinyin": "jiǔ hōng jiǔ mèn",
-        "gloss": "nine warmings, nine closings"
-      },
-      {
-        "original": "悶黃",
-        "pinyin": "mèn huáng",
-        "gloss": "closing the leaf up warm until it yellows"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The name means Pingyang yellow soup, and soup is just the old word for the liquor. The leaf is small, a bud with one or two leaves, thin and tight. The dry leaf is yellow, the cup is the color of apricots and the wet leaf is a soft yellow too. It smells of young sweet corn.\n\nYellow tea is green tea that has been shut up warm and damp until it turns. Most makers do that once or a few times. Here one maker does it nine times, warming the leaf over the fire and then closing it up again, nine rounds in all.",
-    "sourceIds": [
-      "netease-pingyang-2022",
-      "sohu-pingyang-visit-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The name means Pingyang yellow soup, and soup is just the old word for the liquor. The leaf is small, a bud with one or two leaves, thin and tight. The dry leaf is yellow, the cup is the color of apricots and the wet leaf is a soft yellow too. It smells of young sweet corn.\n\nYellow tea is green tea that has been shut up warm and damp until it turns. Most makers do that once or a few times. Here one maker does it nine times, warming the leaf over the fire and then closing it up again, nine rounds in all.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-463F72EC4780D2C43A023DA7",
-          "EVIDENCE-CEE477EE4634EEE8F29E7577"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pingyang-huang-tang:mistake-story",
-    "pageId": "pingyang-huang-tang",
-    "sectionKey": "mistake-story",
-    "label": "Two stories of a mistake",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "pingyang",
-        "wenzhou"
-      ],
-      "name_any": [
-        "huang tang",
-        "pingyang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The first story is about yellow tea itself, around the end of the Ming dynasty. A grower heats a batch of green tea, puts it in a corner and forgets about it. When it turns up again it has gone yellow. It ought to be ruined. It’s softer and rounder than the green, and people like it better.\n\nIn the second, the tea is sold in Beijing and Tianjin, far to the north. It rains, the leaf won’t dry, and the buyer is in a hurry. So the family packs it damp and sends it off. By the time it gets there it has yellowed in the bags. In that cold, dry country, people find they like it warmer and gentler than the green.\n\nThey can’t both be how it began, and nobody wrote down which one it was.",
-    "sourceIds": [
-      "netease-pingyang-2022",
-      "sohu-ten-yellow-teas-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The first story is about yellow tea itself, around the end of the Ming dynasty. A grower heats a batch of green tea, puts it in a corner and forgets about it. When it turns up again it has gone yellow. It ought to be ruined. It’s softer and rounder than the green, and people like it better.\n\nIn the second, the tea is sold in Beijing and Tianjin, far to the north. It rains, the leaf won’t dry, and the buyer is in a hurry. So the family packs it damp and sends it off. By the time it gets there it has yellowed in the bags. In that cold, dry country, people find they like it warmer and gentler than the green.\n\nThey can’t both be how it began, and nobody wrote down which one it was.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-5D0B3DC51B23BE72710AE93C",
-          "EVIDENCE-5890FDD238505EA3BC784A8A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pingyang-huang-tang:teacher-story",
-    "pageId": "pingyang-huang-tang",
-    "sectionKey": "teacher-story",
-    "label": "The teacher in the workshop",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "pingyang",
-        "wenzhou"
-      ],
-      "name_any": [
-        "huang tang",
-        "pingyang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "盧立浣",
-        "pinyin": "lú lìhuàn",
-        "gloss": "Lu Lihuan"
-      },
-      {
-        "original": "鍾維標",
-        "pinyin": "zhōng wéibiāo",
-        "gloss": "Zhong Weibiao"
-      },
-      {
-        "original": "為人作嫁",
-        "pinyin": "wèi rén zuò jià",
-        "gloss": "to make the wedding dress for somebody else"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "For a long time nobody made it. The county had gone over to green tea and red tea, and the way of doing it was lost.\n\nIn the 1980s three tea people in Pingyang, Lin Ping, Lu Lihuan and Chen Jizhu, worked out enough of it to make samples. Years later visitors asked Lu Lihuan why they had bothered. Our green tea was never going to win, he said. We were only making the wedding dress for somebody else. If you want to get anywhere, you have to fly a flag of your own.\n\nZhong Weibiao was a schoolteacher. In 1992 he gave up teaching and went home to make tea. Old tea makers over the border in Fujian told him what they remembered, how the leaf was warmed a few times and closed up a few times. He shut himself in the workshop and tried it, warming and closing, over and over. In the spring of 2012 it came out smelling of sweet corn.\n\nThe old tools are still about: wooden buckets for closing up the leaf, and in one workshop clay jars, big and small.",
-    "sourceIds": [
-      "sohu-pingyang-visit-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "For a long time nobody made it. The county had gone over to green tea and red tea, and the way of doing it was lost.\n\nIn the 1980s three tea people in Pingyang, Lin Ping, Lu Lihuan and Chen Jizhu, worked out enough of it to make samples. Years later visitors asked Lu Lihuan why they had bothered. Our green tea was never going to win, he said. We were only making the wedding dress for somebody else. If you want to get anywhere, you have to fly a flag of your own.\n\nZhong Weibiao was a schoolteacher. In 1992 he gave up teaching and went home to make tea. Old tea makers over the border in Fujian told him what they remembered, how the leaf was warmed a few times and closed up a few times. He shut himself in the workshop and tried it, warming and closing, over and over. In the spring of 2012 it came out smelling of sweet corn.\n\nThe old tools are still about: wooden buckets for closing up the leaf, and in one workshop clay jars, big and small.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-5E238C706564C83C1E444044",
-          "EVIDENCE-282ABA56F901B0FE35F3B948"
         ]
       }
     ],

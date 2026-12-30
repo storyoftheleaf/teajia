@@ -5,6 +5,331 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "ye-lai-xiang:definition",
+    "pageId": "ye-lai-xiang",
+    "sectionKey": "definition",
+    "label": "The scent that comes at night",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ye-lai-xiang"
+    },
+    "terms": [
+      {
+        "original": "夜来香",
+        "pinyin": "ye lai xiang",
+        "gloss": "fragrance that comes at night"
+      },
+      {
+        "original": "陂头",
+        "pinyin": "po tou",
+        "gloss": "a place name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, meaning and the bush named for it",
+    "text": "Ye Lai Xiang is the night flower scent of Phoenix Dancong, one of the ten the trade counts. The name means the fragrance that comes at night, and it is given to flowers that open their scent after dark, tuberose among them. The bush named most often for it grew at Po Tou, so its tea is sold as Po Tou Ye Lai Xiang. The family is small.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, meaning and the bush named for it",
+        "text": "Ye Lai Xiang is the night flower scent of Phoenix Dancong, one of the ten the trade counts. The name means the fragrance that comes at night, and it is given to flowers that open their scent after dark, tuberose among them. The bush named most often for it grew at Po Tou, so its tea is sold as Po Tou Ye Lai Xiang. The family is small.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; tuberose read in the Phoenix Mountain article",
+        "evidenceIds": [
+          "EVIDENCE-8EB750BE0B89EB6C350F36E7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ye-lai-xiang:story",
+    "pageId": "ye-lai-xiang",
+    "sectionKey": "story",
+    "label": "Why the night",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ye-lai-xiang"
+    },
+    "terms": [
+      {
+        "original": "做青",
+        "pinyin": "zuo qing",
+        "gloss": "shaking and resting the leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two name stories, both told as stories",
+    "text": "Two reasons are given for the name. One is the flower: the finished tea recalls a blossom that opens its scent after dark. The other comes from the workroom. Dancong leaf is picked by day and shaken by night, and some growers say that with this one the fragrance rises through the small hours, stronger after each round, until the leaf goes into the hot pan.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two name stories, both told as stories",
+        "text": "Two reasons are given for the name. One is the flower: the finished tea recalls a blossom that opens its scent after dark. The other comes from the workroom. Dancong leaf is picked by day and shaken by night, and some growers say that with this one the fragrance rises through the small hours, stronger after each round, until the leaf goes into the hot pan.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: both reasons given as told, in line with the page",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yellow-label:definition",
+    "pageId": "yellow-label",
+    "sectionKey": "definition",
+    "label": "What Yellow Label means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "yellow-label"
+    },
+    "terms": [
+      {
+        "original": "黄标",
+        "pinyin": "huáng biāo",
+        "gloss": "yellow label; a name taken from the label colour"
+      }
+    ],
+    "rev": 1,
+    "scope": "yellow-label",
+    "text": "Yellow Label is a name taken from the colour of the label on a pu’er cake or its wrapper. It is not the mark of one maker. Cakes sold as yellow label come from different factories and different years, in both ripe and raw tea, and in several cake forms. The colour alone does not say who made the tea, what leaf went into it or how old it is. For those, the maker, the recipe number and the year on the wrapper are what to read.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "yellow-label",
+        "text": "Yellow Label is a name taken from the colour of the label on a pu’er cake or its wrapper. It is not the mark of one maker. Cakes sold as yellow label come from different factories and different years, in both ripe and raw tea, and in several cake forms. The colour alone does not say who made the tea, what leaf went into it or how old it is. For those, the maker, the recipe number and the year on the wrapper are what to read.",
+        "approvedAt": "2026-12-17",
+        "reason": "Approved by Adrian in the writing thread, 2026-12-17 05:39 UTC (\"approve both of these\")",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yellow:common-impressions",
+    "pageId": "yellow",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Across the family; styles differ",
+    "text": "In bud yellow teas people often notice a soft, sweet and mellow cup, a pale apricot to yellow liquor, little grassiness and little grip, and smells of fresh corn, chestnut or flowers. Large yellow tea runs toward toasted rice crust and deep roast.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Across the family; styles differ",
+        "text": "In bud yellow teas people often notice a soft, sweet and mellow cup, a pale apricot to yellow liquor, little grassiness and little grip, and smells of fresh corn, chestnut or flowers. Large yellow tea runs toward toasted rice crust and deep roast.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yellow:definition",
+    "pageId": "yellow",
+    "sectionKey": "definition",
+    "label": "What yellow tea is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "黄茶",
+        "pinyin": "huang cha",
+        "gloss": "yellow tea"
+      },
+      {
+        "original": "三黄",
+        "pinyin": "san huang",
+        "gloss": "the three yellows: dry leaf, liquor and spent leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "The family as a Chinese processing class",
+    "text": "Yellow tea starts as green tea does, with fresh leaf heated to stop oxidation, and then takes one step more: the warm, damp leaf is wrapped or piled and left until it turns yellow. The Chinese trade knows it by three yellows, in the dry leaf, the liquor and the spent leaf. It is made in only a few places, among them Hunan, Sichuan, Anhui, Zhejiang and Guangdong. A yellow colour alone does not make a yellow tea, since a pale green tea has never been through the wrapping or piling.",
+    "sourceIds": [
+      "wiki-huangcha-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The family as a Chinese processing class",
+        "text": "Yellow tea starts as green tea does, with fresh leaf heated to stop oxidation, and then takes one step more: the warm, damp leaf is wrapped or piled and left until it turns yellow. The Chinese trade knows it by three yellows, in the dry leaf, the liquor and the spent leaf. It is made in only a few places, among them Hunan, Sichuan, Anhui, Zhejiang and Guangdong. A yellow colour alone does not make a yellow tea, since a pale green tea has never been through the wrapping or piling.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Extra step cited; three yellows also in two opened studies; size ranking cut",
+        "evidenceIds": [
+          "EVIDENCE-D959017A5DAA70941FD9F74F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yellow:grades",
+    "pageId": "yellow",
+    "sectionKey": "grades",
+    "label": "Buds, small leaf, large leaf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "黄芽茶",
+        "pinyin": "huang ya cha",
+        "gloss": "yellow bud tea"
+      },
+      {
+        "original": "黄小茶",
+        "pinyin": "huang xiao cha",
+        "gloss": "small yellow tea"
+      },
+      {
+        "original": "黄大茶",
+        "pinyin": "huang da cha",
+        "gloss": "large yellow tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The three classes by plucking",
+    "text": "The family is sorted by how old the picking is. Bud yellow tea is single buds or a bud with a barely opened leaf: Junshan Yinzhen, Mengding Huangya and Huoshan Huangya belong here. Small yellow tea takes a bud with a leaf or two, as in Weishan Maojian or Pingyang Huangtang. Large yellow tea takes long shoots with several leaves and their stems, as in western Anhui and in Guangdong's Da Ye Qing. The Anhui kind is fired far harder, which gives a roasted, sturdy cup quite unlike the bud teas.",
+    "sourceIds": [
+      "wiki-huangcha-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The three classes by plucking",
+        "text": "The family is sorted by how old the picking is. Bud yellow tea is single buds or a bud with a barely opened leaf: Junshan Yinzhen, Mengding Huangya and Huoshan Huangya belong here. Small yellow tea takes a bud with a leaf or two, as in Weishan Maojian or Pingyang Huangtang. Large yellow tea takes long shoots with several leaves and their stems, as in western Anhui and in Guangdong's Da Ye Qing. The Anhui kind is fired far harder, which gives a roasted, sturdy cup quite unlike the bud teas.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three classes and named teas checked on the Chinese page",
+        "evidenceIds": [
+          "EVIDENCE-3A641AB78AC0F23E893181C7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yellow:history",
+    "pageId": "yellow",
+    "sectionKey": "history",
+    "label": "How old it is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "贡茶",
+        "pinyin": "gong cha",
+        "gloss": "tribute tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of the family; dates disputed",
+    "text": "Yellow buds from Huoshan appear among the tribute teas of the Tang dynasty, and many accounts date yellow tea from then. The difficulty is that an old name with yellow in it may describe pale shoots or the look of the leaf, not a smothering step. The more cautious telling is that the craft grew out of pan fired green tea in the Ming and Qing, and no record fixes the year.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p37",
+      "wiki-huoshan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin of the family; dates disputed",
+        "text": "Yellow buds from Huoshan appear among the tribute teas of the Tang dynasty, and many accounts date yellow tea from then. The difficulty is that an old name with yellow in it may describe pale shoots or the look of the leaf, not a smothering step. The more cautious telling is that the craft grew out of pan fired green tea in the Ming and Qing, and no record fixes the year.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both tellings now cited to opened sources; invented discovery scene cut",
+        "evidenceIds": [
+          "EVIDENCE-32145B7B1B2E7AE474C7DACE",
+          "EVIDENCE-5AB8ADA96FA8E4F0E154F133"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yellow:junshan",
+    "pageId": "yellow",
+    "sectionKey": "junshan",
+    "label": "Junshan Yinzhen",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "君山银针",
+        "pinyin": "Junshan yinzhen",
+        "gloss": "silver needle of Jun mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named tea from Junshan island",
+    "text": "Junshan Yinzhen, the silver needle of Junshan, comes from a small island in Dongting Lake at Yueyang in Hunan. It is buds alone, picked around Qingming, and its craft wraps the part dried buds in kraft paper and boxes them twice to yellow. It was sent to the Qing court, and in the glass the buds are known for standing upright and drifting up and down. It shares the words silver needle with Fujian's white tea and nothing of its making. The island is small, and so is the harvest.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The named tea from Junshan island",
+        "text": "Junshan Yinzhen, the silver needle of Junshan, comes from a small island in Dongting Lake at Yueyang in Hunan. It is buds alone, picked around Qingming, and its craft wraps the part dried buds in kraft paper and boxes them twice to yellow. It was sent to the Qing court, and in the glass the buds are known for standing upright and drifting up and down. It shares the words silver needle with Fujian's white tea and nothing of its making. The island is small, and so is the harvest.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Every fact checked on the Chinese page",
+        "evidenceIds": [
+          "EVIDENCE-52AC5F971BD0E90050E29DAC",
+          "EVIDENCE-4097D8058576D85C90AA105D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "yellow:making",
     "pageId": "yellow",
     "sectionKey": "making",
@@ -622,323 +947,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: pu'er grade order and its variation opened",
         "evidenceIds": [
           "EVIDENCE-1E734B8A783BEAD461889F24"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yihong:definition",
-    "pageId": "yihong",
-    "sectionKey": "definition",
-    "label": "What Yihong is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "hubei",
-        "hunan",
-        "yichang",
-        "enshi"
-      ],
-      "name_any": [
-        "yihong",
-        "yi hong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宜红",
-        "pinyin": "yí hóng",
-        "gloss": "Yi red"
-      },
-      {
-        "original": "宜昌",
-        "pinyin": "yíchāng",
-        "gloss": "Yichang"
-      },
-      {
-        "original": "宜市",
-        "pinyin": "yí shì",
-        "gloss": "Yishi, now part of Hupingshan"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The red tea of the mountains where Hubei and Hunan meet, a poor, steep country west of Dongting Lake. The leaf is thin and dark with some gold, the cup is red and brisk. When it cools it often turns cloudy, and tea people take that as a good sign.\n\nYi is for Yishi, the small town in Hunan where the man who gave it the name had his tea house. It is for Yichang too, the river port in Hubei, because all these hills counted as Yichang tea country. Another town, Yuyangguan in Hubei, says it was making red tea long before him, with a merchant from Guangdong in 1824.",
-    "sourceIds": [
-      "shimen-taihehe-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The red tea of the mountains where Hubei and Hunan meet, a poor, steep country west of Dongting Lake. The leaf is thin and dark with some gold, the cup is red and brisk. When it cools it often turns cloudy, and tea people take that as a good sign.\n\nYi is for Yishi, the small town in Hunan where the man who gave it the name had his tea house. It is for Yichang too, the river port in Hubei, because all these hills counted as Yichang tea country. Another town, Yuyangguan in Hubei, says it was making red tea long before him, with a merchant from Guangdong in 1824.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-73BACA49E4B3F6FDE93E3C21"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yihong:lu-story",
-    "pageId": "yihong",
-    "sectionKey": "lu-story",
-    "label": "Empty hands",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "hubei",
-        "hunan",
-        "yichang",
-        "enshi"
-      ],
-      "name_any": [
-        "yihong",
-        "yi hong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "卢次伦",
-        "pinyin": "lú cìlún",
-        "gloss": "Lu Cilun"
-      },
-      {
-        "original": "泰和合",
-        "pinyin": "tài hé hé",
-        "gloss": "Taihehe, his tea house"
-      },
-      {
-        "original": "空手来，空手去",
-        "pinyin": "kōng shǒu lái, kōng shǒu qù",
-        "gloss": "empty hands coming, empty hands going"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Lu Cilun came to these mountains in 1889 to dig copper. He was from Xiangshan in Guangdong, the same village as Sun Yat-sen. The mine failed. He was stuck in Yishi, a small place at the end of a goat path, and one day the owner of a shop gave him a cup of the local tea.\n\nHe went home for money and came back with a plan. The farmers made a plain tea for themselves. He wanted red, for England. They didn’t trust it. So he told them that if they lost anything by it, he would pay. He brought masters from Keemun to teach them.\n\nIt worked. By the third year he was buying across the border in five counties of Hubei as well. He called the house Taihehe. There was still no road, so he built one, hundreds of kilometres of stone slabs wide enough for a sedan chair and a horse to pass, and blew up the rocks in the river that wrecked the boats. A thousand mules carried his tea. He paid for a school, free ferries, rice in bad years and coffins for the poor.\n\nOnce the English buyers in Hankou tried to force his price down. He burned the whole shipment on the wharf.\n\nIn 1916 bandits came, three times. The last time there were five hundred of them. They burned the tea house and half the street and seized his whole family. Meanwhile India was selling more tea than China.\n\nIn 1917 he left the tea house in the care of his best pupil and got on a boat with his family. Several hundred people came down to the river. He never came back. When he died in Guangdong in 1929 the pupil sent a couplet for the funeral. He came with empty hands, it said, and he left with empty hands.",
-    "sourceIds": [
-      "shimen-taihehe-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Lu Cilun came to these mountains in 1889 to dig copper. He was from Xiangshan in Guangdong, the same village as Sun Yat-sen. The mine failed. He was stuck in Yishi, a small place at the end of a goat path, and one day the owner of a shop gave him a cup of the local tea.\n\nHe went home for money and came back with a plan. The farmers made a plain tea for themselves. He wanted red, for England. They didn’t trust it. So he told them that if they lost anything by it, he would pay. He brought masters from Keemun to teach them.\n\nIt worked. By the third year he was buying across the border in five counties of Hubei as well. He called the house Taihehe. There was still no road, so he built one, hundreds of kilometres of stone slabs wide enough for a sedan chair and a horse to pass, and blew up the rocks in the river that wrecked the boats. A thousand mules carried his tea. He paid for a school, free ferries, rice in bad years and coffins for the poor.\n\nOnce the English buyers in Hankou tried to force his price down. He burned the whole shipment on the wharf.\n\nIn 1916 bandits came, three times. The last time there were five hundred of them. They burned the tea house and half the street and seized his whole family. Meanwhile India was selling more tea than China.\n\nIn 1917 he left the tea house in the care of his best pupil and got on a boat with his family. Several hundred people came down to the river. He never came back. When he died in Guangdong in 1929 the pupil sent a couplet for the funeral. He came with empty hands, it said, and he left with empty hands.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-FB649DE0CC02F864595C0DFA",
-          "EVIDENCE-D8164A58B3B75CFBD6A62E00",
-          "EVIDENCE-2D0D2EFC5B664C83507C269C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yihong:song-of-the-sorters",
-    "pageId": "yihong",
-    "sectionKey": "song-of-the-sorters",
-    "label": "The town that sang",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "hubei",
-        "hunan",
-        "yichang",
-        "enshi"
-      ],
-      "name_any": [
-        "yihong",
-        "yi hong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "拣茶",
-        "pinyin": "jiǎn chá",
-        "gloss": "sorting tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The sorting room was the noisy part of Taihehe. Everyone was welcome, women, old people, children of six or seven. You picked stalks out of the tea, got a counter for each tray, and changed the counters for money the same evening. And they sang while they did it.\n\nLu thought the songs people sang in the fields were too rude. So he had new words written to the old tunes. He also brought fiddles and flutes from Guangdong, and an opera company, and rebuilt the stage by the temple. Some of those songs are still sung.",
-    "sourceIds": [
-      "shimen-taihehe-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The sorting room was the noisy part of Taihehe. Everyone was welcome, women, old people, children of six or seven. You picked stalks out of the tea, got a counter for each tray, and changed the counters for money the same evening. And they sang while they did it.\n\nLu thought the songs people sang in the fields were too rude. So he had new words written to the old tunes. He also brought fiddles and flutes from Guangdong, and an opera company, and rebuilt the stage by the temple. Some of those songs are still sung.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-59B93466E110717D6BB6FC5A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yilan-county:rain-why",
-    "pageId": "yilan-county",
-    "sectionKey": "rain-why",
-    "label": "Why it rains so much",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yilan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蘭雨",
-        "pinyin": "lan yu",
-        "gloss": "Yilan rain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Orographic rain on the Lanyang plain",
-    "text": "Yilan has been known for rain since old times, and an island proverb sets Hsinchu's wind beside Yilan's rain. The cause is the shape of the land. The plain lies like a dustpan, open to the sea and walled behind, so moist air driven in, above all by the winter northeast monsoon, has nowhere to go but up, where it cools and drops its water.",
-    "sourceIds": [
-      "wikipedia-zh-yilan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Orographic rain on the Lanyang plain",
-        "text": "Yilan has been known for rain since old times, and an island proverb sets Hsinchu's wind beside Yilan's rain. The cause is the shape of the land. The plain lies like a dustpan, open to the sea and walled behind, so moist air driven in, above all by the winter northeast monsoon, has nowhere to go but up, where it cools and drops its water.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Proverb, dustpan shape and monsoon read in the county article",
-        "evidenceIds": [
-          "EVIDENCE-48B1236B1B590360D66D9D06"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yilan-county:tea-and-district",
-    "pageId": "yilan-county",
-    "sectionKey": "tea-and-district",
-    "label": "Tea areas and their ties north",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yilan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "素馨茶",
-        "pinyin": "su xin cha",
-        "gloss": "Suxin tea of Dongshan"
-      },
-      {
-        "original": "玉蘭茶",
-        "pinyin": "yu lan cha",
-        "gloss": "Yulan tea of Datong"
-      },
-      {
-        "original": "冬山",
-        "pinyin": "dong shan",
-        "gloss": "Dongshan township"
-      },
-      {
-        "original": "大同",
-        "pinyin": "da tong",
-        "gloss": "Datong township"
-      },
-      {
-        "original": "三星",
-        "pinyin": "san xing",
-        "gloss": "Sanxing township"
-      },
-      {
-        "original": "礁溪",
-        "pinyin": "jiao xi",
-        "gloss": "Jiaoxi township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yilan tea townships and history",
-    "text": "The county's gardens are mostly in four townships: Dongshan, Datong, Sanxing and Jiaoxi. Dongshan's tea often goes by the name Suxin and Datong's mountain tea by the name Yulan. The county's ties run north over the hills: under Qing and Japanese rule Yilan was counted in one tea district with Taipei, Taoyuan, Hsinchu and Miaoli.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yilan tea townships and history",
-        "text": "The county's gardens are mostly in four townships: Dongshan, Datong, Sanxing and Jiaoxi. Dongshan's tea often goes by the name Suxin and Datong's mountain tea by the name Yulan. The county's ties run north over the hills: under Qing and Japanese rule Yilan was counted in one tea district with Taipei, Taoyuan, Hsinchu and Miaoli.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: District cited and opened; townships agree in three independent places",
-        "evidenceIds": [
-          "EVIDENCE-9CE0141EDD41F69B0F7045F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yilan-county:where-it-is",
-    "pageId": "yilan-county",
-    "sectionKey": "where-it-is",
-    "label": "A plain ringed by mountains",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yilan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Yilan County geography",
-    "text": "Yilan is in the northeast, over the hills from Taipei. Its heart is the Lanyang plain, closed by mountains on three sides and open to the Pacific on the fourth, with the Xueshan Range to the west. Tea grows around the edges, where the plain climbs into the hills.",
-    "sourceIds": [
-      "wikipedia-zh-yilan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yilan County geography",
-        "text": "Yilan is in the northeast, over the hills from Taipei. Its heart is the Lanyang plain, closed by mountains on three sides and open to the Pacific on the fourth, with the Xueshan Range to the west. Tea grows around the edges, where the plain climbs into the hills.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Geography read in the county article",
-        "evidenceIds": [
-          "EVIDENCE-08CFAA423FFE31872D095A36"
         ]
       }
     ],

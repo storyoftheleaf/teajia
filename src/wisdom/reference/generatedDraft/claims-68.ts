@@ -5,6 +5,339 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "shifeng-mountain-hangzhou:flat-leaf-history",
+    "pageId": "shifeng-mountain-hangzhou",
+    "sectionKey": "flat-leaf-history",
+    "label": "Leaves in the emperor's clothing",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shifeng"
+      ]
+    },
+    "terms": [
+      {
+        "original": "胡公庙",
+        "pinyin": "Hu Gong Miao",
+        "gloss": "temple of Lord Hu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The legend of the flat shape and the eighteen bushes.",
+    "text": "The Qing emperor Qianlong is the other name tied to the hill, through the eighteen bushes at the Hugong temple below the peak. One legend says he was picking there when word came that his mother was ill. He pushed the leaves into his clothing and hurried to Beijing, where they arrived pressed flat, and the flat shape of pan fired Longjing is said to honour that handful. The bushes are still shown, though many local people doubt that they are the originals.",
+    "sourceIds": [
+      "global-tea-hut-2015-04-p9",
+      "wikipedia-longjing-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The legend of the flat shape and the eighteen bushes.",
+        "text": "The Qing emperor Qianlong is the other name tied to the hill, through the eighteen bushes at the Hugong temple below the peak. One legend says he was picking there when word came that his mother was ill. He pushed the leaves into his clothing and hurried to Beijing, where they arrived pressed flat, and the flat shape of pan fired Longjing is said to honour that handful. The bushes are still shown, though many local people doubt that they are the originals.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both opened; legend told once and local doubt kept",
+        "evidenceIds": [
+          "EVIDENCE-83C6695026C53C4FB9C3D755",
+          "EVIDENCE-7F8E096BEA925D5BF48B2ACA",
+          "EVIDENCE-2C5F3182BD5A3AF4DB51AD12"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shifeng-mountain-hangzhou:where-it-is",
+    "pageId": "shifeng-mountain-hangzhou",
+    "sectionKey": "where-it-is",
+    "label": "The peak above the Dragon Well",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shifeng"
+      ]
+    },
+    "terms": [
+      {
+        "original": "狮峰山",
+        "pinyin": "Shi Feng Shan",
+        "gloss": "Lion Peak mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position and its place in the old five names.",
+    "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth. Lion is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
+    "sourceIds": [
+      "global-tea-hut-2015-04-p9",
+      "wikipedia-longjing-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Position and its place in the old five names.",
+        "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth. Lion is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Peak names and well opened; wording matched to the live West Lake page",
+        "evidenceIds": [
+          "EVIDENCE-214DBAF43036A4251A24339D",
+          "EVIDENCE-CC09D2EFE2BD1D5989EA3C97"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shincha:definition",
+    "pageId": "shincha",
+    "sectionKey": "definition",
+    "label": "The first sencha of the year",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "shincha",
+        "ichibancha",
+        "new tea"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Shincha means new tea. It’s the sencha made from the first leaves of spring. All winter the bush has been storing up what it needs, and it goes into those leaves. They smell fresh and taste sweet.\n\nThe picking starts in the warm south of Japan early in April and moves north, until late in May.",
+    "sourceIds": [
+      "wikipedia-sencha-shincha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Shincha means new tea. It’s the sencha made from the first leaves of spring. All winter the bush has been storing up what it needs, and it goes into those leaves. They smell fresh and taste sweet.\n\nThe picking starts in the warm south of Japan early in April and moves north, until late in May.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-07D0A0294363EA1F2A2C6E6B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shincha:night-story",
+    "pageId": "shincha",
+    "sectionKey": "night-story",
+    "label": "The eighty-eighth night",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "shincha",
+        "ichibancha",
+        "new tea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "八十八夜",
+        "pinyin": "hachijū hachiya",
+        "gloss": "the eighty-eighth night"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Tea growers in Japan used to count the nights. They started from the old first day of spring, early in February, and when they got to eighty-eight it was time to pick the new tea, shincha.\n\nIt was because of frost. One cold night can kill the young leaves, and after the eighty-eighth, around the second of May, there’s hardly ever frost any more. In 1656 the date was printed in an almanac that pilgrims brought home from the great shrine at Ise. Farmers all over the country knew it.\n\nWhy it’s a night, when the other dates in the calendar are days, nobody knows.\n\nThere’s a song about it. It came out in 1912, and children still learn it at school. Summer is nearly here, it says, and on the hills they’re picking tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Tea growers in Japan used to count the nights. They started from the old first day of spring, early in February, and when they got to eighty-eight it was time to pick the new tea, shincha.\n\nIt was because of frost. One cold night can kill the young leaves, and after the eighty-eighth, around the second of May, there’s hardly ever frost any more. In 1656 the date was printed in an almanac that pilgrims brought home from the great shrine at Ise. Farmers all over the country knew it.\n\nWhy it’s a night, when the other dates in the calendar are days, nobody knows.\n\nThere’s a song about it. It came out in 1912, and children still learn it at school. Summer is nearly here, it says, and on the hills they’re picking tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shizu-7132:aroma-why",
+    "pageId": "shizu-7132",
+    "sectionKey": "aroma-why",
+    "label": "The cherry leaf molecule",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shizu-7132"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      },
+      {
+        "original": "つゆひかり",
+        "pinyin": "Tsuyuhikari",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Coumarin in the leaf and in making",
+    "text": "The scent goes back to coumarin, the compound behind the smell of salted cherry leaves and new-mown hay. A 2009 study measured it in Japanese green teas with this sweet, herbal smell, made from Shizu-7132, Koshun and Tsuyuhikari. They contained 0.26 to 0.88 micrograms per gram, while common green teas generally stayed below 0.2. The leaf carried far more than the stem. In fresh leaf most of the coumarin was already free, with a little still bound to sugars. The maker has a hand in it too: both the length of steaming and the heat of drying changed how much was left in the finished Shizu-7132.",
+    "sourceIds": [
+      "coumarin-japan-green-tea-2009"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Coumarin in the leaf and in making",
+        "text": "The scent goes back to coumarin, the compound behind the smell of salted cherry leaves and new-mown hay. A 2009 study measured it in Japanese green teas with this sweet, herbal smell, made from Shizu-7132, Koshun and Tsuyuhikari. They contained 0.26 to 0.88 micrograms per gram, while common green teas generally stayed below 0.2. The leaf carried far more than the stem. In fresh leaf most of the coumarin was already free, with a little still bound to sugars. The maker has a hand in it too: both the length of steaming and the heat of drying changed how much was left in the finished Shizu-7132.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Every number and the steaming effect read in the abstract",
+        "evidenceIds": [
+          "EVIDENCE-E5F707760D89A6AE8B125169",
+          "EVIDENCE-B6AD803419D1B4FD4C497ECD"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shizu-7132:definition",
+    "pageId": "shizu-7132",
+    "sectionKey": "definition",
+    "label": "A cultivar with a number for a name",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shizu-7132"
+    },
+    "terms": [
+      {
+        "original": "静7132",
+        "pinyin": "Shizu-7132",
+        "gloss": "trial number; the first character stands for Shizuoka"
+      }
+    ],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "Shizu-7132 is a Shizuoka tea plant that officially still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.\n\nThe stalks are thick, which makes the leaf hard to roll.",
+    "sourceIds": [
+      "coumarin-japan-green-tea-2009"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and scent",
+        "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Scent quoted from the 2009 abstract; unregistered in prefecture and specialist places",
+        "evidenceIds": [
+          "EVIDENCE-C4BA1D34E819FBE6394A5320"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.\n\nThe stalks are thick, which makes the leaf hard to roll.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": [
+          "EVIDENCE-C4BA1D34E819FBE6394A5320"
+        ]
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Shizu-7132 is a Shizuoka tea plant that officially still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.\n\nThe stalks are thick, which makes the leaf hard to roll.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
+        "evidenceIds": [
+          "EVIDENCE-C4BA1D34E819FBE6394A5320"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shizu-7132:name-history",
+    "pageId": "shizu-7132",
+    "sectionKey": "name-history",
+    "label": "The picker who gave it her name",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shizu-7132"
+    },
+    "terms": [
+      {
+        "original": "まちこ",
+        "pinyin": "Machiko",
+        "gloss": "a woman’s name"
+      },
+      {
+        "original": "清水",
+        "pinyin": "Shimizu",
+        "gloss": "tea district in Shizuoka"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "A farmer in the hills of Shimizu, Mochizuki Tetsuro, planted this one from the trial gardens because it stood up to disease. The cherry scent was noticed later.\n\nA woman who came to help with the picking heard that the plant had no name. She felt sorry for it, and gave it hers. In Shimizu the tea is still sold as Machiko.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "It came out of a trial garden in Shizuoka with a number, and was never registered under a name. A farmer in the hills of Shimizu, Mochizuki Tetsuro, planted it because it stood up to disease. The cherry scent was noticed later.\n\nA woman who came to help with the picking heard that the plant had no name. She felt sorry for it, and gave it hers. In Shimizu the tea is still sold as Machiko.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "A farmer in the hills of Shimizu, Mochizuki Tetsuro, planted this one from the trial gardens because it stood up to disease. The cherry scent was noticed later.\n\nA woman who came to help with the picking heard that the plant had no name. She felt sorry for it, and gave it hers. In Shimizu the tea is still sold as Machiko.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "shizu-7132:relatives",
     "pageId": "shizu-7132",
     "sectionKey": "relatives",
@@ -634,322 +967,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh.",
         "approvedAt": "2026-11-29",
         "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:common-impressions",
-    "pageId": "shou",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The ripe style, not any lot",
-    "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The ripe style, not any lot",
-        "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:definition",
-    "pageId": "shou",
-    "sectionKey": "definition",
-    "label": "What ripe pu’er is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [
-      {
-        "original": "熟普洱",
-        "pinyin": "shú pǔ’ěr",
-        "gloss": "ripe pu’er"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ripe pu'er in general",
-    "text": "Ripe pu’er is pu’er whose leaf is fermented in a warm, damp pile before it is pressed or sold loose. The pile was developed to give, in weeks, the dark and mellow cup that Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. So ripe pu’er is ready to drink soon after it is made, while raw pu’er skips the pile and is usually aged for years.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ripe pu'er in general",
-        "text": "Ripe pu’er is pu’er whose leaf is fermented in a warm, damp pile before it is pressed or sold loose. The pile was developed to give, in weeks, the dark and mellow cup that Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. So ripe pu’er is ready to drink soon after it is made, while raw pu’er skips the pile and is usually aged for years.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:fair-hall-story",
-    "pageId": "shou",
-    "sectionKey": "fair-hall-story",
-    "label": "The tea that dried in the trade fair hall",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [
-      {
-        "original": "张成",
-        "pinyin": "zhāng chéng",
-        "gloss": "Zhang Cheng"
-      },
-      {
-        "original": "寿星茶",
-        "pinyin": "shòuxīng chá",
-        "gloss": "longevity tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhang Cheng’s memories, told by Gui Pufang.",
-    "text": "Good ripe pu'er pours a deep, bright red. It smells old in a pleasant way, and it is thick and sweet to swallow. In Guangzhou older people called it longevity tea.\n\nYunnan is where people look for its beginnings, but in 1955 the state tea company in Guangzhou put three people on the job. One of them was Zhang Cheng. Local merchants already knew how to darken tea with water, each in his own workshop, and they wouldn't show him. Private traders were under suspicion then, and nobody wanted to be blamed for a spoiled batch. So the three worked it out by trying. The hard part was heat. When a pile reached 40 or 50°C it had to be opened up, or the leaf burned.\n\nIn the spring of 1957 a batch had to be spread out at once and the drying room had a leaking roof. Across town the first Canton Fair was packing up. They carried the wet tea into the fair's hall, laid it on bamboo mats and set big fans around it.\n\nBy the 1980s Guangdong was making so much that it was stored in old air raid tunnels. When the tunnels were too dry, workers covered the heaps with sacks and sprayed them.\n\nZhang Cheng was about eighty when pu'er became a craze, and he kept reading that it was all Yunnan's doing. His asthma was so bad that he couldn't leave the house. At night, when he remembered something, he sent it as a text message to Gui Pufang, who had worked with him. The next day she typed it up. The book came out in 2006. It has 49 pages.",
-    "sourceIds": [
-      "ifeng-guangdong-puer-2015"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zhang Cheng’s memories, told by Gui Pufang.",
-        "text": "Good ripe pu'er pours a deep, bright red. It smells old in a pleasant way, and it is thick and sweet to swallow. In Guangzhou older people called it longevity tea.\n\nYunnan is where people look for its beginnings, but in 1955 the state tea company in Guangzhou put three people on the job. One of them was Zhang Cheng. Local merchants already knew how to darken tea with water, each in his own workshop, and they wouldn't show him. Private traders were under suspicion then, and nobody wanted to be blamed for a spoiled batch. So the three worked it out by trying. The hard part was heat. When a pile reached 40 or 50°C it had to be opened up, or the leaf burned.\n\nIn the spring of 1957 a batch had to be spread out at once and the drying room had a leaking roof. Across town the first Canton Fair was packing up. They carried the wet tea into the fair's hall, laid it on bamboo mats and set big fans around it.\n\nBy the 1980s Guangdong was making so much that it was stored in old air raid tunnels. When the tunnels were too dry, workers covered the heaps with sacks and sprayed them.\n\nZhang Cheng was about eighty when pu'er became a craze, and he kept reading that it was all Yunnan's doing. His asthma was so bad that he couldn't leave the house. At night, when he remembered something, he sent it as a text message to Gui Pufang, who had worked with him. The next day she typed it up. The book came out in 2006. It has 49 pages.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-129431432E8C55DB7C1350DF",
-          "EVIDENCE-9F2A0FBD23F54E6BF1CF8BD7",
-          "EVIDENCE-9383709CE8D93B2A2CC916F7",
-          "EVIDENCE-6B93FA65AC4FF41859674E4F",
-          "EVIDENCE-12BF7F0848B1424A5B521FBE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:hong-kong-cellars-history",
-    "pageId": "shou",
-    "sectionKey": "hong-kong-cellars-history",
-    "label": "Hong Kong tea houses and cellars",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Hong Kong tea-house culture and one merchant’s own cellar practice, not the listed lot.",
-    "text": "The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars.",
-    "sourceIds": [
-      "flagstaff-puer-hong-kong-2022",
-      "yee-on-tea-company-history"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hong Kong tea-house culture and one merchant’s own cellar practice, not the listed lot.",
-        "text": "The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars.",
-        "approvedAt": "2026-12-20",
-        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
-        "evidenceIds": [
-          "EVIDENCE-8C4C3754F47B402B95F37773",
-          "EVIDENCE-ABFF94B0A450324BB46F0FBB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:menghai-factory-timeline-history",
-    "pageId": "shou",
-    "sectionKey": "menghai-factory-timeline-history",
-    "label": "Menghai’s factory timeline",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Menghai Tea Factory’s retrospective timeline, not the listed lot or its recipe.",
-    "text": "The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975.",
-    "sourceIds": [
-      "mofcom-menghai-dayi-history"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Menghai Tea Factory’s retrospective timeline, not the listed lot or its recipe.",
-        "text": "The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975.",
-        "approvedAt": "2026-12-20",
-        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
-        "evidenceIds": [
-          "EVIDENCE-A911B4B3C2ADA1CE17D65994"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:notice-aged",
-    "pageId": "shou",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged ripe pu’er",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [
-      {
-        "original": "陈香",
-        "pinyin": "chén xiāng",
-        "gloss": "aged aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "The aged ripe style, not any lot",
-    "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The aged ripe style, not any lot",
-        "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:piling-1973",
-    "pageId": "shou",
-    "sectionKey": "piling-1973",
-    "label": "Yunnan learns the pile",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan state factories, 1973 to 1975",
-    "text": "In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to the Guangzhou tea factory to learn its wet piling. Guangzhou piled with warm water. In Kunming’s cooler, drier air that failed, and Kunming succeeded in 1974 with cold water, sending about ten tonnes to Hong Kong that year. Menghai and Xiaguan each worked out their own ways, and by 1975 Menghai’s method had settled into the ripe pu’er made today.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yunnan state factories, 1973 to 1975",
-        "text": "In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to the Guangzhou tea factory to learn its wet piling. Guangzhou piled with warm water. In Kunming’s cooler, drier air that failed, and Kunming succeeded in 1974 with cold water, sending about ten tonnes to Hong Kong that year. Menghai and Xiaguan each worked out their own ways, and by 1975 Menghai’s method had settled into the ripe pu’er made today.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:piling-history",
-    "pageId": "shou",
-    "sectionKey": "piling-history",
-    "label": "The first attempts at piling",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Trade history before 1973",
-    "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Trade history before 1973",
-        "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup. Leaf was packed damp into bamboo baskets, the caravan journey could take a year, and merchants kept the tea for years more before selling it. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste, and the trade set out to hurry it. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too: dampening leaf for its pressed jin cha, and in 1958 a steam method at Xiaguan that cut fermentation to about fifteen days.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Trade history before 1973",
-        "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:piling-today",
-    "pageId": "shou",
-    "sectionKey": "piling-today",
-    "label": "Piling today",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Current factory practice in general",
-    "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Current factory practice in general",
-        "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
         "evidenceIds": []
       }
     ],

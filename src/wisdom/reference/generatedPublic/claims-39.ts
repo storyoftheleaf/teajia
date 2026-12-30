@@ -3,6 +3,154 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "phoenix-mountain:wudong-and-villages",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "wudong-and-villages",
+    "label": "Wudong and the other gardens",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "乌岽",
+        "pinyin": "Wūdōng",
+        "gloss": "Wudong"
+      },
+      {
+        "original": "大庵",
+        "pinyin": "Dà'ān",
+        "gloss": "Da'an"
+      },
+      {
+        "original": "石古坪",
+        "pinyin": "Shígǔpíng",
+        "gloss": "Shiguping"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
+    "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phoenix-shui-xian:classes",
+    "pageId": "phoenix-shui-xian",
+    "sectionKey": "classes",
+    "label": "Dark leaf and pale leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "phoenix-shui-xian"
+    },
+    "terms": [
+      {
+        "original": "乌叶",
+        "pinyin": "wu ye",
+        "gloss": "dark leaf"
+      },
+      {
+        "original": "白叶",
+        "pinyin": "bai ye",
+        "gloss": "pale leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 1964 sorting",
+    "text": "In 1964 China's Tea Research Institute sorted Phoenix Shui Xian into thirteen kinds, and most were classed as either wu ye, dark leaf, or bai ye, pale leaf. The same words still run through Dancong names today, in Da Wu Ye, big dark leaf, and in Bai Ye, the pale bush behind much honey orchid tea.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phoenix-shui-xian:definition",
+    "pageId": "phoenix-shui-xian",
+    "sectionKey": "definition",
+    "label": "The stock all Dancong came from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "phoenix-shui-xian"
+    },
+    "terms": [
+      {
+        "original": "凤凰水仙",
+        "pinyin": "feng huang shui xian",
+        "gloss": "phoenix narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and relation to Dancong",
+    "text": "Phoenix Shui Xian is the old seed grown tea of Phoenix Mountain, and every Dancong strain was picked out of it by growers. It is a whole population and not one plant: leaves differ in shape and colour from bush to bush, and so does the time they are ready to pick. It is not the Shui Xian of Fujian, which only shares the name. When the leaf is not good enough to be kept apart as a single bush tea, it is still sold plainly as Shui Xian.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phoenix-shui-xian:name",
+    "pageId": "phoenix-shui-xian",
+    "sectionKey": "name",
+    "label": "From bird beak to narcissus",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "phoenix-shui-xian"
+    },
+    "terms": [
+      {
+        "original": "鸟嘴茶",
+        "pinyin": "niao zui cha",
+        "gloss": "bird beak tea"
+      },
+      {
+        "original": "红茵",
+        "pinyin": "hong yin",
+        "gloss": "an older local tea bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Names through time",
+    "text": "The mountain people called it Niao Zui, bird beak, after the hooked tip of the leaf. The name Shui Xian, narcissus, is said to have been in use as early as 1915, and tea officials made it the formal one in 1956. In 1985 it was certified as a national variety of China. A local scholar describes an older ancestor, a local bush called Hong Yin, from which growers raised the bird beak tea.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phongsali:border-story",
+    "pageId": "phongsali",
+    "sectionKey": "border-story",
+    "label": "The trees that ended up in another country",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phongsali"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Phongsali and the farmer Insay, as told in 2012 and 2015.",
+    "text": "The large-leaf trees don't stop at the Chinese line. The old name for leaf from the other side was border tea, and it was meant as an insult.\n\nPhongsali is the far north of Laos, pushed up between Yunnan and Vietnam. It was once part of Xishuangbanna. When the French drew their border, the trees ended up in another country.\n\nIn the village of Ban Payasi, at 1,500 metres, a farmer named Insay had tea trees said to be 300 to 400 years old. Reaching him took about three days, much of it by river. Some Russian tea lovers found him and helped carry his tea to the world. Because buyers looked down on border tea, the big money that changed Yunnan's villages stayed away for years.",
+    "sourceIds": [
+      "global-tea-hut-2012-11-p02",
+      "global-tea-hut-2015-10-p03"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "phongsali:caravan-history",
     "pageId": "phongsali",
     "sectionKey": "caravan-history",
@@ -806,138 +954,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Pu'er City is a large prefecture of southern Yunnan, a city in name and mountain country in fact: mountains cover about 98% of it. The Lancang, the upper Mekong, runs through it from north to south. Lincang lies to the west and Xishuangbanna to the south, and it borders Myanmar, Laos and Vietnam. Its urban centre is Simao District, and its counties take in Jinggu, Jiangcheng, Zhenyuan and Lancang.",
     "sourceIds": [
       "wikipedia-en-puer-city-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "puer:crash-story",
-    "pageId": "puer",
-    "sectionKey": "crash-story",
-    "label": "2007, the year pu'er crashed",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [
-      {
-        "original": "思茅",
-        "pinyin": "sīmáo",
-        "gloss": "Simao, renamed Pu’er in 2007"
-      }
-    ],
-    "rev": 1,
-    "scope": "The 2007 price crash, from two Chinese news reports.",
-    "text": "The tea everyone was trading was a plain young raw cake, Dayi 7542, sold by the 30-kilo case. Much of it was bought to store and sell on, not to drink.\n\nOn 8 April 2007 the city of Simao changed its name to Pu'er. The tea had never been worth more. In Guangzhou a case of 7542 had reached about 23,000 yuan.\n\nTwelve days later it dropped to around 17,000, in one day. On 20 May it fell from 16,000 to 11,000, also in one day. By November a case was a little over 8,000.\n\nMa Bo had sold tea on Beijing's tea street for fourteen years. He told a reporter he had known all along that someone was working the price and that it would end. \"I just didn't expect it so soon.\" He had planned to sell everything by the end of the year. He lost several hundred thousand yuan.\n\nA Lincang tea maker had a friend who wasn't in the trade at all and had bought ten tonnes. Three years later it was still piled up in his house.\n\nIn the villages it was worse. By 2008 and 2009 a day's picking earned about 40 yuan, less than it cost to hire the picker. Some farmers left for work in the cities. Some cut their tea trees down.",
-    "sourceIds": [
-      "china-news-puer-2010",
-      "china-securities-puer-2007"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "puer:history",
-    "pageId": "puer",
-    "sectionKey": "history",
-    "label": "Trade and continuity",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Pu’er",
-    "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
-    "sourceIds": [
-      "ctma-puer-history-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "puer:hong-kong-story",
-    "pageId": "puer",
-    "sectionKey": "hong-kong-story",
-    "label": "How Hong Kong made aged pu'er by accident",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [
-      {
-        "original": "嘆茶",
-        "pinyin": "taan3 caa4",
-        "gloss": "to sigh over tea, going out for tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hong Kong tea houses, raw cakes and storage, told by Chen Ganbang.",
-    "text": "Raw pu'er is pressed hard, and young it is bitter and rough. Decades later the same cake can pour dark red, smooth and sweet. For a long time nobody planned that. It happened to the cakes nobody wanted.\n\nUntil the 1970s, Hong Kong's tea houses were mostly for men talking business. Each had his own gaiwan of Shui Xian, Tie Guan Yin or Shou Mei. Then the factories filled up, women went out to work, and families had money for dim sum at the weekend. Children couldn't manage gaiwans and might break them, so restaurants changed to big pots. Shui Xian left sitting in a big pot turned bitter. Pu'er didn't mind the wait, and it was cheap.\n\nWhat the shops wanted was ripe pu'er. Raw cakes were called troublesome tea. They were hard as stone and unpleasant to drink. To get rid of them, wholesalers slipped a few bundles into orders for ripe tea and acted as if they hadn't noticed. Shopkeepers sent them back.\n\nSo the raw cakes piled up. Some went into damp underground stores to hurry them along. Many were broken up and mixed into cheap restaurant tea, including the Yellow Marks that collectors now hunt for. Some restaurant tea came out so musty that people added chrysanthemum to cover it, and that became a drink of its own.\n\nThen the old tea houses began to close. When their storerooms were cleared, the forgotten cakes came out, and by then collectors from Taiwan were looking for them. The tea a shopkeeper couldn't give away had turned into treasure.\n\nPeople in Hong Kong still have their own word for going out to tea. They don't say drink. They say tancha, to sigh over tea.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p49"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "puer:identity",
-    "pageId": "puer",
-    "sectionKey": "identity",
-    "label": "A tea rooted in Yunnan",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Pu’er",
-    "text": "Pu’er belongs to Yunnan’s long tea history. The name now gathers a family of teas whose identity is tied not only to manufacture, but also to material, place, and the traditions that developed around them.",
-    "sourceIds": [
-      "ctma-puer-history-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "puer:modern-family",
-    "pageId": "puer",
-    "sectionKey": "modern-family",
-    "label": "The modern family",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Pu’er",
-    "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
-    "sourceIds": [
-      "ctma-puer-history-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "purple-bud:colour-why",
-    "pageId": "purple-bud",
-    "sectionKey": "colour-why",
-    "label": "Sunscreen in the leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫娟",
-        "pinyin": "zi juan",
-        "gloss": "purple beauty cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pigment chemistry, light, and born against stress colour",
-    "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p3",
-      "purple-leaf-multiomics-2024",
-      "ziyan-uv-2020"
     ],
     "reviewState": "approved"
   }

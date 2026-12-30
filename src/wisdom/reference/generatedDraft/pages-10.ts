@@ -256,6 +256,36 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "kukicha",
+    "slug": "kukicha",
+    "kind": "tea_type",
+    "label": "Kukicha",
+    "visibility": "public",
+    "nativeName": "茎茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "green-needle",
+    "sourceIds": [
+      "wikipedia-kukicha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The tea made of stems",
+        "sourceIds": [
+          "wikipedia-kukicha"
+        ]
+      },
+      {
+        "key": "emperor-story",
+        "label": "Stems for the emperor",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "kunlu-mountain",
     "slug": "kunlu-mountain",
     "kind": "tea_area",
@@ -361,6 +391,36 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2014-09-p29",
           "wikipedia-zh-kunming-factory-2026"
         ]
+      }
+    ]
+  },
+  {
+    "id": "kyobancha",
+    "slug": "kyobancha",
+    "kind": "tea_type",
+    "label": "Kyobancha",
+    "visibility": "public",
+    "nativeName": "京番茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "wikipedia-bancha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The smoky tea of Kyoto kitchens",
+        "sourceIds": [
+          "wikipedia-bancha"
+        ]
+      },
+      {
+        "key": "complaints-story",
+        "label": "The green tea that smells of a campfire",
+        "sourceIds": []
       }
     ]
   },

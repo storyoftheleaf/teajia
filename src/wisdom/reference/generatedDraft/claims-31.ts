@@ -5,6 +5,124 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huang-jin-gui:history",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "history",
+    "label": "A bride's seedling, or a farmer's find",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "王淡",
+        "pinyin": "Wang Dan",
+        "gloss": "the bride of one account"
+      },
+      {
+        "original": "魏珍",
+        "pinyin": "Wei Zhen",
+        "gloss": "the farmer of the other"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin legends and the trade name",
+    "text": "Two legends explain the bush, both set around the middle of the 1800s. In one, a bride named Wang Dan brings a seedling to her husband's village, and the plant takes a name that sounds like hers. In the other a farmer, Wei Zhen, spots an unusual golden bush and takes it home. Each story has its own mother bush, in villages that were once one. Golden osmanthus is a later trade name, chosen to help the tea sell.",
+    "sourceIds": [
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin legends and the trade name",
+        "text": "Two legends explain the bush, both set around the middle of the 1800s. In one, a bride named Wang Dan brings a seedling to her husband's village, and the plant takes a name that sounds like hers. In the other a farmer, Wei Zhen, spots an unusual golden bush and takes it home. Each story has its own mother bush, in villages that were once one. Golden osmanthus is a later trade name, chosen to help the tea sell.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both legends and the two mother bushes read in the encyclopedia entry",
+        "evidenceIds": [
+          "EVIDENCE-2EC755273643B52804E834BA",
+          "EVIDENCE-142382B8397F1BC1A139A0BB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-jin-gui:notice",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Commonly noticed traits",
+    "text": "Huang Jin Gui is noted for a yellow cast to the leaf, a distinct osmanthus fragrance, and a lighter body than Tie Guan Yin.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Commonly noticed traits",
+        "text": "Huang Jin Gui is noted for a yellow cast to the leaf, a distinct osmanthus fragrance, and a lighter body than Tie Guan Yin.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Osmanthus fragrance quoted; colour and body agreed in five places in the note",
+        "evidenceIds": [
+          "EVIDENCE-FB0A83C5DF732501C594B25F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-jin-gui:offspring",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "offspring",
+    "label": "Parent of newer oolong bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Bred descendants",
+    "text": "Huang Dan has had a second life in breeding. Crosses of it with Tie Guan Yin gave Jin Guan Yin, Huang Guan Yin and Jin Mu Dan, all approved as national varieties. In Jin Guan Yin and Jin Mu Dan, Tie Guan Yin was the mother and Huang Dan the father. DNA markers also bear out its place as a parent of Huang Mei Gui and Chun Gui. Its own parents are not known.",
+    "sourceIds": [
+      "kong-jinguanyin-2025",
+      "wang-2021-huangdan-genome",
+      "wang-snp-pedigree-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bred descendants",
+        "text": "Huang Dan has had a second life in breeding. Crosses of it with Tie Guan Yin gave Jin Guan Yin, Huang Guan Yin and Jin Mu Dan, all approved as national varieties. In Jin Guan Yin and Jin Mu Dan, Tie Guan Yin was the mother and Huang Dan the father. DNA markers also bear out its place as a parent of Huang Mei Gui and Chun Gui. Its own parents are not known.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three studies opened and in agreement on the crosses",
+        "evidenceIds": [
+          "EVIDENCE-DCD9DA3677A7688FAD1E437C",
+          "EVIDENCE-952E1284D74F9AB5A23C463B",
+          "EVIDENCE-0B0AA027FEF6B730355469A9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huang-jin-gui:relatives",
     "pageId": "huang-jin-gui",
     "sectionKey": "relatives",
@@ -814,131 +932,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-245DED7774937A173CE93081",
           "EVIDENCE-440A364BCA185F57E69C5B1B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan:maofeng",
-    "pageId": "huangshan",
-    "sectionKey": "maofeng",
-    "label": "Maofeng, the downy peak",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毛峰",
-        "pinyin": "maofeng",
-        "gloss": "fur peak"
-      },
-      {
-        "original": "谢正安",
-        "pinyin": "Xie Zhengan",
-        "gloss": "a Huizhou tea merchant"
-      }
-    ],
-    "rev": 1,
-    "scope": "Huangshan Maofeng and its history",
-    "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3",
-      "wikipedia-huangshan-maofeng-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Huangshan Maofeng and its history",
-        "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Merchant, year and village on the cited page",
-        "evidenceIds": [
-          "EVIDENCE-646B8D89A65B083EEF1E1AD2",
-          "EVIDENCE-E80E0A08400881A67BF74E37"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan:seed-why",
-    "pageId": "huangshan",
-    "sectionKey": "seed-why",
-    "label": "Why no two old bushes match",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic variety of Huangshan landraces",
-    "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic variety of Huangshan landraces",
-        "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; same numbers as the live Qimen bush page",
-        "evidenceIds": [
-          "EVIDENCE-E2087499FC7395C14B67CB95",
-          "EVIDENCE-88F36BB1DD4730BFE21BA12A",
-          "EVIDENCE-784F3ED4096B6DEB91C77E87",
-          "EVIDENCE-DEA2EEF2D1694846DA84C15C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan:village-making",
-    "pageId": "huangshan",
-    "sectionKey": "village-making",
-    "label": "How a village does it",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One village account of hand making",
-    "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One village account of hand making",
-        "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
-        "evidenceIds": [
-          "EVIDENCE-05D73E50102B1C27566725AD",
-          "EVIDENCE-ED48EEC913ED097111F7860D"
         ]
       }
     ],

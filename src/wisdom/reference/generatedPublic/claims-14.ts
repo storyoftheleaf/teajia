@@ -530,6 +530,39 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "fukuoka-prefecture:yame-monk-story",
+    "pageId": "fukuoka-prefecture",
+    "sectionKey": "yame-monk-story",
+    "label": "The hill that looked like Suzhou",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "fukuoka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "栄林周瑞",
+        "pinyin": "eirin shuzui",
+        "gloss": "Eirin Shuzui"
+      },
+      {
+        "original": "霊巌寺",
+        "pinyin": "reiganji",
+        "gloss": "the temple"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A Japanese monk called Eirin Shuzui studied for years at a temple on Lingyan Mountain, outside Suzhou in China. When he came home he brought tea seeds with him.\n\nNear Yame he came to a hillside that looked just like the one he had left. He stopped there and built a temple, and he gave it the same name as the old one. The village headman, Matsuo Tarogoro, helped him pay for it. Eirin gave him the seeds and showed him how to make tea. Most people say that was in 1423. One account says 1406.\n\nThe temple is still there. On the eighty-eighth night of spring they offer the new tea there in his memory.\n\nIt didn’t always go well. In 1887 the United States stopped letting poor tea in, and some of Yame’s tea couldn’t be sold there any more. But from 2001 on its gyokuro was judged the best in Japan twelve years in a row. Then one from Uji beat it.",
+    "sourceIds": [
+      "wikipedia-yamecha"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "gaba:brewing",
     "pageId": "gaba",
     "sectionKey": "brewing",
@@ -895,70 +928,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2018-12-p19",
       "global-tea-hut-2021-06-p9"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "genmaicha:definition",
-    "pageId": "genmaicha",
-    "sectionKey": "definition",
-    "label": "What genmaicha is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "genmaicha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "玄米茶",
-        "pinyin": "genmaicha",
-        "gloss": "brown rice tea"
-      },
-      {
-        "original": "抹茶入り玄米茶",
-        "pinyin": "matcha iri genmaicha",
-        "gloss": "genmaicha with matcha added"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition and blend",
-    "text": "Genmaicha, brown rice tea, is Japanese green tea blended with roasted rice. The tea is usually bancha or sencha. Some grains burst in the pan like popcorn, which gives the white flecks among the dark leaf. A version with matcha added comes out greener and stronger. The rice brings a warm, toasted, nutty side to the grassy one, so the cup sits between a tea and a roasted grain drink.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-genmaicha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "genmaicha:history",
-    "pageId": "genmaicha",
-    "sectionKey": "history",
-    "label": "Rice that stretched the tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "genmaicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "why it spread; origin legends",
-    "text": "Rice was cheaper than leaf, so the blend made tea go further, and for a long time genmaicha was the tea of people without much money. An old nickname for it is people's tea. Today it is drunk all over Japan. Who first mixed the two is told in more than one way, and none of the stories is proven.",
-    "sourceIds": [
-      "wikipedia-genmaicha-en"
     ],
     "reviewState": "approved"
   }

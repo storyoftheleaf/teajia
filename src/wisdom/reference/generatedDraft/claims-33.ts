@@ -5,6 +5,134 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "india:where-it-is",
+    "pageId": "india",
+    "sectionKey": "where-it-is",
+    "label": "Where India's tea grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "States and regions that grow tea",
+    "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
+    "sourceIds": [
+      "wikipedia-history-tea-india"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "States and regions that grow tea",
+        "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: States and Tea Board read in the history article",
+        "evidenceIds": [
+          "EVIDENCE-7634D4D96DC15BBEC1D2DF05"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "insect-tea:definition",
+    "pageId": "insect-tea",
+    "sectionKey": "definition",
+    "label": "Yes, it is droppings",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "insect-tea"
+    },
+    "terms": [
+      {
+        "original": "虫茶",
+        "pinyin": "chóng chá",
+        "gloss": "insect tea"
+      },
+      {
+        "original": "虫屎茶",
+        "pinyin": "chóng shǐ chá",
+        "gloss": "insect shit tea"
+      },
+      {
+        "original": "龙珠茶",
+        "pinyin": "lóngzhū chá",
+        "gloss": "dragon pearl tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Insect tea looks like coarse black sand. Each grain is the dropping of a small caterpillar that has eaten nothing but leaves. In hot water the grains sink one by one and trail a thread of dark red behind them. The cup is clear and smooth, with a taste of old wood and medicine and hardly any bitterness.\n\nIn Guangxi people say it straight, chong shi cha, insect shit tea. Shops prefer dragon pearl tea.",
+    "sourceIds": [
+      "insect-tea-hawk-tea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Insect tea looks like coarse black sand. Each grain is the dropping of a small caterpillar that has eaten nothing but leaves. In hot water the grains sink one by one and trail a thread of dark red behind them. The cup is clear and smooth, with a taste of old wood and medicine and hardly any bitterness.\n\nIn Guangxi people say it straight, chong shi cha, insect shit tea. Shops prefer dragon pearl tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-0E08A42FD816484AF8FE5C16"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "insect-tea:liubao",
+    "pageId": "insect-tea",
+    "sectionKey": "liubao",
+    "label": "The one that is really tea",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "insect-tea"
+    },
+    "terms": [
+      {
+        "original": "六堡虫屎茶",
+        "pinyin": "liùbǎo chóng shǐ chá",
+        "gloss": "Liubao insect shit tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In Liubao the insects eat tea. They like the old tea wife best, the late autumn leaf that lies in the loft for years. Nobody has to bring them. A family opens the basket, sees holes in the leaves and black grains underneath, and has two teas.\n\nThe insect there is a small brown moth, Hydrillodes repugnalis.",
+    "sourceIds": [
+      "liubao-insect-tea-2024",
+      "sina-lao-cha-po-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In Liubao the insects eat tea. They like the old tea wife best, the late autumn leaf that lies in the loft for years. Nobody has to bring them. A family opens the basket, sees holes in the leaves and black grains underneath, and has two teas.\n\nThe insect there is a small brown moth, Hydrillodes repugnalis.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-5D4C6D11DCC90B0D016D2051",
+          "EVIDENCE-D7DC034336F5EEFF5E7F5E00"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "insect-tea:making-story",
     "pageId": "insect-tea",
     "sectionKey": "making-story",
@@ -839,126 +967,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-CF7A2063FB6C5E6BFF1CDC8D",
           "EVIDENCE-E9CA5A6FC7D6B90783B8AB8C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jia-ji:definition",
-    "pageId": "jia-ji",
-    "sectionKey": "definition",
-    "label": "What the words mean",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jia-ji"
-    },
-    "terms": [
-      {
-        "original": "甲级",
-        "pinyin": "jia ji",
-        "gloss": "grade A"
-      },
-      {
-        "original": "乙级",
-        "pinyin": "yi ji",
-        "gloss": "grade B, a different word from the yi ji that means first grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "meaning and use of the word",
-    "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with grade B below it. Grade B is also spelled yi ji, but it is a different word from the yi ji that means first grade. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "meaning and use of the word",
-        "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with grade B below it. Grade B is also spelled yi ji, but it is a different word from the yi ji that means first grade. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain meaning of the words, agreed in 3 places",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jia-ji:tuo",
-    "pageId": "jia-ji",
-    "sectionKey": "tuo",
-    "label": "On the tuo from Xiaguan",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jia-ji"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Xiaguan Jia Ji tuocha",
-    "text": "The name many drinkers meet it on is the Jia Ji tuo cha of the Xiaguan factory, a small bowl shaped cake of raw pu'er that has been made for decades. Here the grade has become part of a product's name, and it points to a recipe as much as to a sorting of leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Xiaguan Jia Ji tuocha",
-        "text": "The name many drinkers meet it on is the Jia Ji tuo cha of the Xiaguan factory, a small bowl shaped cake of raw pu'er that has been made for decades. Here the grade has become part of a product's name, and it points to a recipe as much as to a sorting of leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Widely known product, 3 places; uncited",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:beiyuan-history",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "beiyuan-history",
-    "label": "North Park, the Song tribute gardens",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北苑",
-        "pinyin": "Bei Yuan",
-        "gloss": "North Park"
-      },
-      {
-        "original": "凤凰山",
-        "pinyin": "Feng Huang Shan",
-        "gloss": "Phoenix Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
-    "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
-        "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page 55 opened: 933, tribute source, 1107 treatise",
-        "evidenceIds": [
-          "EVIDENCE-90AFE00F1EF33EA049773BF9",
-          "EVIDENCE-42B196F2958088FC6D9C8FCB",
-          "EVIDENCE-CFFF6CFDE734F1D376AFFE2C"
         ]
       }
     ],

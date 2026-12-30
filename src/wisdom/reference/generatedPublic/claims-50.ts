@@ -3,6 +3,229 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "tieguanyin:old-jar",
+    "pageId": "tieguanyin",
+    "sectionKey": "old-jar",
+    "label": "The jar in the corner",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老铁",
+        "pinyin": "lǎo tiě",
+        "gloss": "old iron, aged Tie Guan Yin"
+      },
+      {
+        "original": "林福隆",
+        "pinyin": "lín fúlóng",
+        "gloss": "Lin Fulong"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Before Tie Guan Yin was green and flowery, it was roasted dark, and Anxi families kept some of it. They dried it slowly over a low fire and put it away in a clay jar. It was medicine for a cold or a bad stomach.\n\nThey tell a story about it. An old gentleman named Lin Fulong had a belly so swollen that he couldn’t eat, and no doctor could help. One night an immortal spoke to him in a dream. In the morning the family turned the old house upside down, and in a corner of a room they found some tea gone black with age. They boiled it, he drank it, and he was well.\n\nPeople now call it lao tie, old iron. A study in 2026 compared teas labelled from 5 years old to 40. The flowers and fruit go first, and wood and medicine come up in their place. By thirty or forty there is much less scent in the leaf altogether, and what is left is mostly the old part.\n\nLeaf roasted hard and fast to pass for old tastes burnt, and when it is wet it stays black and stiff.",
+    "sourceIds": [
+      "chenxiang-tieguanyin-2026",
+      "sohu-old-tie-guan-yin-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tieguanyin:osmanthus",
+    "pageId": "tieguanyin",
+    "sectionKey": "osmanthus",
+    "label": "Osmanthus Tieguanyin",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "anxi"
+      ],
+      "name_includes": [
+        "osmanthus"
+      ]
+    },
+    "terms": [
+      {
+        "original": "桂花铁观音",
+        "pinyin": "guìhuā tiěguānyīn",
+        "gloss": "osmanthus Tieguanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tieguanyin:styles",
+    "pageId": "tieguanyin",
+    "sectionKey": "styles",
+    "label": "Light, roasted and aged",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "清香",
+        "pinyin": "qīngxiāng",
+        "gloss": "light fragrance"
+      },
+      {
+        "original": "浓香",
+        "pinyin": "nóngxiāng",
+        "gloss": "strong fragrance"
+      },
+      {
+        "original": "陈香",
+        "pinyin": "chénxiāng",
+        "gloss": "aged fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tong-tian-xiang:definition",
+    "pageId": "tong-tian-xiang",
+    "sectionKey": "definition",
+    "label": "What Tong Tian Xiang is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tong-tian-xiang"
+    },
+    "terms": [
+      {
+        "original": "通天香",
+        "pinyin": "tong tian xiang",
+        "gloss": "fragrance reaching the sky"
+      },
+      {
+        "original": "姜花香",
+        "pinyin": "jiang hua xiang",
+        "gloss": "ginger flower fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two names and what they mean.",
+    "text": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tong-tian-xiang:family",
+    "pageId": "tong-tian-xiang",
+    "sectionKey": "family",
+    "label": "Ginger among the ten scents",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tong-tian-xiang"
+    },
+    "terms": [
+      {
+        "original": "黄柏梓",
+        "pinyin": "huang bai zi",
+        "gloss": "Phoenix tea scholar"
+      }
+    ],
+    "rev": 1,
+    "scope": "The ten fragrance sorting and its limits.",
+    "text": "Ginger is one of the ten fragrances by which Phoenix Dancong is usually sorted. The sorting is recent, and the local tea scholar Huang Bai Zi calls it a first step, not yet precise or complete. Each heading covers subtypes that differ in leaf, season and strength of scent, so two ginger flower teas need not come from the same kind of tree. No ginger is added to the leaf.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tong-tian-xiang:lookalikes",
+    "pageId": "tong-tian-xiang",
+    "sectionKey": "lookalikes",
+    "label": "Jiang Mu Xiang, its near namesake",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tong-tian-xiang"
+    },
+    "terms": [
+      {
+        "original": "姜母香",
+        "pinyin": "jiang mu xiang",
+        "gloss": "mother ginger fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "The related name and its uncertain boundary.",
+    "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tong-tian-xiang:story",
+    "pageId": "tong-tian-xiang",
+    "sectionKey": "story",
+    "label": "A scent that goes up",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tong-tian-xiang"
+    },
+    "terms": [
+      {
+        "original": "姜母香",
+        "pinyin": "jiang mu xiang",
+        "gloss": "ginger root scent"
+      },
+      {
+        "original": "通天香",
+        "pinyin": "tong tian xiang",
+        "gloss": "the scent that reaches the sky"
+      }
+    ],
+    "rev": 1,
+    "scope": "The name story, told as a story",
+    "text": "In some accounts this tea is also called Jiang Mu Xiang, ginger root, for a light ginger warmth in the cup. The grander name comes with a story: when the tea was being made, its scent rose so strongly that it seemed to go on up to the sky. The two names are not always given to the same bush.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tongmu-village-wuyi:bushes-why",
     "pageId": "tongmu-village-wuyi",
     "sectionKey": "bushes-why",
@@ -729,235 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "In a 2022 study that read the chloroplast genome of 30 Dancong kinds, Tuo Fu Hou came out beside Da Wu Ye, the big dark leaf. Both are gardenia teas, so for once the nose and the mother line point the same way. The chloroplast carries only the seed parent's side, and the genomes of all 30 teas were very alike, so this is a hint of kinship and does not say which bush came first.",
     "sourceIds": [
       "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "uji:history",
-    "pageId": "uji",
-    "sectionKey": "history",
-    "label": "How Uji became the true tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "本茶",
-        "pinyin": "honcha",
-        "gloss": "true tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Medieval history of Uji tea",
-    "text": "In medieval Japan the tea that counted came from Toganoo, in the hills of Kyoto, and it was called honcha, true tea, as against all the rest. Seed from there is said to have been carried to Uji by the monk Myoe. In 1383 Uji was still ranked second. By 1460 it was the shogun's favourite, and by the end of the 1500s it had taken over the title of true tea. The rise of the tea ceremony, with its demand for powdered tea, did much of the work.",
-    "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-en-uji-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "uji:shade-and-sencha",
-    "pageId": "uji",
-    "sectionKey": "shade-and-sencha",
-    "label": "Shade and the rolled leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "覆下栽培",
-        "pinyin": "oishita saibai",
-        "gloss": "growing under a roof"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "jade dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Techniques originating in the Uji area",
-    "text": "Two ways of working that now mark Japanese tea began here. By the 15th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
-    "sourceIds": [
-      "wikipedia-en-uji-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "uji:shade-why",
-    "pageId": "uji",
-    "sectionKey": "shade-why",
-    "label": "Why shade sweetens the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "テアニン",
-        "pinyin": "teanin",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shading chemistry in tea generally",
-    "text": "Theanine, the amino acid behind much of the brothy sweetness in tea, gathers in the young shoot. Under open sun it is quickly broken down into glutamic acid and ethylamine, and the carbon from the ethylamine goes largely into catechins, which taste bitter and astringent. A roof over the bush slows that turn: more theanine stays as theanine and fewer catechins are built. The leaf also makes more chlorophyll in the dim light, which is why shaded tea is such a deep green. In Uji this was learned by eye and tongue centuries before anyone could name the molecules.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "uji:where-it-is",
-    "pageId": "uji",
-    "sectionKey": "where-it-is",
-    "label": "Where Uji is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宇治茶",
-        "pinyin": "Uji-cha",
-        "gloss": "Uji tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The city and the Uji tea name",
-    "text": "Uji is a city just south of Kyoto, and its name in tea reaches well past the city. The inland hills around it have colder winters and hotter summers than the coast, with dew and mist from the streams and from Lake Biwa. Uji tea today means more than town leaf: most of it is grown in Kyoto, Nara, Shiga or Mie and finished by makers in Kyoto Prefecture by methods that began in the Uji area.",
-    "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-zh-uji-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ujihikari:definition",
-    "pageId": "ujihikari",
-    "sectionKey": "definition",
-    "label": "What Ujihikari is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ujihikari"
-    },
-    "terms": [
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      },
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.\n\nThe name is light of Uji.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ujihikari:plant",
-    "pageId": "ujihikari",
-    "sectionKey": "plant",
-    "label": "The leaf",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ujihikari"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf form, scent, hardiness",
-    "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "valle-del-cauca:bitaco",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "bitaco",
-    "label": "Bitaco, tea beside a cloud forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Bitaco and its plantation",
-    "text": "The department's tea is tied to Bitaco, a rural district at the southern end of La Cumbre municipality, in the hills of the Western range. Its Chicoral section, at about 1,900 metres, has a tea plantation, many small farms and much of the Bitaco River Forest Reserve, set up in 1973 to protect cloud forest and the river's headwaters.",
-    "sourceIds": [
-      "wikipedia-chicoral",
-      "wikipedia-la-cumbre"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "valle-del-cauca:mountain-setting",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "mountain-setting",
-    "label": "Fog at the pass",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Terrain around the plantation",
-    "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
-    "sourceIds": [
-      "wikipedia-chicoral",
-      "wikipedia-la-cumbre"
     ],
     "reviewState": "approved"
   }

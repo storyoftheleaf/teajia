@@ -534,6 +534,38 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "wakocha",
+    "slug": "wakocha",
+    "kind": "tea_type",
+    "label": "Wakocha",
+    "visibility": "public",
+    "nativeName": "和紅茶",
+    "parentId": "red",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "red",
+    "sourceIds": [
+      "sohu-japanese-red-tea-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Red tea from Japan",
+        "sourceIds": [
+          "sohu-japanese-red-tea-2017"
+        ]
+      },
+      {
+        "key": "snow-story",
+        "label": "The red tea of the snow country",
+        "sourceIds": [
+          "sohu-japanese-red-tea-2017"
+        ]
+      }
+    ]
+  },
+  {
     "id": "wangong-and-bohetang",
     "slug": "wangong-and-bohetang",
     "kind": "tea_area",

@@ -3,6 +3,26 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "huangshan-qunti-zhong:place-why",
+    "pageId": "huangshan-qunti-zhong",
+    "sectionKey": "place-why",
+    "label": "The same plant moved north",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huangshan-qunti-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of two sites.",
+    "text": "A 2025 study compared green tea from the Huangshan variety grown at home with tea from the same variety moved to Rizhao in Shandong, far to the north. The home leaf was richer in theanine, GABA and lysine. The northern leaf had more asparagine, glutamate and arginine, and more of the galloylated catechins, the more astringent group. Caffeine and total polyphenols showed no difference between the two. The plant was the same kind in both places, so what moved the balance was the ground, the climate and the way it was grown.",
+    "sourceIds": [
+      "huangshanzhong-translocation-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "huangshan:houkui",
     "pageId": "huangshan",
     "sectionKey": "houkui",

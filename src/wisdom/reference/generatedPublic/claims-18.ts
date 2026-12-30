@@ -3,6 +3,43 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "guzhu-zisun:express-story",
+    "pageId": "guzhu-zisun",
+    "sectionKey": "express-story",
+    "label": "Ten days to the capital",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guzhu",
+        "changxing",
+        "huzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "zisun",
+        "zi sun",
+        "guzhu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "急程茶",
+        "pinyin": "jí chéng chá",
+        "gloss": "the tea in a hurry"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The first tea of the year had to be in the capital, Chang’an, by the Qingming festival, because the emperor offered it to his ancestors. It was four thousand li away. Riders took it in ten days, changing horses on the way, each packet sealed with white clay and a red stamp. People called it jicheng cha, the tea in a hurry. The rest could go slowly, by boat. At its height the court took more than eighteen thousand strings, and thirty thousand people worked on it.\n\nAround 840 a governor asked for three to five more days. He got them.",
+    "sourceIds": [
+      "huzhou-guzhu-governors-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "guzhu-zisun:party-story",
     "pageId": "guzhu-zisun",
     "sectionKey": "party-story",
@@ -914,26 +951,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2016-09-p17",
       "wikipedia-zh-gaoshan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "high-mountain:more-than-height",
-    "pageId": "high-mountain",
-    "sectionKey": "more-than-height",
-    "label": "What height does not settle",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Limits of altitude as a sign",
-    "text": "It is often said that mountain leaf is richer in theanine, the sweet and savoury amino acid. It is not always so. In the Phoenix Mountains study, theanine was lowest in the highest of three gardens, and the authors point to soil as well as height. Soil, cultivar, picking season and making all change along with altitude, so the metres alone cannot tell you how a tea will drink.",
-    "sourceIds": [
-      "ren-altitude-2025"
     ],
     "reviewState": "approved"
   }

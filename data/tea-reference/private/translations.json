@@ -20436,6 +20436,40 @@
               "section_key": "definition"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-962F08B94FB3E0F68B8D8756",
+          "locator": {
+            "heading": "Taste",
+            "section": "Taste",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "962f08b94fb3e0f68b8d875680531b800460ffb295f263bb2f9a091a83ffd77b",
+          "uses": [
+            {
+              "page_id": "kukicha",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E81B5B8FBCBB569250FDFED7",
+          "locator": {
+            "heading": "Karigane",
+            "section": "Karigane",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e81b5b8fbcbb569250fdfed72e43555c949aae5fb36127ecc6e270e3d1753673",
+          "uses": [
+            {
+              "page_id": "kukicha",
+              "section_key": "definition"
+            }
+          ]
         }
       ]
     },
@@ -60934,6 +60968,185 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "wikipedia-bancha",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Bancha",
+        "url": "https://en.wikipedia.org/wiki/Bancha",
+        "published_date": "2026"
+      },
+      "original_title": "Bancha",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-20E0B6B52710A64E4DF5D5C1",
+          "locator": {
+            "heading": "Kinds",
+            "section": "Kinds",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "20e0b6b52710a64e4df5d5c1596d711f2f2fa340f48b4d13b666ab3a6cdd3663",
+          "uses": [
+            {
+              "page_id": "kyobancha",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-sencha-shincha",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Sencha",
+        "url": "https://en.wikipedia.org/wiki/Sencha",
+        "published_date": "2026"
+      },
+      "original_title": "Sencha",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-07D0A0294363EA1F2A2C6E6B",
+          "locator": {
+            "heading": "South to north",
+            "section": "South to north",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "07d0a0294363ea1f2a2c6e6b4107e3a56949a3828a1aaca8c454827f77c2632e",
+          "uses": [
+            {
+              "page_id": "shincha",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-yamecha",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Yamecha",
+        "url": "https://en.wikipedia.org/wiki/Yamecha",
+        "published_date": "2026"
+      },
+      "original_title": "Yamecha",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-EC58731F2FAE6000067FCB23",
+          "locator": {
+            "heading": "The temple",
+            "section": "The temple",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ec58731f2fae6000067fcb23f93df4a89fff83718ddd07e350ff3305b6011f24",
+          "uses": [
+            {
+              "page_id": "fukuoka-prefecture",
+              "section_key": "yame-monk-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CD41761AC1D2D37841D79786",
+          "locator": {
+            "heading": "The prize",
+            "section": "The prize",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cd41761ac1d2d37841d797864bea56ee24237f946cce502b55b92b1d2fb2da3d",
+          "uses": [
+            {
+              "page_id": "fukuoka-prefecture",
+              "section_key": "yame-monk-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-japanese-red-tea-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Yuantai Tea Life, on Sohu",
+        "publisher_role_label": "Tea guide",
+        "title": "The red teas of Japan, place by place",
+        "url": "https://www.sohu.com/a/197982226_363573",
+        "published_date": "2017-10-13"
+      },
+      "original_title": "品和式红茶，探寻日本各地红茶特征",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-71EE723A278F3D359C9C0394",
+          "locator": {
+            "heading": "1875",
+            "section": "1875",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "71ee723a278f3d359c9c039425545bd19ff7412e9602df432486ab53d7a182a0",
+          "uses": [
+            {
+              "page_id": "wakocha",
+              "section_key": "snow-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EFB116BE32610FD0BC087041",
+          "locator": {
+            "heading": "Murakami",
+            "section": "Murakami",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "efb116be32610fd0bc0870413d55bc7bc55f8ae6eb7b2476941e784c24383b66",
+          "uses": [
+            {
+              "page_id": "wakocha",
+              "section_key": "snow-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4876060FF17DBFBF34014EE2",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4876060ff17dbfbf34014ee2635b982aa85d0098497126a13734b7bf0d26a5b9",
+          "uses": [
+            {
+              "page_id": "wakocha",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -76793,6 +77006,57 @@
       },
       "original": "焚山燎野禁税茶",
       "english": "Burn the hills, set fire to the fields, forbid the tax on tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-71EE723A278F3D359C9C0394",
+      "source_id": "sohu-japanese-red-tea-2017",
+      "locator": {
+        "heading": "1875",
+        "section": "1875",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "招募中国籍的制作红茶技术人员",
+      "english": "It hired red tea makers from China.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-EFB116BE32610FD0BC087041",
+      "source_id": "sohu-japanese-red-tea-2017",
+      "locator": {
+        "heading": "Murakami",
+        "section": "Murakami",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "明治时代，村上市盛产出口美国、俄罗斯的红茶",
+      "english": "In the Meiji period Murakami made a great deal of red tea, which was sold to America and Russia.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4876060FF17DBFBF34014EE2",
+      "source_id": "sohu-japanese-red-tea-2017",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "“和式红茶”作为固定词汇出现在2003年",
+      "english": "“Japanese red tea” as a fixed name appeared in 2003.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

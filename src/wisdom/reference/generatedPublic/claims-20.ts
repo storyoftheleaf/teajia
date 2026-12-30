@@ -3,6 +3,27 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "hua-juan:notice",
+    "pageId": "hua-juan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "People often notice bamboo and leaf from the wrapping and a trace of pine from the fire that dried the rough tea, with older rolls turning woody and herbal.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p4",
+      "xia-aroma-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "hua-juan:palace-tea",
     "pageId": "hua-juan",
     "sectionKey": "palace-tea",
@@ -928,26 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local bushes, each from a different village. They fell into two groups, and bushes from every district turned up in both. The authors put that down to the short distances between them. What varies here is one bush against the next, more than one county against another. About a third of the plants, 102 of them, were enough to stand for almost all of the variety in the whole set, which is how a collection small enough to look after can still keep it.",
     "sourceIds": [
       "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-qunti-zhong:place-why",
-    "pageId": "huangshan-qunti-zhong",
-    "sectionKey": "place-why",
-    "label": "The same plant moved north",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huangshan-qunti-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of two sites.",
-    "text": "A 2025 study compared green tea from the Huangshan variety grown at home with tea from the same variety moved to Rizhao in Shandong, far to the north. The home leaf was richer in theanine, GABA and lysine. The northern leaf had more asparagine, glutamate and arginine, and more of the galloylated catechins, the more astringent group. Caffeine and total polyphenols showed no difference between the two. The plant was the same kind in both places, so what moved the balance was the ground, the climate and the way it was grown.",
-    "sourceIds": [
-      "huangshanzhong-translocation-2025"
     ],
     "reviewState": "approved"
   }

@@ -3,6 +3,322 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "yellow:grades",
+    "pageId": "yellow",
+    "sectionKey": "grades",
+    "label": "Buds, small leaf, large leaf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "黄芽茶",
+        "pinyin": "huang ya cha",
+        "gloss": "yellow bud tea"
+      },
+      {
+        "original": "黄小茶",
+        "pinyin": "huang xiao cha",
+        "gloss": "small yellow tea"
+      },
+      {
+        "original": "黄大茶",
+        "pinyin": "huang da cha",
+        "gloss": "large yellow tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The three classes by plucking",
+    "text": "The family is sorted by how old the picking is. Bud yellow tea is single buds or a bud with a barely opened leaf: Junshan Yinzhen, Mengding Huangya and Huoshan Huangya belong here. Small yellow tea takes a bud with a leaf or two, as in Weishan Maojian or Pingyang Huangtang. Large yellow tea takes long shoots with several leaves and their stems, as in western Anhui and in Guangdong's Da Ye Qing. The Anhui kind is fired far harder, which gives a roasted, sturdy cup quite unlike the bud teas.",
+    "sourceIds": [
+      "wiki-huangcha-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yellow:history",
+    "pageId": "yellow",
+    "sectionKey": "history",
+    "label": "How old it is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "贡茶",
+        "pinyin": "gong cha",
+        "gloss": "tribute tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of the family; dates disputed",
+    "text": "Yellow buds from Huoshan appear among the tribute teas of the Tang dynasty, and many accounts date yellow tea from then. The difficulty is that an old name with yellow in it may describe pale shoots or the look of the leaf, not a smothering step. The more cautious telling is that the craft grew out of pan fired green tea in the Ming and Qing, and no record fixes the year.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p37",
+      "wiki-huoshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yellow:junshan",
+    "pageId": "yellow",
+    "sectionKey": "junshan",
+    "label": "Junshan Yinzhen",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "君山银针",
+        "pinyin": "Junshan yinzhen",
+        "gloss": "silver needle of Jun mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named tea from Junshan island",
+    "text": "Junshan Yinzhen, the silver needle of Junshan, comes from a small island in Dongting Lake at Yueyang in Hunan. It is buds alone, picked around Qingming, and its craft wraps the part dried buds in kraft paper and boxes them twice to yellow. It was sent to the Qing court, and in the glass the buds are known for standing upright and drifting up and down. It shares the words silver needle with Fujian's white tea and nothing of its making. The island is small, and so is the harvest.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yellow:making",
+    "pageId": "yellow",
+    "sectionKey": "making",
+    "label": "How it is made",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "闷黄",
+        "pinyin": "men huang",
+        "gloss": "smothering to yellow"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fix, smother, dry; variants by house and place",
+    "text": "The leaf is fixed with heat, often rolled lightly, then smothered and dried. Makers call the smothering men huang, sealing to yellow. Some wrap the warm leaf in paper and close it in a box, some heap it under cloth, and some do it more than once with drying or light pan work between. Time, warmth and moisture set how far it goes, from a few hours to days, so two yellow teas can differ widely. Leaf that skips the step is simply green tea.",
+    "sourceIds": [
+      "fan-yellowing-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yellow:mengding-huoshan",
+    "pageId": "yellow",
+    "sectionKey": "mengding-huoshan",
+    "label": "Mengding Huangya and Huoshan Huangya",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [
+      {
+        "original": "蒙顶黄芽",
+        "pinyin": "Mengding huangya",
+        "gloss": "yellow buds of Mengding"
+      },
+      {
+        "original": "霍山黄芽",
+        "pinyin": "Huoshan huangya",
+        "gloss": "yellow buds of Huoshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two named bud teas",
+    "text": "Mengding Huangya is the yellow bud of Mengding mountain at Ya'an in Sichuan, worked in alternating rounds of smothering and pan firing, three of each in the traditional form. The result is a flat, tender yellow bud. Huoshan Huangya comes from Huoshan county in the Dabie mountains of western Anhui, a small shoot likened to a sparrow's tongue and often described as smelling of chestnut.",
+    "sourceIds": [
+      "mengding-bud-yellow-taste-2026",
+      "wiki-huoshan-zh",
+      "wiki-mengding-huangya-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yellow:smothering-why",
+    "pageId": "yellow",
+    "sectionKey": "smothering-why",
+    "label": "What the smothering does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two laboratory trials, one cultivar each",
+    "text": "Fixing has already stopped the leaf's own enzymes, so what follows is mostly the slow work of warmth and water. A 2022 study of one tea, smothered for up to 13 hours, found that catechins and flavonol glycosides, the sources of much bitterness and grip, fell as the hours passed. The grassy green aroma and the brothy edge faded while sweetness and mellowness rose. Sweet taste and smell peaked at about 10 hours, after which an over oxidised smell crept in. A 2019 study of another tea found more soluble sugars, amino acids and theaflavins after longer smothering. Longer is not simply better: the maker has a window to hit.",
+    "sourceIds": [
+      "an-yellowing-time-2019",
+      "fan-yellowing-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-bang-village-yunnan:forest-gardens",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "forest-gardens",
+    "label": "Gardens in the forest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曼松",
+        "pinyin": "Mànsōng",
+        "gloss": "a village of Yibang"
+      },
+      {
+        "original": "曼拱",
+        "pinyin": "Màngǒng",
+        "gloss": "a village of Yibang"
+      },
+      {
+        "original": "大黑林",
+        "pinyin": "Dàhēi lín",
+        "gloss": "big dark forest"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old gardens and villages of Yibang",
+    "text": "Most of the old tea that is left stands around the villages of Malishu, Yibang and Mangong. About 4 km from Mangong, tea trees grow inside the Dahei Forest, the big dark forest, among tall old growth and close to a stretch of the old tea horse road. Mansong, another village on this mountain, has a name of its own as a source of Qing tribute tea, and its tea is often sold as Mansong with no mention of Yibang.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-bang-village-yunnan:history-history",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "history-history",
+    "label": "The capital of the tea mountains",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曹当斋",
+        "pinyin": "Cáo Dāngzhāi",
+        "gloss": "Cao Dangzhai, Qing local chief of Yibang"
+      }
+    ],
+    "rev": 2,
+    "scope": "Qing rise and later decline of Yibang",
+    "text": "In 1735 Cao Dangzhai was put in charge of the Six Great Tea Mountains, with his seat at Yibang, and his family looked after them for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. War, disease and closed trade routes then emptied it.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-bang-village-yunnan:known-for",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "known-for",
+    "label": "What Yibang is known for",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "General reputation, not any lot",
+    "text": "Yibang's small leaf tea, above all from around Malishu, is liked for its fragrance, a delicate liquor and a fresh taste that lingers. Among the six mountains it sits at the light end, while Manzhuan and Youle are described as the strong ones. The mountain grows large leaf too, so the name alone does not say which leaf went into a cake.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-bang-village-yunnan:leaf",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "leaf",
+    "label": "The small leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "猫耳朵",
+        "pinyin": "māo ěrduo",
+        "gloss": "cat’s ear"
+      }
+    ],
+    "rev": 2,
+    "scope": "The kinds of tea tree on Yibang",
+    "text": "Most old tea in southern Yunnan has big leaves. Yibang is known for small ones. The smallest are round and tiny, and people call them cat's ear. The tea is fragrant and light, and it stays in the mouth for a long time.\n\nOld trees of cat’s ear grow around the village of Malishu. A willow leaf form and large leaf trees grow on the same mountain. All of them were raised from seed and have crossed freely for centuries, so one garden can hold several shapes of leaf.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2021-06-p31",
+      "ma-zhefeng-yibang-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-bang-village-yunnan:leaf-why",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "leaf-why",
+    "label": "Why no two old trees match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理茶",
+        "pinyin": "Dàlǐ chá",
+        "gloss": "Camellia taliensis"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of old Assam type trees in Yunnan, not Yibang alone",
+    "text": "An old garden here is a crowd, not a row of copies. A 2024 study read 16 DNA markers in 381 old trees of Yunnan's Assam type tea, from 26 populations. About 85% of all the genetic variation it found lay inside the populations, between one tree and its neighbours. The trees sorted into three gene pools, Puer, Lincang and Xishuangbanna, yet about 68% of those from Xishuangbanna came out as intermediates between the Puer and Lincang pools. Around one old tree in ten was a hybrid with a wild relative, Camellia taliensis. That is what seed, trade and centuries of open pollination leave behind. The study covered the large leaf Assam type only, so where Yibang's small leaf came from is still open.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "yi-bang-village-yunnan:story",
     "pageId": "yi-bang-village-yunnan",
     "sectionKey": "story",
@@ -648,313 +964,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Whether Yiwu's trees are a line of their own has not been settled. What DNA does show is the wider picture. A 2024 study of old Assam type trees across Yunnan found three gene pools, Puer, Lincang and Xishuangbanna, and argued that tea was domesticated separately in each. Yet when it tested the Xishuangbanna trees for mixing, about 68% came out as intermediates between the Puer and Lincang pools. About one old tree in ten was a hybrid with the wild species Camellia taliensis. Yiwu was where the caravans loaded tea and people arrived from all over, so mixed ancestry there would be no surprise, but that is a guess until its own trees are tested.",
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yiwu-da-ye-zhong:plant",
-    "pageId": "yiwu-da-ye-zhong",
-    "sectionKey": "plant",
-    "label": "The plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "yiwu-da-ye-zhong"
-    },
-    "terms": [
-      {
-        "original": "矮化",
-        "pinyin": "ǎihuà",
-        "gloss": "dwarfing by pruning"
-      }
-    ],
-    "rev": 1,
-    "scope": "Form of the tree and the dwarfed trees of the villages",
-    "text": "Left alone it grows into a tree with a clear trunk, long oval leaves that are thick and dark green, and plump, downy buds. Around the villages many of the old trees no longer look like that. Hard picking and pruning have left them dwarfed, most noticeably at Mahei and Luoshuidong, while trees in the forest gardens still stand tall.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yixing-red:definition",
-    "pageId": "yixing-red",
-    "sectionKey": "definition",
-    "label": "What Yixing red is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "yixing",
-        "jiangsu"
-      ],
-      "name_any": [
-        "yixing",
-        "yangxian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宜兴",
-        "pinyin": "yíxīng",
-        "gloss": "Yixing"
-      },
-      {
-        "original": "阳羡",
-        "pinyin": "yángxiàn",
-        "gloss": "Yangxian, the town’s old name"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Yixing is the town the teapots come from, and it is an old tea district as well. In the Tang dynasty its tea went to the emperor. That was green. According to the county’s own records it was still mainly green in 1937, and changed to red after 1945.\n\nIt is made from small leaf, thin and black, with a soft, plain, sweet taste. Most of it never leaves. Yixing people drink it.",
-    "sourceIds": [
-      "sohu-yixing-red-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yixing-red:potter-story",
-    "pageId": "yixing-red",
-    "sectionKey": "potter-story",
-    "label": "What the potters drink",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "yixing",
-        "jiangsu"
-      ],
-      "name_any": [
-        "yixing",
-        "yangxian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "丁山",
-        "pinyin": "dīngshān",
-        "gloss": "Dingshan"
-      },
-      {
-        "original": "养壶",
-        "pinyin": "yǎng hú",
-        "gloss": "bringing up a pot, giving it a shine by using it"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Buyers come to Dingshan, where the pots are made, and sit down at a table with a dozen pots on it. A pot for this tea, a pot for that. But look at what the potter is drinking. It is always the same, Yixing red.\n\nAsk why, and it isn’t about the tea at all. It’s best for the pot, they say. Drink it for a month and the clay has a glow. And besides, it tastes good.\n\nThey say the first to drink it were the kiln workers. Scholars liked their tea green, light and a little bitter. The kiln workers knew the pots better than anyone, and they took to red.",
-    "sourceIds": [
-      "sohu-yixing-red-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yixing-red:two-yihongs",
-    "pageId": "yixing-red",
-    "sectionKey": "two-yihongs",
-    "label": "Not the other Yihong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "yixing",
-        "jiangsu"
-      ],
-      "name_any": [
-        "yixing",
-        "yangxian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Both names can be shortened to yi hong. The other one is from Hubei and Hunan, some eight hundred kilometres to the west. If a packet says only yi hong, it is nearly always that one.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yixing-red:woodcutter-story",
-    "pageId": "yixing-red",
-    "sectionKey": "woodcutter-story",
-    "label": "The monk and the woodcutter",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "yixing",
-        "jiangsu"
-      ],
-      "name_any": [
-        "yixing",
-        "yangxian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "樵夫",
-        "pinyin": "qiáofū",
-        "gloss": "woodcutter"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "There is an old joke about who tea is for.\n\nA monk loved his tea, and gave a cup to a woodcutter who came by every day. What is so good about it, the woodcutter asked. Three things, said the monk. It helps you digest. It keeps you awake. And it takes away desire.\n\nThe woodcutter thought about it. I live on bean porridge, he said, and I’m hardly ever full. Why would I want to digest it faster? I work from light to dark, and sleep is the best thing I have. And my wife puts up with being poor because we share a bed. None of the three is any good to me. I’ll be going.",
-    "sourceIds": [
-      "sohu-yixing-red-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongchun-fo-shou:definition",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "definition",
-    "label": "A leaf like a hand",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永春佛手",
-        "pinyin": "yǒngchūn fóshǒu",
-        "gloss": "Yongchun Fo Shou"
-      },
-      {
-        "original": "佛手柑",
-        "pinyin": "fóshǒu gān",
-        "gloss": "Buddha’s hand citron"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The leaves are as big as a palm, tender and glossy, and they make big, heavy, tightly curled tea. The smell is what it is known for, citron or a ripe snow pear, and it lasts. The first sip has a slight bitterness that turns sweet.\n\nFo shou means Buddha’s hand. It is the name of a citron that grows in fingers, and people in Yongchun say a monk grafted tea onto one.",
-    "sourceIds": [
-      "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongchun-fo-shou:hongyi-story",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "hongyi-story",
-    "label": "The monk who wrote its name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "弘一法师",
-        "pinyin": "hóngyī fǎshī",
-        "gloss": "Master Hongyi"
-      },
-      {
-        "original": "李叔同",
-        "pinyin": "lǐ shūtóng",
-        "gloss": "Li Shutong"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Li Shutong was a man of many gifts. He painted, acted, wrote songs that children still learn, and brought western music into Chinese schools. At thirty eight he gave it all up, left his family and became a monk, named Hongyi.\n\nNear the end of his life he stayed 573 days in a temple in Yongchun. He loved Fo Shou, and gave it to his friends. He was a great calligrapher, and he took up his brush and wrote four characters for it, Yongchun Fo Shou. It was rare for him to do such a thing for a tea.",
-    "sourceIds": [
-      "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongchun-fo-shou:temple-story",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "temple-story",
-    "label": "The monks’ tea and the clan’s book",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狮峰岩",
-        "pinyin": "shīfēng yán",
-        "gloss": "Lion Peak Rock"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The story of the graft can’t be true. Tea won’t grow on a citrus tree. But the temple in it is real, and monks did grow tea there.\n\nIt is called Shifengyan, Lion Peak Rock, after a cliff like an open lion’s mouth. The Li clan of the village below still has its family book, dated 1704. When the temple was first built, it says, the monks planted tea to offer to the Buddha. Then the clan copied them, one after another, until it filled the valleys and covered the hills as far as the eye could see.\n\nThere are eighty nine old bushes by the temple. Experts have put them at more than three hundred years. The monks have gone and the village looks after the place.",
-    "sourceIds": [
-      "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongchun-fo-shou:tiger-alley-story",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "tiger-alley-story",
-    "label": "Tiger Alley",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "虎巷",
-        "pinyin": "hǔ xiàng",
-        "gloss": "Tiger Alley"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Yongchun is a place people leave. Its people and their descendants abroad, in Hong Kong and in Taiwan come to 1.2 million, far more than live in the county, and most of them are in Southeast Asia.\n\nIn 1917, or 1919 by another account, a few of them who lived in Malaya started a tea company back home. Their land was at Huxiang, Tiger Alley, a crack between two rocks as narrow as a lane, where somebody once saw a tiger jump across. An old grower from Anxi gave them fifteen Fo Shou bushes to start with.\n\nThe tea went back out to Southeast Asia and became the taste of home. The gardens were let go in the 1980s and grew wild for twenty years. But old people overseas still ask for it by name, Tiger Alley Fo Shou.\n\nA tea seller from Yongchun with a shop in Kuala Lumpur tells of a customer who moved to Vietnam with his whole family. Once a year he got on a plane to Kuala Lumpur, bought a few pounds of Fo Shou and flew back.",
-    "sourceIds": [
-      "sina-tiger-alley-2009",
-      "sohu-yongchun-foshou-2017"
     ],
     "reviewState": "approved"
   }

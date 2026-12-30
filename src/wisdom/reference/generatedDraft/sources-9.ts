@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-zh-fushoushan",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Fushoushan Farm",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%A6%8F%E5%A3%BD%E5%B1%B1%E8%BE%B2%E5%A0%B4"
+  },
+  {
+    "sourceId": "wikipedia-zh-gan-jiang",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Gan Jiang and Mo Ye",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%B9%B2%E5%B0%86%E8%8E%AB%E9%82%AA"
+  },
+  {
+    "sourceId": "wikipedia-zh-gaoshan",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Taiwan high mountain tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E9%AB%98%E5%B1%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-gongcha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tribute tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%B4%A1%E8%8C%B6"
+  },
+  {
     "sourceId": "wikipedia-zh-hongshui",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -867,41 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Zhao Dong-wei et al.",
     "publishedDate": "2014-01",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890520/"
-  },
-  {
-    "sourceId": "zhao-2025",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Substrate-Mediated Raw Material Grade Affects Sensory Quality, Chemical Composition, and Fungal Community of Fu Brick Tea",
-    "author": "Zhao et al.",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12785393"
-  },
-  {
-    "sourceId": "zhaoan-baxian-turning-2026",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "Enhancement of flavor quality in Zhao'an Baxian oolong tea through enhanced turning-over process",
-    "author": "Hu Y et al.",
-    "publishedDate": "2026",
-    "url": "https://europepmc.org/article/MED/42680357"
-  },
-  {
-    "sourceId": "zheng-2019-heterosis",
-    "publisher": "Molecules",
-    "publisherRoleLabel": "Original research",
-    "title": "Transcriptome and Metabolite Profiling Reveal Novel Insights into Volatile Heterosis in the Tea Plant (Camellia sinensis)",
-    "author": "Yucheng Zheng et al.",
-    "publishedDate": "2019",
-    "url": "https://www.mdpi.com/1420-3049/24/18/3380"
-  },
-  {
-    "sourceId": "zheng-2021",
-    "publisher": "Journal of the Science of Food and Agriculture",
-    "publisherRoleLabel": "Original research",
-    "title": "Dynamic changes in the bioactive components of Chachi mandarin peel under different harvesting and drying conditions",
-    "author": "Zheng Guodong",
-    "publishedDate": "2021-06",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/33222189/"
   }
 ];

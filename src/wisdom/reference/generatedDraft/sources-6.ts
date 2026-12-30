@@ -383,6 +383,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/880586571_99926623"
   },
   {
+    "sourceId": "sohu-japanese-red-tea-2017",
+    "publisher": "Yuantai Tea Life, on Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "The red teas of Japan, place by place",
+    "author": "",
+    "publishedDate": "2017-10-13",
+    "url": "https://www.sohu.com/a/197982226_363573"
+  },
+  {
     "sourceId": "sohu-jianyang-white-wu-lin-2020",
     "publisher": "A Jianyang tea writer, on Sohu",
     "publisherRoleLabel": "Specialist essay",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Lin Zhihuang",
     "publishedDate": "2021-05-06",
     "url": "https://blog.udn.com/tea520/13254594"
-  },
-  {
-    "sourceId": "taiwan-tea-news-dayuling-2014",
-    "publisher": "Taiwan Tea News",
-    "publisherRoleLabel": "Tea writer’s guide",
-    "title": "Is it really Da Yu Ling and Li Shan tea that people buy?",
-    "author": "Lin Zhihuang",
-    "publishedDate": "2014-06-15",
-    "url": "https://blog.udn.com/tea520/14197756"
   }
 ];

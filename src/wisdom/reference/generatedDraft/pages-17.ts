@@ -187,6 +187,36 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "shincha",
+    "slug": "shincha",
+    "kind": "tea_type",
+    "label": "Shincha",
+    "visibility": "public",
+    "nativeName": "新茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "green-needle",
+    "sourceIds": [
+      "wikipedia-sencha-shincha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The first sencha of the year",
+        "sourceIds": [
+          "wikipedia-sencha-shincha"
+        ]
+      },
+      {
+        "key": "night-story",
+        "label": "The eighty-eighth night",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "shizu-7132",
     "slug": "shizu-7132",
     "kind": "cultivar",
