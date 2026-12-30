@@ -8,6 +8,7 @@
  */
 import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import { Helmet } from 'react-helmet-async';
 import {
   REGIONS,
@@ -140,6 +141,7 @@ const RegionPage: React.FC = () => {
     : plantsWithin;
 
   const legacyPage = (
+    <>
     <article className={REGION_PAGE} data-wisdom-region-page="true">
       <Helmet>
         <title>{`${region.name} · Growing Regions · Teajia`}</title>
@@ -237,6 +239,8 @@ const RegionPage: React.FC = () => {
 
       <Invitation subject={`Growing place: ${region.name}`} />
     </article>
+    <WisdomNext id={region.id} />
+    </>
   );
 
   // A matching shop tea can switch a region to the generated layout. Both

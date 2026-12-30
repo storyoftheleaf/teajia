@@ -178,6 +178,7 @@ describe('sellable Tea Reference catalogue', () => {
 
     expect(result.pages.map(page => page.id)).toEqual([
       '7572',
+      'aged-liu-bao',
       'aged-oolong',
       'ailao-mountain',
       'alishan',
@@ -196,6 +197,7 @@ describe('sellable Tea Reference catalogue', () => {
       'bai-mu-dan',
       'bai-wen',
       'bamboo-tube',
+      'ban-komaen',
       'ban-tian-yao',
       'banzhang',
       'basket-tea',
@@ -383,6 +385,7 @@ describe('sellable Tea Reference catalogue', () => {
       'phoenix-mountain',
       'phoenix-shui-xian',
       'phongsali',
+      'phou-san',
       'pinghe-county-fujian',
       'pinglin-district-new-taipei',
       'po-tou',
@@ -440,6 +443,7 @@ describe('sellable Tea Reference catalogue', () => {
       'taiwan-oolong',
       'taiwanese-wild-tea',
       'takachiho',
+      'tay-con-linh',
       'tea-heads',
       'tender-bud',
       'three-cranes',

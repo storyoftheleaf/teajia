@@ -5,6 +5,662 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "gyokuro:notice",
+    "pageId": "gyokuro",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "gyokuro"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general character of the type",
+    "text": "People often notice a deep savoury sweetness with little bitterness, a smell that recalls seaweed or green laver, very dark glossy needles and a small, dense, pale liquor.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general character of the type",
+        "text": "People often notice a deep savoury sweetness with little bitterness, a smell that recalls seaweed or green laver, very dark glossy needles and a small, dense, pale liquor.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gyokuro:shade-why",
+    "pageId": "gyokuro",
+    "sectionKey": "shade-why",
+    "label": "What the dark does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "gyokuro"
+      ]
+    },
+    "terms": [
+      {
+        "original": "覆い香",
+        "pinyin": "ooika",
+        "gloss": "covering aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "shading chemistry, measured values from one review",
+    "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
+    "sourceIds": [
+      "japan-green-tea-compounds-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "shading chemistry, measured values from one review",
+        "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tables 3 and 5 read: 31 against 20.4 theanine, 53 against 67.5 EGCG, 35 against 31 caffeine",
+        "evidenceIds": [
+          "EVIDENCE-83F1532731FE7E1843E1415E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ha-gu-lao:definition",
+    "pageId": "ha-gu-lao",
+    "sectionKey": "definition",
+    "label": "The toad",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ha-gu-lao"
+    },
+    "terms": [
+      {
+        "original": "蛤古捞",
+        "pinyin": "ha gu lao",
+        "gloss": "toad, in local speech"
+      }
+    ],
+    "rev": 3,
+    "scope": "Name and what is not agreed",
+    "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and what is not agreed",
+        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the toad; the reasons and scents differ and the page says so",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Name and what is not agreed",
+        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: a summary of Huang Bai Zi's book gives the second name",
+        "evidenceIds": []
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "Name and what is not agreed",
+        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian's correction, 2026-12-29: the name is duck shit, not duck dung. Only that word changed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hai-di-lao-zhen:definition",
+    "pageId": "hai-di-lao-zhen",
+    "sectionKey": "definition",
+    "label": "A needle from the sea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hai-di-lao-zhen"
+    },
+    "terms": [
+      {
+        "original": "海底捞针",
+        "pinyin": "hai di lao zhen",
+        "gloss": "to fish a needle from the bottom of the sea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name story and scent family",
+    "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name story and scent family",
+        "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the name read in the Phoenix Mountain article",
+        "evidenceIds": [
+          "EVIDENCE-FB241E2B910BB28657B02639"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:banpen",
+    "pageId": "hekai",
+    "sectionKey": "banpen",
+    "label": "Banpen, the corner that leans to Bulang",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "班盆",
+        "pinyin": "Banpen",
+        "gloss": "also written Bangpen"
+      }
+    ],
+    "rev": 1,
+    "scope": "Banpen village and its tea.",
+    "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Banpen village and its tea.",
+        "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-36A7C7822CB765643519F69D",
+          "EVIDENCE-FF817731E65A5F005CA15844",
+          "EVIDENCE-2A81E83B2502FA32CB1F4D12"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:lahu-story",
+    "pageId": "hekai",
+    "sectionKey": "lahu-story",
+    "label": "The people who came out of a gourd",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "厄莎",
+        "pinyin": "èshā",
+        "gloss": "Esha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lahu tradition, told as theirs.",
+    "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p39"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lahu tradition, told as theirs.",
+        "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": [
+          "EVIDENCE-D3B63D2483F03274AB10FE99",
+          "EVIDENCE-D620AD9AAB518C5DA1640ACC",
+          "EVIDENCE-A4EE04AB2EDFB20D8F80EB0C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:old-gardens",
+    "pageId": "hekai",
+    "sectionKey": "old-gardens",
+    "label": "A forest you can walk into",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曼弄",
+        "pinyin": "Manlong",
+        "gloss": "a Lahu settlement with old gardens"
+      },
+      {
+        "original": "曼迈",
+        "pinyin": "Manmai",
+        "gloss": "a Lahu settlement with old gardens"
+      },
+      {
+        "original": "曼囡",
+        "pinyin": "Mannan",
+        "gloss": "a Lahu settlement with old gardens"
+      }
+    ],
+    "rev": 1,
+    "scope": "The old tea area and its villages.",
+    "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The old tea area and its villages.",
+        "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Area and settlements checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-BD75E28AFF74045AB60E8B4A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:old-gardens-why",
+    "pageId": "hekai",
+    "sectionKey": "old-gardens-why",
+    "label": "What separates old garden leaf from terrace leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Ancient garden against terrace samples, Yunnan wide.",
+    "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
+    "sourceIds": [
+      "zhang-puerh-raw-material-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ancient garden against terrace samples, Yunnan wide.",
+        "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Sample counts and theanine figures checked in the open paper.",
+        "evidenceIds": [
+          "EVIDENCE-C7783FA49FB190B61EA03BBF",
+          "EVIDENCE-30DDA06E28729E8104F63EAB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:people",
+    "pageId": "hekai",
+    "sectionKey": "people",
+    "label": "The Lahu and an older planting",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "拉祜",
+        "pinyin": "Lahu",
+        "gloss": "a mountain people of southwest Yunnan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Planting history and Lahu tea.",
+    "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p39",
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Planting history and Lahu tea.",
+        "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources read and the wording follows them.",
+        "evidenceIds": [
+          "EVIDENCE-1A74A89C13C7856054872C33",
+          "EVIDENCE-B7A9B52EBDD2552F242420C8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:umbrella-trees",
+    "pageId": "hekai",
+    "sectionKey": "umbrella-trees",
+    "label": "Trees shaped by their pickers",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The form of Hekai's old trees.",
+    "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The form of Hekai's old trees.",
+        "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut, which gives the picking as the likely cause.",
+        "evidenceIds": [
+          "EVIDENCE-7A244E736BB93994C21395D2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:where-it-is",
+    "pageId": "hekai",
+    "sectionKey": "where-it-is",
+    "label": "Where Hekai is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "贺开",
+        "pinyin": "Hekai",
+        "gloss": "said to mean the source of water"
+      },
+      {
+        "original": "勐混",
+        "pinyin": "Menghun",
+        "gloss": "the town below the mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and administration of Hekai.",
+    "text": "Hekai is a tea mountain southeast of Menghun town, with Pasha to the east and Bulang to the south, on the same range as Lao Banzhang. The road from Menghun toward the Banzhang villages reaches it first. Its name is said to mean the source of water. There is no village called Hekai: the name belongs to a village committee that gathers nine villages, six of them Lahu, two Dai and one Hani.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and administration of Hekai.",
+        "text": "Hekai is a tea mountain southeast of Menghun town, with Pasha to the east and Bulang to the south, on the same range as Lao Banzhang. The road from Menghun toward the Banzhang villages reaches it first. Its name is said to mean the source of water. There is no village called Hekai: the name belongs to a village committee that gathers nine villages, six of them Lahu, two Dai and one Hani.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All of it checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-744B158254C884B30FAE42C9",
+          "EVIDENCE-A5FC15688301CAB9E22AE284"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hengfengyuan:golden-bull",
+    "pageId": "hengfengyuan",
+    "sectionKey": "golden-bull",
+    "label": "Golden Bull is a separate mark",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "name_any": [
+        "hengfengyuan",
+        "heng feng yuan"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金牛",
+        "pinyin": "jīnniú",
+        "gloss": "golden bull"
+      }
+    ],
+    "rev": 1,
+    "scope": "One line only: no place read links Golden Bull to Hengfengyuan; the link is the tea's title.",
+    "text": "Golden Bull is covered on its own page. None of the places read for this page name Golden Bull together with Hengfengyuan, so the link between them rests on the title of the tea alone.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One line only: no place read links Golden Bull to Hengfengyuan; the link is the tea's title.",
+        "text": "Golden Bull is covered on its own page. None of the places read for this page name Golden Bull together with Hengfengyuan, so the link between them rests on the title of the tea alone.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "hengfengyuan:ripe-brand",
+    "pageId": "hengfengyuan",
+    "sectionKey": "ripe-brand",
+    "label": "A name for ripe tea",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "name_any": [
+        "hengfengyuan",
+        "heng feng yuan"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "熟茶",
+        "pinyin": "shúchá",
+        "gloss": "ripe tea (shou)"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hengfengyuan as Changtai's ripe pu'er brand. Does not cover the maker or leaf source of any one tea.",
+    "text": "Within Changtai, Hengfengyuan is the brand for fermented, or ripe, pu’er. The trade knows it for ripe cakes, tuo cha and loose ripe tea, and sellers who handle it describe the style as thick and mellow. A tea sold under the Hengfengyuan name is therefore normally a shou tea, which is how this one is sold.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hengfengyuan as Changtai's ripe pu'er brand. Does not cover the maker or leaf source of any one tea.",
+        "text": "Within Changtai, Hengfengyuan is the brand for fermented, or ripe, pu’er. The trade knows it for ripe cakes, tuo cha and loose ripe tea, and sellers who handle it describe the style as thick and mellow. A tea sold under the Hengfengyuan name is therefore normally a shou tea, which is how this one is sold.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "hengfengyuan:who",
+    "pageId": "hengfengyuan",
+    "sectionKey": "who",
+    "label": "Who Hengfengyuan is",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "name_any": [
+        "hengfengyuan",
+        "heng feng yuan"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "恒丰源",
+        "pinyin": "héngfēngyuán",
+        "gloss": "Hengfengyuan, a brand name"
+      },
+      {
+        "original": "昌泰",
+        "pinyin": "chāngtài",
+        "gloss": "Changtai, the company that owns the brand"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Hengfengyuan brand name as used on Yunnan pu'er, and its place inside Changtai. Says nothing about any single tea.",
+    "text": "Hengfengyuan is a pu’er brand name belonging to Changtai, a private Yunnan tea company based in Xishuangbanna. It is one of several brands Changtai sells under, alongside others such as Yichang Hao, which is the group’s better known Yiwu line. Little is published about Hengfengyuan beyond its place inside Changtai, so this page says only that.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Hengfengyuan brand name as used on Yunnan pu'er, and its place inside Changtai. Says nothing about any single tea.",
+        "text": "Hengfengyuan is a pu’er brand name belonging to Changtai, a private Yunnan tea company based in Xishuangbanna. It is one of several brands Changtai sells under, alongside others such as Yichang Hao, which is the group’s better known Yiwu line. Little is published about Hengfengyuan beyond its place inside Changtai, so this page says only that.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "high-mountain:altitude-why",
+    "pageId": "high-mountain",
+    "sectionKey": "altitude-why",
+    "label": "Cool air and a gentler leaf",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "high-mountain"
+    },
+    "terms": [
+      {
+        "original": "青心乌龙",
+        "pinyin": "qing xin wu long",
+        "gloss": "green heart oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Catechins and altitude in two studies",
+    "text": "A 2014 study by Chen and colleagues took one cultivar, Qingxin oolong, from farms between 170 and 1,600 metres in one mountain area of central Taiwan. The higher the farm, the fewer catechins in the infusion, and the smaller the share that carried a gallate group, the kind that grips the mouth most. The enzyme that attaches that group works fastest at 30 °C, and the authors think it slows in mountain cool. A 2025 study of two mainland cultivars, picked between 442 and 945 metres, also saw catechins fall with height, but which cultivar it was made more difference than the altitude.",
+    "sourceIds": [
+      "chen-altitude-2014",
+      "wu-altitude-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Catechins and altitude in two studies",
+        "text": "A 2014 study by Chen and colleagues took one cultivar, Qingxin oolong, from farms between 170 and 1,600 metres in one mountain area of central Taiwan. The higher the farm, the fewer catechins in the infusion, and the smaller the share that carried a gallate group, the kind that grips the mouth most. The enzyme that attaches that group works fastest at 30 °C, and the authors think it slows in mountain cool. A 2025 study of two mainland cultivars, picked between 442 and 945 metres, also saw catechins fall with height, but which cultivar it was made more difference than the altitude.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened; heights, 30 C and cultivar effect match",
+        "evidenceIds": [
+          "EVIDENCE-C2D1DC819AC2BDE3143F4F02",
+          "EVIDENCE-54CCD98B08DC84BE8A941C49",
+          "EVIDENCE-41AAD4B7F80A121B07BFE8A0",
+          "EVIDENCE-3682C998D64ECB77FC05D118"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "high-mountain:definition",
     "pageId": "high-mountain",
     "sectionKey": "definition",
@@ -319,655 +975,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
         "evidenceIds": [
           "EVIDENCE-BBD3E0274939FB879C0FDDA5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hojicha:notice",
-    "pageId": "hojicha",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general character of the type",
-    "text": "People often notice brown leaf and stem, a smell of toast, roasted nuts and caramel, a light reddish brown liquor, and very little bitterness or astringency.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general character of the type",
-        "text": "People often notice brown leaf and stem, a smell of toast, roasted nuts and caramel, a light reddish brown liquor, and very little bitterness or astringency.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 5 places",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hojicha:roast-why",
-    "pageId": "hojicha",
-    "sectionKey": "roast-why",
-    "label": "What the roast builds",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "roast chemistry from one study",
-    "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
-    "sourceIds": [
-      "zhu-roasted-green-tea-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "roast chemistry from one study",
-        "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read; matches",
-        "evidenceIds": [
-          "EVIDENCE-7F483299993E09DBE40D88EB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:definition",
-    "pageId": "honey-fragrance",
-    "sectionKey": "definition",
-    "label": "A scent asked of the leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [
-      {
-        "original": "蜜香",
-        "pinyin": "mi xiang",
-        "gloss": "honey fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "honey aroma as a named quality, with its bug bitten form",
-    "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
-    "sourceIds": [
-      "cicada-black-2026",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "honey aroma as a named quality, with its bug bitten form",
-        "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-BB2E4CC5DE5B8C1466B4825A",
-          "EVIDENCE-2ABFB75919058BE92279844D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:diol-why",
-    "pageId": "honey-fragrance",
-    "sectionKey": "diol-why",
-    "label": "From a bite to a honeyed molecule",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "diendiol I and hotrienol in bug bitten tea",
-    "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-    "sourceIds": [
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "diendiol I and hotrienol in bug bitten tea",
-        "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-B5586DE930494E8DB7BF0484"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:farming",
-    "pageId": "honey-fragrance",
-    "sectionKey": "farming",
-    "label": "A pest that growers keep",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "growing for leafhopper teas",
-    "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p61",
-      "qin-2015",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "growing for leafhopper teas",
-        "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-D1B8CA780BE1036AE2231289",
-          "EVIDENCE-482458085F8BD7A3F964D50F",
-          "EVIDENCE-C150261236A3A6A01B834A47"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:how-much",
-    "pageId": "honey-fragrance",
-    "sectionKey": "how-much",
-    "label": "More bites are not more honey",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "degree of leafhopper damage and quality",
-    "text": "The bite has a useful range. When Tieguanyin leaf was made in the Beauty style at different degrees of damage, the lightly bitten batch was judged superior, with a richer and longer lasting scent than the heavily bitten one, though both smelled of honey. With two other oolong cultivars, medium damage suited one and light damage the other. In the living leaf, compounds that smell green and musty also climb as insects multiply, some faster than the ones a maker wants.",
-    "sourceIds": [
-      "kong-jinguanyin-2025",
-      "li-beauty-2023",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "degree of leafhopper damage and quality",
-        "text": "The bite has a useful range. When Tieguanyin leaf was made in the Beauty style at different degrees of damage, the lightly bitten batch was judged superior, with a richer and longer lasting scent than the heavily bitten one, though both smelled of honey. With two other oolong cultivars, medium damage suited one and light damage the other. In the living leaf, compounds that smell green and musty also climb as insects multiply, some faster than the ones a maker wants.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-F44C693E2C0DE29D554B8DF8",
-          "EVIDENCE-9CA2D95B04B4CE231616A5E3",
-          "EVIDENCE-811256CB65239BE2D7657424"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:notice",
-    "pageId": "honey-fragrance",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of honey fragrance teas",
-    "text": "People often notice a smell of honey, sometimes with rose beside it in red teas, and a sweet, brisk, mellow cup where the same leaf unbitten tasted stronger and slightly bitter.",
-    "sourceIds": [
-      "cicada-black-2026",
-      "li-beauty-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general impressions of honey fragrance teas",
-        "text": "People often notice a smell of honey, sometimes with rose beside it in red teas, and a sweet, brisk, mellow cup where the same leaf unbitten tasted stronger and slightly bitter.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-E04D80FE5F131D368941AC40",
-          "EVIDENCE-2F438A3B225B9188A4582092"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:red-why",
-    "pageId": "honey-fragrance",
-    "sectionKey": "red-why",
-    "label": "What happens when it is made red",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Guangdong study of bug bitten red tea",
-    "text": "A 2026 study followed red tea made from bitten leaf against red tea made from leaf that had not been attacked. The authors grouped some compounds as honey like, benzyl alcohol and phenylethyl alcohol among them, and in the bitten tea their combined aroma value was more than twice that of the ordinary tea. The strongest single player was beta damascenone, which smells of honey and rose and comes from the breakdown of carotenoid pigments. Time mattered too. Five hours of oxidation gave the highest honey and fruit scores, while seven hours brought up grassy and floral notes and the honey faded. So the insect loads the leaf, but the maker can still keep or lose what it gave.",
-    "sourceIds": [
-      "cicada-black-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Guangdong study of bug bitten red tea",
-        "text": "A 2026 study followed red tea made from bitten leaf against red tea made from leaf that had not been attacked. The authors grouped some compounds as honey like, benzyl alcohol and phenylethyl alcohol among them, and in the bitten tea their combined aroma value was more than twice that of the ordinary tea. The strongest single player was beta damascenone, which smells of honey and rose and comes from the breakdown of carotenoid pigments. Time mattered too. Five hours of oxidation gave the highest honey and fruit scores, while seven hours brought up grassy and floral notes and the honey faded. So the insect loads the leaf, but the maker can still keep or lose what it gave.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-4A05DFBBFF27AAFE34511113"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hong-yu:definition",
-    "pageId": "hong-yu",
-    "sectionKey": "definition",
-    "label": "What Hong Yu is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yu"
-    },
-    "terms": [
-      {
-        "original": "红玉",
-        "pinyin": "hong yu",
-        "gloss": "red jade, ruby"
-      },
-      {
-        "original": "台茶18号",
-        "pinyin": "tai cha shi ba hao",
-        "gloss": "Taiwan Tea No. 18"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity",
-    "text": "Hong Yu, also called Ruby or Red Jade, is TTES 18, a large-leaf cultivar bred for black tea at the Yuchi station beside Sun Moon Lake and named in 1999. It is a cross of Burmese large-leaf tea with Taiwan's own wild mountain tea.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-ttes-18"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Identity",
-        "text": "Hong Yu, also called Ruby or Red Jade, is TTES 18, a large-leaf cultivar bred for black tea at the Yuchi station beside Sun Moon Lake and named in 1999. It is a cross of Burmese large-leaf tea with Taiwan's own wild mountain tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Station, year and cross agree in two opened sources and on the live Yuchi page",
-        "evidenceIds": [
-          "EVIDENCE-C5161DE50A018FC757D3E190",
-          "EVIDENCE-1FAADEA35C178746CD0FC7B8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hong-yu:history",
-    "pageId": "hong-yu",
-    "sectionKey": "history",
-    "label": "Half a century to a name",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Breeding and naming",
-    "text": "In 1925, under Japanese rule, Assam tea was brought to Taiwan and planted around Yuchi, where a station was set up to work on black tea. The crosses that led to Hong Yu were made there after the war, and the plant was only named as a cultivar in 1999, about half a century later. The name Ruby was chosen in 2003 through an open call to tea drinkers.",
-    "sourceIds": [
-      "global-tea-hut-2016-03-p3",
-      "wikipedia-ttes-18"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Breeding and naming",
-        "text": "In 1925, under Japanese rule, Assam tea was brought to Taiwan and planted around Yuchi, where a station was set up to work on black tea. The crosses that led to Hong Yu were made there after the war, and the plant was only named as a cultivar in 1999, about half a century later. The name Ruby was chosen in 2003 through an open call to tea drinkers.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1925, 1999 and 2003 each opened",
-        "evidenceIds": [
-          "EVIDENCE-2E998CC8E086004C2A8A5FC7",
-          "EVIDENCE-D414C18991E9CF2FAFAD3513"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hong-yu:leaf-why",
-    "pageId": "hong-yu",
-    "sectionKey": "leaf-why",
-    "label": "Why the colour runs deep",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yu"
-    },
-    "terms": [
-      {
-        "original": "茶黄素",
-        "pinyin": "cha huang su",
-        "gloss": "theaflavins, the orange pigments of black tea"
-      },
-      {
-        "original": "水杨酸甲酯",
-        "pinyin": "shui yang suan jia zhi",
-        "gloss": "methyl salicylate"
-      }
-    ],
-    "rev": 1,
-    "scope": "Leaf chemistry, and what is not yet measured",
-    "text": "The deep colour of black tea comes from catechins in the fresh leaf, which oxidise into orange pigments called theaflavins and then darken further. Hong Yu starts with more catechins than Qing Xin. In a 2025 study the two were made into black tea the same way, and Hong Yu formed more theaflavins and gave a deeper orange liquor, although the oxidising enzyme was equally active in both. The mint is less settled. In black teas from Guangdong, minty notes are traced to methyl salicylate, the wintergreen compound, or to citral. Whether the same compounds give Hong Yu its mint is not yet shown.",
-    "sourceIds": [
-      "chen-tea-colour-2025",
-      "wang-guangdong-black-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf chemistry, and what is not yet measured",
-        "text": "The deep colour of black tea comes from catechins in the fresh leaf, which oxidise into orange pigments called theaflavins and then darken further. Hong Yu starts with more catechins than Qing Xin. In a 2025 study the two were made into black tea the same way, and Hong Yu formed more theaflavins and gave a deeper orange liquor, although the oxidising enzyme was equally active in both. The mint is less settled. In black teas from Guangdong, minty notes are traced to methyl salicylate, the wintergreen compound, or to citral. Whether the same compounds give Hong Yu its mint is not yet shown.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Colour, theaflavins and equal enzyme activity checked in the 2025 study; mint limited to what was measured",
-        "evidenceIds": [
-          "EVIDENCE-C836E1515172C7927D917B1E",
-          "EVIDENCE-F857A6B9C27A69369C0B23F0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hong-yu:notice",
-    "pageId": "hong-yu",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of black tea from this cultivar",
-    "text": "Black tea from Hong Yu is noted for cinnamon and mint, a caramel sweetness, a clear deep red liquor with body, and a cool finish.",
-    "sourceIds": [
-      "wikipedia-ttes-18"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of black tea from this cultivar",
-        "text": "Black tea from Hong Yu is noted for cinnamon and mint, a caramel sweetness, a clear deep red liquor with body, and a cool finish.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Aromas and colour quoted from the opened entry",
-        "evidenceIds": [
-          "EVIDENCE-C108405BBF37B56DA0D9BCD8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hong-yu:parents",
-    "pageId": "hong-yu",
-    "sectionKey": "parents",
-    "label": "A wild father",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yu"
-    },
-    "terms": [
-      {
-        "original": "台湾山茶",
-        "pinyin": "tai wan shan cha",
-        "gloss": "Taiwan mountain tea, the wild parent"
-      },
-      {
-        "original": "缅甸大叶种",
-        "pinyin": "mian dian da ye zhong",
-        "gloss": "Burmese large-leaf tea, the mother"
-      }
-    ],
-    "rev": 2,
-    "scope": "Parentage and the wild parent",
-    "text": "The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. Many botanists count Taiwan's wild tea as a species of its own, Camellia formosensis, though some place it within the tea plant. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-ttes-18"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Parentage and the wild parent",
-        "text": "The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. Botanists count Taiwan's wild tea as a species of its own, Camellia formosensis. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both parents quoted; separate grouping of the wild tea checked in the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-49A58F30F32663F52494A998",
-          "EVIDENCE-402FE85A6676A63BA1747CEF"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Parentage and the wild parent",
-        "text": "The mother was a large-leaf tea from Burma, numbered B-729, and the father a wild mountain tea of Taiwan, B-607. Many botanists count Taiwan's wild tea as a species of its own, Camellia formosensis, though some place it within the tea plant. In DNA comparisons it stands well apart from both the Chinese and the Assam varieties, so this cross brought in a line from outside the usual tea gardens.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": [
-          "EVIDENCE-49A58F30F32663F52494A998",
-          "EVIDENCE-402FE85A6676A63BA1747CEF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hong-yu:scent",
-    "pageId": "hong-yu",
-    "sectionKey": "scent",
-    "label": "Cinnamon and mint",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yu"
-    },
-    "terms": [
-      {
-        "original": "肉桂",
-        "pinyin": "rou gui",
-        "gloss": "cinnamon"
-      },
-      {
-        "original": "薄荷",
-        "pinyin": "bo he",
-        "gloss": "mint"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aroma and why it is grown",
-    "text": "What sets Hong Yu apart is a scent of cinnamon together with mint or wintergreen, in a proportion that shifts from one tea to another. The bush gives a low yield, and its leaf asks for careful withering and rolling. A caramel sweetness is also part of its usual description.",
-    "sourceIds": [
-      "global-tea-hut-2016-03-p3",
-      "wikipedia-ttes-18"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aroma and why it is grown",
-        "text": "What sets Hong Yu apart is a scent of cinnamon together with mint or wintergreen, in a proportion that shifts from one tea to another. The bush gives a low yield, and its leaf asks for careful withering and rolling. A caramel sweetness is also part of its usual description.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cinnamon, mint and caramel quoted from two opened sources",
-        "evidenceIds": [
-          "EVIDENCE-00FEE9791857362F485D0FA8",
-          "EVIDENCE-86DA14151420217504ECED8A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hong-yun:definition",
-    "pageId": "hong-yun",
-    "sectionKey": "definition",
-    "label": "A black tea plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yun"
-    },
-    "terms": [
-      {
-        "original": "紅韻",
-        "pinyin": "hong yun",
-        "gloss": "red rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "TTES 21",
-    "text": "Hong Yun, Red Rhyme, is number 21 from Taiwan's tea research station. It was named in 2008 as a plant for black tea. Most of the station's numbers are listed for two or three kinds of tea, and this one is listed for black tea alone.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "TTES 21",
-        "text": "Hong Yun, Red Rhyme, is number 21 from Taiwan's tea research station. It was named in 2008 as a plant for black tea. Most of the station's numbers are listed for two or three kinds of tea, and this one is listed for black tea alone.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1 and discussion opened",
-        "evidenceIds": [
-          "EVIDENCE-5F03891183240AC5352CFB67"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hong-yun:parentage",
-    "pageId": "hong-yun",
-    "sectionKey": "parentage",
-    "label": "Assam from India, Keemun from China",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hong-yun"
-    },
-    "terms": [
-      {
-        "original": "祁門種",
-        "pinyin": "qi men zhong",
-        "gloss": "the Keemun bush, from Qimen in Anhui"
-      }
-    ],
-    "rev": 1,
-    "scope": "The pedigree of TTES 21",
-    "text": "Its parents met a generation before it got its number. The station crossed Kyang, a large leaf plant introduced from India, with Qi Men Zhong, the small leaf bush of Keemun black tea, and called the offspring line FKK-1. Number 21 was chosen out of that line. So one side is Indian and the other Chinese, and both were already black tea plants.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The pedigree of TTES 21",
-        "text": "Its parents met a generation before it got its number. The station crossed Kyang, a large leaf plant introduced from India, with Qi Men Zhong, the small leaf bush of Keemun black tea, and called the offspring line FKK-1. Number 21 was chosen out of that line. So one side is Indian and the other Chinese, and both were already black tea plants.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1: FKK-1 is Kyang x Kimen, TTES 21 from FKK-1 line",
-        "evidenceIds": [
-          "EVIDENCE-3B5670EA0526D77DD8375D5C",
-          "EVIDENCE-F5B61EE62F27A8246F55B4AF"
         ]
       }
     ],

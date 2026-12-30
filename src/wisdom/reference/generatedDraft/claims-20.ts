@@ -5,6 +5,729 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "golden-flower:notice",
+    "pageId": "golden-flower",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot",
+    "text": "In teas with golden flowers, people often notice a note of dried mushroom and herbs, a sweeter and rounder cup, and the yellow specks themselves where a brick is broken open.",
+    "sourceIds": [
+      "global-tea-hut-2015-12-p11",
+      "yan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions, not a promise for any lot",
+        "text": "In teas with golden flowers, people often notice a note of dried mushroom and herbs, a sweeter and rounder cup, and the yellow specks themselves where a brick is broken open.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Sweetness quoted in the magazine, mushroom note in the study",
+        "evidenceIds": [
+          "EVIDENCE-DBCAC576C01FF87285BA799C",
+          "EVIDENCE-5BC0C74F0747CF4207BAA377"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "golden-flower:three-cannots-story",
+    "pageId": "golden-flower",
+    "sectionKey": "three-cannots-story",
+    "label": "Three reasons it could never be made in Hunan",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "三不能制",
+        "pinyin": "sān bùnéng zhì",
+        "gloss": "three reasons it cannot be made"
+      }
+    ],
+    "rev": 1,
+    "scope": "The river accident is a legend; the move to Hunan is recent history.",
+    "text": "Break open a good Fu brick and it is dusted inside with tiny yellow specks. The tea around them turns smooth and loses most of its roughness.\n\nThe story of the first ones is about an accident. Dark tea from Hunan was being unloaded at Jingyang in Shaanxi, about a thousand years ago as it is usually told, and a few baskets fell in the river. The merchants fished them out, dried the tea and put it away. When they opened it again it was covered in yellow spots and smelled wonderful.\n\nAfter that Hunan grew the leaf, and Jingyang made the bricks. The people of Jingyang were sure it could be done nowhere else, and they gave three reasons. You needed Jingyang's water, Jingyang's weather and Jingyang's hands.\n\nTea makers in Anhua, in Hunan, tried anyway. They had tried in the war and after it, and the flowers wouldn't grow. A new state factory opened there in 1950, and workers, technicians and a biology professor went on trying. In March 1953 a brick flowered.\n\nFive years later the government decided it made no sense to carry leaf all that way to be pressed. It gave the whole trade to Hunan, and the Jingyang workshops closed.",
+    "sourceIds": [
+      "chinanews-fu-brick-2014",
+      "netease-fu-brick-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The river accident is a legend; the move to Hunan is recent history.",
+        "text": "Break open a good Fu brick and it is dusted inside with tiny yellow specks. The tea around them turns smooth and loses most of its roughness.\n\nThe story of the first ones is about an accident. Dark tea from Hunan was being unloaded at Jingyang in Shaanxi, about a thousand years ago as it is usually told, and a few baskets fell in the river. The merchants fished them out, dried the tea and put it away. When they opened it again it was covered in yellow spots and smelled wonderful.\n\nAfter that Hunan grew the leaf, and Jingyang made the bricks. The people of Jingyang were sure it could be done nowhere else, and they gave three reasons. You needed Jingyang's water, Jingyang's weather and Jingyang's hands.\n\nTea makers in Anhua, in Hunan, tried anyway. They had tried in the war and after it, and the flowers wouldn't grow. A new state factory opened there in 1950, and workers, technicians and a biology professor went on trying. In March 1953 a brick flowered.\n\nFive years later the government decided it made no sense to carry leaf all that way to be pressed. It gave the whole trade to Hunan, and the Jingyang workshops closed.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-1F567A3CFFCD6F6112097425",
+          "EVIDENCE-65EF225E8002500FC5DDE893",
+          "EVIDENCE-BFF6E347CB7CCFEAD6AD082D",
+          "EVIDENCE-443B8F87B4EA81EC8219DE84"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-jin:definition",
+    "pageId": "gong-jin",
+    "sectionKey": "definition",
+    "label": "A selling name, not a grade",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-jin"
+    },
+    "terms": [
+      {
+        "original": "贡金",
+        "pinyin": "gòngjīn",
+        "gloss": "tribute gold; a product name"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Gong Jin is a name that appears on ripe pu’er bricks, not a leaf grade. The trade grades ripe tea by leaf size and bud content, with names such as Gong Ting and special grade, and Gong Jin is not one of those steps. The word reads as “tribute gold”, and its job is to make a brick sound fine, not to say what is in it.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Gong Jin is a name that appears on ripe pu’er bricks, not a leaf grade. The trade grades ripe tea by leaf size and bud content, with names such as Gong Ting and special grade, and Gong Jin is not one of those steps. The word reads as “tribute gold”, and its job is to make a brick sound fine, not to say what is in it.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "gong-jin:not-established",
+    "pageId": "gong-jin",
+    "sectionKey": "not-established",
+    "label": "What is not established",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-jin"
+    },
+    "terms": [],
+    "rev": null,
+    "scope": "",
+    "text": "No agreed meaning, start date or maker for the name has been found. Whether any one maker uses it for a particular blend or leaf grade is not established, so a Gong Jin brick has to be judged on its recorded leaf, year and keeping, not on the name. The same characters are also used as a name on some unrelated dark teas, which are a different tea.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "No agreed meaning, start date or maker for the name has been found. Whether any one maker uses it for a particular blend or leaf grade is not established, so a Gong Jin brick has to be judged on its recorded leaf, year and keeping, not on the name. The same characters are also used as a name on some unrelated dark teas, which are a different tea.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "gong-jin:not-gong-ting",
+    "pageId": "gong-jin",
+    "sectionKey": "not-gong-ting",
+    "label": "Do not read it as Gong Ting",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-jin"
+    },
+    "terms": [],
+    "rev": null,
+    "scope": "",
+    "text": "Gong Jin and Gong Ting look alike but are different words. Gong Ting is the real grade name for fine, bud-rich ripe leaf. Gong Jin carries no promise about the leaf. The word “gong” (tribute) is borrowed for its old imperial ring, and the tea has no known link to any court.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Gong Jin and Gong Ting look alike but are different words. Gong Ting is the real grade name for fine, bud-rich ripe leaf. Gong Jin carries no promise about the leaf. The word “gong” (tribute) is borrowed for its old imperial ring, and the tea has no known link to any court.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "gong-jin:where-seen",
+    "pageId": "gong-jin",
+    "sectionKey": "where-seen",
+    "label": "Where the word turns up",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-jin"
+    },
+    "terms": [
+      {
+        "original": "贡金",
+        "pinyin": "gòngjīn",
+        "gloss": "tribute gold; a product name"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "It is found in product names on pressed ripe tea from Menghai makers, written Gong Jin, Ruigong or, on some packs, as part of a longer name such as “gold brick”. The Nanqiao Ruigong Brick is one example. Each time it sits in the title beside the maker or the year, and nothing on the listing explains it as a grade or sets out what leaf it stands for.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "It is found in product names on pressed ripe tea from Menghai makers, written Gong Jin, Ruigong or, on some packs, as part of a longer name such as “gold brick”. The Nanqiao Ruigong Brick is one example. Each time it sits in the title beside the maker or the year, and nothing on the listing explains it as a grade or sets out what leaf it stands for.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "gong-ting:appearance",
+    "pageId": "gong-ting",
+    "sectionKey": "appearance",
+    "label": "Reading the leaf",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "gong-ting",
+        "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-ting:common-impressions",
+    "pageId": "gong-ting",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "People often notice a smooth, soft and sweet cup with a deep red liquor. Next to coarser grades it is lighter in body and gives fewer good steeps, and a very fine young Gong Ting can show a green or bitter edge. Its small leaf gives up flavour quickly, so short pours suit it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "gong-ting",
+        "text": "People often notice a smooth, soft and sweet cup with a deep red liquor. Next to coarser grades it is lighter in body and gives fewer good steeps, and a very fine young Gong Ting can show a green or bitter edge. Its small leaf gives up flavour quickly, so short pours suit it.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-ting:definition",
+    "pageId": "gong-ting",
+    "sectionKey": "definition",
+    "label": "What Gong Ting means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [
+      {
+        "original": "宫廷",
+        "pinyin": "gōngtíng",
+        "gloss": "palace; used as a grade name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Loose ripe pu’er grading",
+    "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Loose ripe pu’er grading",
+        "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
+        "approvedAt": "2026-11-23",
+        "reason": "Narrowed to loose ripe pu’er grading (pilot correction demo; awaiting Adrian’s review)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-ting:grade-and-quality",
+    "pageId": "gong-ting",
+    "sectionKey": "grade-and-quality",
+    "label": "Grade is not quality",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "gong-ting",
+        "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-ting:name-on-the-label",
+    "pageId": "gong-ting",
+    "sectionKey": "name-on-the-label",
+    "label": "A grade, and a selling word",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "gong-ting",
+        "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-ting:other-names",
+    "pageId": "gong-ting",
+    "sectionKey": "other-names",
+    "label": "Other names and other teas",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [
+      {
+        "original": "宫廷",
+        "pinyin": "gōngtíng",
+        "gloss": "palace; Palace Grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "gong-ting",
+        "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-ting:reference-samples-2004-history",
+    "pageId": "gong-ting",
+    "sectionKey": "reference-samples-2004-history",
+    "label": "How two fine grades were compared",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
+    "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
+    "sourceIds": [
+      "food-science-puer-reference-grades-2008"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
+        "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
+        "approvedAt": "2026-12-20",
+        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
+        "evidenceIds": [
+          "EVIDENCE-1B17B0DF47562408D9CD2351"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gongjian:among-three-tips",
+    "pageId": "gongjian",
+    "sectionKey": "among-three-tips",
+    "label": "Where it sits among the three tips",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gongjian",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "贡尖",
+        "pinyin": "gòngjiān",
+        "gloss": "tribute tip; the middle grade of the three Anhua tips"
+      },
+      {
+        "original": "天尖",
+        "pinyin": "tiānjiān",
+        "gloss": "heavenly tip, the finest of the three"
+      },
+      {
+        "original": "生尖",
+        "pinyin": "shēngjiān",
+        "gloss": "the coarsest of the three tips"
+      }
+    ],
+    "rev": 1,
+    "scope": "Gongjian",
+    "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Gongjian",
+        "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
+        "approvedAt": "2026-12-03",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim (Gongjian as the middle of Anhua's three tips, made mainly from second grade leaf, with Tianjian more tender and Shengjian coarser) is in the research note's agreed list (point 3, 3 of 3 sources) and is common trade knowledge; it ties the grade to Anhua tea rather than mixing it with An Cha, and it contains no em-dashes or hype.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gongjian:definition",
+    "pageId": "gongjian",
+    "sectionKey": "definition",
+    "label": "What Gongjian means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gongjian"
+    },
+    "terms": [
+      {
+        "original": "贡尖",
+        "pinyin": "gòngjiān",
+        "gloss": "tribute tip, a grade of basket dark tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "Gongjian",
+    "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it is met mostly in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Gongjian",
+        "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it turns up in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
+        "approvedAt": "2026-12-03",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is in the research note's agreed list or is common trade knowledge: Gongjian means tribute tip, it is a tenderness grade on both Anhua and Qimen An Cha basket teas, and its rank differs between the two. Type, place and grade stay separate, the section matches class: any, and it follows the house voice with no em dashes.",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Gongjian",
+        "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it is met mostly in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gongjian:on-an-cha",
+    "pageId": "gongjian",
+    "sectionKey": "on-an-cha",
+    "label": "Gongjian on An Cha",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gongjian",
+      "origin_includes": [
+        "qimen"
+      ]
+    },
+    "terms": [
+      {
+        "original": "特贡",
+        "pinyin": "tègòng",
+        "gloss": "special tribute, the grade above Gongjian on An Cha"
+      },
+      {
+        "original": "毛尖",
+        "pinyin": "máojiān",
+        "gloss": "the plain grade below Gongjian on An Cha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Gongjian",
+    "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Gongjian",
+        "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
+        "approvedAt": "2026-12-03",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is in the research note's agreed list: Gongjian is a grade on Qimen An Cha (3 of 3 full reads), it sits above Maojian (Chawang full read plus one educator snippet) and below Tegong, special tribute, which is made from more tender leaf (white2tea and Weee full reads), and the closing line honestly matches the note's finding that the order of the lower grades is unsettled; it keeps An Cha's ranking apart from Anhua's and follows the page rules and house voice.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "greater-yiwu:common-character",
+    "pageId": "greater-yiwu",
+    "sectionKey": "common-character",
+    "label": "Shared reputation, varied tea",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "attribution": {
+      "sourceId": "teadb-greater-yiwu",
+      "sourceRole": "specialist_editorial",
+      "sample": "Regional convention reported in specialist writing about Greater Yiwu"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Greater Yiwu",
+    "text": "Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea.",
+    "sourceIds": [
+      "teadb-greater-yiwu"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Greater Yiwu",
+        "text": "Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-063C59A9C3026FEBF80765F1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "greater-yiwu:history",
+    "pageId": "greater-yiwu",
+    "sectionKey": "history",
+    "label": "Trade history",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Greater Yiwu",
+    "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
+    "sourceIds": [
+      "teadb-greater-yiwu"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Greater Yiwu",
+        "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-A856667D478345A121C24FD6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "greater-yiwu:history-history",
+    "pageId": "greater-yiwu",
+    "sectionKey": "history-history",
+    "label": "The six mountains and a legend",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "The six mountains and a legend",
+    "text": "English Wikipedia lists the Six Great Tea Mountains as Gedeng, Yiwu, Mangzhi, Manzhuan, Yibang and Youle, and notes the list has been changed or given differently over time. A Qing record of Pu'er prefecture is said to explain the oldest names as six items Zhuge Liang left in the hills, a tale to be read as legend. It also says a large pumpkin-ribbed pressed shape was made for the Qing emperors from the best Yiwu leaf.",
+    "sourceIds": [
+      "six-tea-mountains-enwiki",
+      "six-tea-mountains-names-enwiki",
+      "yiwu-tribute-tea-enwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The six mountains and a legend",
+        "text": "English Wikipedia lists the Six Great Tea Mountains as Gedeng, Yiwu, Mangzhi, Manzhuan, Yibang and Youle, and notes the list has been changed or given differently over time. A Qing record of Pu'er prefecture is said to explain the oldest names as six items Zhuge Liang left in the hills, a tale to be read as legend. It also says a large pumpkin-ribbed pressed shape was made for the Qing emperors from the best Yiwu leaf.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (English Wikipedia None, English Wikipedia None, English Wikipedia None).",
+        "evidenceIds": [
+          "EVIDENCE-6EBB4DA993E3F2B3D286DB5A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "greater-yiwu:known-for",
+    "pageId": "greater-yiwu",
+    "sectionKey": "known-for",
+    "label": "What Yiwu is known for",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "易武",
+        "pinyin": "Yìwǔ",
+        "gloss": "Yiwu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The regional tendency of Yiwu raw pu'er (soft, sweet, floral and honeyed, little bitterness); not a promise for any single tea.",
+    "text": "Yiwu is known for raw pu’er that drinks soft and sweet rather than forceful. The trade describes a smooth, thick liquor with little bitterness, a floral and honeyed fragrance, and a sweet aftertaste that lasts through many infusions. People like it because it is easy to drink young and is said to hold up well with age. It is the usual contrast to the heavier teas of Menghai and Bulang. This is a regional tendency. The area is large, and the tea from one village can taste quite different from another.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The regional tendency of Yiwu raw pu'er (soft, sweet, floral and honeyed, little bitterness); not a promise for any single tea.",
+        "text": "Yiwu is known for raw pu’er that drinks soft and sweet rather than forceful. The trade describes a smooth, thick liquor with little bitterness, a floral and honeyed fragrance, and a sweet aftertaste that lasts through many infusions. People like it because it is easy to drink young and is said to hold up well with age. It is the usual contrast to the heavier teas of Menghai and Bulang. This is a regional tendency. The area is large, and the tea from one village can taste quite different from another.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "greater-yiwu:on-a-label",
+    "pageId": "greater-yiwu",
+    "sectionKey": "on-a-label",
+    "label": "Yiwu on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "易武",
+        "pinyin": "Yìwǔ",
+        "gloss": "Yiwu"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the word Yiwu means on a label and how to read it; applies to any tea whose origin says Yiwu.",
+    "text": "Yiwu on a label is a market name, and it is not proof of where the leaf grew. The word is used for the town, for the mountain and for a wider area, and sellers also use it for tea made with Yiwu leaf or in a Yiwu style. Some cakes sold under the name blend in leaf from elsewhere. The clearest labels name the village or plot as well as Yiwu, and a seller who can tie a tea to a village, a harvest and a maker is giving you something you can check.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the word Yiwu means on a label and how to read it; applies to any tea whose origin says Yiwu.",
+        "text": "Yiwu on a label is a market name, and it is not proof of where the leaf grew. The word is used for the town, for the mountain and for a wider area, and sellers also use it for tea made with Yiwu leaf or in a Yiwu style. Some cakes sold under the name blend in leaf from elsewhere. The clearest labels name the village or plot as well as Yiwu, and a seller who can tie a tea to a village, a harvest and a maker is giving you something you can check.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "greater-yiwu:plaque-story",
     "pageId": "greater-yiwu",
     "sectionKey": "plaque-story",
@@ -250,703 +973,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the green tea kit 2026-11-25",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "green:brewing",
-    "pageId": "green",
-    "sectionKey": "brewing",
-    "label": "Brewing green tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Green tea family kit",
-    "text": "Use about 3 to 5 grams to 100 ml in a gaiwan or a small glass, with water well below the boil, about 80 to 85°C, because hotter water scalds the tender leaf and draws out bitterness. A rinse is optional; if you give one, keep it to a few seconds. Start with 10 to 15 seconds and add a few seconds each round. It gives fewer infusions than oolong, usually four or five. The youngest bud teas like the cooler end; larger, older leaf can take a little more heat and time. If a cup turns bitter, cool the water or pour sooner.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Green tea family kit",
-        "text": "Green tea takes water well below the boil, about 80°C, a little cooler for the youngest leaf and a little warmer for older, larger leaf. Boiling water draws out bitterness and dries the cup. A common start is about 2 grams of leaf to 100 ml, in a glass or a small gaiwan, with short steeps of half a minute to two minutes, and the same leaf can be brewed a few times.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the green tea kit 2026-11-25",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Green tea family kit",
-        "text": "Use about 3 to 5 grams to 100 ml in a gaiwan or a small glass, with water well below the boil, about 80 to 85°C, because hotter water scalds the tender leaf and draws out bitterness. A rinse is optional; if you give one, keep it to a few seconds. Start with 10 to 15 seconds and add a few seconds each round. It gives fewer infusions than oolong, usually four or five. The youngest bud teas like the cooler end; larger, older leaf can take a little more heat and time. If a cup turns bitter, cool the water or pour sooner.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "green:common-impressions",
-    "pageId": "green",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "A fresh, clean cup that many call crisp, with a sweet, soft finish, and a pale green to yellow-green liquor. The smell runs from fresh leaf to flowers, and steamed teas lean grassy or seaweed-like. Too much heat or too long a steep turns the cup bitter and drying.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Green tea family kit",
-        "text": "A fresh, clean cup that many call crisp, with a sweet, soft finish, and a pale green to yellow-green liquor. The smell runs from fresh leaf to flowers, and steamed teas lean grassy or seaweed-like. Too much heat or too long a steep turns the cup bitter and drying.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the green tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "green:definition",
-    "pageId": "green",
-    "sectionKey": "definition",
-    "label": "What green tea is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [
-      {
-        "original": "绿茶",
-        "pinyin": "lǜ chá",
-        "gloss": "green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "Green tea is the tea whose leaf is never allowed to oxidise. Soon after picking, the leaf is heated, and the heat stops the leaf’s own enzymes before they can turn it brown, so it keeps its green colour and its fresh, leafy taste. That sets it apart from red tea, where the change is let run to the end, and from oolong, where it is stopped halfway. Green tea is made in many provinces of China, Zhejiang, Jiangsu and Anhui among them, and in Japan, Taiwan and elsewhere.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Green tea family kit",
-        "text": "Green tea is the tea whose leaf is never allowed to oxidise. Soon after picking, the leaf is heated, and the heat stops the leaf’s own enzymes before they can turn it brown, so it keeps its green colour and its fresh, leafy taste. That sets it apart from red tea, where the change is let run to the end, and from oolong, where it is stopped halfway. Green tea is made in many provinces of China, Zhejiang, Jiangsu and Anhui among them, and in Japan, Taiwan and elsewhere.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the green tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "green:making",
-    "pageId": "green",
-    "sectionKey": "making",
-    "label": "How green tea is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [
-      {
-        "original": "杀青",
-        "pinyin": "shā qīng",
-        "gloss": "fixing, killing the green"
-      },
-      {
-        "original": "揉捻",
-        "pinyin": "róu niǎn",
-        "gloss": "rolling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "Green tea is made in three steps, and each has a reason. First the leaf is fixed, heated fast in a hot pan or drum, or with steam, to stop the enzymes; the Chinese trade calls this killing the green, and it is the step that makes the tea green. Then the leaf is rolled, twisted and pressed, so it takes its shape and lets out a little juice. Last it is dried, by pan, oven heat or sun, until only a few percent of water is left, so it keeps and does not go mouldy.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Green tea family kit",
-        "text": "Green tea is made in three steps, and each has a reason. First the leaf is fixed, heated fast in a hot pan or drum, or with steam, to stop the enzymes; the Chinese trade calls this killing the green, and it is the step that makes the tea green. Then the leaf is rolled, twisted and pressed, so it takes its shape and lets out a little juice. Last it is dried, by pan, oven heat or sun, until only a few percent of water is left, so it keeps and does not go mouldy.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the green tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "green:styles",
-    "pageId": "green",
-    "sectionKey": "styles",
-    "label": "The main styles",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [
-      {
-        "original": "炒青",
-        "pinyin": "chǎo qīng",
-        "gloss": "pan-fired green tea"
-      },
-      {
-        "original": "蒸青",
-        "pinyin": "zhēng qīng",
-        "gloss": "steamed green tea"
-      },
-      {
-        "original": "烘青",
-        "pinyin": "hōng qīng",
-        "gloss": "oven-dried green tea"
-      },
-      {
-        "original": "晒青",
-        "pinyin": "shài qīng",
-        "gloss": "sun-dried green tea"
-      },
-      {
-        "original": "西湖龙井",
-        "pinyin": "xī hú lóngjǐng",
-        "gloss": "West Lake Longjing"
-      },
-      {
-        "original": "碧螺春",
-        "pinyin": "bìluóchūn",
-        "gloss": "Biluochun"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "Green tea is sorted by how it is fixed and how it is dried. Pan-fired tea is dried in the pan and is the usual Chinese way; West Lake Longjing from Zhejiang, flat and straight, is the best-known example, and Biluochun from Jiangsu is curled into small snails. Steamed tea is fixed with steam, which is the usual Japanese way, and it gives a deeper green leaf and a grassier, sometimes seaweed-like taste. Oven-dried tea is dried over gentle heat after fixing, which leaves the leaf looser and keeps more of its white down. Sun-dried tea is dried in sunlight.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Green tea family kit",
-        "text": "Green tea is sorted by how it is fixed and how it is dried. Pan-fired tea is dried in the pan and is the usual Chinese way; West Lake Longjing from Zhejiang, flat and straight, is the best-known example, and Biluochun from Jiangsu is curled into small snails. Steamed tea is fixed with steam, which is the usual Japanese way, and it gives a deeper green leaf and a grassier, sometimes seaweed-like taste. Oven-dried tea is dried over gentle heat after fixing, which leaves the leaf looser and keeps more of its white down. Sun-dried tea is dried in sunlight.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the green tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gu-hua-cha:definition",
-    "pageId": "gu-hua-cha",
-    "sectionKey": "definition",
-    "label": "What gu hua means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gu-hua-cha"
-    },
-    "terms": [
-      {
-        "original": "谷花",
-        "pinyin": "gu hua",
-        "gloss": "grain flower"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yunnan pu'er raw leaf",
-    "text": "Gu hua, grain flower, is the Yunnan name for the autumn picking of pu'er leaf. It names a season and nothing else. A gu hua tea can come from any mountain, from old trees or from garden bushes, and it can be sold loose, pressed raw or made into ripe tea.",
-    "sourceIds": [
-      "wikipedia-zh-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yunnan pu'er raw leaf",
-        "text": "Gu hua, grain flower, is the Yunnan name for the autumn picking of pu'er leaf. It names a season and nothing else. A gu hua tea can come from any mountain, from old trees or from garden bushes, and it can be sold loose, pressed raw or made into ripe tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia line opened: autumn tea is called gu hua",
-        "evidenceIds": [
-          "EVIDENCE-76E8BEBEB25FC99C4A24ABB6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gu-hua-cha:dry-rice-story",
-    "pageId": "gu-hua-cha",
-    "sectionKey": "dry-rice-story",
-    "label": "Named by the rice in the next field",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gu-hua-cha"
-    },
-    "terms": [
-      {
-        "original": "谷花",
-        "pinyin": "gǔhuā",
-        "gloss": "grain flower"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the name means and what happened to it in 1958.",
-    "text": "Autumn leaf has gold on its tips and a lighter, more fragrant cup than spring. Farmers named it after what was flowering nearby.\n\nThat was rice, but not the kind that stands in water. In the Yunnan hills people grew dry rice on the slopes, near the tea. When the rice came into flower the tea trees put out new shoots, so the tea was called grain flower.\n\nThe other seasons had plain names. After spring came second water, then third water. Those are the wet months, when the leaf grows large and thin and the tea is rough. Grain flower is what comes when the rain stops.\n\nIn 1958 the state did away with all the season names. From then on tea was bought by how tender it was, in five grades, whatever season it came from. People went on saying grain flower all the same.",
-    "sourceIds": [
-      "sina-gu-hua-cha-2015"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the name means and what happened to it in 1958.",
-        "text": "Autumn leaf has gold on its tips and a lighter, more fragrant cup than spring. Farmers named it after what was flowering nearby.\n\nThat was rice, but not the kind that stands in water. In the Yunnan hills people grew dry rice on the slopes, near the tea. When the rice came into flower the tea trees put out new shoots, so the tea was called grain flower.\n\nThe other seasons had plain names. After spring came second water, then third water. Those are the wet months, when the leaf grows large and thin and the tea is rough. Grain flower is what comes when the rain stops.\n\nIn 1958 the state did away with all the season names. From then on tea was bought by how tender it was, in five grades, whatever season it came from. People went on saying grain flower all the same.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-5D4DF4AABD24CF647C2940C3",
-          "EVIDENCE-EF76C69808F7D491D6DFB521"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gu-hua-cha:season-why",
-    "pageId": "gu-hua-cha",
-    "sectionKey": "season-why",
-    "label": "Why autumn leaf differs from spring",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gu-hua-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "season effects in Chinese tea generally",
-    "text": "The clearest difference that has been measured is in the amino acids, which carry much of tea's sweetness and savour. A 2025 analysis of 2,983 Chinese teas of seven types, raw pu'er among them, found the most in spring tea, well above summer and autumn. A second study in 2025 made white tea from two cultivars grown on one Sichuan plantation, in spring and again in autumn. The spring tea had more amino acids and soluble sugar, and the autumn tea more caffeine and polyphenols. Neither study looked at gu hua pu'er by itself, so this is the pattern of the seasons and not a measurement of any autumn cake.",
-    "sourceIds": [
-      "huang-2025",
-      "li-amino-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "season effects in Chinese tea generally",
-        "text": "The clearest difference that has been measured is in the amino acids, which carry much of tea's sweetness and savour. A 2025 analysis of 2,983 Chinese teas of seven types, raw pu'er among them, found the most in spring tea, well above summer and autumn. A second study in 2025 made white tea from two cultivars grown on one Sichuan plantation, in spring and again in autumn. The spring tea had more amino acids and soluble sugar, and the autumn tea more caffeine and polyphenols. Neither study looked at gu hua pu'er by itself, so this is the pattern of the seasons and not a measurement of any autumn cake.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both opened; numbers match; uncited reserves explanation cut",
-        "evidenceIds": [
-          "EVIDENCE-B17C180FA53117B40CFA42A6",
-          "EVIDENCE-F1C44E0356B8FCFA36E836BB",
-          "EVIDENCE-E2599DCF7735FE7CC41CC0E4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gu-hua-cha:seasons",
-    "pageId": "gu-hua-cha",
-    "sectionKey": "seasons",
-    "label": "Its place in the year",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gu-hua-cha"
-    },
-    "terms": [
-      {
-        "original": "二水",
-        "pinyin": "er shui",
-        "gloss": "second water, summer tea"
-      },
-      {
-        "original": "春尖",
-        "pinyin": "chun jian",
-        "gloss": "spring tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "the season names",
-    "text": "The rough leaf of pu'er is sorted by three seasons. Spring comes first and is split into early, middle and late, the earliest being chun jian, spring tips. Summer leaf is called er shui, second water. Autumn follows as gu hua. Spring tips and gu hua are the two named together as the fragrant leaf of the year.",
-    "sourceIds": [
-      "wikipedia-zh-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the season names",
-        "text": "The rough leaf of pu'er is sorted by three seasons. Spring comes first and is split into early, middle and late, the earliest being chun jian, spring tips. Summer leaf is called er shui, second water. Autumn follows as gu hua. Spring tips and gu hua are the two named together as the fragrant leaf of the year.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia passage opened; season names match",
-        "evidenceIds": [
-          "EVIDENCE-2705E71D05968D4676792445"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guafengzhai:forest-neighbours-why",
-    "pageId": "guafengzhai",
-    "sectionKey": "forest-neighbours-why",
-    "label": "What tree neighbours do to a tea leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "氨基酸",
-        "pinyin": "ānjīsuān",
-        "gloss": "amino acids"
-      },
-      {
-        "original": "板栗",
-        "pinyin": "bǎnlì",
-        "gloss": "Chinese chestnut"
-      }
-    ],
-    "rev": 1,
-    "scope": "A chestnut intercropping study, not Guafengzhai leaf",
-    "text": "A tea tree among other trees shares their shade and their fallen leaves. A 2021 study measured what company does to the leaf, comparing tea grown among Chinese chestnut trees since the 1980s with tea grown alone in the same region. Of the amino acids it tracked, 21 were higher in the leaf from under the chestnuts and only 3 lower, and about half of the ones that rose are good for taste. Sugars were higher too, and some bitter flavonoids lower. Tasters ranked that tea above the other. A chestnut orchard is not an old forest and the tea was a green tea, so this shows the direction of the effect and not its size at Guafengzhai.",
-    "sourceIds": [
-      "chestnut-tea-intercrop-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A chestnut intercropping study, not Guafengzhai leaf",
-        "text": "A tea tree among other trees shares their shade and their fallen leaves. A 2021 study measured what company does to the leaf, comparing tea grown among Chinese chestnut trees since the 1980s with tea grown alone in the same region. Of the amino acids it tracked, 21 were higher in the leaf from under the chestnuts and only 3 lower, and about half of the ones that rose are good for taste. Sugars were higher too, and some bitter flavonoids lower. Tasters ranked that tea above the other. A chestnut orchard is not an old forest and the tea was a green tea, so this shows the direction of the effect and not its size at Guafengzhai.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Abstract opened; every number checked; limits said once",
-        "evidenceIds": [
-          "EVIDENCE-5FA3F417EA3B531024393041"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guafengzhai:history-history",
-    "pageId": "guafengzhai",
-    "sectionKey": "history-history",
-    "label": "A young name in tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "How the village came to sell tea",
-    "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the village came to sell tea",
-        "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. They did not yet know how to fire the leaf and at first added water to the pan, as if cooking dinner. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2003 and 2004 checked in two opened articles",
-        "evidenceIds": [
-          "EVIDENCE-36A617F9066D8581FB8A3F65",
-          "EVIDENCE-6801760D25A2DE1B40470B53"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "How the village came to sell tea",
-        "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
-        "approvedAt": "2026-12-30",
-        "reason": "The story beside it now tells the line taken out.",
-        "evidenceIds": [
-          "EVIDENCE-36A617F9066D8581FB8A3F65",
-          "EVIDENCE-6801760D25A2DE1B40470B53"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guafengzhai:known-for",
-    "pageId": "guafengzhai",
-    "sectionKey": "known-for",
-    "label": "What Guafengzhai is known for",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "丁家寨",
-        "pinyin": "Dīngjiā zhài",
-        "gloss": "Dingjiazhai, a neighbouring Yao village"
-      }
-    ],
-    "rev": 1,
-    "scope": "General reputation, not any lot",
-    "text": "Tea King Tree is the ground that made the village's name, liked for sweetness, freshness and vigour with a fragrance that lingers. Within Yiwu, old tree leaf from Guafengzhai and Dingjiazhai has drawn the highest prices. The draw is the setting: tea trees scattered among other trees, filtered light and slow spring growth, too spread out for anyone to spray.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "General reputation, not any lot",
-        "text": "Tea King Tree is the ground that made the village's name, liked for sweetness, freshness and vigour with a fragrance that lingers. Within Yiwu, old tree leaf from Guafengzhai and Dingjiazhai has drawn the highest prices. The draw is the setting: tea trees scattered among other trees, filtered light and slow spring growth, too spread out for anyone to spray.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Praise now attributed to Tea King Tree, as in the source; price claim cited",
-        "evidenceIds": [
-          "EVIDENCE-583B251BCCF9ACFF7EC0022D",
-          "EVIDENCE-921E9482AEBD4C5494F80503",
-          "EVIDENCE-A0F92C804BA628EF12941C90"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guafengzhai:regrown-trees",
-    "pageId": "guafengzhai",
-    "sectionKey": "regrown-trees",
-    "label": "Trees that look like bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Old tea in the Tea King Tree grounds",
-    "text": "Some of the old tea in the Tea King Tree forest has no visible trunk and could be taken for shrubs. The villagers' explanation is fire. Forest fires, some of them from clearing land to farm, burned the trunks away, but the roots lived and new stems rose from them. So a thin stem there may be standing on a much older root.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Old tea in the Tea King Tree grounds",
-        "text": "Some of the old tea in the Tea King Tree forest has no visible trunk and could be taken for shrubs. The villagers' explanation is fire. Forest fires, some of them from clearing land to farm, burned the trunks away, but the roots lived and new stems rose from them. So a thin stem there may be standing on a much older root.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quote checked; claim about judging age by girth removed",
-        "evidenceIds": [
-          "EVIDENCE-1D205DDA2BCF0602DA27E872"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guafengzhai:salt-walk-story",
-    "pageId": "guafengzhai",
-    "sectionKey": "salt-walk-story",
-    "label": "Three days for a sack of salt",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Ma Xuewen’s own memories of the village.",
-    "text": "Tea from the old trees of Guafengzhai is sweet and fresh, with a scent that stays in the mouth. The first tea the village sold tasted of something else.\n\nMa Xuewen grew up there. Salt was the only seasoning on the table, and fetching it took three days. You walked over the ridges to Mahei and slept there. The next day you walked to Yiwu and back to Mahei, and slept there again. Lamp oil came home in a piece of bamboo with a hole drilled in it. In the early 1980s some villagers brought two empty beer bottles back from Yiwu, and everyone thought they must be rich.\n\nThe road came in 2001. Ma sold fourteen cattle to buy a tractor.\n\nWhen they heard that tea could be sold, they carried their cooking pans nearly twenty kilometres up the mountain to the trees. Nobody knew how to fry tea. They thought it was like making dinner, so they added water. Down in Yiwu, people said the tea from Guafengzhai had a special Yao flavour. It was a while before the village found out why.\n\nMa used to earn fifty yuan a month. Now he pays out hundreds of thousands a year in wages. Aiyo, yo, yo, as the Yao say.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ma Xuewen’s own memories of the village.",
-        "text": "Tea from the old trees of Guafengzhai is sweet and fresh, with a scent that stays in the mouth. The first tea the village sold tasted of something else.\n\nMa Xuewen grew up there. Salt was the only seasoning on the table, and fetching it took three days. You walked over the ridges to Mahei and slept there. The next day you walked to Yiwu and back to Mahei, and slept there again. Lamp oil came home in a piece of bamboo with a hole drilled in it. In the early 1980s some villagers brought two empty beer bottles back from Yiwu, and everyone thought they must be rich.\n\nThe road came in 2001. Ma sold fourteen cattle to buy a tractor.\n\nWhen they heard that tea could be sold, they carried their cooking pans nearly twenty kilometres up the mountain to the trees. Nobody knew how to fry tea. They thought it was like making dinner, so they added water. Down in Yiwu, people said the tea from Guafengzhai had a special Yao flavour. It was a while before the village found out why.\n\nMa used to earn fifty yuan a month. Now he pays out hundreds of thousands a year in wages. Aiyo, yo, yo, as the Yao say.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
-        "evidenceIds": [
-          "EVIDENCE-1EDFC6D38882DD2E1ECF4DE6",
-          "EVIDENCE-A79EEBCA618FEAD1F8CF7948",
-          "EVIDENCE-476DB315657EFAEB11BA14E9",
-          "EVIDENCE-483A7DF4A330FFABE4DE73D4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guafengzhai:tea-grounds",
-    "pageId": "guafengzhai",
-    "sectionKey": "tea-grounds",
-    "label": "One name, several forests",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "Chá wáng shù",
-        "gloss": "Tea King Tree garden"
-      },
-      {
-        "original": "茶坪",
-        "pinyin": "Chápíng",
-        "gloss": "tea flat"
-      },
-      {
-        "original": "白沙河",
-        "pinyin": "Báishā hé",
-        "gloss": "white sand river"
-      }
-    ],
-    "rev": 1,
-    "scope": "The main tea grounds of the village",
-    "text": "No old tea grows at the village itself. Most of it comes from Tea King Tree, a forest ground nearly 20 km to the north west. Chaping, the tea flat, is about 18 km to the south, and Baisha River about 10 km to the south west, with several smaller grounds besides. They do not cost the same, and Baisha River has been the cheapest, so the village name alone leaves out something worth knowing: which forest the leaf came from.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The main tea grounds of the village",
-        "text": "No old tea grows at the village itself. Most of it comes from Tea King Tree, a forest ground nearly 20 km to the north west. Chaping, the tea flat, is about 18 km to the south, and Baisha River about 10 km to the south west, with several smaller grounds besides. They do not cost the same, and Baisha River has been the cheapest, so the village name alone leaves out something worth knowing: which forest the leaf came from.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Distances and directions checked; price order checked in a second article",
-        "evidenceIds": [
-          "EVIDENCE-C2F28F7A152BD2DCA2CB8366",
-          "EVIDENCE-8AE32A22D218337FEAACC3A7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guafengzhai:where-it-is",
-    "pageId": "guafengzhai",
-    "sectionKey": "where-it-is",
-    "label": "A Yao village by the Laos border",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "刮风寨",
-        "pinyin": "Guāfēng zhài",
-        "gloss": "windy village"
-      },
-      {
-        "original": "瑶族",
-        "pinyin": "Yáo zú",
-        "gloss": "the Yao people"
-      },
-      {
-        "original": "曼撒",
-        "pinyin": "Mànsā",
-        "gloss": "Mansa, one of the old six mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "The village and where it sits",
-    "text": "Guafengzhai is a village of about a hundred Yao families in the Yiwu mountains, deep in old forest near the border with Laos. The name means windy village, for the mountain pass it sits in. A road to Yiwu was only opened in 2001. The Yao here once moved every few years as their fields wore out, and were settled in this one place in the 1950s. Tea King Tree, the tea ground most often named, belonged in Qing times to Mansa, the sixth of the old tea mountains, whose place in the list Yiwu later took.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The village and where it sits",
-        "text": "Guafengzhai is a village of about a hundred Yao families in the Yiwu mountains, deep in old forest near the border with Laos. The name means windy village, for the mountain pass it sits in. A road to Yiwu was only opened in 2001. The Yao here once moved every few years as their fields wore out, and were settled in this one place in the 1950s. Tea King Tree, the tea ground most often named, belonged in Qing times to Mansa, the sixth of the old tea mountains, whose place in the list Yiwu later took.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Village, road and settlement dates checked in two opened articles",
-        "evidenceIds": [
-          "EVIDENCE-3D3557D9F500065C89038C10",
-          "EVIDENCE-81F3CAB3B7510C2D58AA27DA",
-          "EVIDENCE-7D386A4BE1A1B0CA3641E1B9"
-        ]
       }
     ],
     "pageVisibility": "public"

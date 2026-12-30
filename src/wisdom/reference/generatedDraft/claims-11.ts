@@ -5,6 +5,600 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "china-national-tea-corporation:many-factories",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "many-factories",
+    "label": "Many factories, one mark",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "内飞",
+        "pinyin": "nei fei",
+        "gloss": "ticket pressed into the cake"
+      }
+    ],
+    "rev": 2,
+    "scope": "pu'er wrappers of the state era",
+    "text": "The company sold the tea and its factories made it, chiefly Menghai, Xiaguan and Kunming. In the early 1970s the ring of small print on the wrapper changed to China National Native Produce and Animal By-Products Import and Export Corporation, the CNNP of collectors. That change records a reshuffle in the state trading company. The wrapper carried the seller's name, while the maker's, when it was given, went on the small ticket pressed into the cake.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2017-11-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Which makers produced pu'er under the mark, and how that changed",
+        "text": "Through the state era, pu’er from several Yunnan factories reached the market under the Zhong Cha mark, chiefly Kunming, Menghai and Xiaguan. The company was the trader and brand owner, and the factories made the tea. After the factories moved to their own brands in the 1980s and 1990s, Zhong Cha was also put on tea from smaller and newer makers. For that reason the mark belongs to the company, not to one factory or one style of tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "pu'er wrappers of the state era",
+        "text": "The company sold the tea and its factories made it, chiefly Menghai, Xiaguan and Kunming. In the early 1970s the ring of small print on the wrapper changed to China National Native Produce and Animal By-Products Import and Export Corporation, the CNNP of collectors. That change records a reshuffle in the state trading company. The wrapper carried the seller's name, while the maker's, when it was given, went on the small ticket pressed into the cake.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: both articles opened; claim about unchanged recipes removed because one source contradicts it",
+        "evidenceIds": [
+          "EVIDENCE-E09ADA10A363CB4E5A9BFF75",
+          "EVIDENCE-FCFA1DEBFF78654E14641210"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "china-national-tea-corporation:seal-names-why",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "seal-names-why",
+    "label": "Why the old cakes have colour names",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "红印",
+        "pinyin": "hong yin",
+        "gloss": "red seal"
+      },
+      {
+        "original": "蓝印",
+        "pinyin": "lan yin",
+        "gloss": "blue seal"
+      }
+    ],
+    "rev": 1,
+    "scope": "names such as Red Seal and Blue Seal",
+    "text": "Red Seal and Blue Seal sound like official grades, and they are collectors' shorthand. Most of the names now used for the old families of pu'er came out of scholarship in the 1990s. In their own day these cakes were everyday goods, and nobody was sorting them for posterity. Red Seal began in the market as a quick way to say the cake in the red wrapper, and it had nothing to do with the name of the unit that made it. Even the lines between eras were drawn afterwards, so a cake made near a boundary can fall on either side depending on whom you read. A colour name points to a family of wrappers, and each cake still has to be identified on its own evidence.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2018-12-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "names such as Red Seal and Blue Seal",
+        "text": "Red Seal and Blue Seal sound like official grades, and they are collectors' shorthand. Most of the names now used for the old families of pu'er came out of scholarship in the 1990s. In their own day these cakes were everyday goods, and nobody was sorting them for posterity. Red Seal began in the market as a quick way to say the cake in the red wrapper, and it had nothing to do with the name of the unit that made it. Even the lines between eras were drawn afterwards, so a cake made near a boundary can fall on either side depending on whom you read. A colour name points to a family of wrappers, and each cake still has to be identified on its own evidence.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: two opened specialist articles support each step",
+        "evidenceIds": [
+          "EVIDENCE-51BF753D5B8142E5D28113BB",
+          "EVIDENCE-D8A3DF053BF067521864E32E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "china-national-tea-corporation:today",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "today",
+    "label": "Where the company stands now",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "海堤",
+        "pinyin": "hai di",
+        "gloss": "Sea Dyke"
+      },
+      {
+        "original": "猴王",
+        "pinyin": "hou wang",
+        "gloss": "Monkey King"
+      }
+    ],
+    "rev": 2,
+    "scope": "ownership at the time of reading",
+    "text": "The company belongs to COFCO, the state grain and food group. Zhong Cha is one of several tea brands it owns, beside Butterfly, Sea Dyke and Monkey King. The mark on a cake today is a company brand, and it no longer means one of the old Yunnan state factories.",
+    "sourceIds": [
+      "wikipedia-zh-chinatea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Present ownership by COFCO and the brand's current use",
+        "text": "The company is now part of COFCO, the state grain and food group, and it still sells tea, pu’er among it, under the Zhong Cha name. The sources differ on when it became a COFCO subsidiary, with dates in the mid 2000s given, and one account says the brand was briefly set aside and then brought back. That brief gap is reported by only a few places, so it is not stated as settled.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "ownership at the time of reading",
+        "text": "The company belongs to COFCO, the state grain and food group. Zhong Cha is one of several tea brands it owns, beside Butterfly, Sea Dyke and Monkey King. The mark on a cake today is a company brand, and it no longer means one of the old Yunnan state factories.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: quote opened under the entry's present address",
+        "evidenceIds": [
+          "EVIDENCE-06F96B578691D6EB4C841BB5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "china-national-tea-corporation:what-it-is",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "what-it-is",
+    "label": "What the company is",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "中国茶业公司",
+        "pinyin": "zhongguo chaye gongsi",
+        "gloss": "China Tea Company, the first name"
+      }
+    ],
+    "rev": 2,
+    "scope": "the national company and its Yunnan branch, 1949 to 1985",
+    "text": "China National Tea Corporation is the state tea company founded in 1949, soon after the People's Republic. Its Yunnan branch was set up to steady and control the province's tea, and the state factories pressed cakes under its mark. Until 1985 growing, making and selling all ran on a yearly schedule set by the corporation, which divided Yunnan's pressed tea three ways: for the border regions, for the rest of China and for export.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2017-11-p19",
+      "wikipedia-zh-chinatea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "State tea trading company founded 1949, parent of the Zhong Cha brand",
+        "text": "China National Tea Corporation, known in pu’er circles as Zhong Cha, CNNP or China Tea, began in 1949 as the state’s national tea trading company, set up soon after the People’s Republic was founded. It organised tea production, export and sales across the country, and in Yunnan it stood above the big state factories. The name has changed with the state’s trade bodies over the years, and the sources do not agree on every step, so this page does not try to give one clean chain of names.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "the national company and its Yunnan branch, 1949 to 1985",
+        "text": "China National Tea Corporation is the state tea company founded in 1949, soon after the People's Republic. Its Yunnan branch was set up to steady and control the province's tea, and the state factories pressed cakes under its mark. Until 1985 growing, making and selling all ran on a yearly schedule set by the corporation, which divided Yunnan's pressed tea three ways: for the border regions, for the rest of China and for export.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1949 in Chinese Wikipedia, opened; branch and schedules in two Global Tea Hut articles, opened",
+        "evidenceIds": [
+          "EVIDENCE-8A1C953A12963C3E08089C7C",
+          "EVIDENCE-6FAB8791B1BB817B27E364DC",
+          "EVIDENCE-414BD3385D7E5FC9B630FB54"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "china-national-tea-corporation:zhong-cha-mark",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "zhong-cha-mark",
+    "label": "The eight zhong mark",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "八中茶",
+        "pinyin": "ba zhong cha",
+        "gloss": "eight zhong tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "the trademark and its design",
+    "text": "The mark is a green character for tea inside a ring of eight red characters for zhong, the first half of the Chinese name for China. The picture is of Chinese tea going out in all eight directions. It has been in use since the early 1950s, which makes it one of the oldest trademarks of the People's Republic, and it sits at the centre of the wrappers of the state era.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "wikipedia-zh-chinatea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Zhong Cha trademark and its design, early 1950s",
+        "text": "The Zhong Cha trademark is a green character for tea, cha, ringed by eight red characters for zhong, which is why the trade also calls it the “eight zhong” mark. It dates from the early 1950s. Sources give 1951 for the trademark and 1952 for the finished look of the logo, so the exact year is not settled. It is one of the oldest tea marks in China and is the sign most people mean when they say a pu’er is “Zhong Cha”.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "the trademark and its design",
+        "text": "The mark is a green character for tea inside a ring of eight red characters for zhong, the first half of the Chinese name for China. The picture is of Chinese tea going out in all eight directions. It has been in use since the early 1950s, which makes it one of the oldest trademarks of the People's Republic, and it sits at the centre of the wrappers of the state era.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: design, meaning and date agree in both opened sources",
+        "evidenceIds": [
+          "EVIDENCE-FAF061B78D0A839E55F362C1",
+          "EVIDENCE-A37A8F29F6EAF9B109D1242F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cui-yu:definition",
+    "pageId": "cui-yu",
+    "sectionKey": "definition",
+    "label": "What Cui Yu is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "cui-yu"
+    },
+    "terms": [
+      {
+        "original": "翠玉",
+        "pinyin": "cui yu",
+        "gloss": "kingfisher jade"
+      },
+      {
+        "original": "台茶13号",
+        "pinyin": "tai cha shi san hao",
+        "gloss": "Taiwan Tea No. 13"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Cui Yu is TTES 13, a small-leaf cultivar named in 1981 alongside Jin Xuan. Growers call it number 29, after its trial code 2029. Its breeder, Wu Zhenduo, gave it his mother's name, as he had given Jin Xuan his grandmother's. Cui is the blue green of a kingfisher's feathers and yu is jade, a fair description of the cast on the bushes.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p3",
+      "wikipedia-wu-zhenduo"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity and name",
+        "text": "Cui Yu is TTES 13, a small-leaf cultivar named in 1981 alongside Jin Xuan. Growers call it number 29, after its trial code 2029. Its breeder, Wu Zhenduo, gave it his mother's name, as he had given Jin Xuan his grandmother's. Cui is the blue green of a kingfisher's feathers and yu is jade, a fair description of the cast on the bushes.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Naming, year and trial code quoted; meaning of the name opened",
+        "evidenceIds": [
+          "EVIDENCE-75CA5A3B52759BA97913A95D",
+          "EVIDENCE-7DE821BB21F7579E3CE18287"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cui-yu:made-into",
+    "pageId": "cui-yu",
+    "sectionKey": "made-into",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "cui-yu"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made from this cultivar",
+    "text": "Cui Yu is usually made as a lightly oxidised, rolled oolong with only a drying roast, which leaves its scent forward. Growers keep it for that scent, strongly floral with fruit behind. It also suits Baozhong, the lightly oxidised strip oolong of the north.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p3",
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made from this cultivar",
+        "text": "Cui Yu is usually made as a lightly oxidised, rolled oolong with only a drying roast, which leaves its scent forward. Growers keep it for that scent, strongly floral with fruit behind. It also suits Baozhong, the lightly oxidised strip oolong of the north.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Making and suitability for both teas opened in two sources",
+        "evidenceIds": [
+          "EVIDENCE-8FAC87A160EC670FC73FF04E",
+          "EVIDENCE-E3CD8E23AA076BB8BA5E7884"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cui-yu:notice",
+    "pageId": "cui-yu",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "cui-yu"
+    },
+    "terms": [
+      {
+        "original": "野姜花",
+        "pinyin": "ye jiang hua",
+        "gloss": "ginger lily flower"
+      }
+    ],
+    "rev": 1,
+    "scope": "Common impressions of light Cui Yu oolong",
+    "text": "Light Cui Yu oolong is noted for wildflowers, sometimes likened to lilac, ginger lily or magnolia, with fresh fruit in the aftertaste and a smooth liquor.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of light Cui Yu oolong",
+        "text": "Light Cui Yu oolong is noted for wildflowers, sometimes likened to lilac, ginger lily or magnolia, with fresh fruit in the aftertaste and a smooth liquor.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Flowers and fruit quoted; finer likenesses agreed in the note",
+        "evidenceIds": [
+          "EVIDENCE-8FAC87A160EC670FC73FF04E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cui-yu:parentage-why",
+    "pageId": "cui-yu",
+    "sectionKey": "parentage-why",
+    "label": "Half sister to Jin Xuan",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "cui-yu"
+    },
+    "terms": [
+      {
+        "original": "硬枝红心",
+        "pinyin": "ying zhi hong xin",
+        "gloss": "hard-stem red heart, the mother"
+      },
+      {
+        "original": "台农80号",
+        "pinyin": "tai nong ba shi hao",
+        "gloss": "the father line"
+      }
+    ],
+    "rev": 1,
+    "scope": "Breeding record and DNA grouping",
+    "text": "Cui Yu's mother was Ying Zhi Hong Xin, the same old strain that fathered Jin Xuan. Its father was Tai Nong 80, a line selected from tea of Hankou stock. So the two bushes named together share one parent and differ in the other. DNA shows the split: in a 2014 comparison Cui Yu sat on the branch with its mother, Ying Zhi Hong Xin, while Jin Xuan sat on another with Huang Gan, from its mother's side. Unlike Jin Xuan, Cui Yu has no Qing Xin in its recorded pedigree.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Breeding record and DNA grouping",
+        "text": "Cui Yu's mother was Ying Zhi Hong Xin, the same old strain that fathered Jin Xuan. Its father was Tai Nong 80, a line selected from tea of Hankou stock. So the two bushes named together share one parent and differ in the other. DNA shows the split: in a 2014 comparison Cui Yu sat on the branch with its mother, Ying Zhi Hong Xin, while Jin Xuan sat on another with Huang Gan, from its mother's side. Unlike Jin Xuan, Cui Yu has no Qing Xin in its recorded pedigree.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cross, Hankou line and branches checked in the 2014 table and tree",
+        "evidenceIds": [
+          "EVIDENCE-ED49A9756568B0F596609813",
+          "EVIDENCE-3D27B87BC0FDBB44D37FC1F1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cui-yu:plant",
+    "pageId": "cui-yu",
+    "sectionKey": "plant",
+    "label": "The bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "cui-yu"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit and where it grows",
+    "text": "The leaves are long and pointed, with side veins that leave the midrib nearly at a right angle, and a field of Cui Yu looks lush and blue green. It dislikes cold, so it is not found very high; most grows in the low country of Ming Jian and around Zhushan in Nantou. It is planted far less than Qing Xin or Jin Xuan, though it ranked among Taiwan's first five cultivars in 2011.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Habit and where it grows",
+        "text": "The leaves are long and pointed, with side veins that leave the midrib nearly at a right angle, and a field of Cui Yu looks lush and blue green. It dislikes cold, so it is not found very high; most grows in the low country of Ming Jian and around Zhushan in Nantou. It is planted far less than Qing Xin or Jin Xuan, though it ranked among Taiwan's first five cultivars in 2011.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cold dislike and top five ranking both quoted",
+        "evidenceIds": [
+          "EVIDENCE-D57984BE005BB0EBB298A5E1",
+          "EVIDENCE-C2C50DFC43247F2BFC78AE24"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-hong-pao:blend",
+    "pageId": "da-hong-pao",
+    "sectionKey": "blend",
+    "label": "Why so much of it is a blend",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-hong-pao"
+    },
+    "terms": [
+      {
+        "original": "拼配",
+        "pinyin": "pīn pèi",
+        "gloss": "blending"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      },
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      }
+    ],
+    "rev": 1,
+    "scope": "Blended and single-strain tea",
+    "text": "Most tea sold as Da Hong Pao is a blend of several rock cultivars, often with Shui Xian and Rou Gui among them, put together so that one gives weight and another scent. Some houses use the name for their own blend and others for their top tea of the year. It has also covered mixed, sorted-out leaf roasted hard to hide the differences. The name alone therefore does not tell you whether a tea comes from one bush or from many.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Blended and single-strain tea",
+        "text": "Most tea sold as Da Hong Pao is a blend of several rock cultivars, often with Shui Xian and Rou Gui among them, put together so that one gives weight and another scent. Some houses use the name for their own blend and others for their top tea of the year. It has also covered mixed, sorted-out leaf roasted hard to hide the differences. The name alone therefore does not tell you whether a tea comes from one bush or from many.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut 2019 opened for the uses of the name; common blend partners agreed by 5 of 6 places",
+        "evidenceIds": [
+          "EVIDENCE-CEDD3496D61BC0EED414DE4B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-hong-pao:definition",
+    "pageId": "da-hong-pao",
+    "sectionKey": "definition",
+    "label": "One name, three meanings",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-hong-pao"
+    },
+    "terms": [
+      {
+        "original": "大红袍",
+        "pinyin": "dà hóng páo",
+        "gloss": "Da Hong Pao, big red robe"
+      },
+      {
+        "original": "九龙窠",
+        "pinyin": "Jiǔlóng Kē",
+        "gloss": "Jiulongke, nine dragons hollow"
+      },
+      {
+        "original": "母树",
+        "pinyin": "mǔ shù",
+        "gloss": "mother tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Senses of the name",
+    "text": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37",
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Senses of the name",
+        "text": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Global Tea Hut articles opened; six bushes and Jiulongke match the live pages",
+        "evidenceIds": [
+          "EVIDENCE-38C80112EF7EF2A3C009301C",
+          "EVIDENCE-593FE9647F5948C50C445FE1",
+          "EVIDENCE-F0BD2813971DE29078BEA6F6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "da-hong-pao:dna-why",
     "pageId": "da-hong-pao",
     "sectionKey": "dna-why",
@@ -377,602 +971,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-63ABA533C1B52ED794704F4B",
           "EVIDENCE-5B161EA5783E125BEEB8985E",
           "EVIDENCE-6B7BA8F9277B94E022744FA3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:plant",
-    "pageId": "da-li-cha",
-    "sectionKey": "plant",
-    "label": "How it is told from tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [
-      {
-        "original": "野生茶",
-        "pinyin": "ye sheng cha",
-        "gloss": "wild tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Telling Camellia taliensis from Camellia sinensis, including wild grown var. assamica",
-    "text": "The surest mark is inside the flower and fruit: Dali tea has five chambers in its ovary, the tea plant has three. Its end buds are usually bare or thinly haired, where ordinary tea buds carry silvery silky down. Bud hair is a guide and not a rule, since one 2024 study described a Dali tea sample with densely downy buds. A dry cake shows no ovary. A large leaf Assam tree that has grown wild in the forest is still the tea species, whatever its age.",
-    "sourceIds": [
-      "li-2024-two-camellia",
-      "liu-2012-taliensis",
-      "zhao-2014-taliensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Telling Camellia taliensis from Camellia sinensis, including wild grown var. assamica",
-        "text": "The surest mark is inside the flower and fruit: Dali tea has five chambers in its ovary, the tea plant has three. Its end buds are usually bare or thinly haired, where ordinary tea buds carry silvery silky down. Bud hair is a guide and not a rule, since one 2024 study described a Dali tea sample with densely downy buds. A dry cake shows no ovary. A large leaf Assam tree that has grown wild in the forest is still the tea species, whatever its age.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ovary and bud marks read, with the exception stated",
-        "evidenceIds": [
-          "EVIDENCE-C734CE8EA601C1639DDCFDB0",
-          "EVIDENCE-57DB3DC32F2448518D4581EF",
-          "EVIDENCE-B0F66B12A127504100C78B46"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:protection-history",
-    "pageId": "da-li-cha",
-    "sectionKey": "protection-history",
-    "label": "A protected plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [
-      {
-        "original": "国家重点保护野生植物名录",
-        "pinyin": "guo jia zhong dian bao hu ye sheng zhi wu ming lu",
-        "gloss": "list of nationally protected wild plants"
-      }
-    ],
-    "rev": 1,
-    "scope": "Legal protection and conservation",
-    "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
-    "sourceIds": [
-      "enwiki-taliensis",
-      "liu-2012-taliensis",
-      "zhwiki-protected-plants-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Legal protection and conservation",
-        "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Second class listing and both threat ratings read",
-        "evidenceIds": [
-          "EVIDENCE-E121F65AC28C8690B83C6A19",
-          "EVIDENCE-E8943BC5E0076627A83397BA",
-          "EVIDENCE-E6A1F984BC973406F72902B6",
-          "EVIDENCE-17B17DF12992BF3F70FF1468"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-wu-ye:ba-xian-story",
-    "pageId": "da-wu-ye",
-    "sectionKey": "ba-xian-story",
-    "label": "The tree behind Ba Xian",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-wu-ye"
-    },
-    "terms": [
-      {
-        "original": "八仙",
-        "pinyin": "ba xian",
-        "gloss": "eight immortals"
-      }
-    ],
-    "rev": 1,
-    "scope": "A name story, told as a story",
-    "text": "The story of Ba Xian, eight immortals, begins with a Da Wu Ye. As it is told, cuttings were taken from an old tree of that name late in the Qing dynasty, eight of them took root, and the eight became a tea of their own. A cutting is a copy of the tree it came from, yet Ba Xian is now counted an orchid tea and Da Wu Ye a gardenia one. The old tree may have been a different dark leaf from the one grown under the name today, or two close teas may simply have been sorted apart by the nose.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A name story, told as a story",
-        "text": "The story of Ba Xian, eight immortals, begins with a Da Wu Ye. As it is told, cuttings were taken from an old tree of that name late in the Qing dynasty, eight of them took root, and the eight became a tea of their own. A cutting is a copy of the tree it came from, yet Ba Xian is now counted an orchid tea and Da Wu Ye a gardenia one. The old tree may have been a different dark leaf from the one grown under the name today, or two close teas may simply have been sorted apart by the nose.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; told as a story and the mismatch of scent is stated",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-wu-ye:definition",
-    "pageId": "da-wu-ye",
-    "sectionKey": "definition",
-    "label": "The big dark leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-wu-ye"
-    },
-    "terms": [
-      {
-        "original": "大乌叶",
-        "pinyin": "da wu ye",
-        "gloss": "big dark leaf"
-      },
-      {
-        "original": "白叶",
-        "pinyin": "bai ye",
-        "gloss": "white leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, leaf and scent family",
-    "text": "Da Wu Ye, big dark leaf, is one of the everyday working bushes of Phoenix Mountain, grown on a good part of its slopes. The old Phoenix Shuixian bushes are mostly classed by leaf, the dark ones as wu ye and the pale ones as bai ye, and this is a dark one with a broad blade. By scent it belongs to the gardenia family, Huang Zhi Xiang. More than one bush on the mountain has been called by the name.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-isotope-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, leaf and scent family",
-        "text": "Da Wu Ye, big dark leaf, is one of the everyday working bushes of Phoenix Mountain, grown on a good part of its slopes. The old Phoenix Shuixian bushes are mostly classed by leaf, the dark ones as wu ye and the pale ones as bai ye, and this is a dark one with a broad blade. By scent it belongs to the gardenia family, Huang Zhi Xiang. More than one bush on the mountain has been called by the name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the dark and pale classes read in the Phoenix Mountain article; scent family matched in the isotope study",
-        "evidenceIds": [
-          "EVIDENCE-B06F278B9D1DA8419F7AE477",
-          "EVIDENCE-727C7A1C08F0B55CD9B6C6EF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-wu-ye:dna-why",
-    "pageId": "da-wu-ye",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-wu-ye"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "Da Wu Ye was one of 30 Dancong kinds in a 2022 study of the chloroplast, the part of the leaf cell whose DNA comes down from the seed parent alone. Its closest partner was Tuo Fu Hou, another gardenia bush. It did not pair with Ba Xian, whose neighbour was Lei Kou Chai, although the story says Ba Xian grew from Da Wu Ye cuttings. The genomes of all these teas are very alike, and the bush sampled need not be the old tree in the story, so the study neither proves the story nor ends it.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One sample in one chloroplast study",
-        "text": "Da Wu Ye was one of 30 Dancong kinds in a 2022 study of the chloroplast, the part of the leaf cell whose DNA comes down from the seed parent alone. Its closest partner was Tuo Fu Hou, another gardenia bush. It did not pair with Ba Xian, whose neighbour was Lei Kou Chai, although the story says Ba Xian grew from Da Wu Ye cuttings. The genomes of all these teas are very alike, and the bush sampled need not be the old tree in the story, so the study neither proves the story nor ends it.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:dry-year-story",
-    "pageId": "da-xue-shan",
-    "sectionKey": "dry-year-story",
-    "label": "The year the bamboo died",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大户赛",
-        "pinyin": "dàhùsài",
-        "gloss": "Dahusai"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Mengku mountain in 1997, and a wartime story told of the Yongde one.",
-    "text": "The wild tea on Da Xue Shan grows high and in thick forest, and until 1997 hardly anyone knew how much of it there was.\n\nBamboo was the reason. It grew so densely across the mountain above Mengku that it worked like a wall. In 1997 there was a drought. The bamboo dried up and died, and gaps opened. People from Dahusai, the village below, began to go up through them. Behind the bamboo they found wild tea trees, and more behind those, across about 850 hectares. Scientists who came to see it said it was the highest, largest and densest wild tea forest then known.\n\nIt is hot country, with mangoes and walnuts in the valleys, so a big snow mountain sounds like a joke. But the tops are over 3,000 metres and in winter they turn white. People were wary of going up. In Yongde, on another of the mountains with this name, they tell of an American Flying Tigers plane that was shot down in the war. Everyone on board lived through the crash, the story says, and nobody ever walked out of the forest.",
-    "sourceIds": [
-      "jiemian-lincang-2017",
-      "thepaper-tea-mountains-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Mengku mountain in 1997, and a wartime story told of the Yongde one.",
-        "text": "The wild tea on Da Xue Shan grows high and in thick forest, and until 1997 hardly anyone knew how much of it there was.\n\nBamboo was the reason. It grew so densely across the mountain above Mengku that it worked like a wall. In 1997 there was a drought. The bamboo dried up and died, and gaps opened. People from Dahusai, the village below, began to go up through them. Behind the bamboo they found wild tea trees, and more behind those, across about 850 hectares. Scientists who came to see it said it was the highest, largest and densest wild tea forest then known.\n\nIt is hot country, with mangoes and walnuts in the valleys, so a big snow mountain sounds like a joke. But the tops are over 3,000 metres and in winter they turn white. People were wary of going up. In Yongde, on another of the mountains with this name, they tell of an American Flying Tigers plane that was shot down in the war. Everyone on board lived through the crash, the story says, and nobody ever walked out of the forest.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-10C9978AC4A16F4EC5BECA4E",
-          "EVIDENCE-55B359C646199649ED7BC1E7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:on-a-label",
-    "pageId": "da-xue-shan",
-    "sectionKey": "on-a-label",
-    "label": "Da Xue Shan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading Da Xue Shan on a label",
-    "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reading Da Xue Shan on a label",
-        "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:where-it-is",
-    "pageId": "da-xue-shan",
-    "sectionKey": "where-it-is",
-    "label": "One name, several mountains",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大雪山",
-        "pinyin": "dàxuěshān",
-        "gloss": "Big Snow Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
-    "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
-        "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:which-one",
-    "pageId": "da-xue-shan",
-    "sectionKey": "which-one",
-    "label": "The one the trade usually means",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
-    "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
-        "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:wild-and-old",
-    "pageId": "da-xue-shan",
-    "sectionKey": "wild-and-old",
-    "label": "Wild tea is not the same as old garden tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
-    "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
-        "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:wild-trees",
-    "pageId": "da-xue-shan",
-    "sectionKey": "wild-trees",
-    "label": "Wild trees in the forest",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
-    "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
-        "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:definition",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "definition",
-    "label": "What Yunnan large leaf is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [
-      {
-        "original": "云南大叶种",
-        "pinyin": "yunnan da ye zhong",
-        "gloss": "Yunnan large-leaf kind"
-      },
-      {
-        "original": "普洱茶树",
-        "pinyin": "pu er cha shu",
-        "gloss": "pu'er tea tree, another name for the variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
-    "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
-    "sourceIds": [
-      "dayecha-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
-        "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; excerpt replaced with clean text.",
-        "evidenceIds": [
-          "EVIDENCE-3500A99AE014F871721AC569",
-          "EVIDENCE-77A3671654D6F1660A720C74"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:notice",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of teas from Yunnan large leaf.",
-    "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of teas from Yunnan large leaf.",
-        "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Common impressions agreed in the note.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:origin-why",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "origin-why",
-    "label": "More than one birth",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
-    "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
-    "sourceIds": [
-      "tea-domestication-frontiers-2018",
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
-        "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Markers, lineages, maternal groups and date checked in both open papers.",
-        "evidenceIds": [
-          "EVIDENCE-61B1717DD954E96105422670",
-          "EVIDENCE-750AF99CAE1C5E764DE2DF39"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:parentage-why",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "parentage-why",
-    "label": "Pools and wild cousins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Gene pools and hybridisation in old Yunnan trees",
-    "text": "A 2024 study read 469 old trees from 26 Yunnan populations and sorted the cultivated ones into three gene pools, Puer, Lincang and Xishuangbanna, which matched where they stand. The authors suggest that tea was domesticated separately in each. The wall between tea and its wild relatives turned out to be leaky: about one in ten of the old trees was a hybrid with Camellia taliensis, a wild cousin. So an old Yunnan garden is a mixed population, where neighbouring trees can carry different ancestry, and that is part of why old garden leaf looks so uneven.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gene pools and hybridisation in old Yunnan trees",
-        "text": "A 2024 study read 469 old trees from 26 Yunnan populations and sorted the cultivated ones into three gene pools, Puer, Lincang and Xishuangbanna, which matched where they stand. The authors suggest that tea was domesticated separately in each. The wall between tea and its wild relatives turned out to be leaky: about one in ten of the old trees was a hybrid with Camellia taliensis, a wild cousin. So an old Yunnan garden is a mixed population, where neighbouring trees can carry different ancestry, and that is part of why old garden leaf looks so uneven.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the abstract; agrees with the live Yunnan page.",
-        "evidenceIds": [
-          "EVIDENCE-ED7FDD1D8FEDAFBD3BC02D65"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:plant",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "plant",
-    "label": "The plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Habit, leaf size and what it does and does not indicate",
-    "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Habit, leaf size and what it does and does not indicate",
-        "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf and trunk points checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-58E15C0EFC001E5F9A273EDC"
         ]
       }
     ],

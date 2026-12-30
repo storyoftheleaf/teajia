@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "liu-2026",
+    "publisher": "Comprehensive Reviews in Food Science and Food Safety",
+    "publisherRoleLabel": "Original research",
+    "title": "The Chemistry of Time: Flavor Evolution and Functional Health Benefits in Aged Tea",
+    "author": "Liu et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/MED/42563210"
+  },
+  {
+    "sourceId": "liu-isotope-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of harvest season and altitude on the traceability of Fenghuang Dancong tea",
+    "author": "Wenwen Liu et al.",
+    "publishedDate": "2025-05",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145680/"
+  },
+  {
+    "sourceId": "liu-theanine-2017",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "L-Theanine Content and Related Gene Expression among Different Tea Plant Tissues and Cultivars",
+    "author": "Liu Zhi-Wei and colleagues",
+    "publishedDate": "2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
+  },
+  {
     "sourceId": "liubao-zhwiki",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -12,6 +39,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6"
+  },
+  {
+    "sourceId": "liupao-aging-2026",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Peer reviewed study",
+    "title": "Sensory and Metabolomic Analysis Reveal the Quality Evolution of Liupao Tea During Long-Term Aging",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://www.mdpi.com/2304-8158/15/11/1851"
   },
   {
     "sourceId": "liupao-aspergillus-cristatus-wang-2022",
@@ -743,6 +779,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12157788/"
   },
   {
+    "sourceId": "rmzxw-ipoh-liubao-2021",
+    "publisher": "People’s Political Consultative Daily",
+    "publisherRoleLabel": "First-hand account",
+    "title": "Liu Bao in Ipoh, by Liao Jinliang",
+    "author": "Liao Jinliang",
+    "publishedDate": "2021-08-20",
+    "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml"
+  },
+  {
     "sourceId": "roast-volatiles-2023",
     "publisher": "Current Research in Food Science",
     "publisherRoleLabel": "Original research",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-02-14",
     "url": "https://k.sina.cn/article_7459244585_1bc9b0a2900100vnjj.html"
-  },
-  {
-    "sourceId": "sina-girls-tea-2020",
-    "publisher": "People’s Daily Online, on Sina News",
-    "publisherRoleLabel": "News report",
-    "title": "The girls’ tea of Guangnan",
-    "author": "",
-    "publishedDate": "2020-05-18",
-    "url": "https://k.sina.cn/article_6456450127_180d59c4f020010yvs.html"
-  },
-  {
-    "sourceId": "sina-golden-needle-2013",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Where Golden Needle White Lotus came from",
-    "author": "",
-    "publishedDate": "2013-12-27",
-    "url": "https://blog.sina.com.cn/s/blog_49d2ecbc0101i0ul.html"
-  },
-  {
-    "sourceId": "sina-gu-hua-cha-2015",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "What grain flower tea is",
-    "author": "",
-    "publishedDate": "2015-10-18",
-    "url": "https://blog.sina.com.cn/s/blog_142b3c34a0102w2kr.html"
-  },
-  {
-    "sourceId": "sina-huang-pian-2017",
-    "publisher": "Sina News",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Plain on the outside, gentle inside: yellow leaf",
-    "author": "",
-    "publishedDate": "2017-12-21",
-    "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html"
-  },
-  {
-    "sourceId": "sina-jino-mountain",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Travel writer",
-    "title": "In a village on Jinuo Mountain",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
   }
 ];

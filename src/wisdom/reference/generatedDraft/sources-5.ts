@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-girls-tea-2020",
+    "publisher": "People’s Daily Online, on Sina News",
+    "publisherRoleLabel": "News report",
+    "title": "The girls’ tea of Guangnan",
+    "author": "",
+    "publishedDate": "2020-05-18",
+    "url": "https://k.sina.cn/article_6456450127_180d59c4f020010yvs.html"
+  },
+  {
+    "sourceId": "sina-golden-needle-2013",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Where Golden Needle White Lotus came from",
+    "author": "",
+    "publishedDate": "2013-12-27",
+    "url": "https://blog.sina.com.cn/s/blog_49d2ecbc0101i0ul.html"
+  },
+  {
+    "sourceId": "sina-gu-hua-cha-2015",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "What grain flower tea is",
+    "author": "",
+    "publishedDate": "2015-10-18",
+    "url": "https://blog.sina.com.cn/s/blog_142b3c34a0102w2kr.html"
+  },
+  {
+    "sourceId": "sina-huang-pian-2017",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Plain on the outside, gentle inside: yellow leaf",
+    "author": "",
+    "publishedDate": "2017-12-21",
+    "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html"
+  },
+  {
+    "sourceId": "sina-jino-mountain",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Travel writer",
+    "title": "In a village on Jinuo Mountain",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
+  },
+  {
     "sourceId": "sina-mansong-tears-2017",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wikipedia contributors",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1%E5%8C%BA"
-  },
-  {
-    "sourceId": "wiki-huoshan-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huoshan Huangya (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%9C%8D%E5%B1%B1%E9%BB%84%E8%8A%BD"
-  },
-  {
-    "sourceId": "wiki-huqiu-town-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huqiu Town",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%99%8E%E9%82%B1%E9%95%87"
-  },
-  {
-    "sourceId": "wiki-jianou-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jian'ou City",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E7%93%AF%E5%B8%82"
-  },
-  {
-    "sourceId": "wiki-jinjunmei-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jin Jun Mei (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E9%AA%8F%E7%9C%89"
-  },
-  {
-    "sourceId": "wiki-jinzhai-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jinzhai County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E5%AF%A8%E5%8E%BF"
   }
 ];

@@ -5,6 +5,97 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ceylon",
+    "slug": "ceylon",
+    "kind": "major_region",
+    "label": "Ceylon",
+    "visibility": "public",
+    "nativeName": "锡兰",
+    "leaf": "red",
+    "sourceIds": [
+      "wikipedia-james-taylor-ceylon",
+      "wikipedia-nuwara-eliya",
+      "wikipedia-tea-sri-lanka"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Ceylon is Sri Lanka",
+        "sourceIds": [
+          "wikipedia-tea-sri-lanka"
+        ]
+      },
+      {
+        "key": "highland-and-low",
+        "label": "High country and low country",
+        "sourceIds": [
+          "wikipedia-nuwara-eliya",
+          "wikipedia-tea-sri-lanka"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The coffee that failed",
+        "sourceIds": [
+          "wikipedia-james-taylor-ceylon",
+          "wikipedia-tea-sri-lanka"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cha-wang-shu",
+    "slug": "cha-wang-shu",
+    "kind": "leaf_grade",
+    "label": "Tea King Tree",
+    "visibility": "public",
+    "nativeName": "茶王树",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p21"
+    ],
+    "sections": [
+      {
+        "key": "definition-line",
+        "label": "What it is, in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "definition",
+        "label": "What tea king tree means",
+        "sourceIds": []
+      },
+      {
+        "key": "definition-why",
+        "label": "How a tree gets the title, and loses it",
+        "sourceIds": []
+      },
+      {
+        "key": "harvest",
+        "label": "One tree, very little tea",
+        "sourceIds": []
+      },
+      {
+        "key": "harvest-why",
+        "label": "Why the finished weight is so small",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Tree or garden",
+        "sourceIds": []
+      },
+      {
+        "key": "burned-roots-story",
+        "label": "A king you could mistake for a bush",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p21"
+        ]
+      }
+    ]
+  },
+  {
     "id": "charcoal-roast",
     "slug": "charcoal-roast",
     "kind": "leaf_grade",
@@ -876,101 +967,6 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2018-08-p23",
           "wiki-maoxie-zh"
         ]
-      }
-    ]
-  },
-  {
-    "id": "darjeeling",
-    "slug": "darjeeling",
-    "kind": "tea_area",
-    "label": "Darjeeling",
-    "visibility": "public",
-    "nativeName": "大吉岭",
-    "parentId": "india",
-    "leaf": "red",
-    "sourceIds": [
-      "de-darjeeling-seasons-2026",
-      "wikipedia-darjeeling-tea"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Darjeeling is",
-        "sourceIds": [
-          "wikipedia-darjeeling-tea"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "China bushes on a Himalayan slope",
-        "sourceIds": [
-          "wikipedia-darjeeling-tea"
-        ]
-      },
-      {
-        "key": "flushes",
-        "label": "Four flushes and the muscatel",
-        "sourceIds": [
-          "wikipedia-darjeeling-tea"
-        ]
-      },
-      {
-        "key": "season-why",
-        "label": "What the season changes in the leaf",
-        "sourceIds": [
-          "de-darjeeling-seasons-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "dark",
-    "slug": "dark",
-    "kind": "tea_family",
-    "label": "Dark tea (hei cha)",
-    "visibility": "public",
-    "nativeName": "黑茶",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What dark tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "why",
-        "label": "Why it was made",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How dark tea is made",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade grew",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Dark tea and age",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing dark tea",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed dark tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

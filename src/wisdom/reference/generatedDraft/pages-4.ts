@@ -5,6 +5,101 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "darjeeling",
+    "slug": "darjeeling",
+    "kind": "tea_area",
+    "label": "Darjeeling",
+    "visibility": "public",
+    "nativeName": "大吉岭",
+    "parentId": "india",
+    "leaf": "red",
+    "sourceIds": [
+      "de-darjeeling-seasons-2026",
+      "wikipedia-darjeeling-tea"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Darjeeling is",
+        "sourceIds": [
+          "wikipedia-darjeeling-tea"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "China bushes on a Himalayan slope",
+        "sourceIds": [
+          "wikipedia-darjeeling-tea"
+        ]
+      },
+      {
+        "key": "flushes",
+        "label": "Four flushes and the muscatel",
+        "sourceIds": [
+          "wikipedia-darjeeling-tea"
+        ]
+      },
+      {
+        "key": "season-why",
+        "label": "What the season changes in the leaf",
+        "sourceIds": [
+          "de-darjeeling-seasons-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dark",
+    "slug": "dark",
+    "kind": "tea_family",
+    "label": "Dark tea (hei cha)",
+    "visibility": "public",
+    "nativeName": "黑茶",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What dark tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "why",
+        "label": "Why it was made",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How dark tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How the trade grew",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Dark tea and age",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing dark tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing-pressed",
+        "label": "Breaking a pressed dark tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "dian-hong",
     "slug": "dian-hong",
     "kind": "tea_type",
@@ -860,92 +955,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gedeng-and-mangzhi",
-    "slug": "gedeng-and-mangzhi",
-    "kind": "tea_area",
-    "label": "Gedeng and Mangzhi",
-    "visibility": "public",
-    "nativeName": "革登 莽枝",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "dao-zhengyan-zhwiki",
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2018-06-p43",
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p31",
-      "global-tea-hut-2021-06-p9",
-      "jino-people-zhwiki",
-      "puer-mountain-aroma-2024",
-      "sohu-gedeng-2018",
-      "sohu-gedeng-kongming-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Two neighbours",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p9"
-        ]
-      },
-      {
-        "key": "gedeng-leaf",
-        "label": "Gedeng: the leaf",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p37",
-          "sohu-gedeng-2018",
-          "sohu-gedeng-kongming-2026"
-        ]
-      },
-      {
-        "key": "gedeng-story",
-        "label": "Gedeng: the mountain of the king tree",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "sohu-gedeng-2018"
-        ]
-      },
-      {
-        "key": "mangzhi-leaf",
-        "label": "Mangzhi: the leaf",
-        "sourceIds": []
-      },
-      {
-        "key": "mangzhi-story",
-        "label": "Mangzhi: where a killing changed who ruled the tea",
-        "sourceIds": [
-          "dao-zhengyan-zhwiki",
-          "global-tea-hut-2018-12-p19",
-          "jino-people-zhwiki"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "The market at Niuguntang",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "the-tea",
-        "label": "The old gardens",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p37",
-          "global-tea-hut-2018-12-p19"
-        ]
-      },
-      {
-        "key": "mountain-taste-why",
-        "label": "Can you taste a mountain",
-        "sourceIds": [
-          "puer-mountain-aroma-2024"
-        ]
       }
     ]
   }

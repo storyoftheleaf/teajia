@@ -3,6 +3,369 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "goko:definition",
+    "pageId": "goko",
+    "sectionKey": "definition",
+    "label": "What Goko is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "goko"
+    },
+    "terms": [
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.\n\nThe name is said to mean the halo of light behind a Buddha.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "goko:landrace",
+    "pageId": "goko",
+    "sectionKey": "landrace",
+    "label": "Out of the seed gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "goko"
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the Uji selections were made",
+    "text": "Before there were cultivars, Uji tea was zairai, grown from seed. Tea rarely sets seed with its own pollen, so every seedling is a new mixture and a single garden was made of many slightly different bushes. A bush whose shaded leaf stood out could only be kept by taking cuttings, which copy it exactly. Goko is one of those chosen bushes, and its parents are unknown.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "goko:notice",
+    "pageId": "goko",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "goko"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common tasting notes for shaded Goko",
+    "text": "In shaded Goko people often notice a distinct perfume of its own, a thick, rounded, sometimes milky body, deep savoury sweetness and little astringency.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "golden-flower:chemistry-why",
+    "pageId": "golden-flower",
+    "sectionKey": "chemistry-why",
+    "label": "Why it changes the tea",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "菌花香",
+        "pinyin": "jūn huā xiāng",
+        "gloss": "fungal flower aroma"
+      },
+      {
+        "original": "茶多酚",
+        "pinyin": "chá duōfēn",
+        "gloss": "tea polyphenols"
+      }
+    ],
+    "rev": 1,
+    "scope": "Studies of Fu brick, not other flowered teas",
+    "text": "The fungus feeds on the leaf. It gives off enzymes that break down cellulose, pectin and polyphenols and turn them into other things. A 2026 study of Shaanxi Fu brick measured tea before and after flowering: polyphenols, the source of most of the roughness, fell by about 13% and free amino acids by about 38%, while caffeine hardly moved. The smell changes with it. In Jingyang Fu brick, beta-ionone, which smells of violets and wood, rose from 0.29 to 1.94 mg per kg by the end of flowering. The scent people call golden flower aroma is a blend, with something of dried shiitake, herbs and earth.",
+    "sourceIds": [
+      "hu-2024",
+      "ma-2026",
+      "yan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "golden-flower:definition",
+    "pageId": "golden-flower",
+    "sectionKey": "definition",
+    "label": "What golden flowers are",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "金花",
+        "pinyin": "jīn huā",
+        "gloss": "golden flower"
+      },
+      {
+        "original": "茯砖",
+        "pinyin": "fú zhuān",
+        "gloss": "Fu brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the specks are and which teas carry them",
+    "text": "Golden flowers are the tiny yellow specks that grow inside some dark teas, above all Fu brick. They are a fungus, and the yellow is the colour of its small round fruiting bodies. In Hunan brick tea the growth is wanted and raised on purpose, and a brick without it is thought the lesser one. It turns up now and then in Liu Bao, some Liu Bao and Liu An are now made to encourage it, and it is very rare on pu'er.",
+    "sourceIds": [
+      "ge-2016",
+      "global-tea-hut-2015-12-p11"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "golden-flower:flowering",
+    "pageId": "golden-flower",
+    "sectionKey": "flowering",
+    "label": "How the flowering is raised",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "发花",
+        "pinyin": "fā huā",
+        "gloss": "raising the flowers"
+      }
+    ],
+    "rev": 1,
+    "scope": "Conditions for flowering",
+    "text": "Flowering is a stage of its own, after the tea is piled and pressed and before it is dried. The bricks stay in a warm, damp room for some weeks while the fungus grows through them. One study of Jingyang Fu brick followed 28 days of it. The yellow bodies are the fungus in its sexual stage. In the laboratory it makes them on a medium with little salt, while a very salty one stops them and leaves only the other, asexual spores.",
+    "sourceIds": [
+      "ge-2016",
+      "yan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "golden-flower:fungus-name",
+    "pageId": "golden-flower",
+    "sectionKey": "fungus-name",
+    "label": "The name of the fungus",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "冠突散囊菌",
+        "pinyin": "guāntū sǎnnáng jūn",
+        "gloss": "the golden flower fungus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Taxonomy and strain variety",
+    "text": "The fungus goes by two names. Older writing calls it Eurotium cristatum, because fungi used to carry a separate name for their sexual form. That rule has gone, Eurotium has been folded into Aspergillus, and the accepted name is now Aspergillus cristatus. It is not the same everywhere. A 2024 study of 70 strains from dark teas in six provinces sorted them by their form into four groups, DNA from a sample of them agreed, and strains differed clearly in how strongly their enzymes work.",
+    "sourceIds": [
+      "chen-2017",
+      "hu-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "golden-flower:notice",
+    "pageId": "golden-flower",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot",
+    "text": "In teas with golden flowers, people often notice a note of dried mushroom and herbs, a sweeter and rounder cup, and the yellow specks themselves where a brick is broken open.",
+    "sourceIds": [
+      "global-tea-hut-2015-12-p11",
+      "yan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "golden-flower:three-cannots-story",
+    "pageId": "golden-flower",
+    "sectionKey": "three-cannots-story",
+    "label": "Three reasons it could never be made in Hunan",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "三不能制",
+        "pinyin": "sān bùnéng zhì",
+        "gloss": "three reasons it cannot be made"
+      }
+    ],
+    "rev": 1,
+    "scope": "The river accident is a legend; the move to Hunan is recent history.",
+    "text": "Break open a good Fu brick and it is dusted inside with tiny yellow specks. The tea around them turns smooth and loses most of its roughness.\n\nThe story of the first ones is about an accident. Dark tea from Hunan was being unloaded at Jingyang in Shaanxi, about a thousand years ago as it is usually told, and a few baskets fell in the river. The merchants fished them out, dried the tea and put it away. When they opened it again it was covered in yellow spots and smelled wonderful.\n\nAfter that Hunan grew the leaf, and Jingyang made the bricks. The people of Jingyang were sure it could be done nowhere else, and they gave three reasons. You needed Jingyang's water, Jingyang's weather and Jingyang's hands.\n\nTea makers in Anhua, in Hunan, tried anyway. They had tried in the war and after it, and the flowers wouldn't grow. A new state factory opened there in 1950, and workers, technicians and a biology professor went on trying. In March 1953 a brick flowered.\n\nFive years later the government decided it made no sense to carry leaf all that way to be pressed. It gave the whole trade to Hunan, and the Jingyang workshops closed.",
+    "sourceIds": [
+      "chinanews-fu-brick-2014",
+      "netease-fu-brick-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gong-ting:appearance",
+    "pageId": "gong-ting",
+    "sectionKey": "appearance",
+    "label": "Reading the leaf",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gong-ting:common-impressions",
+    "pageId": "gong-ting",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "People often notice a smooth, soft and sweet cup with a deep red liquor. Next to coarser grades it is lighter in body and gives fewer good steeps, and a very fine young Gong Ting can show a green or bitter edge. Its small leaf gives up flavour quickly, so short pours suit it.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gong-ting:definition",
+    "pageId": "gong-ting",
+    "sectionKey": "definition",
+    "label": "What Gong Ting means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [
+      {
+        "original": "宫廷",
+        "pinyin": "gōngtíng",
+        "gloss": "palace; used as a grade name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Loose ripe pu’er grading",
+    "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gong-ting:grade-and-quality",
+    "pageId": "gong-ting",
+    "sectionKey": "grade-and-quality",
+    "label": "Grade is not quality",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gong-ting:name-on-the-label",
+    "pageId": "gong-ting",
+    "sectionKey": "name-on-the-label",
+    "label": "A grade, and a selling word",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "gong-ting:other-names",
     "pageId": "gong-ting",
     "sectionKey": "other-names",
@@ -575,380 +938,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-zh-puer"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gu-hua-cha:dry-rice-story",
-    "pageId": "gu-hua-cha",
-    "sectionKey": "dry-rice-story",
-    "label": "Named by the rice in the next field",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gu-hua-cha"
-    },
-    "terms": [
-      {
-        "original": "谷花",
-        "pinyin": "gǔhuā",
-        "gloss": "grain flower"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the name means and what happened to it in 1958.",
-    "text": "Autumn leaf has gold on its tips and a lighter, more fragrant cup than spring. Farmers named it after what was flowering nearby.\n\nThat was rice, but not the kind that stands in water. In the Yunnan hills people grew dry rice on the slopes, near the tea. When the rice came into flower the tea trees put out new shoots, so the tea was called grain flower.\n\nThe other seasons had plain names. After spring came second water, then third water. Those are the wet months, when the leaf grows large and thin and the tea is rough. Grain flower is what comes when the rain stops.\n\nIn 1958 the state did away with all the season names. From then on tea was bought by how tender it was, in five grades, whatever season it came from. People went on saying grain flower all the same.",
-    "sourceIds": [
-      "sina-gu-hua-cha-2015"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gu-hua-cha:season-why",
-    "pageId": "gu-hua-cha",
-    "sectionKey": "season-why",
-    "label": "Why autumn leaf differs from spring",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gu-hua-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "season effects in Chinese tea generally",
-    "text": "The clearest difference that has been measured is in the amino acids, which carry much of tea's sweetness and savour. A 2025 analysis of 2,983 Chinese teas of seven types, raw pu'er among them, found the most in spring tea, well above summer and autumn. A second study in 2025 made white tea from two cultivars grown on one Sichuan plantation, in spring and again in autumn. The spring tea had more amino acids and soluble sugar, and the autumn tea more caffeine and polyphenols. Neither study looked at gu hua pu'er by itself, so this is the pattern of the seasons and not a measurement of any autumn cake.",
-    "sourceIds": [
-      "huang-2025",
-      "li-amino-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gu-hua-cha:seasons",
-    "pageId": "gu-hua-cha",
-    "sectionKey": "seasons",
-    "label": "Its place in the year",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gu-hua-cha"
-    },
-    "terms": [
-      {
-        "original": "二水",
-        "pinyin": "er shui",
-        "gloss": "second water, summer tea"
-      },
-      {
-        "original": "春尖",
-        "pinyin": "chun jian",
-        "gloss": "spring tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "the season names",
-    "text": "The rough leaf of pu'er is sorted by three seasons. Spring comes first and is split into early, middle and late, the earliest being chun jian, spring tips. Summer leaf is called er shui, second water. Autumn follows as gu hua. Spring tips and gu hua are the two named together as the fragrant leaf of the year.",
-    "sourceIds": [
-      "wikipedia-zh-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:forest-neighbours-why",
-    "pageId": "guafengzhai",
-    "sectionKey": "forest-neighbours-why",
-    "label": "What tree neighbours do to a tea leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "氨基酸",
-        "pinyin": "ānjīsuān",
-        "gloss": "amino acids"
-      },
-      {
-        "original": "板栗",
-        "pinyin": "bǎnlì",
-        "gloss": "Chinese chestnut"
-      }
-    ],
-    "rev": 1,
-    "scope": "A chestnut intercropping study, not Guafengzhai leaf",
-    "text": "A tea tree among other trees shares their shade and their fallen leaves. A 2021 study measured what company does to the leaf, comparing tea grown among Chinese chestnut trees since the 1980s with tea grown alone in the same region. Of the amino acids it tracked, 21 were higher in the leaf from under the chestnuts and only 3 lower, and about half of the ones that rose are good for taste. Sugars were higher too, and some bitter flavonoids lower. Tasters ranked that tea above the other. A chestnut orchard is not an old forest and the tea was a green tea, so this shows the direction of the effect and not its size at Guafengzhai.",
-    "sourceIds": [
-      "chestnut-tea-intercrop-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:history-history",
-    "pageId": "guafengzhai",
-    "sectionKey": "history-history",
-    "label": "A young name in tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "How the village came to sell tea",
-    "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:known-for",
-    "pageId": "guafengzhai",
-    "sectionKey": "known-for",
-    "label": "What Guafengzhai is known for",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "丁家寨",
-        "pinyin": "Dīngjiā zhài",
-        "gloss": "Dingjiazhai, a neighbouring Yao village"
-      }
-    ],
-    "rev": 1,
-    "scope": "General reputation, not any lot",
-    "text": "Tea King Tree is the ground that made the village's name, liked for sweetness, freshness and vigour with a fragrance that lingers. Within Yiwu, old tree leaf from Guafengzhai and Dingjiazhai has drawn the highest prices. The draw is the setting: tea trees scattered among other trees, filtered light and slow spring growth, too spread out for anyone to spray.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:regrown-trees",
-    "pageId": "guafengzhai",
-    "sectionKey": "regrown-trees",
-    "label": "Trees that look like bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Old tea in the Tea King Tree grounds",
-    "text": "Some of the old tea in the Tea King Tree forest has no visible trunk and could be taken for shrubs. The villagers' explanation is fire. Forest fires, some of them from clearing land to farm, burned the trunks away, but the roots lived and new stems rose from them. So a thin stem there may be standing on a much older root.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:salt-walk-story",
-    "pageId": "guafengzhai",
-    "sectionKey": "salt-walk-story",
-    "label": "Three days for a sack of salt",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Ma Xuewen’s own memories of the village.",
-    "text": "Tea from the old trees of Guafengzhai is sweet and fresh, with a scent that stays in the mouth. The first tea the village sold tasted of something else.\n\nMa Xuewen grew up there. Salt was the only seasoning on the table, and fetching it took three days. You walked over the ridges to Mahei and slept there. The next day you walked to Yiwu and back to Mahei, and slept there again. Lamp oil came home in a piece of bamboo with a hole drilled in it. In the early 1980s some villagers brought two empty beer bottles back from Yiwu, and everyone thought they must be rich.\n\nThe road came in 2001. Ma sold fourteen cattle to buy a tractor.\n\nWhen they heard that tea could be sold, they carried their cooking pans nearly twenty kilometres up the mountain to the trees. Nobody knew how to fry tea. They thought it was like making dinner, so they added water. Down in Yiwu, people said the tea from Guafengzhai had a special Yao flavour. It was a while before the village found out why.\n\nMa used to earn fifty yuan a month. Now he pays out hundreds of thousands a year in wages. Aiyo, yo, yo, as the Yao say.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:tea-grounds",
-    "pageId": "guafengzhai",
-    "sectionKey": "tea-grounds",
-    "label": "One name, several forests",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "Chá wáng shù",
-        "gloss": "Tea King Tree garden"
-      },
-      {
-        "original": "茶坪",
-        "pinyin": "Chápíng",
-        "gloss": "tea flat"
-      },
-      {
-        "original": "白沙河",
-        "pinyin": "Báishā hé",
-        "gloss": "white sand river"
-      }
-    ],
-    "rev": 1,
-    "scope": "The main tea grounds of the village",
-    "text": "No old tea grows at the village itself. Most of it comes from Tea King Tree, a forest ground nearly 20 km to the north west. Chaping, the tea flat, is about 18 km to the south, and Baisha River about 10 km to the south west, with several smaller grounds besides. They do not cost the same, and Baisha River has been the cheapest, so the village name alone leaves out something worth knowing: which forest the leaf came from.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:where-it-is",
-    "pageId": "guafengzhai",
-    "sectionKey": "where-it-is",
-    "label": "A Yao village by the Laos border",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "刮风寨",
-        "pinyin": "Guāfēng zhài",
-        "gloss": "windy village"
-      },
-      {
-        "original": "瑶族",
-        "pinyin": "Yáo zú",
-        "gloss": "the Yao people"
-      },
-      {
-        "original": "曼撒",
-        "pinyin": "Mànsā",
-        "gloss": "Mansa, one of the old six mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "The village and where it sits",
-    "text": "Guafengzhai is a village of about a hundred Yao families in the Yiwu mountains, deep in old forest near the border with Laos. The name means windy village, for the mountain pass it sits in. A road to Yiwu was only opened in 2001. The Yao here once moved every few years as their fields wore out, and were settled in this one place in the 1950s. Tea King Tree, the tea ground most often named, belonged in Qing times to Mansa, the sixth of the old tea mountains, whose place in the list Yiwu later took.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangdong:drinking-culture",
-    "pageId": "guangdong",
-    "sectionKey": "drinking-culture",
-    "label": "How Guangdong drinks tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangdong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "工夫茶",
-        "pinyin": "gōngfu chá",
-        "gloss": "gongfu tea"
-      },
-      {
-        "original": "饮茶",
-        "pinyin": "yǐn chá",
-        "gloss": "yum cha, drinking tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Chaozhou gongfu tea and yum cha as drinking habits of the province; not a rule for every household",
-    "text": "Tea is a daily habit here, in two very different forms. In the east, Chaozhou gongfu tea is the local way of brewing: small pots and cups, quick infusions, and a tea station at the front of many shops and homes. In Guangzhou and the delta, tea is drunk at yum cha, the morning or midday meal of a pot of tea with small dishes of dim sum. Pu'er, chrysanthemum and other teas are served this way, and pu'er has long been an everyday tea for ordinary people across the province.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangdong:known-for",
-    "pageId": "guangdong",
-    "sectionKey": "known-for",
-    "label": "What Guangdong is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangdong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "单丛",
-        "pinyin": "dāncóng",
-        "gloss": "single bush; Phoenix oolong"
-      },
-      {
-        "original": "英德红茶",
-        "pinyin": "Yīngdé hóngchá",
-        "gloss": "Yingde black tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two teas Guangdong is known for as a tea producer; not volume or the other teas made in the province",
-    "text": "Guangdong does not grow tea on the scale of Yunnan, Fujian or Hunan, and the trade knows it for two teas rather than for volume. One is the oolong of Phoenix Mountain, called dancong, which is the tea most buyers mean when they say Guangdong. The other is Yingde black tea. Beyond these, the province matters for what happens to tea after it is made: where it is traded, stored and drunk.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangdong:phoenix-dancong",
-    "pageId": "guangdong",
-    "sectionKey": "phoenix-dancong",
-    "label": "Phoenix Mountain and dancong",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangdong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤凰单丛",
-        "pinyin": "Fènghuáng dāncóng",
-        "gloss": "Phoenix single-bush oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Mountain oolong as Guangdong's best known tea; details left to the phoenix-mountain page",
-    "text": "The oolong of Phoenix Mountain, in Chaozhou in the east, is the province's best known tea. It is valued for its strong scent, floral or fruity depending on the bush, and for old trees that give each tea its own character. The mountain, its villages and its trees have their own page, so this page does not repeat them. On a label, Guangdong alone says very little, and the mountain or village name is what points to the tea.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

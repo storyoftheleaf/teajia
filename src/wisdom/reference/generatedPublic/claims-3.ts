@@ -3,6 +3,190 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "assam:cambod-why",
+    "pageId": "assam",
+    "sectionKey": "cambod-why",
+    "label": "Why Cambod is a mixture",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "genetic make-up of Cambod type tea",
+    "text": "Planters long spoke of three teas: China, Assam and Cambod, the last with middle-sized leaves. A 2016 study read 23 DNA markers in 392 plants and found that Cambod does not form a group of its own. Its six Cambod samples, a small number, were mixtures of Chinese Assam and Indian Assam ancestry, mostly the Indian side, so the authors concluded that Cambod is a hybrid and not a natural kind. Work from 2017 agrees that the mothers were not all alike: chloroplast DNA, passed down through the seed parent, shows at least two separate maternal lines behind it. That paper describes it as a cross of China and Assam tea, so the parents are not fully agreed.",
+    "sourceIds": [
+      "three-domestications-plos-2016",
+      "wambulwa-africa-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "assam:definition",
+    "pageId": "assam",
+    "sectionKey": "definition",
+    "label": "The big-leaf tea of Assam",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [
+      {
+        "original": "阿萨姆",
+        "pinyin": "Asamu",
+        "gloss": "Assam"
+      },
+      {
+        "original": "大叶种",
+        "pinyin": "dayezhong",
+        "gloss": "large-leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "identity, leaf and use",
+    "text": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
+    "sourceIds": [
+      "genomic-barcodes-thea-2025",
+      "hu-tea-germplasm-2014",
+      "wikipedia-assam"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "assam:history",
+    "pageId": "assam",
+    "sectionKey": "history",
+    "label": "How the British met it",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [
+      {
+        "original": "景颇族",
+        "pinyin": "Jingpo zu",
+        "gloss": "the Singpho or Jingpo people"
+      }
+    ],
+    "rev": 1,
+    "scope": "recognition and early British cultivation",
+    "text": "In 1823 the Scottish trader Robert Bruce was shown the plant by the Singpho people, who already made a drink from it. Samples sent on by his brother reached the botanist Nathaniel Wallich, who took them for a different camellia, and more than a decade passed before the bush was accepted as true tea. Assam leaf from the company's experimental garden was auctioned in London in January 1839. Chinese plants brought in alongside suited the hot climate less well, and the local kind won out.",
+    "sourceIds": [
+      "wikipedia-assam",
+      "wikipedia-zh-assam"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "assam:mixing",
+    "pageId": "assam",
+    "sectionKey": "mixing",
+    "label": "China seed in Indian gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "hybridisation in India",
+    "text": "The British planted Chinese tea in India as well, and the two met. DNA work suggests the China type there came straight from China. In a later study, most of the hybrid plants sampled were second-generation or back-crosses, with few first crosses, and the authors read the variety of Indian Assam as partly the trace of early crossing between the newcomers, local tea and perhaps wild camellias.",
+    "sourceIds": [
+      "tea-domestication-frontiers-2018",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "assam:notice",
+    "pageId": "assam",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for leaves that are broad, dark and glossy on the bush, and for the word Assam or assamica on a label. Indian and Chinese Assam are separate lines, so the place of growing matters beside the name.",
+    "sourceIds": [
+      "three-domestications-plos-2016",
+      "wikipedia-assam"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "assam:yuchi",
+    "pageId": "assam",
+    "sectionKey": "yuchi",
+    "label": "Assam at Sun Moon Lake",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [
+      {
+        "original": "台茶8号",
+        "pinyin": "Taicha ba hao",
+        "gloss": "TTES 8"
+      },
+      {
+        "original": "鱼池",
+        "pinyin": "Yuchi",
+        "gloss": "the township beside Sun Moon Lake"
+      }
+    ],
+    "rev": 1,
+    "scope": "Indian lines in Taiwanese breeding",
+    "text": "Taiwan's Assam story runs through named Indian seed lines. The tea station's germplasm lists Jaipuri, Manipuri and Kyang as introductions from India, and several early numbered cultivars are crosses of Taiwanese bushes with one of them. TTES 8 is a selection of the Jaipuri line itself, and its DNA distance from Jaipuri, 0.08, was as small as any between two Assam types in the collection. The wider arrival of Assam tea in Taiwan dates to Japanese rule.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-zh-assam"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ba-xian:definition",
+    "pageId": "ba-xian",
+    "sectionKey": "definition",
+    "label": "An orchid strain",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "八仙",
+        "pinyin": "ba xian",
+        "gloss": "Eight Immortals"
+      },
+      {
+        "original": "芝兰香",
+        "pinyin": "zhi lan xiang",
+        "gloss": "orchid fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Ba Xian strain",
+    "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ba-xian:name",
     "pageId": "ba-xian",
     "sectionKey": "name",
@@ -773,181 +957,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "hu-tea-germplasm-2014"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-wen:distance-why",
-    "pageId": "bai-wen",
-    "sectionKey": "distance-why",
-    "label": "Why it stands apart from Qing Xin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-wen"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic distance of TTES 17 in one 2014 study",
-    "text": "Taiwan's gardens are close to one another in blood. Qing Xin alone covered more than half the tea land in 2011, and it is the father of numbers 19 and 20 as well. Bai Lu sits at the other end. A 2014 study compared 55 teas at 39 points in their DNA and gave each pair a distance. Among the 37 plants of Chinese type or mixed Chinese and Assam type, the widest gap of all, 0.62, lay between Qing Xin and Bai Lu, against an average of 0.44. For a breeder that distance is useful: when a garden is planted with near relatives, one disease or one bad season can reach all of them.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-wen:parentage",
-    "pageId": "bai-wen",
-    "sectionKey": "parentage",
-    "label": "Two breeding lines",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-wen"
-    },
-    "terms": [
-      {
-        "original": "白毛猴",
-        "pinyin": "bai mao hou",
-        "gloss": "white hair monkey"
-      }
-    ],
-    "rev": 1,
-    "scope": "The pedigree of TTES 17",
-    "text": "Both parents of Bai Lu were breeding lines of the station, known only by the numbers 355 and 1958. Line 1958 joins a plant chosen from Hankou stock with Bai Mao Hou, White Hair Monkey, an old bush of northern Taiwan. Number 16 came from the same two parents, so the two are full siblings. The study that sets out these families counts both among the descendants of Da Ye Oolong, Taiwan's old big leaf bush.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bamboo-tube:aroma-why",
-    "pageId": "bamboo-tube",
-    "sectionKey": "aroma-why",
-    "label": "Why it smells of wood",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Aroma of one experimental bamboo tea",
-    "text": "A 2025 study took leaf from one village in Guangnan and made it four ways: white, red, green and bamboo tube tea. The tube version was packed in bamboo and roasted over charcoal for 18 hours, and its distinctive note to the tasting panel was woody. It carried less than a quarter of the total aroma of the white and red teas from the same leaf, and only a little more than the green. Among its compounds the authors pointed to anethole, which smells spicy and woody. The study did not separate what came from the bamboo from what came from the long fire, so how much of the scent is cane and how much is charcoal stays open.",
-    "sourceIds": [
-      "dixu-aroma-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bamboo-tube:definition",
-    "pageId": "bamboo-tube",
-    "sectionKey": "definition",
-    "label": "Tea moulded by bamboo",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The preparation and where it is made",
-    "text": "Bamboo tube tea is leaf packed hard into a section of bamboo and dried over fire inside it. When the cane is split away, a slim cylinder of tea remains. It belongs to southern Yunnan, where the Dai are known for it, and it is made around Menghai and in Guangnan. The leaf is usually the large Yunnan kind, fixed and rolled like the start of pu'er, and some of it is sold as pu'er.",
-    "sourceIds": [
-      "dixu-aroma-2025",
-      "global-tea-hut-2018-12-p19",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bamboo-tube:girls-tea-story",
-    "pageId": "bamboo-tube",
-    "sectionKey": "girls-tea-story",
-    "label": "The girls' tea",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [
-      {
-        "original": "姑娘茶",
-        "pinyin": "gūniang chá",
-        "gloss": "girls’ tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The girls’ tea of Guangnan, and the Lahu use of the name.",
-    "text": "It tastes of young leaf, green bamboo and a little sticky rice. In Guangnan, in the east of Yunnan, they call it girls' tea.\n\nZhuang girls there made it in spring. They picked the tips, dried and steamed them over rice, packed them into young golden bamboo and roasted the tube slowly by the fire. Then they gave it to the boy they liked.\n\nIn 2020 a reporter met Liang Luming, a tea maker of 51 in Guangnan. He still had the tube his wife gave him when they were courting, 33 years before. They drank some of it at the wedding. He is keeping the rest.\n\nAnother explanation comes from the weddings themselves. A Zhuang bride used to go back to her parents a few days after the wedding and live there until the first child was coming. She went back and forth between the two houses, and she often brought home tea in bamboo. Her family told everyone that it was the girl's own tea.\n\nThe Lahu, further west, also have a girls' tea in bamboo. Theirs is called that because the leaf is so tender.",
-    "sourceIds": [
-      "sina-girls-tea-2020",
-      "sohu-bamboo-tea-2016",
-      "sohu-wenshan-tea-customs-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bamboo-tube:history",
-    "pageId": "bamboo-tube",
-    "sectionKey": "history",
-    "label": "An old use of a handy vessel",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Early bamboo teas of southwest Yunnan",
-    "text": "Bamboo has long been a container for tea in southwest Yunnan. In 1572 an envoy's gifts included four bamboo tubes of pu'er, each with four pressed cakes inside. An older account of the Dehong border describes mountain tea boiled, sealed in bamboo and opened a year or two later, quite unlike the roasted stick made now. A Ming list of about 1591 names a tea from the same region that could be packed and roasted in bamboo, which is much closer.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p21",
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bamboo-tube:making",
-    "pageId": "bamboo-tube",
-    "sectionKey": "making",
-    "label": "Fill, roast, tamp, fill",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Household method and a laboratory version",
-    "text": "The usual method starts with sun dried or freshly fixed leaf and a length of newly cut bamboo. The tube stands near the hearth until the leaf inside turns soft. The maker rams it down with a stick, adds more leaf and warms it again, until the tube is packed solid. It is then dried right through and the bamboo split away. For a 2025 study in Guangnan, the leaf was fixed, rolled, packed into tubes and roasted over a charcoal fire for 18 hours.",
-    "sourceIds": [
-      "dixu-aroma-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bamboo-tube:notice",
-    "pageId": "bamboo-tube",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sensory notes, young bamboo tea",
-    "text": "People often notice a fresh woody scent of bamboo, some charcoal or smoke from the fire, and a cup that sits between a roasted green tea and a young raw pu'er.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

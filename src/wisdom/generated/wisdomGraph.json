@@ -51,6 +51,15 @@
       "kindOf": "shou"
     },
     {
+      "id": "aged-liu-bao",
+      "label": "Aged Liu Bao",
+      "kind": "leaf_grade",
+      "cn": "陈年六堡",
+      "leaf": "dark",
+      "parent": "liu-bao",
+      "kindOf": "liu-bao"
+    },
+    {
       "id": "aged-oolong",
       "label": "Aged oolong",
       "kind": "tea_type",
@@ -201,6 +210,13 @@
       "cn": "竹筒茶",
       "leaf": "sheng",
       "open": "any"
+    },
+    {
+      "id": "ban-komaen",
+      "label": "Ban Komaen",
+      "kind": "tea_area",
+      "leaf": "sheng",
+      "parent": "phongsali"
     },
     {
       "id": "ban-tian-yao",
@@ -1777,6 +1793,13 @@
       "country": "laos"
     },
     {
+      "id": "phou-san",
+      "label": "Phou San",
+      "kind": "major_region",
+      "leaf": "sheng",
+      "country": "laos"
+    },
+    {
       "id": "pinghe-county-fujian",
       "label": "Pinghe",
       "kind": "tea_area",
@@ -2261,6 +2284,14 @@
       "cn": "高千穂",
       "leaf": "green",
       "growsIn": "miyazaki-prefecture"
+    },
+    {
+      "id": "tay-con-linh",
+      "label": "Tay Con Linh",
+      "kind": "tea_area",
+      "cn": "Tây Côn Lĩnh",
+      "leaf": "sheng",
+      "parent": "northern-vietnam-highlands"
     },
     {
       "id": "tea-heads",

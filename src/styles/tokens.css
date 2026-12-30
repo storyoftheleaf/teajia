@@ -170,6 +170,7 @@
   --fs-wisdom-title-phone: 40px;                  /* the name on the map's plate */
   --fs-wisdom-name: 46px;                         /* the name on a Wisdom page, over its picture */
   --fs-wisdom-name-phone: 38px;
+  --fs-wisdom-next: 80px;                         /* the next story's name, at the end of a page */
   --fs-wisdom-map-title: 46px;                    /* the map's name of the page you stand on */
   --fs-wisdom-family: 150px;                      /* the faint family characters in the whole web */
   --fs-wisdom-tiny: 10px;                         /* small caps and notes inside the drawn web */
@@ -273,6 +274,10 @@
   --wisdom-find-w: 520px;                        /* its search field, closed and open */
   --wisdom-find-h: 46px;
   --wisdom-find-h-open: 52px;
+  --wisdom-next-h: 740px;                        /* the photograph the next story opens on */
+  --wisdom-next-h-phone: 600px;
+  --wisdom-next-face: 220px;                     /* the picture of its pot, and of its tea in the shop */
+  --wisdom-next-face-phone: 112px;
   --wisdom-tile: 56px;                           /* a found tea's leaf, and the gap between columns */
   --wisdom-ties-w: 300px;
   --wisdom-panel-w: 560px;                       /* the plate beside the full-screen web */

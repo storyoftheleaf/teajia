@@ -15,7 +15,15 @@ source_ids:
 
 ## A cultivar with a number for a name {#definition}
 
-Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets. [cite:coumarin-japan-green-tea-2009]
+Shizu-7132 is a Shizuoka tea plant that officially still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets. [cite:coumarin-japan-green-tea-2009]
+
+The stalks are thick, which makes the leaf hard to roll.
+
+## The picker who gave it her name {#name-history}
+
+A farmer in the hills of Shimizu, Mochizuki Tetsuro, planted this one from the trial gardens because it stood up to disease. The cherry scent was noticed later.
+
+A woman who came to help with the picking heard that the plant had no name. She felt sorry for it, and gave it hers. In Shimizu the tea is still sold as Machiko.
 
 ## The cherry leaf molecule {#aroma-why}
 

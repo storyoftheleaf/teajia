@@ -5,6 +5,89 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "huqiu-township-anxi",
+    "slug": "huqiu-township-anxi",
+    "kind": "tea_area",
+    "label": "Huqiu",
+    "visibility": "public",
+    "nativeName": "虎邱镇",
+    "parentId": "anxi",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "wang-anxi-six-2026",
+      "wiki-huqiu-town-zh",
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The town called Huqiu",
+        "sourceIds": [
+          "wiki-huqiu-town-zh"
+        ]
+      },
+      {
+        "key": "huang-jin-gui-history",
+        "label": "Where Huang Jin Gui began",
+        "sourceIds": [
+          "wikipedia-en-huangjin-gui-2023"
+        ]
+      },
+      {
+        "key": "one-garden-why",
+        "label": "One garden, six bushes",
+        "sourceIds": [
+          "wang-anxi-six-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "india",
+    "slug": "india",
+    "kind": "major_region",
+    "label": "India",
+    "visibility": "public",
+    "nativeName": "印度",
+    "leaf": "red",
+    "sourceIds": [
+      "three-domestications-plos-2016",
+      "wikipedia-history-tea-india",
+      "wikipedia-nilgiri-tea"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where India's tea grows",
+        "sourceIds": [
+          "wikipedia-history-tea-india"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "Three names, three landscapes",
+        "sourceIds": [
+          "wikipedia-history-tea-india",
+          "wikipedia-nilgiri-tea"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How an industry was built",
+        "sourceIds": [
+          "wikipedia-history-tea-india"
+        ]
+      },
+      {
+        "key": "two-teas-why",
+        "label": "Two teas domesticated apart",
+        "sourceIds": [
+          "three-domestications-plos-2016"
+        ]
+      }
+    ]
+  },
+  {
     "id": "inzatsu-131",
     "slug": "inzatsu-131",
     "kind": "cultivar",
@@ -865,69 +948,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why the local bushes matter",
         "sourceIds": [
           "guapian-germplasm-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ju-duo-zai",
-    "slug": "ju-duo-zai",
-    "kind": "cultivar",
-    "label": "Ju Duo Zai",
-    "visibility": "public",
-    "nativeName": "锯朵仔",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Ju Duo Zai is",
-        "sourceIds": []
-      },
-      {
-        "key": "naming",
-        "label": "Named by the leaf",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "junshan-island-hunan",
-    "slug": "junshan-island-hunan",
-    "kind": "major_region",
-    "label": "Junshan Island",
-    "visibility": "public",
-    "nativeName": "君山岛",
-    "leaf": "yellow",
-    "sourceIds": [
-      "wiki-junshan-island-en"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "An island in Dongting Lake",
-        "sourceIds": [
-          "wiki-junshan-island-en"
-        ]
-      },
-      {
-        "key": "river-goddesses-history",
-        "label": "Named for two river goddesses",
-        "sourceIds": [
-          "wiki-junshan-island-en"
         ]
       }
     ]

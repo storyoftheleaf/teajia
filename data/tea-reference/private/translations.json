@@ -18511,6 +18511,23 @@
               "section_key": "old-population"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B9106E2B8F9D9C05EE677D32",
+          "locator": {
+            "heading": "pages 17 to 19, the two seeds",
+            "section": "pages 17 to 19, the two seeds",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b9106e2b8f9d9c05ee677d32ddd932f4202e380b2e7ad3b463e9d4b94681d4b8",
+          "uses": [
+            {
+              "page_id": "liubao-town",
+              "section_key": "black-stone-story"
+            }
+          ]
         }
       ]
     },
@@ -28301,6 +28318,40 @@
             {
               "page_id": "wet-stored",
               "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-47DBD5C026767ECBF4170BCE",
+          "locator": {
+            "heading": "page 47, the shelters",
+            "section": "page 47, the shelters",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "47dbd5c026767ecbf4170bce71af2aec794cbf0a711a6910ef5f015277dba3bc",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "shelters"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D868983C1B3BC6A007DB2E77",
+          "locator": {
+            "heading": "page 47, the rafts",
+            "section": "page 47, the rafts",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d868983c1b3bc6a007db2e778bfb7bce98503bfd561d0654468afa783d2b9e26",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "shelters"
             }
           ]
         }
@@ -48693,6 +48744,485 @@
       ]
     },
     {
+      "source_id": "rmzxw-ipoh-liubao-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People’s Political Consultative Daily",
+        "publisher_role_label": "First-hand account",
+        "title": "Liu Bao in Ipoh, by Liao Jinliang",
+        "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml",
+        "author": "Liao Jinliang",
+        "published_date": "2021-08-20"
+      },
+      "original_title": "Liu Bao in Ipoh, by Liao Jinliang",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F2AA60C62F671172D64BF8BD",
+          "locator": {
+            "heading": "The vat",
+            "section": "The vat",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f2aa60c62f671172d64bf8bd51fe592cdcd243f78c3e9f580b7c24b40bae1af1",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "ipoh-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D1245D5B3FAF543484CAEA5A",
+          "locator": {
+            "heading": "Filling flasks",
+            "section": "Filling flasks",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d1245d5b3faf543484caea5a15f9154efabe9dba493fed53eb8e6cb09b5599cb",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "ipoh-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DDD6BA13066AA91D006F612E",
+          "locator": {
+            "heading": "The mines close",
+            "section": "The mines close",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ddd6ba13066aa91d006f612e60da40d07ba6fda925a4a376493fad0b2b160b5c",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "ipoh-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-19AAEA4C595EB4A42023235A",
+          "locator": {
+            "heading": "The hunt",
+            "section": "The hunt",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "19aaea4c595eb4a42023235a63ce0088c2db4b6209cf354caaf97faf1cdb554d",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "ipoh-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0D4A8367D4CFDAD9794C9A11",
+          "locator": {
+            "heading": "The betel nut aroma",
+            "section": "The betel nut aroma",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0d4a8367d4cfdad9794c9a115a5017afdf86b5a5664f20ca390dc55d41dfa7e4",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "betel-nut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "jiemian-liubao-labels-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Jiemian News",
+        "publisher_role_label": "Trade feature",
+        "title": "The famous Liu Bao teas and their codes",
+        "url": "https://www.jiemian.com/article/1594587.html",
+        "published_date": "2017-09-02"
+      },
+      "original_title": "这些六堡茶史上的传奇产品与唛号，你知道多少？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-EB0DA038C39A8484FF279276",
+          "locator": {
+            "heading": "GX",
+            "section": "GX",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "eb0da038c39a8484ff27927662f4c0664ab93f2e1548bfd27c1d4d11b4803eda",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "labels"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3B2879201D168A8062BAECB6",
+          "locator": {
+            "heading": "The missing earth",
+            "section": "The missing earth",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3b2879201d168a8062baecb60d2aafea046aa4c701caa1885f46e06f3468cee9",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "labels"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-058221BCC76B63A56B25BD63",
+          "locator": {
+            "heading": "Slimming tea",
+            "section": "Slimming tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "058221bcc76b63a56b25bd63a4a449bad574746ff46e293aea6aba178b01998a",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "labels"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xiangcun-zhu-xuelan-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China Rural Revitalization, carried by NetEase",
+        "publisher_role_label": "Profile",
+        "title": "Zhu Xuelan, the tea basket girl of Shanping",
+        "url": "https://c.m.163.com/news/a/L3SLQE0L0514BL38.html",
+        "published_date": "2026-08-09"
+      },
+      "original_title": "祝雪兰：“茶箩娘”的大山答卷",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2F6EF82A809CF205AFC0951F",
+          "locator": {
+            "heading": "At sixteen",
+            "section": "At sixteen",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2f6ef82a809cf205afc0951f2e1f3454bd1f599b4bc5e8d1b8d42fa7429d9f90",
+          "uses": [
+            {
+              "page_id": "liubao-town",
+              "section_key": "shanping-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0A6C2E451583CDC3EB805580",
+          "locator": {
+            "heading": "The family rule",
+            "section": "The family rule",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0a6c2e451583cdc3eb8055802c107762ba49f67d5164c7f2459f4bef8e326147",
+          "uses": [
+            {
+              "page_id": "liubao-town",
+              "section_key": "shanping-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-97607EC28359061AA468A5A5",
+          "locator": {
+            "heading": "Teaching freely",
+            "section": "Teaching freely",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "97607ec28359061aa468a5a5abd85529f20590af8001a1e0360e9d2b0193f551",
+          "uses": [
+            {
+              "page_id": "liubao-town",
+              "section_key": "shanping-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F7C096330F0DFA6A57CF16EE",
+          "locator": {
+            "heading": "Door to door",
+            "section": "Door to door",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f7c096330f0dfa6a57cf16eedbf1283d918a639e4471a6fd5d24e815c0a3ac5d",
+          "uses": [
+            {
+              "page_id": "liubao-town",
+              "section_key": "shanping-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "liupao-aging-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Foods",
+        "publisher_role_label": "Peer reviewed study",
+        "title": "Sensory and Metabolomic Analysis Reveal the Quality Evolution of Liupao Tea During Long-Term Aging",
+        "url": "https://www.mdpi.com/2304-8158/15/11/1851",
+        "published_date": "2026"
+      },
+      "original_title": "Sensory and Metabolomic Analysis Reveal the Quality Evolution of Liupao Tea During Long-Term Aging",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-FE1EADE17000784F19653384",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fe1eade17000784f19653384dc898b6d260ea0471abacbe7c3218f706eeb5caf",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "taste-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D0FE1847AA5C6744E1A73E78",
+          "locator": {
+            "heading": "Limitations",
+            "section": "Limitations",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d0fe1847aa5c6744e1a73e781ffe24db59cc0d3d665c7ea4cb74a30beb30ce4c",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "taste-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2015-12-p25",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "In Search of Liu Bao; Nostalgia in Malaysia",
+        "url": "https://globalteahut.org",
+        "published_date": "2015-12"
+      },
+      "original_title": "In Search of Liu Bao; Nostalgia in Malaysia",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6FCE1B07F2E7C55A129B63C1",
+          "locator": {
+            "heading": "page 28, packing and codes",
+            "section": "page 28, packing and codes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6fce1b07f2e7c55a129b63c1089c4b335afddc3789564e85aff7e953091e5cbb",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "dating"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0649080BD630CE39AC3C9BA9",
+          "locator": {
+            "heading": "page 28, leaf from elsewhere",
+            "section": "page 28, leaf from elsewhere",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0649080bd630ce39ac3c9ba94d0500d57cccd07ae6afecac737e2025ed8fd84b",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "dating"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-06563740FA28DF6E378EDB6D",
+          "locator": {
+            "heading": "page 28, the saying",
+            "section": "page 28, the saying",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "06563740fa28df6e378edb6d50d60b8c1533280afc4be59543f8e3b49dadd66e",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "dating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2016-12-p29",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "In Search of Liu Bao",
+        "url": "https://globalteahut.org",
+        "author": "Su Yangchun",
+        "published_date": "2016-12"
+      },
+      "original_title": "In Search of Liu Bao",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-BA0F77795CDAA5CB6189B3D1",
+          "locator": {
+            "heading": "page 33, the miner",
+            "section": "page 33, the miner",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ba0f77795cdaa5cb6189b3d11b37dc1f170faf491956ecdc44dbfbaf82ce4177",
+          "uses": [
+            {
+              "page_id": "aged-liu-bao",
+              "section_key": "ipoh-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-mac-dang-dung-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Mạc Đăng Dung",
+        "url": "https://en.wikipedia.org/wiki/M%E1%BA%A1c_%C4%90%C4%83ng_Dung",
+        "published_date": "2026"
+      },
+      "original_title": "Mạc Đăng Dung",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3F73C1B2D82356EB3E986ED9",
+          "locator": {
+            "heading": "From bodyguard to emperor",
+            "section": "From bodyguard to emperor",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3f73c1b2d82356eb3e986ed974b8492438f47494e2deb7591f0b39e300af21df",
+          "uses": [
+            {
+              "page_id": "tay-con-linh",
+              "section_key": "mac-tea-legend"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AB6FBD9FD4B8BF04A63F81A3",
+          "locator": {
+            "heading": "1527",
+            "section": "1527",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ab6fbd9fd4b8bf04a63f81a3ad1180790db666db1af29ee4be485f7b25aa65e6",
+          "uses": [
+            {
+              "page_id": "tay-con-linh",
+              "section_key": "mac-tea-legend"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-xiangkhouang-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Xiangkhouang province",
+        "url": "https://en.wikipedia.org/wiki/Xiangkhouang_province",
+        "published_date": "2026"
+      },
+      "original_title": "Xiangkhouang province",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-9DCE880221E729B94A00AB37",
+          "locator": {
+            "heading": "The war",
+            "section": "The war",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9dce880221e729b94a00ab3730a9ef3a6d790164582906cbe8e11c8666a3ed13",
+          "uses": [
+            {
+              "page_id": "phou-san",
+              "section_key": "war-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "source_id": "sina-deng-shihai-interview",
       "source_language": "zh",
       "content_shape": "reference",
@@ -58245,6 +58775,210 @@
       "translator": "Teajia research",
       "version": "1",
       "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-F2AA60C62F671172D64BF8BD",
+      "source_id": "rmzxw-ipoh-liubao-2021",
+      "locator": {
+        "heading": "The vat",
+        "section": "The vat",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "食堂的伙夫会提前用一个大缸烧好开水，然后把六堡茶茶叶倒进去一起煮，煮好以后放凉",
+      "english": "The canteen cook boiled water ahead of time in a big vat, tipped in the Liu Bao leaves, cooked them together and let it cool.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-D1245D5B3FAF543484CAEA5A",
+      "source_id": "rmzxw-ipoh-liubao-2021",
+      "locator": {
+        "heading": "Filling flasks",
+        "section": "Filling flasks",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "每个矿工来上班，都会先去缸里打一壶六堡茶，再进入矿道",
+      "english": "Every miner who came to work first filled a flask of Liu Bao from the vat, then went into the tunnel.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-DDD6BA13066AA91D006F612E",
+      "source_id": "rmzxw-ipoh-liubao-2021",
+      "locator": {
+        "heading": "The mines close",
+        "section": "The mines close",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "从20世纪70年代后期开始，怡保的锡矿业没了销路，矿业公司逐年倒闭，导致很多六堡茶滞销",
+      "english": "From the late 1970s Ipoh’s tin had no market, mining companies closed year after year, and much Liu Bao went unsold.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-19AAEA4C595EB4A42023235A",
+      "source_id": "rmzxw-ipoh-liubao-2021",
+      "locator": {
+        "heading": "The hunt",
+        "section": "The hunt",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "会首选到药材铺和杂货铺去找",
+      "english": "The first places we looked were medicine shops and grocers.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0D4A8367D4CFDAD9794C9A11",
+      "source_id": "rmzxw-ipoh-liubao-2021",
+      "locator": {
+        "heading": "The betel nut aroma",
+        "section": "The betel nut aroma",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "就像在烈日下晒了很久的沙泥地，突然下了一场阵雨以后泛起的气味",
+      "english": "Like the smell that rises from sandy ground long baked by a fierce sun when a shower suddenly falls on it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-EB0DA038C39A8484FF279276",
+      "source_id": "jiemian-liubao-labels-2017",
+      "locator": {
+        "heading": "GX",
+        "section": "GX",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "英文“GX”就是“广西陈茶”的代号，GX801代表了一级茶",
+      "english": "GX is the code for Guangxi aged tea, and GX801 stands for first grade.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-3B2879201D168A8062BAECB6",
+      "source_id": "jiemian-liubao-labels-2017",
+      "locator": {
+        "heading": "The missing earth",
+        "section": "The missing earth",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "由于日文的“堡”字是没有土的",
+      "english": "Because the Japanese way of writing bao has no earth in it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-058221BCC76B63A56B25BD63",
+      "source_id": "jiemian-liubao-labels-2017",
+      "locator": {
+        "heading": "Slimming tea",
+        "section": "Slimming tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在日本民间它被称为“油解茶”、“健美瘦身茶”、“中国秘传黑茶”",
+      "english": "In Japan people called it grease-cutting tea, slimming tea, and secret black tea from China.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2F6EF82A809CF205AFC0951F",
+      "source_id": "xiangcun-zhu-xuelan-2026",
+      "locator": {
+        "heading": "At sixteen",
+        "section": "At sixteen",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "16岁那年，祝雪兰正式跟着外公学习制茶技艺",
+      "english": "At sixteen Zhu Xuelan formally began to learn tea making from her mother’s father.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0A6C2E451583CDC3EB805580",
+      "source_id": "xiangcun-zhu-xuelan-2026",
+      "locator": {
+        "heading": "The family rule",
+        "section": "The family rule",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "瑶族制茶技艺“传内不传外、传男不传女”",
+      "english": "The Yao way of making tea was passed on inside the family and never outside, to sons and never to daughters.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-97607EC28359061AA468A5A5",
+      "source_id": "xiangcun-zhu-xuelan-2026",
+      "locator": {
+        "heading": "Teaching freely",
+        "section": "Teaching freely",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "打破祖规，无偿传授祖传制茶技艺",
+      "english": "She broke the family rule and taught the inherited craft for nothing.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F7C096330F0DFA6A57CF16EE",
+      "source_id": "xiangcun-zhu-xuelan-2026",
+      "locator": {
+        "heading": "Door to door",
+        "section": "Door to door",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "村民家里没有加工场地，她就背着茶篓上门",
+      "english": "Where a family had no place to work the leaf, she went to their door with a tea basket on her back.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
     },
     {
       "evidence_id": "EVIDENCE-3624B18AC4617B489851E82B",

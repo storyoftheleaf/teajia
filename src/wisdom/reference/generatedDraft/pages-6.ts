@@ -5,6 +5,96 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "hai-di-lao-zhen",
+    "slug": "hai-di-lao-zhen",
+    "kind": "cultivar",
+    "label": "Hai Di Lao Zhen",
+    "visibility": "public",
+    "nativeName": "海底捞针",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A needle from the sea",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hekai",
+    "slug": "hekai",
+    "kind": "tea_area",
+    "label": "Hekai",
+    "visibility": "public",
+    "nativeName": "贺开",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p39",
+      "global-tea-hut-2021-07-p41",
+      "global-tea-hut-2021-07-p45",
+      "zhang-puerh-raw-material-2022"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Hekai is",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "old-gardens",
+        "label": "A forest you can walk into",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "umbrella-trees",
+        "label": "Trees shaped by their pickers",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "people",
+        "label": "The Lahu and an older planting",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p39",
+          "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "lahu-story",
+        "label": "The people who came out of a gourd",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p39"
+        ]
+      },
+      {
+        "key": "banpen",
+        "label": "Banpen, the corner that leans to Bulang",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p45"
+        ]
+      },
+      {
+        "key": "old-gardens-why",
+        "label": "What separates old garden leaf from terrace leaf",
+        "sourceIds": [
+          "zhang-puerh-raw-material-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "hengfengyuan",
     "slug": "hengfengyuan",
     "kind": "reference_topic",
@@ -890,89 +980,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wiki-huoshan-zh",
           "wikipedia-huoshan-huangya-en"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "huqiu-township-anxi",
-    "slug": "huqiu-township-anxi",
-    "kind": "tea_area",
-    "label": "Huqiu",
-    "visibility": "public",
-    "nativeName": "虎邱镇",
-    "parentId": "anxi",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "wang-anxi-six-2026",
-      "wiki-huqiu-town-zh",
-      "wikipedia-en-huangjin-gui-2023"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "The town called Huqiu",
-        "sourceIds": [
-          "wiki-huqiu-town-zh"
-        ]
-      },
-      {
-        "key": "huang-jin-gui-history",
-        "label": "Where Huang Jin Gui began",
-        "sourceIds": [
-          "wikipedia-en-huangjin-gui-2023"
-        ]
-      },
-      {
-        "key": "one-garden-why",
-        "label": "One garden, six bushes",
-        "sourceIds": [
-          "wang-anxi-six-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "india",
-    "slug": "india",
-    "kind": "major_region",
-    "label": "India",
-    "visibility": "public",
-    "nativeName": "印度",
-    "leaf": "red",
-    "sourceIds": [
-      "three-domestications-plos-2016",
-      "wikipedia-history-tea-india",
-      "wikipedia-nilgiri-tea"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where India's tea grows",
-        "sourceIds": [
-          "wikipedia-history-tea-india"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "Three names, three landscapes",
-        "sourceIds": [
-          "wikipedia-history-tea-india",
-          "wikipedia-nilgiri-tea"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How an industry was built",
-        "sourceIds": [
-          "wikipedia-history-tea-india"
-        ]
-      },
-      {
-        "key": "two-teas-why",
-        "label": "Two teas domesticated apart",
-        "sourceIds": [
-          "three-domestications-plos-2016"
         ]
       }
     ]

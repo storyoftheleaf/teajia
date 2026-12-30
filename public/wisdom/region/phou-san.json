@@ -1,0 +1,12 @@
+{
+  "id": "phou-san",
+  "name": "Phou San",
+  "country": "Laos",
+  "province": "Xieng Khouang",
+  "altitude": "The mountain is 2,218 metres high",
+  "climate": null,
+  "description": "A mountain in north-eastern Laos where large-leaf tea grows wild in the forest.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

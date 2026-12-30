@@ -21,7 +21,13 @@ Yabukita, north of the bamboo grove, is a Japanese green tea plant from Shizuoka
 
 ## The bush beside the bamboo {#first-bush-history}
 
-Sugiyama Hikosaburo, a private breeder in Shizuoka, looked for single plants that did better than their neighbours. In 1908 he marked two beside a bamboo grove, one on the north side and one on the south. They became Yabukita, north of the grove, and Yabuminami, south of the grove, and it was the north one that conquered Japan. He had also seen that a good bush’s character is lost when its seed is sown, so that the only way to keep it is to grow it on from cuttings. [cite:global-tea-hut-2020-07-p13]
+Sugiyama Hikosaburo walked the tea fields in Shizuoka at the end of the 1800s, going from bush to bush, looking for the one better than its neighbours. He crawled about among the bushes so much that people mocked him as the weasel.
+
+In 1908 he marked two beside a bamboo grove, one on the north side and one on the south. They became Yabukita, north of the grove, and Yabuminami, south of the grove, and it was the north one that conquered Japan. He had also seen that a good bush’s character is lost when its seed is sown, so that the only way to keep it is to grow it on from cuttings. [cite:global-tea-hut-2020-07-p13]
+
+A rich tea merchant, Otani Kahei, had paid for land where he could test his plants. In 1934, after that support had ended, the land went to the prefecture. Sugiyama was 77. The bushes he had raised there for more than twenty years were pulled up. Accounts say they were burned, or carried off for firewood. He bought land with his own money and began again.
+
+He died in 1941, before Yabukita was registered, and never saw it cover Japan. The first bush had stood on his family’s own land. It was made a natural monument of the prefecture in 1963, and it now grows near the Shizuoka Prefectural Museum of Art.
 
 ## A Shizuoka seedling with an unusual ancestry {#parentage-why}
 

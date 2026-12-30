@@ -5,6 +5,92 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "gedeng-and-mangzhi",
+    "slug": "gedeng-and-mangzhi",
+    "kind": "tea_area",
+    "label": "Gedeng and Mangzhi",
+    "visibility": "public",
+    "nativeName": "革登 莽枝",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "dao-zhengyan-zhwiki",
+      "global-tea-hut-2018-06-p37",
+      "global-tea-hut-2018-06-p43",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p31",
+      "global-tea-hut-2021-06-p9",
+      "jino-people-zhwiki",
+      "puer-mountain-aroma-2024",
+      "sohu-gedeng-2018",
+      "sohu-gedeng-kongming-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Two neighbours",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p9"
+        ]
+      },
+      {
+        "key": "gedeng-leaf",
+        "label": "Gedeng: the leaf",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p37",
+          "sohu-gedeng-2018",
+          "sohu-gedeng-kongming-2026"
+        ]
+      },
+      {
+        "key": "gedeng-story",
+        "label": "Gedeng: the mountain of the king tree",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "sohu-gedeng-2018"
+        ]
+      },
+      {
+        "key": "mangzhi-leaf",
+        "label": "Mangzhi: the leaf",
+        "sourceIds": []
+      },
+      {
+        "key": "mangzhi-story",
+        "label": "Mangzhi: where a killing changed who ruled the tea",
+        "sourceIds": [
+          "dao-zhengyan-zhwiki",
+          "global-tea-hut-2018-12-p19",
+          "jino-people-zhwiki"
+        ]
+      },
+      {
+        "key": "history-history",
+        "label": "The market at Niuguntang",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43",
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "the-tea",
+        "label": "The old gardens",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p37",
+          "global-tea-hut-2018-12-p19"
+        ]
+      },
+      {
+        "key": "mountain-taste-why",
+        "label": "Can you taste a mountain",
+        "sourceIds": [
+          "puer-mountain-aroma-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "genmaicha",
     "slug": "genmaicha",
     "kind": "tea_type",
@@ -877,96 +963,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "definition",
         "label": "The toad",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "hai-di-lao-zhen",
-    "slug": "hai-di-lao-zhen",
-    "kind": "cultivar",
-    "label": "Hai Di Lao Zhen",
-    "visibility": "public",
-    "nativeName": "海底捞针",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A needle from the sea",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hekai",
-    "slug": "hekai",
-    "kind": "tea_area",
-    "label": "Hekai",
-    "visibility": "public",
-    "nativeName": "贺开",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39",
-      "global-tea-hut-2021-07-p41",
-      "global-tea-hut-2021-07-p45",
-      "zhang-puerh-raw-material-2022"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Hekai is",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "old-gardens",
-        "label": "A forest you can walk into",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "umbrella-trees",
-        "label": "Trees shaped by their pickers",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "people",
-        "label": "The Lahu and an older planting",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p39",
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "lahu-story",
-        "label": "The people who came out of a gourd",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p39"
-        ]
-      },
-      {
-        "key": "banpen",
-        "label": "Banpen, the corner that leans to Bulang",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p45"
-        ]
-      },
-      {
-        "key": "old-gardens-why",
-        "label": "What separates old garden leaf from terrace leaf",
-        "sourceIds": [
-          "zhang-puerh-raw-material-2022"
-        ]
       }
     ]
   }

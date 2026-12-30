@@ -5,6 +5,119 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mingjian-township-nantou",
+    "slug": "mingjian-township-nantou",
+    "kind": "tea_area",
+    "label": "Mingjian",
+    "visibility": "public",
+    "nativeName": "名間",
+    "parentId": "nantou",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "global-tea-hut-2016-11-p03",
+      "global-tea-hut-2017-04-p03",
+      "global-tea-hut-2018-09-p61",
+      "wikipedia-zh-mingjian-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Mingjian is",
+        "sourceIds": [
+          "wikipedia-zh-mingjian-2026"
+        ]
+      },
+      {
+        "key": "working-tea-country",
+        "label": "Taiwan's working tea country",
+        "sourceIds": [
+          "global-tea-hut-2016-11-p03",
+          "global-tea-hut-2017-04-p03",
+          "global-tea-hut-2018-09-p61"
+        ]
+      },
+      {
+        "key": "songbai-history",
+        "label": "Older than the high mountains",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49"
+        ]
+      },
+      {
+        "key": "summer-leaf-why",
+        "label": "Why low summer leaf turns red and honeyed",
+        "sourceIds": [
+          "global-tea-hut-2016-11-p03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miyazaki-prefecture",
+    "slug": "miyazaki-prefecture",
+    "kind": "tea_area",
+    "label": "Miyazaki",
+    "visibility": "public",
+    "nativeName": "宮崎県",
+    "parentId": "japan",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026",
+      "wikipedia-en-kamairicha-2026",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Miyazaki is",
+        "sourceIds": [
+          "wikipedia-en-kamairicha-2026",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "kamairicha",
+        "label": "Pan-fired tea",
+        "sourceIds": [
+          "wikipedia-en-kamairicha-2026",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "cultivars",
+        "label": "A southern cultivar",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mo-li-xiang-dancong",
+    "slug": "mo-li-xiang-dancong",
+    "kind": "cultivar",
+    "label": "Mo Li Xiang Dancong",
+    "visibility": "public",
+    "nativeName": "茉莉香单丛",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Jasmine without the flower",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
     "id": "moc-chau-son-la",
     "slug": "moc-chau-son-la",
     "kind": "tea_area",
@@ -853,79 +966,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Ecological and old tree are other words",
         "sourceIds": [
           "global-tea-hut-2018-09-p61"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "oriental-beauty",
-    "slug": "oriental-beauty",
-    "kind": "tea_type",
-    "label": "Oriental Beauty",
-    "visibility": "public",
-    "nativeName": "东方美人",
-    "parentId": "oolong",
-    "madeIn": [
-      "hsinchu"
-    ],
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "cho-2007",
-      "global-tea-hut-2012-06-p1",
-      "mei-2017",
-      "qin-2015",
-      "scott-2020",
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Oriental Beauty is",
-        "sourceIds": [
-          "cho-2007",
-          "wikipedia-dongfang-meiren-2026",
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How it is made",
-        "sourceIds": [
-          "global-tea-hut-2012-06-p1",
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      },
-      {
-        "key": "leafhopper-why",
-        "label": "Why a bite makes it smell of honey",
-        "sourceIds": [
-          "cho-2007",
-          "mei-2017",
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "leafhopper-name",
-        "label": "One insect under three names",
-        "sourceIds": [
-          "cho-2007",
-          "qin-2015"
-        ]
-      },
-      {
-        "key": "beauty-history",
-        "label": "The queen in the name",
-        "sourceIds": [
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wikipedia-dongfang-meiren-2026",
-          "wikipedia-zh-oriental-beauty-2026"
         ]
       }
     ]

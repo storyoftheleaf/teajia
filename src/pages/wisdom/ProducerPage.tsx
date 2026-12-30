@@ -7,6 +7,7 @@
  */
 import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import { Helmet } from 'react-helmet-async';
 import { findProducerById, marksOf, markNamesOf, type Producer } from '../../wisdom';
 import {
@@ -163,6 +164,7 @@ const ProducerPage: React.FC = () => {
 
       <Invitation subject={`Producer: ${producer.name}`} />
     </article>
+    <WisdomNext id={producer.id} />
     </WisdomPublicStateGate>
   );
 };

@@ -1,0 +1,12 @@
+{
+  "id": "tay-con-linh",
+  "name": "Tay Con Linh",
+  "country": "Vietnam",
+  "province": "Ha Giang",
+  "altitude": "The mountain is a little over 2,400 metres high",
+  "climate": null,
+  "description": "Old shan tuyet tea country around the highest mountain of north-eastern Vietnam.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

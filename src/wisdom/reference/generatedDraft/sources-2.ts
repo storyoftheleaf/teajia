@@ -131,6 +131,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2015-12-p25",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "In Search of Liu Bao; Nostalgia in Malaysia",
+    "author": "",
+    "publishedDate": "2015-12",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2016-01-p11",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -235,6 +244,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisherRoleLabel": "Specialist editorial",
     "title": "Modern Liu Bao Tea",
     "author": "Wuzhou City Agricultural Bureau",
+    "publishedDate": "2016-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-12-p29",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "In Search of Liu Bao",
+    "author": "Su Yangchun",
     "publishedDate": "2016-12",
     "url": "https://globalteahut.org"
   },
@@ -883,24 +901,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisherRoleLabel": "Specialist editorial",
     "title": "Dingjia Zhai",
     "author": "Luo Yingyin",
-    "publishedDate": "2021-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-06-p21",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Guafeng",
-    "author": "Luo Yingyin",
-    "publishedDate": "2021-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-06-p25",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Yi People",
-    "author": "Yan Jie",
     "publishedDate": "2021-06",
     "url": "https://globalteahut.org"
   }

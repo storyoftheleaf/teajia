@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2021-06-p21",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Guafeng",
+    "author": "Luo Yingyin",
+    "publishedDate": "2021-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-06-p25",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Yi People",
+    "author": "Yan Jie",
+    "publishedDate": "2021-06",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2021-06-p31",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -545,6 +563,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.jiemian.com/article/1880121.html"
   },
   {
+    "sourceId": "jiemian-liubao-labels-2017",
+    "publisher": "Jiemian News",
+    "publisherRoleLabel": "Trade feature",
+    "title": "The famous Liu Bao teas and their codes",
+    "author": "",
+    "publishedDate": "2017-09-02",
+    "url": "https://www.jiemian.com/article/1594587.html"
+  },
+  {
     "sourceId": "jiemian-tea-heads-2017",
     "publisher": "Jiemian News",
     "publisherRoleLabel": "Tea writer",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Liu Caiguo and colleagues",
     "publishedDate": "2022",
     "url": "https://www.mdpi.com/2311-7524/8/10/932"
-  },
-  {
-    "sourceId": "liu-2026",
-    "publisher": "Comprehensive Reviews in Food Science and Food Safety",
-    "publisherRoleLabel": "Original research",
-    "title": "The Chemistry of Time: Flavor Evolution and Functional Health Benefits in Aged Tea",
-    "author": "Liu et al.",
-    "publishedDate": "2026",
-    "url": "https://europepmc.org/article/MED/42563210"
-  },
-  {
-    "sourceId": "liu-isotope-2025",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Effects of harvest season and altitude on the traceability of Fenghuang Dancong tea",
-    "author": "Wenwen Liu et al.",
-    "publishedDate": "2025-05",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145680/"
-  },
-  {
-    "sourceId": "liu-theanine-2017",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "L-Theanine Content and Related Gene Expression among Different Tea Plant Tissues and Cultivars",
-    "author": "Liu Zhi-Wei and colleagues",
-    "publishedDate": "2017",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
   }
 ];

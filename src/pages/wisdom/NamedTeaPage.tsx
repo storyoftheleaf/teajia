@@ -8,6 +8,7 @@
  */
 import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import { Helmet } from 'react-helmet-async';
 import { findNamedTeaById } from '../../wisdom';
 import { usePublicProducts } from '../../hooks/usePublicProducts';
@@ -163,6 +164,7 @@ const NamedTeaPage: React.FC = () => {
 
       {!history && <Invitation subject={`Named tea: ${tea.name}`} />}
     </article>
+    <WisdomNext id={tea.id} />
     </WisdomPublicStateGate>
   );
 };

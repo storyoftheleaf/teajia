@@ -5,6 +5,42 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "bai-wen",
+    "slug": "bai-wen",
+    "kind": "cultivar",
+    "label": "Bai Lu",
+    "visibility": "public",
+    "nativeName": "白鷺",
+    "growsIn": "taiwan",
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Bai Lu is",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "Two breeding lines",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "distance-why",
+        "label": "Why it stands apart from Qing Xin",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bamboo-tube",
     "slug": "bamboo-tube",
     "kind": "leaf_grade",
@@ -66,6 +102,43 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice",
         "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "ban-komaen",
+    "slug": "ban-komaen",
+    "kind": "tea_area",
+    "label": "Ban Komaen",
+    "visibility": "public",
+    "parentId": "phongsali",
+    "leaf": "sheng",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "leaf-story",
+        "label": "Trees that may be older than the village",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-is",
+        "label": "Where Ban Komaen is",
+        "sourceIds": []
+      },
+      {
+        "key": "phunoi-history",
+        "label": "The people who kept the border",
+        "sourceIds": []
+      },
+      {
+        "key": "tea-cigar",
+        "label": "Tea in the shape of a cigar",
+        "sourceIds": []
+      },
+      {
+        "key": "label-abroad",
+        "label": "What it is called once it leaves",
         "sourceIds": []
       }
     ]
@@ -406,6 +479,11 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "benifuki-catechins-2019"
         ]
+      },
+      {
+        "key": "red-tea-history",
+        "label": "A red tea that began with a trip to India",
+        "sourceIds": []
       },
       {
         "key": "catechins-why",
@@ -890,97 +968,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Cangwu on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ceylon",
-    "slug": "ceylon",
-    "kind": "major_region",
-    "label": "Ceylon",
-    "visibility": "public",
-    "nativeName": "锡兰",
-    "leaf": "red",
-    "sourceIds": [
-      "wikipedia-james-taylor-ceylon",
-      "wikipedia-nuwara-eliya",
-      "wikipedia-tea-sri-lanka"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Ceylon is Sri Lanka",
-        "sourceIds": [
-          "wikipedia-tea-sri-lanka"
-        ]
-      },
-      {
-        "key": "highland-and-low",
-        "label": "High country and low country",
-        "sourceIds": [
-          "wikipedia-nuwara-eliya",
-          "wikipedia-tea-sri-lanka"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The coffee that failed",
-        "sourceIds": [
-          "wikipedia-james-taylor-ceylon",
-          "wikipedia-tea-sri-lanka"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cha-wang-shu",
-    "slug": "cha-wang-shu",
-    "kind": "leaf_grade",
-    "label": "Tea King Tree",
-    "visibility": "public",
-    "nativeName": "茶王树",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p21"
-    ],
-    "sections": [
-      {
-        "key": "definition-line",
-        "label": "What it is, in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "definition",
-        "label": "What tea king tree means",
-        "sourceIds": []
-      },
-      {
-        "key": "definition-why",
-        "label": "How a tree gets the title, and loses it",
-        "sourceIds": []
-      },
-      {
-        "key": "harvest",
-        "label": "One tree, very little tea",
-        "sourceIds": []
-      },
-      {
-        "key": "harvest-why",
-        "label": "Why the finished weight is so small",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Tree or garden",
-        "sourceIds": []
-      },
-      {
-        "key": "burned-roots-story",
-        "label": "A king you could mistake for a bush",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p21"
-        ]
       }
     ]
   }

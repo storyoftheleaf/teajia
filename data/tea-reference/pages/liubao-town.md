@@ -13,12 +13,29 @@ source_ids:
   - global-tea-hut-2017-12-p15
   - global-tea-hut-2017-12-p29
   - wiki-liubao-town-zh
+  - xiangcun-zhu-xuelan-2026
   - yao-liupao-2025
 ---
 
 ## A town of many villages {#where-it-is}
 
 Liubao is a town in the hills of northern Cangwu, and the name covers far more than one street. Tangping, Siliu, Buyi, Lichong, Shanping, Gongping, Wutong and Daning are all villages of it. [cite:wiki-liubao-town-zh] The west and north west are steep, with few fields, and that is where the older tea centres are. The lower valleys, around Hekou and Dazhong, grew rice, bamboo and timber, with tea in places. [cite:global-tea-hut-2017-12-p15] Two teas from Liubao can come from quite different ground.
+
+## The two trees at Black Stone {#black-stone-story}
+
+Heishi, which means Black Stone, is the most famous tea hill in Liubao. It stands in Tangping village. The people there tell how it got its tea.
+
+The Jade Emperor, who rules heaven, sent the Queen Mother of the West down to see how people lived. She is one of China’s most ancient goddesses. She was tired and thirsty, and the spring at Heishi was so good that she decided to build the villagers a dam. Her fairies worked through the night, moving stones that glowed in every colour, and the sky grew so bright that a woman in the village thought it was morning. She got up and started beating out her dustpan. The fairies heard it, took it for dawn and fled, and the stones dropped beside the village.
+
+So the village got a cliff and no dam. To make up for it the goddess had two tea seeds put into a crack in the rock, with a dog to guard them. Rain and sun turned the bright stone black, and the two trees grew. Some old people in Heishi say they are still up there, somewhere, and hard to find. [cite:global-tea-hut-2016-12-p17]
+
+## The girl who was not meant to learn {#shanping-history}
+
+Shanping is a Yao village high above the town. Zhu Xuelan was born there in 1971, into a family with its own way of making Liu Bao, and a rule about it. It was never taught to outsiders, and it went to sons, never to daughters.
+
+At sixteen she learned it anyway, from her mother’s father. She picked before daylight and sat up nights beside the heaped leaf, feeling how warm it was.
+
+Then she broke the other half of the rule and taught anyone who asked, for nothing. If a family had nowhere to work, she brought the lesson to them. When people asked how she would earn a living once everyone knew how, she said that if only she got rich, that was no kind of rich. More than eighty tea makers have learned from her. [cite:xiangcun-zhu-xuelan-2026]
 
 ## Fog, sandy slopes and streams {#land}
 

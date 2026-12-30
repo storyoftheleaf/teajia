@@ -17,7 +17,8 @@ import { yixingTeapotClay } from '../../wisdom/teawareClay';
 import { YIXING_CLAY_WORDS } from '../../wisdom/yixingClayWords';
 import { YIXING_CLAYS, yixingClayById, yixingClayHref } from '../../wisdom/yixingClays';
 import { ClayFinder, ClayPairs, FiveClays } from './YixingClayGuide';
-import { ClayMuseum, ClaySources, ClayStorySections, ClayZoom, useClayStories } from './YixingClayStory';
+import { NamedParagraphs } from './NamedText';
+import { ClayMuseum, ClaySources, ClayStorySections, ClayZoom, ownOfClay, useClayStories } from './YixingClayStory';
 import { AXIS_INDENT, CELL, FACT, HoldingRow, IndexList, MEASURE, PAGE, SPACE, SectionHead, WisdomSubNav } from './wisdomShared';
 
 const YixingClayPage: React.FC = () => {
@@ -69,18 +70,18 @@ const YixingClayPage: React.FC = () => {
       {words && (
         <section aria-label={`About ${clay.name}`} className={SPACE.section}>
           <SectionHead label={`About ${clay.name}`} />
-          <p className={`${FACT} ${MEASURE} ${AXIS_INDENT}`}>{words.opening}</p>
+          <NamedParagraphs texts={[words.opening]} own={ownOfClay(clay.id)} className={`${FACT} ${MEASURE} ${AXIS_INDENT}`} />
         </section>
       )}
       {clay && <ClayMuseum clay={clay} />}
-      {words?.teas && (
+      {clay && words?.teas && (
         <section aria-label="The teas for it" className={SPACE.section}>
           <SectionHead label="The teas for it" />
           <dl className={`${MEASURE} ${AXIS_INDENT}`}>
             {words.teas.map(({ label, text }) => (
               <div key={label} className="[&+&]:mt-4">
                 <dt className={CELL}>{label}</dt>
-                <dd className={`${FACT} m-0`}>{text}</dd>
+                <dd className="m-0"><NamedParagraphs texts={[text]} own={ownOfClay(clay.id)} className={`${FACT} m-0`} /></dd>
               </div>
             ))}
           </dl>
