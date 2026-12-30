@@ -5,6 +5,222 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "dian-hong:history",
+    "pageId": "dian-hong",
+    "sectionKey": "history",
+    "label": "The tea that was meant to buy guns",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冯绍裘",
+        "pinyin": "féng shàoqiú",
+        "gloss": "Feng Shaoqiu"
+      },
+      {
+        "original": "云红",
+        "pinyin": "yún hóng",
+        "gloss": "Yun Hong, cloud red"
+      }
+    ],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "In 1938 the war had cut China off from Keemun and the red teas of Fujian, and tea was one of the main things it could sell abroad for weapons. The tea expert Wu Juenong called it a defence good. Feng Shaoqiu and a colleague, Zheng Hechun, were sent to find out whether Yunnan could make red tea. It never had.\n\nIt took three days by road and then about ten more by horse and on foot to reach Shunning, now Fengqing. Feng found buds an inch long and grown leaves like a loquat’s. He picked some leaf, made half a kilo of red tea and half a kilo of green, and sent them to Hong Kong. Both were judged to be of high grade.\n\nThen he needed a factory. The machines were taken to pieces in Dali and came in on mules. At one river the loads were taken off, the merchants crossed on bamboo rafts, and the horses swam. Until the machines were running, people rolled the tea in wooden tubs by hand and dried it in bamboo baskets. The first tea, about 25 tons, was ready in 1939. It left in bamboo baskets, because there were no chests.\n\nFeng called it Yun Hong. Yun is for Yunnan, and it also means cloud, for the red skies there in the morning and evening. The company preferred Dian, the old short name of the province. His trial factory became today’s Fengqing factory. For decades nearly all Dian Hong went abroad, and it was sold widely at home only from the 1980s.",
+    "sourceIds": [
+      "paper-dian-hong-war-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "When the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company looked to Yunnan’s large leaf. Feng Shaoqiu reached Shunning, now Fengqing, in late 1938 and made a trial batch from one bud and two leaves. An experimental factory followed there in 1939, the start of today’s Fengqing factory. For decades nearly all Dian Hong went abroad; it was sold widely at home only from the 1980s.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "In 1938 the war had cut China off from Keemun and the red teas of Fujian, and tea was one of the main things it could sell abroad for weapons. The tea expert Wu Juenong called it a defence good. Feng Shaoqiu and a colleague, Zheng Hechun, were sent to find out whether Yunnan could make red tea. It never had.\n\nIt took three days by road and then about ten more by horse and on foot to reach Shunning, now Fengqing. Feng found buds an inch long and grown leaves like a loquat’s. He picked some leaf, made half a kilo of red tea and half a kilo of green, and sent them to Hong Kong. Both were judged to be of high grade.\n\nThen he needed a factory. The machines were taken to pieces in Dali and came in on mules. At one river the loads were taken off, the merchants crossed on bamboo rafts, and the horses swam. Until the machines were running, people rolled the tea in wooden tubs by hand and dried it in bamboo baskets. The first tea, about 25 tons, was ready in 1939. It left in bamboo baskets, because there were no chests.\n\nFeng called it Yun Hong. Yun is for Yunnan, and it also means cloud, for the red skies there in the morning and evening. The company preferred Dian, the old short name of the province. His trial factory became today’s Fengqing factory. For decades nearly all Dian Hong went abroad, and it was sold widely at home only from the 1980s.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-915887832555801D46D244A5",
+          "EVIDENCE-D263BE5D5B4DE46982180E0E",
+          "EVIDENCE-4F4D9FB9895C7C127993FBDB",
+          "EVIDENCE-3C53F3267AF1F0EE15D7A064"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dian-hong:history-history",
+    "pageId": "dian-hong",
+    "sectionKey": "history-history",
+    "label": "The first batch to London",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 3,
+    "scope": "The first batch to London",
+    "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1939, though one account says 1938. Dian Hong is a young style from a very old tea region.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p21",
+      "zhwiki-dianhong"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The first batch to London",
+        "text": "In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+        "evidenceIds": [
+          "EVIDENCE-08615F010F08D6430BF7ADA4"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The first batch to London",
+        "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1938 by one account and in 1939 by another. Dian Hong is a young style from a very old tea region.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-08615F010F08D6430BF7ADA4",
+          "EVIDENCE-BA75397157F66FF00CFEBAA1"
+        ]
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "The first batch to London",
+        "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1939, though one account says 1938. Dian Hong is a young style from a very old tea region.",
+        "approvedAt": "2026-12-29",
+        "reason": "Agrees with the story now beside it, 2026-12-29; same facts and sources.",
+        "evidenceIds": [
+          "EVIDENCE-08615F010F08D6430BF7ADA4",
+          "EVIDENCE-BA75397157F66FF00CFEBAA1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dian-hong:large-leaf",
+    "pageId": "dian-hong",
+    "sectionKey": "large-leaf",
+    "label": "Why the large leaf matters",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金毫",
+        "pinyin": "jīn háo",
+        "gloss": "golden buds"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. The trade ties that strength to the leaf’s high polyphenol content, which is also why Dian Hong stands up to milk. The buds turn golden as the tea is made, so a tea heavy in buds shows more gold.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. The trade ties that strength to the leaf’s high polyphenol content, which is also why Dian Hong stands up to milk. The buds turn golden as the tea is made, so a tea heavy in buds shows more gold.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dian-hong:making",
+    "pageId": "dian-hong",
+    "sectionKey": "making",
+    "label": "How Dian Hong is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金芽",
+        "pinyin": "jīn yá",
+        "gloss": "golden bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "dian-hong:making-why",
     "pageId": "dian-hong",
     "sectionKey": "making-why",
@@ -738,198 +954,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dry-stored:director-story",
-    "pageId": "dry-stored",
-    "sectionKey": "director-story",
-    "label": "The maker who met her own tea again",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "dry-stored"
-    },
-    "terms": [
-      {
-        "original": "董国艳",
-        "pinyin": "dǒng guóyàn",
-        "gloss": "Dong Guoyan"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Dong Guoyan had spent years in charge at tea factories in Yunnan when some tea friends brought her a few cakes to drink. She had pressed those cakes herself. They had been growing old in Malaysia.\n\nShe had drunk cakes from the same batch that were kept elsewhere. These were better, she said, finer and richer in scent, and it surprised her.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Dong Guoyan had run tea factories in Yunnan for years when some visitors from Malaysia put a few cakes on her table. She had pressed those cakes herself. They had been growing old in Malaysia ever since.\n\nShe had drunk cakes from the same batch that were kept elsewhere. These were better, she said, finer and richer in scent, and it surprised her.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-3B72C4E99004E015C7876A8C"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Dong Guoyan had spent years in charge at tea factories in Yunnan when some tea friends brought her a few cakes to drink. She had pressed those cakes herself. They had been growing old in Malaysia.\n\nShe had drunk cakes from the same batch that were kept elsewhere. These were better, she said, finer and richer in scent, and it surprised her.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-3B72C4E99004E015C7876A8C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dry-stored:notice",
-    "pageId": "dry-stored",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "dry-stored"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In dry stored tea people often notice a clean smell with no cellar in it, tight leaf with some shine, a clear cup that is lighter in colour than its age suggests, and more bite and more scent than a damp stored tea of the same year.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In dry stored tea people often notice a clean smell with no cellar in it, tight leaf with some shine, a clear cup that is lighter in colour than its age suggests, and more bite and more scent than a damp stored tea of the same year.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dry-stored:storeroom-story",
-    "pageId": "dry-stored",
-    "sectionKey": "storeroom-story",
-    "label": "The customers who didn’t mind the dust",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "dry-stored"
-    },
-    "terms": [
-      {
-        "original": "宋聘",
-        "pinyin": "sòngpìn",
-        "gloss": "Songpin"
-      },
-      {
-        "original": "同昌",
-        "pinyin": "tóngchāng",
-        "gloss": "Tongchang"
-      },
-      {
-        "original": "敬昌",
-        "pinyin": "jìngchāng",
-        "gloss": "Jingchang"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Until 1992, the great pu’er cakes of the old private tea firms, Songpin and Tongchang and Jingchang, were lying in the storerooms of Hong Kong tea houses and restaurants. Some had been there half a century.\n\nThat summer people started asking for them. The owners couldn’t believe it, but they opened the storerooms, and the visitors ran up and down in the dust picking out cakes.\n\nThen came the awkward part. Nobody had wanted this tea for so long that it had no price. Somehow they agreed on one, and the visitors carried it all away.\n\nThey hadn’t been tea merchants when they walked in. They were soon selling, and each cake, they said, came from this or that dry store. That is how the words got into the tea trade, and why they still sound like a promise. He Jingcheng, who tells the story, adds that nobody should take it as proof the rooms were dry.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Until 1992, the great pu’er cakes of the old private tea firms, Songpin and Tongchang and Jingchang, were lying in the storerooms of Hong Kong tea houses and restaurants. Some had been there half a century.\n\nThat summer people started asking for them. The owners couldn’t believe it, but they unlocked the storerooms, and the visitors ran up and down in the dust picking out cakes.\n\nThen came the awkward part. Nobody had wanted this tea for so long that it had no price. Somehow they agreed on one, and the visitors carried it all away.\n\nThey hadn’t been tea merchants when they walked in. They were soon selling, and each cake, they said, came from this or that dry store. That is how the words got into the tea trade, and why they still sound like a promise. He Jingcheng, who tells the story, adds that how dry those rooms really were is another question.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-AFCAA0FE11E9135629B59E4B",
-          "EVIDENCE-FC73E3E21B550F2C876A43D5"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Until 1992, the great pu’er cakes of the old private tea firms, Songpin and Tongchang and Jingchang, were lying in the storerooms of Hong Kong tea houses and restaurants. Some had been there half a century.\n\nThat summer people started asking for them. The owners couldn’t believe it, but they opened the storerooms, and the visitors ran up and down in the dust picking out cakes.\n\nThen came the awkward part. Nobody had wanted this tea for so long that it had no price. Somehow they agreed on one, and the visitors carried it all away.\n\nThey hadn’t been tea merchants when they walked in. They were soon selling, and each cake, they said, came from this or that dry store. That is how the words got into the tea trade, and why they still sound like a promise. He Jingcheng, who tells the story, adds that nobody should take it as proof the rooms were dry.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-AFCAA0FE11E9135629B59E4B",
-          "EVIDENCE-FC73E3E21B550F2C876A43D5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dry-stored:too-dry",
-    "pageId": "dry-stored",
-    "sectionKey": "too-dry",
-    "label": "When it is too dry",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "dry-stored"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "A tea lover from London, visiting Taiwan, drank some cakes only a few years old and was shocked. By the end of the trip he had decided that his own tea, on the shelf in England, was dying.\n\nHuang Haoran, who has worked with pu’er in Taiwan for many years, describes how it goes. In a cool, dry room the leaf turns red-brown and looks lovely, and the scent sweetens. Then, after ten years or more, the taste gets thinner and thinner.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p49",
-      "global-tea-hut-2017-05-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "A tea lover from London once drank his way through some young cakes in Taiwan and then tasted the same teas from his own shelf at home. He decided his were dying.\n\nHuang Haoran, who has worked with pu’er in Taiwan for many years, describes how it goes. In a cool, dry room the leaf turns red-brown and looks lovely, and the scent sweetens. Then, after ten years or more, the taste gets thinner and thinner.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-0359DB5C198C732EDC185A32",
-          "EVIDENCE-6D8C04FC430124BA917642B5"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "A tea lover from London, visiting Taiwan, drank some cakes only a few years old and was shocked. By the end of the trip he had decided that his own tea, on the shelf in England, was dying.\n\nHuang Haoran, who has worked with pu’er in Taiwan for many years, describes how it goes. In a cool, dry room the leaf turns red-brown and looks lovely, and the scent sweetens. Then, after ten years or more, the taste gets thinner and thinner.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-0359DB5C198C732EDC185A32",
-          "EVIDENCE-6D8C04FC430124BA917642B5"
-        ]
       }
     ],
     "pageVisibility": "public"

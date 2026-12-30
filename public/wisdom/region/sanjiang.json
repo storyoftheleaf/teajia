@@ -1,0 +1,12 @@
+{
+  "id": "sanjiang",
+  "name": "Sanjiang",
+  "country": "China",
+  "province": "Guangxi",
+  "altitude": null,
+  "climate": null,
+  "description": "A Dong county in northern Guangxi known for very early spring green tea and for oil tea.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

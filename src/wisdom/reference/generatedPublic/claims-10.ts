@@ -350,6 +350,146 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "dayao-mountain:cliff-tea",
+    "pageId": "dayao-mountain",
+    "sectionKey": "cliff-tea",
+    "label": "The cliff tea that isn’t tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "石崖茶",
+        "pinyin": "shí yá chá",
+        "gloss": "stone cliff tea"
+      },
+      {
+        "original": "亮叶杨桐",
+        "pinyin": "liàng yè yángtóng",
+        "gloss": "Adinandra nitida"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The other famous leaf here is shiya cha, stone cliff tea. It grows on rock faces so steep that, the story goes, monkeys were once trained to pick it. It is thick, pale green and sweet.\n\nIt isn’t tea, though. The bush is Adinandra nitida, from a different plant family, and it has almost no caffeine.",
+    "sourceIds": [
+      "adinandra-nitida-2024",
+      "sina-shiya-tea-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dayao-mountain:coin-story",
+    "pageId": "dayao-mountain",
+    "sectionKey": "coin-story",
+    "label": "Chewing the money",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白牛茶",
+        "pinyin": "báiniú chá",
+        "gloss": "White Ox tea"
+      },
+      {
+        "original": "郭小未",
+        "pinyin": "guō xiǎowèi",
+        "gloss": "Guo Xiaowei"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A man in the hamlet of Bainiu, White Ox, likes to greet visitors with a trick. He takes a copper coin, lets everyone look at it, wraps it in fresh tea leaves and puts it in his mouth. He chews for a while. Then he spits it out, and the coin is in pieces.\n\nHis name is Guo Xiaowei. He was in primary school in 1985 when experts from the tea institute in Guilin came to look at the old trees, and he saw one of them do it. He never forgot.\n\nLater he went off to Yunnan to learn to make tea, and came to think the leaf at home was better. Nobody could buy it, because no road went there. In 2011 he came home anyway, put in all his savings and borrowed the rest. The road was surfaced in 2018. By 2020 he was making about five tonnes a year, and the fourteen families of Bainiu had a use for their trees.\n\nThe local newspaper that watched the coin break didn’t say why it does.",
+    "sourceIds": [
+      "laibin-daily-bainiu-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dayao-mountain:tiger-trap-story",
+    "pageId": "dayao-mountain",
+    "sectionKey": "tiger-trap-story",
+    "label": "A hundred and eight days",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "王同惠",
+        "pinyin": "wáng tónghuì",
+        "gloss": "Wang Tonghui"
+      },
+      {
+        "original": "费孝通",
+        "pinyin": "fèi xiàotōng",
+        "gloss": "Fei Xiaotong"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the autumn of 1935 two young scholars from Beijing walked up into Dayao Mountain. Fei Xiaotong was twenty five. Wang Tonghui was twenty four. They had come to live with the Yao and write down how they lived, and they had married in August so that they could travel together.\n\nThey stayed with one branch of the Yao, and then another. In December they set out for the next, the Tea Mountain Yao. The guide got too far ahead, it grew dark and they took a wrong turn. In a bamboo wood Fei saw something like a doorway. He stepped in, and logs and stones came down on him. It was a tiger trap.\n\nWang dragged the stones off him, got him clear and went for help. She didn’t come back.\n\nIn the morning he crawled until he found a cow, and waited beside it, because someone would come looking for it. Someone did. Every man in the village over sixteen went out to search. On the seventh day they found Wang in a mountain stream, under a cliff. They had been married a hundred and eight days.\n\nEight villagers carried the two of them down off the mountain. He put up a stone for her in Wuzhou, and had it carved there that he had dreamed she was in the water. Then he sat down with the notes they had made together and turned them into a book. He became one of China’s best known students of village life, and more than forty years later he went back to this mountain.",
+    "sourceIds": [
+      "peoples-digest-fei-xiaotong-2012"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dayao-mountain:where-it-is",
+    "pageId": "dayao-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Dayao Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大瑶山",
+        "pinyin": "dà yáo shān",
+        "gloss": "Great Yao Mountain"
+      },
+      {
+        "original": "金秀",
+        "pinyin": "jīnxiù",
+        "gloss": "Jinxiu"
+      },
+      {
+        "original": "茶山瑶",
+        "pinyin": "cháshān yáo",
+        "gloss": "the Tea Mountain Yao"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Dayao means Great Yao. It is a block of steep forest in the middle of Guangxi, in Jinxiu county, with peaks near 2,000 metres, and the Yao have lived up there for centuries. There are five branches of them on the one mountain, each with its own clothes and customs. One is called the Tea Mountain Yao.\n\nTea grows wild in the ravines and is made into green tea and, more and more, red.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dian-hong:ageing",
     "pageId": "dian-hong",
     "sectionKey": "ageing",
@@ -815,143 +955,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2022-12-p23",
       "wikipedia-zh-dongding"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:notice",
-    "pageId": "dong-ding",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for tight dark green pellets with an oily shine, leaf and young stem joined when they open, a liquor anywhere from golden to orange, and a roast that lingers in the throat. Light and traditional versions share the name.",
-    "sourceIds": [
-      "global-tea-hut-2016-01-p11",
-      "wikipedia-zh-dongding"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:roast-why",
-    "pageId": "dong-ding",
-    "sectionKey": "roast-why",
-    "label": "What the roast adds",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "焙火",
-        "pinyin": "beihuo",
-        "gloss": "roasting over heat"
-      }
-    ],
-    "rev": 1,
-    "scope": "roast chemistry and key aroma compounds",
-    "text": "A 2023 study compared 153 oolongs and found that compounds with ring structures and roasted smells turned up only in the roasted ones, while unroasted teas were marked by fresh-smelling alcohols. A second team took 27 Dong Ding teas apart and picked out three pyrazines, roast compounds, behind their caramel smell: leaving them out of a rebuilt aroma weakened it. Only about a third of the teas smelled clearly of caramel. The teas graded higher contained more of those pyrazines. The middle grades had more of the flowery compounds nerolidol, linalool and geraniol. Floral notes come from the leaf and its shaking, and the caramel from the fire.",
-    "sourceIds": [
-      "dongding-aroma-2023",
-      "roast-volatiles-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:rolling",
-    "pageId": "dong-ding",
-    "sectionKey": "rolling",
-    "label": "Cloth rolling arrives from Anxi",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "热团揉",
-        "pinyin": "re tuanrou",
-        "gloss": "warm ball rolling"
-      },
-      {
-        "original": "王友泰",
-        "pinyin": "Wang Youtai",
-        "gloss": "Anxi tea maker"
-      }
-    ],
-    "rev": 1,
-    "scope": "origin of the balled shape",
-    "text": "The tight shape came from across the strait by way of two men from Anxi, Wang Youtai and Wang De, who brought the cloth-wrapped rolling of Tieguanyin to Taiwan in 1939. It reached Mingjian and then, after 1941, Dong Ding. A local machine for rolling the cloth bundles followed in 1973. The leaf is still bundled, kneaded warm and broken open again and again to let off heat, until it curls close.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-dongding"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-fang-hong:definition",
-    "pageId": "dong-fang-hong",
-    "sectionKey": "definition",
-    "label": "The Song tree with a modern name",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "dong-fang-hong"
-    },
-    "terms": [
-      {
-        "original": "东方红",
-        "pinyin": "dong fang hong",
-        "gloss": "the East is red"
-      },
-      {
-        "original": "宋种1号",
-        "pinyin": "song zhong yi hao",
-        "gloss": "Song variety number one"
-      },
-      {
-        "original": "李仔坪",
-        "pinyin": "li zai ping",
-        "gloss": "a village on Wudong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity, place and name",
-    "text": "Dong Fang Hong, the East is Red, is the later name of one of the old Song trees of Phoenix Mountain, also called Song Zhong number one. The tree stood at Li Zai Ping village on Wudong and was a gardenia tea. The name is the title of a song in praise of Mao that was sung all over China in those years, and the tree was given it in that period; accounts differ on the year. Tea sold under it now comes from bushes grown from the old tree.",
-    "sourceIds": [
-      "liu-isotope-2025"
     ],
     "reviewState": "approved"
   }

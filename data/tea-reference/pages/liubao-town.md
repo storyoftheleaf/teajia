@@ -37,6 +37,26 @@ At sixteen she learned it anyway, from her mother’s father. She picked before 
 
 Then she broke the other half of the rule and taught anyone who asked, for nothing. If a family had nowhere to work, she brought the lesson to them. When people asked how she would earn a living once everyone knew how, she said that if only she got rich, that was no kind of rich. More than eighty tea makers have learned from her. [cite:xiangcun-zhu-xuelan-2026]
 
+## The man who cut down the king {#king-tree-story}
+
+There is another story about a single great tree. High on Heishi, a mountain in Liubao, growing out of a crack in the cliff, there was a tree people called the King of Tea Trees. The trunk was about thirty centimetres through. The other tea in Liubao was said to be its children.
+
+There was no doctor in the hills. When someone was very ill the family went up to the king, sometimes at night. A man was let down the cliff on a rope to pick a few leaves, and they were boiled for the sick. Many of them got better, and the stories spread. In the 1930s a temple to the god of tea was built nearby, and every spring and autumn people thanked him there.
+
+In 1959, at a meeting of the commune, a committee member named Yi Xiecheng stood up and said he had cut it down. People were risking their necks on the cliff, he said, and then going home and spreading superstition. He had done it for their own good.
+
+Nobody at the meeting said a word. In that year it may not have felt safe to. Most of Liubao only found out later that the king was gone. [cite:global-tea-hut-2017-12-p29]
+
+## Fifty catties by morning {#fifty-catties-story}
+
+Late in the autumn of 1936 a man came to Liubao to buy Xiadou, the tea from one mountain valley that Guangdong and Hong Kong would pay almost anything for. He had been sent by a senior man at the Hongkong and Shanghai Bank, who wanted presents for officials. He would take fifty catties, about twenty five kilos, and pay sixty dollars for each, far more than it was worth.
+
+Xing Sheng was the house famous for it. Its tea master, Guo, let nobody watch him make it, and turned down gold bracelets from a rival who wanted to know how. That day he had not one leaf of it left, and the owner was away in Guangzhou.
+
+So Guo had the buyer taken to the casino, and after that to the brothel. While the man was busy, he bought the tea from the shop that competed with him, at a high price, and his men sat up all night putting it into Xing Sheng’s baskets.
+
+In the morning the buyer paid three thousand dollars and took it home. When word got round, Xiadou was more famous than ever. [cite:global-tea-hut-2017-12-p29]
+
 ## Fog, sandy slopes and streams {#land}
 
 Tea here grows on hills and low mountains of sandstone and shale, which break down into a loose, sandy, slightly acid soil. From autumn to spring the area is mostly wrapped in thick fog, and the higher western villages have a wide swing between day and night. Slope matters to local people. Leaf from ridges and hillsides is counted rich and fragrant, while leaf from flat fields fed with nitrogen comes out weak, and they call it tea from the belly of the fields. [cite:global-tea-hut-2017-12-p15]
@@ -52,6 +72,12 @@ The town's own tea plant is a population raised from seed, not one plant copied.
 ## A borrowed set of genes {#old-population-why}
 
 A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied. [cite:yao-liupao-2025]
+
+## Thirteen boats, and a road with robbers {#boats-history}
+
+At its busiest thirteen wooden boats worked the river out of Liubao. People call the way they went the tea boat road: small bamboo boats down to the town of Libu, then bigger wooden ones.
+
+There was a second way out, on foot, over the mountains towards Wuzhou. It was about sixty five kilometres, steep and narrow, and robbers waited on it. Traders went in groups and paid men from a Wuzhou martial arts school to walk with them. [cite:global-tea-hut-2017-12-p29]
 
 ## Hekou Street {#tea-street-history}
 

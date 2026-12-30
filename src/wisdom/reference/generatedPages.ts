@@ -3432,6 +3432,54 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "dayao-mountain",
+      "slug": "dayao-mountain",
+      "kind": "tea_area",
+      "label": "Dayao Mountain",
+      "nativeName": "大瑶山",
+      "parentId": "guangxi",
+      "leaf": "green",
+      "sourceIds": [
+        "adinandra-nitida-2024",
+        "laibin-daily-bainiu-2020",
+        "peoples-digest-fei-xiaotong-2012",
+        "sina-shiya-tea-2019"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Dayao Mountain is",
+          "text": "Dayao means Great Yao. It is a block of steep forest in the middle of Guangxi, in Jinxiu county, with peaks near 2,000 metres, and the Yao have lived up there for centuries. There are five branches of them on the one mountain, each with its own clothes and customs. One is called the Tea Mountain Yao.\n\nTea grows wild in the ravines and is made into green tea and, more and more, red.",
+          "sourceIds": []
+        },
+        {
+          "key": "coin-story",
+          "label": "Chewing the money",
+          "text": "A man in the hamlet of Bainiu, White Ox, likes to greet visitors with a trick. He takes a copper coin, lets everyone look at it, wraps it in fresh tea leaves and puts it in his mouth. He chews for a while. Then he spits it out, and the coin is in pieces.\n\nHis name is Guo Xiaowei. He was in primary school in 1985 when experts from the tea institute in Guilin came to look at the old trees, and he saw one of them do it. He never forgot.\n\nLater he went off to Yunnan to learn to make tea, and came to think the leaf at home was better. Nobody could buy it, because no road went there. In 2011 he came home anyway, put in all his savings and borrowed the rest. The road was surfaced in 2018. By 2020 he was making about five tonnes a year, and the fourteen families of Bainiu had a use for their trees.\n\nThe local newspaper that watched the coin break didn’t say why it does.",
+          "sourceIds": [
+            "laibin-daily-bainiu-2020"
+          ]
+        },
+        {
+          "key": "cliff-tea",
+          "label": "The cliff tea that isn’t tea",
+          "text": "The other famous leaf here is shiya cha, stone cliff tea. It grows on rock faces so steep that, the story goes, monkeys were once trained to pick it. It is thick, pale green and sweet.\n\nIt isn’t tea, though. The bush is Adinandra nitida, from a different plant family, and it has almost no caffeine.",
+          "sourceIds": [
+            "adinandra-nitida-2024",
+            "sina-shiya-tea-2019"
+          ]
+        },
+        {
+          "key": "tiger-trap-story",
+          "label": "A hundred and eight days",
+          "text": "In the autumn of 1935 two young scholars from Beijing walked up into Dayao Mountain. Fei Xiaotong was twenty five. Wang Tonghui was twenty four. They had come to live with the Yao and write down how they lived, and they had married in August so that they could travel together.\n\nThey stayed with one branch of the Yao, and then another. In December they set out for the next, the Tea Mountain Yao. The guide got too far ahead, it grew dark and they took a wrong turn. In a bamboo wood Fei saw something like a doorway. He stepped in, and logs and stones came down on him. It was a tiger trap.\n\nWang dragged the stones off him, got him clear and went for help. She didn’t come back.\n\nIn the morning he crawled until he found a cow, and waited beside it, because someone would come looking for it. Someone did. Every man in the village over sixteen went out to search. On the seventh day they found Wang in a mountain stream, under a cliff. They had been married a hundred and eight days.\n\nEight villagers carried the two of them down off the mountain. He put up a stone for her in Wuzhou, and had it carved there that he had dreamed she was in the water. Then he sat down with the notes they had made together and turned them into a book. He became one of China’s best known students of village life, and more than forty years later he went back to this mountain.",
+          "sourceIds": [
+            "peoples-digest-fei-xiaotong-2012"
+          ]
+        }
+      ]
+    },
+    {
       "id": "dian-hong",
       "slug": "dian-hong",
       "kind": "tea_type",
@@ -3785,6 +3833,62 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "peoples-daily-enshi-2023",
             "tea-society-enshi-yulu-2020"
           ]
+        }
+      ]
+    },
+    {
+      "id": "farmhouse-liu-bao",
+      "slug": "farmhouse-liu-bao",
+      "kind": "leaf_grade",
+      "label": "Farmhouse Liu Bao",
+      "nativeName": "农家六堡茶",
+      "parentId": "liu-bao",
+      "classOf": "liu-bao",
+      "leaf": "dark",
+      "sourceIds": [
+        "sina-lao-cha-po-2018",
+        "sohu-farmhouse-liubao-2017",
+        "sohu-farmhouse-market-2017"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Liu Bao that never went to a factory",
+          "text": "Farmhouse Liu Bao is made by families in and around Liubao, in Guangxi, most of them working with small gardens on steep hills. The leaf is heated in a pan, rolled, left in a heap overnight and dried. The heap is small and lasts one night, so the leaf only yellows a little and loses some of its bite. Many families now skip even that, because leaf heaped badly turns sour. A factory wets a great pile of leaf and lets it work for weeks.\n\nThat makes it to factory Liu Bao roughly what raw pu’er is to ripe. Young, it is yellow to orange in the cup, strong and rather bitter. It darkens over the years.\n\nOlder accounts describe a slower way, with the leaf steamed, heaped damp and dried over a wood fire. Few families still work like that.",
+          "sourceIds": [
+            "sohu-farmhouse-market-2017"
+          ]
+        },
+        {
+          "key": "chicken-story",
+          "label": "White chicken and soy sauce chicken",
+          "text": "Someone asked a tea farmer in Liubao why so little of the town’s own leaf ends up in factory tea. The farmer answered with a question. Have you ever eaten white cut chicken?\n\nWhite cut chicken is just poached, so you taste the bird, and it has to be a good one. With soy sauce chicken it hardly matters. Put in enough sauce and you can use a cheap one.\n\nThe leaf from the town’s own bushes is dear. The gardens are small and steep, and the bushes are grown from seed, so they don’t all wake up on the same day. In spring one family may climb the same hill several times in a day. After a big factory pile the difference is hard to taste. So most of it stays farmhouse tea.\n\nIt asks for patience, though. New, it can be too bitter to enjoy, and people usually give it at least five years. One garden owner had been making tea since 2012 and in 2017 still hadn’t sold any. It was all sitting in the storeroom, waiting.",
+          "sourceIds": [
+            "sohu-farmhouse-market-2017"
+          ]
+        },
+        {
+          "key": "old-tea-wife",
+          "label": "The old tea wife",
+          "text": "Farmhouse tea is sold by when it was picked. There is tea from before the spring festival of the earth god, tea from before Qingming, summer tea and autumn tea.\n\nThe one people talk about is lao cha po, the old tea wife. It is picked after Frost’s Descent, in late October. Sellers like to say the older the leaf the better, but one tea writer calls that misleading and says it should still be tender. It is usually dipped in boiling water where other tea is heated in a pan, and dried without rolling. New, it tastes of grass. After five years or so it turns very smooth and sweet, with a smell of medicine.\n\nIt can only be made once a year. The families who make it drink it themselves as it ages, so there is not much left that is over ten years old.",
+          "sourceIds": [
+            "sina-lao-cha-po-2018",
+            "sohu-farmhouse-liubao-2017"
+          ]
+        },
+        {
+          "key": "kitchen-smoke",
+          "label": "Smoke from the stove",
+          "text": "Some farmhouse Liu Bao is dried over a wood fire and tastes of it. Some was never near one and tastes of smoke all the same. Some families keep their tea up high, and what is underneath is the stove. The smoke of every meal goes up into it. It fades with the years, and not every family’s tea has it.",
+          "sourceIds": [
+            "sohu-farmhouse-liubao-2017"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice how different one is from the next: smoke, pine, dried grass, a barn full of grain, then sweetness at the end. It can change from one day’s making to the next in the same house.",
+          "sourceIds": []
         }
       ]
     },
@@ -6626,6 +6730,53 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "insect-tea",
+      "slug": "insect-tea",
+      "kind": "leaf_grade",
+      "label": "Insect tea",
+      "nativeName": "虫茶",
+      "classOf": "own",
+      "leaf": "dark",
+      "sourceIds": [
+        "insect-tea-hawk-tea-2026",
+        "liubao-insect-tea-2024",
+        "sina-lao-cha-po-2018"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Yes, it is droppings",
+          "text": "Insect tea looks like coarse black sand. Each grain is the dropping of a small caterpillar that has eaten nothing but leaves. In hot water the grains sink one by one and trail a thread of dark red behind them. The cup is clear and smooth, with a taste of old wood and medicine and hardly any bitterness.\n\nIn Guangxi people say it straight, chong shi cha, insect shit tea. Shops prefer dragon pearl tea.",
+          "sourceIds": [
+            "insect-tea-hawk-tea-2026"
+          ]
+        },
+        {
+          "key": "making-story",
+          "label": "A basket nobody opened",
+          "text": "It is a tea of the hill peoples of southern China, the Miao, the Dong and the Yao, where Hunan, Guizhou and Guangxi meet.\n\nIn the mountains of Chengbu, in Hunan, they don’t use tea leaves at all. They fill a basket or a barrel with the leaves of wild trees, a crab apple most of all, wet it with rice water and shut it away somewhere warm. Moths find it. Their eggs hatch, and the caterpillars eat until only the ribs of the leaves are left. What lies at the bottom is sieved, dried in the sun and roasted.\n\nNobody knows who first poured water on it. The usual guess is a family who opened an old basket, found the leaves gone and only black grains in their place, and couldn’t afford to throw them away. Chengbu says its tea was later sent to the emperor.",
+          "sourceIds": []
+        },
+        {
+          "key": "liubao",
+          "label": "The one that is really tea",
+          "text": "In Liubao the insects eat tea. They like the old tea wife best, the late autumn leaf that lies in the loft for years. Nobody has to bring them. A family opens the basket, sees holes in the leaves and black grains underneath, and has two teas.\n\nThe insect there is a small brown moth, Hydrillodes repugnalis.",
+          "sourceIds": [
+            "liubao-insect-tea-2024",
+            "sina-lao-cha-po-2018"
+          ]
+        },
+        {
+          "key": "science-why",
+          "label": "Fifty days of eating",
+          "text": "In 2026 researchers raised one of these caterpillars on hawk tea, the leaf of a wild laurel from the south-west. It needed fifty two or fifty three days to grow up, whatever it was given.\n\nBut it was fussy. They had made the same leaf four ways, like green tea, oolong, red tea and the old local way. On the green one more than a quarter of the caterpillars died in their first days, and the rest left much less behind. On the other three about nine in ten lived through that first stage.",
+          "sourceIds": [
+            "insect-tea-hawk-tea-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "inzatsu-131",
       "slug": "inzatsu-131",
       "kind": "cultivar",
@@ -9011,6 +9162,22 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "king-tree-story",
+          "label": "The man who cut down the king",
+          "text": "There is another story about a single great tree. High on Heishi, a mountain in Liubao, growing out of a crack in the cliff, there was a tree people called the King of Tea Trees. The trunk was about thirty centimetres through. The other tea in Liubao was said to be its children.\n\nThere was no doctor in the hills. When someone was very ill the family went up to the king, sometimes at night. A man was let down the cliff on a rope to pick a few leaves, and they were boiled for the sick. Many of them got better, and the stories spread. In the 1930s a temple to the god of tea was built nearby, and every spring and autumn people thanked him there.\n\nIn 1959, at a meeting of the commune, a committee member named Yi Xiecheng stood up and said he had cut it down. People were risking their necks on the cliff, he said, and then going home and spreading superstition. He had done it for their own good.\n\nNobody at the meeting said a word. In that year it may not have felt safe to. Most of Liubao only found out later that the king was gone.",
+          "sourceIds": [
+            "global-tea-hut-2017-12-p29"
+          ]
+        },
+        {
+          "key": "fifty-catties-story",
+          "label": "Fifty catties by morning",
+          "text": "Late in the autumn of 1936 a man came to Liubao to buy Xiadou, the tea from one mountain valley that Guangdong and Hong Kong would pay almost anything for. He had been sent by a senior man at the Hongkong and Shanghai Bank, who wanted presents for officials. He would take fifty catties, about twenty five kilos, and pay sixty dollars for each, far more than it was worth.\n\nXing Sheng was the house famous for it. Its tea master, Guo, let nobody watch him make it, and turned down gold bracelets from a rival who wanted to know how. That day he had not one leaf of it left, and the owner was away in Guangzhou.\n\nSo Guo had the buyer taken to the casino, and after that to the brothel. While the man was busy, he bought the tea from the shop that competed with him, at a high price, and his men sat up all night putting it into Xing Sheng’s baskets.\n\nIn the morning the buyer paid three thousand dollars and took it home. When word got round, Xiadou was more famous than ever.",
+          "sourceIds": [
+            "global-tea-hut-2017-12-p29"
+          ]
+        },
+        {
           "key": "land",
           "label": "Fog, sandy slopes and streams",
           "text": "Tea here grows on hills and low mountains of sandstone and shale, which break down into a loose, sandy, slightly acid soil. From autumn to spring the area is mostly wrapped in thick fog, and the higher western villages have a wide swing between day and night. Slope matters to local people. Leaf from ridges and hillsides is counted rich and fragrant, while leaf from flat fields fed with nitrogen comes out weak, and they call it tea from the belly of the fields.",
@@ -9042,6 +9209,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied.",
           "sourceIds": [
             "yao-liupao-2025"
+          ]
+        },
+        {
+          "key": "boats-history",
+          "label": "Thirteen boats, and a road with robbers",
+          "text": "At its busiest thirteen wooden boats worked the river out of Liubao. People call the way they went the tea boat road: small bamboo boats down to the town of Libu, then bigger wooden ones.\n\nThere was a second way out, on foot, over the mountains towards Wuzhou. It was about sixty five kilometres, steep and narrow, and robbers waited on it. Traders went in groups and paid men from a Wuzhou martial arts school to walk with them.",
+          "sourceIds": [
+            "global-tea-hut-2017-12-p29"
           ]
         },
         {
@@ -9138,6 +9313,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "longjing-altitude-2024",
             "longjing-peptides-2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "longji-tea",
+      "slug": "longji-tea",
+      "kind": "tea_type",
+      "label": "Longji tea",
+      "nativeName": "龙脊茶",
+      "parentId": "green",
+      "madeIn": [
+        "guangxi"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "guilin-daily-tea-2022"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Tea from the Dragon’s Backbone",
+          "text": "Longji means dragon’s backbone. It is the ridge in Longsheng, in the north of Guangxi, where rice terraces climb the mountain in hundreds of narrow steps. Zhuang and Yao villages sit among them, and above the rice there is tea.\n\nThe bushes are a large-leaf kind of the north of Guangxi, and they stand above 800 metres, where it is cool, wet and foggy. The tea has a light smell of fruit.",
+          "sourceIds": [
+            "guilin-daily-tea-2022"
+          ]
+        },
+        {
+          "key": "stone-story",
+          "label": "The villagers who took it to the prefecture",
+          "text": "They say an official from the court once walked up the terraces in ordinary clothes, came across the tea and couldn’t get over it. He had some sent to the palace. That was the start of the trouble.\n\nOnce the emperor was drinking Longji tea, it was taken instead of tax, and nobody was allowed to sell any at market. So the better the tea was, the less good it did the people who grew it.\n\nIn 1792 a villager named Pan Tianhong and some others had had enough. They wrote to the prefecture at Liuzhou. That November an answer came back. They had won. Longji could sell its own tea.\n\nThey didn’t leave it at a piece of paper. They had the order cut into stone and stood it up in one of the Longji villages. Its title says the old way is forbidden for ever.",
+          "sourceIds": [
+            "guilin-daily-tea-2022"
+          ]
+        },
+        {
+          "key": "liudong-story",
+          "label": "The neighbours did it too",
+          "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe stone used to stand in front of an old temple in the village of Qianxiang.",
+          "sourceIds": [
+            "guilin-daily-tea-2022"
           ]
         }
       ]
@@ -11609,6 +11825,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "oil-tea",
+      "slug": "oil-tea",
+      "kind": "leaf_grade",
+      "label": "Oil tea",
+      "nativeName": "油茶",
+      "classOf": "own",
+      "leaf": "green",
+      "sourceIds": [
+        "economic-daily-sanjiang-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Tea you eat",
+          "text": "Oil tea is a bowl of hot, salty, slightly bitter tea with food in it. The leaves are fried in oil, often with a handful of rice, until they smell toasted. Then they are pounded or simply boiled, and the green brown broth is poured over puffed rice, fried peanuts and beans.\n\nIt belongs to the Dong, the Yao and the Miao in the mountains where Guangxi, Hunan and Guizhou meet. They don’t say they make it or brew it. They say they beat it, da you cha.",
+          "sourceIds": []
+        },
+        {
+          "key": "one-chopstick",
+          "label": "One chopstick",
+          "text": "In a Dong house in Sanjiang you can’t have just one bowl. One is an insult. Three is the least a guest can drink.\n\nThe hostess fills the bowls and passes them round, and as soon as yours is empty it is filled again. To say you have had enough, you lay your chopstick across the top. Leave it anywhere else and another bowl is coming.\n\nIt really is one chopstick. In the old days a guest was given just one, to say that everyone at the fire was of one heart.\n\nAt New Year there are four bowls, and they have names. The first is empty, just the broth with its puffed rice. The second is round, with little rice balls in it. The third is square, with pieces of rice cake. The fourth is sweet.",
+          "sourceIds": []
+        },
+        {
+          "key": "gongcheng",
+          "label": "The hammer in the pan",
+          "text": "Further east, in Gongcheng, the Yao make it another way. The leaves go into a small, heavy iron pan with ginger and garlic, and are hammered there over the fire with a wooden mallet shaped like the number 7. Water goes in, it boils up, and it is strained and salted. Then more water goes on the same leaves and the hammering starts again.\n\nPeople there drink it for breakfast, and they have a way of remembering the rounds: the first is bitter, the second is rough, and the third and fourth are good oil tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "other-oil-tea",
+          "label": "The other oil tea",
+          "text": "The same two characters also name a tree. It is a camellia, a cousin of the tea bush, grown for its big oily seeds. Sanjiang has more than 41,000 hectares of it, far more than it has tea. So a bottle marked oil tea is cooking oil, and it is often what the leaves for the bowl are fried in.",
+          "sourceIds": [
+            "economic-daily-sanjiang-2020"
+          ]
+        }
+      ]
+    },
+    {
       "id": "oku-yutaka",
       "slug": "oku-yutaka",
       "kind": "cultivar",
@@ -13789,6 +14045,40 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "cns-wuzhou-aging-warehouse"
           ]
+        }
+      ]
+    },
+    {
+      "id": "sanjiang",
+      "slug": "sanjiang",
+      "kind": "tea_area",
+      "label": "Sanjiang",
+      "nativeName": "三江",
+      "parentId": "guangxi",
+      "leaf": "green",
+      "sourceIds": [
+        "peoples-daily-buyang-2019"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Sanjiang is",
+          "text": "Sanjiang means three rivers. It is a Dong county in the far north of Guangxi, where it meets Hunan and Guizhou, a place of wooden villages, drum towers and covered bridges built without nails.\n\nWinter is short, and the tea wakes up early. In some years the first green tea is ready in February, a week or more ahead of the famous gardens further north, and that is what Sanjiang sells: the first taste of spring. It is small, green and brisk.",
+          "sourceIds": []
+        },
+        {
+          "key": "buyang-story",
+          "label": "The village no one would marry into",
+          "text": "In the 1970s there was a song about Buyang. If you have a daughter, it went, don’t marry her into Buyang. The hills are poor, the water is thin and the slopes lie bare. No money, no grain, and in the end you go begging somewhere else.\n\nIn 1988 a person in Buyang lived on about 150 yuan a year. By then the village had begun to cut a road, clear the waste ground and plant tea. Thirty years later it was more than 15,000 yuan a head, and there were about 250 hectares of tea where the bare slopes had been.\n\nThe children of the first planters opened the gardens to visitors, and nearly a third of the village put money into guesthouses. Now people pay to come and see Buyang when the clouds lie below it in the morning.",
+          "sourceIds": [
+            "peoples-daily-buyang-2019"
+          ]
+        },
+        {
+          "key": "oil-tea-home",
+          "label": "What Sanjiang drinks at home",
+          "text": "The spring buds go to the shops. At home people drink oil tea, a hot salty bowl made from bigger leaf fried in oil and poured over puffed rice.",
+          "sourceIds": []
         }
       ]
     },
@@ -19713,6 +20003,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
   ],
   "sources": [
     {
+      "sourceId": "adinandra-nitida-2024",
+      "publisher": "Food Chemistry: X",
+      "publisherRoleLabel": "Original research",
+      "title": "Comparative study on the antioxidant efficacy of Adinandra nitida extracts in inhibiting lipid oxidation in edible oils",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402160/"
+    },
+    {
       "sourceId": "aged-new-white-mice-2026",
       "publisher": "Current Research in Food Science",
       "publisherRoleLabel": "Original research",
@@ -20314,6 +20613,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Xia WW and others",
       "publishedDate": "2026",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13091367/"
+    },
+    {
+      "sourceId": "economic-daily-sanjiang-2020",
+      "publisher": "Economic Daily, on The Paper",
+      "publisherRoleLabel": "News report",
+      "title": "Tea and rice in Sanjiang",
+      "author": "Tong Zheng, Zhou Xiaojun",
+      "publishedDate": "2020-07-24",
+      "url": "https://m.thepaper.cn/newsDetail_forward_8420382"
     },
     {
       "sourceId": "enwiki-ailao-mountains-2026",
@@ -21765,6 +22073,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192980/"
     },
     {
+      "sourceId": "guilin-daily-tea-2022",
+      "publisher": "Guilin Daily, on Sina",
+      "publisherRoleLabel": "News feature",
+      "title": "The teas Guilin was once famous for",
+      "author": "",
+      "publishedDate": "2022-06-17",
+      "url": "https://k.sina.cn/article_7517400647_1c0126e4705903lu6g.html"
+    },
+    {
       "sourceId": "guo-tieguanyin-benshan-2019",
       "publisher": "BMC Genomics",
       "publisherRoleLabel": "Original research",
@@ -21943,6 +22260,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://www.ihchina.cn/project_details/14616.html"
+    },
+    {
+      "sourceId": "insect-tea-hawk-tea-2026",
+      "publisher": "Insects",
+      "publisherRoleLabel": "Original research",
+      "title": "Effects of differently processed hawk tea on Aglossa dimidiata larval growth and insect tea composition and antioxidant activity",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://doi.org/10.3390/insects17111156"
     },
     {
       "sourceId": "japan-breeding-review-2026",
@@ -22159,6 +22485,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Kuo et al.",
       "publishedDate": "2011",
       "url": "https://europepmc.org/article/MED/20945506"
+    },
+    {
+      "sourceId": "laibin-daily-bainiu-2020",
+      "publisher": "Laibin Daily, on The Paper",
+      "publisherRoleLabel": "News report",
+      "title": "The mystery of Bainiu tea",
+      "author": "Wu Qingwen, Chen Qianli",
+      "publishedDate": "2020-06-13",
+      "url": "https://m.thepaper.cn/newsDetail_forward_7823926"
     },
     {
       "sourceId": "lapsang-enwiki",
@@ -22429,6 +22764,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Liu Zhi-Wei and colleagues",
       "publishedDate": "2017",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
+    },
+    {
+      "sourceId": "liubao-insect-tea-2024",
+      "publisher": "Food Chemistry",
+      "publisherRoleLabel": "Original research",
+      "title": "Liubao insect tea polyphenols ameliorate DSS-induced experimental colitis by protecting intestinal barrier and regulating intestinal microbiota",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://doi.org/10.1016/j.foodchem.2024.142156"
     },
     {
       "sourceId": "liupao-aging-2026",
@@ -22971,6 +23315,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm"
     },
     {
+      "sourceId": "peoples-daily-buyang-2019",
+      "publisher": "People’s Daily Overseas Edition",
+      "publisherRoleLabel": "Travel feature",
+      "title": "Buyang, a Dong village that smells of tea",
+      "author": "Wu Lianxun",
+      "publishedDate": "2019-11-15",
+      "url": "https://paper.people.com.cn/rmrbhwb/html/2019-11/15/content_1956041.htm"
+    },
+    {
       "sourceId": "peoples-daily-enshi-2023",
       "publisher": "People’s Daily",
       "publisherRoleLabel": "News report",
@@ -22996,6 +23349,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2022-02-24",
       "url": "https://paper.people.com.cn/hwbwap/html/2022-02/24/content_25904791.htm"
+    },
+    {
+      "sourceId": "peoples-digest-fei-xiaotong-2012",
+      "publisher": "People’s Digest",
+      "publisherRoleLabel": "Extract from a family memoir",
+      "title": "Fei Xiaotong: love buried deep in the Great Yao Mountains",
+      "author": "Fei Wan",
+      "publishedDate": "2012-07-01",
+      "url": "https://paper.people.com.cn/rmwz/html/2012-07/01/content_1101517.htm"
     },
     {
       "sourceId": "phoenix-mountain-wiki",
@@ -23421,6 +23783,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
     },
     {
+      "sourceId": "sina-lao-cha-po-2018",
+      "publisher": "Huang Lihua, on Sina",
+      "publisherRoleLabel": "Tea writer’s blog",
+      "title": "The old tea wife of Liubao",
+      "author": "",
+      "publishedDate": "2018-10-09",
+      "url": "https://blog.sina.com.cn/s/blog_53963c2b0102y13d.html"
+    },
+    {
       "sourceId": "sina-mansong-tears-2017",
       "publisher": "Sina Blog",
       "publisherRoleLabel": "Tea writer",
@@ -23482,6 +23853,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2011-10-31",
       "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
+    },
+    {
+      "sourceId": "sina-shiya-tea-2019",
+      "publisher": "A reader’s column, on Sina",
+      "publisherRoleLabel": "Personal essay",
+      "title": "The tea only monkeys could pick",
+      "author": "",
+      "publishedDate": "2019-12-05",
+      "url": "https://k.sina.cn/article_7068915843_1a557188300100m98c.html"
     },
     {
       "sourceId": "sina-small-yellow-mark-2013",
@@ -23572,6 +23952,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2024-10-23",
       "url": "https://m.sohu.com/a/819359003_120516263"
+    },
+    {
+      "sourceId": "sohu-farmhouse-liubao-2017",
+      "publisher": "Home of Liu Bao Tea, on Sohu",
+      "publisherRoleLabel": "Interview",
+      "title": "Li Jianbin on farmhouse Liu Bao",
+      "author": "",
+      "publishedDate": "2017-05-20",
+      "url": "https://m.sohu.com/n/493812369/"
+    },
+    {
+      "sourceId": "sohu-farmhouse-market-2017",
+      "publisher": "Home of Liu Bao Tea, on Sohu",
+      "publisherRoleLabel": "Market report",
+      "title": "Half a year among the makers of farmhouse Liu Bao",
+      "author": "",
+      "publishedDate": "2017-11-20",
+      "url": "https://www.sohu.com/a/205482530_627293"
     },
     {
       "sourceId": "sohu-fengqing-tree-2016",

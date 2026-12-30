@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2013-06-p2",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Four Seasons Oolong, Spring 2013, Ming Jian, Taiwan",
+    "author": "",
+    "publishedDate": "2013-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2013-09-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Spring 2013, Zhen Yan Rou Gui",
+    "author": "",
+    "publishedDate": "2013-09",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2013-11-p03",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -883,24 +901,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisherRoleLabel": "Specialist editorial",
     "title": "The Garden Grades of Cliff Tea",
     "author": "Wu De",
-    "publishedDate": "2019-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-09-p45",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Poetic Names of Cliff Tea",
-    "author": "Wu De",
-    "publishedDate": "2019-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-09-p55",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Wuyi Cliff Tea: Traditional Hand-Processing",
-    "author": "Huang Xian Geng",
     "publishedDate": "2019-09",
     "url": "https://globalteahut.org"
   }

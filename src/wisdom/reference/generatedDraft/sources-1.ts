@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "adinandra-nitida-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparative study on the antioxidant efficacy of Adinandra nitida extracts in inhibiting lipid oxidation in edible oils",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402160/"
+  },
+  {
     "sourceId": "aged-new-white-mice-2026",
     "publisher": "Current Research in Food Science",
     "publisherRoleLabel": "Original research",
@@ -653,6 +662,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13091367/"
   },
   {
+    "sourceId": "economic-daily-sanjiang-2020",
+    "publisher": "Economic Daily, on The Paper",
+    "publisherRoleLabel": "News report",
+    "title": "Tea and rice in Sanjiang",
+    "author": "Tong Zheng, Zhou Xiaojun",
+    "publishedDate": "2020-07-24",
+    "url": "https://m.thepaper.cn/newsDetail_forward_8420382"
+  },
+  {
     "sourceId": "ecristatum-black-tea-2023",
     "publisher": "Frontiers in Microbiology",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -884,24 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "A Handful of Leaves, by Wu De, Global Tea Hut, November 2012",
     "author": "",
     "publishedDate": "2012-11",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2013-06-p2",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Four Seasons Oolong, Spring 2013, Ming Jian, Taiwan",
-    "author": "",
-    "publishedDate": "2013-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2013-09-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Spring 2013, Zhen Yan Rou Gui",
-    "author": "",
-    "publishedDate": "2013-09",
     "url": "https://globalteahut.org"
   }
 ];

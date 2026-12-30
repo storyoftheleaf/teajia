@@ -5,6 +5,78 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "puerh-aroma-regions-2025",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Characterization of primary aroma compounds in Pu-erh raw tea sourced from various regions using gas chromatography-mass spectrometry and headspace solid-phase microextraction",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11673521/"
+  },
+  {
+    "sourceId": "puerh-containers-2026",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "A novel perspective on the aging of raw Pu-erh tea: the impact of different storage containers on flavor quality",
+    "author": "Tian D and others",
+    "publishedDate": "2026-06",
+    "url": "https://europepmc.org/article/MED/42562509"
+  },
+  {
+    "sourceId": "puerh-origin-isotopes-foods-2024",
+    "publisher": "Foods (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Effects of Geographical Origin and Tree Age on the Stable Isotopes and Multi-Elements of Pu-erh Tea (Chen, Liao, Qian, Zou et al.)",
+    "author": "",
+    "publishedDate": "2024-02-02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10855849/"
+  },
+  {
+    "sourceId": "puerh-origin-isotopes-sites-2024",
+    "publisher": "Foods (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Effects of Geographical Origin and Tree Age on the Stable Isotopes and Multi-Elements of Pu-erh Tea (Chen, Liao, Qian, Zou et al.)",
+    "author": "",
+    "publishedDate": "2024-02-02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10855849/"
+  },
+  {
+    "sourceId": "purple-leaf-multiomics-2024",
+    "publisher": "Plants",
+    "publisherRoleLabel": "Original research",
+    "title": "Multi-Omics Research Accelerates the Clarification of the Formation Mechanism and the Influence of Leaf Color Variation in Tea Plants",
+    "author": "Yan-Gen Fan et al.",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857240/"
+  },
+  {
+    "sourceId": "qianjiazhai-laser-scan-2025",
+    "publisher": "Plants (MDPI)",
+    "publisherRoleLabel": "Original research",
+    "title": "Stand Structure Extraction and Analysis of Camellia taliensis Communities in Qianjiazhai, Ailao Mountain, China, Based on Backpack Laser Scanning",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://www.mdpi.com/2223-7747/14/16/2485"
+  },
+  {
+    "sourceId": "qidan-kinetics-2025",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Formation Mechanisms and Kinetic Modeling of Key Aroma Compounds During Qidan Tea Roasting",
+    "author": "Gao X and others",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191808/"
+  },
+  {
+    "sourceId": "qidan-roast-aroma-2024",
+    "publisher": "Foods (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Dynamic Changes in Qidan Aroma during Roasting: Characterization of Aroma Compounds and Their Kinetic Fitting (Wang, Duan, Song)",
+    "author": "",
+    "publishedDate": "2024-05-22",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11172064/"
+  },
+  {
     "sourceId": "qilan-wuyi-hainan-2026",
     "publisher": "Foods",
     "publisherRoleLabel": "Original research",
@@ -257,6 +329,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
   },
   {
+    "sourceId": "sina-lao-cha-po-2018",
+    "publisher": "Huang Lihua, on Sina",
+    "publisherRoleLabel": "Tea writer’s blog",
+    "title": "The old tea wife of Liubao",
+    "author": "",
+    "publishedDate": "2018-10-09",
+    "url": "https://blog.sina.com.cn/s/blog_53963c2b0102y13d.html"
+  },
+  {
     "sourceId": "sina-mansong-tears-2017",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -318,6 +399,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2011-10-31",
     "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
+  },
+  {
+    "sourceId": "sina-shiya-tea-2019",
+    "publisher": "A reader’s column, on Sina",
+    "publisherRoleLabel": "Personal essay",
+    "title": "The tea only monkeys could pick",
+    "author": "",
+    "publishedDate": "2019-12-05",
+    "url": "https://k.sina.cn/article_7068915843_1a557188300100m98c.html"
   },
   {
     "sourceId": "sina-small-yellow-mark-2013",
@@ -408,6 +498,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-10-23",
     "url": "https://m.sohu.com/a/819359003_120516263"
+  },
+  {
+    "sourceId": "sohu-farmhouse-liubao-2017",
+    "publisher": "Home of Liu Bao Tea, on Sohu",
+    "publisherRoleLabel": "Interview",
+    "title": "Li Jianbin on farmhouse Liu Bao",
+    "author": "",
+    "publishedDate": "2017-05-20",
+    "url": "https://m.sohu.com/n/493812369/"
+  },
+  {
+    "sourceId": "sohu-farmhouse-market-2017",
+    "publisher": "Home of Liu Bao Tea, on Sohu",
+    "publisherRoleLabel": "Market report",
+    "title": "Half a year among the makers of farmhouse Liu Bao",
+    "author": "",
+    "publishedDate": "2017-11-20",
+    "url": "https://www.sohu.com/a/205482530_627293"
   },
   {
     "sourceId": "sohu-fengqing-tree-2016",
@@ -795,113 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Meegahakumbura et al.",
     "publishedDate": "2018-01",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788969/"
-  },
-  {
-    "sourceId": "tea-self-incompatibility-2016",
-    "publisher": "Scientific Reports (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Transcriptome analysis reveals self-incompatibility in the tea plant might be under gametophytic control",
-    "author": "",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869358/"
-  },
-  {
-    "sourceId": "tea-shading-2022",
-    "publisher": "International Journal of Molecular Sciences",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Effect of Shading on the Morphological, Physiological, and Biochemical Characteristics as Well as the Transcriptome of Matcha Green Tea",
-    "author": "",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9696345/"
-  },
-  {
-    "sourceId": "tea-shoot-angle-2021",
-    "publisher": "BMC Plant Biology (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "CsLAZY1 mediates shoot gravitropism and branch angle in tea plants",
-    "author": "",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8164267/"
-  },
-  {
-    "sourceId": "tea-society-enshi-yulu-2020",
-    "publisher": "China Tea Science Society",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Enshi Yulu and Japanese gyokuro",
-    "author": "",
-    "publishedDate": "2020",
-    "url": "https://m.thepaper.cn/newsDetail_forward_8130184"
-  },
-  {
-    "sourceId": "tea-society-lushan-2021",
-    "publisher": "China Tea Science Society",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Lushan Yunwu, a famous tea of history",
-    "author": "Huang Jigang",
-    "publishedDate": "2021",
-    "url": "https://m.thepaper.cn/newsDetail_forward_15143545"
-  },
-  {
-    "sourceId": "tea-ssr-map-2014",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Construction of a SSR-based genetic map and identification of QTLs for catechins content in tea plant",
-    "author": "Ma, J.-Q. et al.",
-    "publishedDate": "2014",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3968092/"
-  },
-  {
-    "sourceId": "teadb-greater-yiwu",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Eastern Xishuangbanna, Mengla County, Yiwu and Youle",
-    "author": "James",
-    "publishedDate": "2014-09-13",
-    "url": "https://teadb.org/mengla-county-yiwu/"
-  },
-  {
-    "sourceId": "teadb-lincang",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Lincang",
-    "author": "James",
-    "publishedDate": "2015-02-07",
-    "url": "https://teadb.org/lincang/"
-  },
-  {
-    "sourceId": "teadb-menghai-county",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Western Xishuangbanna, Menghai County",
-    "author": "James",
-    "publishedDate": "2014-10-11",
-    "url": "https://teadb.org/menghai-county/"
-  },
-  {
-    "sourceId": "teadb-yunnan-overview",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Yunnan Overview",
-    "author": "James",
-    "publishedDate": "2014-12-27",
-    "url": "https://teadb.org/yunnan/"
-  },
-  {
-    "sourceId": "teaguardian-raw-cooked-puer",
-    "publisher": "Tea Guardian",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Raw Puer or Cooked Puer?",
-    "author": "Leo Kwan",
-    "publishedDate": "",
-    "url": "https://www.teaguardian.com/what-is-tea/raw-puer-or-cooked-puer/"
-  },
-  {
-    "sourceId": "teajia-mahei-red",
-    "publisher": "Teajia",
-    "publisherRoleLabel": "Shop collection record",
-    "title": "Mahei Gushu Red",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.teajia.com/shop/product/mahei-gushu-red"
   }
 ];

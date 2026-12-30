@@ -320,6 +320,51 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "dayao-mountain",
+    "slug": "dayao-mountain",
+    "kind": "tea_area",
+    "label": "Dayao Mountain",
+    "visibility": "public",
+    "nativeName": "大瑶山",
+    "parentId": "guangxi",
+    "leaf": "green",
+    "sourceIds": [
+      "adinandra-nitida-2024",
+      "laibin-daily-bainiu-2020",
+      "peoples-digest-fei-xiaotong-2012",
+      "sina-shiya-tea-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Dayao Mountain is",
+        "sourceIds": []
+      },
+      {
+        "key": "coin-story",
+        "label": "Chewing the money",
+        "sourceIds": [
+          "laibin-daily-bainiu-2020"
+        ]
+      },
+      {
+        "key": "cliff-tea",
+        "label": "The cliff tea that isn’t tea",
+        "sourceIds": [
+          "adinandra-nitida-2024",
+          "sina-shiya-tea-2019"
+        ]
+      },
+      {
+        "key": "tiger-trap-story",
+        "label": "A hundred and eight days",
+        "sourceIds": [
+          "peoples-digest-fei-xiaotong-2012"
+        ]
+      }
+    ]
+  },
+  {
     "id": "dian-hong",
     "slug": "dian-hong",
     "kind": "tea_type",
@@ -651,6 +696,58 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "farmhouse-liu-bao",
+    "slug": "farmhouse-liu-bao",
+    "kind": "leaf_grade",
+    "label": "Farmhouse Liu Bao",
+    "visibility": "public",
+    "nativeName": "农家六堡茶",
+    "parentId": "liu-bao",
+    "classOf": "liu-bao",
+    "leaf": "dark",
+    "sourceIds": [
+      "sina-lao-cha-po-2018",
+      "sohu-farmhouse-liubao-2017",
+      "sohu-farmhouse-market-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Liu Bao that never went to a factory",
+        "sourceIds": [
+          "sohu-farmhouse-market-2017"
+        ]
+      },
+      {
+        "key": "chicken-story",
+        "label": "White chicken and soy sauce chicken",
+        "sourceIds": [
+          "sohu-farmhouse-market-2017"
+        ]
+      },
+      {
+        "key": "old-tea-wife",
+        "label": "The old tea wife",
+        "sourceIds": [
+          "sina-lao-cha-po-2018",
+          "sohu-farmhouse-liubao-2017"
+        ]
+      },
+      {
+        "key": "kitchen-smoke",
+        "label": "Smoke from the stove",
+        "sourceIds": [
+          "sohu-farmhouse-liubao-2017"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "fengqing",
     "slug": "fengqing",
     "kind": "tea_area",
@@ -839,95 +936,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "story",
         "label": "Once called emperor tea",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "fu-brick",
-    "slug": "fu-brick",
-    "kind": "leaf_grade",
-    "label": "Fu brick",
-    "visibility": "public",
-    "nativeName": "茯砖茶",
-    "classOf": "dark",
-    "leaf": "dark",
-    "sourceIds": [
-      "xiang-2022",
-      "xiao-2022",
-      "yan-2026",
-      "zhao-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What sets Fu brick apart",
-        "sourceIds": [
-          "xiang-2022"
-        ]
-      },
-      {
-        "key": "raw-leaf-why",
-        "label": "Why the raw leaf matters to the flower",
-        "sourceIds": [
-          "zhao-2025"
-        ]
-      },
-      {
-        "key": "where-made",
-        "label": "Not only one province",
-        "sourceIds": [
-          "xiao-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "xiao-2022",
-          "yan-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "fuding",
-    "slug": "fuding",
-    "kind": "major_region",
-    "label": "Fuding",
-    "visibility": "public",
-    "nativeName": "福鼎",
-    "parentId": "fujian",
-    "leaf": "white",
-    "sourceIds": [
-      "baimudan-origin-2024"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Fuding is",
-        "sourceIds": []
-      },
-      {
-        "key": "why-it-matters",
-        "label": "Why people value Fuding",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Fuding is known for",
-        "sourceIds": [
-          "baimudan-origin-2024"
-        ]
-      },
-      {
-        "key": "inside-fuding",
-        "label": "Taimu, Bailin and the other districts",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Fuding on a label",
         "sourceIds": []
       }
     ]

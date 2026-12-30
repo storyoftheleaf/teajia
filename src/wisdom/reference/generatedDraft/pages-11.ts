@@ -5,6 +5,267 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mei-zhan",
+    "slug": "mei-zhan",
+    "kind": "cultivar",
+    "label": "Mei Zhan",
+    "visibility": "public",
+    "nativeName": "梅占",
+    "growsIn": "anxi",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2018-08-p4",
+      "he-suitability-2022",
+      "lin-meizhan-2022",
+      "ou-meizhan-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "One bush, many teas",
+        "sourceIds": [
+          "he-suitability-2022"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A name read off a doorway",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "global-tea-hut-2018-08-p4"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "Upright, with long joints",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "Where it shows up",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "lin-meizhan-2022"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "A scent that follows the bush",
+        "sourceIds": [
+          "he-suitability-2022",
+          "ou-meizhan-2025"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "ou-meizhan-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meiryoku",
+    "slug": "meiryoku",
+    "kind": "cultivar",
+    "label": "Meiryoku",
+    "visibility": "public",
+    "nativeName": "めいりょく",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Meiryoku is",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "What growers see in it",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage-why",
+        "label": "A father who may not be the one on record",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mengding-ganlu-green",
+    "slug": "mengding-ganlu-green",
+    "kind": "tea_type",
+    "label": "Mengding Ganlu",
+    "visibility": "public",
+    "nativeName": "蒙顶甘露",
+    "parentId": "green",
+    "madeIn": [
+      "mengding-mountain-ya-an"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "mengding-green-aroma-2025",
+      "mengshan-ganlu-aroma-2014",
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The sweet dew of Meng Mountain",
+        "sourceIds": [
+          "wikipedia-mengding-ganlu-en"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Three pannings, three rollings",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "An old name on a remade tea",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma-why",
+        "label": "What a sweet dew smells of",
+        "sourceIds": [
+          "mengding-green-aroma-2025",
+          "mengshan-ganlu-aroma-2014"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "mengding-huangya",
+    "slug": "mengding-huangya",
+    "kind": "tea_type",
+    "label": "Mengding Huangya",
+    "visibility": "public",
+    "nativeName": "蒙顶黄芽",
+    "parentId": "yellow",
+    "madeIn": [
+      "mengding-mountain-ya-an"
+    ],
+    "leaf": "yellow",
+    "sourceIds": [
+      "mengding-bud-yellow-aroma-2026",
+      "mengding-bud-yellow-taste-2026",
+      "wiki-mengding-huangya-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The yellow bud of Mengding",
+        "sourceIds": [
+          "mengding-bud-yellow-taste-2026",
+          "wiki-mengding-huangya-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Three yellowings, three fryings",
+        "sourceIds": [
+          "mengding-bud-yellow-aroma-2026",
+          "mengding-bud-yellow-taste-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From tribute to the Republic",
+        "sourceIds": [
+          "mengding-bud-yellow-aroma-2026",
+          "mengding-bud-yellow-taste-2026",
+          "wiki-mengding-huangya-zh"
+        ]
+      },
+      {
+        "key": "sweetness-why",
+        "label": "Which round does the work",
+        "sourceIds": [
+          "mengding-bud-yellow-aroma-2026",
+          "mengding-bud-yellow-taste-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "mengding-bud-yellow-aroma-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mengding-mountain-ya-an",
+    "slug": "mengding-mountain-ya-an",
+    "kind": "tea_area",
+    "label": "Mengding Mountain",
+    "visibility": "public",
+    "nativeName": "蒙顶山",
+    "parentId": "ya-an",
+    "leaf": "green",
+    "sourceIds": [
+      "lushan-altitude-2026",
+      "mengding-bud-yellow-taste-2026",
+      "wikipedia-mengding-ganlu-en",
+      "wikipedia-mengding-shan-zh"
+    ],
+    "sections": [
+      {
+        "key": "five-peaks",
+        "label": "Five peaks in Mingshan",
+        "sourceIds": [
+          "wikipedia-mengding-shan-zh"
+        ]
+      },
+      {
+        "key": "seven-bushes-history",
+        "label": "Seven bushes and a title",
+        "sourceIds": [
+          "wikipedia-mengding-ganlu-en"
+        ]
+      },
+      {
+        "key": "tribute-history",
+        "label": "Three hundred and sixty leaves",
+        "sourceIds": [
+          "mengding-bud-yellow-taste-2026",
+          "wikipedia-mengding-ganlu-en"
+        ]
+      },
+      {
+        "key": "many-teas",
+        "label": "One mountain, several teas",
+        "sourceIds": [
+          "mengding-bud-yellow-taste-2026",
+          "wikipedia-mengding-ganlu-en"
+        ]
+      },
+      {
+        "key": "cloud-why",
+        "label": "What cloud and height do",
+        "sourceIds": [
+          "lushan-altitude-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "menghai-county",
     "slug": "menghai-county",
     "kind": "tea_area",
@@ -680,273 +941,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Green hills and their people",
         "sourceIds": [
           "wikipedia-moc-chau"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "moonlight-white",
-    "slug": "moonlight-white",
-    "kind": "tea_type",
-    "label": "Moonlight White",
-    "visibility": "public",
-    "nativeName": "月光白",
-    "parentId": "white",
-    "madeIn": [
-      "jinggu"
-    ],
-    "leaf": "white",
-    "sourceIds": [
-      "global-tea-hut-2016-04-p03",
-      "sina-moonlight-white-2019",
-      "sohu-moonlight-white-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Black on one side, white on the other",
-        "sourceIds": [
-          "sina-moonlight-white-2019",
-          "sohu-moonlight-white-2016"
-        ]
-      },
-      {
-        "key": "name-story",
-        "label": "The basket somebody forgot",
-        "sourceIds": [
-          "sohu-moonlight-white-2016"
-        ]
-      },
-      {
-        "key": "pu-er-years",
-        "label": "The years it was sold as pu’er",
-        "sourceIds": [
-          "sina-moonlight-white-2019"
-        ]
-      },
-      {
-        "key": "darker-cup",
-        "label": "Why some of it pours almost red",
-        "sourceIds": [
-          "global-tea-hut-2016-04-p03"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mother-tree",
-    "slug": "mother-tree",
-    "kind": "leaf_grade",
-    "label": "Mother tree",
-    "visibility": "public",
-    "nativeName": "母树",
-    "classOf": "any",
-    "leaf": "oolong-dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What mother tree means",
-        "sourceIds": []
-      },
-      {
-        "key": "where",
-        "label": "Where the word is used",
-        "sourceIds": []
-      },
-      {
-        "key": "why-valued",
-        "label": "Why it is prized",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mushroom-tuo",
-    "slug": "mushroom-tuo",
-    "kind": "leaf_grade",
-    "label": "Mushroom tuo (jincha)",
-    "visibility": "public",
-    "nativeName": "紧茶",
-    "classOf": "puer",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2020-05-p5",
-      "wang-xin-panchen-2016",
-      "wikipedia-puer",
-      "wikipedia-zh-puer"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A tuo with a stem",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "wikipedia-puer",
-          "wikipedia-zh-puer"
-        ]
-      },
-      {
-        "key": "panchen-story",
-        "label": "The Panchen Lama's tea",
-        "sourceIds": [
-          "wang-xin-panchen-2016"
-        ]
-      },
-      {
-        "key": "tibet",
-        "label": "Made for Tibet",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2020-05-p5"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "muzha",
-    "slug": "muzha",
-    "kind": "tea_area",
-    "label": "Muzha",
-    "visibility": "public",
-    "nativeName": "木柵",
-    "parentId": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Muzha is",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Tieguanyin came to Muzha",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "The tea Muzha is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "visiting",
-        "label": "Visiting the tea hills",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Muzha on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "myanmar",
-    "slug": "myanmar",
-    "kind": "major_region",
-    "label": "Myanmar",
-    "visibility": "public",
-    "nativeName": "မြန်မာ",
-    "leaf": "green",
-    "sourceIds": [
-      "myanmar-tea-shops-2024",
-      "wikipedia-lahpet-2026"
-    ],
-    "sections": [
-      {
-        "key": "lahpet-story",
-        "label": "The country that eats its tea",
-        "sourceIds": [
-          "myanmar-tea-shops-2024",
-          "wikipedia-lahpet-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "naka",
-    "slug": "naka",
-    "kind": "tea_area",
-    "label": "Naka",
-    "visibility": "public",
-    "nativeName": "那卡",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15",
-      "global-tea-hut-2018-03-p45",
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A Lahu village on Mengsong",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04"
-        ]
-      },
-      {
-        "key": "mengsong-mountain",
-        "label": "Mengsong, and which Mengsong",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15",
-          "wang-xishuangbanna-metabolomics-2026"
-        ]
-      },
-      {
-        "key": "trees",
-        "label": "Small leaves on rocky ground",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Bamboo tubes and tribute",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "school-story",
-        "label": "Six hours to school, with tea to trade",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "against-neighbours",
-        "label": "The fragrant one",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15",
-          "global-tea-hut-2018-03-p45"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why no two trees match",
-        "sourceIds": [
-          "assamica-ancient-trees-plant-diversity-2024",
-          "global-tea-hut-2018-03-p04"
         ]
       }
     ]

@@ -529,6 +529,14 @@
       "cn": "黑茶"
     },
     {
+      "id": "dayao-mountain",
+      "label": "Dayao Mountain",
+      "kind": "tea_area",
+      "cn": "大瑶山",
+      "leaf": "green",
+      "parent": "guangxi"
+    },
+    {
       "id": "dian-hong",
       "label": "Dian Hong (Yunnan red)",
       "kind": "tea_type",
@@ -580,6 +588,15 @@
       "cn": "恩施玉露",
       "leaf": "green-needle",
       "parent": "green"
+    },
+    {
+      "id": "farmhouse-liu-bao",
+      "label": "Farmhouse Liu Bao",
+      "kind": "leaf_grade",
+      "cn": "农家六堡茶",
+      "leaf": "dark",
+      "parent": "liu-bao",
+      "kindOf": "liu-bao"
     },
     {
       "id": "fengqing",
@@ -1036,6 +1053,14 @@
       "country": "india"
     },
     {
+      "id": "insect-tea",
+      "label": "Insect tea",
+      "kind": "leaf_grade",
+      "cn": "虫茶",
+      "leaf": "dark",
+      "open": "own"
+    },
+    {
       "id": "inzatsu-131",
       "label": "Inzatsu 131",
       "kind": "cultivar",
@@ -1423,6 +1448,17 @@
       "growsIn": "west-lake-hangzhou"
     },
     {
+      "id": "longji-tea",
+      "label": "Longji tea",
+      "kind": "tea_type",
+      "cn": "龙脊茶",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "guangxi"
+      ]
+    },
+    {
       "id": "longjing",
       "label": "Longjing (Dragon Well)",
       "kind": "tea_type",
@@ -1801,6 +1837,14 @@
       "country": "vietnam"
     },
     {
+      "id": "oil-tea",
+      "label": "Oil tea",
+      "kind": "leaf_grade",
+      "cn": "油茶",
+      "leaf": "green",
+      "open": "own"
+    },
+    {
       "id": "oku-yutaka",
       "label": "Oku Yutaka",
       "kind": "cultivar",
@@ -2141,6 +2185,14 @@
       "kind": "named_tea",
       "cn": "三鹤六堡茶",
       "kindOf": "liu-bao"
+    },
+    {
+      "id": "sanjiang",
+      "label": "Sanjiang",
+      "kind": "tea_area",
+      "cn": "三江",
+      "leaf": "green",
+      "parent": "guangxi"
     },
     {
       "id": "sencha",

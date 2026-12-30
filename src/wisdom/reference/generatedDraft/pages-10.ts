@@ -5,6 +5,289 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "liubao-town",
+    "slug": "liubao-town",
+    "kind": "tea_area",
+    "label": "Liubao town",
+    "visibility": "public",
+    "nativeName": "六堡镇",
+    "parentId": "cangwu",
+    "leaf": "dark",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p17",
+      "global-tea-hut-2016-12-p43",
+      "global-tea-hut-2017-12-p15",
+      "global-tea-hut-2017-12-p29",
+      "wiki-liubao-town-zh",
+      "xiangcun-zhu-xuelan-2026",
+      "yao-liupao-2025"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A town of many villages",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p15",
+          "wiki-liubao-town-zh"
+        ]
+      },
+      {
+        "key": "black-stone-story",
+        "label": "The two trees at Black Stone",
+        "sourceIds": [
+          "global-tea-hut-2016-12-p17"
+        ]
+      },
+      {
+        "key": "shanping-history",
+        "label": "The girl who was not meant to learn",
+        "sourceIds": [
+          "xiangcun-zhu-xuelan-2026"
+        ]
+      },
+      {
+        "key": "king-tree-story",
+        "label": "The man who cut down the king",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p29"
+        ]
+      },
+      {
+        "key": "fifty-catties-story",
+        "label": "Fifty catties by morning",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p29"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Fog, sandy slopes and streams",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p15"
+        ]
+      },
+      {
+        "key": "named-places",
+        "label": "The names on old baskets",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p15",
+          "global-tea-hut-2017-12-p29"
+        ]
+      },
+      {
+        "key": "old-population",
+        "label": "The original Liubao bush",
+        "sourceIds": [
+          "global-tea-hut-2016-12-p17",
+          "global-tea-hut-2017-12-p15"
+        ]
+      },
+      {
+        "key": "old-population-why",
+        "label": "A borrowed set of genes",
+        "sourceIds": [
+          "yao-liupao-2025"
+        ]
+      },
+      {
+        "key": "boats-history",
+        "label": "Thirteen boats, and a road with robbers",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p29"
+        ]
+      },
+      {
+        "key": "tea-street-history",
+        "label": "Hekou Street",
+        "sourceIds": [
+          "global-tea-hut-2016-12-p43",
+          "global-tea-hut-2017-12-p29"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "long-jing-43",
+    "slug": "long-jing-43",
+    "kind": "cultivar",
+    "label": "Long Jing No. 43",
+    "visibility": "public",
+    "nativeName": "龙井43号",
+    "growsIn": "west-lake-hangzhou",
+    "leaf": "green",
+    "sourceIds": [
+      "longjing-peptides-2025",
+      "wang-2020-longjing43-genome"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Longjing 43 is",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "Why gardens plant it",
+        "sourceIds": [
+          "wang-2020-longjing43-genome"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "The clone and the crowd, measured",
+        "sourceIds": [
+          "longjing-peptides-2025"
+        ]
+      },
+      {
+        "key": "genome-why",
+        "label": "The bush whose genome was read",
+        "sourceIds": [
+          "wang-2020-longjing43-genome"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "long-jing-qunti-zhong",
+    "slug": "long-jing-qunti-zhong",
+    "kind": "cultivar",
+    "label": "Long Jing Qunti (seed grown population)",
+    "visibility": "public",
+    "nativeName": "龙井群体种",
+    "growsIn": "west-lake-hangzhou",
+    "leaf": "green",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023",
+      "longjing-altitude-2024",
+      "longjing-peptides-2025",
+      "wiki-xihu-longjing-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Qunti means",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh"
+        ]
+      },
+      {
+        "key": "seed-why",
+        "label": "Why no two bushes match",
+        "sourceIds": [
+          "lei-biluochun-gwas-2023"
+        ]
+      },
+      {
+        "key": "leaf",
+        "label": "Beside Number 43",
+        "sourceIds": [
+          "longjing-altitude-2024",
+          "longjing-peptides-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "longji-tea",
+    "slug": "longji-tea",
+    "kind": "tea_type",
+    "label": "Longji tea",
+    "visibility": "public",
+    "nativeName": "龙脊茶",
+    "parentId": "green",
+    "madeIn": [
+      "guangxi"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "guilin-daily-tea-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea from the Dragon’s Backbone",
+        "sourceIds": [
+          "guilin-daily-tea-2022"
+        ]
+      },
+      {
+        "key": "stone-story",
+        "label": "The villagers who took it to the prefecture",
+        "sourceIds": [
+          "guilin-daily-tea-2022"
+        ]
+      },
+      {
+        "key": "liudong-story",
+        "label": "The neighbours did it too",
+        "sourceIds": [
+          "guilin-daily-tea-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "longjing",
+    "slug": "longjing",
+    "kind": "tea_type",
+    "label": "Longjing (Dragon Well)",
+    "visibility": "public",
+    "nativeName": "龙井",
+    "parentId": "green",
+    "madeIn": [
+      "west-lake-hangzhou"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2019-07-p49",
+      "longjing-flat-aroma-2024",
+      "wiki-longjing-zh",
+      "wiki-xihu-longjing-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Longjing is",
+        "sourceIds": [
+          "wiki-longjing-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "One pan, no rolling",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Temple tea to tribute",
+        "sourceIds": [
+          "global-tea-hut-2019-07-p49",
+          "wiki-longjing-zh"
+        ]
+      },
+      {
+        "key": "bushes",
+        "label": "Old seed bushes and Number 43",
+        "sourceIds": []
+      },
+      {
+        "key": "chestnut-why",
+        "label": "Where the chestnut smell comes from",
+        "sourceIds": [
+          "longjing-flat-aroma-2024"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "luan-guapian",
     "slug": "luan-guapian",
     "kind": "tea_type",
@@ -697,267 +980,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mei-zhan",
-    "slug": "mei-zhan",
-    "kind": "cultivar",
-    "label": "Mei Zhan",
-    "visibility": "public",
-    "nativeName": "梅占",
-    "growsIn": "anxi",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4",
-      "he-suitability-2022",
-      "lin-meizhan-2022",
-      "ou-meizhan-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "One bush, many teas",
-        "sourceIds": [
-          "he-suitability-2022"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A name read off a doorway",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "global-tea-hut-2018-08-p4"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "Upright, with long joints",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Where it shows up",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "lin-meizhan-2022"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "A scent that follows the bush",
-        "sourceIds": [
-          "he-suitability-2022",
-          "ou-meizhan-2025"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "ou-meizhan-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "meiryoku",
-    "slug": "meiryoku",
-    "kind": "cultivar",
-    "label": "Meiryoku",
-    "visibility": "public",
-    "nativeName": "めいりょく",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Meiryoku is",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "What growers see in it",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage-why",
-        "label": "A father who may not be the one on record",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mengding-ganlu-green",
-    "slug": "mengding-ganlu-green",
-    "kind": "tea_type",
-    "label": "Mengding Ganlu",
-    "visibility": "public",
-    "nativeName": "蒙顶甘露",
-    "parentId": "green",
-    "madeIn": [
-      "mengding-mountain-ya-an"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "mengding-green-aroma-2025",
-      "mengshan-ganlu-aroma-2014",
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The sweet dew of Meng Mountain",
-        "sourceIds": [
-          "wikipedia-mengding-ganlu-en"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Three pannings, three rollings",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "An old name on a remade tea",
-        "sourceIds": []
-      },
-      {
-        "key": "aroma-why",
-        "label": "What a sweet dew smells of",
-        "sourceIds": [
-          "mengding-green-aroma-2025",
-          "mengshan-ganlu-aroma-2014"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mengding-huangya",
-    "slug": "mengding-huangya",
-    "kind": "tea_type",
-    "label": "Mengding Huangya",
-    "visibility": "public",
-    "nativeName": "蒙顶黄芽",
-    "parentId": "yellow",
-    "madeIn": [
-      "mengding-mountain-ya-an"
-    ],
-    "leaf": "yellow",
-    "sourceIds": [
-      "mengding-bud-yellow-aroma-2026",
-      "mengding-bud-yellow-taste-2026",
-      "wiki-mengding-huangya-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The yellow bud of Mengding",
-        "sourceIds": [
-          "mengding-bud-yellow-taste-2026",
-          "wiki-mengding-huangya-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Three yellowings, three fryings",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From tribute to the Republic",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026",
-          "wiki-mengding-huangya-zh"
-        ]
-      },
-      {
-        "key": "sweetness-why",
-        "label": "Which round does the work",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mengding-mountain-ya-an",
-    "slug": "mengding-mountain-ya-an",
-    "kind": "tea_area",
-    "label": "Mengding Mountain",
-    "visibility": "public",
-    "nativeName": "蒙顶山",
-    "parentId": "ya-an",
-    "leaf": "green",
-    "sourceIds": [
-      "lushan-altitude-2026",
-      "mengding-bud-yellow-taste-2026",
-      "wikipedia-mengding-ganlu-en",
-      "wikipedia-mengding-shan-zh"
-    ],
-    "sections": [
-      {
-        "key": "five-peaks",
-        "label": "Five peaks in Mingshan",
-        "sourceIds": [
-          "wikipedia-mengding-shan-zh"
-        ]
-      },
-      {
-        "key": "seven-bushes-history",
-        "label": "Seven bushes and a title",
-        "sourceIds": [
-          "wikipedia-mengding-ganlu-en"
-        ]
-      },
-      {
-        "key": "tribute-history",
-        "label": "Three hundred and sixty leaves",
-        "sourceIds": [
-          "mengding-bud-yellow-taste-2026",
-          "wikipedia-mengding-ganlu-en"
-        ]
-      },
-      {
-        "key": "many-teas",
-        "label": "One mountain, several teas",
-        "sourceIds": [
-          "mengding-bud-yellow-taste-2026",
-          "wikipedia-mengding-ganlu-en"
-        ]
-      },
-      {
-        "key": "cloud-why",
-        "label": "What cloud and height do",
-        "sourceIds": [
-          "lushan-altitude-2026"
-        ]
       }
     ]
   }

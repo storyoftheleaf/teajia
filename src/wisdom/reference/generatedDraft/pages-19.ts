@@ -5,6 +5,380 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ya-shi-xiang",
+    "slug": "ya-shi-xiang",
+    "kind": "cultivar",
+    "label": "Ya Shi Xiang",
+    "visibility": "public",
+    "nativeName": "鸭屎香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "he-shaking-2026",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025",
+      "ma-rootstock-2026",
+      "wikipedia-zh-ya-shi-xiang",
+      "yashixiang-winter-2024",
+      "zheng-aroma-types-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "One bush with a rude name",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast",
+          "wikipedia-zh-ya-shi-xiang"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "From Lizaiping to Pingkengtou",
+        "sourceIds": [
+          "wikipedia-zh-ya-shi-xiang"
+        ]
+      },
+      {
+        "key": "name-history",
+        "label": "A new name, then a craze for the old one",
+        "sourceIds": [
+          "wikipedia-zh-ya-shi-xiang"
+        ]
+      },
+      {
+        "key": "family",
+        "label": "Where it is filed",
+        "sourceIds": [
+          "liu-isotope-2025",
+          "zheng-aroma-types-2024"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Why it can smell of honeysuckle",
+        "sourceIds": [
+          "he-shaking-2026",
+          "zheng-aroma-types-2024"
+        ]
+      },
+      {
+        "key": "winter-why",
+        "label": "What a cold season adds",
+        "sourceIds": [
+          "yashixiang-winter-2024"
+        ]
+      },
+      {
+        "key": "graft-why",
+        "label": "Why the roots under it matter",
+        "sourceIds": [
+          "ma-rootstock-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "yabukita",
+    "slug": "yabukita",
+    "kind": "cultivar",
+    "label": "Yabukita",
+    "visibility": "public",
+    "nativeName": "薮北",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p13",
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021",
+      "yabukita-snp-2019"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yabukita is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "global-tea-hut-2020-07-p13",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "first-bush-history",
+        "label": "The bush beside the bamboo",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p13"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A Shizuoka seedling with an unusual ancestry",
+        "sourceIds": [
+          "yabukita-snp-2019"
+        ]
+      },
+      {
+        "key": "spread",
+        "label": "Why growers took it up",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p13",
+          "japan-breeding-review-2026",
+          "yabukita-snp-2019"
+        ]
+      },
+      {
+        "key": "weakness",
+        "label": "The cost of one bush everywhere",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Its family",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "yancha",
+    "slug": "yancha",
+    "kind": "tea_type",
+    "label": "Wuyi rock tea (yancha)",
+    "visibility": "public",
+    "nativeName": "武夷岩茶",
+    "parentId": "oolong",
+    "madeIn": [
+      "wuyi-mountains"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2018-10-p35",
+      "netease-old-rock-tea-2025",
+      "qidan-roast-aroma-2024",
+      "rougui-storage-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Wuyi rock tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "rock-rhyme",
+        "label": "Rock rhyme",
+        "sourceIds": []
+      },
+      {
+        "key": "growing-areas",
+        "label": "Where in Wuyi it grows",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Wuyi rock tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "roast-levels",
+        "label": "Light, medium and full roast",
+        "sourceIds": []
+      },
+      {
+        "key": "roast-levels-why",
+        "label": "Roast and the smell of baking",
+        "sourceIds": [
+          "qidan-roast-aroma-2024"
+        ]
+      },
+      {
+        "key": "da-hong-pao",
+        "label": "Da Hong Pao",
+        "sourceIds": []
+      },
+      {
+        "key": "rougui",
+        "label": "Rougui",
+        "sourceIds": []
+      },
+      {
+        "key": "shui-xian",
+        "label": "Shui Xian",
+        "sourceIds": []
+      },
+      {
+        "key": "zhuangyuan-hong",
+        "label": "Zhuangyuan Hong",
+        "sourceIds": []
+      },
+      {
+        "key": "meizhan",
+        "label": "Meizhan",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Wuyi rock tea began",
+        "sourceIds": []
+      },
+      {
+        "key": "history-history",
+        "label": "The poet who disliked Wuyi tea",
+        "sourceIds": [
+          "global-tea-hut-2018-10-p35"
+        ]
+      },
+      {
+        "key": "last-years-tea",
+        "label": "Showing off last year’s tea",
+        "sourceIds": [
+          "netease-old-rock-tea-2025",
+          "rougui-storage-2026"
+        ]
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Wuyi rock tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Wuyi rock tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Wuyi rock tea",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "ye-lai-xiang",
+    "slug": "ye-lai-xiang",
+    "kind": "cultivar",
+    "label": "Ye Lai Xiang",
+    "visibility": "public",
+    "nativeName": "夜来香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The scent that comes at night",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "Why the night",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "yellow",
+    "slug": "yellow",
+    "kind": "tea_family",
+    "label": "Yellow tea (huang cha)",
+    "visibility": "public",
+    "nativeName": "黄茶",
+    "leaf": "yellow",
+    "sourceIds": [
+      "an-yellowing-time-2019",
+      "fan-yellowing-2022",
+      "global-tea-hut-2017-06-p37",
+      "mengding-bud-yellow-taste-2026",
+      "wiki-huangcha-zh",
+      "wiki-huoshan-zh",
+      "wiki-junshan-zh",
+      "wiki-mengding-huangya-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What yellow tea is",
+        "sourceIds": [
+          "wiki-huangcha-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How it is made",
+        "sourceIds": [
+          "fan-yellowing-2022"
+        ]
+      },
+      {
+        "key": "grades",
+        "label": "Buds, small leaf, large leaf",
+        "sourceIds": [
+          "wiki-huangcha-zh"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How old it is",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p37",
+          "wiki-huoshan-zh"
+        ]
+      },
+      {
+        "key": "smothering-why",
+        "label": "What the smothering does",
+        "sourceIds": [
+          "an-yellowing-time-2019",
+          "fan-yellowing-2022"
+        ]
+      },
+      {
+        "key": "junshan",
+        "label": "Junshan Yinzhen",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      },
+      {
+        "key": "mengding-huoshan",
+        "label": "Mengding Huangya and Huoshan Huangya",
+        "sourceIds": [
+          "mengding-bud-yellow-taste-2026",
+          "wiki-huoshan-zh",
+          "wiki-mengding-huangya-zh"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "yellow-label",
     "slug": "yellow-label",
     "kind": "leaf_grade",
@@ -587,392 +961,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why it belongs in the warm south",
         "sourceIds": [
           "tea-cold-hardiness-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zairai",
-    "slug": "zairai",
-    "kind": "cultivar",
-    "label": "Zairai",
-    "visibility": "public",
-    "nativeName": "在来",
-    "growsIn": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p13",
-      "japan-ssr-parentage-2021",
-      "yabukita-snp-2019"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What zairai is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why no two bushes match",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "genetics-why",
-        "label": "Uji and Shizuoka seed teas differ",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "yabukita-snp-2019"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How cuttings took over",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "global-tea-hut-2020-07-p13"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhangping-shui-xian",
-    "slug": "zhangping-shui-xian",
-    "kind": "tea_type",
-    "label": "Zhangping Shui Xian",
-    "visibility": "public",
-    "nativeName": "漳平水仙",
-    "parentId": "oolong",
-    "leaf": "oolong",
-    "sourceIds": [
-      "fujian-daily-zhangping-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The oolong in a paper packet",
-        "sourceIds": [
-          "fujian-daily-zhangping-2021"
-        ]
-      },
-      {
-        "key": "two-villages-story",
-        "label": "Two villages, one square",
-        "sourceIds": [
-          "fujian-daily-zhangping-2021"
-        ]
-      },
-      {
-        "key": "half-day-sun",
-        "label": "Half a day of sun",
-        "sourceIds": [
-          "fujian-daily-zhangping-2021"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "zhao-an-county-fujian",
-    "slug": "zhao-an-county-fujian",
-    "kind": "tea_area",
-    "label": "Zhao'an",
-    "visibility": "public",
-    "nativeName": "诏安县",
-    "parentId": "fujian",
-    "leaf": "oolong",
-    "sourceIds": [
-      "wiki-baxian-zh",
-      "wiki-zhaoan-zh",
-      "zhaoan-baxian-turning-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "The southern tip of Fujian",
-        "sourceIds": [
-          "wiki-zhaoan-zh"
-        ]
-      },
-      {
-        "key": "baxian-bush-history",
-        "label": "Home of the Ba Xian bush",
-        "sourceIds": [
-          "wiki-baxian-zh"
-        ]
-      },
-      {
-        "key": "turning-why",
-        "label": "What harder turning does",
-        "sourceIds": [
-          "zhaoan-baxian-turning-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhejiang",
-    "slug": "zhejiang",
-    "kind": "major_region",
-    "label": "Zhejiang",
-    "visibility": "public",
-    "nativeName": "浙江",
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-en-anji-bai-cha-2026",
-      "wikipedia-en-zhejiang-2026",
-      "wikipedia-longjing-en",
-      "wikipedia-zh-zhejiang-2026",
-      "zisun-zhwiki"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Hills behind a long coast",
-        "sourceIds": [
-          "wikipedia-en-zhejiang-2026"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "A green tea province",
-        "sourceIds": [
-          "wikipedia-en-anji-bai-cha-2026",
-          "wikipedia-longjing-en"
-        ]
-      },
-      {
-        "key": "lu-yu-history",
-        "label": "Where the first book of tea was finished",
-        "sourceIds": [
-          "wikipedia-zh-zhejiang-2026",
-          "zisun-zhwiki"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhen-pin",
-    "slug": "zhen-pin",
-    "kind": "leaf_grade",
-    "label": "Zhen Pin",
-    "visibility": "draft",
-    "nativeName": "珍品",
-    "parentId": "tieguanyin",
-    "classOf": "tieguanyin",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhen Pin means",
-        "sourceIds": []
-      },
-      {
-        "key": "how-graded",
-        "label": "How Tieguanyin is graded",
-        "sourceIds": []
-      },
-      {
-        "key": "where-it-sits",
-        "label": "Where Zhen Pin sits",
-        "sourceIds": []
-      },
-      {
-        "key": "names-vary",
-        "label": "Grade names vary by seller",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "zhenghe",
-    "slug": "zhenghe",
-    "kind": "major_region",
-    "label": "Zhenghe",
-    "visibility": "public",
-    "nativeName": "政和",
-    "parentId": "fujian",
-    "leaf": "white",
-    "sourceIds": [
-      "wikipedia-zh-zhenghe-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Zhenghe is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Zhenghe is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "zhenghe-and-fuding",
-        "label": "Zhenghe and Fuding",
-        "sourceIds": []
-      },
-      {
-        "key": "zhenghe-gongfu",
-        "label": "Zhenghe Gongfu",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Zhenghe's tea story is told",
-        "sourceIds": [
-          "wikipedia-zh-zhenghe-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhenghe-da-bai",
-    "slug": "zhenghe-da-bai",
-    "kind": "cultivar",
-    "label": "Zhenghe Da Bai",
-    "visibility": "public",
-    "nativeName": "政和大白茶",
-    "growsIn": "zhenghe",
-    "leaf": "white",
-    "sourceIds": [
-      "fddh-genome-2026",
-      "fujian-white-cultivars-2026",
-      "tea-shoot-angle-2021",
-      "triploid-leaf-2023",
-      "wikipedia-fuding-dabai-2026",
-      "wikipedia-zhenghe-dabai-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhenghe Da Bai is",
-        "sourceIds": [
-          "wikipedia-zhenghe-dabai-2026"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "Where it came from",
-        "sourceIds": [
-          "wikipedia-zhenghe-dabai-2026"
-        ]
-      },
-      {
-        "key": "triploid-why",
-        "label": "Three sets of chromosomes",
-        "sourceIds": [
-          "triploid-leaf-2023"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "How it stands in the garden",
-        "sourceIds": [
-          "tea-shoot-angle-2021",
-          "wikipedia-zhenghe-dabai-2026"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not to be confused with",
-        "sourceIds": [
-          "fddh-genome-2026",
-          "fujian-white-cultivars-2026",
-          "wikipedia-fuding-dabai-2026"
-        ]
-      },
-      {
-        "key": "white-tea-why",
-        "label": "Why its white tea runs darker",
-        "sourceIds": [
-          "fujian-white-cultivars-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "fujian-white-cultivars-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhengyan-area-wuyi",
-    "slug": "zhengyan-area-wuyi",
-    "kind": "tea_area",
-    "label": "Zhengyan, the rock core",
-    "visibility": "public",
-    "nativeName": "正岩",
-    "parentId": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37",
-      "jia-rhizosphere-2025",
-      "lin-elements-2026",
-      "ye-rock-zones-2024",
-      "zhang-wuyi-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhengyan means",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p37",
-          "ye-rock-zones-2024"
-        ]
-      },
-      {
-        "key": "pits-and-gullies",
-        "label": "Three pits and two streams",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p19",
-          "global-tea-hut-2019-09-p37"
-        ]
-      },
-      {
-        "key": "the-ground",
-        "label": "Cliffs, gravel and shade",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p19",
-          "global-tea-hut-2019-09-p37"
-        ]
-      },
-      {
-        "key": "soil-why",
-        "label": "What the soil studies find",
-        "sourceIds": [
-          "jia-rhizosphere-2025",
-          "lin-elements-2026",
-          "ye-rock-zones-2024"
-        ]
-      },
-      {
-        "key": "same-hand-why",
-        "label": "The same maker, four places",
-        "sourceIds": [
-          "zhang-wuyi-2024"
-        ]
-      },
-      {
-        "key": "the-line",
-        "label": "Where the line runs",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p19",
-          "global-tea-hut-2019-09-p37"
         ]
       }
     ]

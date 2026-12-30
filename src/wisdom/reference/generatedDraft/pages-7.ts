@@ -5,6 +5,120 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "hua-juan",
+    "slug": "hua-juan",
+    "kind": "leaf_grade",
+    "label": "Hua juan, the Anhua rolled logs",
+    "visibility": "public",
+    "nativeName": "花卷茶",
+    "parentId": "anhua-dark",
+    "classOf": "anhua-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p33",
+      "global-tea-hut-2019-04-p39",
+      "global-tea-hut-2019-04-p4",
+      "global-tea-hut-2019-04-p51",
+      "national-geographic-china-anhua-2015",
+      "xia-aroma-2026",
+      "xia-taste-2026",
+      "xinhua-palace-tea-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What a hua juan is",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p33",
+          "xia-aroma-2026"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How a log is pressed",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "rolls-history",
+        "label": "Stopped and recovered",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p33",
+          "global-tea-hut-2019-04-p51"
+        ]
+      },
+      {
+        "key": "basket-name",
+        "label": "The name on the basket",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p39",
+          "national-geographic-china-anhua-2015"
+        ]
+      },
+      {
+        "key": "palace-tea",
+        "label": "The emperor’s tea with the wrong label",
+        "sourceIds": [
+          "xinhua-palace-tea-2021"
+        ]
+      },
+      {
+        "key": "storage-why",
+        "label": "Why a log changes over the years",
+        "sourceIds": [
+          "xia-aroma-2026",
+          "xia-taste-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p4",
+          "xia-aroma-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hualien-county",
+    "slug": "hualien-county",
+    "kind": "tea_area",
+    "label": "Hualien",
+    "visibility": "public",
+    "nativeName": "花蓮",
+    "parentId": "taiwan",
+    "leaf": "red",
+    "sourceIds": [
+      "wikipedia-zh-hualien",
+      "wikipedia-zh-ruisui"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The long east coast county",
+        "sourceIds": [
+          "wikipedia-zh-hualien",
+          "wikipedia-zh-ruisui"
+        ]
+      },
+      {
+        "key": "wuhe-history",
+        "label": "A tea terrace from 1973",
+        "sourceIds": [
+          "wikipedia-zh-ruisui"
+        ]
+      },
+      {
+        "key": "honey-red",
+        "label": "Honey scented red tea",
+        "sourceIds": [
+          "wikipedia-zh-ruisui"
+        ]
+      }
+    ]
+  },
+  {
     "id": "huang-guan-yin",
     "slug": "huang-guan-yin",
     "kind": "cultivar",
@@ -527,6 +641,50 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "insect-tea",
+    "slug": "insect-tea",
+    "kind": "leaf_grade",
+    "label": "Insect tea",
+    "visibility": "public",
+    "nativeName": "虫茶",
+    "classOf": "own",
+    "leaf": "dark",
+    "sourceIds": [
+      "insect-tea-hawk-tea-2026",
+      "liubao-insect-tea-2024",
+      "sina-lao-cha-po-2018"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Yes, it is droppings",
+        "sourceIds": [
+          "insect-tea-hawk-tea-2026"
+        ]
+      },
+      {
+        "key": "making-story",
+        "label": "A basket nobody opened",
+        "sourceIds": []
+      },
+      {
+        "key": "liubao",
+        "label": "The one that is really tea",
+        "sourceIds": [
+          "liubao-insect-tea-2024",
+          "sina-lao-cha-po-2018"
+        ]
+      },
+      {
+        "key": "science-why",
+        "label": "Fifty days of eating",
+        "sourceIds": [
+          "insect-tea-hawk-tea-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "inzatsu-131",
     "slug": "inzatsu-131",
     "kind": "cultivar",
@@ -817,155 +975,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Two plants behind one scent",
         "sourceIds": [
           "liu-isotope-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jiangcheng",
-    "slug": "jiangcheng",
-    "kind": "tea_area",
-    "label": "Jiangcheng",
-    "visibility": "public",
-    "nativeName": "江城",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020",
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37",
-      "puer-mountain-aroma-2024",
-      "sina-jiangcheng-houses-2014",
-      "zhwiki-jiangcheng-county-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Jiangcheng is",
-        "sourceIds": [
-          "cao-jiangcheng-plants-2020",
-          "zhwiki-jiangcheng-county-2026"
-        ]
-      },
-      {
-        "key": "stone-lion-story",
-        "label": "The stone lion on the hill",
-        "sourceIds": [
-          "sina-jiangcheng-houses-2014"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Warm, wet and mixed",
-        "sourceIds": [
-          "cao-jiangcheng-plants-2020"
-        ]
-      },
-      {
-        "key": "beside-yiwu",
-        "label": "Next door to Yiwu",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p25",
-          "global-tea-hut-2018-06-p37"
-        ]
-      },
-      {
-        "key": "places-why",
-        "label": "How much can a county explain?",
-        "sourceIds": [
-          "puer-mountain-aroma-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jianyang",
-    "slug": "jianyang",
-    "kind": "tea_area",
-    "label": "Jianyang",
-    "visibility": "public",
-    "nativeName": "建阳",
-    "parentId": "fujian",
-    "leaf": "white",
-    "sourceIds": [
-      "global-tea-hut-2018-05-p25",
-      "wikipedia-en-jian-ware-2026",
-      "wikipedia-zh-jianyang-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Jianyang is",
-        "sourceIds": [
-          "wikipedia-zh-jianyang-2026"
-        ]
-      },
-      {
-        "key": "shui-xian-home",
-        "label": "Home of Shui Xian",
-        "sourceIds": [
-          "wikipedia-zh-jianyang-2026"
-        ]
-      },
-      {
-        "key": "zhangdun-gong-mei",
-        "label": "Zhangdun and Gong Mei",
-        "sourceIds": [
-          "wikipedia-zh-jianyang-2026"
-        ]
-      },
-      {
-        "key": "jian-ware",
-        "label": "The black bowls of Shuiji",
-        "sourceIds": [
-          "global-tea-hut-2018-05-p25",
-          "wikipedia-en-jian-ware-2026"
-        ]
-      },
-      {
-        "key": "hares-fur-why",
-        "label": "Why the glaze grows fur",
-        "sourceIds": [
-          "wikipedia-en-jian-ware-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jilong-kan",
-    "slug": "jilong-kan",
-    "kind": "cultivar",
-    "label": "Jilong Kan",
-    "visibility": "public",
-    "nativeName": "鸡笼刊",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "An orchid strain named for its shape",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast",
-          "liu-isotope-2025"
-        ]
-      },
-      {
-        "key": "name",
-        "label": "A tree that looks like a coop",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "relatives-why",
-        "label": "Its nearest match on paper",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
         ]
       }
     ]

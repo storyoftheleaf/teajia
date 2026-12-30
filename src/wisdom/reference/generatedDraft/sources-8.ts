@@ -5,6 +5,114 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-zh-yongde-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Yongde County",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B8%E5%BE%B7%E5%8E%BF"
+  },
+  {
+    "sourceId": "wikipedia-zh-zhejiang-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhejiang Province",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B5%99%E6%B1%9F%E7%9C%81"
+  },
+  {
+    "sourceId": "wikipedia-zh-zhenghe-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhenghe County",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%94%BF%E5%92%8C%E5%8E%BF"
+  },
+  {
+    "sourceId": "wikipedia-zh-zhuangyuanhong",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhuangyuan Hong (disambiguation)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E7%8A%B6%E5%85%83%E7%BA%A2"
+  },
+  {
+    "sourceId": "wikipedia-zh-zhudong",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhudong Township",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E7%AB%B9%E6%9D%B1%E9%8E%AE"
+  },
+  {
+    "sourceId": "wikipedia-zhenghe-dabai-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhenghe white tea (Zhenghe Dabaicha)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-cn/%E6%94%BF%E5%92%8C%E7%99%BD%E8%8C%B6"
+  },
+  {
+    "sourceId": "wodui-menghai-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (ripe pu'er)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "wu-2016-baijiguan-light",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "De novo Sequencing of the Leaf Transcriptome Reveals Complex Light-Responsive Regulatory Networks in Camellia sinensis cv. Baijiguan",
+    "author": "Quanjin Wu et al.",
+    "publishedDate": "2016-03",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801010/"
+  },
+  {
+    "sourceId": "wu-altitude-2025",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Identification and quality evaluation of Fuyun 6 and Zhongcha 108 tea fresh leaves at different altitudes",
+    "author": "Wu Liangji and colleagues",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12648093/"
+  },
+  {
+    "sourceId": "wu-rougui-2024",
+    "publisher": "Journal of Tea Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Study on the Glycosidically Bound Volatiles and Aroma Constituents in the Processing of Wuyi Rougui",
+    "author": "Wu Zongjie et al.",
+    "publishedDate": "2024-02",
+    "url": "https://doaj.org/article/e834277c667d4e439e9df7b8e64ffcd5"
+  },
+  {
+    "sourceId": "wu-tea-garden-orchids-2024",
+    "publisher": "Global Ecology and Conservation",
+    "publisherRoleLabel": "Original research",
+    "title": "Ancient tea gardens play important role on in situ conservation of epiphytic orchids in southwest Yunnan, China",
+    "author": "Shi-Mao Wu and colleagues",
+    "publishedDate": "2024-01",
+    "url": "https://doaj.org/article/15045bcf06104c0394181c04c47974b6"
+  },
+  {
+    "sourceId": "wuyi-roast-levels-2021",
+    "publisher": "RSC Advances",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Chemical characterization of Wuyi rock tea with different roasting degrees and their discrimination based on volatile profiles (Liu, Liu, Li, Yang, Wang, Kim, Wu, He, Li, Tu)",
+    "author": "",
+    "publishedDate": "2021-03-25",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8696517/"
+  },
+  {
     "sourceId": "wuyi-rock-zones-microbes-2025",
     "publisher": "Frontiers in Microbiology",
     "publisherRoleLabel": "Peer-reviewed study",

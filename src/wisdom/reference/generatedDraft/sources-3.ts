@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2019-09-p45",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Poetic Names of Cliff Tea",
+    "author": "Wu De",
+    "publishedDate": "2019-09",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-09-p55",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Wuyi Cliff Tea: Traditional Hand-Processing",
+    "author": "Huang Xian Geng",
+    "publishedDate": "2019-09",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2019-09-p79",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Tea magazine",
@@ -347,6 +365,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192980/"
   },
   {
+    "sourceId": "guilin-daily-tea-2022",
+    "publisher": "Guilin Daily, on Sina",
+    "publisherRoleLabel": "News feature",
+    "title": "The teas Guilin was once famous for",
+    "author": "",
+    "publishedDate": "2022-06-17",
+    "url": "https://k.sina.cn/article_7517400647_1c0126e4705903lu6g.html"
+  },
+  {
     "sourceId": "guo-tieguanyin-benshan-2019",
     "publisher": "BMC Genomics",
     "publisherRoleLabel": "Original research",
@@ -534,6 +561,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.ihchina.cn/project_details/14616.html"
+  },
+  {
+    "sourceId": "insect-tea-hawk-tea-2026",
+    "publisher": "Insects",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of differently processed hawk tea on Aglossa dimidiata larval growth and insect tea composition and antioxidant activity",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://doi.org/10.3390/insects17111156"
   },
   {
     "sourceId": "japan-breeding-review-2026",
@@ -761,6 +797,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://europepmc.org/article/MED/20945506"
   },
   {
+    "sourceId": "laibin-daily-bainiu-2020",
+    "publisher": "Laibin Daily, on The Paper",
+    "publisherRoleLabel": "News report",
+    "title": "The mystery of Bainiu tea",
+    "author": "Wu Qingwen, Chen Qianli",
+    "publishedDate": "2020-06-13",
+    "url": "https://m.thepaper.cn/newsDetail_forward_7823926"
+  },
+  {
     "sourceId": "lapsang-enwiki",
     "publisher": "English Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Li Chunfang and others",
     "publishedDate": "2015",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4622044/"
-  },
-  {
-    "sourceId": "li-anthracnose-2026",
-    "publisher": "BMC Plant Biology",
-    "publisherRoleLabel": "Original research",
-    "title": "Multi-omics profiling of defense enzymes and phenylpropanoid regulation in Camellia sinensis post-Colletotrichum camelliae inoculation",
-    "author": "Min Li et al.",
-    "publishedDate": "2026-09",
-    "url": "https://doaj.org/article/71543c8dd74947f09437fa2ddd05dd4f"
-  },
-  {
-    "sourceId": "li-beauty-2023",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Chemical and Quality Analysis of Beauty Tea Processed from Fresh Leaves of Tieguanyin Variety with Different Puncturing Degrees",
-    "author": "Li M and others",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10178084/"
-  },
-  {
-    "sourceId": "li-cp-2021",
-    "publisher": "BMC Genomics",
-    "publisherRoleLabel": "Original research",
-    "title": "Comparative chloroplast genomes: insights into the evolution of the chloroplast genome of Camellia sinensis and the phylogeny of Camellia",
-    "author": "Li Li, Yunfei Hu et al.",
-    "publishedDate": "2021-02",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7912895/"
-  },
-  {
-    "sourceId": "li-pile-aroma-2024",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Exploring microbial and moist-heat effects on Pu-erh tea volatiles and understanding the methoxybenzene formation mechanism using molecular sensory science",
-    "author": "Li Tiehan and colleagues",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11231526/"
-  },
-  {
-    "sourceId": "li-water-2024",
-    "publisher": "MDPI Water",
-    "publisherRoleLabel": "Original research",
-    "title": "Estimation of Pollution Export Coefficients of Tea Farms and Its Application in Watershed Management",
-    "author": "Chia-Chun Ho and others",
-    "publishedDate": "2024",
-    "url": "https://www.mdpi.com/2073-4441/16/11/1603"
   }
 ];
