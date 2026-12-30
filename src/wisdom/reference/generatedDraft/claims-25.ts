@@ -5,6 +5,222 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huangshan-maofeng:history",
+    "pageId": "huangshan-maofeng",
+    "sectionKey": "history",
+    "label": "Sparrow tongues sent to Shanghai",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "maofeng",
+        "feng"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雀舌",
+        "pinyin": "que she",
+        "gloss": "sparrow tongue"
+      },
+      {
+        "original": "谢正安",
+        "pinyin": "Xie Zhengan",
+        "gloss": "the merchant credited with the tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The origin account of the named tea",
+    "text": "The account usually told begins with Xie Zhengan, a Huizhou merchant whose well off family was driven by war into the hills at Fuxi, in She County. To rebuild, he tended tea gardens with his household, and in 1875 made a batch of leaf shaped like a sparrow's tongue and sent it to Shanghai to sell. He named it for what he saw: white down over the body and a tip like a peak.",
+    "sourceIds": [
+      "wikipedia-huangshan-maofeng-zh-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The origin account of the named tea",
+        "text": "The account usually told begins with Xie Zhengan, a Huizhou merchant whose well off family was driven by war into the hills at Fuxi, in She County. To rebuild, he tended tea gardens with his household, and in 1875 made a batch of leaf shaped like a sparrow's tongue and sent it to Shanghai to sell. He named it for what he saw: white down over the body and a tip like a peak.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Whole story read in the opened entry; date matches the Huangshan page",
+        "evidenceIds": [
+          "EVIDENCE-E87256053CD49D1599ED8EAD"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan-maofeng:making",
+    "pageId": "huangshan-maofeng",
+    "sectionKey": "making",
+    "label": "Dried over heat, left in its own shape",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "maofeng",
+        "feng"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "烘青",
+        "pinyin": "hong qing",
+        "gloss": "baked green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hand making as recorded in one village, and the general baked green method",
+    "text": "Maofeng is dried with gentle heat and is not pressed against a pan the way Longjing is, so the shoot keeps much of the shape it grew in. In one village where it was still made by hand in 2017, two charcoal fires did all the work. A strong one stopped the leaf from oxidising and began the drying, and a mild one finished it in bamboo baskets. The small bud sets there were not rolled at all, since a thick, juicy bud breaks when it is forced.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hand making as recorded in one village, and the general baked green method",
+        "text": "Maofeng is dried with gentle heat and is not pressed against a pan the way Longjing is, so the shoot keeps much of the shape it grew in. In one village where it was still made by hand in 2017, two charcoal fires did all the work. A strong one stopped the leaf from oxidising and began the drying, and a mild one finished it in bamboo baskets. The small bud sets there were not rolled at all, since a thick, juicy bud breaks when it is forced.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Process read in full; fixing and first drying are one step there, corrected",
+        "evidenceIds": [
+          "EVIDENCE-60DFA37187E74EC473CA6514"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan-qunti-zhong:decline",
+    "pageId": "huangshan-qunti-zhong",
+    "sectionKey": "decline",
+    "label": "Giving way to clones",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huangshan-qunti-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Decline of landraces and conservation.",
+    "text": "These local bushes have been losing ground to clones, which bud early and evenly. In 2020 the tea institute of Anhui's academy of agricultural sciences set up a store for them and has gathered more than 90,000 seeds from 27 tea growing counties and districts. A clone can always be planted again from a cutting. A seed garden, once it is dug up, cannot be made a second time.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Decline of landraces and conservation.",
+        "text": "These local bushes have been losing ground to clones, which bud early and evenly. In 2020 the tea institute of Anhui's academy of agricultural sciences set up a store for them and has gathered more than 90,000 seeds from 27 tea growing counties and districts. A clone can always be planted again from a cutting. A seed garden, once it is dug up, cannot be made a second time.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ruan 2025 introduction opened; seed store added",
+        "evidenceIds": [
+          "EVIDENCE-D90BF4C66576F1D3645C224B",
+          "EVIDENCE-1826BF5DB9E7571D0E3D915B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan-qunti-zhong:definition",
+    "pageId": "huangshan-qunti-zhong",
+    "sectionKey": "definition",
+    "label": "What the Qunti is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huangshan-qunti-zhong"
+    },
+    "terms": [
+      {
+        "original": "黄山种",
+        "pinyin": "huang shan zhong",
+        "gloss": "Huangshan variety"
+      },
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "population variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nature of the population and use.",
+    "text": "The Huangshan Qunti is the mixed stock of local tea bushes raised from seed in the hills of southern Anhui. Growers and researchers often write Huangshan Zhong, the Huangshan variety. It is one of the traditional sources of leaf for Huangshan Maofeng. Unlike the plants of a clone garden, its bushes are relatives that differ one from the next.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Nature of the population and use.",
+        "text": "The Huangshan Qunti is the mixed stock of local tea bushes raised from seed in the hills of southern Anhui. Growers and researchers often write Huangshan Zhong, the Huangshan variety. It is one of the traditional sources of leaf for Huangshan Maofeng. Unlike the plants of a clone garden, its bushes are relatives that differ one from the next.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ruan 2025 opened; Maofeng use in 3 places",
+        "evidenceIds": [
+          "EVIDENCE-D593965E1179E72A394DCCA8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan-qunti-zhong:genetics-why",
+    "pageId": "huangshan-qunti-zhong",
+    "sectionKey": "genetics-why",
+    "label": "Two groups, much in common",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huangshan-qunti-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "292 accessions, ten SSR markers.",
+    "text": "A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local bushes, each from a different village. They fell into two groups, and bushes from every district turned up in both. The authors put that down to the short distances between them. What varies here is one bush against the next, more than one county against another. About a third of the plants, 102 of them, were enough to stand for almost all of the variety in the whole set, which is how a collection small enough to look after can still keep it.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "292 accessions, ten SSR markers.",
+        "text": "A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local bushes, each from a different village. They fell into two groups, and bushes from every district turned up in both. The authors put that down to the short distances between them. What varies here is one bush against the next, more than one county against another. About a third of the plants, 102 of them, were enough to stand for almost all of the variety in the whole set, which is how a collection small enough to look after can still keep it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ruan 2025 abstract, methods and results opened, figures checked",
+        "evidenceIds": [
+          "EVIDENCE-7DC34C3C380F0283CB8E6665",
+          "EVIDENCE-313E14F3C778E9E1A0EF0AB7",
+          "EVIDENCE-87596739B4030DCF1C4A7363",
+          "EVIDENCE-28CC490E6332F86FB29C3E40"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huangshan-qunti-zhong:place-why",
     "pageId": "huangshan-qunti-zhong",
     "sectionKey": "place-why",
@@ -729,251 +945,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-4AF5CF3CFBB2D386554B181F",
           "EVIDENCE-7EC027E5AE6C7FE702C2B14C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "india:two-teas-why",
-    "pageId": "india",
-    "sectionKey": "two-teas-why",
-    "label": "Two teas domesticated apart",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA of sampled cultivated tea in China and India",
-    "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
-    "sourceIds": [
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "DNA of sampled cultivated tea in China and India",
-        "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened: 23 markers, 392 samples, three groups",
-        "evidenceIds": [
-          "EVIDENCE-74E54CE907E55BACE5679B0A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "india:where-it-is",
-    "pageId": "india",
-    "sectionKey": "where-it-is",
-    "label": "Where India's tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "States and regions that grow tea",
-    "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
-    "sourceIds": [
-      "wikipedia-history-tea-india"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "States and regions that grow tea",
-        "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: States and Tea Board read in the history article",
-        "evidenceIds": [
-          "EVIDENCE-7634D4D96DC15BBEC1D2DF05"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "inzatsu-131:aroma-why",
-    "pageId": "inzatsu-131",
-    "sectionKey": "aroma-why",
-    "label": "The grape note",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "inzatsu-131"
-    },
-    "terms": [
-      {
-        "original": "そうふう",
-        "pinyin": "Sofu",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aroma compound and inheritance to Sofu",
-    "text": "Its child of note is Sofu, a cross with Yabukita in which Inzatsu 131 gave the pollen. Sofu smells unlike other Japanese tea, and in 2004 researchers traced this to methyl anthranilate, the compound that gives Concord grapes their smell. Of the Japanese cultivars they tested, Sofu alone had it. They then found it in Inzatsu 131 as well, and concluded that it had come down from the Assam side of the family. A later study added methyl jasmonate, a jasmine-like compound, to the explanation: the one gives the fruit, the other the flower.",
-    "sourceIds": [
-      "japan-volatiles-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aroma compound and inheritance to Sofu",
-        "text": "Its child of note is Sofu, a cross with Yabukita in which Inzatsu 131 gave the pollen. Sofu smells unlike other Japanese tea, and in 2004 researchers traced this to methyl anthranilate, the compound that gives Concord grapes their smell. Of the Japanese cultivars they tested, Sofu alone had it. They then found it in Inzatsu 131 as well, and concluded that it had come down from the Assam side of the family. A later study added methyl jasmonate, a jasmine-like compound, to the explanation: the one gives the fruit, the other the flower.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2026 paper opened and quoted; 2004 abstract read in search with the same finding",
-        "evidenceIds": [
-          "EVIDENCE-49783D3C76E35CCA7CD84AD3",
-          "EVIDENCE-B144ACAA1D15282C8E4FB1E6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "inzatsu-131:definition",
-    "pageId": "inzatsu-131",
-    "sectionKey": "definition",
-    "label": "What Inzatsu 131 is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "inzatsu-131"
-    },
-    "terms": [
-      {
-        "original": "印雑",
-        "pinyin": "inzatsu",
-        "gloss": "Indian hybrid"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, origin and parentage",
-    "text": "Inzatsu 131, in full Shizu Inzatsu 131, is a Shizuoka tea plant with Indian blood. The name records it: inzatsu is short for Indian hybrid. It was chosen from the seedlings of an introduced plant called Manipur No. 5, left to be pollinated freely, so its mother is known and its father is not. A 2024 genome study likewise set it apart from the tight group of Japanese green tea cultivars. The Assam side gives it a floral character unlike the usual Japanese green tea, and breeders have used it for that.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "seimei-genome-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, origin and parentage",
-        "text": "Inzatsu 131, in full Shizu Inzatsu 131, is a Shizuoka tea plant with Indian blood. The name records it: inzatsu is short for Indian hybrid. It was chosen from the seedlings of an introduced plant called Manipur No. 5, left to be pollinated freely, so its mother is known and its father is not. A 2024 genome study likewise set it apart from the tight group of Japanese green tea cultivars. The Assam side gives it a floral character unlike the usual Japanese green tea, and breeders have used it for that.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Table entry agrees with the 2004 aroma paper on an Indian seedling; genome grouping opened",
-        "evidenceIds": [
-          "EVIDENCE-7B1747E2C1E4F5FAA93CC45D",
-          "EVIDENCE-0EF76FD9B54D16F110DBC7EF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "inzatsu-131:mapping",
-    "pageId": "inzatsu-131",
-    "sectionKey": "mapping",
-    "label": "A parent of the first tea gene map",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "inzatsu-131"
-    },
-    "terms": [
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Use in the first tea genetic map",
-    "text": "The plant has served science as well. A genetic map is drawn by crossing two plants and following which stretches of DNA travel together into the offspring, and it works only where the parents differ. The first such map of the tea plant was made from the offspring of Yabukita and Inzatsu 131.",
-    "sourceIds": [
-      "tea-ssr-map-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Use in the first tea genetic map",
-        "text": "The plant has served science as well. A genetic map is drawn by crossing two plants and following which stretches of DNA travel together into the offspring, and it works only where the parents differ. The first such map of the tea plant was made from the offspring of Yabukita and Inzatsu 131.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: PLOS ONE text opened and quoted",
-        "evidenceIds": [
-          "EVIDENCE-3275F448E95BC72D8BEC0345"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "japan:history",
-    "pageId": "japan",
-    "sectionKey": "history",
-    "label": "How tea came to Japan",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永谷宗円",
-        "pinyin": "Nagatani Soen",
-        "gloss": "the Uji grower credited with the sencha method"
-      }
-    ],
-    "rev": 1,
-    "scope": "Early history of tea in Japan",
-    "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29",
-      "wikipedia-en-history-of-tea-in-japan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Early history of tea in Japan",
-        "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-DE5B5EFA705D82B5421824C0",
-          "EVIDENCE-07D9B25270F130526CA1A8B9",
-          "EVIDENCE-1A96C194E8969F1BD9F674B2"
         ]
       }
     ],

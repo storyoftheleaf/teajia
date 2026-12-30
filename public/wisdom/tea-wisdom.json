@@ -2,13 +2,13 @@
   "meta": {
     "name": "Teajia Tea Wisdom Base",
     "version": "1.0.0",
-    "generatedAt": "2026-12-29",
+    "generatedAt": "2026-12-30",
     "license": "CC BY 4.0, see LICENSE.txt",
     "homepage": "https://teajia.com",
     "contact": "hello@teajia.com",
     "counts": {
       "cultivars": 110,
-      "regions": 203,
+      "regions": 205,
       "teaVarieties": 316,
       "producers": 10,
       "styles": 10,
@@ -1116,6 +1116,15 @@
       "climate": "Urban tea region known for Tie Guan Yin"
     },
     {
+      "id": "myanmar",
+      "name": "Myanmar",
+      "country": "Myanmar",
+      "province": null,
+      "altitude": null,
+      "climate": null,
+      "description": "The country west of Yunnan where tea is fermented and eaten as lahpet as well as drunk."
+    },
+    {
       "id": "naka",
       "name": "Naka",
       "country": "China",
@@ -1249,6 +1258,15 @@
       "province": "Guangdong",
       "altitude": "400-1200m",
       "climate": "High altitude mountains with ancient tea trees, famous for Dan Cong oolongs"
+    },
+    {
+      "id": "phongsali",
+      "name": "Phongsali",
+      "country": "Laos",
+      "province": "Phongsali",
+      "altitude": "Ban Payasi, one of its tea villages, is at about 1,500 metres",
+      "climate": "Cold, foggy winters and warm, rainy summers.",
+      "description": "The northernmost province of Laos, between Yunnan and Vietnam, with old large-leaf tea trees."
     },
     {
       "id": "pinghe-county-fujian",

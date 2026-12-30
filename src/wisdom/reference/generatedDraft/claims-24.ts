@@ -5,6 +5,226 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "hualien-county:wuhe-history",
+    "pageId": "hualien-county",
+    "sectionKey": "wuhe-history",
+    "label": "A tea terrace from 1973",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hualien"
+      ]
+    },
+    "terms": [
+      {
+        "original": "天鶴茶",
+        "pinyin": "tian he cha",
+        "gloss": "Tianhe tea, heavenly crane"
+      },
+      {
+        "original": "錢天鶴",
+        "pinyin": "qian tian he",
+        "gloss": "Qian Tianhe, a researcher"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wuhe terrace tea history",
+    "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
+    "sourceIds": [
+      "wikipedia-zh-ruisui"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuhe terrace tea history",
+        "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates, agencies and naming read in the Ruisui article",
+        "evidenceIds": [
+          "EVIDENCE-B30D536613293A80B5130683",
+          "EVIDENCE-294088DE7D7AE56C3A8F5C0A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:aroma",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "aroma",
+    "label": "What it does as rock tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "铁罗汉",
+        "pinyin": "tiě luóhàn",
+        "gloss": "Tie Luo Han, iron arhat"
+      }
+    ],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One comparison of finished teas",
+        "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: floral and fruity group, highest totals with one other",
+        "evidenceIds": [
+          "EVIDENCE-BB7AB7973AEDFCB85F081082",
+          "EVIDENCE-40E882CB8B132D897492F9B2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:definition",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "definition",
+    "label": "A modern cross with an old family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "黄观音",
+        "pinyin": "huáng guānyīn",
+        "gloss": "yellow Guanyin"
+      },
+      {
+        "original": "茗科2号",
+        "pinyin": "míngkē èr hào",
+        "gloss": "Ming Ke No. 2, the breeding name"
+      },
+      {
+        "original": "黄棪",
+        "pinyin": "huáng dàn",
+        "gloss": "Huang Dan, also called Huang Jin Gui"
+      },
+      {
+        "original": "铁观音",
+        "pinyin": "tiě guānyīn",
+        "gloss": "Tie Guan Yin, iron Guanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "The registered cultivar",
+    "text": "Huang Guan Yin, Yellow Guanyin, is a modern cultivar, also known as Ming Ke No. 2. It is not one of the old cliff bushes. It came out of a planned breeding programme in Fujian that used two Anxi bushes, and it was registered as a national variety in 2002. It is now grown in Wuyi for rock oolong. The name joins its two parents: huang from Huang Dan and guan yin from Tie Guan Yin.",
+    "sourceIds": [
+      "wang-2021-huangdan-genome"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The registered cultivar",
+        "text": "Huang Guan Yin, Yellow Guanyin, is a modern cultivar, also known as Ming Ke No. 2. It is not one of the old cliff bushes. It came out of a planned breeding programme in Fujian that used two Anxi bushes, and it was registered as a national variety in 2002. It is now grown in Wuyi for rock oolong. The name joins its two parents: huang from Huang Dan and guan yin from Tie Guan Yin.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Registration GS2002015 opened; second name and Wuyi planting agreed by three places",
+        "evidenceIds": [
+          "EVIDENCE-0F17B7B7030CB1B55F85A024"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:heterosis-why",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "heterosis-why",
+    "label": "When a child outsmells its parents",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "杂种优势",
+        "pinyin": "zázhǒng yōushì",
+        "gloss": "hybrid vigour"
+      },
+      {
+        "original": "金观音",
+        "pinyin": "jīn guānyīn",
+        "gloss": "Jin Guan Yin, golden Guanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh leaf of the cultivar against its parents",
+    "text": "Crossing two good tea plants can give a seedling that does more than average them. Breeders call this hybrid vigour. A 2019 study measured the fresh leaf of Huang Guan Yin and its sibling Jin Guan Yin beside both parents. In Huang Guan Yin the clear rise was in terpenes, the family of molecules behind many floral and woody smells, both the light ones and the heavier sesquiterpenes. Gene activity told the same story: several genes for building terpenes worked harder in the two offspring than in either parent. That is a finding about fresh leaf, and it gives the maker more scent to work with.",
+    "sourceIds": [
+      "zheng-2019-heterosis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh leaf of the cultivar against its parents",
+        "text": "Crossing two good tea plants can give a seedling that does more than average them. Breeders call this hybrid vigour. A 2019 study measured the fresh leaf of Huang Guan Yin and its sibling Jin Guan Yin beside both parents. In Huang Guan Yin the clear rise was in terpenes, the family of molecules behind many floral and woody smells, both the light ones and the heavier sesquiterpenes. Gene activity told the same story: several genes for building terpenes worked harder in the two offspring than in either parent. That is a finding about fresh leaf, and it gives the maker more scent to work with.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: mono and sesquiterpenes above both parents, gene list checked",
+        "evidenceIds": [
+          "EVIDENCE-A28788A826030D64E49CABEF",
+          "EVIDENCE-3654D60DCAE717E401629B31"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:notice",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a high, forward floral scent, at times like gardenia or osmanthus, a bright orange-yellow liquor and a fresh, sweet, mellow taste, more perfumed than the old cliff bushes.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of the style, never one lot",
+        "text": "People often notice a high, forward floral scent, at times like gardenia or osmanthus, a bright orange-yellow liquor and a fresh, sweet, mellow taste, more perfumed than the old cliff bushes.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three or more places agree, and the 2023 panel found the same floral lead",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huang-guan-yin:parentage",
     "pageId": "huang-guan-yin",
     "sectionKey": "parentage",
@@ -731,222 +951,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-C4FB96B67A8040EFA4AD7A48",
           "EVIDENCE-5F848C1FE7F3C6CCCC8BFD88"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan-maofeng:history",
-    "pageId": "huangshan-maofeng",
-    "sectionKey": "history",
-    "label": "Sparrow tongues sent to Shanghai",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "maofeng",
-        "feng"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雀舌",
-        "pinyin": "que she",
-        "gloss": "sparrow tongue"
-      },
-      {
-        "original": "谢正安",
-        "pinyin": "Xie Zhengan",
-        "gloss": "the merchant credited with the tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The origin account of the named tea",
-    "text": "The account usually told begins with Xie Zhengan, a Huizhou merchant whose well off family was driven by war into the hills at Fuxi, in She County. To rebuild, he tended tea gardens with his household, and in 1875 made a batch of leaf shaped like a sparrow's tongue and sent it to Shanghai to sell. He named it for what he saw: white down over the body and a tip like a peak.",
-    "sourceIds": [
-      "wikipedia-huangshan-maofeng-zh-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The origin account of the named tea",
-        "text": "The account usually told begins with Xie Zhengan, a Huizhou merchant whose well off family was driven by war into the hills at Fuxi, in She County. To rebuild, he tended tea gardens with his household, and in 1875 made a batch of leaf shaped like a sparrow's tongue and sent it to Shanghai to sell. He named it for what he saw: white down over the body and a tip like a peak.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Whole story read in the opened entry; date matches the Huangshan page",
-        "evidenceIds": [
-          "EVIDENCE-E87256053CD49D1599ED8EAD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan-maofeng:making",
-    "pageId": "huangshan-maofeng",
-    "sectionKey": "making",
-    "label": "Dried over heat, left in its own shape",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "maofeng",
-        "feng"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "烘青",
-        "pinyin": "hong qing",
-        "gloss": "baked green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hand making as recorded in one village, and the general baked green method",
-    "text": "Maofeng is dried with gentle heat and is not pressed against a pan the way Longjing is, so the shoot keeps much of the shape it grew in. In one village where it was still made by hand in 2017, two charcoal fires did all the work. A strong one stopped the leaf from oxidising and began the drying, and a mild one finished it in bamboo baskets. The small bud sets there were not rolled at all, since a thick, juicy bud breaks when it is forced.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hand making as recorded in one village, and the general baked green method",
-        "text": "Maofeng is dried with gentle heat and is not pressed against a pan the way Longjing is, so the shoot keeps much of the shape it grew in. In one village where it was still made by hand in 2017, two charcoal fires did all the work. A strong one stopped the leaf from oxidising and began the drying, and a mild one finished it in bamboo baskets. The small bud sets there were not rolled at all, since a thick, juicy bud breaks when it is forced.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Process read in full; fixing and first drying are one step there, corrected",
-        "evidenceIds": [
-          "EVIDENCE-60DFA37187E74EC473CA6514"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan-qunti-zhong:decline",
-    "pageId": "huangshan-qunti-zhong",
-    "sectionKey": "decline",
-    "label": "Giving way to clones",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huangshan-qunti-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Decline of landraces and conservation.",
-    "text": "These local bushes have been losing ground to clones, which bud early and evenly. In 2020 the tea institute of Anhui's academy of agricultural sciences set up a store for them and has gathered more than 90,000 seeds from 27 tea growing counties and districts. A clone can always be planted again from a cutting. A seed garden, once it is dug up, cannot be made a second time.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Decline of landraces and conservation.",
-        "text": "These local bushes have been losing ground to clones, which bud early and evenly. In 2020 the tea institute of Anhui's academy of agricultural sciences set up a store for them and has gathered more than 90,000 seeds from 27 tea growing counties and districts. A clone can always be planted again from a cutting. A seed garden, once it is dug up, cannot be made a second time.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ruan 2025 introduction opened; seed store added",
-        "evidenceIds": [
-          "EVIDENCE-D90BF4C66576F1D3645C224B",
-          "EVIDENCE-1826BF5DB9E7571D0E3D915B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan-qunti-zhong:definition",
-    "pageId": "huangshan-qunti-zhong",
-    "sectionKey": "definition",
-    "label": "What the Qunti is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huangshan-qunti-zhong"
-    },
-    "terms": [
-      {
-        "original": "黄山种",
-        "pinyin": "huang shan zhong",
-        "gloss": "Huangshan variety"
-      },
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nature of the population and use.",
-    "text": "The Huangshan Qunti is the mixed stock of local tea bushes raised from seed in the hills of southern Anhui. Growers and researchers often write Huangshan Zhong, the Huangshan variety. It is one of the traditional sources of leaf for Huangshan Maofeng. Unlike the plants of a clone garden, its bushes are relatives that differ one from the next.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Nature of the population and use.",
-        "text": "The Huangshan Qunti is the mixed stock of local tea bushes raised from seed in the hills of southern Anhui. Growers and researchers often write Huangshan Zhong, the Huangshan variety. It is one of the traditional sources of leaf for Huangshan Maofeng. Unlike the plants of a clone garden, its bushes are relatives that differ one from the next.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ruan 2025 opened; Maofeng use in 3 places",
-        "evidenceIds": [
-          "EVIDENCE-D593965E1179E72A394DCCA8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huangshan-qunti-zhong:genetics-why",
-    "pageId": "huangshan-qunti-zhong",
-    "sectionKey": "genetics-why",
-    "label": "Two groups, much in common",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huangshan-qunti-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "292 accessions, ten SSR markers.",
-    "text": "A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local bushes, each from a different village. They fell into two groups, and bushes from every district turned up in both. The authors put that down to the short distances between them. What varies here is one bush against the next, more than one county against another. About a third of the plants, 102 of them, were enough to stand for almost all of the variety in the whole set, which is how a collection small enough to look after can still keep it.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "292 accessions, ten SSR markers.",
-        "text": "A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local bushes, each from a different village. They fell into two groups, and bushes from every district turned up in both. The authors put that down to the short distances between them. What varies here is one bush against the next, more than one county against another. About a third of the plants, 102 of them, were enough to stand for almost all of the variety in the whole set, which is how a collection small enough to look after can still keep it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ruan 2025 abstract, methods and results opened, figures checked",
-        "evidenceIds": [
-          "EVIDENCE-7DC34C3C380F0283CB8E6665",
-          "EVIDENCE-313E14F3C778E9E1A0EF0AB7",
-          "EVIDENCE-87596739B4030DCF1C4A7363",
-          "EVIDENCE-28CC490E6332F86FB29C3E40"
         ]
       }
     ],

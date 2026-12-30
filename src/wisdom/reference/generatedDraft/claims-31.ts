@@ -5,6 +5,249 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "komakage:definition",
+    "pageId": "komakage",
+    "sectionKey": "definition",
+    "label": "What Komakage is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "こまかげ",
+        "pinyin": "Komakage",
+        "gloss": "cultivar name; can be read as horse shadow"
+      },
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin, name and use",
+    "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin, name and use",
+        "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study table and Kyoto Prefecture papers agree on Uji selection",
+        "evidenceIds": [
+          "EVIDENCE-E30D3FBFFBD66C09D7B0185B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "komakage:kyoto-list-history",
+    "pageId": "komakage",
+    "sectionKey": "kyoto-list-history",
+    "label": "On the Kyoto list of 1954",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 1954 recommended list and what followed",
+    "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The 1954 recommended list and what followed",
+        "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: List and present tencha plants stated in several Kyoto Prefecture papers, seen in search",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "korean-green-tea:definition",
+    "pageId": "korean-green-tea",
+    "sectionKey": "definition",
+    "label": "What Korean green tea is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea"
+      ],
+      "name_any": [
+        "korean",
+        "ujeon",
+        "woojeon",
+        "sejak",
+        "jirisan",
+        "hadong",
+        "boseong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-32AD3FB6F4E8A307B1193F30"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "korean-green-tea:forgotten",
+    "pageId": "korean-green-tea",
+    "sectionKey": "forgotten",
+    "label": "A tea a king did not know",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea"
+      ],
+      "name_any": [
+        "korean",
+        "ujeon",
+        "woojeon",
+        "sejak",
+        "jirisan",
+        "hadong",
+        "boseong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
+    "sourceIds": [
+      "wikipedia-korean-tea",
+      "wikipedia-korean-tea-ceremony"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-C642C951512A599EBAFB49F9",
+          "EVIDENCE-D93C9206CC91767B6310F0AB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "korean-green-tea:history",
+    "pageId": "korean-green-tea",
+    "sectionKey": "history",
+    "label": "The man who begged for tea in a poem",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea"
+      ],
+      "name_any": [
+        "korean",
+        "ujeon",
+        "woojeon",
+        "sejak",
+        "jirisan",
+        "hadong",
+        "boseong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
+    "sourceIds": [
+      "wikipedia-cho-ui",
+      "wikipedia-chong-yagyong"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-2346A02F7718E502EC4A9AFA",
+          "EVIDENCE-F79DDA9ADA2A249A9A50D822"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "koshun:cherry-leaf",
     "pageId": "koshun",
     "sectionKey": "cherry-leaf",
@@ -719,257 +962,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked; praise and storage years removed.",
         "evidenceIds": [
           "EVIDENCE-328D5D0B9700A36356B3D094"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:bitterness-why",
-    "pageId": "lao-man-e",
-    "sectionKey": "bitterness-why",
-    "label": "What bitterness is made of",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦茶碱",
-        "pinyin": "kucha jian",
-        "gloss": "theacrine, the bitter tea alkaloid"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bitter compounds and two studies that sampled Lao Man'e.",
-    "text": "Caffeine is one source of bitterness in tea and catechins are another. Some Yunnan teas carry a third, theacrine, a close chemical relative of caffeine that tastes more bitter and marks the teas called kucha. A 2022 study found more of it in raw pu'er from five ancient gardens, Lao Man'e among them, than in terrace tea. In a 2026 study of 13 village teas, the Lao Man'e sample had the least total aroma, and tasters found it mellow and astringent with a sweet aftertaste. Whether theacrine is what makes the village's bitter trees bitter has not been shown.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026",
-      "zhang-puerh-raw-material-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bitter compounds and two studies that sampled Lao Man'e.",
-        "text": "Caffeine is one source of bitterness in tea and catechins are another. Some Yunnan teas carry a third, theacrine, a close chemical relative of caffeine that tastes more bitter and marks the teas called kucha. A 2022 study found more of it in raw pu'er from five ancient gardens, Lao Man'e among them, than in terrace tea. In a 2026 study of 13 village teas, the Lao Man'e sample had the least total aroma, and tasters found it mellow and astringent with a sweet aftertaste. Whether theacrine is what makes the village's bitter trees bitter has not been shown.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies checked; the 2022 study gives no figure for this village alone.",
-        "evidenceIds": [
-          "EVIDENCE-4C7A7640D042CE0DFE671EDF",
-          "EVIDENCE-FAF3D73A758BE9C1E03501F8",
-          "EVIDENCE-41D79357F3A4796B574DC752",
-          "EVIDENCE-222F93DEE27EA1D0E2587693",
-          "EVIDENCE-42BAE89792B8D04E3F6CA10F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:history",
-    "pageId": "lao-man-e",
-    "sectionKey": "history",
-    "label": "The village the others paid",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Settlement and land relations.",
-    "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Settlement and land relations.",
-        "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-8E9DFD82FC4EBBECDF4542F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:temple-and-trees",
-    "pageId": "lao-man-e",
-    "sectionKey": "temple-and-trees",
-    "label": "Temple and tea trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗",
-        "pinyin": "Bulang",
-        "gloss": "the people of the village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Religion and tea ritual in the village.",
-    "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27",
-      "yan-laomane-consecration-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Religion and tea ritual in the village.",
-        "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected: the auction pays for the village, not the temple, and no yearly auction is claimed.",
-        "evidenceIds": [
-          "EVIDENCE-15E48CEE7F882943F0815AB6",
-          "EVIDENCE-19ABD5C7A9777A87CA2C5D38"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:where-it-is",
-    "pageId": "lao-man-e",
-    "sectionKey": "where-it-is",
-    "label": "Where Lao Man'e is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老曼峨",
-        "pinyin": "Lao Man'e",
-        "gloss": "old Man'e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, administration and garden area.",
-    "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location, administration and garden area.",
-        "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Distance, area and committee checked in both articles; lower than Banzhang only, no figure.",
-        "evidenceIds": [
-          "EVIDENCE-419E9B584A7A00B9230994FA",
-          "EVIDENCE-8D58B5FD649D955759BE176E",
-          "EVIDENCE-2DEF71830C5E5A81FAB9BDE3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-xian-weng:definition",
-    "pageId": "lao-xian-weng",
-    "sectionKey": "definition",
-    "label": "The old immortal",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "lao-xian-weng"
-    },
-    "terms": [
-      {
-        "original": "老仙翁",
-        "pinyin": "lao xian weng",
-        "gloss": "old immortal"
-      }
-    ],
-    "rev": 2,
-    "scope": "Name, scent family and the mother tree",
-    "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, scent family and the mother tree",
-        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on name, scent family and the loss of the tree",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Name, scent family and the mother tree",
-        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reports conflict on the mother tree, so the page now says so; wording suggested by the reader",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-xian-weng:dna-why",
-    "pageId": "lao-xian-weng",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "lao-xian-weng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One sample in one chloroplast study",
-        "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2"
         ]
       }
     ],

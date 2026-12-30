@@ -3,6 +3,52 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "da-yeh-oolong:breeding-history",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "breeding-history",
+    "label": "A mother of the station plants",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Da Yeh Oolong in Taiwan tea breeding",
+    "text": "Under Japanese rule it was one of four local bushes recommended to farmers, beside Qing Xin, Qing Xin Da Mao and Ying Zhi Hong Xin. From 1945 it served as a mother plant in crossing. With the Indian tea Jaipuri as father it gave station numbers 2 and 11, both listed for black tea among other kinds. It also stands further back in the family of Bai Lu, number 17, and Ying Xiang, number 20.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-yeh-oolong:definition",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "definition",
+    "label": "Big leaf, small leaf family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [
+      {
+        "original": "大葉烏龍",
+        "pinyin": "da ye wu long",
+        "gloss": "big leaf oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The landrace Da Yeh Oolong in Taiwan",
+    "text": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "da-yeh-oolong:names",
     "pageId": "da-yeh-oolong",
     "sectionKey": "names",
@@ -915,50 +961,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Daping is a township of Anxi county in southern Fujian, made up of seven villages, Daping, Pingzhou, Fumei, Shuangmei, Qianyang, Xianglun and Maoshan. It is one of the Anxi places whose name is tied to a bush other than Tie Guan Yin.",
     "sourceIds": [
       "wiki-daping-anxi-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "darjeeling:flushes",
-    "pageId": "darjeeling",
-    "sectionKey": "flushes",
-    "label": "Four flushes and the muscatel",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The seasonal pluckings as usually described",
-    "text": "The year runs from March to November in four pluckings, called flushes. The first, after winter dormancy, is light, floral and a little astringent. The second, in May and June, follows attacks by a leafhopper and a small moth, and carries the muscatel note that Darjeeling is known for. Monsoon leaf grows fast, is milder in flavour and often goes into blends. The autumn flush echoes the second more quietly.",
-    "sourceIds": [
-      "wikipedia-darjeeling-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "darjeeling:history",
-    "pageId": "darjeeling",
-    "sectionKey": "history",
-    "label": "China bushes on a Himalayan slope",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Founding of the gardens and the planting stock",
-    "text": "Archibald Campbell, an East India Company officer developing the district as a hill station, planted Chinese tea there in 1841. Both Chinese and Assam plants were tried, and the small-leaf Chinese kind took to the cool slopes while Assam tea wanted more warmth and rain. Commercial gardens followed in the 1850s, worked largely by Gorkha and Lepcha people who came from Nepal and Sikkim. Newer plantings mostly come from cuttings of a few selected bushes and less from seed.",
-    "sourceIds": [
-      "wikipedia-darjeeling-tea"
     ],
     "reviewState": "approved"
   }

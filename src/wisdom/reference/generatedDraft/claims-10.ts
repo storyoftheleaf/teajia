@@ -5,6 +5,42 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "chin-hsin:protected",
+    "pageId": "chin-hsin",
+    "sectionKey": "protected",
+    "label": "A protected variety",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "chin-hsin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Legal and DNA identification of TTES 22",
+    "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
+    "sourceIds": [
+      "hu-taiwan-ssr-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Legal and DNA identification of TTES 22",
+        "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2023 abstract and introduction opened",
+        "evidenceIds": [
+          "EVIDENCE-AC10B4A2809F6C26BD10266C",
+          "EVIDENCE-E0977039BB08346078138A34",
+          "EVIDENCE-D6BEE5CFF7CE40A0FF086EB5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "china-national-tea-corporation:many-factories",
     "pageId": "china-national-tea-corporation",
     "sectionKey": "many-factories",
@@ -933,44 +969,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 587 trees, 25 groups and 14 markers matched",
         "evidenceIds": [
           "EVIDENCE-69E291CE0BE181BE4001E963"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:parentage-why",
-    "pageId": "da-li-cha",
-    "sectionKey": "parentage-why",
-    "label": "A wild cousin in the family tree",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA evidence on isolation and gene flow of Camellia taliensis",
-    "text": "Chloroplast DNA travels only in the seed, from the mother. A 2012 study of Dali tea across its range in China found just 1.25% of that variation inside a population and 98.75% between populations, a sign that seed rarely moves from one forest to the next. Pollen and people carry genes further. A 2024 study of old large leaf tea trees in Yunnan found that about one in ten was a hybrid with Dali tea. A second study that year, on 468 Yunnan samples, named Dali tea the main donor of genes that had crossed into large leaf tea. So the line between the two species is real and also leaky.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "ddrad-yunnan-2024",
-      "liu-2012-taliensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "DNA evidence on isolation and gene flow of Camellia taliensis",
-        "text": "Chloroplast DNA travels only in the seed, from the mother. A 2012 study of Dali tea across its range in China found just 1.25% of that variation inside a population and 98.75% between populations, a sign that seed rarely moves from one forest to the next. Pollen and people carry genes further. A 2024 study of old large leaf tea trees in Yunnan found that about one in ten was a hybrid with Dali tea. A second study that year, on 468 Yunnan samples, named Dali tea the main donor of genes that had crossed into large leaf tea. So the line between the two species is real and also leaky.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1.25 and 98.75 percent, one in ten and the main donor all matched",
-        "evidenceIds": [
-          "EVIDENCE-63ABA533C1B52ED794704F4B",
-          "EVIDENCE-5B161EA5783E125BEEB8985E",
-          "EVIDENCE-6B7BA8F9277B94E022744FA3"
         ]
       }
     ],

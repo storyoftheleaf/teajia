@@ -8,9 +8,12 @@ parent: yunnan
 leaf: sheng
 visibility: public
 source_ids:
-  - teadb-greater-yiwu
-  - six-tea-mountains-names-enwiki
+  - global-tea-hut-2015-01-p09
+  - sina-zhen-chun-ya
+  - sina-zhen-chun-ya-lin
   - six-tea-mountains-enwiki
+  - six-tea-mountains-names-enwiki
+  - teadb-greater-yiwu
   - yiwu-tribute-tea-enwiki
 ---
 
@@ -21,6 +24,18 @@ Yiwu can mean a township, a market center, or a much broader tea area in eastern
 ## Shared reputation, varied tea {#common-character}
 
 Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea. [cite:teadb-greater-yiwu]
+
+## How Yiwu came back {#return-story}
+
+Yiwu's old-tree tea is soft where Menghai's is strong. The old private houses pressed it by hand under stone, wrapped seven cakes in bamboo sheath, and used no paper around each cake.
+
+In the 1980s Lü Lizhen sold oolong from Taiwan to Hong Kong. He had tried only ripe pu'er and didn't think much of it. Then a friend poured him an old cake. "My friend said it was Song Pin Hao. But at the time, that didn't mean anything to me."
+
+In 1994 he and about twenty other tea people from Taiwan left a conference in Kunming and went to find where those cakes had come from. They reached Yiwu and found that tea making had all but ended. But they met Zhang Yi, the township head, who had spent ten years studying the old way. He showed them the tea houses, the tools and the old gardens.
+
+They tried to make tea that year and refused all the leaf. Farmers had picked everything together, big, small and old. In 1995 they got one bud and three leaves. By 1996 there was enough to press, under stone, by hand. Guiding them was Zhang Guanshou, said to be the last man alive who had worked at Song Pin Hao before the war. The cakes were called Zhen Chun Ya.
+
+Lü hardly sold any of it. He was putting it away for people who would want aged Yiwu one day. He knew what waiting could do. He once sold a friend some aged tea for 200,000, and twenty years later bought the same tea back for 30 million. [cite:global-tea-hut-2015-01-p09] [cite:sina-zhen-chun-ya] [cite:sina-zhen-chun-ya-lin]
 
 ## Trade history {#history}
 

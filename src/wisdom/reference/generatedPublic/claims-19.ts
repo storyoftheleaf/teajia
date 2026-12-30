@@ -3,6 +3,209 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jingmai:forest-tea",
+    "pageId": "jingmai",
+    "sectionKey": "forest-tea",
+    "label": "Forest tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "jingmai",
+    "text": "The tea grows under the shade of the forest, with little pruning, and the trees are tall. The trade values Jingmai for this forest setting and for its old trees. It is sold as Pu’er, both raw and ripe, under the mountain’s name.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:history",
+    "pageId": "jingmai",
+    "sectionKey": "history",
+    "label": "Who grew it and since when",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:keeping",
+    "pageId": "jingmai",
+    "sectionKey": "keeping",
+    "label": "How the forest gardens are tended",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Interview study of Jingmai growers, 2021 to 2022",
+    "text": "A study that interviewed 93 local people in 2021 and 2022 describes light work. Nearly all of the growers weed, about half prune, mostly side branches, and a third do some pest control, chiefly by taking off diseased branches. None use fertiliser or pesticide in the old gardens. The trees stand 1.5 to 7 metres apart in the shade, and a belt of old forest about 40 metres wide is left between the gardens and the villages.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:leaf",
+    "pageId": "jingmai",
+    "sectionKey": "leaf",
+    "label": "Big, dark and rough to look at",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old leaf is big, dark and rough to look at. In the early 2000s buyers preferred the neater leaf of the terraces.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:listing",
+    "pageId": "jingmai",
+    "sectionKey": "listing",
+    "label": "The road to World Heritage",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶林",
+        "pinyin": "gǔ chálín",
+        "gloss": "old tea forest"
+      },
+      {
+        "original": "世界文化遗产",
+        "pinyin": "shìjiè wénhuà yíchǎn",
+        "gloss": "World Cultural Heritage"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dates and counts of the listing",
+    "text": "It took Jingmai thirteen years to be listed. In 2012 the old tea farming of Pu'er, Jingmai's gardens with it, was named a globally important agricultural heritage system. The mountain joined China's waiting list that same year and became a nationally protected monument in 2013. On 17 September 2023 it was inscribed, the first World Heritage site with tea as its subject. The old tea trees inside the listed ground are estimated at more than 1.2 million.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "zhwiki-jingmai-landscape-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:nearly-lost",
+    "pageId": "jingmai",
+    "sectionKey": "nearly-lost",
+    "label": "The elder who said stop",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "苏国文",
+        "pinyin": "sū guówén",
+        "gloss": "Su Guowen"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:pests-why",
+    "pageId": "jingmai",
+    "sectionKey": "pests-why",
+    "label": "Why spiders matter in a tea forest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小绿叶蝉",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "tea green leafhopper"
+      }
+    ],
+    "rev": 1,
+    "scope": "One interview study and one ecological comparison",
+    "text": "Growers at Jingmai leave spider webs alone on purpose, because the webs catch pests, and spiders are the animals seen most often on the old trees. A 2021 study shows why that can work. It compared tea grown for centuries among forest trees with tea planted as a single crop. The forest gardens had more kinds of plant eating insects, and more kinds of the hunters that eat them. The plantations had more insects altogether, because one pest, a small leafhopper, had multiplied there. Variety keeps any one creature from taking over. The published summary does not say which mountains were compared, so this explains the idea and does not measure Jingmai itself.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "meng-forest-tea-arthropods-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:story",
+    "pageId": "jingmai",
+    "sectionKey": "story",
+    "label": "The inheritance",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗族",
+        "pinyin": "bùlǎng zú",
+        "gloss": "Bulang people"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.\n\nAt Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jingmai:villages",
     "pageId": "jingmai",
     "sectionKey": "villages",
@@ -757,197 +960,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2016-05-p33",
       "japan-breeding-review-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kagoshima-prefecture:early-spring",
-    "pageId": "kagoshima-prefecture",
-    "sectionKey": "early-spring",
-    "label": "An early spring",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kagoshima"
-      ]
-    },
-    "terms": [
-      {
-        "original": "新茶",
-        "pinyin": "shincha",
-        "gloss": "the new tea of spring"
-      }
-    ],
-    "rev": 1,
-    "scope": "Climate and harvest timing",
-    "text": "The south is warm. Kagoshima averages about 2 degrees more than Shizuoka over the year, so its growing season is longer and its first picking opens in the middle of April, around two weeks ahead. That is why some of the first new tea of the Japanese year, shincha, comes from here.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p13",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kagoshima-prefecture:where-it-is",
-    "pageId": "kagoshima-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Kagoshima is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kagoshima"
-      ]
-    },
-    "terms": [
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "shaded leaf dried flat, ground into matcha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Kagoshima Prefecture",
-    "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
-    "sourceIds": [
-      "wikipedia-en-kagoshima-prefecture-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kanayamidori:chloroplast-why",
-    "pageId": "kanayamidori",
-    "sectionKey": "chloroplast-why",
-    "label": "A test of which parent gives what",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kanayamidori"
-    },
-    "terms": [
-      {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Maternal inheritance of chloroplast DNA",
-    "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "tea-chloroplast-2011"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kanayamidori:definition",
-    "pageId": "kanayamidori",
-    "sectionKey": "definition",
-    "label": "What Kanayamidori is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kanayamidori"
-    },
-    "terms": [
-      {
-        "original": "かなやみどり",
-        "pinyin": "Kanayamidori",
-        "gloss": "Kanaya green"
-      },
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "native, long established; tea grown from seed"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, breeding, parents and season",
-    "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kanayamidori:offspring",
-    "pageId": "kanayamidori",
-    "sectionKey": "offspring",
-    "label": "What it passed on",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kanayamidori"
-    },
-    "terms": [
-      {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
-      },
-      {
-        "original": "はるみどり",
-        "pinyin": "Harumidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "くらさわ",
-        "pinyin": "Kurasawa",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Cultivars descended from Kanayamidori",
-    "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kang-brick:definition",
-    "pageId": "kang-brick",
-    "sectionKey": "definition",
-    "label": "What a Kang brick is",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "kang-brick"
-    },
-    "terms": [
-      {
-        "original": "康砖",
-        "pinyin": "kang zhuan",
-        "gloss": "Kang brick"
-      },
-      {
-        "original": "红苔",
-        "pinyin": "hong tai",
-        "gloss": "reddish stem, literally red moss"
-      }
-    ],
-    "rev": 1,
-    "scope": "The named brick within Sichuan border tea.",
-    "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
-    "sourceIds": [
-      "kangzhuan-theabrownins-2022",
-      "wikipedia-zh-tibetan-tea-2026",
-      "xie-2018"
     ],
     "reviewState": "approved"
   }

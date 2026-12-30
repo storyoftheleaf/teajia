@@ -275,6 +275,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.chinacoop.gov.cn/news.html?aid=1752516"
   },
   {
+    "sourceId": "china-news-puer-2010",
+    "publisher": "China News Service",
+    "publisherRoleLabel": "News report",
+    "title": "Pu’er three years after the crash",
+    "author": "",
+    "publishedDate": "2010-04-02",
+    "url": "https://www.chinanews.com.cn/cj/news/2010/04-02/2204657.shtml"
+  },
+  {
     "sourceId": "china-newsweek-bingdao-2021",
     "publisher": "China Newsweek",
     "publisherRoleLabel": "News report",
@@ -282,6 +291,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2021-05-13",
     "url": "https://www.chinanews.com.cn/cj/2021/05-13/9476134.shtml"
+  },
+  {
+    "sourceId": "china-securities-puer-2007",
+    "publisher": "China Securities Journal, on China News",
+    "publisherRoleLabel": "News report",
+    "title": "The pu’er price crash",
+    "author": "",
+    "publishedDate": "2007-11-15",
+    "url": "https://www.chinanews.com.cn/cj/xfsh/news/2007/11-15/1077932.shtml"
   },
   {
     "sourceId": "china-tea-catalogue-y562",
@@ -770,6 +788,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://globalteahut.org"
   },
   {
+    "sourceId": "global-tea-hut-2012-11-p02",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: 2012 Spring Puerh, Phongsali, Laos",
+    "author": "",
+    "publishedDate": "2012-11",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2012-11-p26",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Tea magazine",
@@ -875,33 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Long-term Storage of Puerh Tea",
     "author": "Wu De",
     "publishedDate": "2014-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2014-12-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Spring 2007 Shou Puerh, Lincang",
-    "author": "",
-    "publishedDate": "2014-12",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2015-01-p19",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Roasting Oolong",
-    "author": "Wu De",
-    "publishedDate": "2015-01",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2015-01-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Winter 2014 Buddha's Palm Oolong, Pinglin, Taiwan",
-    "author": "",
-    "publishedDate": "2015-01",
     "url": "https://globalteahut.org"
   }
 ];

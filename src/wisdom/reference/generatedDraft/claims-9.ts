@@ -5,6 +5,44 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "ceylon:highland-and-low",
+    "pageId": "ceylon",
+    "sectionKey": "highland-and-low",
+    "label": "High country and low country",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ceylon"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Highland against lowland growing",
+    "text": "Height is how the island's tea is usually read. In the central highlands, cool air, humidity and rain suit the more sought-after teas, and Nuwara Eliya, a town at about 1,870 metres, gives its name to a well known one of them. Low districts such as Galle, Matara and Ratnapura are warm and very wet, the bushes there put on more growth, and their tea is notably astringent and widely drunk in the Middle East.",
+    "sourceIds": [
+      "wikipedia-nuwara-eliya",
+      "wikipedia-tea-sri-lanka"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Highland against lowland growing",
+        "text": "Height is how the island's tea is usually read. In the central highlands, cool air, humidity and rain suit the more sought-after teas, and Nuwara Eliya, a town at about 1,870 metres, gives its name to a well known one of them. Low districts such as Galle, Matara and Ratnapura are warm and very wet, the bushes there put on more growth, and their tea is notably astringent and widely drunk in the Middle East.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened",
+        "evidenceIds": [
+          "EVIDENCE-208987C96344109FE9947027",
+          "EVIDENCE-E413F70CC5E855CA68695507"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "ceylon:history",
     "pageId": "ceylon",
     "sectionKey": "history",
@@ -902,42 +940,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p9 opened; agrees with live Qing Xin page",
         "evidenceIds": [
           "EVIDENCE-204754815218F1A30C65729E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "chin-hsin:protected",
-    "pageId": "chin-hsin",
-    "sectionKey": "protected",
-    "label": "A protected variety",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "chin-hsin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Legal and DNA identification of TTES 22",
-    "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
-    "sourceIds": [
-      "hu-taiwan-ssr-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Legal and DNA identification of TTES 22",
-        "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2023 abstract and introduction opened",
-        "evidenceIds": [
-          "EVIDENCE-AC10B4A2809F6C26BD10266C",
-          "EVIDENCE-E0977039BB08346078138A34",
-          "EVIDENCE-D6BEE5CFF7CE40A0FF086EB5"
         ]
       }
     ],

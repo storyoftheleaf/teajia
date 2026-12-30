@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2014-12-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Spring 2007 Shou Puerh, Lincang",
+    "author": "",
+    "publishedDate": "2014-12",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2015-01-p09",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Master Lü Li Zhen",
+    "author": "Wu De",
+    "publishedDate": "2015-01",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2015-01-p19",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Roasting Oolong",
+    "author": "Wu De",
+    "publishedDate": "2015-01",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2015-01-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Winter 2014 Buddha's Palm Oolong, Pinglin, Taiwan",
+    "author": "",
+    "publishedDate": "2015-01",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2015-03-p3",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -47,6 +83,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: Spring 2014 White Cockscomb Cliff Tea, Wuyi, Fujian",
     "author": "",
     "publishedDate": "2015-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2015-10-p03",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Cloud-hidden Shou Puerh, Ban Payase, Phongsali, Laos",
+    "author": "",
+    "publishedDate": "2015-10",
     "url": "https://globalteahut.org"
   },
   {
@@ -101,6 +146,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Matcha: The Gossamer Tea Powder of Japan",
     "author": "Mary Lou Heiss",
     "publishedDate": "2016-05",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-07-p23",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "A Hani Tea Ceremony",
+    "author": "",
+    "publishedDate": "2016-07",
     "url": "https://globalteahut.org"
   },
   {
@@ -848,60 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "The Jino People",
     "author": "Yan Jie",
     "publishedDate": "2021-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-06-p41",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Jino Mountains",
-    "author": "Luo Yingyin",
-    "publishedDate": "2021-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-06-p9",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Introduction",
-    "author": "Wu De and Luo Yingyin",
-    "publishedDate": "2021-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-07-p13",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Hani People",
-    "author": "Yan Jie",
-    "publishedDate": "2021-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-07-p17",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Lao Banzhang",
-    "author": "Luo Yingyin",
-    "publishedDate": "2021-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-07-p23",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Tea magazine",
-    "title": "The Bulang People, by Yan Jie, Global Tea Hut, July 2021",
-    "author": "",
-    "publishedDate": "2021-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-07-p27",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Tea magazine",
-    "title": "Lao Man'e, by Luo Yingyin, Global Tea Hut, July 2021",
-    "author": "",
-    "publishedDate": "2021-07",
     "url": "https://globalteahut.org"
   }
 ];

@@ -5,6 +5,93 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "pinglin-district-new-taipei",
+    "slug": "pinglin-district-new-taipei",
+    "kind": "tea_area",
+    "label": "Pinglin",
+    "visibility": "public",
+    "nativeName": "坪林",
+    "parentId": "taiwan",
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "gth-north-2016",
+      "gth-tw-history-2016",
+      "hsieh-lowp-2014",
+      "li-water-2024",
+      "wiki-pinglin-zh"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Pinglin is",
+        "sourceIds": [
+          "gth-north-2016",
+          "wiki-pinglin-zh"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Mist on acid slopes",
+        "sourceIds": [
+          "gth-north-2016",
+          "li-water-2024",
+          "wiki-pinglin-zh"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From indigo to tea",
+        "sourceIds": [
+          "gth-tw-history-2016",
+          "wiki-pinglin-zh"
+        ]
+      },
+      {
+        "key": "water",
+        "label": "Tea above the city's water",
+        "sourceIds": [
+          "gth-north-2016",
+          "hsieh-lowp-2014",
+          "li-water-2024"
+        ]
+      },
+      {
+        "key": "water-why",
+        "label": "Less phosphorus, same harvest",
+        "sourceIds": [
+          "hsieh-lowp-2014"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "po-tou",
+    "slug": "po-tou",
+    "kind": "cultivar",
+    "label": "Po Tou",
+    "visibility": "public",
+    "nativeName": "陂头",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Named for its village",
+        "sourceIds": []
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
     "id": "pre-qingming",
     "slug": "pre-qingming",
     "kind": "leaf_grade",
@@ -96,7 +183,10 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "普洱茶",
     "sourceIds": [
-      "ctma-puer-history-2021"
+      "china-news-puer-2010",
+      "china-securities-puer-2007",
+      "ctma-puer-history-2021",
+      "global-tea-hut-2017-11-p49"
     ],
     "sections": [
       {
@@ -111,6 +201,21 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Trade and continuity",
         "sourceIds": [
           "ctma-puer-history-2021"
+        ]
+      },
+      {
+        "key": "hong-kong-story",
+        "label": "How Hong Kong made aged pu'er by accident",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p49"
+        ]
+      },
+      {
+        "key": "crash-story",
+        "label": "2007, the year pu'er crashed",
+        "sourceIds": [
+          "china-news-puer-2010",
+          "china-securities-puer-2007"
         ]
       },
       {
@@ -367,9 +472,13 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2015-10-p03",
       "global-tea-hut-2017-03-p19",
       "global-tea-hut-2017-05-p35",
+      "global-tea-hut-2018-12-p19",
       "global-tea-hut-2020-05-p5",
+      "sohu-fuyuanchang-auction-2",
+      "sohu-fuyuanchang-auction-2019",
       "wikipedia-puer",
       "wikipedia-zh-puer",
       "wikipedia-zh-qizi-bing"
@@ -391,6 +500,16 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2014-09-p15",
           "global-tea-hut-2017-05-p35",
           "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "auction-story",
+        "label": "The most expensive pot of pu'er",
+        "sourceIds": [
+          "global-tea-hut-2015-10-p03",
+          "global-tea-hut-2018-12-p19",
+          "sohu-fuyuanchang-auction-2",
+          "sohu-fuyuanchang-auction-2019"
         ]
       },
       {
@@ -825,136 +944,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "business-weekly-red-oolong",
           "moa-red-oolong-2012"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "red-seal",
-    "slug": "red-seal",
-    "kind": "leaf_grade",
-    "label": "Red Seal",
-    "visibility": "public",
-    "nativeName": "紅印",
-    "parentId": "sheng",
-    "classOf": "sheng",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2018-12-p43",
-      "wikipedia-zh-yinji"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Red Seal means",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p43",
-          "wikipedia-zh-yinji"
-        ]
-      },
-      {
-        "key": "original-era",
-        "label": "Which years",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2018-12-p43"
-        ]
-      },
-      {
-        "key": "wrapper-why",
-        "label": "Why the printing helps to date a cake",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p43"
-        ]
-      },
-      {
-        "key": "reading-the-name",
-        "label": "Red Seal on a label",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p43",
-          "wikipedia-zh-yinji"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "rou-gui",
-    "slug": "rou-gui",
-    "kind": "cultivar",
-    "label": "Rou Gui",
-    "visibility": "public",
-    "nativeName": "肉桂",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "deng-rougui-2026",
-      "fan-wuyi-cp-2022",
-      "global-tea-hut-2013-09-p3",
-      "liu-2022-oolong-chloroplast",
-      "wu-rougui-2024",
-      "xu-rougui-2022",
-      "zhang-wuyi-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A Wuyi bush named for a spice",
-        "sourceIds": [
-          "zhang-wuyi-2024"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From one rock to the whole mountain",
-        "sourceIds": [
-          "global-tea-hut-2013-09-p3"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "Parents unknown",
-        "sourceIds": [
-          "fan-wuyi-cp-2022",
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "A late shrub",
-        "sourceIds": [
-          "xu-rougui-2022"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "Where the cinnamon comes from",
-        "sourceIds": [
-          "deng-rougui-2026",
-          "wu-rougui-2024"
-        ]
-      },
-      {
-        "key": "place-why",
-        "label": "The same bush on different ground",
-        "sourceIds": [
-          "xu-rougui-2022",
-          "zhang-wuyi-2024"
-        ]
-      },
-      {
-        "key": "lookalikes",
-        "label": "Not to be confused with",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast",
-          "zhang-wuyi-2024"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "xu-rougui-2022"
         ]
       }
     ]

@@ -5,6 +5,45 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nangang-district-taipei",
+    "slug": "nangang-district-taipei",
+    "kind": "tea_area",
+    "label": "Nangang",
+    "visibility": "public",
+    "nativeName": "南港",
+    "parentId": "taiwan",
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-nangang"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Taipei's eastern hills",
+        "sourceIds": [
+          "wikipedia-zh-nangang"
+        ]
+      },
+      {
+        "key": "first-bushes",
+        "label": "Camphor camp to tea hills",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-nangang"
+        ]
+      },
+      {
+        "key": "coal-and-after",
+        "label": "Coal took the gardens",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-nangang"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nannuo-mountain",
     "slug": "nannuo-mountain",
     "kind": "tea_area",
@@ -38,6 +77,13 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "people",
         "label": "The Hani of Nannuo",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p13"
+        ]
+      },
+      {
+        "key": "hani-story",
+        "label": "The cabin beside the house",
         "sourceIds": [
           "global-tea-hut-2021-07-p13"
         ]
@@ -244,6 +290,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "leaf": "sheng",
     "sourceIds": [
+      "global-tea-hut-2017-11-p49",
       "wikipedia-ha-giang-2026",
       "wikipedia-lao-cai-2026"
     ],
@@ -262,9 +309,16 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "suoi-giang-story",
+        "label": "The trees at Suoi Giang",
+        "sourceIds": []
+      },
+      {
         "key": "beside-yunnan",
         "label": "Why it is set beside Yunnan",
-        "sourceIds": []
+        "sourceIds": [
+          "global-tea-hut-2017-11-p49"
+        ]
       },
       {
         "key": "ripe-tea",
@@ -828,6 +882,44 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "phongsali",
+    "slug": "phongsali",
+    "kind": "major_region",
+    "label": "Phongsali",
+    "visibility": "public",
+    "nativeName": "ຜົ້ງສາລີ",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2012-11-p02",
+      "global-tea-hut-2015-10-p03",
+      "global-tea-hut-2018-12-p19"
+    ],
+    "sections": [
+      {
+        "key": "border-story",
+        "label": "The trees that ended up in another country",
+        "sourceIds": [
+          "global-tea-hut-2012-11-p02",
+          "global-tea-hut-2015-10-p03"
+        ]
+      },
+      {
+        "key": "where-it-is",
+        "label": "Where Phongsali is",
+        "sourceIds": [
+          "global-tea-hut-2015-10-p03"
+        ]
+      },
+      {
+        "key": "caravan-history",
+        "label": "On the road out of Yiwu",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19"
+        ]
+      }
+    ]
+  },
+  {
     "id": "pinghe-county-fujian",
     "slug": "pinghe-county-fujian",
     "kind": "tea_area",
@@ -861,93 +953,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What separates the grades",
         "sourceIds": [
           "baiyaqilan-grades-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pinglin-district-new-taipei",
-    "slug": "pinglin-district-new-taipei",
-    "kind": "tea_area",
-    "label": "Pinglin",
-    "visibility": "public",
-    "nativeName": "坪林",
-    "parentId": "taiwan",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "gth-north-2016",
-      "gth-tw-history-2016",
-      "hsieh-lowp-2014",
-      "li-water-2024",
-      "wiki-pinglin-zh"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Pinglin is",
-        "sourceIds": [
-          "gth-north-2016",
-          "wiki-pinglin-zh"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Mist on acid slopes",
-        "sourceIds": [
-          "gth-north-2016",
-          "li-water-2024",
-          "wiki-pinglin-zh"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From indigo to tea",
-        "sourceIds": [
-          "gth-tw-history-2016",
-          "wiki-pinglin-zh"
-        ]
-      },
-      {
-        "key": "water",
-        "label": "Tea above the city's water",
-        "sourceIds": [
-          "gth-north-2016",
-          "hsieh-lowp-2014",
-          "li-water-2024"
-        ]
-      },
-      {
-        "key": "water-why",
-        "label": "Less phosphorus, same harvest",
-        "sourceIds": [
-          "hsieh-lowp-2014"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "po-tou",
-    "slug": "po-tou",
-    "kind": "cultivar",
-    "label": "Po Tou",
-    "visibility": "public",
-    "nativeName": "陂头",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Named for its village",
-        "sourceIds": []
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
         ]
       }
     ]

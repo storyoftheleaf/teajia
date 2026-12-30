@@ -100,6 +100,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "enwiki-ailao-mountains-2026",
+        "global-tea-hut-2016-07-p23",
         "global-tea-hut-2018-09-p81",
         "global-tea-hut-2018-12-p19",
         "jingdong-market-plants-2025",
@@ -141,6 +142,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2018-09-p81",
             "jingdong-market-plants-2025"
+          ]
+        },
+        {
+          "key": "kucong-story",
+          "label": "Auntie Ai's tea for important guests",
+          "text": "Auntie Ai is Kucong, one of the peoples of the Ailao mountains. She makes tea the way it was once made for important guests. She roasts raw pu'er leaves in a dry clay jar, and holds it out so everyone can smell them. She pops rice that has been dyed yellow with flowers. She melts brown sugar and pine resin over the coals until they bubble. Then it all goes into the jar with water and boils. Everyone gets one small cup, and she apologises that it is so little.",
+          "sourceIds": [
+            "global-tea-hut-2016-07-p23"
           ]
         },
         {
@@ -1699,9 +1708,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
-          "key": "people-thought",
-          "label": "Pa'aileng's gift",
-          "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
+          "key": "people-story",
+          "label": "What Pa'aileng left them",
+          "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
           "sourceIds": [
             "global-tea-hut-2021-07-p23"
           ]
@@ -4321,6 +4330,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "yunnan",
       "leaf": "sheng",
       "sourceIds": [
+        "global-tea-hut-2015-01-p09",
+        "sina-zhen-chun-ya",
+        "sina-zhen-chun-ya-lin",
         "six-tea-mountains-enwiki",
         "six-tea-mountains-names-enwiki",
         "teadb-greater-yiwu",
@@ -4341,6 +4353,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea.",
           "sourceIds": [
             "teadb-greater-yiwu"
+          ]
+        },
+        {
+          "key": "return-story",
+          "label": "How Yiwu came back",
+          "text": "Yiwu's old-tree tea is soft where Menghai's is strong. The old private houses pressed it by hand under stone, wrapped seven cakes in bamboo sheath, and used no paper around each cake.\n\nIn the 1980s Lü Lizhen sold oolong from Taiwan to Hong Kong. He had tried only ripe pu'er and didn't think much of it. Then a friend poured him an old cake. \"My friend said it was Song Pin Hao. But at the time, that didn't mean anything to me.\"\n\nIn 1994 he and about twenty other tea people from Taiwan left a conference in Kunming and went to find where those cakes had come from. They reached Yiwu and found that tea making had all but ended. But they met Zhang Yi, the township head, who had spent ten years studying the old way. He showed them the tea houses, the tools and the old gardens.\n\nThey tried to make tea that year and refused all the leaf. Farmers had picked everything together, big, small and old. In 1995 they got one bud and three leaves. By 1996 there was enough to press, under stone, by hand. Guiding them was Zhang Guanshou, said to be the last man alive who had worked at Song Pin Hao before the war. The cakes were called Zhen Chun Ya.\n\nLü hardly sold any of it. He was putting it away for people who would want aged Yiwu one day. He knew what waiting could do. He once sold a friend some aged tea for 200,000, and twenty years later bought the same tea back for 30 million.",
+          "sourceIds": [
+            "global-tea-hut-2015-01-p09",
+            "sina-zhen-chun-ya",
+            "sina-zhen-chun-ya-lin"
           ]
         },
         {
@@ -4744,7 +4766,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "classOf": "any",
       "leaf": "sheng",
       "sourceIds": [
-        "ancient-tea-plantations-2022"
+        "ancient-tea-plantations-2022",
+        "ma-zhefeng-tea-kings-2017",
+        "sohu-fengqing-tree-2016"
       ],
       "sections": [
         {
@@ -4752,6 +4776,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What Gushu means",
           "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
           "sourceIds": []
+        },
+        {
+          "key": "tree-kings-story",
+          "label": "How old are the ancient trees, really?",
+          "text": "The sure way to age a tea tree is to count its rings, and that means cutting it down. The oldest ones are often hollow anyway, so the middle rings are gone. Almost every famous age is somebody's estimate.\n\nIn the early 1950s a Hani hunter led scientists to a big tea tree on Nannuo mountain. It was declared 800 years old and crowned the King of Tea Trees. In 1983 the government repaired 823 stone steps up to it and built a pavilion beside it. A road came next, and the visitors with it. By 1989 the king was dying. In 1994 it was dead, its trunk hollow. In 2002 another big tree on Nannuo was given the title.\n\nIt kept happening. The wild king of Bada, said to be 1,700 years old, stood 32 metres tall until a storm in the 1990s snapped it in half. It fell in September 2012, hollow at the root. The king of Luoshuidong in Yiwu died in August 2017, with wild bees nesting in the hollow. Some said it was 800 years old. A stone nearby said a thousand. The year before it died, villagers were already showing visitors which tree would be next.\n\nThe biggest claim belongs to a tree in Fengqing, almost six metres around. It is said to be 3,200 years old, older than Confucius by seven centuries. That number is said to come from an isotope test in the 1980s. We looked for the measurements behind it and found none. In 2007 one cake from its leaves sold for 400,000 yuan.\n\nYu Fulian, who wrote the standard book on China's old tea trees, says a trunk a metre thick may be only 200 to 250 years old, and that no tea tree in Yunnan has been shown to reach a thousand.\n\nA 200-year-old tree was planted when emperors still drank Yiwu's tea. It doesn't need the extra zero.",
+          "sourceIds": [
+            "ma-zhefeng-tea-kings-2017",
+            "sohu-fengqing-tree-2016"
+          ]
         },
         {
           "key": "age-and-plantation",
@@ -4926,6 +4959,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2021-07-p39",
             "global-tea-hut-2021-07-p41"
+          ]
+        },
+        {
+          "key": "lahu-story",
+          "label": "The people who came out of a gourd",
+          "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
+          "sourceIds": [
+            "global-tea-hut-2021-07-p39"
           ]
         },
         {
@@ -9396,7 +9437,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2017-11-p19",
         "global-tea-hut-2017-11-p23",
         "global-tea-hut-2018-12-p43",
-        "menghai-factory-zhwiki"
+        "jianshu-88-green",
+        "menghai-factory-zhwiki",
+        "netease-88-green-2024"
       ],
       "sections": [
         {
@@ -9407,6 +9450,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2014-09-p29",
             "global-tea-hut-2018-12-p43",
             "menghai-factory-zhwiki"
+          ]
+        },
+        {
+          "key": "green-88-story",
+          "label": "The 88 Green, the cake that proved dry storage",
+          "text": "The 88 Green is a raw cake of recipe 7542 from the Menghai factory, with stout leaf in the middle and young buds on the face. After thirty years it pours a clear, deep red, thick and sweet, with a scent of plum.\n\nThe 88 is not the year it was made. The cakes were pressed between about 1989 and 1991. Hong Kong wanted ripe tea, so these sat in the factory's store.\n\nIn the early 1990s a salesman named Chen Qiang took samples to Chen Guoyi, who had opened a small tea shop in Hong Kong in 1988. Chen Guoyi liked how the sweetness came back after each sip, and bought the lot: 350 cases for 315,000 Hong Kong dollars. Shared across every cake on the contract, that is about eleven dollars each.\n\nHe named it 88 because in Cantonese eight sounds like getting rich, and 1988 was the year his shop opened.\n\nIt never went into one of Hong Kong's damp stores. One account says it stayed in Yunnan because space in Hong Kong cost too much, another that he had to rent storage for it. Either way it aged dry, slowly and clean, and it became the cake people point to when they argue for dry storage.\n\nIn early 2003 a cake cost 250 yuan. By 2007 it was 12,000.",
+          "sourceIds": [
+            "jianshu-88-green",
+            "netease-88-green-2024"
           ]
         },
         {
@@ -9979,6 +10031,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "global-tea-hut-2014-09-p15",
         "global-tea-hut-2020-05-p5",
+        "wang-xin-panchen-2016",
         "wikipedia-puer",
         "wikipedia-zh-puer"
       ],
@@ -9991,6 +10044,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2014-09-p15",
             "wikipedia-puer",
             "wikipedia-zh-puer"
+          ]
+        },
+        {
+          "key": "panchen-story",
+          "label": "The Panchen Lama's tea",
+          "text": "This is tea pressed into the shape of a heart, with a stem to hold. It was made for Tibet, where it is boiled hard and churned with butter and salt.\n\nThe shape came from Menghai to the town of Xiaguan in the 1920s, and its brand was Baoyan, the precious flame. Then it stopped. For almost twenty years no hearts were pressed.\n\nIn 1986 the tenth Panchen Lama came to Xiaguan and visited the factory. After his visit the hearts were made again. Tea people still call them Panchen tea.\n\nTwenty years later the eleventh Panchen Lama came to the same factory and wrote a line for them: tea ties for generations, Tibetans and Han in shared joy.",
+          "sourceIds": [
+            "wang-xin-panchen-2016"
           ]
         },
         {
@@ -10049,6 +10110,29 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Muzha on a label",
           "text": "Muzha Tieguanyin on a label names a place and a style of making. It is not proof of the plant. True Tieguanyin trees, often called zhengcong, give little leaf and need careful hands, and some growers in Muzha now use other cultivars such as Qingxin oolong for the same style of tea. Tieguanyin is also a name used for a way of making, so leaf sold as Tieguanyin may come from other plants. Place, cultivar and roast are three separate facts, and a label rarely gives all three. How the name sits with the wider tea is on the [Tieguanyin](tieguanyin) page.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "myanmar",
+      "slug": "myanmar",
+      "kind": "major_region",
+      "label": "Myanmar",
+      "nativeName": "မြန်မာ",
+      "leaf": "green",
+      "sourceIds": [
+        "myanmar-tea-shops-2024",
+        "wikipedia-lahpet-2026"
+      ],
+      "sections": [
+        {
+          "key": "lahpet-story",
+          "label": "The country that eats its tea",
+          "text": "In Myanmar tea is a food as much as a drink. Young leaves are steamed, pressed and left to ferment, then eaten with oil, garlic, chilli and fried nuts. This is lahpet.\n\nThey say a king gave tea seeds to a poor Ta'ang farmer high on a mountain. The farmer took them with one hand. One hand is lat-ta-phet, and that is how the leaf got its name. Which king depends on who is telling it. Many say Alaungsithu of Pagan, nine hundred years ago.\n\nThe Ta'ang are still thought of as the first to grow it. A saying goes that if you want good tea, climb the Palaung's hill slowly. Palaung is the name other people give them.\n\nLahpet used to make peace. Kingdoms at war exchanged it and ate it when they settled. In court, after the judge had spoken, lahpet was served. If you ate it, you accepted the verdict.",
+          "sourceIds": [
+            "myanmar-tea-shops-2024",
+            "wikipedia-lahpet-2026"
+          ]
         }
       ]
     },
@@ -10202,6 +10286,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "people",
           "label": "The Hani of Nannuo",
           "text": "Most of the tea here is tended by the Aini, a branch of the Hani, and the Bulang are said to have planted the first trees. For the Hani, tea belongs to the whole of life. It is offered in rituals and at funerals, it marks the first days of a new house, and at a wedding both families bring it. As pu'er prices rose after 2000, villas took the place of the older houses on Nannuo.",
+          "sourceIds": [
+            "global-tea-hut-2021-07-p13"
+          ]
+        },
+        {
+          "key": "hani-story",
+          "label": "The cabin beside the house",
+          "text": "Beside many Hani houses stands a small cabin. The family builds it so a young couple can be together before they marry. When he asks for her hand he brings tea, and she brings tea in her dowry, because tea grows stronger the longer it brews. After the wedding, husband and wife have separate bedrooms, and in some houses separate stairs.",
           "sourceIds": [
             "global-tea-hut-2021-07-p13"
           ]
@@ -10422,6 +10514,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Northern Vietnam highlands",
       "leaf": "sheng",
       "sourceIds": [
+        "global-tea-hut-2017-11-p49",
         "wikipedia-ha-giang-2026",
         "wikipedia-lao-cai-2026"
       ],
@@ -10442,10 +10535,18 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "suoi-giang-story",
+          "label": "The trees at Suoi Giang",
+          "text": "The best known old trees are at Suoi Giang, looked after by Hmong families who hold a ceremony for them every year. A Soviet tea scientist, Djemukhadze, came in 1960. The village's visitors' book is said to record that he had been to 120 tea-growing countries and had seen no trees like these.",
+          "sourceIds": []
+        },
+        {
           "key": "beside-yunnan",
           "label": "Why it is set beside Yunnan",
-          "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea crossed the border, and how much of it is traded across it today, is not established here. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
-          "sourceIds": []
+          "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
+          "sourceIds": [
+            "global-tea-hut-2017-11-p49"
+          ]
         },
         {
           "key": "ripe-tea",
@@ -11054,6 +11155,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "phongsali",
+      "slug": "phongsali",
+      "kind": "major_region",
+      "label": "Phongsali",
+      "nativeName": "ຜົ້ງສາລີ",
+      "leaf": "sheng",
+      "sourceIds": [
+        "global-tea-hut-2012-11-p02",
+        "global-tea-hut-2015-10-p03",
+        "global-tea-hut-2018-12-p19"
+      ],
+      "sections": [
+        {
+          "key": "border-story",
+          "label": "The trees that ended up in another country",
+          "text": "The large-leaf trees don't stop at the Chinese line. The old name for leaf from the other side was border tea, and it was meant as an insult.\n\nPhongsali is the far north of Laos, pushed up between Yunnan and Vietnam. It was once part of Xishuangbanna. When the French drew their border, the trees ended up in another country.\n\nIn the village of Ban Payasi, at 1,500 metres, a farmer named Insay had tea trees said to be 300 to 400 years old. Reaching him took about three days, much of it by river. Some Russian tea lovers found him and helped carry his tea to the world. Because buyers looked down on border tea, the big money that changed Yunnan's villages stayed away for years.",
+          "sourceIds": [
+            "global-tea-hut-2012-11-p02",
+            "global-tea-hut-2015-10-p03"
+          ]
+        },
+        {
+          "key": "where-it-is",
+          "label": "Where Phongsali is",
+          "text": "Phongsali is the northernmost province of Laos, with Yunnan on one side and Vietnam on the other. Its capital, also called Phongsali, sits on the slopes of a mountain named Phu Fa, 1,625 metres high. Winters are cold and foggy, summers warm and rainy.",
+          "sourceIds": [
+            "global-tea-hut-2015-10-p03"
+          ]
+        },
+        {
+          "key": "caravan-history",
+          "label": "On the road out of Yiwu",
+          "text": "One of the old roads out of Yiwu came through here. Horse caravans carried pu'er to Phongsali, then on to Hanoi, where a train took it to the sea at Haiphong.",
+          "sourceIds": [
+            "global-tea-hut-2018-12-p19"
+          ]
+        }
+      ]
+    },
+    {
       "id": "pinghe-county-fujian",
       "slug": "pinghe-county-fujian",
       "kind": "tea_area",
@@ -11283,7 +11424,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Pu’er",
       "nativeName": "普洱茶",
       "sourceIds": [
-        "ctma-puer-history-2021"
+        "china-news-puer-2010",
+        "china-securities-puer-2007",
+        "ctma-puer-history-2021",
+        "global-tea-hut-2017-11-p49"
       ],
       "sections": [
         {
@@ -11300,6 +11444,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
           "sourceIds": [
             "ctma-puer-history-2021"
+          ]
+        },
+        {
+          "key": "hong-kong-story",
+          "label": "How Hong Kong made aged pu'er by accident",
+          "text": "Raw pu'er is pressed hard, and young it is bitter and rough. Decades later the same cake can pour dark red, smooth and sweet. For a long time nobody planned that. It happened to the cakes nobody wanted.\n\nUntil the 1970s, Hong Kong's tea houses were mostly for men talking business. Each had his own gaiwan of Shui Xian, Tie Guan Yin or Shou Mei. Then the factories filled up, women went out to work, and families had money for dim sum at the weekend. Children couldn't manage gaiwans and might break them, so restaurants changed to big pots. Shui Xian left sitting in a big pot turned bitter. Pu'er didn't mind the wait, and it was cheap.\n\nWhat the shops wanted was ripe pu'er. Raw cakes were called troublesome tea. They were hard as stone and unpleasant to drink. To get rid of them, wholesalers slipped a few bundles into orders for ripe tea and acted as if they hadn't noticed. Shopkeepers sent them back.\n\nSo the raw cakes piled up. Some went into damp underground stores to hurry them along. Many were broken up and mixed into cheap restaurant tea, including the Yellow Marks that collectors now hunt for. Some restaurant tea came out so musty that people added chrysanthemum to cover it, and that became a drink of its own.\n\nThen the old tea houses began to close. When their storerooms were cleared, the forgotten cakes came out, and by then collectors from Taiwan were looking for them. The tea a shopkeeper couldn't give away had turned into treasure.\n\nPeople in Hong Kong still have their own word for going out to tea. They don't say drink. They say tancha, to sigh over tea.",
+          "sourceIds": [
+            "global-tea-hut-2017-11-p49"
+          ]
+        },
+        {
+          "key": "crash-story",
+          "label": "2007, the year pu'er crashed",
+          "text": "The tea everyone was trading was a plain young raw cake, Dayi 7542, sold by the 30-kilo case. Much of it was bought to store and sell on, not to drink.\n\nOn 8 April 2007 the city of Simao changed its name to Pu'er. The tea had never been worth more. In Guangzhou a case of 7542 had reached about 23,000 yuan.\n\nTwelve days later it dropped to around 17,000, in one day. On 20 May it fell from 16,000 to 11,000, also in one day. By November a case was a little over 8,000.\n\nMa Bo had sold tea on Beijing's tea street for fourteen years. He told a reporter he had known all along that someone was working the price and that it would end. \"I just didn't expect it so soon.\" He had planned to sell everything by the end of the year. He lost several hundred thousand yuan.\n\nA Lincang tea maker had a friend who wasn't in the trade at all and had bought ten tonnes. Three years later it was still piled up in his house.\n\nIn the villages it was worse. By 2008 and 2009 a day's picking earned about 40 yuan, less than it cost to hire the picker. Some farmers left for work in the cities. Some cut their tea trees down.",
+          "sourceIds": [
+            "china-news-puer-2010",
+            "china-securities-puer-2007"
           ]
         },
         {
@@ -11574,9 +11735,13 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "global-tea-hut-2014-09-p15",
+        "global-tea-hut-2015-10-p03",
         "global-tea-hut-2017-03-p19",
         "global-tea-hut-2017-05-p35",
+        "global-tea-hut-2018-12-p19",
         "global-tea-hut-2020-05-p5",
+        "sohu-fuyuanchang-auction-2",
+        "sohu-fuyuanchang-auction-2019",
         "wikipedia-puer",
         "wikipedia-zh-puer",
         "wikipedia-zh-qizi-bing"
@@ -11600,6 +11765,17 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2014-09-p15",
             "global-tea-hut-2017-05-p35",
             "wikipedia-puer"
+          ]
+        },
+        {
+          "key": "auction-story",
+          "label": "The most expensive pot of pu'er",
+          "text": "Seven cakes, wrapped together in bamboo around 1920 and never separated. The leaf is wide, thick and chestnut brown. It came from Fuyuanchang, a tea house in Yiwu run by a man named Yu Fusheng.\n\nOn 27 May 2019 the bundle went up for auction in Hong Kong. It sold for 26.32 million Hong Kong dollars. That is 3.76 million a cake. If you brewed it with 7.5 grams to the pot, each pot would cost about 88,000.\n\nPrices like that bring fakes, and pu'er is easy to fake because so much of it is a name on paper. In the 2010s Lao Banzhang picked perhaps seven tonnes of spring tea a year. In Guangzhou's market, more than three thousand tonnes had its name on the label.\n\nIt isn't new either. A Chinese book from 1765 already warned that tea from Sichuan was being passed off as pu'er. It gave a way to tell: the fakes were not pressed as tight, and not as green.",
+          "sourceIds": [
+            "global-tea-hut-2015-10-p03",
+            "global-tea-hut-2018-12-p19",
+            "sohu-fuyuanchang-auction-2",
+            "sohu-fuyuanchang-auction-2019"
           ]
         },
         {
@@ -14771,6 +14947,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2018-12-p19",
         "global-tea-hut-2021-06-p25",
         "global-tea-hut-2021-06-p31",
+        "sina-palace-puer",
         "wikipedia-zh-gongcha"
       ],
       "sections": [
@@ -14809,6 +14986,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2018-12-p19",
             "global-tea-hut-2021-06-p25",
             "global-tea-hut-2021-06-p31"
+          ]
+        },
+        {
+          "key": "palace-story",
+          "label": "The emperor's leftover tea",
+          "text": "The palace's pu'er was wrapped in cloth and twisted into balls. The big ones were the size of a watermelon. The small ones were like tennis balls or ping-pong balls. After a century they were brown-black, with no mould, and you could still see the weave of the cloth on them.\n\nWhen the last emperor was gone, there were still tonnes of tribute tea in the Forbidden City. In 1963 the palace cleared out more than two tonnes of it.\n\nOn 23 October that year a tea man named Wang Yufeng happened to be at the Beijing tea factory and saw it there. He put one of the big balls on a scale. It weighed two and three quarter kilos.\n\nTea was short in the early 1960s, and the shops needed something to sell. So the emperor's pu'er was smashed, sieved, mixed into ordinary loose tea and sold. Somewhere in Beijing, people drank it without ever knowing.\n\nA few balls were kept. Experts brewed a little of one, and said the liquor had colour but the tea was old and thin. When one travelled back to Pu'er in 2007, it and two other pieces of palace tea were insured for 19.99 million yuan.",
+          "sourceIds": [
+            "sina-palace-puer"
           ]
         },
         {
@@ -15082,6 +15267,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "found-again-history",
           "label": "Who picks it now",
           "text": "Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p17"
+          ]
+        },
+        {
+          "key": "yao-story",
+          "label": "The soybeans and the watermelon",
+          "text": "The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.\n\nLi Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says.",
           "sourceIds": [
             "global-tea-hut-2021-06-p17"
           ]
@@ -18367,6 +18560,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.chinacoop.gov.cn/news.html?aid=1752516"
     },
     {
+      "sourceId": "china-news-puer-2010",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "Pu’er three years after the crash",
+      "author": "",
+      "publishedDate": "2010-04-02",
+      "url": "https://www.chinanews.com.cn/cj/news/2010/04-02/2204657.shtml"
+    },
+    {
       "sourceId": "china-newsweek-bingdao-2021",
       "publisher": "China Newsweek",
       "publisherRoleLabel": "News report",
@@ -18374,6 +18576,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021-05-13",
       "url": "https://www.chinanews.com.cn/cj/2021/05-13/9476134.shtml"
+    },
+    {
+      "sourceId": "china-securities-puer-2007",
+      "publisher": "China Securities Journal, on China News",
+      "publisherRoleLabel": "News report",
+      "title": "The pu’er price crash",
+      "author": "",
+      "publishedDate": "2007-11-15",
+      "url": "https://www.chinanews.com.cn/cj/xfsh/news/2007/11-15/1077932.shtml"
     },
     {
       "sourceId": "china-tea-catalogue-y562",
@@ -18799,6 +19010,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2012-11-p02",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Tea of the Month: 2012 Spring Puerh, Phongsali, Laos",
+      "author": "",
+      "publishedDate": "2012-11",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2013-06-p2",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
@@ -18898,6 +19118,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2015-01-p09",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Master Lü Li Zhen",
+      "author": "Wu De",
+      "publishedDate": "2015-01",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2015-01-p19",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
@@ -18961,6 +19190,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2015-10-p03",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Tea of the Month: Cloud-hidden Shou Puerh, Ban Payase, Phongsali, Laos",
+      "author": "",
+      "publishedDate": "2015-10",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2015-12-p11",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
@@ -19012,6 +19250,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "title": "Matcha: The Gossamer Tea Powder of Japan",
       "author": "Mary Lou Heiss",
       "publishedDate": "2016-05",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2016-07-p23",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "A Hani Tea Ceremony",
+      "author": "",
+      "publishedDate": "2016-07",
       "url": "https://globalteahut.org"
     },
     {
@@ -20221,6 +20468,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.mdpi.com/2223-7747/13/1/100"
     },
     {
+      "sourceId": "jianshu-88-green",
+      "publisher": "Jianshu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The 88 Green among pu’er teas",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.jianshu.com/p/039920f9df2f"
+    },
+    {
       "sourceId": "jiemian-lincang-tea",
       "publisher": "Jiemian",
       "publisherRoleLabel": "Tea writer",
@@ -20671,6 +20927,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.ipucha.com/mingjia/mingjialuncha/14633.html"
     },
     {
+      "sourceId": "ma-zhefeng-tea-kings-2017",
+      "publisher": "Sina",
+      "publisherRoleLabel": "Tea writer",
+      "title": "What the death of the tea king trees tells us",
+      "author": "Ma Zhefeng",
+      "publishedDate": "2017-08-26",
+      "url": "https://k.sina.cn/article_2123370462_7e900fde0010032eq.html"
+    },
+    {
       "sourceId": "ma-zhefeng-yibang-2022",
       "publisher": "Sina",
       "publisherRoleLabel": "Tea writer",
@@ -20824,6 +21089,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
     },
     {
+      "sourceId": "myanmar-tea-shops-2024",
+      "publisher": "Societies",
+      "publisherRoleLabel": "Research paper",
+      "title": "Tea shops in Myanmar",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://www.mdpi.com/2075-4698/14/8/154"
+    },
+    {
       "sourceId": "nanfang-yinghong-2013",
       "publisher": "Southern Daily, carried by China News Service",
       "publisherRoleLabel": "News report",
@@ -20831,6 +21105,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2013-04-17",
       "url": "https://www.chinanews.com.cn/qxcz/2013/04-17/4738129.shtml"
+    },
+    {
+      "sourceId": "netease-88-green-2024",
+      "publisher": "NetEase",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The legend of the 88 Green cake",
+      "author": "",
+      "publishedDate": "2024-02-06",
+      "url": "https://www.163.com/dy/article/IQ8T350N055074ZM.html"
     },
     {
       "sourceId": "netease-keemun-origins",
@@ -21328,6 +21611,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
     },
     {
+      "sourceId": "sina-palace-puer",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The palace’s pu’er, with Wang Yufeng’s account",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
+    },
+    {
+      "sourceId": "sina-zhen-chun-ya",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea collector",
+      "title": "The 1996 Zhen Chun Ya cakes",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
+    },
+    {
+      "sourceId": "sina-zhen-chun-ya-lin",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea collector",
+      "title": "Zhen Chun Ya, with an interview with Lin Zongqi",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://blog.sina.com.cn/s/blog_70a43ce2010180rm.html"
+    },
+    {
       "sourceId": "six-tea-mountains-enwiki",
       "publisher": "English Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -21344,6 +21654,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+    },
+    {
+      "sourceId": "sohu-fengqing-tree-2016",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "News report",
+      "title": "The 3,200 year old tea king",
+      "author": "",
+      "publishedDate": "2016-09-29",
+      "url": "https://m.sohu.com/n/469374250/"
+    },
+    {
+      "sourceId": "sohu-fuyuanchang-auction-2",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Auction report",
+      "title": "A century-old pu’er at 26.32 million Hong Kong dollars",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.sohu.com/a/1091661665_122520816"
+    },
+    {
+      "sourceId": "sohu-fuyuanchang-auction-2019",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Auction report",
+      "title": "The dearest king of pu’er",
+      "author": "",
+      "publishedDate": "2019",
+      "url": "https://www.sohu.com/a/317354412_816901"
     },
     {
       "sourceId": "sohu-gedeng-2018",
@@ -21776,6 +22113,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Yanjun Wang et al.",
       "publishedDate": "2026",
       "url": "https://doaj.org/article/6f48a0be5bcd4afaa35389f10b0ec2cf"
+    },
+    {
+      "sourceId": "wang-xin-panchen-2016",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "From Dali to Lhasa in the name of the Panchen tuo",
+      "author": "Wang Xin",
+      "publishedDate": "2016-07-12",
+      "url": "https://blog.sina.com.cn/s/blog_731019dd0102wfmo.html"
     },
     {
       "sourceId": "wang-xishuangbanna-metabolomics-2026",
@@ -22541,6 +22887,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/La_Cumbre,_Valle_del_Cauca"
+    },
+    {
+      "sourceId": "wikipedia-lahpet-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Lahpet",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Lahpet"
     },
     {
       "sourceId": "wikipedia-lam-dong",

@@ -212,7 +212,9 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2017-11-p19",
       "global-tea-hut-2017-11-p23",
       "global-tea-hut-2018-12-p43",
-      "menghai-factory-zhwiki"
+      "jianshu-88-green",
+      "menghai-factory-zhwiki",
+      "netease-88-green-2024"
     ],
     "sections": [
       {
@@ -222,6 +224,14 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2014-09-p29",
           "global-tea-hut-2018-12-p43",
           "menghai-factory-zhwiki"
+        ]
+      },
+      {
+        "key": "green-88-story",
+        "label": "The 88 Green, the cake that proved dry storage",
+        "sourceIds": [
+          "jianshu-88-green",
+          "netease-88-green-2024"
         ]
       },
       {
@@ -792,6 +802,7 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "global-tea-hut-2014-09-p15",
       "global-tea-hut-2020-05-p5",
+      "wang-xin-panchen-2016",
       "wikipedia-puer",
       "wikipedia-zh-puer"
     ],
@@ -803,6 +814,13 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2014-09-p15",
           "wikipedia-puer",
           "wikipedia-zh-puer"
+        ]
+      },
+      {
+        "key": "panchen-story",
+        "label": "The Panchen Lama's tea",
+        "sourceIds": [
+          "wang-xin-panchen-2016"
         ]
       },
       {
@@ -855,6 +873,29 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Muzha on a label",
         "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "myanmar",
+    "slug": "myanmar",
+    "kind": "major_region",
+    "label": "Myanmar",
+    "visibility": "public",
+    "nativeName": "မြန်မာ",
+    "leaf": "green",
+    "sourceIds": [
+      "myanmar-tea-shops-2024",
+      "wikipedia-lahpet-2026"
+    ],
+    "sections": [
+      {
+        "key": "lahpet-story",
+        "label": "The country that eats its tea",
+        "sourceIds": [
+          "myanmar-tea-shops-2024",
+          "wikipedia-lahpet-2026"
+        ]
       }
     ]
   },
@@ -922,45 +963,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "assamica-ancient-trees-plant-diversity-2024",
           "global-tea-hut-2018-03-p04"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nangang-district-taipei",
-    "slug": "nangang-district-taipei",
-    "kind": "tea_area",
-    "label": "Nangang",
-    "visibility": "public",
-    "nativeName": "南港",
-    "parentId": "taiwan",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Taipei's eastern hills",
-        "sourceIds": [
-          "wikipedia-zh-nangang"
-        ]
-      },
-      {
-        "key": "first-bushes",
-        "label": "Camphor camp to tea hills",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-nangang"
-        ]
-      },
-      {
-        "key": "coal-and-after",
-        "label": "Coal took the gardens",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-nangang"
         ]
       }
     ]
