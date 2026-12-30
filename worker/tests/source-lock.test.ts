@@ -199,9 +199,6 @@ describe('the source lock', () => {
     expect(read('../../src/wisdom/types.ts')).not.toMatch(/^\s*vendor\??:/m);
     expect(read('../../src/pages/wisdom/NamedTeaPage.tsx')).not.toMatch(/\.vendor\b/);
     expect(read('../../scripts/build-wisdom.mjs')).not.toMatch(/^\s*vendor:/m);
-    const dir = new URL('../../public/wisdom/', import.meta.url);
-    const files = readdirSync(dir, { recursive: true }).map(String).filter(f => /\.(json|csv)$/.test(f));
-    expect(files.length).toBeGreaterThan(5);
-    for (const file of files) expect(readFileSync(new URL(file, dir), 'utf8'), file).not.toMatch(/"vendor"\s*:|(^|,)vendor(,|$)/m);
+    expect(read('../src/wisdomRecords.json')).not.toMatch(/"(vendor|supplier)\w*"\s*:/i);
   });
 });

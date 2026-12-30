@@ -216,7 +216,8 @@
   .wisdom-cover-picture { inline-size: var(--wisdom-cover-w); block-size: var(--wisdom-cover-h); mask-image: radial-gradient(ellipse closest-side, black 48%, transparent 100%); }
   .wisdom-cover h1 { max-inline-size: 19em; font-size: var(--fs-ui-34); }
   .wisdom-lower { gap: calc(var(--space-8) * 2); margin-top: calc(var(--space-12) * 2); }
-  .wisdom-stories, .wisdom-quiet { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--wisdom-tile); }
+  .wisdom-stories { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--wisdom-tile); }
+  .wisdom-quiet { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--wisdom-tile); }
   .wisdom-stories li:last-child { border-bottom: 0; }
   .wisdom-shelves.is-wide { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--wisdom-tile); }
   .wisdom-shelves.is-wide li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--tea-border); }

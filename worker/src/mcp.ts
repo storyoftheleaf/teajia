@@ -102,7 +102,7 @@ import { offerTeaNoteTools } from './mcpTools/offerTeaNote';
 import { offerTastingExcerptTools } from './mcpTools/offerTastingExcerpt';
 import { peopleRequestTools } from './mcpTools/peopleRequests';
 import { agentChangeTools, UNDO_COLUMNS, UNDO_TRACKED_TOOLS } from './mcpTools/agentChanges';
-import { getWisdomEntry, searchWisdom, WISDOM_PUBLIC_DEFS, wisdomRecordTools } from './mcpTools/wisdomRecords';
+import { searchWisdom, WISDOM_PUBLIC_DEFS, wisdomRecordTools } from './mcpTools/wisdomRecords';
 import { personalTools } from './mcpTools/personal';
 import { shopRecordTools } from './mcpTools/shopRecords';
 import type { CurateReceiptService, HostSeatService, InventoryReceiptService, Launch3Services, PersonalService, StockMovementService, ToolEnv, WholesaleService } from './mcpTools/registry';
@@ -9009,7 +9009,7 @@ async function publicMcpFetchInner(request: Request, env: Env): Promise<Response
       server: PUBLIC_SERVER_INFO,
       protocol: PROTOCOL_VERSION,
       shop: account ? { name: account.name, slug: account.slug } : null,
-      hint: 'POST a JSON-RPC 2.0 request. No auth required. Tools: search_tea, get_tea, browse_catalog, prepare_order, search_wisdom, get_wisdom_entry.',
+      hint: 'POST a JSON-RPC 2.0 request. No auth required. Tools: search_tea, get_tea, browse_catalog, prepare_order, search_wisdom.',
     });
   }
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
@@ -9042,7 +9042,6 @@ async function publicMcpFetchInner(request: Request, env: Env): Promise<Response
           case 'get_tea': payload = await publicGetTea(env, account.id, args); break;
           case 'browse_catalog': payload = await publicBrowseCatalog(env, account.id, args); break;
           case 'search_wisdom': payload = await searchWisdom(env, args); break;
-          case 'get_wisdom_entry': payload = await getWisdomEntry(env, args); break;
           case 'prepare_order': {
             const rateResult = await publicPrepareOrderRateCheck(env, ip);
             if (rateResult === 'unavailable') {

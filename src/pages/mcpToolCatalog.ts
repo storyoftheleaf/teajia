@@ -195,7 +195,7 @@ export const PERSONAL_TOOL_GROUP: ToolGroup = {
 };
 
 /** The read-only connector for shoppers, at MCP_PUBLIC_URL. */
-export const PUBLIC_TOOLS: readonly string[] = ['search_tea', 'get_tea', 'browse_catalog', 'prepare_order', 'search_wisdom', 'get_wisdom_entry'];
+export const PUBLIC_TOOLS: readonly string[] = ['search_tea', 'get_tea', 'browse_catalog', 'prepare_order', 'search_wisdom'];
 
 export function allCatalogTools(): string[] {
   return [...SHOP_TOOL_GROUPS, HOST_TOOL_GROUP, PERSONAL_TOOL_GROUP].flatMap((group) => group.tools);

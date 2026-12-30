@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { formalSessionCardsFor, formalSessionRecap, placeGuestItems, publicSessionRoutes, servedTeasOf } from '../src/publicSessions';
-import { resetWisdomIndexForTests } from '../src/mcpTools/wisdomRecords';
 import { isForSale, resolveSessionTeas, type PublicProductReader } from '../src/sessionTeas';
 import { seedIdentity, SqliteD1 } from './helpers/sqliteD1';
 
@@ -132,13 +131,9 @@ describe('poured teas as records', () => {
       INSERT INTO event_tea_menu (id, account_id, event_id, product_id, custom_name, brew_order)
       VALUES ('m1', 'host-own', 'own-sit', 'private-tea', 'Courage', 1);
     `);
-    resetWisdomIndexForTests();
-    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ holdings: [{ name: 'namedTeas', ids: ['courage'] }] })));
-    try {
-      expect(await servedTeasOf(D1(), readPublic, { id: 'own-sit', account_id: 'host-own' })).toEqual([
-        { kind: 'name', id: 'm1', name: 'Courage', wisdom: '/wisdom/named/courage', ask: '6281234567890' },
-      ]);
-    } finally { vi.unstubAllGlobals(); resetWisdomIndexForTests(); }
+    expect(await servedTeasOf(D1(), readPublic, { id: 'own-sit', account_id: 'host-own' })).toEqual([
+      { kind: 'name', id: 'm1', name: 'Courage', wisdom: '/wisdom/named/courage', ask: '6281234567890' },
+    ]);
   });
 
   it('does not treat a stale or unpriced listing as for sale', () => {
