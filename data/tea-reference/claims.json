@@ -3890,7 +3890,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 2,
+      "current_rev": 1,
       "revisions": [
         {
           "rev": 1,
@@ -3899,15 +3899,6 @@
           "text": "Basket tea went south to Guangdong, Hong Kong, Macau and the overseas Chinese of Southeast Asia, and that is where it was known and drunk. It was kept in homes and medicine shops, added to herbal remedies, and older drinkers in the south still call it a cooling tea in the traditional Chinese sense. Production stopped in the 1930s and 1940s, as war cut the southern trade, and the tea was nearly gone for decades. In 1983 tea people from Hong Kong sent an aged basket to Anhui and asked for it to be made again, and commercial making returned in the early 1990s.",
           "approved_at": "2026-11-25",
           "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
-          "evidence_ids": []
-        },
-        {
-          "rev": 2,
-          "origin": "approved",
-          "scope": "public Tea Wisdom page",
-          "text": "Basket tea went south to Guangdong, Hong Kong, Macau and the overseas Chinese of Southeast Asia, and that is where it was known and drunk. It was kept in homes and medicine shops, added to herbal remedies, and older drinkers in the south still call it a cooling tea in the traditional Chinese sense. Production stopped in the 1930s and 1940s, as war cut the southern trade, and the tea was nearly gone for decades. Commercial making returned in the early 1990s.",
-          "approved_at": "2026-12-30",
-          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
           "evidence_ids": []
         }
       ],
