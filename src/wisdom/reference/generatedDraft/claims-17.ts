@@ -5,6 +5,647 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "dian-hong:history-history",
+    "pageId": "dian-hong",
+    "sectionKey": "history-history",
+    "label": "The first batch to London",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 3,
+    "scope": "The first batch to London",
+    "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1939, though one account says 1938. Dian Hong is a young style from a very old tea region.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p21",
+      "zhwiki-dianhong"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The first batch to London",
+        "text": "In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+        "evidenceIds": [
+          "EVIDENCE-08615F010F08D6430BF7ADA4"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The first batch to London",
+        "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1938 by one account and in 1939 by another. Dian Hong is a young style from a very old tea region.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-08615F010F08D6430BF7ADA4",
+          "EVIDENCE-BA75397157F66FF00CFEBAA1"
+        ]
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "The first batch to London",
+        "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1939, though one account says 1938. Dian Hong is a young style from a very old tea region.",
+        "approvedAt": "2026-12-29",
+        "reason": "Agrees with the story now beside it, 2026-12-29; same facts and sources.",
+        "evidenceIds": [
+          "EVIDENCE-08615F010F08D6430BF7ADA4",
+          "EVIDENCE-BA75397157F66FF00CFEBAA1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dian-hong:large-leaf",
+    "pageId": "dian-hong",
+    "sectionKey": "large-leaf",
+    "label": "Why the large leaf matters",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金毫",
+        "pinyin": "jīn háo",
+        "gloss": "golden buds"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. The trade ties that strength to the leaf’s high polyphenol content, which is also why Dian Hong stands up to milk. The buds turn golden as the tea is made, so a tea heavy in buds shows more gold.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. The trade ties that strength to the leaf’s high polyphenol content, which is also why Dian Hong stands up to milk. The buds turn golden as the tea is made, so a tea heavy in buds shows more gold.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dian-hong:making",
+    "pageId": "dian-hong",
+    "sectionKey": "making",
+    "label": "How Dian Hong is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金芽",
+        "pinyin": "jīn yá",
+        "gloss": "golden bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dian-hong:making-why",
+    "pageId": "dian-hong",
+    "sectionKey": "making-why",
+    "label": "What the leaf does while it is made",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What the leaf does while it is made",
+    "text": "A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as.",
+    "sourceIds": [
+      "black-tea-assamica-processing-metabolomics-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the leaf does while it is made",
+        "text": "A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Food Chemistry: X 2024-10-16).",
+        "evidenceIds": [
+          "EVIDENCE-317F214DD9A6BCD69B41227D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dian-hong:old-tree-and-sun-dried",
+    "pageId": "dian-hong",
+    "sectionKey": "old-tree-and-sun-dried",
+    "label": "Old-tree and sun-dried red",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old trees"
+      },
+      {
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Two newer branches sell under the Yunnan red name. Old-tree red is made from old tea trees; it is priced higher, and there is no agreed definition or standard for it. Sun-dried red is red tea whose last drying is done in the strong spring sun of the mountains rather than over heat, a choice of process and not a separate kind of tea. The trade does not agree whether either should be called Dian Hong.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All red tea; Dian Hong where the origin is Yunnan",
+        "text": "Two newer branches sell under the Yunnan red name. Old-tree red is made from old tea trees; it is priced higher, and there is no agreed definition or standard for it. Sun-dried red is red tea whose last drying is done in the strong spring sun of the mountains rather than over heat, a choice of process and not a separate kind of tea. The trade does not agree whether either should be called Dian Hong.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dong-ding:after-quake",
+    "pageId": "dong-ding",
+    "sectionKey": "after-quake",
+    "label": "A honeyed offshoot",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "贵妃茶",
+        "pinyin": "guifei cha",
+        "gloss": "consort tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Guifei style",
+    "text": "After the 1999 earthquake and a 2001 typhoon battered Lugu, growers let leafhoppers bite the summer leaf and worked it with Dong Ding methods, giving a style with lychee and honey scents called Guifei, or consort, tea. It gave a new use to summer leaf, which had been slipping out of the market as a cheap grade.",
+    "sourceIds": [
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Guifei style",
+        "text": "After the 1999 earthquake and a 2001 typhoon battered Lugu, growers let leafhoppers bite the summer leaf and worked it with Dong Ding methods, giving a style with lychee and honey scents called Guifei, or consort, tea. It gave a new use to summer leaf, which had been slipping out of the market as a cheap grade.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the encyclopedia",
+        "evidenceIds": [
+          "EVIDENCE-037A4A19AB5585779913CB33"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dong-ding:competition-history",
+    "pageId": "dong-ding",
+    "sectionKey": "competition-history",
+    "label": "The contest that set the taste",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "红水",
+        "pinyin": "hongshui",
+        "gloss": "red water"
+      }
+    ],
+    "rev": 1,
+    "scope": "competitions and changing style",
+    "text": "Lugu's farmers' cooperative ran its first tea competition in 1976, and by 1986 it drew more than 3,000 entries. The first judge, Wu Zhenduo, gave top place to a tea that joined the flower scent of light Baozhong with the fuller body of Tieguanyin. One account traces the island's swing toward lighter, greener oolong to that choice. Traditional makers kept the darker style, and many dislike calling it red water, a phrase they used for a roast gone wrong.",
+    "sourceIds": [
+      "global-tea-hut-2016-01-p11",
+      "global-tea-hut-2022-12-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "competitions and changing style",
+        "text": "Lugu's farmers' cooperative ran its first tea competition in 1976, and by 1986 it drew more than 3,000 entries. The first judge, Wu Zhenduo, gave top place to a tea that joined the flower scent of light Baozhong with the fuller body of Tieguanyin. One account traces the island's swing toward lighter, greener oolong to that choice. Traditional makers kept the darker style, and many dislike calling it red water, a phrase they used for a roast gone wrong.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1976, 1986 and first judge read in two GTH articles",
+        "evidenceIds": [
+          "EVIDENCE-775A862BDCEFDCAFB98508A3",
+          "EVIDENCE-783424438C396BC90279EF9A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dong-ding:definition",
+    "pageId": "dong-ding",
+    "sectionKey": "definition",
+    "label": "A hill's oolong",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冻顶乌龙",
+        "pinyin": "Dongding wulong",
+        "gloss": "Dong Ding oolong"
+      },
+      {
+        "original": "青心乌龙",
+        "pinyin": "qingxin wulong",
+        "gloss": "Green Heart oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "identity and bushes",
+    "text": "Dong Ding is the rolled oolong of Lugu in Nantou, named for a hill above the Qilin pond. Green Heart oolong is its classic bush, though Wuyi stock, Four Seasons Spring and TTES 12 and 13 are also used. The finished leaf is kneaded into tight, partly rounded pellets and then dried and roasted. The older style was let oxidise past flowers toward ripe fruit, and the roast added an aroma of its own.",
+    "sourceIds": [
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "identity and bushes",
+        "text": "Dong Ding is the rolled oolong of Lugu in Nantou, named for a hill above the Qilin pond. Green Heart oolong is its classic bush, though Wuyi stock, Four Seasons Spring and TTES 12 and 13 are also used. The finished leaf is kneaded into tight, partly rounded pellets and then dried and roasted. The older style was let oxidise past flowers toward ripe fruit, and the roast added an aroma of its own.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Bushes and making read; last sentence rewritten to match GTH p31",
+        "evidenceIds": [
+          "EVIDENCE-6E2EE66250D4EFCC031DFD44",
+          "EVIDENCE-975006C202C555895E3ACC80"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dong-ding:name",
+    "pageId": "dong-ding",
+    "sectionKey": "name",
+    "label": "Frozen peak, or just the top",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "崠顶",
+        "pinyin": "dongding",
+        "gloss": "mountain summit, older spelling"
+      },
+      {
+        "original": "冻脚",
+        "pinyin": "dongjiao",
+        "gloss": "frozen feet"
+      }
+    ],
+    "rev": 1,
+    "scope": "the place name and its early spelling",
+    "text": "The characters read as frozen top, which has given rise to the tale that early settlers climbed it barefoot on stiffened toes. A county survey of the Guangxu years spells it differently, with a character from Hakka speech for a mountain summit. An 1878 family inheritance paper uses that older spelling too, and lists old Dong Ding tea bushes among the property.",
+    "sourceIds": [
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the place name and its early spelling",
+        "text": "The characters read as frozen top, which has given rise to the tale that early settlers climbed it barefoot on stiffened toes. A county survey of the Guangxu years spells it differently, with a character from Hakka speech for a mountain summit. An 1878 family inheritance paper uses that older spelling too, and lists old Dong Ding tea bushes among the property.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: County survey spelling and 1878 paper both read",
+        "evidenceIds": [
+          "EVIDENCE-62AF587D2DFD966738531EA4",
+          "EVIDENCE-6080288629DE16E7A9129A88"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dong-ding:notice",
+    "pageId": "dong-ding",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for tight dark green pellets with an oily shine, leaf and young stem joined when they open, a liquor anywhere from golden to orange, and a roast that lingers in the throat. Light and traditional versions share the name.",
+    "sourceIds": [
+      "global-tea-hut-2016-01-p11",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "recognition",
+        "text": "Look for tight dark green pellets with an oily shine, leaf and young stem joined when they open, a liquor anywhere from golden to orange, and a roast that lingers in the throat. Light and traditional versions share the name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Trimmed to the features read in the source",
+        "evidenceIds": [
+          "EVIDENCE-69C5C756E13F7E5D5399A459",
+          "EVIDENCE-5608A9CECA9ABC342BA2FD27"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dong-ding:roast-why",
+    "pageId": "dong-ding",
+    "sectionKey": "roast-why",
+    "label": "What the roast adds",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "焙火",
+        "pinyin": "beihuo",
+        "gloss": "roasting over heat"
+      }
+    ],
+    "rev": 1,
+    "scope": "roast chemistry and key aroma compounds",
+    "text": "A 2023 study compared 153 oolongs and found that compounds with ring structures and roasted smells turned up only in the roasted ones, while unroasted teas were marked by fresh-smelling alcohols. A second team took 27 Dong Ding teas apart and picked out three pyrazines, roast compounds, behind their caramel smell: leaving them out of a rebuilt aroma weakened it. Only about a third of the teas smelled clearly of caramel. The teas graded higher contained more of those pyrazines. The middle grades had more of the flowery compounds nerolidol, linalool and geraniol. Floral notes come from the leaf and its shaking, and the caramel from the fire.",
+    "sourceIds": [
+      "dongding-aroma-2023",
+      "roast-volatiles-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "roast chemistry and key aroma compounds",
+        "text": "A 2023 study compared 153 oolongs and found that compounds with ring structures and roasted smells turned up only in the roasted ones, while unroasted teas were marked by fresh-smelling alcohols. A second team took 27 Dong Ding teas apart and picked out three pyrazines, roast compounds, behind their caramel smell: leaving them out of a rebuilt aroma weakened it. Only about a third of the teas smelled clearly of caramel. The teas graded higher contained more of those pyrazines. The middle grades had more of the flowery compounds nerolidol, linalool and geraniol. Floral notes come from the leaf and its shaking, and the caramel from the fire.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both studies opened; limit on caramel samples added",
+        "evidenceIds": [
+          "EVIDENCE-BF83A9E7836B791EA1F1DD0A",
+          "EVIDENCE-B0D2F67041753D0F25725846"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dong-ding:rolling",
+    "pageId": "dong-ding",
+    "sectionKey": "rolling",
+    "label": "Cloth rolling arrives from Anxi",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "热团揉",
+        "pinyin": "re tuanrou",
+        "gloss": "warm ball rolling"
+      },
+      {
+        "original": "王友泰",
+        "pinyin": "Wang Youtai",
+        "gloss": "Anxi tea maker"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin of the balled shape",
+    "text": "The tight shape came from across the strait by way of two men from Anxi, Wang Youtai and Wang De, who brought the cloth-wrapped rolling of Tieguanyin to Taiwan in 1939. It reached Mingjian and then, after 1941, Dong Ding. A local machine for rolling the cloth bundles followed in 1973. The leaf is still bundled, kneaded warm and broken open again and again to let off heat, until it curls close.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "origin of the balled shape",
+        "text": "The tight shape came from across the strait by way of two men from Anxi, Wang Youtai and Wang De, who brought the cloth-wrapped rolling of Tieguanyin to Taiwan in 1939. It reached Mingjian and then, after 1941, Dong Ding. A local machine for rolling the cloth bundles followed in 1973. The leaf is still bundled, kneaded warm and broken open again and again to let off heat, until it curls close.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1939, 1941 and 1973 read on GTH p55",
+        "evidenceIds": [
+          "EVIDENCE-659BF4B4723FC626A3BD0E01",
+          "EVIDENCE-AC7E04CFC60BC966A82DCD32"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dong-fang-hong:definition",
+    "pageId": "dong-fang-hong",
+    "sectionKey": "definition",
+    "label": "The Song tree with a modern name",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "dong-fang-hong"
+    },
+    "terms": [
+      {
+        "original": "东方红",
+        "pinyin": "dong fang hong",
+        "gloss": "the East is red"
+      },
+      {
+        "original": "宋种1号",
+        "pinyin": "song zhong yi hao",
+        "gloss": "Song variety number one"
+      },
+      {
+        "original": "李仔坪",
+        "pinyin": "li zai ping",
+        "gloss": "a village on Wudong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity, place and name",
+    "text": "Dong Fang Hong, the East is Red, is the later name of one of the old Song trees of Phoenix Mountain, also called Song Zhong number one. The tree stood at Li Zai Ping village on Wudong and was a gardenia tea. The name is the title of a song in praise of Mao that was sung all over China in those years, and the tree was given it in that period; accounts differ on the year. Tea sold under it now comes from bushes grown from the old tree.",
+    "sourceIds": [
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity, place and name",
+        "text": "Dong Fang Hong, the East is Red, is the later name of one of the old Song trees of Phoenix Mountain, also called Song Zhong number one. The tree stood at Li Zai Ping village on Wudong and was a gardenia tea. The name is the title of a song in praise of Mao that was sung all over China in those years, and the tree was given it in that period; accounts differ on the year. Tea sold under it now comes from bushes grown from the old tree.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; scent family matched in the isotope study",
+        "evidenceIds": [
+          "EVIDENCE-B06F278B9D1DA8419F7AE477"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "dong-fang-hong:dna-why",
     "pageId": "dong-fang-hong",
     "sectionKey": "dna-why",
@@ -330,633 +971,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dry-stored:storeroom-story",
-    "pageId": "dry-stored",
-    "sectionKey": "storeroom-story",
-    "label": "The customers who didn’t mind the dust",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "dry-stored"
-    },
-    "terms": [
-      {
-        "original": "宋聘",
-        "pinyin": "sòngpìn",
-        "gloss": "Songpin"
-      },
-      {
-        "original": "同昌",
-        "pinyin": "tóngchāng",
-        "gloss": "Tongchang"
-      },
-      {
-        "original": "敬昌",
-        "pinyin": "jìngchāng",
-        "gloss": "Jingchang"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Until 1992, the great pu’er cakes of the old private tea firms, Songpin and Tongchang and Jingchang, were lying in the storerooms of Hong Kong tea houses and restaurants. Some had been there half a century.\n\nThat summer people started asking for them. The owners couldn’t believe it, but they opened the storerooms, and the visitors ran up and down in the dust picking out cakes.\n\nThen came the awkward part. Nobody had wanted this tea for so long that it had no price. Somehow they agreed on one, and the visitors carried it all away.\n\nThey hadn’t been tea merchants when they walked in. They were soon selling, and each cake, they said, came from this or that dry store. That is how the words got into the tea trade, and why they still sound like a promise. He Jingcheng, who tells the story, adds that nobody should take it as proof the rooms were dry.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Until 1992, the great pu’er cakes of the old private tea firms, Songpin and Tongchang and Jingchang, were lying in the storerooms of Hong Kong tea houses and restaurants. Some had been there half a century.\n\nThat summer people started asking for them. The owners couldn’t believe it, but they unlocked the storerooms, and the visitors ran up and down in the dust picking out cakes.\n\nThen came the awkward part. Nobody had wanted this tea for so long that it had no price. Somehow they agreed on one, and the visitors carried it all away.\n\nThey hadn’t been tea merchants when they walked in. They were soon selling, and each cake, they said, came from this or that dry store. That is how the words got into the tea trade, and why they still sound like a promise. He Jingcheng, who tells the story, adds that how dry those rooms really were is another question.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-AFCAA0FE11E9135629B59E4B",
-          "EVIDENCE-FC73E3E21B550F2C876A43D5"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Until 1992, the great pu’er cakes of the old private tea firms, Songpin and Tongchang and Jingchang, were lying in the storerooms of Hong Kong tea houses and restaurants. Some had been there half a century.\n\nThat summer people started asking for them. The owners couldn’t believe it, but they opened the storerooms, and the visitors ran up and down in the dust picking out cakes.\n\nThen came the awkward part. Nobody had wanted this tea for so long that it had no price. Somehow they agreed on one, and the visitors carried it all away.\n\nThey hadn’t been tea merchants when they walked in. They were soon selling, and each cake, they said, came from this or that dry store. That is how the words got into the tea trade, and why they still sound like a promise. He Jingcheng, who tells the story, adds that nobody should take it as proof the rooms were dry.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-AFCAA0FE11E9135629B59E4B",
-          "EVIDENCE-FC73E3E21B550F2C876A43D5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dry-stored:too-dry",
-    "pageId": "dry-stored",
-    "sectionKey": "too-dry",
-    "label": "When it is too dry",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "dry-stored"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "A tea lover from London, visiting Taiwan, drank some cakes only a few years old and was shocked. By the end of the trip he had decided that his own tea, on the shelf in England, was dying.\n\nHuang Haoran, who has worked with pu’er in Taiwan for many years, describes how it goes. In a cool, dry room the leaf turns red-brown and looks lovely, and the scent sweetens. Then, after ten years or more, the taste gets thinner and thinner.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p49",
-      "global-tea-hut-2017-05-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "A tea lover from London once drank his way through some young cakes in Taiwan and then tasted the same teas from his own shelf at home. He decided his were dying.\n\nHuang Haoran, who has worked with pu’er in Taiwan for many years, describes how it goes. In a cool, dry room the leaf turns red-brown and looks lovely, and the scent sweetens. Then, after ten years or more, the taste gets thinner and thinner.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-0359DB5C198C732EDC185A32",
-          "EVIDENCE-6D8C04FC430124BA917642B5"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "A tea lover from London, visiting Taiwan, drank some cakes only a few years old and was shocked. By the end of the trip he had decided that his own tea, on the shelf in England, was dying.\n\nHuang Haoran, who has worked with pu’er in Taiwan for many years, describes how it goes. In a cool, dry room the leaf turns red-brown and looks lovely, and the scent sweetens. Then, after ten years or more, the taste gets thinner and thinner.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-0359DB5C198C732EDC185A32",
-          "EVIDENCE-6D8C04FC430124BA917642B5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "enshi-yulu:definition",
-    "pageId": "enshi-yulu",
-    "sectionKey": "definition",
-    "label": "What Enshi Yulu is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_includes": [
-        "enshi",
-        "yulu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "恩施玉露",
-        "pinyin": "ēnshī yùlù",
-        "gloss": "Enshi jade dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
-    "sourceIds": [
-      "ihchina-enshi-yulu",
-      "tea-society-enshi-yulu-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-8FFDCDC33CCC66F587C1D1B1",
-          "EVIDENCE-641CE00E555FA2940A747F37",
-          "EVIDENCE-1EB2E72F0465A5E22756CA45"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "enshi-yulu:history",
-    "pageId": "enshi-yulu",
-    "sectionKey": "history",
-    "label": "One word changed in the war",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_includes": [
-        "enshi",
-        "yulu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "玉绿",
-        "pinyin": "yù lǜ",
-        "gloss": "jade green"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "yù lù",
-        "gloss": "jade dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the Qing, China’s last dynasty, a tea merchant named Lan, in the village of Huanglianxi, built his own stove and made a tea he called yu lü, jade green. One account puts him in 1680, another some decades later.\n\nIn 1939, with the war on and the provincial government moved up into these mountains, Yang Runzhi, who ran a tea factory at Qingyangba, reworked it. The new tea was greener and fresher, with down as white as jade, and he changed one word of the name. Yu lü became yu lu, jade dew.",
-    "sourceIds": [
-      "ihchina-enshi-yulu",
-      "tea-society-enshi-yulu-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In the Qing, China’s last dynasty, a tea merchant named Lan, in the village of Huanglianxi, built his own stove and made a tea he called yu lü, jade green. One account puts him in 1680, another some decades later.\n\nIn 1939, with the war on and the provincial government moved up into these mountains, Yang Runzhi, who ran a tea factory at Qingyangba, reworked it. The new tea was greener and fresher, with down as white as jade, and he changed one word of the name. Yu lü became yu lu, jade dew.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-482AB13397253A4A6A00205B",
-          "EVIDENCE-E9921AADC658D42D6DD66BEA",
-          "EVIDENCE-ADEE7180FCAD2E8DCAD5739A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "enshi-yulu:revival",
-    "pageId": "enshi-yulu",
-    "sectionKey": "revival",
-    "label": "Go over the old",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_includes": [
-        "enshi",
-        "yulu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "温故知新",
-        "pinyin": "wēn gù zhī xīn",
-        "gloss": "go over the old and learn the new"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
-    "sourceIds": [
-      "peoples-daily-enshi-2023",
-      "tea-society-enshi-yulu-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-00FD03B4666293C98F59571D",
-          "EVIDENCE-C4B42865B2B19E015874DF52",
-          "EVIDENCE-3910799EA00B6142319FD16D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "farmhouse-liu-bao:chicken-story",
-    "pageId": "farmhouse-liu-bao",
-    "sectionKey": "chicken-story",
-    "label": "White chicken and soy sauce chicken",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "farmhouse-liu-bao"
-    },
-    "terms": [
-      {
-        "original": "白切鸡",
-        "pinyin": "báiqiējī",
-        "gloss": "white cut chicken"
-      },
-      {
-        "original": "群体种",
-        "pinyin": "qúntǐ zhǒng",
-        "gloss": "bushes grown from seed"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Someone asked a tea farmer in Liubao why so little of the town’s own leaf ends up in factory tea. The farmer answered with a question. Have you ever eaten white cut chicken?\n\nWhite cut chicken is just poached, so you taste the bird, and it has to be a good one. With soy sauce chicken it hardly matters. Put in enough sauce and you can use a cheap one.\n\nThe leaf from the town’s own bushes is dear. The gardens are small and steep, and the bushes are grown from seed, so they don’t all wake up on the same day. In spring one family may climb the same hill several times in a day. After a big factory pile the difference is hard to taste. So most of it stays farmhouse tea.\n\nIt asks for patience, though. New, it can be too bitter to enjoy, and people usually give it at least five years. One garden owner had been making tea since 2012 and in 2017 still hadn’t sold any. It was all sitting in the storeroom, waiting.",
-    "sourceIds": [
-      "sohu-farmhouse-market-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Someone asked a tea farmer in Liubao why so little of the town’s own leaf ends up in factory tea. The farmer answered with a question. Have you ever eaten white cut chicken?\n\nWhite cut chicken is just poached, so you taste the bird, and it has to be a good one. With soy sauce chicken it hardly matters. Put in enough sauce and you can use a cheap one.\n\nThe leaf from the town’s own bushes is dear. The gardens are small and steep, and the bushes are grown from seed, so they don’t all wake up on the same day. In spring one family may climb the same hill several times in a day. After a big factory pile the difference is hard to taste. So most of it stays farmhouse tea.\n\nIt asks for patience, though. New, it can be too bitter to enjoy, and people usually give it at least five years. One garden owner had been making tea since 2012 and in 2017 still hadn’t sold any. It was all sitting in the storeroom, waiting.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-E7AA1C065DBDAD02AF314CDD",
-          "EVIDENCE-A1ACA742E5675443CF7959E4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "farmhouse-liu-bao:common-impressions",
-    "pageId": "farmhouse-liu-bao",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "farmhouse-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice how different one is from the next: smoke, pine, dried grass, a barn full of grain, then sweetness at the end. It can change from one day’s making to the next in the same house.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "People often notice how different one is from the next: smoke, pine, dried grass, a barn full of grain, then sweetness at the end. It can change from one day’s making to the next in the same house.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "farmhouse-liu-bao:definition",
-    "pageId": "farmhouse-liu-bao",
-    "sectionKey": "definition",
-    "label": "Liu Bao that never went to a factory",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "farmhouse-liu-bao"
-    },
-    "terms": [
-      {
-        "original": "农家茶",
-        "pinyin": "nóngjiā chá",
-        "gloss": "farmhouse tea"
-      },
-      {
-        "original": "堆闷",
-        "pinyin": "duī mèn",
-        "gloss": "leaving the warm leaf in a heap"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Farmhouse Liu Bao is made by families in and around Liubao, in Guangxi, most of them working with small gardens on steep hills. The leaf is heated in a pan, rolled, left in a heap overnight and dried. The heap is small and lasts one night, so the leaf only yellows a little and loses some of its bite. Many families now skip even that, because leaf heaped badly turns sour. A factory wets a great pile of leaf and lets it work for weeks.\n\nThat makes it to factory Liu Bao roughly what raw pu’er is to ripe. Young, it is yellow to orange in the cup, strong and rather bitter. It darkens over the years.\n\nOlder accounts describe a slower way, with the leaf steamed, heaped damp and dried over a wood fire. Few families still work like that.",
-    "sourceIds": [
-      "sohu-farmhouse-market-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Farmhouse Liu Bao is made by families in and around Liubao, in Guangxi, most of them working with small gardens on steep hills. The leaf is heated in a pan, rolled, left in a heap overnight and dried. The heap is small and lasts one night, so the leaf only yellows a little and loses some of its bite. Many families now skip even that, because leaf heaped badly turns sour. A factory wets a great pile of leaf and lets it work for weeks.\n\nThat makes it to factory Liu Bao roughly what raw pu’er is to ripe. Young, it is yellow to orange in the cup, strong and rather bitter. It darkens over the years.\n\nOlder accounts describe a slower way, with the leaf steamed, heaped damp and dried over a wood fire. Few families still work like that.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-A4DB5D2A00346E230FC1C193"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "farmhouse-liu-bao:kitchen-smoke",
-    "pageId": "farmhouse-liu-bao",
-    "sectionKey": "kitchen-smoke",
-    "label": "Smoke from the stove",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "farmhouse-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Some farmhouse Liu Bao is dried over a wood fire and tastes of it. Some was never near one and tastes of smoke all the same. Some families keep their tea up high, and what is underneath is the stove. The smoke of every meal goes up into it. It fades with the years, and not every family’s tea has it.",
-    "sourceIds": [
-      "sohu-farmhouse-liubao-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Some farmhouse Liu Bao is dried over a wood fire and tastes of it. Some was never near one and tastes of smoke all the same. Some families keep their tea up high, and what is underneath is the stove. The smoke of every meal goes up into it. It fades with the years, and not every family’s tea has it.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-6A43960ED00934F047A49C56"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "farmhouse-liu-bao:old-tea-wife",
-    "pageId": "farmhouse-liu-bao",
-    "sectionKey": "old-tea-wife",
-    "label": "The old tea wife",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "farmhouse-liu-bao"
-    },
-    "terms": [
-      {
-        "original": "老茶婆",
-        "pinyin": "lǎo chá pó",
-        "gloss": "old tea wife"
-      },
-      {
-        "original": "霜降",
-        "pinyin": "shuāngjiàng",
-        "gloss": "Frost’s Descent, late October"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Farmhouse tea is sold by when it was picked. There is tea from before the spring festival of the earth god, tea from before Qingming, summer tea and autumn tea.\n\nThe one people talk about is lao cha po, the old tea wife. It is picked after Frost’s Descent, in late October. Sellers like to say the older the leaf the better, but one tea writer calls that misleading and says it should still be tender. It is usually dipped in boiling water where other tea is heated in a pan, and dried without rolling. New, it tastes of grass. After five years or so it turns very smooth and sweet, with a smell of medicine.\n\nIt can only be made once a year. The families who make it drink it themselves as it ages, so there is not much left that is over ten years old.",
-    "sourceIds": [
-      "sina-lao-cha-po-2018",
-      "sohu-farmhouse-liubao-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Farmhouse tea is sold by when it was picked. There is tea from before the spring festival of the earth god, tea from before Qingming, summer tea and autumn tea.\n\nThe one people talk about is lao cha po, the old tea wife. It is picked after Frost’s Descent, in late October. Sellers like to say the older the leaf the better, but one tea writer calls that misleading and says it should still be tender. It is usually dipped in boiling water where other tea is heated in a pan, and dried without rolling. New, it tastes of grass. After five years or so it turns very smooth and sweet, with a smell of medicine.\n\nIt can only be made once a year. The families who make it drink it themselves as it ages, so there is not much left that is over ten years old.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-EBFB579AE5F6D0AE4F799686",
-          "EVIDENCE-68017D59DA4E7A3BD578D282"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fengqing:genes-why",
-    "pageId": "fengqing",
-    "sectionKey": "genes-why",
-    "label": "What the genomes say about Fengqing",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "锦秀",
-        "pinyin": "Jǐnxiù",
-        "gloss": "Jinxiu village"
-      }
-    ],
-    "rev": 1,
-    "scope": "One genetic study of Lincang tea.",
-    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang and 115 of those from Fengqing. It sorted the Lincang tea into three genetic groups and named Jinxiu village in Fengqing as the likely birthplace of one of them. It also traced a large exchange of genes between Fengqing and Zhenkang, running in both directions, and found the groups widely mixed across Lincang. So the county looks like a long-used crossing point for tea plants, carried by people or crossing on their own. The birthplace is inferred from living plants and does not date any tree.",
-    "sourceIds": [
-      "lincang-genomes-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One genetic study of Lincang tea.",
-        "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang and 115 of those from Fengqing. It sorted the Lincang tea into three genetic groups and named Jinxiu village in Fengqing as the likely birthplace of one of them. It also traced a large exchange of genes between Fengqing and Zhenkang, running in both directions, and found the groups widely mixed across Lincang. So the county looks like a long-used crossing point for tea plants, carried by people or crossing on their own. The birthplace is inferred from living plants and does not date any tree.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected the sample count; both-way gene flow confirmed in the results.",
-        "evidenceIds": [
-          "EVIDENCE-50093EFC6DEE5A038797DF7F",
-          "EVIDENCE-7BABFE5D26182ED1A732E728",
-          "EVIDENCE-33EAAC226BAC6EB85C320434",
-          "EVIDENCE-12AFB987A33D2A26BE0BAF8D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fengqing:history",
-    "pageId": "fengqing",
-    "sectionKey": "history",
-    "label": "Where Dian Hong began",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "徐霞客",
-        "pinyin": "Xú Xiákè",
-        "gloss": "Ming traveller and diarist"
-      },
-      {
-        "original": "太华茶",
-        "pinyin": "Tàihuá chá",
-        "gloss": "Taihua tea"
-      },
-      {
-        "original": "冯绍裘",
-        "pinyin": "Féng Shàoqiú",
-        "gloss": "tea technician"
-      }
-    ],
-    "rev": 2,
-    "scope": "Two dated episodes, 1639 and 1938.",
-    "text": "In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
-    "sourceIds": [
-      "zhwiki-fengqing-large-leaf-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two dated episodes, 1639 and 1938.",
-        "text": "The traveller Xu Xiake reached Fengqing in 1639 and wrote that his host, a shopkeeper named Mei, served him Taihua tea, so tea was part of hospitality here before the Qing. In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both episodes checked in the Chinese entry; the factory line left to the Dian Hong page.",
-        "evidenceIds": [
-          "EVIDENCE-FDC529E15CDF8C52521DB353",
-          "EVIDENCE-DEA991ED5476AC744E713E6A",
-          "EVIDENCE-D8D34725570434EDB7D7B7C7"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Two dated episodes, 1639 and 1938.",
-        "text": "In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
-        "approvedAt": "2026-12-30",
-        "reason": "The story beside it now tells the line taken out.",
-        "evidenceIds": [
-          "EVIDENCE-FDC529E15CDF8C52521DB353",
-          "EVIDENCE-DEA991ED5476AC744E713E6A",
-          "EVIDENCE-D8D34725570434EDB7D7B7C7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fengqing:jinxiu-tree",
-    "pageId": "fengqing",
-    "sectionKey": "jinxiu-tree",
-    "label": "The great tree at Xiangzhuqing",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "香竹箐",
-        "pinyin": "Xiāngzhúqìng",
-        "gloss": "Xiangzhuqing, site of the tree"
-      },
-      {
-        "original": "锦秀",
-        "pinyin": "Jǐnxiù",
-        "gloss": "Jinxiu village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Size and inferred age of one tree.",
-    "text": "At Xiangzhuqing, in the hills of Fengqing, stands a very large old tea tree, about 10.6 metres tall with a girth of 5.82 metres. It is inferred to be more than 3,000 years old and is called the mother of the world's tea kings. The age is an estimate and not a measurement. The tree is remarkable without the number.",
-    "sourceIds": [
-      "zhwiki-fengqing-county-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Size and inferred age of one tree.",
-        "text": "At Xiangzhuqing, in the hills of Fengqing, stands a very large old tea tree, about 10.6 metres tall with a girth of 5.82 metres. It is inferred to be more than 3,000 years old and is called the mother of the world's tea kings. The age is an estimate and not a measurement. The tree is remarkable without the number.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Size and inferred age checked; talk of what was not found removed.",
-        "evidenceIds": [
-          "EVIDENCE-2C221AE1F9E73CF8B79CC66F"
-        ]
       }
     ],
     "pageVisibility": "public"

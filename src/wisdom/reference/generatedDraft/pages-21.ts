@@ -5,6 +5,199 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "zhengyan-area-wuyi",
+    "slug": "zhengyan-area-wuyi",
+    "kind": "tea_area",
+    "label": "Zhengyan, the rock core",
+    "visibility": "public",
+    "nativeName": "正岩",
+    "parentId": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p19",
+      "global-tea-hut-2019-09-p37",
+      "jia-rhizosphere-2025",
+      "lin-elements-2026",
+      "ye-rock-zones-2024",
+      "zhang-wuyi-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhengyan means",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p37",
+          "ye-rock-zones-2024"
+        ]
+      },
+      {
+        "key": "pits-and-gullies",
+        "label": "Three pits and two streams",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      },
+      {
+        "key": "the-ground",
+        "label": "Cliffs, gravel and shade",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      },
+      {
+        "key": "soil-why",
+        "label": "What the soil studies find",
+        "sourceIds": [
+          "jia-rhizosphere-2025",
+          "lin-elements-2026",
+          "ye-rock-zones-2024"
+        ]
+      },
+      {
+        "key": "same-hand-why",
+        "label": "The same maker, four places",
+        "sourceIds": [
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "the-line",
+        "label": "Where the line runs",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhi-lan-xiang",
+    "slug": "zhi-lan-xiang",
+    "kind": "cultivar",
+    "label": "Zhi Lan Xiang",
+    "visibility": "public",
+    "nativeName": "芝兰香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "global-tea-hut-2022-06-p23",
+      "he-shaking-2026",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A scent, not one bush",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "The strains behind it",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "relatives-why",
+        "label": "What the DNA does and does not show",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "orchid-why",
+        "label": "What makes the orchid",
+        "sourceIds": [
+          "dancong-aroma-2020",
+          "he-shaking-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhong-cha-pai",
+    "slug": "zhong-cha-pai",
+    "kind": "leaf_grade",
+    "label": "Zhong Cha Pai",
+    "visibility": "public",
+    "nativeName": "中茶牌",
+    "parentId": "shou",
+    "classOf": "any",
+    "sourceIds": [
+      "xinhua-zhongcha-75-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhong Cha Pai means on a cake",
+        "sourceIds": []
+      },
+      {
+        "key": "one-character-story",
+        "label": "A company that changed one character",
+        "sourceIds": [
+          "xinhua-zhongcha-75-2024"
+        ]
+      },
+      {
+        "key": "era",
+        "label": "Ask when it was made",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-cakes",
+        "label": "Ripe tea under the mark",
+        "sourceIds": []
+      },
+      {
+        "key": "reading-the-label",
+        "label": "Look past the wrapper",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhu-ye-dancong",
+    "slug": "zhu-ye-dancong",
+    "kind": "cultivar",
+    "label": "Zhu Ye Dancong",
+    "visibility": "public",
+    "nativeName": "竹叶单丛",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A leaf like bamboo",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
     "id": "zhuangyuan-hong",
     "slug": "zhuangyuan-hong",
     "kind": "cultivar",

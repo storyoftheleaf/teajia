@@ -3,6 +3,399 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dayao-mountain:coin-story",
+    "pageId": "dayao-mountain",
+    "sectionKey": "coin-story",
+    "label": "Chewing the money",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白牛茶",
+        "pinyin": "báiniú chá",
+        "gloss": "White Ox tea"
+      },
+      {
+        "original": "郭小未",
+        "pinyin": "guō xiǎowèi",
+        "gloss": "Guo Xiaowei"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A man in the hamlet of Bainiu, White Ox, likes to greet visitors with a trick. He takes a copper coin, lets everyone look at it, wraps it in fresh tea leaves and puts it in his mouth. He chews for a while. Then he spits it out, and the coin is in pieces.\n\nHis name is Guo Xiaowei. He was in primary school in 1985 when experts from the tea institute in Guilin came to look at the old trees, and he saw one of them do it. He never forgot.\n\nLater he went off to Yunnan to learn to make tea, and came to think the leaf at home was better. Nobody could buy it, because no road went there. In 2011 he came home anyway, put in all his savings and borrowed the rest. The road was surfaced in 2018. By 2020 he was making about five tonnes a year, and the fourteen families of Bainiu had a use for their trees.\n\nThe local newspaper that watched the coin break didn’t say why it does.",
+    "sourceIds": [
+      "laibin-daily-bainiu-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dayao-mountain:tiger-trap-story",
+    "pageId": "dayao-mountain",
+    "sectionKey": "tiger-trap-story",
+    "label": "A hundred and eight days",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "王同惠",
+        "pinyin": "wáng tónghuì",
+        "gloss": "Wang Tonghui"
+      },
+      {
+        "original": "费孝通",
+        "pinyin": "fèi xiàotōng",
+        "gloss": "Fei Xiaotong"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the autumn of 1935 two young scholars from Beijing walked up into Dayao Mountain. Fei Xiaotong was twenty five. Wang Tonghui was twenty four. They had come to live with the Yao and write down how they lived, and they had married in August so that they could travel together.\n\nThey stayed with one branch of the Yao, and then another. In December they set out for the next, the Tea Mountain Yao. The guide got too far ahead, it grew dark and they took a wrong turn. In a bamboo wood Fei saw something like a doorway. He stepped in, and logs and stones came down on him. It was a tiger trap.\n\nWang dragged the stones off him, got him clear and went for help. She didn’t come back.\n\nIn the morning he crawled until he found a cow, and waited beside it, because someone would come looking for it. Someone did. Every man in the village over sixteen went out to search. On the seventh day they found Wang in a mountain stream, under a cliff. They had been married a hundred and eight days.\n\nEight villagers carried the two of them down off the mountain. He put up a stone for her in Wuzhou, and had it carved there that he had dreamed she was in the water. Then he sat down with the notes they had made together and turned them into a book. He became one of China’s best known students of village life, and more than forty years later he went back to this mountain.",
+    "sourceIds": [
+      "peoples-digest-fei-xiaotong-2012"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dayao-mountain:where-it-is",
+    "pageId": "dayao-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Dayao Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大瑶山",
+        "pinyin": "dà yáo shān",
+        "gloss": "Great Yao Mountain"
+      },
+      {
+        "original": "金秀",
+        "pinyin": "jīnxiù",
+        "gloss": "Jinxiu"
+      },
+      {
+        "original": "茶山瑶",
+        "pinyin": "cháshān yáo",
+        "gloss": "the Tea Mountain Yao"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Dayao means Great Yao. It is a block of steep forest in the middle of Guangxi, in Jinxiu county, with peaks near 2,000 metres, and the Yao have lived up there for centuries. There are five branches of them on the one mountain, each with its own clothes and customs. One is called the Tea Mountain Yao.\n\nTea grows wild in the ravines and is made into green tea and, more and more, red.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:ageing",
+    "pageId": "dian-hong",
+    "sectionKey": "ageing",
+    "label": "Keeping Dian Hong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Dian Hong changes in storage, but the trade treats it as best in its first one to three years. It is kept for freshness rather than for age.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:brewing",
+    "pageId": "dian-hong",
+    "sectionKey": "brewing",
+    "label": "Brewing Dian Hong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:common-impressions",
+    "pageId": "dian-hong",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:definition",
+    "pageId": "dian-hong",
+    "sectionKey": "definition",
+    "label": "What Dian Hong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "滇红",
+        "pinyin": "diān hóng",
+        "gloss": "Yunnan red"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Dian Hong is red tea from Yunnan, made from the province’s large-leaf tea trees. Its home is Fengqing County in Lincang, in the south-west of the province, and it is also made in other parts of Lincang and in Menghai, Pu’er, Baoshan and Dehong. Golden buds through the dry leaf are the mark of the style.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:definition-tcm",
+    "pageId": "dian-hong",
+    "sectionKey": "definition-tcm",
+    "label": "Yang to pu'er's yin",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Yang to pu'er's yin",
+    "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer.",
+    "sourceIds": [
+      "global-tea-hut-2017-02-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:history",
+    "pageId": "dian-hong",
+    "sectionKey": "history",
+    "label": "The tea that was meant to buy guns",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冯绍裘",
+        "pinyin": "féng shàoqiú",
+        "gloss": "Feng Shaoqiu"
+      },
+      {
+        "original": "云红",
+        "pinyin": "yún hóng",
+        "gloss": "Yun Hong, cloud red"
+      }
+    ],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "In 1938 the war had cut China off from Keemun and the red teas of Fujian, and tea was one of the main things it could sell abroad for weapons. The tea expert Wu Juenong called it a defence good. Feng Shaoqiu and a colleague, Zheng Hechun, were sent to find out whether Yunnan could make red tea. It never had.\n\nIt took three days by road and then about ten more by horse and on foot to reach Shunning, now Fengqing. Feng found buds an inch long and grown leaves like a loquat’s. He picked some leaf, made half a kilo of red tea and half a kilo of green, and sent them to Hong Kong. Both were judged to be of high grade.\n\nThen he needed a factory. The machines were taken to pieces in Dali and came in on mules. At one river the loads were taken off, the merchants crossed on bamboo rafts, and the horses swam. Until the machines were running, people rolled the tea in wooden tubs by hand and dried it in bamboo baskets. The first tea, about 25 tons, was ready in 1939. It left in bamboo baskets, because there were no chests.\n\nFeng called it Yun Hong. Yun is for Yunnan, and it also means cloud, for the red skies there in the morning and evening. The company preferred Dian, the old short name of the province. His trial factory became today’s Fengqing factory. For decades nearly all Dian Hong went abroad, and it was sold widely at home only from the 1980s.",
+    "sourceIds": [
+      "paper-dian-hong-war-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:history-history",
+    "pageId": "dian-hong",
+    "sectionKey": "history-history",
+    "label": "The first batch to London",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 3,
+    "scope": "The first batch to London",
+    "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1939, though one account says 1938. Dian Hong is a young style from a very old tea region.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p21",
+      "zhwiki-dianhong"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:large-leaf",
+    "pageId": "dian-hong",
+    "sectionKey": "large-leaf",
+    "label": "Why the large leaf matters",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金毫",
+        "pinyin": "jīn háo",
+        "gloss": "golden buds"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. The trade ties that strength to the leaf’s high polyphenol content, which is also why Dian Hong stands up to milk. The buds turn golden as the tea is made, so a tea heavy in buds shows more gold.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:making",
+    "pageId": "dian-hong",
+    "sectionKey": "making",
+    "label": "How Dian Hong is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金芽",
+        "pinyin": "jīn yá",
+        "gloss": "golden bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:making-why",
+    "pageId": "dian-hong",
+    "sectionKey": "making-why",
+    "label": "What the leaf does while it is made",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What the leaf does while it is made",
+    "text": "A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as.",
+    "sourceIds": [
+      "black-tea-assamica-processing-metabolomics-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dian-hong:old-tree-and-sun-dried",
     "pageId": "dian-hong",
     "sectionKey": "old-tree-and-sun-dried",
@@ -559,410 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2014-09-p49",
       "global-tea-hut-2017-05-p35"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "enshi-yulu:definition",
-    "pageId": "enshi-yulu",
-    "sectionKey": "definition",
-    "label": "What Enshi Yulu is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_includes": [
-        "enshi",
-        "yulu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "恩施玉露",
-        "pinyin": "ēnshī yùlù",
-        "gloss": "Enshi jade dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
-    "sourceIds": [
-      "ihchina-enshi-yulu",
-      "tea-society-enshi-yulu-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "enshi-yulu:history",
-    "pageId": "enshi-yulu",
-    "sectionKey": "history",
-    "label": "One word changed in the war",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_includes": [
-        "enshi",
-        "yulu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "玉绿",
-        "pinyin": "yù lǜ",
-        "gloss": "jade green"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "yù lù",
-        "gloss": "jade dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the Qing, China’s last dynasty, a tea merchant named Lan, in the village of Huanglianxi, built his own stove and made a tea he called yu lü, jade green. One account puts him in 1680, another some decades later.\n\nIn 1939, with the war on and the provincial government moved up into these mountains, Yang Runzhi, who ran a tea factory at Qingyangba, reworked it. The new tea was greener and fresher, with down as white as jade, and he changed one word of the name. Yu lü became yu lu, jade dew.",
-    "sourceIds": [
-      "ihchina-enshi-yulu",
-      "tea-society-enshi-yulu-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "enshi-yulu:revival",
-    "pageId": "enshi-yulu",
-    "sectionKey": "revival",
-    "label": "Go over the old",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_includes": [
-        "enshi",
-        "yulu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "温故知新",
-        "pinyin": "wēn gù zhī xīn",
-        "gloss": "go over the old and learn the new"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
-    "sourceIds": [
-      "peoples-daily-enshi-2023",
-      "tea-society-enshi-yulu-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "farmhouse-liu-bao:chicken-story",
-    "pageId": "farmhouse-liu-bao",
-    "sectionKey": "chicken-story",
-    "label": "White chicken and soy sauce chicken",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "farmhouse-liu-bao"
-    },
-    "terms": [
-      {
-        "original": "白切鸡",
-        "pinyin": "báiqiējī",
-        "gloss": "white cut chicken"
-      },
-      {
-        "original": "群体种",
-        "pinyin": "qúntǐ zhǒng",
-        "gloss": "bushes grown from seed"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Someone asked a tea farmer in Liubao why so little of the town’s own leaf ends up in factory tea. The farmer answered with a question. Have you ever eaten white cut chicken?\n\nWhite cut chicken is just poached, so you taste the bird, and it has to be a good one. With soy sauce chicken it hardly matters. Put in enough sauce and you can use a cheap one.\n\nThe leaf from the town’s own bushes is dear. The gardens are small and steep, and the bushes are grown from seed, so they don’t all wake up on the same day. In spring one family may climb the same hill several times in a day. After a big factory pile the difference is hard to taste. So most of it stays farmhouse tea.\n\nIt asks for patience, though. New, it can be too bitter to enjoy, and people usually give it at least five years. One garden owner had been making tea since 2012 and in 2017 still hadn’t sold any. It was all sitting in the storeroom, waiting.",
-    "sourceIds": [
-      "sohu-farmhouse-market-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "farmhouse-liu-bao:common-impressions",
-    "pageId": "farmhouse-liu-bao",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "farmhouse-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice how different one is from the next: smoke, pine, dried grass, a barn full of grain, then sweetness at the end. It can change from one day’s making to the next in the same house.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "farmhouse-liu-bao:definition",
-    "pageId": "farmhouse-liu-bao",
-    "sectionKey": "definition",
-    "label": "Liu Bao that never went to a factory",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "farmhouse-liu-bao"
-    },
-    "terms": [
-      {
-        "original": "农家茶",
-        "pinyin": "nóngjiā chá",
-        "gloss": "farmhouse tea"
-      },
-      {
-        "original": "堆闷",
-        "pinyin": "duī mèn",
-        "gloss": "leaving the warm leaf in a heap"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Farmhouse Liu Bao is made by families in and around Liubao, in Guangxi, most of them working with small gardens on steep hills. The leaf is heated in a pan, rolled, left in a heap overnight and dried. The heap is small and lasts one night, so the leaf only yellows a little and loses some of its bite. Many families now skip even that, because leaf heaped badly turns sour. A factory wets a great pile of leaf and lets it work for weeks.\n\nThat makes it to factory Liu Bao roughly what raw pu’er is to ripe. Young, it is yellow to orange in the cup, strong and rather bitter. It darkens over the years.\n\nOlder accounts describe a slower way, with the leaf steamed, heaped damp and dried over a wood fire. Few families still work like that.",
-    "sourceIds": [
-      "sohu-farmhouse-market-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "farmhouse-liu-bao:kitchen-smoke",
-    "pageId": "farmhouse-liu-bao",
-    "sectionKey": "kitchen-smoke",
-    "label": "Smoke from the stove",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "farmhouse-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Some farmhouse Liu Bao is dried over a wood fire and tastes of it. Some was never near one and tastes of smoke all the same. Some families keep their tea up high, and what is underneath is the stove. The smoke of every meal goes up into it. It fades with the years, and not every family’s tea has it.",
-    "sourceIds": [
-      "sohu-farmhouse-liubao-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "farmhouse-liu-bao:old-tea-wife",
-    "pageId": "farmhouse-liu-bao",
-    "sectionKey": "old-tea-wife",
-    "label": "The old tea wife",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "farmhouse-liu-bao"
-    },
-    "terms": [
-      {
-        "original": "老茶婆",
-        "pinyin": "lǎo chá pó",
-        "gloss": "old tea wife"
-      },
-      {
-        "original": "霜降",
-        "pinyin": "shuāngjiàng",
-        "gloss": "Frost’s Descent, late October"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Farmhouse tea is sold by when it was picked. There is tea from before the spring festival of the earth god, tea from before Qingming, summer tea and autumn tea.\n\nThe one people talk about is lao cha po, the old tea wife. It is picked after Frost’s Descent, in late October. Sellers like to say the older the leaf the better, but one tea writer calls that misleading and says it should still be tender. It is usually dipped in boiling water where other tea is heated in a pan, and dried without rolling. New, it tastes of grass. After five years or so it turns very smooth and sweet, with a smell of medicine.\n\nIt can only be made once a year. The families who make it drink it themselves as it ages, so there is not much left that is over ten years old.",
-    "sourceIds": [
-      "sina-lao-cha-po-2018",
-      "sohu-farmhouse-liubao-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fengqing:genes-why",
-    "pageId": "fengqing",
-    "sectionKey": "genes-why",
-    "label": "What the genomes say about Fengqing",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "锦秀",
-        "pinyin": "Jǐnxiù",
-        "gloss": "Jinxiu village"
-      }
-    ],
-    "rev": 1,
-    "scope": "One genetic study of Lincang tea.",
-    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang and 115 of those from Fengqing. It sorted the Lincang tea into three genetic groups and named Jinxiu village in Fengqing as the likely birthplace of one of them. It also traced a large exchange of genes between Fengqing and Zhenkang, running in both directions, and found the groups widely mixed across Lincang. So the county looks like a long-used crossing point for tea plants, carried by people or crossing on their own. The birthplace is inferred from living plants and does not date any tree.",
-    "sourceIds": [
-      "lincang-genomes-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fengqing:history",
-    "pageId": "fengqing",
-    "sectionKey": "history",
-    "label": "Where Dian Hong began",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "徐霞客",
-        "pinyin": "Xú Xiákè",
-        "gloss": "Ming traveller and diarist"
-      },
-      {
-        "original": "太华茶",
-        "pinyin": "Tàihuá chá",
-        "gloss": "Taihua tea"
-      },
-      {
-        "original": "冯绍裘",
-        "pinyin": "Féng Shàoqiú",
-        "gloss": "tea technician"
-      }
-    ],
-    "rev": 2,
-    "scope": "Two dated episodes, 1639 and 1938.",
-    "text": "In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
-    "sourceIds": [
-      "zhwiki-fengqing-large-leaf-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fengqing:jinxiu-tree",
-    "pageId": "fengqing",
-    "sectionKey": "jinxiu-tree",
-    "label": "The great tree at Xiangzhuqing",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "香竹箐",
-        "pinyin": "Xiāngzhúqìng",
-        "gloss": "Xiangzhuqing, site of the tree"
-      },
-      {
-        "original": "锦秀",
-        "pinyin": "Jǐnxiù",
-        "gloss": "Jinxiu village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Size and inferred age of one tree.",
-    "text": "At Xiangzhuqing, in the hills of Fengqing, stands a very large old tea tree, about 10.6 metres tall with a girth of 5.82 metres. It is inferred to be more than 3,000 years old and is called the mother of the world's tea kings. The age is an estimate and not a measurement. The tree is remarkable without the number.",
-    "sourceIds": [
-      "zhwiki-fengqing-county-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fengqing:large-leaf",
-    "pageId": "fengqing",
-    "sectionKey": "large-leaf",
-    "label": "The Fengqing large leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤庆大叶种",
-        "pinyin": "Fèngqìng dàyè zhǒng",
-        "gloss": "Fengqing large-leaf variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Fengqing large-leaf variety.",
-    "text": "The county has its own large-leaf tea, a tree with very large leaves, grown from seed and early to bud. Spring buds open in early March, and it stands cold better than the Mengku and Menghai large leaves. It is used for red, green and pu'er tea and is now planted in other southern provinces too.",
-    "sourceIds": [
-      "zhwiki-fengqing-large-leaf-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fengqing:where",
-    "pageId": "fengqing",
-    "sectionKey": "where",
-    "label": "Where Fengqing is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤庆",
-        "pinyin": "Fèngqìng",
-        "gloss": "Fengqing County"
-      },
-      {
-        "original": "顺宁",
-        "pinyin": "Shùnníng",
-        "gloss": "Shunning, the older name"
-      },
-      {
-        "original": "滇红",
-        "pinyin": "Diān Hóng",
-        "gloss": "Yunnan red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The county and its older name.",
-    "text": "Fengqing is a county of Lincang, in western Yunnan, crossed by the Lancang. South of the river the mountains belong to the Nu range, north of it to the Yunling range. The county was called Shunning until 1954. Tea and walnuts are its chief crops. It is known above all as the home of Dian Hong, Yunnan's red tea.",
-    "sourceIds": [
-      "zhwiki-fengqing-county-2026"
     ],
     "reviewState": "approved"
   }

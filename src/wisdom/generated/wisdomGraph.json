@@ -100,6 +100,17 @@
       "parent": "taiwan"
     },
     {
+      "id": "alishan-zhulu",
+      "label": "Alishan Zhulu",
+      "kind": "tea_type",
+      "cn": "阿里山珠露",
+      "leaf": "oolong-rolled",
+      "parent": "oolong",
+      "madeIn": [
+        "alishan"
+      ]
+    },
+    {
       "id": "anhua",
       "label": "Anhua",
       "kind": "major_region",
@@ -226,6 +237,14 @@
       "cn": "白鷺",
       "leaf": "oolong-tippy",
       "growsIn": "taiwan"
+    },
+    {
+      "id": "bai-ya-qi-lan",
+      "label": "Bai Ya Qi Lan",
+      "kind": "tea_type",
+      "cn": "白芽奇兰",
+      "leaf": "oolong-rolled",
+      "parent": "oolong"
     },
     {
       "id": "bailin-gongfu",
@@ -505,6 +524,14 @@
       "cn": "大葉烏龍",
       "leaf": "oolong",
       "growsIn": "taiwan"
+    },
+    {
+      "id": "da-yu-ling",
+      "label": "Da Yu Ling",
+      "kind": "tea_area",
+      "cn": "大禹嶺",
+      "leaf": "oolong-rolled",
+      "parent": "taiwan"
     },
     {
       "id": "dali",
@@ -833,6 +860,17 @@
       "country": "china"
     },
     {
+      "id": "gui-fei",
+      "label": "Gui Fei",
+      "kind": "tea_type",
+      "cn": "貴妃茶",
+      "leaf": "oolong-dark",
+      "parent": "oolong",
+      "madeIn": [
+        "lugu"
+      ]
+    },
+    {
       "id": "gui-hua-xiang",
       "label": "Gui Hua Xiang",
       "kind": "cultivar",
@@ -940,6 +978,17 @@
       "cn": "蜜香",
       "leaf": "oolong-tippy",
       "open": "any"
+    },
+    {
+      "id": "hong-shui",
+      "label": "Hong Shui",
+      "kind": "tea_type",
+      "cn": "紅水烏龍",
+      "leaf": "oolong-dark",
+      "parent": "oolong",
+      "madeIn": [
+        "lugu"
+      ]
     },
     {
       "id": "hong-yu",
@@ -1785,6 +1834,17 @@
       "parent": "taiwan"
     },
     {
+      "id": "muzha-tie-guan-yin",
+      "label": "Muzha Tie Guan Yin",
+      "kind": "tea_type",
+      "cn": "木柵鐵觀音",
+      "leaf": "oolong-dark",
+      "parent": "oolong",
+      "madeIn": [
+        "muzha"
+      ]
+    },
+    {
       "id": "myanmar",
       "label": "Myanmar",
       "kind": "major_region",
@@ -2231,6 +2291,14 @@
       "cn": "三江",
       "leaf": "green",
       "parent": "guangxi"
+    },
+    {
+      "id": "se-zhong",
+      "label": "Se Zhong",
+      "kind": "tea_type",
+      "cn": "色种",
+      "leaf": "oolong-rolled",
+      "parent": "oolong"
     },
     {
       "id": "sencha",
@@ -2984,6 +3052,14 @@
       "cn": "宜兴红茶",
       "leaf": "red-dark",
       "parent": "red"
+    },
+    {
+      "id": "yongchun-fo-shou",
+      "label": "Yongchun Fo Shou",
+      "kind": "tea_type",
+      "cn": "永春佛手",
+      "leaf": "oolong-rolled",
+      "parent": "oolong"
     },
     {
       "id": "yongde",

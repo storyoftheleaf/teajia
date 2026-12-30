@@ -5,6 +5,159 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wiki-xihu-longjing-zh",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "West Lake Longjing (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-cn/%E8%A5%BF%E6%B9%96%E9%BE%99%E4%BA%95"
+  },
+  {
+    "sourceId": "wiki-zhang-tianfu-zh",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhang Tianfu",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%BC%A0%E5%A4%A9%E7%A6%8F"
+  },
+  {
+    "sourceId": "wiki-zhaoan-zh",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhao'an County",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%AF%8F%E5%AE%89%E5%8E%BF"
+  },
+  {
+    "sourceId": "wikipedia-assam",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Assam tea",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Assam_tea"
+  },
+  {
+    "sourceId": "wikipedia-bai-jiguan",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Bai Jiguan tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Bai_Jiguan_tea"
+  },
+  {
+    "sourceId": "wikipedia-bao-loc",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Bảo Lộc",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/B%E1%BA%A3o_L%E1%BB%99c"
+  },
+  {
+    "sourceId": "wikipedia-bomb-pulse",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Bomb pulse",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Bomb_pulse"
+  },
+  {
+    "sourceId": "wikipedia-camphor-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Camphor",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Camphor"
+  },
+  {
+    "sourceId": "wikipedia-chiang-rai-province",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Chiang Rai province",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Chiang_Rai_province"
+  },
+  {
+    "sourceId": "wikipedia-chicoral",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Chicoral, Valle del Cauca",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
+  },
+  {
+    "sourceId": "wikipedia-cho-ui",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Cho-ui",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Cho-ui"
+  },
+  {
+    "sourceId": "wikipedia-chong-yagyong",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Chŏng Yagyong",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Ch%C5%8Fng_Yagyong"
+  },
+  {
+    "sourceId": "wikipedia-compressed-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Compressed tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Compressed_tea"
+  },
+  {
+    "sourceId": "wikipedia-darjeeling-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Darjeeling tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Darjeeling_tea"
+  },
+  {
+    "sourceId": "wikipedia-dark-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Dark tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Dark_tea"
+  },
+  {
+    "sourceId": "wikipedia-doi-mae-salong",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Doi Mae Salong",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Doi_Mae_Salong"
+  },
+  {
+    "sourceId": "wikipedia-dongfang-meiren-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Dongfang meiren",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Dongfang_meiren"
+  },
+  {
     "sourceId": "wikipedia-en-anji-bai-cha-2026",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -689,6 +842,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8C%B6%E5%85%AC%E5%8F%B8"
   },
   {
+    "sourceId": "wikipedia-zh-dayuling",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Da Yu Ling",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E7%A6%B9%E5%B6%BA"
+  },
+  {
     "sourceId": "wikipedia-zh-dongding",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -705,6 +867,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wikipedia contributors",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%81%A3%E5%B1%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-fushoushan",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Fushoushan Farm",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%A6%8F%E5%A3%BD%E5%B1%B1%E8%BE%B2%E5%A0%B4"
   },
   {
     "sourceId": "wikipedia-zh-gaoshan",
@@ -725,183 +896,12 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://zh.wikipedia.org/wiki/%E8%B4%A1%E8%8C%B6"
   },
   {
-    "sourceId": "wikipedia-zh-huacha",
+    "sourceId": "wikipedia-zh-hongshui",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
-    "title": "Scented and flower tea",
+    "title": "Red water oolong",
     "author": "",
     "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-hualien",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Hualien County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E8%93%AE%E7%B8%A3"
-  },
-  {
-    "sourceId": "wikipedia-zh-jasmine-tea-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jasmine tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%8C%89%E8%8E%89%E8%8A%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-jianyang-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jianyang District",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E9%98%B3%E5%8C%BA"
-  },
-  {
-    "sourceId": "wikipedia-zh-jinggu-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jinggu Dai and Yi Autonomous County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E8%B0%B7%E5%82%A3%E6%97%8F%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF"
-  },
-  {
-    "sourceId": "wikipedia-zh-kunming-factory-2026",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kunming Tea Factory",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%98%86%E6%98%8E%E8%8C%B6%E5%8E%82"
-  },
-  {
-    "sourceId": "wikipedia-zh-maojian",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Maojian tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E5%B0%96"
-  },
-  {
-    "sourceId": "wikipedia-zh-maoxie-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Maoxie (tea)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E8%9F%B9%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-meishan",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Meishan Township, Chiayi",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%A2%85%E5%B1%B1%E9%84%89_%28%E8%87%BA%E7%81%A3%29"
-  },
-  {
-    "sourceId": "wikipedia-zh-miaoli",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Miaoli County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%8B%97%E6%A0%97%E7%B8%A3"
-  },
-  {
-    "sourceId": "wikipedia-zh-mingjian-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mingjian Township",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%90%8D%E9%96%93%E9%84%89"
-  },
-  {
-    "sourceId": "wikipedia-zh-nangang",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Nangang District",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%8D%97%E6%B8%AF%E5%8D%80"
-  },
-  {
-    "sourceId": "wikipedia-zh-oriental-beauty-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Oriental Beauty tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E7%BE%8E%E4%BA%BA%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-pinghe",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pinghe County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%B9%B3%E5%92%8C%E5%8E%BF"
-  },
-  {
-    "sourceId": "wikipedia-zh-puer",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Chinese Wikipedia)",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026-12",
-    "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E6%B4%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-qizi-bing",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Seven-son cake tea (Chinese Wikipedia)",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026-12",
-    "url": "https://zh.wikipedia.org/wiki/%E4%B8%83%E5%AD%90%E9%A4%85%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-ruisui",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Ruisui Township",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%91%9E%E7%A9%97%E9%84%89"
-  },
-  {
-    "sourceId": "wikipedia-zh-sanxia",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Sanxia District",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E5%B3%BD%E5%8D%80"
-  },
-  {
-    "sourceId": "wikipedia-zh-shuijingui",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Shui Jin Gui",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E9%87%91%E9%BE%9F"
-  },
-  {
-    "sourceId": "wikipedia-zh-taiwan-tea",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiwanese tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%8C%B6"
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%B4%85%E6%B0%B4%E7%83%8F%E9%BE%8D%E8%8C%B6"
   }
 ];

@@ -3,6 +3,250 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bamboo-tube:notice",
+    "pageId": "bamboo-tube",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sensory notes, young bamboo tea",
+    "text": "People often notice a fresh woody scent of bamboo, some charcoal or smoke from the fire, and a cup that sits between a roasted green tea and a young raw pu'er.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-komaen:label-abroad",
+    "pageId": "ban-komaen",
+    "sectionKey": "label-abroad",
+    "label": "What it is called once it leaves",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Most tea from the old trees of this region goes to China. The Swiss aid group Helvetas, which has worked with the growers, says it has been sold there as Chinese green tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-komaen:leaf-story",
+    "pageId": "ban-komaen",
+    "sectionKey": "leaf-story",
+    "label": "Trees that may be older than the village",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-komaen:phunoi-history",
+    "pageId": "ban-komaen",
+    "sectionKey": "phunoi-history",
+    "label": "The people who kept the border",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-komaen:tea-cigar",
+    "pageId": "ban-komaen",
+    "sectionKey": "tea-cigar",
+    "label": "Tea in the shape of a cigar",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-komaen:where-it-is",
+    "pageId": "ban-komaen",
+    "sectionKey": "where-it-is",
+    "label": "Where Ban Komaen is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-tian-yao:definition",
+    "pageId": "ban-tian-yao",
+    "sectionKey": "definition",
+    "label": "What Ban Tian Yao is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ban-tian-yao"
+    },
+    "terms": [
+      {
+        "original": "半天腰",
+        "pinyin": "ban tian yao",
+        "gloss": "halfway to the sky"
+      },
+      {
+        "original": "三花峰",
+        "pinyin": "san hua feng",
+        "gloss": "Three Flower Peak"
+      },
+      {
+        "original": "名丛",
+        "pinyin": "ming cong",
+        "gloss": "named bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, kind of plant and original site.",
+    "text": "Ban Tian Yao is one of the named bushes of the Wuyi Mountains, grown for rock oolong. The name means halfway up the sky and describes its home, partway up Sanhua Peak. You will also see it written with other characters that sound alike, and one of them turns the waist of the sky into a sky sprite. A legend has a bird dropping the first seed on the cliff.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-tian-yao:leaf-why",
+    "pageId": "ban-tian-yao",
+    "sectionKey": "leaf-why",
+    "label": "A catechin that stands out",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ban-tian-yao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fresh second leaf in one 2018 study; no claim about finished tea.",
+    "text": "Among fourteen Wuyi cultivars grown in the same area under the same care, Ban Tian Yao stood apart in one measure. A 2018 study found it richest in a methylated catechin called EGCG3″Me, at 12.05 mg per gram of leaf. Three others, Tie Luo Han, Bai Ji Guan and Jin Feng Huang, had 6 to 7 mg, and Bei Dou and Que She had next to none. A methylated catechin is the familiar green tea compound EGCG with one small carbon group added. Since the ground and the farming were shared, the authors put differences like this down mostly to the plant itself. They measured fresh leaf, before any making or roasting.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-tian-yao:origin",
+    "pageId": "ban-tian-yao",
+    "sectionKey": "origin",
+    "label": "Out of the seed gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ban-tian-yao"
+    },
+    "terms": [
+      {
+        "original": "菜茶",
+        "pinyin": "cai cha",
+        "gloss": "vegetable tea, the seed grown mix"
+      }
+    ],
+    "rev": 1,
+    "scope": "Selection from Wuyi Cai Cha; period of Wuyi naming.",
+    "text": "Like many Wuyi names it was lifted out of Cai Cha, the mixed seed grown tea of the mountains, where each bush differs from the next. In the late Qing and early Republic, makers picked out bushes with a character of their own and gave them names that would catch the eye. Nobody recorded its parents.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p29",
+      "jiang-2024-fujian-snp"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-tian-yao:relatives",
+    "pageId": "ban-tian-yao",
+    "sectionKey": "relatives",
+    "label": "Its family on the mother side",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ban-tian-yao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chloroplast genome relationships only.",
+    "text": "Chloroplast DNA passes down from the seed parent alone. A 2022 comparison of oolong bushes placed Ban Tian Yao on a small branch with Bai Ji Guan, the pale leaved Wuyi bush, within the wider group around Tie Luo Han. A Phoenix Mountain bush called Hong Yin sat beside Ban Tian Yao. That points to shared mother lines and does not say who was bred from whom.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "banzhang:history",
+    "pageId": "banzhang",
+    "sectionKey": "history",
+    "label": "From 8 yuan to 12,000",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Not long ago the tea was worth very little. The villagers raised cattle and grew corn. When some families left around 1980 to start another village, they gave up their old tea trees, because the walk was too long and the leaf was not worth it. In 2000 a kilo sold for 8 yuan. By 2019 it had reached 12,000.\n\nBy 2021 there was a bank at the village entrance. Gao Xiaocheng, a young village head, looked back fondly on a childhood spent herding cattle. “Things were simpler then,” he said.",
+    "sourceIds": [
+      "global-tea-hut-2019-03-p17",
+      "global-tea-hut-2021-07-p17"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "banzhang:in-ripe-pu-er",
     "pageId": "banzhang",
     "sectionKey": "in-ripe-pu-er",
@@ -710,252 +954,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2018-08-p4",
       "wang-snp-pedigree-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ben-shan:parentage-why",
-    "pageId": "ben-shan",
-    "sectionKey": "parentage-why",
-    "label": "What 45 letters can and cannot say",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "How the DNA test works and its limit",
-    "text": "The markers are single letter differences in the DNA, chosen three to each of tea's 15 chromosomes. A child takes one copy of every chromosome from each parent, so at every marker it must share at least one letter with each of them. A clash is evidence against the pair, and Ben Shan and Tie Guan Yin showed none. What the test cannot say is which of the two came first. The study took that direction from what is already known about the cultivars, such as the year each was registered. The safe reading is very close kin, with Tie Guan Yin the likely parent.",
-    "sourceIds": [
-      "wang-snp-pedigree-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ben-shan:plant",
-    "pageId": "ben-shan",
-    "sectionKey": "plant",
-    "label": "How to tell the two bushes apart",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits against Tie Guan Yin",
-    "text": "Side by side, Ben Shan wakes earlier in spring than Tie Guan Yin and is picked earlier. Its buds are light green where Tie Guan Yin's are purple, with less of the pigment anthocyanin, and its leaves are shorter and wider. The leaves are thick like Tie Guan Yin's, but the bush is described as less hardy and more particular about where it will thrive.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "benifuki:catechins-why",
-    "pageId": "benifuki",
-    "sectionKey": "catechins-why",
-    "label": "The methylated catechins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benifuki"
-    },
-    "terms": [
-      {
-        "original": "べにふうき",
-        "pinyin": "Benifuki",
-        "gloss": "cultivar name; beni means red"
-      }
-    ],
-    "rev": 1,
-    "scope": "Compounds measured in the infusion; loss on oxidation agreed from institute pages",
-    "text": "Catechins are the main polyphenols of the tea leaf. Benifuki carries a form of the commonest one, EGCG, with an extra methyl group, a small carbon tag that Yabukita does not have. Its short name is EGCG3 Me. A 2019 study measured it beside the ordinary catechins and found that its level in the infusion rose as the harvests went on through the year. It survives in leaf that is steamed as green tea, and is lost when the leaf is oxidised into black tea, which is why the same bush leads two different lives.",
-    "sourceIds": [
-      "benifuki-catechins-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "benifuki:definition",
-    "pageId": "benifuki",
-    "sectionKey": "definition",
-    "label": "What Benifuki is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benifuki"
-    },
-    "terms": [
-      {
-        "original": "べにふうき",
-        "pinyin": "Benifuki",
-        "gloss": "cultivar name; beni means red"
-      },
-      {
-        "original": "べにほまれ",
-        "pinyin": "Benihomare",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Breeding, parents and uses",
-    "text": "Benifuki is a Japanese tea cultivar bred at Makurazaki in Kagoshima for black and partly oxidised tea, and released in 1993. Its mother, Benihomare, is of the large leaf Assam type; its father, a line called Makura Cd86, came from Darjeeling. So it sits apart from the small leaf plants behind most Japanese green tea. It is also picked and steamed as green tea, for the sake of one group of compounds.",
-    "sourceIds": [
-      "benifuki-catechins-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "benifuki:family",
-    "pageId": "benifuki",
-    "sectionKey": "family",
-    "label": "Where it sits among Japanese plants",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benifuki"
-    },
-    "terms": [
-      {
-        "original": "べにかおり",
-        "pinyin": "Benikaori",
-        "gloss": "red fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic grouping",
-    "text": "A 2024 genome study compared 26 tea varieties across their whole DNA. The Japanese green tea cultivars gathered into one tight group. Benifuki fell outside it, with Benikaori and Indo, plants that mix the small leaf and Assam kinds and suit black tea.",
-    "sourceIds": [
-      "seimei-genome-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "benifuki:red-tea-history",
-    "pageId": "benifuki",
-    "sectionKey": "red-tea-history",
-    "label": "A red tea that began with a trip to India",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benifuki"
-    },
-    "terms": [
-      {
-        "original": "紅富貴",
-        "pinyin": "Benifuki",
-        "gloss": "red, wealth and honour"
-      },
-      {
-        "original": "多田元吉",
-        "pinyin": "Tada Motokichi",
-        "gloss": "the grower sent to India"
-      },
-      {
-        "original": "丸子",
-        "pinyin": "Mariko",
-        "gloss": "district of Shizuoka"
-      },
-      {
-        "original": "べにほまれ",
-        "pinyin": "Benihomare",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Beni is red. One way of writing the rest of the name uses the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea, black tea to most of the West, was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, just outside the city of Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "benihikari:definition",
-    "pageId": "benihikari",
-    "sectionKey": "definition",
-    "label": "What Benihikari is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benihikari"
-    },
-    "terms": [
-      {
-        "original": "べにひかり",
-        "pinyin": "Benihikari",
-        "gloss": "red light"
-      },
-      {
-        "original": "紅茶",
-        "pinyin": "kocha",
-        "gloss": "red tea, the tea called black in English"
-      },
-      {
-        "original": "べにかおり",
-        "pinyin": "Benikaori",
-        "gloss": "red fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, breeding, parents and growth",
-    "text": "Benihikari, red light, is a Japanese black tea cultivar bred at Makurazaki in Kagoshima and registered in 1969. The word beni, red, at the front of a Japanese cultivar name marks a plant bred for kocha, red tea. It was crossed from Benikaori, a plant with Assam blood, and Cn1, a plant of the Chinese kind. It buds late, stands cold well and was bred for its aroma.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "benihikari:history",
-    "pageId": "benihikari",
-    "sectionKey": "history",
-    "label": "A plant for Japanese black tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benihikari"
-    },
-    "terms": [
-      {
-        "original": "紅茶",
-        "pinyin": "kocha",
-        "gloss": "red tea, the tea called black in English"
-      }
-    ],
-    "rev": 1,
-    "scope": "Decline and revival of Japanese black tea",
-    "text": "Japan made a good deal of black tea until cheaper African and Indian tea took over the market in the 1960s. Benihikari was therefore registered just as the reason for breeding it was fading, and much of the black tea planting was given up. In recent years small growers have taken Japanese black tea up again, and Benihikari with it.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun-qunti:breeding",
-    "pageId": "bi-luo-chun-qunti",
-    "sectionKey": "breeding",
-    "label": "A store for breeders",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bi-luo-chun-qunti"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Value of the population as germplasm.",
-    "text": "That spread is why breeders care about old seed gardens. A single bush with an early bud, a good shape or an unusual chemistry can be picked out and multiplied by cuttings, which is how Longjing 43 came out of the gardens of Hangzhou. The authors of the 2023 study call for these seed grown bushes to be collected, protected and studied. Once a mixed garden is replaced by one clone, the combinations in it are gone.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
     ],
     "reviewState": "approved"
   }

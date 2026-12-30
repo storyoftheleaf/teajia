@@ -5,6 +5,181 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "lingyun-bai-hao",
+    "slug": "lingyun-bai-hao",
+    "kind": "tea_type",
+    "label": "Lingyun Bai Hao",
+    "visibility": "public",
+    "nativeName": "凌云白毫",
+    "parentId": "green",
+    "madeIn": [
+      "guangxi"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "cao-tea-hairs-2020",
+      "sohu-lingyun-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The tree with furry leaves",
+        "sourceIds": [
+          "sohu-lingyun-2022"
+        ]
+      },
+      {
+        "key": "six-teas",
+        "label": "One leaf, six teas",
+        "sourceIds": [
+          "sohu-lingyun-2022"
+        ]
+      },
+      {
+        "key": "down-why",
+        "label": "What is in the down",
+        "sourceIds": [
+          "cao-tea-hairs-2020"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "liu-an",
+    "slug": "liu-an",
+    "kind": "tea_type",
+    "label": "Liu An",
+    "visibility": "public",
+    "nativeName": "六安篓茶",
+    "parentId": "dark",
+    "madeIn": [
+      "qimen"
+    ],
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3",
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-03-p41",
+      "peoples-daily-an-cha-2019",
+      "sohu-an-cha-2017",
+      "wikipedia-ionone-2026",
+      "yao-2022",
+      "ye-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Liu An basket tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Liu An is made",
+        "sourceIds": []
+      },
+      {
+        "key": "parcel-story",
+        "label": "The basket that came in the post",
+        "sourceIds": [
+          "peoples-daily-an-cha-2019",
+          "sohu-an-cha-2017"
+        ]
+      },
+      {
+        "key": "dew-legend",
+        "label": "The leaf she forgot",
+        "sourceIds": [
+          "sohu-an-cha-2017"
+        ]
+      },
+      {
+        "key": "basket",
+        "label": "The basket and its tickets",
+        "sourceIds": []
+      },
+      {
+        "key": "southern-trade",
+        "label": "The southern trade",
+        "sourceIds": []
+      },
+      {
+        "key": "old-stock",
+        "label": "Old baskets",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Liu An",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Liu An",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in Liu An kept for years",
+        "sourceIds": []
+      },
+      {
+        "key": "an-cha-grades",
+        "label": "The grades on an An Cha basket",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35"
+        ]
+      },
+      {
+        "key": "an-cha-wild",
+        "label": "What wild means on An Cha",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35"
+        ]
+      },
+      {
+        "key": "an-cha-dew",
+        "label": "The night in the dew",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p19",
+          "global-tea-hut-2017-03-p3"
+        ]
+      },
+      {
+        "key": "an-cha-sun-why",
+        "label": "Why the drying of the rough tea matters",
+        "sourceIds": [
+          "ye-2025"
+        ]
+      },
+      {
+        "key": "an-cha-why",
+        "label": "Why an old basket smells different",
+        "sourceIds": [
+          "wikipedia-ionone-2026",
+          "yao-2022"
+        ]
+      },
+      {
+        "key": "an-cha-history",
+        "label": "The old firms and their papers",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35",
+          "global-tea-hut-2017-03-p41"
+        ]
+      }
+    ]
+  },
+  {
     "id": "liu-bao",
     "slug": "liu-bao",
     "kind": "tea_type",
@@ -800,154 +975,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "huangshan-landraces-2025",
           "leaf-size-gwas-2020"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "manzhuan",
-    "slug": "manzhuan",
-    "kind": "tea_area",
-    "label": "Manzhuan",
-    "visibility": "public",
-    "nativeName": "蛮砖",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p41",
-      "global-tea-hut-2021-06-p9",
-      "netease-manzhuan-2021",
-      "unpruned-tea-trees-yunnan-2022"
-    ],
-    "sections": [
-      {
-        "key": "leaf",
-        "label": "One of the two strong ones",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p35"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "The tea inside other people’s cakes",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p35",
-          "netease-manzhuan-2021"
-        ]
-      },
-      {
-        "key": "where-it-is",
-        "label": "Where Manzhuan is",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p35",
-          "global-tea-hut-2021-06-p9"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "A rich mountain before the fires",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p25",
-          "global-tea-hut-2021-06-p35"
-        ]
-      },
-      {
-        "key": "gardens",
-        "label": "Manlin and the forest trees",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p35"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "An old reputation",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p35",
-          "global-tea-hut-2021-06-p41"
-        ]
-      },
-      {
-        "key": "tree-shape-why",
-        "label": "What a tree left to grow does",
-        "sourceIds": [
-          "unpruned-tea-trees-yunnan-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mao-jian",
-    "slug": "mao-jian",
-    "kind": "leaf_grade",
-    "label": "Mao Jian, downy tips",
-    "visibility": "public",
-    "nativeName": "毛尖",
-    "classOf": "any",
-    "leaf": "green",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2018-12-p19",
-      "trichome-black-2024",
-      "trichome-white-2024",
-      "wikipedia-en-maojian",
-      "wikipedia-zh-maojian",
-      "wikipedia-zh-xinyang"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Down and point",
-        "sourceIds": [
-          "wikipedia-en-maojian",
-          "wikipedia-zh-maojian"
-        ]
-      },
-      {
-        "key": "greens",
-        "label": "Xinyang, Duyun and others",
-        "sourceIds": [
-          "duyun-grades-2026",
-          "wikipedia-zh-maojian",
-          "wikipedia-zh-xinyang"
-        ]
-      },
-      {
-        "key": "picking",
-        "label": "What actually gets picked",
-        "sourceIds": [
-          "duyun-grades-2026",
-          "wikipedia-zh-xinyang"
-        ]
-      },
-      {
-        "key": "as-a-grade",
-        "label": "As a rung on a grade ladder",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2017-03-p35",
-          "global-tea-hut-2018-12-p19"
-        ]
-      },
-      {
-        "key": "xinyang-history",
-        "label": "When Xinyang took the name",
-        "sourceIds": [
-          "wikipedia-zh-xinyang"
-        ]
-      },
-      {
-        "key": "down-why",
-        "label": "What the down holds",
-        "sourceIds": [
-          "trichome-black-2024",
-          "trichome-white-2024"
         ]
       }
     ]

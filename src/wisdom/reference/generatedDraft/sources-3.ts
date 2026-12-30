@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2019-07-p49",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Hangzhou and Shanghai",
+    "author": "Shen Su, Zach Goh, Frederick Ballario",
+    "publishedDate": "2019-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-09-p19",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Wuyi Cliff Tea: Geography and Terroir",
+    "author": "Wu De",
+    "publishedDate": "2019-09",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2019-09-p29",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Tea magazine",
@@ -689,6 +707,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.jianshu.com/p/039920f9df2f"
   },
   {
+    "sourceId": "jianshu-se-zhong-2020",
+    "publisher": "Shao Xiaoxing, on Jianshu",
+    "publisherRoleLabel": "Tea writer’s blog",
+    "title": "Se Zhong of southern Fujian",
+    "author": "",
+    "publishedDate": "2020-09-13",
+    "url": "https://www.jianshu.com/p/8f376ebf6bc9"
+  },
+  {
     "sourceId": "jiemian-lincang-2017",
     "publisher": "Jiemian News",
     "publisherRoleLabel": "Tea writer",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Li Zhi-Xin",
     "publishedDate": "2016-09",
     "url": "https://pubmed.ncbi.nlm.nih.gov/27380366/"
-  },
-  {
-    "sourceId": "li-2024-two-camellia",
-    "publisher": "Biomolecules",
-    "publisherRoleLabel": "Original research",
-    "title": "Insights into the metabolite profiles of two Camellia species in Yunnan Province through metabolomic and transcriptomic analysis",
-    "author": "",
-    "publishedDate": "2024-09",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11430766/"
-  },
-  {
-    "sourceId": "li-2026",
-    "publisher": "Journal of Agricultural and Food Chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Large-Scale Stable Isotope Distribution and Characteristics of Organic Tea with d15N Signature of the Conversion Period in China",
-    "author": "Li et al.",
-    "publishedDate": "2026",
-    "url": "https://europepmc.org/article/MED/42715959"
-  },
-  {
-    "sourceId": "li-amino-2025",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "Composition characteristics of amino acids in Chinese teas based on large-scale samples: Origin, tea category, and harvest season",
-    "author": "Li et al.",
-    "publishedDate": "2025",
-    "url": "https://europepmc.org/article/MED/41267237"
   }
 ];

@@ -5,6 +5,154 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tea-heads",
+    "slug": "tea-heads",
+    "kind": "tea_type",
+    "label": "Tea heads",
+    "visibility": "public",
+    "nativeName": "老茶头",
+    "parentId": "puer",
+    "sourceIds": [
+      "jiemian-tea-heads-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What tea heads are",
+        "sourceIds": []
+      },
+      {
+        "key": "formation",
+        "label": "How they form",
+        "sourceIds": []
+      },
+      {
+        "key": "tea-monk-story",
+        "label": "Named after the monk who boiled the tea",
+        "sourceIds": [
+          "jiemian-tea-heads-2017"
+        ]
+      },
+      {
+        "key": "old",
+        "label": "Why \"old\"",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "tender-bud",
+    "slug": "tender-bud",
+    "kind": "leaf_grade",
+    "label": "Tender bud",
+    "visibility": "public",
+    "nativeName": "嫩芽",
+    "classOf": "any",
+    "leaf": "shou",
+    "sourceIds": [
+      "cao-trichomes-2020",
+      "catechin-stages-2017",
+      "shoot-metabolism-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What tender bud means",
+        "sourceIds": []
+      },
+      {
+        "key": "why-bud-is-valued",
+        "label": "Why the trade values bud",
+        "sourceIds": [
+          "cao-trichomes-2020",
+          "catechin-stages-2017",
+          "shoot-metabolism-2026"
+        ]
+      },
+      {
+        "key": "on-pu-er",
+        "label": "What it means on pu'er",
+        "sourceIds": []
+      },
+      {
+        "key": "what-it-tells-you",
+        "label": "What the word does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "three-cranes",
+    "slug": "three-cranes",
+    "kind": "leaf_grade",
+    "label": "Three Cranes",
+    "visibility": "public",
+    "nativeName": "三鹤",
+    "parentId": "liu-bao",
+    "classOf": "liu-bao",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A factory's mark, not a style or a place",
+        "sourceIds": []
+      },
+      {
+        "key": "reading-the-label",
+        "label": "What the mark tells a buyer, and what it does not",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "tian-jian",
+    "slug": "tian-jian",
+    "kind": "leaf_grade",
+    "label": "Tianjian",
+    "visibility": "public",
+    "nativeName": "天尖",
+    "parentId": "anhua-dark",
+    "classOf": "anhua-dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p4",
+      "yu-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the name means",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "leaf",
+        "label": "Young leaf in a mature leaf family",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "piling-why",
+        "label": "A pile measured in hours",
+        "sourceIds": [
+          "yu-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "tie-bing",
     "slug": "tie-bing",
     "kind": "leaf_grade",
@@ -806,118 +954,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What forest changes in the leaf",
         "sourceIds": [
           "forest-terrace-tea-sandu-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wazuka-town-kyoto",
-    "slug": "wazuka-town-kyoto",
-    "kind": "tea_area",
-    "label": "Wazuka",
-    "visibility": "public",
-    "nativeName": "和束町",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "wikipedia-en-uji-tea-2026",
-      "wikipedia-en-wazuka-2026",
-      "wikipedia-zh-wazuka-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Wazuka is",
-        "sourceIds": [
-          "wikipedia-en-wazuka-2026",
-          "wikipedia-zh-wazuka-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Temple tea on the mountain",
-        "sourceIds": [
-          "wikipedia-en-uji-tea-2026",
-          "wikipedia-en-wazuka-2026"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "What Wazuka grows",
-        "sourceIds": [
-          "wikipedia-en-wazuka-2026",
-          "wikipedia-zh-wazuka-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wenshan-baozhong",
-    "slug": "wenshan-baozhong",
-    "kind": "tea_type",
-    "label": "Wenshan Baozhong",
-    "visibility": "public",
-    "nativeName": "文山包种",
-    "parentId": "oolong",
-    "madeIn": [
-      "pinglin-district-new-taipei"
-    ],
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "hung-taiwan-native-teas-2026",
-      "jasmine-lactone-2018",
-      "oolong-wounding-2021",
-      "wikipedia-zh-baozhong",
-      "wikipedia-zh-wenshan"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The twisted oolong of the north",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-wenshan"
-        ]
-      },
-      {
-        "key": "name",
-        "label": "A tea named for its parcel",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-baozhong"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From flower scent to leaf scent",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-baozhong"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Less sun, gentler hands",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-wenshan"
-        ]
-      },
-      {
-        "key": "floral-why",
-        "label": "Where the flowers come from",
-        "sourceIds": [
-          "hung-taiwan-native-teas-2026",
-          "jasmine-lactone-2018",
-          "oolong-wounding-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": [
-          "wikipedia-zh-wenshan"
         ]
       }
     ]

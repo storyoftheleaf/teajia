@@ -3,6 +3,97 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bai-hao-yin-zhen:notice",
+    "pageId": "bai-hao-yin-zhen",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "needle",
+        "yinzhen",
+        "zhen"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the kind",
+    "text": "In Silver Needle people often notice a pale yellow liquor with fine white hairs catching the light, a slightly silky feel, a smell of fresh cut hay, and a sweet, delicate, faintly green taste.",
+    "sourceIds": [
+      "wikipedia-en-baihao-yinzhen-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bai-hao-yin-zhen:picking",
+    "pageId": "bai-hao-yin-zhen",
+    "sectionKey": "picking",
+    "label": "A short window",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "needle",
+        "yinzhen",
+        "zhen"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Plucking time, weather and withering",
+    "text": "The bud has to be taken before it unfolds into a leaf, and the first flush, roughly late March to early April, is the usual picking. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them.",
+    "sourceIds": [
+      "wikipedia-en-baihao-yinzhen-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bai-hao-yin-zhen:quiet-cup-why",
+    "pageId": "bai-hao-yin-zhen",
+    "sectionKey": "quiet-cup-why",
+    "label": "Why a rich bud gives a quiet cup",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "needle",
+        "yinzhen",
+        "zhen"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Leaf chemistry by grade in one study, infusion yield in another; the last two sentences are interpretation",
+    "text": "A bud is the richest part of the shoot. When researchers in 2026 made white tea from four Fujian bushes at three pickings, the single buds had the most amino acids and catechins, and tasters found them the sweetest and most savoury. The liquor tells another story. A 2018 study compared Fuding Silver Needle, White Peony and Shou Mei by what reached the water, and the two leafier teas gave up more of the main compounds than the needle did. Its authors suggest harvest time, processing or leaf shape as the cause and do not separate them. A closed, unbroken bud under a coat of hair is a harder thing for water to enter than an open leaf, which may be part of the answer. So the softness of a needle need not mean there is little in it.",
+    "sourceIds": [
+      "fuding-white-infusions-2018",
+      "fujian-white-cultivars-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bai-hao-yin-zhen:two-styles",
     "pageId": "bai-hao-yin-zhen",
     "sectionKey": "two-styles",
@@ -497,6 +588,157 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "bai-ya-qi-lan:definition",
+    "pageId": "bai-ya-qi-lan",
+    "sectionKey": "definition",
+    "label": "White bud, rare orchid",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "pinghe",
+        "fujian"
+      ],
+      "name_any": [
+        "bai ya",
+        "baiya",
+        "white bud"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白芽奇兰",
+        "pinyin": "bái yá qí lán",
+        "gloss": "white bud, rare orchid"
+      },
+      {
+        "original": "平和",
+        "pinyin": "pínghé",
+        "gloss": "Pinghe"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Bai ya is white bud and qi lan is rare orchid. The young shoots are yellow green with white down on the tips, and the finished tea smells of orchid. The grown leaf is dark green and narrow, like a bamboo leaf. It is made as a rolled oolong, and the orchid is what the makers try to keep.\n\nIt is from Pinghe, a mountain county in the south of Fujian that is better known for fruit.",
+    "sourceIds": [
+      "fujian-daily-qilan-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bai-ya-qi-lan:lin-yutang-story",
+    "pageId": "bai-ya-qi-lan",
+    "sectionKey": "lin-yutang-story",
+    "label": "The second cup",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "pinghe",
+        "fujian"
+      ],
+      "name_any": [
+        "bai ya",
+        "baiya",
+        "white bud"
+      ]
+    },
+    "terms": [
+      {
+        "original": "林语堂",
+        "pinyin": "lín yǔtáng",
+        "gloss": "Lin Yutang"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lin Yutang, who explained China to America in the 1930s in best selling books, was from Pinghe. He is the one who said that a Chinese person with a teapot is happy anywhere.\n\nHe also said tea is at its best on the second infusion. The first is like a girl of twelve or thirteen, the second a girl of sixteen, and the third a married woman.\n\nA writer who spent three years in a tea village there says Lin grew up on this tea and learned to taste from it. If he did, he had another name for it. Bai Ya Qi Lan was only named after he died.",
+    "sourceIds": [
+      "fujian-yanhuang-qilan-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bai-ya-qi-lan:pomelo-story",
+    "pageId": "bai-ya-qi-lan",
+    "sectionKey": "pomelo-story",
+    "label": "Too high for pomelos",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "pinghe",
+        "fujian"
+      ],
+      "name_any": [
+        "bai ya",
+        "baiya",
+        "white bud"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蜜柚",
+        "pinyin": "mì yòu",
+        "gloss": "honey pomelo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Pinghe is pomelo country, with hundreds of thousands of tonnes of the flowers alone every spring. In 2015 a farmer named Zhu Caifa rented a hillside at 930 metres and planted it with them. It was too cold. The fruit was poor and so was the money. So a few years ago he changed to tea, and the next spring it brought him more than 200,000 yuan. The county wants the rest of the high ground to go the same way.\n\nThe two have met again, in the flowers. A pomelo tree makes far too many blossoms, and a large part of them have to be picked off so that the fruit can grow. Now some of them go to the tea makers, who lay them in with the finished Qi Lan and let the tea take up the scent, as jasmine tea is made.",
+    "sourceIds": [
+      "fujian-daily-qilan-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bai-ya-qi-lan:well-story",
+    "pageId": "bai-ya-qi-lan",
+    "sectionKey": "well-story",
+    "label": "The bush by the well, and the one by the stream",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "pinghe",
+        "fujian"
+      ],
+      "name_any": [
+        "bai ya",
+        "baiya",
+        "white bud"
+      ]
+    },
+    "terms": [
+      {
+        "original": "彭溪",
+        "pinyin": "péngxī",
+        "gloss": "Pengxi"
+      },
+      {
+        "original": "何锦能",
+        "pinyin": "hé jǐnnéng",
+        "gloss": "He Jinneng"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "They say that in the Qianlong years, some two hundred and fifty years ago, a strange tea bush grew beside an old well in the village of Pengxi. The tips had white down on them, and in the cup it smelled of orchids.\n\nWhat happened next is on record. It was the autumn of 1981. He Jinneng, an old tea grower in the same village, was looking through the bushes on the bank of the stream and stopped at one. It was nearly two metres high and three across, far stronger than the rest, with white down on its buds. New plants were raised from it, and experts gave them the name.\n\nForestry experts have since put the mother trees at more than two hundred and fifty years, which would make them as old as the story. Two of them are still standing in a tea farm there.",
+    "sourceIds": [
+      "fujian-daily-qilan-2025",
+      "fujian-yanhuang-qilan-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bailin-gongfu:definition",
     "pageId": "bailin-gongfu",
     "sectionKey": "definition",
@@ -716,250 +958,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The usual method starts with sun dried or freshly fixed leaf and a length of newly cut bamboo. The tube stands near the hearth until the leaf inside turns soft. The maker rams it down with a stick, adds more leaf and warms it again, until the tube is packed solid. It is then dried right through and the bamboo split away. For a 2025 study in Guangnan, the leaf was fixed, rolled, packed into tubes and roasted over a charcoal fire for 18 hours.",
     "sourceIds": [
       "dixu-aroma-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bamboo-tube:notice",
-    "pageId": "bamboo-tube",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sensory notes, young bamboo tea",
-    "text": "People often notice a fresh woody scent of bamboo, some charcoal or smoke from the fire, and a cup that sits between a roasted green tea and a young raw pu'er.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ban-komaen:label-abroad",
-    "pageId": "ban-komaen",
-    "sectionKey": "label-abroad",
-    "label": "What it is called once it leaves",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Most tea from the old trees of this region goes to China. The Swiss aid group Helvetas, which has worked with the growers, says it has been sold there as Chinese green tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ban-komaen:leaf-story",
-    "pageId": "ban-komaen",
-    "sectionKey": "leaf-story",
-    "label": "Trees that may be older than the village",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 3,
-    "scope": "public Tea Wisdom page",
-    "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ban-komaen:phunoi-history",
-    "pageId": "ban-komaen",
-    "sectionKey": "phunoi-history",
-    "label": "The people who kept the border",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ban-komaen:tea-cigar",
-    "pageId": "ban-komaen",
-    "sectionKey": "tea-cigar",
-    "label": "Tea in the shape of a cigar",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ban-komaen:where-it-is",
-    "pageId": "ban-komaen",
-    "sectionKey": "where-it-is",
-    "label": "Where Ban Komaen is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ban-tian-yao:definition",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "definition",
-    "label": "What Ban Tian Yao is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [
-      {
-        "original": "半天腰",
-        "pinyin": "ban tian yao",
-        "gloss": "halfway to the sky"
-      },
-      {
-        "original": "三花峰",
-        "pinyin": "san hua feng",
-        "gloss": "Three Flower Peak"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, kind of plant and original site.",
-    "text": "Ban Tian Yao is one of the named bushes of the Wuyi Mountains, grown for rock oolong. The name means halfway up the sky and describes its home, partway up Sanhua Peak. You will also see it written with other characters that sound alike, and one of them turns the waist of the sky into a sky sprite. A legend has a bird dropping the first seed on the cliff.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ban-tian-yao:leaf-why",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "leaf-why",
-    "label": "A catechin that stands out",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fresh second leaf in one 2018 study; no claim about finished tea.",
-    "text": "Among fourteen Wuyi cultivars grown in the same area under the same care, Ban Tian Yao stood apart in one measure. A 2018 study found it richest in a methylated catechin called EGCG3″Me, at 12.05 mg per gram of leaf. Three others, Tie Luo Han, Bai Ji Guan and Jin Feng Huang, had 6 to 7 mg, and Bei Dou and Que She had next to none. A methylated catechin is the familiar green tea compound EGCG with one small carbon group added. Since the ground and the farming were shared, the authors put differences like this down mostly to the plant itself. They measured fresh leaf, before any making or roasting.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ban-tian-yao:origin",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "origin",
-    "label": "Out of the seed gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [
-      {
-        "original": "菜茶",
-        "pinyin": "cai cha",
-        "gloss": "vegetable tea, the seed grown mix"
-      }
-    ],
-    "rev": 1,
-    "scope": "Selection from Wuyi Cai Cha; period of Wuyi naming.",
-    "text": "Like many Wuyi names it was lifted out of Cai Cha, the mixed seed grown tea of the mountains, where each bush differs from the next. In the late Qing and early Republic, makers picked out bushes with a character of their own and gave them names that would catch the eye. Nobody recorded its parents.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "jiang-2024-fujian-snp"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ban-tian-yao:relatives",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "relatives",
-    "label": "Its family on the mother side",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chloroplast genome relationships only.",
-    "text": "Chloroplast DNA passes down from the seed parent alone. A 2022 comparison of oolong bushes placed Ban Tian Yao on a small branch with Bai Ji Guan, the pale leaved Wuyi bush, within the wider group around Tie Luo Han. A Phoenix Mountain bush called Hong Yin sat beside Ban Tian Yao. That points to shared mother lines and does not say who was bred from whom.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "banzhang:history",
-    "pageId": "banzhang",
-    "sectionKey": "history",
-    "label": "From 8 yuan to 12,000",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "banzhang"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Not long ago the tea was worth very little. The villagers raised cattle and grew corn. When some families left around 1980 to start another village, they gave up their old tea trees, because the walk was too long and the leaf was not worth it. In 2000 a kilo sold for 8 yuan. By 2019 it had reached 12,000.\n\nBy 2021 there was a bank at the village entrance. Gao Xiaocheng, a young village head, looked back fondly on a childhood spent herding cattle. “Things were simpler then,” he said.",
-    "sourceIds": [
-      "global-tea-hut-2019-03-p17",
-      "global-tea-hut-2021-07-p17"
     ],
     "reviewState": "approved"
   }

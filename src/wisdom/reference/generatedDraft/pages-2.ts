@@ -237,6 +237,51 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "bai-ya-qi-lan",
+    "slug": "bai-ya-qi-lan",
+    "kind": "tea_type",
+    "label": "Bai Ya Qi Lan",
+    "visibility": "public",
+    "nativeName": "白芽奇兰",
+    "parentId": "oolong",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "fujian-daily-qilan-2025",
+      "fujian-yanhuang-qilan-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "White bud, rare orchid",
+        "sourceIds": [
+          "fujian-daily-qilan-2025"
+        ]
+      },
+      {
+        "key": "well-story",
+        "label": "The bush by the well, and the one by the stream",
+        "sourceIds": [
+          "fujian-daily-qilan-2025",
+          "fujian-yanhuang-qilan-2020"
+        ]
+      },
+      {
+        "key": "pomelo-story",
+        "label": "Too high for pomelos",
+        "sourceIds": [
+          "fujian-daily-qilan-2025"
+        ]
+      },
+      {
+        "key": "lin-yutang-story",
+        "label": "The second cup",
+        "sourceIds": [
+          "fujian-yanhuang-qilan-2020"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bailin-gongfu",
     "slug": "bailin-gongfu",
     "kind": "tea_type",

@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "li-2024-two-camellia",
+    "publisher": "Biomolecules",
+    "publisherRoleLabel": "Original research",
+    "title": "Insights into the metabolite profiles of two Camellia species in Yunnan Province through metabolomic and transcriptomic analysis",
+    "author": "",
+    "publishedDate": "2024-09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11430766/"
+  },
+  {
+    "sourceId": "li-2026",
+    "publisher": "Journal of Agricultural and Food Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Large-Scale Stable Isotope Distribution and Characteristics of Organic Tea with d15N Signature of the Conversion Period in China",
+    "author": "Li et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/MED/42715959"
+  },
+  {
+    "sourceId": "li-amino-2025",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "Composition characteristics of amino acids in Chinese teas based on large-scale samples: Origin, tea category, and harvest season",
+    "author": "Li et al.",
+    "publishedDate": "2025",
+    "url": "https://europepmc.org/article/MED/41267237"
+  },
+  {
     "sourceId": "li-ancient-tea-trees-2024",
     "publisher": "Plant Diversity",
     "publisherRoleLabel": "Original research",
@@ -455,6 +482,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://doaj.org/article/56341c04ca48462bbfe85933376dfcaa"
   },
   {
+    "sourceId": "mindu-overseas-tea-2026",
+    "publisher": "Mindu Online",
+    "publisherRoleLabel": "Local history essay",
+    "title": "Tea for the Chinese overseas",
+    "author": "Jin Se",
+    "publishedDate": "2026-03-19",
+    "url": "https://www.minduonline.net.cn/?p=24711"
+  },
+  {
     "sourceId": "minnan-varieties-2026",
     "publisher": "Beverage Plant Research",
     "publisherRoleLabel": "Original research",
@@ -536,6 +572,60 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.sina.com.cn/s/blog_485b612b0102vpij.html"
   },
   {
+    "sourceId": "ncmb-guifei",
+    "publisher": "National Cultural Memory Bank, Taiwan",
+    "publisherRoleLabel": "Museum record",
+    "title": "Dong Ding Guifei, a special tea of Lugu",
+    "author": "Lin Jinchi",
+    "publishedDate": "2003",
+    "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=481695"
+  },
+  {
+    "sourceId": "ncmb-muzha-1997",
+    "publisher": "National Cultural Memory Bank, Taiwan",
+    "publisherRoleLabel": "Tea research station handbook",
+    "title": "Muzha Tie Guan Yin of Taipei",
+    "author": "Tea Research and Extension Station; Li Yunxin",
+    "publishedDate": "1997",
+    "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=603112"
+  },
+  {
+    "sourceId": "ncmb-muzha-zhengcong",
+    "publisher": "National Cultural Memory Bank, Taiwan",
+    "publisherRoleLabel": "Museum record",
+    "title": "True bush Tie Guan Yin of Muzha",
+    "author": "Zhang Xinrou",
+    "publishedDate": "2020",
+    "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=500749"
+  },
+  {
+    "sourceId": "ncmb-shizhuo",
+    "publisher": "National Cultural Memory Bank, Taiwan",
+    "publisherRoleLabel": "Museum record",
+    "title": "The Shizhuo tea district of Zhuqi",
+    "author": "Li Yunxin",
+    "publishedDate": "2020",
+    "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=569402"
+  },
+  {
+    "sourceId": "ncmb-zhulu-1997",
+    "publisher": "National Cultural Memory Bank, Taiwan",
+    "publisherRoleLabel": "Tea research station handbook",
+    "title": "Alishan Zhulu tea of Chiayi County, named by vice president Xie Dongmin",
+    "author": "Tea Research and Extension Station; Li Yunxin",
+    "publishedDate": "1997",
+    "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=569329"
+  },
+  {
+    "sourceId": "ncmb-zhulu-name",
+    "publisher": "National Cultural Memory Bank, Taiwan",
+    "publisherRoleLabel": "Museum record",
+    "title": "Alishan Zhulu tea and where its name comes from",
+    "author": "Liu Yijie, after the Chiayi County gazetteer",
+    "publishedDate": "2015",
+    "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=573583"
+  },
+  {
     "sourceId": "netease-88-green-2024",
     "publisher": "NetEase",
     "publisherRoleLabel": "Tea writer",
@@ -543,6 +633,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-02-06",
     "url": "https://www.163.com/dy/article/IQ8T350N055074ZM.html"
+  },
+  {
+    "sourceId": "netease-anxi-four-2024",
+    "publisher": "Shenzhou Chayun, on NetEase",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The four great Se Zhong of Anxi",
+    "author": "",
+    "publishedDate": "2024-08-23",
+    "url": "https://m.163.com/dy/article/JA8VETJ60518HKK2.html"
   },
   {
     "sourceId": "netease-fu-brick-2025",
@@ -804,104 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wu Lianxun",
     "publishedDate": "2019-11-15",
     "url": "https://paper.people.com.cn/rmrbhwb/html/2019-11/15/content_1956041.htm"
-  },
-  {
-    "sourceId": "peoples-daily-enshi-2023",
-    "publisher": "People’s Daily",
-    "publisherRoleLabel": "News report",
-    "title": "One green leaf, and the livelihoods it carries",
-    "author": "",
-    "publishedDate": "2023-07-07",
-    "url": "https://paper.people.com.cn/rmrb/html/2023-07/07/nw.D110000renmrb_20230707_1-13.htm"
-  },
-  {
-    "sourceId": "peoples-daily-lushan-2023",
-    "publisher": "People’s Daily Overseas Edition",
-    "publisherRoleLabel": "Travel feature",
-    "title": "Asking after tea on Lushan",
-    "author": "",
-    "publishedDate": "2023-06-08",
-    "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"
-  },
-  {
-    "sourceId": "peoples-daily-yibang-steles-2022",
-    "publisher": "People's Daily Overseas Edition",
-    "publisherRoleLabel": "News report",
-    "title": "To Yibang in search of the pu’er tea steles",
-    "author": "",
-    "publishedDate": "2022-02-24",
-    "url": "https://paper.people.com.cn/hwbwap/html/2022-02/24/content_25904791.htm"
-  },
-  {
-    "sourceId": "peoples-digest-fei-xiaotong-2012",
-    "publisher": "People’s Digest",
-    "publisherRoleLabel": "Extract from a family memoir",
-    "title": "Fei Xiaotong: love buried deep in the Great Yao Mountains",
-    "author": "Fei Wan",
-    "publishedDate": "2012-07-01",
-    "url": "https://paper.people.com.cn/rmwz/html/2012-07/01/content_1101517.htm"
-  },
-  {
-    "sourceId": "phoenix-mountain-wiki",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Phoenix Mountain (Chaozhou)",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://en.wikipedia.org/wiki/Phoenix_Mountain_(Chaozhou)"
-  },
-  {
-    "sourceId": "pingyang-yellowing-2025",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Optimization of sealed yellowing and cultivar suitability for Pingyang Huangtang tea",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173723/"
-  },
-  {
-    "sourceId": "plants-altitude-2025",
-    "publisher": "MDPI Plants",
-    "publisherRoleLabel": "Original research",
-    "title": "Comparison of Flavor Characteristics and Metabolite Basis of Oolong Tea from Six Different Tea Plant Cultivars Under High- and Low-Altitude Conditions",
-    "author": "",
-    "publishedDate": "2025-12",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787703/"
-  },
-  {
-    "sourceId": "pruning-dancong-2021",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Effects of Long-Term Non-Pruning on Main Quality Constituents in Dancong Tea Leaves",
-    "author": "",
-    "publishedDate": "2021-10",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8625003/"
-  },
-  {
-    "sourceId": "pts-red-oolong-2021",
-    "publisher": "Taiwan Public Television",
-    "publisherRoleLabel": "News report",
-    "title": "A patent claim worries the tea farmers of Luye",
-    "author": "",
-    "publishedDate": "2021-05-04",
-    "url": "https://news.pts.org.tw/article/524522"
-  },
-  {
-    "sourceId": "pu-erh-microbiome-metabolites-2016",
-    "publisher": "PLoS ONE",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "The Microbiome and Metabolites in Fermented Pu-erh Tea as Revealed by High-Throughput Sequencing and Quantitative Multiplex Metabolite Analysis",
-    "author": "",
-    "publishedDate": "2016-06-23",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4918958/"
-  },
-  {
-    "sourceId": "pu-erh-pile-microbiome-2025",
-    "publisher": "Microorganisms (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://www.mdpi.com/2076-2607/13/8/1857"
   }
 ];

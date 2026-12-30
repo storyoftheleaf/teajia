@@ -439,6 +439,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "alishan-zhulu",
+      "slug": "alishan-zhulu",
+      "kind": "tea_type",
+      "label": "Alishan Zhulu",
+      "nativeName": "阿里山珠露",
+      "parentId": "oolong",
+      "madeIn": [
+        "alishan"
+      ],
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "ncmb-shizhuo",
+        "ncmb-zhulu-1997",
+        "ncmb-zhulu-name"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Zhulu is",
+          "text": "Tight green balls that open into whole leaves with their stems on, and a clean, sweet cup that smells of flowers. Zhulu is the Alishan tea of one village, Shizhuo, on the mountain road, from about 1,200 metres up. In 1997 eight tenths of it was Qingxin oolong and the rest Jin Xuan.",
+          "sourceIds": [
+            "ncmb-zhulu-1997"
+          ]
+        },
+        {
+          "key": "stone-table-story",
+          "label": "The immortal’s footprint",
+          "text": "Shizhuo means stone table. There was a great flat rock there, square and thick like a table, and in the top of it was a footprint, far too big for a person. The villagers knew whose it was. An immortal had left it there long ago.\n\nUntil 1961 whatever they grew went down the mountain on somebody’s back. That year the villagers cut a farm road themselves, and in 1982 the Alishan highway came through.",
+          "sourceIds": [
+            "ncmb-shizhuo"
+          ]
+        },
+        {
+          "key": "vice-president-story",
+          "label": "Someone famous has to name it",
+          "text": "Tea was new here. The village planted its first Qingxin at the beginning of the 1980s, and it did well. Then the middlemen came and the prices they offered were bad. So in 1986 the growers got together to sell as one.\n\nThe next year they took a stall at a big tea show in Taipei. The guest of honor was Xie Dongmin, a former vice president. He cut the ribbon, walked round and stopped at their stall to taste. He liked it very much. The growers saw their chance and asked him to give it a name.\n\nHe called it Zhulu, pearl dew, for the drops that hang on the leaves in the early morning. In the township they have another name for it. They call it green gold.",
+          "sourceIds": [
+            "ncmb-zhulu-name"
+          ]
+        }
+      ]
+    },
+    {
       "id": "anhua",
       "slug": "anhua",
       "kind": "major_region",
@@ -1265,6 +1308,54 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Taiwan's gardens are close to one another in blood. Qing Xin alone covered more than half the tea land in 2011, and it is the father of numbers 19 and 20 as well. Bai Lu sits at the other end. A 2014 study compared 55 teas at 39 points in their DNA and gave each pair a distance. Among the 37 plants of Chinese type or mixed Chinese and Assam type, the widest gap of all, 0.62, lay between Qing Xin and Bai Lu, against an average of 0.44. For a breeder that distance is useful: when a garden is planted with near relatives, one disease or one bad season can reach all of them.",
           "sourceIds": [
             "hu-tea-germplasm-2014"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bai-ya-qi-lan",
+      "slug": "bai-ya-qi-lan",
+      "kind": "tea_type",
+      "label": "Bai Ya Qi Lan",
+      "nativeName": "白芽奇兰",
+      "parentId": "oolong",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "fujian-daily-qilan-2025",
+        "fujian-yanhuang-qilan-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "White bud, rare orchid",
+          "text": "Bai ya is white bud and qi lan is rare orchid. The young shoots are yellow green with white down on the tips, and the finished tea smells of orchid. The grown leaf is dark green and narrow, like a bamboo leaf. It is made as a rolled oolong, and the orchid is what the makers try to keep.\n\nIt is from Pinghe, a mountain county in the south of Fujian that is better known for fruit.",
+          "sourceIds": [
+            "fujian-daily-qilan-2025"
+          ]
+        },
+        {
+          "key": "well-story",
+          "label": "The bush by the well, and the one by the stream",
+          "text": "They say that in the Qianlong years, some two hundred and fifty years ago, a strange tea bush grew beside an old well in the village of Pengxi. The tips had white down on them, and in the cup it smelled of orchids.\n\nWhat happened next is on record. It was the autumn of 1981. He Jinneng, an old tea grower in the same village, was looking through the bushes on the bank of the stream and stopped at one. It was nearly two metres high and three across, far stronger than the rest, with white down on its buds. New plants were raised from it, and experts gave them the name.\n\nForestry experts have since put the mother trees at more than two hundred and fifty years, which would make them as old as the story. Two of them are still standing in a tea farm there.",
+          "sourceIds": [
+            "fujian-daily-qilan-2025",
+            "fujian-yanhuang-qilan-2020"
+          ]
+        },
+        {
+          "key": "pomelo-story",
+          "label": "Too high for pomelos",
+          "text": "Pinghe is pomelo country, with hundreds of thousands of tonnes of the flowers alone every spring. In 2015 a farmer named Zhu Caifa rented a hillside at 930 metres and planted it with them. It was too cold. The fruit was poor and so was the money. So a few years ago he changed to tea, and the next spring it brought him more than 200,000 yuan. The county wants the rest of the high ground to go the same way.\n\nThe two have met again, in the flowers. A pomelo tree makes far too many blossoms, and a large part of them have to be picked off so that the fruit can grow. Now some of them go to the tea makers, who lay them in with the finished Qi Lan and let the tea take up the scent, as jasmine tea is made.",
+          "sourceIds": [
+            "fujian-daily-qilan-2025"
+          ]
+        },
+        {
+          "key": "lin-yutang-story",
+          "label": "The second cup",
+          "text": "Lin Yutang, who explained China to America in the 1930s in best selling books, was from Pinghe. He is the one who said that a Chinese person with a teapot is happy anywhere.\n\nHe also said tea is at its best on the second infusion. The first is like a girl of twelve or thirteen, the second a girl of sixteen, and the third a married woman.\n\nA writer who spent three years in a tea village there says Lin grew up on this tea and learned to taste from it. If he did, he had another name for it. Bai Ya Qi Lan was only named after he died.",
+          "sourceIds": [
+            "fujian-yanhuang-qilan-2020"
           ]
         }
       ]
@@ -3149,6 +3240,57 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2014-08-p7",
             "lee-its2-2017"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "da-yu-ling",
+      "slug": "da-yu-ling",
+      "kind": "tea_area",
+      "label": "Da Yu Ling",
+      "nativeName": "大禹嶺",
+      "parentId": "taiwan",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "pts-dayuling-2015",
+        "taiwan-tea-news-105k",
+        "taiwan-tea-news-dayuling-2014",
+        "wikipedia-zh-dayuling"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "The top of the road",
+          "text": "Da Yu Ling is a pass, the place where Taiwan’s Central Cross-Island Highway goes over the spine of the island. The pass itself is at 2,636 metres, and the road goes through it in a tunnel just below. Tea grows on the slopes beside the road, and its top garden used to be the highest in Taiwan.\n\nIt is so cold that the leaf hardly grows, and it comes out thick and tender. The tea is soft, sweet and clean, gold with some green in it. Gardens here are named by the kilometre stones on the highway. 105K was the famous one.",
+          "sourceIds": [
+            "taiwan-tea-news-dayuling-2014",
+            "wikipedia-zh-dayuling"
+          ]
+        },
+        {
+          "key": "name-story",
+          "label": "The ridge of Yu the Great",
+          "text": "Yu the Great is the hero of China’s great flood story. The whole country was under water. His father had tried to stop it with walls, and failed. Yu dug channels and led the water to the sea. It took him thirteen years, and they say that three times he passed his own front door, heard his child crying inside, and didn’t go in. Afterwards they made him king.\n\nIn the 1950s the government of Taiwan set old soldiers to building a road across the mountains, mostly by hand. On 2 November 1958 Chiang Kai-shek came up to look at the hardest part. The place had a name that was awkward to say. His son Chiang Ching-kuo, who was in charge of the soldiers, gave it a new one. What these men were doing, he thought, was no easier than what Yu did.",
+          "sourceIds": [
+            "wikipedia-zh-dayuling"
+          ]
+        },
+        {
+          "key": "garden-105-story",
+          "label": "The garden at kilometre 105",
+          "text": "Chen Jindi grew fruit high up beside the mountain highway, at the stone for kilometre 105, about 2,650 metres above the sea. Between his apple trees he tried tea, from bushes brought up from Lugu. He would plant twenty thousand, and after the winter fewer than a thousand were alive. He planted again. In the 1980s he took on a partner from Lugu, Lin Congming, who knew tea, and in the end there were over four hectares of it. A jin of that tea, six hundred grams, could cost more than ten thousand Taiwan dollars.\n\nHow did a fruit grower get land up there? The families say he had come to know Chiang Kai-shek, who spent his summers nearby. The forestry office says no. He leased it in October 1979, and the lease was for growing trees.\n\nThat was the trouble. Below the slope is a reservoir, and two and a half million people in Taichung depend on it for water. The government wanted forest on the hills again. It went to court, and in 2008 it won. Then it waited seven years.\n\nHis family asked Nantou county to protect the garden as heritage. A meeting was set for 27 November 2015. On the 5th the forestry office came with machines and cut all of it down. The head of the county’s culture office said it was the worst example a government could set. The forestry office said it was following the law.",
+          "sourceIds": [
+            "pts-dayuling-2015",
+            "taiwan-tea-news-105k"
+          ]
+        },
+        {
+          "key": "what-is-left",
+          "label": "What is still sold",
+          "text": "There are a few gardens left lower down the road. Together they make about 10,000 jin a year, some six tonnes, by one tea writer’s count.\n\nIf a packet says 105K and the year on it is later than 2015, it isn’t from there. The kilometre stones have been counted again since, so today’s numbers are about two lower than the old ones.",
+          "sourceIds": [
+            "taiwan-tea-news-dayuling-2014"
           ]
         }
       ]
@@ -5407,6 +5549,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "gui-fei",
+      "slug": "gui-fei",
+      "kind": "tea_type",
+      "label": "Gui Fei",
+      "nativeName": "貴妃茶",
+      "parentId": "oolong",
+      "madeIn": [
+        "lugu"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "ncmb-guifei"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Bitten, then roasted",
+          "text": "Rolled oolong from Lugu that tastes of honey or smells of lychee, and it owes that to an insect. A tiny green leafhopper sucks at the leaves, and the bush answers with a scent.\n\nOriental Beauty is made from bitten leaf too. That one is left loose. Gui Fei is made like a Dong Ding, rolled into balls and roasted, so there is some fire under the honey.",
+          "sourceIds": [
+            "ncmb-guifei"
+          ]
+        },
+        {
+          "key": "quake-story",
+          "label": "The summer after the earthquake",
+          "text": "At 1:47 in the morning on 21 September 1999 an earthquake hit the middle of Taiwan. More than two thousand four hundred people died. Lugu, the town where Dong Ding comes from, was close by.\n\nPeople had houses to put back up, and nobody had time for the gardens. The leafhoppers moved in and fed on them.\n\nThe growers picked the bitten leaf anyway and made it the way they knew, a Dong Ding way, oxidised a little further and then roasted. It came out smelling of honey.\n\nIn 2000 a dozen or so of the younger growers formed a group just to make it, and a few years later they showed it to the public.",
+          "sourceIds": [
+            "ncmb-guifei"
+          ]
+        },
+        {
+          "key": "consort-name",
+          "label": "Which consort",
+          "text": "Gui fei was a title at the Chinese court, for a consort who ranked just below the empress. The record kept in Taiwan says the tea was called that for its grace and splendor, and a taste that goes on and on.\n\nBut say gui fei to anyone Chinese and they think of one woman, Yang Guifei, whom an emperor of the Tang dynasty loved so much that he forgot to govern. She was mad about lychees. They grew far away in the south and spoil in days, so riders brought them to her, changing horses all the way. A poet wrote that when she saw the dust of a horse on the road she smiled, and nobody else knew that it was the lychees coming.\n\nThe tea smells of lychee. The record doesn’t say that this is why they chose the name, but it fits her well.",
+          "sourceIds": [
+            "ncmb-guifei"
+          ]
+        }
+      ]
+    },
+    {
       "id": "gui-hua-xiang",
       "slug": "gui-hua-xiang",
       "kind": "cultivar",
@@ -5956,6 +6139,48 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "cicada-black-2026",
             "li-beauty-2023"
           ]
+        }
+      ]
+    },
+    {
+      "id": "hong-shui",
+      "slug": "hong-shui",
+      "kind": "tea_type",
+      "label": "Hong Shui",
+      "nativeName": "紅水烏龍",
+      "parentId": "oolong",
+      "madeIn": [
+        "lugu"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2016-01-p11",
+        "wikipedia-zh-hongshui"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Red water",
+          "text": "Hong shui means red water, water being what tea people call the liquor in the cup. It is Dong Ding the way it was before Taiwan’s oolong went green: riper leaf, oxidised further and roasted over charcoal. The cup isn’t simply red. It goes from red in the middle to orange, gold and yellow at the edge. The scent is somewhere between fruit and flowers, the taste stays in the throat, and the tea keeps well.",
+          "sourceIds": [
+            "global-tea-hut-2016-01-p11",
+            "wikipedia-zh-hongshui"
+          ]
+        },
+        {
+          "key": "poet-story",
+          "label": "A poet and the wrong word",
+          "text": "In 1976 the first tea contest in Lugu was won by a tea with flowers in it as well as body. After that the oolong of Taiwan went lighter and greener, and the old dark Dong Ding became the rare one.\n\nA poet named Ji Ye missed it. He went to the villages, found growers and old tea makers who would work with him, and had them make it as it used to be made. In 1987 he showed it to the public and called it red water oolong.\n\nThe growers and tea makers of Dong Ding hated it. They already had those words. Red water was what they said when somebody got the roast wrong and the cup turned reddish. It was the name of a mistake. Their old tea was traditional oolong, and that was what it should be called.\n\nThe shops and tea fairs took up the poet’s word anyway, and it stuck. In those green years a grower who still made the old tea was laughed at by the others. Now more and more of them make it too.",
+          "sourceIds": [
+            "global-tea-hut-2016-01-p11",
+            "wikipedia-zh-hongshui"
+          ]
+        },
+        {
+          "key": "not-red-oolong",
+          "label": "Not red oolong",
+          "text": "Red oolong, hong wulong, is a different tea. It is from Taitung in the south-east, it is newer, and it is oxidised so far that it is nearly a red tea.",
+          "sourceIds": []
         }
       ]
     },
@@ -8811,7 +9036,11 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "梨山",
       "parentId": "taiwan",
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "taiwan-tea-news-dayuling-2014",
+        "wikipedia-zh-fushoushan",
+        "wikipedia-zh-lishan-tea"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -8830,6 +9059,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "From orchards to tea",
           "text": "Fruit came to Li Shan before tea. After the Central Cross-Island Highway opened, the high ground was settled and planted with temperate fruit, and Li Shan became known for its pears. Tea was planted among the orchards later, in the last decades of the twentieth century, and it spread because the leaf sold well. By the 1990s Li Shan counted as one of Taiwan's main high mountain tea names. Places do not agree on who planted the first tea or in which year, so no start date is given here.",
           "sourceIds": []
+        },
+        {
+          "key": "soldiers-story",
+          "label": "A hundred soldiers on foot",
+          "text": "In the autumn of 1957, before the road was open, a party of old soldiers walked up here from Guguan. A hundred was the official number, though there were really fewer. They had come to Taiwan with the army that lost the war in China, most of them were single, and they couldn’t go home. They had been picked for being strong, and each man carried dry food for three days. On the third day they came out onto open grassland and stopped.\n\nThey split into five groups, built huts, and named their camps after the great dynasties: Zhou, Han, Tang, Song and Ming. The first job was vegetables, to feed the men who were building the road up behind them. Then they tried fruit, and failed for years. In the early 1960s the peaches, plums and pears did well at last, and Li Shan was known for them all over Taiwan.\n\nThe place is called Fushoushan Farm. It planted tea too, in the 1970s or in 1980, depending on who is telling it, and others on the mountain followed. One president after another served the farm’s tea to guests from abroad, so people call it the president’s tea.",
+          "sourceIds": [
+            "taiwan-tea-news-dayuling-2014",
+            "wikipedia-zh-fushoushan",
+            "wikipedia-zh-lishan-tea"
+          ]
         },
         {
           "key": "taichung-or-nantou",
@@ -11434,6 +11673,62 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Muzha on a label",
           "text": "Muzha Tieguanyin on a label names a place and a style of making. It is not proof of the plant. True Tieguanyin trees, often called zhengcong, give little leaf and need careful hands, and some growers in Muzha now use other cultivars such as Qingxin oolong for the same style of tea. Tieguanyin is also a name used for a way of making, so leaf sold as Tieguanyin may come from other plants. Place, cultivar and roast are three separate facts, and a label rarely gives all three. How the name sits with the wider tea is on the [Tieguanyin](tieguanyin) page.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "muzha-tie-guan-yin",
+      "slug": "muzha-tie-guan-yin",
+      "kind": "tea_type",
+      "label": "Muzha Tie Guan Yin",
+      "nativeName": "木柵鐵觀音",
+      "parentId": "oolong",
+      "madeIn": [
+        "muzha"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "ncmb-muzha-1997",
+        "ncmb-muzha-zhengcong",
+        "taiwan-tea-news-tieguanyin-2025",
+        "wikipedia-zh-taiwan-tieguanyin"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The dark one",
+          "text": "If the Tie Guan Yin you know is green and smells of flowers, this will surprise you. Muzha’s is brown, heavy and roasted, with a cup the color of amber. It tastes of ripe fruit and fire, with a little sourness that turns sweet.\n\nThe leaf is wrapped in a square of cloth and squeezed into a ball. The ball is rolled by hand and then put over a slow fire, still in its cloth. Then it is opened and wrapped again. This goes on over and over while the leaves curl up tight, and today few people still do all of it.\n\nThe bush has a nickname, red heart, crooked tail peach, for its purple red buds and the leaf tip that bends to one side.",
+          "sourceIds": [
+            "ncmb-muzha-1997",
+            "ncmb-muzha-zhengcong"
+          ]
+        },
+        {
+          "key": "twelve-bushes-story",
+          "label": "Twelve bushes in the rock",
+          "text": "Zhang Naimiao was born in the hills above Muzha in 1875. His family had come over from Anxi in Fujian, and he went back to visit his relatives. There he tasted Tie Guan Yin. He liked it so much that he asked for twelve bushes to take home.\n\nHe planted them behind his house, in the cracks of the rock. One of Anxi’s two legends says the first Tie Guan Yin was found just like that, growing from a crack in the rocks.\n\nThe head of the local tea company liked good tea, and he saw what this could be. He sent Zhang back to Anxi with his cousin Naiqian to buy a thousand more. They were planted on the hill opposite the school, and once there were enough of them they were shared out among the growers of Muzha.\n\nEveryone agrees about the man. The year is another matter. Some say the first bushes came in 1895. Taiwan’s own tea research station says 1919.",
+          "sourceIds": [
+            "ncmb-muzha-1997",
+            "taiwan-tea-news-tieguanyin-2025",
+            "wikipedia-zh-taiwan-tieguanyin"
+          ]
+        },
+        {
+          "key": "mayor-story",
+          "label": "The mayor opens the hills",
+          "text": "Muzha is part of Taipei, and the city wanted its people to come up and drink the tea where it grows. In 1980 the mayor opened the first gardens to visitors, with fifty three families. Now there is a cable car, and people go up at night to drink tea and look down at the lights.\n\nThe mayor was Lee Teng-hui. Eight years later he was president of Taiwan.",
+          "sourceIds": [
+            "taiwan-tea-news-tieguanyin-2025"
+          ]
+        },
+        {
+          "key": "what-is-left",
+          "label": "What is in the packet",
+          "text": "In 2019 there were only about thirty hectares of it. In Taiwan the name has come to mean the way it is made as well. Leaf from other bushes, Jin Xuan or Four Seasons Spring, is rolled and roasted the same way and sold as Tie Guan Yin. Tea from the real bush is called zheng cong, true bush, and that is the word to look for.",
+          "sourceIds": [
+            "ncmb-muzha-1997",
+            "wikipedia-zh-taiwan-tieguanyin"
+          ]
         }
       ]
     },
@@ -14232,6 +14527,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What Sanjiang drinks at home",
           "text": "The spring buds go to the shops. At home people drink oil tea, a hot salty bowl made from bigger leaf fried in oil and poured over puffed rice.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "se-zhong",
+      "slug": "se-zhong",
+      "kind": "tea_type",
+      "label": "Se Zhong",
+      "nativeName": "色种",
+      "parentId": "oolong",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "jianshu-se-zhong-2020",
+        "mindu-overseas-tea-2026",
+        "netease-anxi-four-2024"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Everything that isn’t Tie Guan Yin",
+          "text": "Se zhong means something like assorted kinds. In the 1950s the tea trade sorted the oolong of Anxi into three heaps. One was Tie Guan Yin. One was Oolong, from the bush of that name. Everything else went into the third, and that was Se Zhong. There are more than fifty kinds of bush in Anxi, so it was a big heap.\n\nThe best known are Ben Shan, Mao Xie, Huang Jin Gui and Mei Zhan. A tea sold as Se Zhong is usually a blend. It is rolled into tight balls like Tie Guan Yin, and most of it is lighter.",
+          "sourceIds": [
+            "jianshu-se-zhong-2020",
+            "netease-anxi-four-2024"
+          ]
+        },
+        {
+          "key": "singapore-story",
+          "label": "The tea the overseas Chinese drank",
+          "text": "The famous name was Tie Guan Yin. What people drank more of was the rest.\n\nIt went from Anxi to Singapore, Malaya and Indonesia, where so many southern Fujianese had gone to work, and Anxi families opened shops there to sell it. A man named Bai Jin’ou came to Singapore with his mother in 1910. He walked the streets every day with a pole of tea across his shoulders, calling out. In 1925 he put down the pole and opened a small shop. Pek Sin Choon, as it is said there, is still in business.\n\nThe shops all sold teas with the same names, so each one drew its own picture on the packet. One had the mad monk Jigong, one a white elephant, one a cock crowing on top of the globe.\n\nIn 1967 the head of the Singapore tea merchants wrote about it in a newspaper. Of the Anxi teas, Tie Guan Yin costs the most, he said, but what sells most is Se Zhong and Oolong.",
+          "sourceIds": [
+            "mindu-overseas-tea-2026"
+          ]
+        },
+        {
+          "key": "in-its-place",
+          "label": "Sold under a better name",
+          "text": "Ben Shan looks so much like Tie Guan Yin that it is hard to tell them apart, and it is often sold as one. So are Mao Xie and Huang Jin Gui. There’s nothing wrong with the tea. It is only the name that isn’t true.",
+          "sourceIds": [
+            "jianshu-se-zhong-2020"
+          ]
         }
       ]
     },
@@ -19372,6 +19708,54 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "yongchun-fo-shou",
+      "slug": "yongchun-fo-shou",
+      "kind": "tea_type",
+      "label": "Yongchun Fo Shou",
+      "nativeName": "永春佛手",
+      "parentId": "oolong",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "sina-tiger-alley-2009",
+        "sohu-yongchun-foshou-2017"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A leaf like a hand",
+          "text": "The leaves are as big as a palm, tender and glossy, and they make big, heavy, tightly curled tea. The smell is what it is known for, citron or a ripe snow pear, and it lasts. The first sip has a slight bitterness that turns sweet.\n\nFo shou means Buddha’s hand. It is the name of a citron that grows in fingers, and people in Yongchun say a monk grafted tea onto one.",
+          "sourceIds": [
+            "sohu-yongchun-foshou-2017"
+          ]
+        },
+        {
+          "key": "temple-story",
+          "label": "The monks’ tea and the clan’s book",
+          "text": "The story of the graft can’t be true. Tea won’t grow on a citrus tree. But the temple in it is real, and monks did grow tea there.\n\nIt is called Shifengyan, Lion Peak Rock, after a cliff like an open lion’s mouth. The Li clan of the village below still has its family book, dated 1704. When the temple was first built, it says, the monks planted tea to offer to the Buddha. Then the clan copied them, one after another, until it filled the valleys and covered the hills as far as the eye could see.\n\nThere are eighty nine old bushes by the temple. Experts have put them at more than three hundred years. The monks have gone and the village looks after the place.",
+          "sourceIds": [
+            "sohu-yongchun-foshou-2017"
+          ]
+        },
+        {
+          "key": "hongyi-story",
+          "label": "The monk who wrote its name",
+          "text": "Li Shutong was a man of many gifts. He painted, acted, wrote songs that children still learn, and brought western music into Chinese schools. At thirty eight he gave it all up, left his family and became a monk, named Hongyi.\n\nNear the end of his life he stayed 573 days in a temple in Yongchun. He loved Fo Shou, and gave it to his friends. He was a great calligrapher, and he took up his brush and wrote four characters for it, Yongchun Fo Shou. It was rare for him to do such a thing for a tea.",
+          "sourceIds": [
+            "sohu-yongchun-foshou-2017"
+          ]
+        },
+        {
+          "key": "tiger-alley-story",
+          "label": "Tiger Alley",
+          "text": "Yongchun is a place people leave. Its people and their descendants abroad, in Hong Kong and in Taiwan come to 1.2 million, far more than live in the county, and most of them are in Southeast Asia.\n\nIn 1917, or 1919 by another account, a few of them who lived in Malaya started a tea company back home. Their land was at Huxiang, Tiger Alley, a crack between two rocks as narrow as a lane, where somebody once saw a tiger jump across. An old grower from Anxi gave them fifteen Fo Shou bushes to start with.\n\nThe tea went back out to Southeast Asia and became the taste of home. The gardens were let go in the 1980s and grew wild for twenty years. But old people overseas still ask for it by name, Tiger Alley Fo Shou.\n\nA tea seller from Yongchun with a shop in Kuala Lumpur tells of a customer who moved to Vietnam with his whole family. Once a year he got on a plane to Kuala Lumpur, bought a few pounds of Fo Shou and flew back.",
+          "sourceIds": [
+            "sina-tiger-alley-2009",
+            "sohu-yongchun-foshou-2017"
+          ]
+        }
+      ]
+    },
+    {
       "id": "yongde",
       "slug": "yongde",
       "kind": "tea_area",
@@ -21117,6 +21501,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://europepmc.org/article/MED/30319839"
     },
     {
+      "sourceId": "fujian-daily-qilan-2025",
+      "publisher": "Fujian Daily",
+      "publisherRoleLabel": "News feature",
+      "title": "A green leaf that made a place well off",
+      "author": "Xiao Zhenping, Ye Shuxia",
+      "publishedDate": "2025-04-24",
+      "url": "https://www.fjdaily.com/app/content/2025-04/24/content_3248989.html"
+    },
+    {
       "sourceId": "fujian-daily-tanyang-2023",
       "publisher": "Tea Ceremony magazine, in Fujian Daily",
       "publisherRoleLabel": "Specialist editorial",
@@ -21151,6 +21544,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "He Shaochuan",
       "publishedDate": "2018-06-07",
       "url": "https://fjsyhzh.com/zh/zjbm/352.html"
+    },
+    {
+      "sourceId": "fujian-yanhuang-qilan-2020",
+      "publisher": "Fujian Yanhuang magazine",
+      "publisherRoleLabel": "Essay",
+      "title": "Three years in the village, half a life with Bai Ya Qi Lan",
+      "author": "Zheng Qing",
+      "publishedDate": "2020-04-17",
+      "url": "https://fjsyhzh.com/zh/szyj/4718.html"
     },
     {
       "sourceId": "gao-2008-taliensis",
@@ -22746,6 +23148,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.jianshu.com/p/039920f9df2f"
     },
     {
+      "sourceId": "jianshu-se-zhong-2020",
+      "publisher": "Shao Xiaoxing, on Jianshu",
+      "publisherRoleLabel": "Tea writer’s blog",
+      "title": "Se Zhong of southern Fujian",
+      "author": "",
+      "publishedDate": "2020-09-13",
+      "url": "https://www.jianshu.com/p/8f376ebf6bc9"
+    },
+    {
       "sourceId": "jiemian-lincang-2017",
       "publisher": "Jiemian News",
       "publisherRoleLabel": "Tea writer",
@@ -23376,6 +23787,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://doaj.org/article/56341c04ca48462bbfe85933376dfcaa"
     },
     {
+      "sourceId": "mindu-overseas-tea-2026",
+      "publisher": "Mindu Online",
+      "publisherRoleLabel": "Local history essay",
+      "title": "Tea for the Chinese overseas",
+      "author": "Jin Se",
+      "publishedDate": "2026-03-19",
+      "url": "https://www.minduonline.net.cn/?p=24711"
+    },
+    {
       "sourceId": "minnan-varieties-2026",
       "publisher": "Beverage Plant Research",
       "publisherRoleLabel": "Original research",
@@ -23457,6 +23877,60 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://blog.sina.com.cn/s/blog_485b612b0102vpij.html"
     },
     {
+      "sourceId": "ncmb-guifei",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Museum record",
+      "title": "Dong Ding Guifei, a special tea of Lugu",
+      "author": "Lin Jinchi",
+      "publishedDate": "2003",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=481695"
+    },
+    {
+      "sourceId": "ncmb-muzha-1997",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Tea research station handbook",
+      "title": "Muzha Tie Guan Yin of Taipei",
+      "author": "Tea Research and Extension Station; Li Yunxin",
+      "publishedDate": "1997",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=603112"
+    },
+    {
+      "sourceId": "ncmb-muzha-zhengcong",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Museum record",
+      "title": "True bush Tie Guan Yin of Muzha",
+      "author": "Zhang Xinrou",
+      "publishedDate": "2020",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=500749"
+    },
+    {
+      "sourceId": "ncmb-shizhuo",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Museum record",
+      "title": "The Shizhuo tea district of Zhuqi",
+      "author": "Li Yunxin",
+      "publishedDate": "2020",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=569402"
+    },
+    {
+      "sourceId": "ncmb-zhulu-1997",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Tea research station handbook",
+      "title": "Alishan Zhulu tea of Chiayi County, named by vice president Xie Dongmin",
+      "author": "Tea Research and Extension Station; Li Yunxin",
+      "publishedDate": "1997",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=569329"
+    },
+    {
+      "sourceId": "ncmb-zhulu-name",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Museum record",
+      "title": "Alishan Zhulu tea and where its name comes from",
+      "author": "Liu Yijie, after the Chiayi County gazetteer",
+      "publishedDate": "2015",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=573583"
+    },
+    {
       "sourceId": "netease-88-green-2024",
       "publisher": "NetEase",
       "publisherRoleLabel": "Tea writer",
@@ -23464,6 +23938,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2024-02-06",
       "url": "https://www.163.com/dy/article/IQ8T350N055074ZM.html"
+    },
+    {
+      "sourceId": "netease-anxi-four-2024",
+      "publisher": "Shenzhou Chayun, on NetEase",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "The four great Se Zhong of Anxi",
+      "author": "",
+      "publishedDate": "2024-08-23",
+      "url": "https://m.163.com/dy/article/JA8VETJ60518HKK2.html"
     },
     {
       "sourceId": "netease-fu-brick-2025",
@@ -23797,6 +24280,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021-10",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8625003/"
+    },
+    {
+      "sourceId": "pts-dayuling-2015",
+      "publisher": "Public Television Service, Taiwan",
+      "publisherRoleLabel": "News report",
+      "title": "Songlu tea garden is on state land, and the forestry office cuts down the tea",
+      "author": "Huang Qianrong, Peng Huanqun",
+      "publishedDate": "2015-11-08",
+      "url": "https://news.pts.org.tw/article/310065"
     },
     {
       "sourceId": "pts-red-oolong-2021",
@@ -24285,6 +24777,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://blog.sina.com.cn/s/blog_6748e7fe0101dmym.html"
     },
     {
+      "sourceId": "sina-tiger-alley-2009",
+      "publisher": "A tea room’s blog, on Sina",
+      "publisherRoleLabel": "Tea writer’s blog",
+      "title": "Hundred-year Fo Shou from Tiger Alley, Yongchun",
+      "author": "",
+      "publishedDate": "2009-12-20",
+      "url": "https://blog.sina.com.cn/s/blog_6057b1780100hp5l.html"
+    },
+    {
       "sourceId": "sina-tuo-origins-2017",
       "publisher": "Pu’er magazine, on Sina News",
       "publisherRoleLabel": "Tea writer",
@@ -24699,6 +25200,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.sohu.com/a/372738478_120257036"
     },
     {
+      "sourceId": "sohu-yongchun-foshou-2017",
+      "publisher": "Fudi Yanhuang, on Sohu",
+      "publisherRoleLabel": "Travel essay",
+      "title": "Yongchun Fo Shou",
+      "author": "",
+      "publishedDate": "2017-10-21",
+      "url": "https://www.sohu.com/a/199275563_488807"
+    },
+    {
       "sourceId": "song-zhong-legend",
       "publisher": "Rishi Tea",
       "publisherRoleLabel": "Tea merchant",
@@ -24742,6 +25252,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Huang Songyan and others",
       "publishedDate": "2024",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225684/"
+    },
+    {
+      "sourceId": "taiwan-tea-news-105k",
+      "publisher": "Taiwan Tea News",
+      "publisherRoleLabel": "Tea writer’s history",
+      "title": "The highest tea garden in Taiwan, at kilometre 105 of Da Yu Ling",
+      "author": "Lin Zhihuang",
+      "publishedDate": "2021-05-06",
+      "url": "https://blog.udn.com/tea520/13254594"
+    },
+    {
+      "sourceId": "taiwan-tea-news-dayuling-2014",
+      "publisher": "Taiwan Tea News",
+      "publisherRoleLabel": "Tea writer’s guide",
+      "title": "Is it really Da Yu Ling and Li Shan tea that people buy?",
+      "author": "Lin Zhihuang",
+      "publishedDate": "2014-06-15",
+      "url": "https://blog.udn.com/tea520/14197756"
+    },
+    {
+      "sourceId": "taiwan-tea-news-tieguanyin-2025",
+      "publisher": "Taiwan Tea News",
+      "publisherRoleLabel": "Tea writer’s blog",
+      "title": "Taiwan’s Tie Guan Yin",
+      "author": "",
+      "publishedDate": "2025-08-06",
+      "url": "https://blog.udn.com/tea520/183170811"
     },
     {
       "sourceId": "tang-shaping-2025",
@@ -26265,6 +26802,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8C%B6%E5%85%AC%E5%8F%B8"
     },
     {
+      "sourceId": "wikipedia-zh-dayuling",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Da Yu Ling",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E7%A6%B9%E5%B6%BA"
+    },
+    {
       "sourceId": "wikipedia-zh-dongding",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -26283,6 +26829,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%81%A3%E5%B1%B1%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-zh-fushoushan",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Fushoushan Farm",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E7%A6%8F%E5%A3%BD%E5%B1%B1%E8%BE%B2%E5%A0%B4"
+    },
+    {
       "sourceId": "wikipedia-zh-gaoshan",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -26299,6 +26854,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E8%B4%A1%E8%8C%B6"
+    },
+    {
+      "sourceId": "wikipedia-zh-hongshui",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Red water oolong",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E7%B4%85%E6%B0%B4%E7%83%8F%E9%BE%8D%E8%8C%B6"
     },
     {
       "sourceId": "wikipedia-zh-huacha",
@@ -26353,6 +26917,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E6%98%86%E6%98%8E%E8%8C%B6%E5%8E%82"
+    },
+    {
+      "sourceId": "wikipedia-zh-lishan-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Li Shan tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E6%A2%A8%E5%B1%B1%E8%8C%B6"
     },
     {
       "sourceId": "wikipedia-zh-maojian",
@@ -26479,6 +27052,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%8C%B6"
+    },
+    {
+      "sourceId": "wikipedia-zh-taiwan-tieguanyin",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Taiwan Tie Guan Yin",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E8%87%BA%E7%81%A3%E9%90%B5%E8%A7%80%E9%9F%B3"
     },
     {
       "sourceId": "wikipedia-zh-tbrs-2026",

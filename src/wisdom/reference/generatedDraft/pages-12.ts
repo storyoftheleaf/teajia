@@ -5,6 +5,134 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "miaoli-county",
+    "slug": "miaoli-county",
+    "kind": "tea_area",
+    "label": "Miaoli",
+    "visibility": "public",
+    "nativeName": "苗栗",
+    "parentId": "taiwan",
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p17",
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-miaoli",
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Hills between range and strait",
+        "sourceIds": [
+          "wikipedia-zh-miaoli"
+        ]
+      },
+      {
+        "key": "tea-townships",
+        "label": "The white tip townships",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p17",
+          "wikipedia-zh-taiwan-tea"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "One tea district with Taipei",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mie-prefecture",
+    "slug": "mie-prefecture",
+    "kind": "tea_area",
+    "label": "Mie",
+    "visibility": "public",
+    "nativeName": "三重県",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "wikipedia-en-sayama-tea-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-zh-uji-tea-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Mie is",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "kabusecha",
+        "label": "Covered tea",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "old-name-and-uji",
+        "label": "An old name, and a place inside Uji tea",
+        "sourceIds": [
+          "wikipedia-en-sayama-tea-2026",
+          "wikipedia-zh-uji-tea-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mingjian-township-nantou",
+    "slug": "mingjian-township-nantou",
+    "kind": "tea_area",
+    "label": "Mingjian",
+    "visibility": "public",
+    "nativeName": "名間",
+    "parentId": "nantou",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "global-tea-hut-2016-11-p03",
+      "global-tea-hut-2017-04-p03",
+      "global-tea-hut-2018-09-p61",
+      "wikipedia-zh-mingjian-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Mingjian is",
+        "sourceIds": [
+          "wikipedia-zh-mingjian-2026"
+        ]
+      },
+      {
+        "key": "working-tea-country",
+        "label": "Taiwan's working tea country",
+        "sourceIds": [
+          "global-tea-hut-2016-11-p03",
+          "global-tea-hut-2017-04-p03",
+          "global-tea-hut-2018-09-p61"
+        ]
+      },
+      {
+        "key": "songbai-history",
+        "label": "Older than the high mountains",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49"
+        ]
+      },
+      {
+        "key": "summer-leaf-why",
+        "label": "Why low summer leaf turns red and honeyed",
+        "sourceIds": [
+          "global-tea-hut-2016-11-p03"
+        ]
+      }
+    ]
+  },
+  {
     "id": "miyazaki-prefecture",
     "slug": "miyazaki-prefecture",
     "kind": "tea_area",
@@ -271,6 +399,59 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Muzha on a label",
         "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "muzha-tie-guan-yin",
+    "slug": "muzha-tie-guan-yin",
+    "kind": "tea_type",
+    "label": "Muzha Tie Guan Yin",
+    "visibility": "public",
+    "nativeName": "木柵鐵觀音",
+    "parentId": "oolong",
+    "madeIn": [
+      "muzha"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "ncmb-muzha-1997",
+      "ncmb-muzha-zhengcong",
+      "taiwan-tea-news-tieguanyin-2025",
+      "wikipedia-zh-taiwan-tieguanyin"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The dark one",
+        "sourceIds": [
+          "ncmb-muzha-1997",
+          "ncmb-muzha-zhengcong"
+        ]
+      },
+      {
+        "key": "twelve-bushes-story",
+        "label": "Twelve bushes in the rock",
+        "sourceIds": [
+          "ncmb-muzha-1997",
+          "taiwan-tea-news-tieguanyin-2025",
+          "wikipedia-zh-taiwan-tieguanyin"
+        ]
+      },
+      {
+        "key": "mayor-story",
+        "label": "The mayor opens the hills",
+        "sourceIds": [
+          "taiwan-tea-news-tieguanyin-2025"
+        ]
+      },
+      {
+        "key": "what-is-left",
+        "label": "What is in the packet",
+        "sourceIds": [
+          "ncmb-muzha-1997",
+          "wikipedia-zh-taiwan-tieguanyin"
+        ]
       }
     ]
   },
@@ -775,196 +956,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "The pu'er name on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "oil-tea",
-    "slug": "oil-tea",
-    "kind": "leaf_grade",
-    "label": "Oil tea",
-    "visibility": "public",
-    "nativeName": "油茶",
-    "classOf": "own",
-    "leaf": "green",
-    "sourceIds": [
-      "economic-daily-sanjiang-2020"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Tea you eat",
-        "sourceIds": []
-      },
-      {
-        "key": "one-chopstick",
-        "label": "One chopstick",
-        "sourceIds": []
-      },
-      {
-        "key": "gongcheng",
-        "label": "The hammer in the pan",
-        "sourceIds": []
-      },
-      {
-        "key": "other-oil-tea",
-        "label": "The other oil tea",
-        "sourceIds": [
-          "economic-daily-sanjiang-2020"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "oku-yutaka",
-    "slug": "oku-yutaka",
-    "kind": "cultivar",
-    "label": "Oku Yutaka",
-    "visibility": "public",
-    "nativeName": "おくゆたか",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Oku Yutaka is",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage",
-        "label": "An early mother, a late child",
-        "sourceIds": []
-      },
-      {
-        "key": "uses",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "okuhikari",
-    "slug": "okuhikari",
-    "kind": "cultivar",
-    "label": "Okuhikari",
-    "visibility": "public",
-    "nativeName": "おくひかり",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Okuhikari is",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage",
-        "label": "A Japanese mother, a Chinese father",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "In the garden",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "okumidori",
-    "slug": "okumidori",
-    "kind": "cultivar",
-    "label": "Okumidori",
-    "visibility": "public",
-    "nativeName": "おくみどり",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Okumidori is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A father on paper",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "uses",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "old-tea-stems",
-    "slug": "old-tea-stems",
-    "kind": "leaf_grade",
-    "label": "Old tea stems",
-    "visibility": "public",
-    "nativeName": "老茶梗",
-    "classOf": "any",
-    "leaf": "dark",
-    "sourceIds": [
-      "fan-white-storage-2024",
-      "huang-stems-2024",
-      "liu-theanine-2017",
-      "wikipedia-kukicha",
-      "zhang-stems-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Stems as a tea of their own",
-        "sourceIds": [
-          "wikipedia-kukicha"
-        ]
-      },
-      {
-        "key": "sorting",
-        "label": "Where they come from",
-        "sourceIds": [
-          "huang-stems-2024",
-          "zhang-stems-2022"
-        ]
-      },
-      {
-        "key": "stems-why",
-        "label": "The sweet part of the shoot",
-        "sourceIds": [
-          "fan-white-storage-2024",
-          "huang-stems-2024",
-          "liu-theanine-2017",
-          "zhang-stems-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "huang-stems-2024",
-          "zhang-stems-2022"
-        ]
       }
     ]
   }

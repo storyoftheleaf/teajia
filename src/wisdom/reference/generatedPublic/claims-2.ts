@@ -3,6 +3,112 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "alishan-zhulu:stone-table-story",
+    "pageId": "alishan-zhulu",
+    "sectionKey": "stone-table-story",
+    "label": "The immortal’s footprint",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "alishan",
+        "chiayi"
+      ],
+      "name_any": [
+        "zhulu",
+        "zhu lu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "仙人",
+        "pinyin": "xiānrén",
+        "gloss": "an immortal"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Shizhuo means stone table. There was a great flat rock there, square and thick like a table, and in the top of it was a footprint, far too big for a person. The villagers knew whose it was. An immortal had left it there long ago.\n\nUntil 1961 whatever they grew went down the mountain on somebody’s back. That year the villagers cut a farm road themselves, and in 1982 the Alishan highway came through.",
+    "sourceIds": [
+      "ncmb-shizhuo"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "alishan-zhulu:vice-president-story",
+    "pageId": "alishan-zhulu",
+    "sectionKey": "vice-president-story",
+    "label": "Someone famous has to name it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "alishan",
+        "chiayi"
+      ],
+      "name_any": [
+        "zhulu",
+        "zhu lu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "謝東閔",
+        "pinyin": "xiè dōngmǐn",
+        "gloss": "Xie Dongmin"
+      },
+      {
+        "original": "綠金",
+        "pinyin": "lǜ jīn",
+        "gloss": "green gold"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Tea was new here. The village planted its first Qingxin at the beginning of the 1980s, and it did well. Then the middlemen came and the prices they offered were bad. So in 1986 the growers got together to sell as one.\n\nThe next year they took a stall at a big tea show in Taipei. The guest of honor was Xie Dongmin, a former vice president. He cut the ribbon, walked round and stopped at their stall to taste. He liked it very much. The growers saw their chance and asked him to give it a name.\n\nHe called it Zhulu, pearl dew, for the drops that hang on the leaves in the early morning. In the township they have another name for it. They call it green gold.",
+    "sourceIds": [
+      "ncmb-zhulu-name"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "alishan:cultivars",
+    "pageId": "alishan",
+    "sectionKey": "cultivars",
+    "label": "The cultivars grown",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青心烏龍",
+        "pinyin": "qīngxīn wūlóng",
+        "gloss": "Qingxin oolong, a cultivar"
+      },
+      {
+        "original": "金萱",
+        "pinyin": "jīnxuān",
+        "gloss": "Jin Xuan, a cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two cultivars most often grown in Alishan; says nothing about any single garden",
+    "text": "Qingxin oolong is the main cultivar, and it is the one people most often mean by classic Alishan, with orchid-like or osmanthus-like fragrance and lasting sweetness. Jin Xuan, the milky cultivar also sold as TTES No. 12, is grown too, mostly on the lower and middle ground. Which cultivar a tea is, and how high it grew, changes the cup more than the name Alishan does.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "alishan:on-a-label",
     "pageId": "alishan",
     "sectionKey": "on-a-label",
@@ -846,86 +952,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2019-07-p31",
       "wiki-anji-county-zh"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anji-county-zhejiang:where-it-is",
-    "pageId": "anji-county-zhejiang",
-    "sectionKey": "where-it-is",
-    "label": "A bamboo county in northern Zhejiang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "西苕溪",
-        "pinyin": "Xi Tiao Xi",
-        "gloss": "West Tiao stream"
-      }
-    ],
-    "rev": 1,
-    "scope": "The county, its position and its bamboo.",
-    "text": "Anji is a county of Huzhou in north western Zhejiang, on the West Tiao stream, which runs from the hills in the south west to Lake Tai. The Tianmu Mountains cross that south western corner. It is a bamboo county, known in China as the home of bamboo, so its tea country sits in a landscape where groves and forest are never far off.",
-    "sourceIds": [
-      "wiki-anji-county-en",
-      "wiki-anji-county-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:history",
-    "pageId": "anxi",
-    "sectionKey": "history",
-    "label": "A tea county with a long trading past",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anxi County: tea history in outline; Tieguanyin origin stories are folk accounts",
-    "text": "Anxi has grown tea for many centuries, and local sources trace it back to the late Tang. Tieguanyin itself is told as a story of the 1700s in Xiping, and the stories are folk accounts and not records. Oolong from southern Fujian was shipped out through Quanzhou and later Xiamen, and families from Anxi, many of them from Xiping, carried the tea and the trade to Southeast Asia, where they opened tea houses. Tea is still the main income of the county. Until the 1990s Anxi was one of the poorer counties in Fujian, and the Tieguanyin boom that followed changed that.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:inner-outer",
-    "pageId": "anxi",
-    "sectionKey": "inner-outer",
-    "label": "Inner and outer Anxi",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "内安溪",
-        "pinyin": "nèi Ānxī",
-        "gloss": "inner Anxi, the high mountain areas"
-      },
-      {
-        "original": "外安溪",
-        "pinyin": "wài Ānxī",
-        "gloss": "outer Anxi, the lower land"
-      }
-    ],
-    "rev": 1,
-    "scope": "The trade habit of splitting Anxi into inner and outer; the boundary is not fixed",
-    "text": "Sellers often speak of inner Anxi, the high mountain areas, and outer Anxi, the lower, warmer land nearer the county town. Inner Anxi is said to give the deeper, longer-lasting tea, and outer Anxi a quicker, brighter fragrance but a thinner cup. Places draw the line between the two in different ways, so treat it as a rough guide to height and not as a fixed border.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

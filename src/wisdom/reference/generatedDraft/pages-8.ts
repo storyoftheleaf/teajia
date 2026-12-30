@@ -5,6 +5,159 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ishizuchi-kurocha",
+    "slug": "ishizuchi-kurocha",
+    "kind": "tea_type",
+    "label": "Ishizuchi kurocha",
+    "visibility": "public",
+    "nativeName": "石鎚黒茶",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "japan-dark-tea-bacteria-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Mould first, then the tub",
+        "sourceIds": []
+      },
+      {
+        "key": "last-maker-story",
+        "label": "The last man in Ishizuchi village",
+        "sourceIds": []
+      },
+      {
+        "key": "sour-why",
+        "label": "What can live in the tub",
+        "sourceIds": [
+          "japan-dark-tea-bacteria-2026"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "japan",
+    "slug": "japan",
+    "kind": "major_region",
+    "label": "Japan",
+    "visibility": "public",
+    "nativeName": "日本",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p29",
+      "japan-breeding-review-2026",
+      "wikipedia-en-history-of-tea-in-japan-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en",
+      "yabukita-snp-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Japan's tea grows",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "What Japan is known for",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How tea came to Japan",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p29",
+          "wikipedia-en-history-of-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "plants-why",
+        "label": "Why Uji and Shizuoka differ in their old bushes",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "yabukita-snp-2019"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jasmine-tea",
+    "slug": "jasmine-tea",
+    "kind": "leaf_grade",
+    "label": "Jasmine tea",
+    "visibility": "public",
+    "nativeName": "茉莉花茶",
+    "classOf": "any",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p21",
+      "hengzhou-zhwiki",
+      "jasmine-rounds-2023",
+      "jasmine-stages-2017",
+      "wikipedia-en-jasmine-tea-2026",
+      "wikipedia-zh-jasmine-tea-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea that has slept with flowers",
+        "sourceIds": [
+          "wikipedia-en-jasmine-tea-2026"
+        ]
+      },
+      {
+        "key": "night-why",
+        "label": "Why the work is done at night",
+        "sourceIds": [
+          "jasmine-stages-2017"
+        ]
+      },
+      {
+        "key": "rounds",
+        "label": "Round after round",
+        "sourceIds": [
+          "jasmine-rounds-2023"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From a sealed jar to Fuzhou",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p21",
+          "jasmine-rounds-2023",
+          "wikipedia-en-jasmine-tea-2026",
+          "wikipedia-zh-jasmine-tea-2026"
+        ]
+      },
+      {
+        "key": "two-homes",
+        "label": "Fuzhou and Hengzhou",
+        "sourceIds": [
+          "hengzhou-zhwiki",
+          "wikipedia-en-jasmine-tea-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "jia-ji",
     "slug": "jia-ji",
     "kind": "leaf_grade",
@@ -812,172 +965,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Under the wedding bed",
         "sourceIds": [
           "sohu-jiuqu-2020"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ju-duo-zai",
-    "slug": "ju-duo-zai",
-    "kind": "cultivar",
-    "label": "Ju Duo Zai",
-    "visibility": "public",
-    "nativeName": "锯朵仔",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Ju Duo Zai is",
-        "sourceIds": []
-      },
-      {
-        "key": "naming",
-        "label": "Named by the leaf",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "junshan-island-hunan",
-    "slug": "junshan-island-hunan",
-    "kind": "major_region",
-    "label": "Junshan Island",
-    "visibility": "public",
-    "nativeName": "君山岛",
-    "leaf": "yellow",
-    "sourceIds": [
-      "wiki-junshan-island-en"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "An island in Dongting Lake",
-        "sourceIds": [
-          "wiki-junshan-island-en"
-        ]
-      },
-      {
-        "key": "river-goddesses-history",
-        "label": "Named for two river goddesses",
-        "sourceIds": [
-          "wiki-junshan-island-en"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "junshan-yinzhen",
-    "slug": "junshan-yinzhen",
-    "kind": "tea_type",
-    "label": "Junshan Yinzhen",
-    "visibility": "public",
-    "nativeName": "君山银针",
-    "parentId": "yellow",
-    "leaf": "yellow",
-    "sourceIds": [
-      "pingyang-yellowing-2025",
-      "wiki-junshan-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Buds from one island",
-        "sourceIds": [
-          "wiki-junshan-zh"
-        ]
-      },
-      {
-        "key": "picking",
-        "label": "Nine reasons to leave a bud",
-        "sourceIds": [
-          "wiki-junshan-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Wrapped twice in paper",
-        "sourceIds": [
-          "wiki-junshan-zh"
-        ]
-      },
-      {
-        "key": "tribute-history",
-        "label": "Tribute tips and downy tea",
-        "sourceIds": [
-          "wiki-junshan-zh"
-        ]
-      },
-      {
-        "key": "yellow-why",
-        "label": "Where the green goes",
-        "sourceIds": [
-          "pingyang-yellowing-2025"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wiki-junshan-zh"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kagoshima-prefecture",
-    "slug": "kagoshima-prefecture",
-    "kind": "tea_area",
-    "label": "Kagoshima",
-    "visibility": "public",
-    "nativeName": "鹿児島県",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p13",
-      "japan-breeding-review-2026",
-      "wikipedia-en-kagoshima-prefecture-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Kagoshima is",
-        "sourceIds": [
-          "wikipedia-en-kagoshima-prefecture-2026",
-          "wikipedia-en-tea-in-japan-2026",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "early-spring",
-        "label": "An early spring",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p13",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "cultivars",
-        "label": "Bushes chosen for the south",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
         ]
       }
     ]
