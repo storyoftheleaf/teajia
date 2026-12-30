@@ -5,6 +5,215 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bi-luo-chun:elsewhere",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "elsewhere",
+    "label": "The name in Yunnan, Taiwan and beyond",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青心柑仔",
+        "pinyin": "qingxin ganzai",
+        "gloss": "a Taiwanese green tea bush of Sanxia"
+      },
+      {
+        "original": "大叶种",
+        "pinyin": "da ye zhong",
+        "gloss": "large leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Uses of the name outside Dongting",
+    "text": "Outside Suzhou the name usually means the curled shape. Zhejiang and Sichuan make it from larger, less even leaves. Yunnan makes it from large leaved bushes, giving bigger, sturdier spirals and a stronger cup. In Taiwan it is the green tea of Sanxia in New Taipei, made chiefly from a local bush called Qingxin Ganzai, looser in curl and fresh in taste.",
+    "sourceIds": [
+      "wiki-biluochun-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Uses of the name outside Dongting",
+        "text": "Outside Suzhou the name usually means the curled shape. Zhejiang and Sichuan make it from larger, less even leaves. Yunnan makes it from large leaved bushes, giving bigger, sturdier spirals and a stronger cup. In Taiwan it is the green tea of Sanxia in New Taipei, made chiefly from a local bush called Qingxin Ganzai, looser in curl and fresh in taste.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Provinces cited; Yunnan and Sanxia rest on five of six places; unopened red tea aside cut",
+        "evidenceIds": [
+          "EVIDENCE-794D1B6018B0E1AC3ABE67E4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bi-luo-chun:gardens",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "gardens",
+    "label": "Tea under fruit trees",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "果茶间作",
+        "pinyin": "guo cha jianzuo",
+        "gloss": "tea grown among fruit trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dongting garden practice; scent transfer unproven",
+    "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dongting garden practice; scent transfer unproven",
+        "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Interplanting cited; the scent claim kept as the trade's belief",
+        "evidenceIds": [
+          "EVIDENCE-864766BF14E0CD80DE9DC766"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bi-luo-chun:making",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "making",
+    "label": "Buds rubbed into snails",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "搓团",
+        "pinyin": "cuo tuan",
+        "gloss": "rubbing into balls"
+      },
+      {
+        "original": "提毫",
+        "pinyin": "ti hao",
+        "gloss": "raising the down"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dongting hand craft",
+    "text": "Picking starts around the spring equinox and ends by Grain Rain in the second half of April, mostly a bud with one leaf just unfurling, sorted again by hand to take out coarse bits. In the traditional craft three jobs run on in a single pan without a break: fixing the leaf, rolling while still firing, and then gathering it into balls between the palms as it dries. That last rubbing curls the shoots tight and raises the down.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dongting hand craft",
+        "text": "Picking starts around the spring equinox and ends by Grain Rain in the second half of April, mostly a bud with one leaf just unfurling, sorted again by hand to take out coarse bits. In the traditional craft three jobs run on in a single pan without a break: fixing the leaf, rolling while still firing, and then gathering it into balls between the palms as it dries. That last rubbing curls the shoots tight and raises the down.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates, picking and the three jobs all on the cited page",
+        "evidenceIds": [
+          "EVIDENCE-1AC0DE95CAEA888199CC77CC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bi-luo-chun:name-history",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "name-history",
+    "label": "Scary fragrance and an emperor",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "吓煞人香",
+        "pinyin": "xia sha ren xiang",
+        "gloss": "scary fragrance"
+      },
+      {
+        "original": "碧螺峰",
+        "pinyin": "Biluo feng",
+        "gloss": "Green Snail Peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Naming legend and its challenge",
+    "text": "The older name people give it is xia sha ren xiang, roughly fragrance that scares you to death, in the local speech. The legend runs that pickers with full baskets tucked leaf into their clothes, where body warmth released its scent. Then in 1699 the Kangxi emperor, touring the south, is said to have found the name coarse and given it the present one. Not everyone accepts this: some Chinese writers say the name came from Biluo Peak, where the tea grew.",
+    "sourceIds": [
+      "wiki-biluochun-en",
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Naming legend and its challenge",
+        "text": "The older name people give it is xia sha ren xiang, roughly fragrance that scares you to death, in the local speech. The legend runs that pickers with full baskets tucked leaf into their clothes, where body warmth released its scent. Then in 1699 the Kangxi emperor, touring the south, is said to have found the name coarse and given it the present one. Not everyone accepts this: some Chinese writers say the name came from Biluo Peak, where the tea grew.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legend told once as legend, with its rival; both pages opened",
+        "evidenceIds": [
+          "EVIDENCE-486F57FD2C2F05EF01E52434",
+          "EVIDENCE-57F7DEC097E85973B04D6A2D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bingdao:five-villages",
     "pageId": "bingdao",
     "sectionKey": "five-villages",
@@ -736,205 +945,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-F5CE84937D82C1B1048C5DD3"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bulang-mountain:on-a-label",
-    "pageId": "bulang-mountain",
-    "sectionKey": "on-a-label",
-    "label": "Bulang Mountain on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗山",
-        "pinyin": "Bùlǎngshān",
-        "gloss": "Bulang Mountain"
-      },
-      {
-        "original": "老曼峨",
-        "pinyin": "Lǎo Màn’é",
-        "gloss": "Lao Man’e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang Mountain on a label is a broad market name. Leaf from smaller or less famous villages is often sold in bulk, blended, and offered as Bulang tea. A cake called Bulang Mountain rarely names the village, and some makers do not state where the leaf came from. It points to a mountain style more than to one place.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "bulang-mountain",
-        "text": "Bulang Mountain on a label is a broad market name. Leaf from smaller or less famous villages is often sold in bulk, blended, and offered as Bulang tea. A cake called Bulang Mountain rarely names the village, and some makers do not state where the leaf came from. It points to a mountain style more than to one place.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bulang-mountain:people",
-    "pageId": "bulang-mountain",
-    "sectionKey": "people",
-    "label": "Who lives there",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "The mountain takes its name from the Bulang people, who have grown and drunk tea here for a very long time. Lao Man’e is often described as one of their oldest villages, at about fourteen hundred years. Hani villages such as the Banzhang settlements sit in the same mountains.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "bulang-mountain",
-        "text": "The mountain takes its name from the Bulang people, who have grown and drunk tea here for a very long time. Lao Man’e is often described as one of their oldest villages, at about fourteen hundred years. Hani villages such as the Banzhang settlements sit in the same mountains.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bulang-mountain:people-story",
-    "pageId": "bulang-mountain",
-    "sectionKey": "people-story",
-    "label": "What Pa'aileng left them",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "帕艾冷",
-        "pinyin": "pà àilěng",
-        "gloss": "Pa’aileng"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Bulang tea ancestor, told as their own tradition.",
-    "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Bulang tea ancestor, told as their own tradition.",
-        "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
-        "evidenceIds": [
-          "EVIDENCE-02BEAA6F70D4B71BB0C93FB7",
-          "EVIDENCE-E9171D23BBF520B851278363",
-          "EVIDENCE-78F51A17B64380B266D5B150"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bulang-mountain:people-thought",
-    "pageId": "bulang-mountain",
-    "sectionKey": "people-thought",
-    "label": "",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Pa'aileng's gift",
-    "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
-    "sourceIds": [],
-    "reviewState": "withdrawn",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pa'aileng's gift",
-        "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-3B8C8D072F8126D7337AEACF"
-        ]
-      }
-    ],
-    "withdrawn": {
-      "at": "2026-12-30",
-      "reason": "Told in full by the story Adrian approved on 2026-12-30."
-    }
-  },
-  {
-    "claimId": "bulang-mountain:where-it-is",
-    "pageId": "bulang-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Where Bulang Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗山",
-        "pinyin": "Bùlǎngshān",
-        "gloss": "Bulang Mountain"
-      },
-      {
-        "original": "老曼峨",
-        "pinyin": "Lǎo Màn’é",
-        "gloss": "Lao Man’e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang Mountain lies in the south of Menghai County in Xishuangbanna, Yunnan, next to the border with Myanmar. It covers roughly one thousand square kilometres and is one of the larger tea areas in the county. It is a mountain area with many villages, not a single village. Banzhang, Lao Man’e and Manxinlong are among its named tea villages.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "bulang-mountain",
-        "text": "Bulang Mountain lies in the south of Menghai County in Xishuangbanna, Yunnan, next to the border with Myanmar. It covers roughly one thousand square kilometres and is one of the larger tea areas in the county. It is a mountain area with many villages, not a single village. Banzhang, Lao Man’e and Manxinlong are among its named tea villages.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

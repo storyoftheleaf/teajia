@@ -150,6 +150,106 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "ban-komaen:label-abroad",
+    "pageId": "ban-komaen",
+    "sectionKey": "label-abroad",
+    "label": "What it is called once it leaves",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Most tea from the old trees of this region goes to China. The Swiss aid group Helvetas, which has worked with the growers, says it has been sold there as Chinese green tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-komaen:leaf-story",
+    "pageId": "ban-komaen",
+    "sectionKey": "leaf-story",
+    "label": "Trees older than the village’s own story",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has measured them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-komaen:phunoi-history",
+    "pageId": "ban-komaen",
+    "sectionKey": "phunoi-history",
+    "label": "The people who kept the border",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-komaen:tea-cigar",
+    "pageId": "ban-komaen",
+    "sectionKey": "tea-cigar",
+    "label": "Tea in the shape of a cigar",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ban-komaen:where-it-is",
+    "pageId": "ban-komaen",
+    "sectionKey": "where-it-is",
+    "label": "Where Ban Komaen is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ban-tian-yao:definition",
     "pageId": "ban-tian-yao",
     "sectionKey": "definition",
@@ -841,121 +941,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "guo-tieguanyin-benshan-2019",
       "hong-benshan-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ben-shan:notice",
-    "pageId": "ben-shan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "Guanyin yun",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Commonly noticed traits",
-    "text": "Ben Shan oolong is noted for flowers and fruit in the aroma, a close likeness to Tie Guan Yin, and a finish without Guanyin rhyme.",
-    "sourceIds": [
-      "guo-tieguanyin-benshan-2019",
-      "hong-benshan-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ben-shan:parentage",
-    "pageId": "ben-shan",
-    "sectionKey": "parentage",
-    "label": "A child of Tie Guan Yin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA parentage and the dissent",
-    "text": "A 2022 DNA study of 117 Chinese cultivars found that Ben Shan matched Tie Guan Yin as parent and child at every one of its 45 markers, a link the breeding records do not give. The authors think Ben Shan most likely arose from a natural cross. The other parent is unknown. An older opinion runs the other way: that Ben Shan came from elsewhere in Fujian and may even be the older of the two.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "wang-snp-pedigree-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ben-shan:parentage-why",
-    "pageId": "ben-shan",
-    "sectionKey": "parentage-why",
-    "label": "What 45 letters can and cannot say",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "How the DNA test works and its limit",
-    "text": "The markers are single letter differences in the DNA, chosen three to each of tea's 15 chromosomes. A child takes one copy of every chromosome from each parent, so at every marker it must share at least one letter with each of them. A clash is evidence against the pair, and Ben Shan and Tie Guan Yin showed none. What the test cannot say is which of the two came first. The study took that direction from what is already known about the cultivars, such as the year each was registered. The safe reading is very close kin, with Tie Guan Yin the likely parent.",
-    "sourceIds": [
-      "wang-snp-pedigree-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ben-shan:plant",
-    "pageId": "ben-shan",
-    "sectionKey": "plant",
-    "label": "How to tell the two bushes apart",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits against Tie Guan Yin",
-    "text": "Side by side, Ben Shan wakes earlier in spring than Tie Guan Yin and is picked earlier. Its buds are light green where Tie Guan Yin's are purple, with less of the pigment anthocyanin, and its leaves are shorter and wider. The leaves are thick like Tie Guan Yin's, but the bush is described as less hardy and more particular about where it will thrive.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "benifuki:catechins-why",
-    "pageId": "benifuki",
-    "sectionKey": "catechins-why",
-    "label": "The methylated catechins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benifuki"
-    },
-    "terms": [
-      {
-        "original": "べにふうき",
-        "pinyin": "Benifuki",
-        "gloss": "cultivar name; beni means red"
-      }
-    ],
-    "rev": 1,
-    "scope": "Compounds measured in the infusion; loss on oxidation agreed from institute pages",
-    "text": "Catechins are the main polyphenols of the tea leaf. Benifuki carries a form of the commonest one, EGCG, with an extra methyl group, a small carbon tag that Yabukita does not have. Its short name is EGCG3 Me. A 2019 study measured it beside the ordinary catechins and found that its level in the infusion rose as the harvests went on through the year. It survives in leaf that is steamed as green tea, and is lost when the leaf is oxidised into black tea, which is why the same bush leads two different lives.",
-    "sourceIds": [
-      "benifuki-catechins-2019"
     ],
     "reviewState": "approved"
   }

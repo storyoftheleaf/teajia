@@ -3,6 +3,119 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bingdao:why-prized-line",
+    "pageId": "bingdao",
+    "sectionKey": "why-prized-line",
+    "label": "The price in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Market standing of Bingdao Laozhai",
+    "text": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:history",
+    "pageId": "bulang-mountain",
+    "sectionKey": "history",
+    "label": "A newer famous mountain",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "bulang-mountain",
+    "text": "Bulang is a pu’er area whose fame is recent. Its reputation grew with the rise of Banzhang, whose price pulled attention to the whole mountain.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:in-ripe-pu-er",
+    "pageId": "bulang-mountain",
+    "sectionKey": "in-ripe-pu-er",
+    "label": "Bulang in ripe pu’er",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "bulang-mountain",
+    "text": "Bulang leaf is also used for ripe pu’er, and ripe cakes and loose tea sold under the name Bulang Mountain are common. The raw tea is strong, so ripe tea made from it is described by sellers as thick and full. Sellers disagree on whether it stays bitter after piling, so ripe Bulang tea is better judged cup by cup than from the name.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:known-for",
+    "pageId": "bulang-mountain",
+    "sectionKey": "known-for",
+    "label": "The tea it is known for",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "bulang-mountain",
+    "text": "Bulang Mountain is known for raw pu’er from old tea gardens. The trade describes the tea as forceful: a strong, bitter start that turns sweet, thick liquor and a strong feel in the throat. It is often set against the softer, sweeter style of Yiwu. Villages differ a good deal. Lao Man’e is known for bitterness, and some other villages make sweeter tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:known-for-why",
+    "pageId": "bulang-mountain",
+    "sectionKey": "known-for-why",
+    "label": "Bitterness differs from village to village",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Bitter and sweet, measured",
+    "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had more polyphenols and less caffeine, and Laobanzhang ran the other way. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
+    "sourceIds": [
+      "bulang-sun-dried-puer-jzus-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bulang-mountain:on-a-label",
     "pageId": "bulang-mountain",
     "sectionKey": "on-a-label",
@@ -838,122 +951,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "qidan-kinetics-2025",
       "tieguanyin-roast-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "charcoal-roast:history",
-    "pageId": "charcoal-roast",
-    "sectionKey": "history",
-    "label": "From the shop to the farm",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [
-      {
-        "original": "冻顶",
-        "pinyin": "Dong Ding",
-        "gloss": "Frozen Summit"
-      }
-    ],
-    "rev": 1,
-    "scope": "roasting practice in Taiwan",
-    "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
-    "sourceIds": [
-      "global-tea-hut-2013-11-p03",
-      "global-tea-hut-2015-01-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "charcoal-roast:notice",
-    "pageId": "charcoal-roast",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of roasted oolong",
-    "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
-    "sourceIds": [
-      "global-tea-hut-2015-01-p19",
-      "qidan-kinetics-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "charcoal-roast:theanine-why",
-    "pageId": "charcoal-roast",
-    "sectionKey": "theanine-why",
-    "label": "Where the theanine goes",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "theanine loss on roasting",
-    "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
-    "sourceIds": [
-      "qidan-kinetics-2025",
-      "tieguanyin-roast-2021",
-      "wuyi-roast-levels-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chiang-rai-province:assam-and-miang",
-    "pageId": "chiang-rai-province",
-    "sectionKey": "assam-and-miang",
-    "label": "An older tea that is eaten",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiang rai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Miang across northern Thailand, not only this province",
-    "text": "Tea in northern Thailand is older than the oolong gardens. The large-leaf Assam variety grows here, and its leaves have long been steamed and fermented into miang, a tea that is eaten. Ways of making it differ across the old Lanna country. In the west, where Chiang Rai lies, young leaves are fermented without filamentous fungi, while in the east, at Phrae and Nan, mature leaves are fermented with them. It remains part of local culture and income.",
-    "sourceIds": [
-      "unban-miang-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chiang-rai-province:opium-to-tea",
-    "pageId": "chiang-rai-province",
-    "sectionKey": "opium-to-tea",
-    "label": "From poppies to tea and coffee",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiang rai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Crop substitution in the hills",
-    "text": "This corner is part of what was called the Golden Triangle, where opium poppies were a main crop of the hills. From the 1970s the Thai government pushed hill communities toward other livelihoods, such as fruit, vegetables and crafts, alongside drug enforcement, and work led by the late princess mother reforested slopes and turned hill people from opium to crops such as coffee. Around Mae Salong tea was one of the main replacements.",
-    "sourceIds": [
-      "wikipedia-chiang-rai-province",
-      "wikipedia-santikhiri",
-      "zhwiki-chiang-rai-2026"
     ],
     "reviewState": "approved"
   }

@@ -3,6 +3,186 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "west-lake-hangzhou:where-it-is",
+    "pageId": "west-lake-hangzhou",
+    "sectionKey": "where-it-is",
+    "label": "Hills beside a city lake",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "west lake"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙井",
+        "pinyin": "Longjing",
+        "gloss": "Dragon Well"
+      }
+    ],
+    "rev": 1,
+    "scope": "The protected West Lake growing area",
+    "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wet-stored:definition",
+    "pageId": "wet-stored",
+    "sectionKey": "definition",
+    "label": "Damp on purpose",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "湿仓",
+        "pinyin": "shi cang",
+        "gloss": "wet store"
+      },
+      {
+        "original": "干仓",
+        "pinyin": "gan cang",
+        "gloss": "dry store"
+      }
+    ],
+    "rev": 1,
+    "scope": "The terms and their limits",
+    "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p49",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wet-stored:history",
+    "pageId": "wet-stored",
+    "sectionKey": "history",
+    "label": "The Hong Kong stores",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Hong Kong practice and the later reversal",
+    "text": "Hong Kong never warmed to very young raw pu'er, and fresh cakes were hard to sell. From the early 1950s merchants experimented with humid cellars and warehouses to bring tea on faster. The wet piling that makes ripe pu'er was adapted from the same techniques. In the 1990s dry storage became an advertising phrase and came to stand for quality, which left wet storage under suspicion.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wet-stored:making",
+    "pageId": "wet-stored",
+    "sectionKey": "making",
+    "label": "In, turned, and out again",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "退仓",
+        "pinyin": "tui cang",
+        "gloss": "retreat from the store"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hong Kong style practice; durations vary",
+    "text": "One account puts raw tea in a sealed, humid room for around three years, turning it so that it takes up moisture evenly. It then moves to a drier, ventilated store for a further year or so. That second stage is called tui cang, retreating from the store. In Hong Kong tea was often kept in underground rooms, and merchants then let it recover in their own drier warehouses.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wet-stored:notice",
+    "pageId": "wet-stored",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sensory and visual signs",
+    "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wet-stored:water-why",
+    "pageId": "wet-stored",
+    "sectionKey": "water-why",
+    "label": "What the water switches on",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Measured effects of humidity on raw pu'er",
+    "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
+    "sourceIds": [
+      "aw-puerh-storage-2026",
+      "zhang-storage-environments-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wet-stored:year-unknown-story",
+    "pageId": "wet-stored",
+    "sectionKey": "year-unknown-story",
+    "label": "A tea called Year Unknown",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "wet-stored"
+    },
+    "terms": [
+      {
+        "original": "不知年",
+        "pinyin": "bù zhī nián",
+        "gloss": "Year Unknown"
+      },
+      {
+        "original": "珍藏",
+        "pinyin": "zhēncáng",
+        "gloss": "Collector’s Treasure"
+      }
+    ],
+    "rev": 1,
+    "scope": "Small Hong Kong tea shops since the 1970s.",
+    "text": "Loose tea straight from a damp cellar smells of the cellar. Give it a few years somewhere drier and it turns rich and smooth.\n\nSmall shops in Hong Kong found that out through saving money. In the 1970s a shopkeeper noticed that the same batch of pu'er cost more two years later. So he bought ten sacks at a time, sold five and put five away for the next year, and thought of the difference as interest. The five that waited in his own dry store also tasted better.\n\nShops didn't sell pu'er by its factory number. They made up names, and the grandest names went to the oldest tea. One was Collector's Treasure. Another was Year Unknown, which is at least honest.\n\nOne cake from 1988 was made partly with raw leaf and was no pleasure to drink when it was new. Its owner put it in a damp store to hurry it along. It stayed there much longer than he had planned. By the time it came out it was very good.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "white-needle-golden-lotus:aroma-why",
     "pageId": "white-needle-golden-lotus",
     "sectionKey": "aroma-why",
@@ -768,191 +948,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "What the name Wuliang means; the timing of its use on wrappers is stated as not established",
     "text": "Wuliang means “without measure.” The trade explains it as a name for a mountain too tall and wide to measure. When the name began to appear on tea wrappers is not established.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuliang-mountain:on-a-label",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "on-a-label",
-    "label": "Wuliang on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What a Wuliang Mountain label does and does not tell the buyer, and how Kunlu and Qianjiazhai relate to the range",
-    "text": "Wuliang Mountain on a label points to a whole range, and a label rarely says which county or village the leaf came from. Kunlu Mountain in Ning’er is a spur of the same range and has its own page. Qianjiazhai in Zhenyuan, home of a famous wild tea tree, is most often placed in the Ailao Mountains, not in Wuliang, though Zhenyuan sits between the two ranges and the line is not always drawn the same way. The trade says much tea sold as Wuliang comes from the northern part, near Jingdong and Nanjian.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuliang-mountain:pepper-tea-story",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "pepper-tea-story",
-    "label": "Boiled with pepper and ginger",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "银生",
-        "pinyin": "yínshēng",
-        "gloss": "Yinsheng"
-      },
-      {
-        "original": "蛮书",
-        "pinyin": "mán shū",
-        "gloss": "Fan Chuo’s book on the south"
-      }
-    ],
-    "rev": 1,
-    "scope": "One passage of the Man Shu, and what the Yi of Wuliang say.",
-    "text": "Wuliang tea is known today for being fragrant and soft. In one of the oldest accounts of it, tea from these mountains was boiled with pepper, ginger and cinnamon.\n\nThat was in 864. A Chinese official named Fan Chuo was writing a book about the peoples of the south, and he gave their tea one short passage. It came from the mountains around Yinsheng, he said. It was picked loose, with no special way of making it. The Mengshe people cooked it with the spices and drank it.\n\nYinsheng was a seat of the Nanzhao kingdom, where the town of Jingdong is now. Wuliang rises on one side of the valley and Ailao on the other.\n\nThe Yi who live on Wuliang keep count in families. They say they have been there for fifty-seven generations.",
-    "sourceIds": [
-      "sohu-wuliang-2016",
-      "thepaper-tea-mountains-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuliang-mountain:trees",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "trees",
-    "label": "Old trees, wild and planted",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古茶树",
-        "pinyin": "gǔ chá shù",
-        "gloss": "old tea trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "That the range is known for old wild and planted trees, mainly around Jingdong and Zhenyuan; no tree counts or variety stated",
-    "text": "Wuliang Mountain is known for old tea trees, both wild ones in the forest and older planted ones in village gardens. Jingdong and Zhenyuan are the counties most often named for them. Tree age, leaf variety and garden height are quoted differently from seller to seller, so none of them is settled for the range as a whole.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuliang-mountain:where",
-    "pageId": "wuliang-mountain",
-    "sectionKey": "where",
-    "label": "Where Wuliang Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuliang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "无量山",
-        "pinyin": "wúliàng shān",
-        "gloss": "Wuliang Mountain, literally 'without measure'"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where the Wuliang range lies and which counties it crosses; a range, not a single village; peak height only roughly",
-    "text": "Wuliang Mountain is a long mountain range in west-central Yunnan, not a single village or peak. It starts near Nanjian in Dali Prefecture, runs south through Jingdong, Zhenyuan and Jinggu in Pu’er City, and fades out toward Ning’er and the old tea mountains of Xishuangbanna. The Lancang River (the upper Mekong) lies on its west side, and the range runs beside the Ailao Mountains. Its highest peaks are a little over 3,000 metres, though places give different names and figures for the top.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-cai-cha:definition",
-    "pageId": "wuyi-cai-cha",
-    "sectionKey": "definition",
-    "label": "The old seed-grown bushes of Wuyi",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and kind of plant",
-    "text": "Wuyi Cai Cha, vegetable tea, is the old mixed stock of small-leaf tea bushes of the Wuyi Mountains, grown from seed. It is not a cultivar in the narrow sense, because no two plants are copies of each other. The plain name sets it against the named bushes and the modern clones. Botanists call such a population a landrace: a crop shaped by long growing in one place.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "lapsang-longan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-cai-cha:origin-history",
-    "pageId": "wuyi-cai-cha",
-    "sectionKey": "origin-history",
-    "label": "Where the named bushes came from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
-    },
-    "terms": [
-      {
-        "original": "名丛",
-        "pinyin": "míng cóng",
-        "gloss": "named bush"
-      },
-      {
-        "original": "铁罗汉",
-        "pinyin": "tiě luóhàn",
-        "gloss": "Tie Luo Han, iron arhat"
-      },
-      {
-        "original": "水金龟",
-        "pinyin": "shuǐ jīnguī",
-        "gloss": "Shui Jin Gui, golden water turtle"
-      },
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      },
-      {
-        "original": "半天腰",
-        "pinyin": "bàntiān yāo",
-        "gloss": "Ban Tian Yao, halfway up the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "Selection of named bushes from the population",
-    "text": "Many of the named bushes of Wuyi began here. In the late Qing and early Republic, tea makers picked out single bushes in the mixed gardens that had a character of their own and gave them names, partly because a good name helped to sell the tea. Tie Luo Han, Shui Jin Gui, Bai Ji Guan and Ban Tian Yao were all selected from Wuyi Cai Cha. From then on each was multiplied by cuttings and stayed one plant, while the old gardens went on from seed.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "jiang-2024-fujian-snp"
-    ],
     "reviewState": "approved"
   }
 ];

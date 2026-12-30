@@ -5,6 +5,297 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "pasha:tied-branches-story",
+    "pageId": "pasha",
+    "sectionKey": "tied-branches-story",
+    "label": "They tied the branches down",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Local telling on the old trees and villages of Pasha.",
+    "text": "The old tea trees on Pasha are strikingly tall, with branches that shoot high into the air. They look like trees nobody ever touched. It was the other way round.\n\nThe Hani here never cut a tea tree to keep it low. They bent the top branches over and tied them to the branches underneath, so that the tree grew downwards. After 1949 people stopped doing it. The ties came off, and the branches sprang back up and kept going.\n\nThe village has grown in its own way too. When a Hani village reached about a hundred houses, some of the families left and began a new one. Seven or eight villages have come out of Old Pasha like that. One of them is Lao Banzhang, whose tea is now far more famous than Pasha's.\n\nThe tea runs on between them. From Old Pasha you can walk the old path toward Hekai for two hours and still be among tea trees.\n\nIn 2011 a visitor found one of the old trees lying dead beside the road. Somebody had already bought it, to decorate a tea shop.",
+    "sourceIds": [
+      "sina-pasha-visit-2011",
+      "sohu-pasha-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Local telling on the old trees and villages of Pasha.",
+        "text": "The old tea trees on Pasha are strikingly tall, with branches that shoot high into the air. They look like trees nobody ever touched. It was the other way round.\n\nThe Hani here never cut a tea tree to keep it low. They bent the top branches over and tied them to the branches underneath, so that the tree grew downwards. After 1949 people stopped doing it. The ties came off, and the branches sprang back up and kept going.\n\nThe village has grown in its own way too. When a Hani village reached about a hundred houses, some of the families left and began a new one. Seven or eight villages have come out of Old Pasha like that. One of them is Lao Banzhang, whose tea is now far more famous than Pasha's.\n\nThe tea runs on between them. From Old Pasha you can walk the old path toward Hekai for two hours and still be among tea trees.\n\nIn 2011 a visitor found one of the old trees lying dead beside the road. Somebody had already bought it, to decorate a tea shop.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-14D31A8BEA849649E4EB717F",
+          "EVIDENCE-42A1E2AD139EAD723A190662",
+          "EVIDENCE-3214D2508A7067EB49635924"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pasha:where-it-is",
+    "pageId": "pasha",
+    "sectionKey": "where-it-is",
+    "label": "Where Pasha is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "帕沙老寨",
+        "pinyin": "Pasha Laozhai",
+        "gloss": "Old Pasha village"
+      },
+      {
+        "original": "帕沙中寨",
+        "pinyin": "Pasha Zhongzhai",
+        "gloss": "Middle Pasha village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and hamlets of Pasha.",
+    "text": "Pasha is a group of Hani mountain villages in Gelanghe township, Menghai County, with Hekai next to it on the west. The name covers several hamlets, among them Old, Middle and New Pasha, so a cake marked Pasha may come from any of them. In the days of rough roads, one way up to Lao Banzhang went over the Pasha tea mountain.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p17",
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and hamlets of Pasha.",
+        "text": "Pasha is a group of Hani mountain villages in Gelanghe township, Menghai County, with Hekai next to it on the west. The name covers several hamlets, among them Old, Middle and New Pasha, so a cake marked Pasha may come from any of them. In the days of rough roads, one way up to Lao Banzhang went over the Pasha tea mountain.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Neighbours and old road checked; hamlets agree across the note.",
+        "evidenceIds": [
+          "EVIDENCE-A85EFEF602C5890E086AB510",
+          "EVIDENCE-4F87709344B30ECD409800D8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phoenix-mountain:mist-and-climate",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "mist-and-climate",
+    "label": "Mist, cool air and slow leaf",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "山韵",
+        "pinyin": "shān yùn",
+        "gloss": "mountain rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "The climate of the tea gardens on Phoenix Mountain, and why the trade values it.",
+    "text": "People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The climate of the tea gardens on Phoenix Mountain, and why the trade values it.",
+        "text": "People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phoenix-mountain:mist-and-climate-why",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "mist-and-climate-why",
+    "label": "What mist does to the leaf",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What mist and soft light do to tea leaf",
+    "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
+    "sourceIds": [
+      "tea-shading-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What mist and soft light do to tea leaf",
+        "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof. Chen et al., IJMS 2022 (PMC9696345) abstract: shading increased theanine and caffeine, decreased epicatechin and epigallocatechin. The cloud comparison is the page's own reasoning.",
+        "evidenceIds": [
+          "EVIDENCE-F4A21463550ECEE9BEDD388F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phoenix-mountain:old-trees",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "old-trees",
+    "label": "The old trees",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶树",
+        "pinyin": "gǔ cháshù",
+        "gloss": "old tea tree"
+      },
+      {
+        "original": "宋种",
+        "pinyin": "Sòngzhǒng",
+        "gloss": "Song variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
+    "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
+        "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phoenix-mountain:people",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "people",
+    "label": "The people of the mountain",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "畲族",
+        "pinyin": "Shēzú",
+        "gloss": "She people"
+      },
+      {
+        "original": "潮州工夫茶",
+        "pinyin": "Cháozhōu gōngfū chá",
+        "gloss": "Chaozhou gongfu tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The She people and Chaozhou gongfu tea in relation to the mountain; no start date for tea is established.",
+    "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The She people and Chaozhou gongfu tea in relation to the mountain; no start date for tea is established.",
+        "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phoenix-mountain:where-it-is",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Phoenix Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凤凰山",
+        "pinyin": "Fènghuáng Shān",
+        "gloss": "Phoenix Mountain"
+      },
+      {
+        "original": "凤凰镇",
+        "pinyin": "Fènghuáng zhèn",
+        "gloss": "Fenghuang town"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where the Phoenix Mountain range lies and what a Phoenix Mountain label refers to.",
+    "text": "Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao'an district of Chaozhou, in eastern Guangdong. It is the high ground of the Chaoshan region, with its top peak rising to about 1,500 metres. Tea grows on its slopes from low foothills up to roughly 1,100 metres, and the name on a tea label usually means this range as a whole rather than one village.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where the Phoenix Mountain range lies and what a Phoenix Mountain label refers to.",
+        "text": "Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao'an district of Chaozhou, in eastern Guangdong. It is the high ground of the Chaoshan region, with its top peak rising to about 1,500 metres. Tea grows on its slopes from low foothills up to roughly 1,100 metres, and the name on a tea label usually means this range as a whole rather than one village.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "phoenix-mountain:wudong-and-villages",
     "pageId": "phoenix-mountain",
     "sectionKey": "wudong-and-villages",
@@ -302,6 +593,183 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "phou-san:emperor-legend",
+    "pageId": "phou-san",
+    "sectionKey": "emperor-legend",
+    "label": "Three stories about an emperor",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan",
+        "xieng khouang",
+        "xiengkhouang",
+        "xiangkhouang"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Phou San has three legends, and there is a Chinese court in each of them. In the first, the tea reached the emperor two hundred years ago, and he liked it so much that he sent for more. The second turns the road around: the emperor sent the seed here, as a gift, and that is how the trees began. In the third, a French trader posted a sample to the Empress Dowager in the last years of the old China.\n\nNone of them has a paper to prove it. What is known starts later. In the early 1930s, when Laos was a French colony, an agronomist named du Pasquier was sent to find the wild tea and judge whether there was money in it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People who sell Phou San tea like to say that it was picked once a year for the emperor of China. Which emperor, and how the leaf travelled so far, the tellings we found don’t say.\n\nThe first outsider known to have studied it came much later. In the early 1930s, when Laos was a French colony, an agronomist named du Pasquier was sent to find the wild tea and judge whether there was money in it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Phou San has three legends, and there is a Chinese court in each of them. In the first, the tea reached the emperor two hundred years ago, and he liked it so much that he sent for more. The second turns the road around: the emperor sent the seed here, as a gift, and that is how the trees began. In the third, a French trader posted a sample to the Empress Dowager in the last years of the old China.\n\nNone of them has a paper to prove it. What is known starts later. In the early 1930s, when Laos was a French colony, an agronomist named du Pasquier was sent to find the wild tea and judge whether there was money in it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phou-san:war-history",
+    "pageId": "phou-san",
+    "sectionKey": "war-history",
+    "label": "What the old trees stood through",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan",
+        "xieng khouang",
+        "xiengkhouang",
+        "xiangkhouang"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 1960s and 1970s Xieng Khouang was the most heavily bombed province in Laos. How much of it fell on the mountain itself we don’t know. But any tree on Phou San that is a hundred years old was already standing then.",
+    "sourceIds": [
+      "wikipedia-xiangkhouang-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the 1960s and 1970s Xieng Khouang was the most heavily bombed province in Laos. Any tree on Phou San that is a hundred years old was already standing then.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-9DCE880221E729B94A00AB37"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the 1960s and 1970s Xieng Khouang was the most heavily bombed province in Laos. How much of it fell on the mountain itself we don’t know. But any tree on Phou San that is a hundred years old was already standing then.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-9DCE880221E729B94A00AB37"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phou-san:where-it-is",
+    "pageId": "phou-san",
+    "sectionKey": "where-it-is",
+    "label": "Where Phou San is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan",
+        "xieng khouang",
+        "xiengkhouang",
+        "xiangkhouang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of it stands wild in the forest, in among the other trees, and some are said to be several hundred years old. The rest is in gardens, most of them planted with seed from those wild trees.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of it stands wild in the forest, in among the other trees, and some are said to be several hundred years old. The rest is in gardens, most of them planted with seed from those wild trees.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phou-san:whole-trees",
+    "pageId": "phou-san",
+    "sectionKey": "whole-trees",
+    "label": "When buyers wanted the whole tree",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan",
+        "xieng khouang",
+        "xiengkhouang",
+        "xiangkhouang"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Chinese traders buy most of the tea from this province, and much of it leaves as fresh leaf. For a time some of them bought whole trees as well.\n\nThe province now counts its old trees, more than 300,000 by its own figures, and has begun putting a label on them one at a time. The villages have been planting too. In 2015 and 2016, 63 families put 93,000 young tea plants in the ground.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Chinese traders buy more than nine tenths of the tea from this province, most of it as fresh leaf. For a time some of them bought whole trees as well.\n\nThe province now counts its old trees, more than 300,000 by its own figures, and has begun putting a label on them one at a time. The villages have been planting too. In 2015 and 2016, 63 families put 93,000 young tea plants in the ground.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Chinese traders buy most of the tea from this province, and much of it leaves as fresh leaf. For a time some of them bought whole trees as well.\n\nThe province now counts its old trees, more than 300,000 by its own figures, and has begun putting a label on them one at a time. The villages have been planting too. In 2015 and 2016, 63 families put 93,000 young tea plants in the ground.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "pinghe-county-fujian:grades-why",
     "pageId": "pinghe-county-fujian",
     "sectionKey": "grades-why",
@@ -480,480 +948,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-82C7B7DDC9290940C64F0026",
           "EVIDENCE-AFBFEF7869EB0F3AFA1D9520"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:land",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "land",
-    "label": "Mist on acid slopes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Soil, weather and the look of the gardens",
-    "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
-    "sourceIds": [
-      "gth-north-2016",
-      "li-water-2024",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Soil, weather and the look of the gardens",
-        "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Soil, height, mist and gardens each quoted from an opened source",
-        "evidenceIds": [
-          "EVIDENCE-85CD2B1EAA2E2F64EC39F7D4",
-          "EVIDENCE-3502DAA74DEB4FEF7B5E230E",
-          "EVIDENCE-695D3429C242B41AF7F77DB8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:water",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water",
-    "label": "Tea above the city's water",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "翡翠水库",
-        "pinyin": "Fei Cui Shui Ku",
-        "gloss": "Feitsui, or Jade, Reservoir"
-      },
-      {
-        "original": "水源保护区",
-        "pinyin": "shui yuan bao hu qu",
-        "gloss": "water source protection area"
-      }
-    ],
-    "rev": 1,
-    "scope": "Reservoir watershed and farming",
-    "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
-    "sourceIds": [
-      "gth-north-2016",
-      "hsieh-lowp-2014",
-      "li-water-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reservoir watershed and farming",
-        "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Population, sewage share and run-off quoted from two studies",
-        "evidenceIds": [
-          "EVIDENCE-D2DDB2A8259F3D1BA7BFD906",
-          "EVIDENCE-6C3A50992897D482DB9E15F9",
-          "EVIDENCE-48D5089AC0FAA44B33BDE006"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:water-why",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water-why",
-    "label": "Less phosphorus, same harvest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One fertiliser trial in the Feitsui watershed",
-    "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
-    "sourceIds": [
-      "hsieh-lowp-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One fertiliser trial in the Feitsui watershed",
-        "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fertiliser, run-off, yield, theanine and scores checked in the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-0CA1E8621BD3673008C7CCC4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:where-it-is",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "where-it-is",
-    "label": "Where Pinglin is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北势溪",
-        "pinyin": "Bei Shi Xi",
-        "gloss": "north stream"
-      },
-      {
-        "original": "文山",
-        "pinyin": "Wen Shan",
-        "gloss": "old district name covering Pinglin and neighbours"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and the Wenshan name",
-    "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
-    "sourceIds": [
-      "gth-north-2016",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location and the Wenshan name",
-        "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location quoted; the share of Baozhong quoted from the 2016 article",
-        "evidenceIds": [
-          "EVIDENCE-821949965B7D23438E8D9262",
-          "EVIDENCE-56BBAE079847F4E73A577425"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "po-tou:definition",
-    "pageId": "po-tou",
-    "sectionKey": "definition",
-    "label": "Named for its village",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "po-tou"
-    },
-    "terms": [
-      {
-        "original": "陂头",
-        "pinyin": "po tou",
-        "gloss": "a place name"
-      },
-      {
-        "original": "夜来香",
-        "pinyin": "ye lai xiang",
-        "gloss": "fragrance that comes at night"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and scent family",
-    "text": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and scent family",
-        "text": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the place name and the night flower scent",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "po-tou:dna-why",
-    "pageId": "po-tou",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "po-tou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "Po Tou was one of 30 Dancong kinds whose chloroplast genomes were read in a 2022 study. This DNA follows the seed parent. Its closest partner was Zhu Ye, the bamboo leaf bush, which is usually an orchid tea. Two bushes near each other on the mother's side can thus end up in different scent families. The genomes were very alike across all 30, so the pair is a hint of kinship and no more.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One sample in one chloroplast study",
-        "text": "Po Tou was one of 30 Dancong kinds whose chloroplast genomes were read in a 2022 study. This DNA follows the seed parent. Its closest partner was Zhu Ye, the bamboo leaf bush, which is usually an orchid tea. Two bushes near each other on the mother's side can thus end up in different scent families. The genomes were very alike across all 30, so the pair is a hint of kinship and no more.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pre-qingming:definition",
-    "pageId": "pre-qingming",
-    "sectionKey": "definition",
-    "label": "What Pre-Qingming means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
-    "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
-        "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every specific in the section is common tea-trade knowledge and appears in the research note's agreed list: ming qian means picked before Qingming, around 4 or 5 April (point 1); yu qian is the next picking, to about 20 April (point 2); and the word belongs to Yangtze valley green tea (point 6). It invents nothing, keeps the picking time apart from type and place, uses no em dashes, and reads clearly without being thinned.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pre-qingming:grade-and-quality",
-    "pageId": "pre-qingming",
-    "sectionKey": "grade-and-quality",
-    "label": "What it does and does not tell you",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
-    "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
-        "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim matches the research note's commonly agreed list: names a picking time only (point 1), later leaf is held by some to be stronger and to stand more steeps, and the price comes largely from low volume (point 5). It keeps time apart from place, type and quality as rule 4 requires, and it follows the house voice with no em dashes, no hype and no tasting notes.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pre-qingming:on-puer",
-    "pageId": "pre-qingming",
-    "sectionKey": "on-puer",
-    "label": "On pu’er and ripe pu’er",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
-    "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
-        "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim is backed by the research note: points 6 and 7 cover the word being borrowed from Jiangnan green tea and the first, main and late spring division with late budding on high old trees. The ripe sentence claims no more than the note, which found no standard and no source for pre-Qingming leaf in ripe pu'er. The text keeps grade, type and place apart and follows the page rules and house voice.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pre-qingming:where-used",
-    "pageId": "pre-qingming",
-    "sectionKey": "where-used",
-    "label": "Where the word belongs",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
-    "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
-        "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim, that the word is a green tea word from the Yangtze valley tied to Longjing and Biluochun, borrowed elsewhere, and that the warmer south-west including Yunnan does not use it the same way, matches point 6 of the research note's agreed list and is common trade knowledge; it follows the page rules and house voice, uses no em-dashes and keeps the grade word apart from the places and teas.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pre-qingming:why-valued",
-    "pageId": "pre-qingming",
-    "sectionKey": "why-valued",
-    "label": "Why the trade values it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
-    "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
-        "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim (slow growth after winter, a pick window of days to a couple of weeks, mostly buds or a bud and one leaf, fresher and less bitter, a price above later leaf for both the cup and the scarcity) matches points 3, 4 and 5 of the research note's commonly agreed list and is well-known in the tea trade; it ties the claims to green teas like Longjing and Biluochun instead of tea in general, which keeps the grade apart from types such as pu'er where the word is borrowed; and it says why people care in plain, unhyped words with no em-dashes.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pu-er-city-yunnan:caravan-story",
-    "pageId": "pu-er-city-yunnan",
-    "sectionKey": "caravan-story",
-    "label": "168 days to Beijing",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "puer city"
-      ]
-    },
-    "terms": [
-      {
-        "original": "马锅头",
-        "pinyin": "mǎguōtóu",
-        "gloss": "caravan leader"
-      }
-    ],
-    "rev": 1,
-    "scope": "The caravan of 2005; other reports count 120 horses.",
-    "text": "Pu'er was pressed into cakes and bricks because it had so far to go. By horse, the tribute tea took months to reach the emperor.\n\nIn May 2005 people from Pu'er walked it again. They set out for Beijing with 124 horses, forty-three handlers and six caravan leaders. In Yunnan a leader is called maguotou, the head of the horses and the pot. The caravans started from different places and joined up on the old road. It took them 168 days.\n\nOne of the leaders was Yang Dingzhang. To most people the Tea Horse Road is only a name now. He has spent a lot of his time on it with horses, and he remembers it.\n\nTwo years after the caravan left, the city took back the name of the tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The caravan of 2005; other reports count 120 horses.",
-        "text": "Pu'er was pressed into cakes and bricks because it had so far to go. By horse, the tribute tea took months to reach the emperor.\n\nIn May 2005 people from Pu'er walked it again. They set out for Beijing with 124 horses, forty-three handlers and six caravan leaders. In Yunnan a leader is called maguotou, the head of the horses and the pot. The caravans started from different places and joined up on the old road. It took them 168 days.\n\nOne of the leaders was Yang Dingzhang. To most people the Tea Horse Road is only a name now. He has spent a lot of his time on it with horses, and he remembers it.\n\nTwo years after the caravan left, the city took back the name of the tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
-        "evidenceIds": [
-          "EVIDENCE-D90F63012E4311BBAF78CD1D",
-          "EVIDENCE-58F78D251726C3B6A80E20EA"
         ]
       }
     ],

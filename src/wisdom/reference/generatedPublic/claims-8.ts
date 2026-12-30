@@ -3,6 +3,110 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "da-li-cha:protection-history",
+    "pageId": "da-li-cha",
+    "sectionKey": "protection-history",
+    "label": "A protected plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [
+      {
+        "original": "国家重点保护野生植物名录",
+        "pinyin": "guo jia zhong dian bao hu ye sheng zhi wu ming lu",
+        "gloss": "list of nationally protected wild plants"
+      }
+    ],
+    "rev": 1,
+    "scope": "Legal protection and conservation",
+    "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
+    "sourceIds": [
+      "enwiki-taliensis",
+      "liu-2012-taliensis",
+      "zhwiki-protected-plants-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-wu-ye:ba-xian-story",
+    "pageId": "da-wu-ye",
+    "sectionKey": "ba-xian-story",
+    "label": "The tree behind Ba Xian",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-wu-ye"
+    },
+    "terms": [
+      {
+        "original": "八仙",
+        "pinyin": "ba xian",
+        "gloss": "eight immortals"
+      }
+    ],
+    "rev": 1,
+    "scope": "A name story, told as a story",
+    "text": "The story of Ba Xian, eight immortals, begins with a Da Wu Ye. As it is told, cuttings were taken from an old tree of that name late in the Qing dynasty, eight of them took root, and the eight became a tea of their own. A cutting is a copy of the tree it came from, yet Ba Xian is now counted an orchid tea and Da Wu Ye a gardenia one. The old tree may have been a different dark leaf from the one grown under the name today, or two close teas may simply have been sorted apart by the nose.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-wu-ye:definition",
+    "pageId": "da-wu-ye",
+    "sectionKey": "definition",
+    "label": "The big dark leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-wu-ye"
+    },
+    "terms": [
+      {
+        "original": "大乌叶",
+        "pinyin": "da wu ye",
+        "gloss": "big dark leaf"
+      },
+      {
+        "original": "白叶",
+        "pinyin": "bai ye",
+        "gloss": "white leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, leaf and scent family",
+    "text": "Da Wu Ye, big dark leaf, is one of the everyday working bushes of Phoenix Mountain, grown on a good part of its slopes. The old Phoenix Shuixian bushes are mostly classed by leaf, the dark ones as wu ye and the pale ones as bai ye, and this is a dark one with a broad blade. By scent it belongs to the gardenia family, Huang Zhi Xiang. More than one bush on the mountain has been called by the name.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-wu-ye:dna-why",
+    "pageId": "da-wu-ye",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-wu-ye"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "Da Wu Ye was one of 30 Dancong kinds in a 2022 study of the chloroplast, the part of the leaf cell whose DNA comes down from the seed parent alone. Its closest partner was Tuo Fu Hou, another gardenia bush. It did not pair with Ba Xian, whose neighbour was Lei Kou Chai, although the story says Ba Xian grew from Da Wu Ye cuttings. The genomes of all these teas are very alike, and the bush sampled need not be the old tree in the story, so the study neither proves the story nor ends it.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "da-xue-shan:dry-year-story",
     "pageId": "da-xue-shan",
     "sectionKey": "dry-year-story",
@@ -852,106 +956,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Phoenix Dancong style kit",
     "text": "The leaf is withered in the sun and cooled indoors, then shaken and rested in rounds; this is the step that bruises the leaf edge and builds the scent. It is fixed fast at high heat in a hot pan or drum, rolled into strips, dried, and roasted again as it is refined, sometimes over more than one round. Charcoal is the traditional fire. The roast is a main difference between teas: a light roast keeps the floral scent bright, a heavier one gives a deeper, sweeter cup with caramel in it.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:mi-lan-xiang",
-    "pageId": "dancong",
-    "sectionKey": "mi-lan-xiang",
-    "label": "Mi Lan Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "mi",
-        "lan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蜜兰香",
-        "pinyin": "mìlán xiāng",
-        "gloss": "honey orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of the most widely made, often named as a good first Dancong. It is described as honey-sweet with an orchid scent, with a cooked sweet potato note, and a liquor from golden amber to orange-red, depending on the roast. The one name covers a range of teas.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:mother-tree",
-    "pageId": "dancong",
-    "sectionKey": "mother-tree",
-    "label": "Mother tree",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "母树",
-        "pinyin": "mǔshù",
-        "gloss": "mother tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mu shu, mother tree",
-    "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:mother-tree-history",
-    "pageId": "dancong",
-    "sectionKey": "mother-tree-history",
-    "label": "The Song emperor's tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宋种",
-        "pinyin": "sòngzhǒng",
-        "gloss": "of the Song"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Song Zhong legend and the mountain's old trees",
-    "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
-    "sourceIds": [
-      "phoenix-mountain-wiki",
-      "song-zhong-legend"
-    ],
     "reviewState": "approved"
   }
 ];

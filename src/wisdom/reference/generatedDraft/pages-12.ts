@@ -328,6 +328,41 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "phou-san",
+    "slug": "phou-san",
+    "kind": "major_region",
+    "label": "Phou San",
+    "visibility": "public",
+    "leaf": "sheng",
+    "sourceIds": [
+      "wikipedia-xiangkhouang-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Phou San is",
+        "sourceIds": []
+      },
+      {
+        "key": "emperor-legend",
+        "label": "Three stories about an emperor",
+        "sourceIds": []
+      },
+      {
+        "key": "war-history",
+        "label": "What the old trees stood through",
+        "sourceIds": [
+          "wikipedia-xiangkhouang-2026"
+        ]
+      },
+      {
+        "key": "whole-trees",
+        "label": "When buyers wanted the whole tree",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "pinghe-county-fujian",
     "slug": "pinghe-county-fujian",
     "kind": "tea_area",
