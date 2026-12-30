@@ -3,6 +3,448 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "wangong-and-bohetang:story",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "story",
+    "label": "The mountain that lost its name to Yiwu",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曼撒",
+        "pinyin": "mànsā",
+        "gloss": "Mansa"
+      },
+      {
+        "original": "弯弓",
+        "pinyin": "wāngōng",
+        "gloss": "Wangong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wangong-and-bohetang:where-they-are",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "where-they-are",
+    "label": "Two forest grounds of old Mansa",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "弯弓",
+        "pinyin": "Wangong",
+        "gloss": "bent bow"
+      },
+      {
+        "original": "薄荷塘",
+        "pinyin": "Bohetang",
+        "gloss": "mint pond"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two forest tea grounds and who holds them",
+    "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wangong-and-bohetang:yao-story",
+    "pageId": "wangong-and-bohetang",
+    "sectionKey": "yao-story",
+    "label": "The soybeans and the watermelon",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "wangong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "李志明",
+        "pinyin": "lǐ zhìmíng",
+        "gloss": "Li Zhiming"
+      },
+      {
+        "original": "瑶族",
+        "pinyin": "yáozú",
+        "gloss": "Yao people"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Yao of Dingjia, and Li Zhiming's own memory.",
+    "text": "The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.\n\nLi Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wazuka-town-kyoto:history",
+    "pageId": "wazuka-town-kyoto",
+    "sectionKey": "history",
+    "label": "Temple tea on the mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wazuka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "海住山寺",
+        "pinyin": "Kaijusen-ji",
+        "gloss": "the temple credited with the first planting"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wazuka tea history as told",
+    "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
+    "sourceIds": [
+      "wikipedia-en-uji-tea-2026",
+      "wikipedia-en-wazuka-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wazuka-town-kyoto:known-for",
+    "pageId": "wazuka-town-kyoto",
+    "sectionKey": "known-for",
+    "label": "What Wazuka grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wazuka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wazuka's role in Kyoto tea",
+    "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
+    "sourceIds": [
+      "wikipedia-en-wazuka-2026",
+      "wikipedia-zh-wazuka-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wazuka-town-kyoto:where-it-is",
+    "pageId": "wazuka-town-kyoto",
+    "sectionKey": "where-it-is",
+    "label": "Where Wazuka is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wazuka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "和束茶",
+        "pinyin": "Wazuka-cha",
+        "gloss": "Wazuka tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wazuka town",
+    "text": "Wazuka is a small hill town in Soraku District, in the southeast of Kyoto Prefecture, next to Shiga. It is not part of Uji city, but it is one of the main places where Uji tea is grown, and its leaf also goes under its own name, Wazuka tea. Fewer than 4,000 people live there, and roughly 300 families grow tea.",
+    "sourceIds": [
+      "wikipedia-en-wazuka-2026",
+      "wikipedia-zh-wazuka-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "weishan-maojian:definition",
+    "pageId": "weishan-maojian",
+    "sectionKey": "definition",
+    "label": "Yellow, and smoked",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "ningxiang",
+        "weishan",
+        "hunan"
+      ],
+      "name_any": [
+        "weishan",
+        "wei shan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "溈山",
+        "pinyin": "wéishān",
+        "gloss": "Weishan"
+      },
+      {
+        "original": "熏煙",
+        "pinyin": "xūn yān",
+        "gloss": "smoking the leaf"
+      },
+      {
+        "original": "松煙香",
+        "pinyin": "sōngyān xiāng",
+        "gloss": "the smell of pine smoke"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Weishan is a high basin in the mountains of Ningxiang in Hunan, and it is nearly always in cloud. The tea is a bud with one or two leaves. They stay joined and open out, with the edges just curling, so a dry leaf looks a little like an orchid flower.\n\nWhat nobody expects is the smoke. It is warmed and closed up to yellow like other yellow teas, and right at the end it is smoked. That is what sets it apart from the other yellow teas. The cup is orange yellow, sweet, and smells of pine.",
+    "sourceIds": [
+      "sohu-hunan-small-yellow-2023",
+      "sohu-yellow-tea-family-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "weishan-maojian:koan-story",
+    "pageId": "weishan-maojian",
+    "sectionKey": "koan-story",
+    "label": "Shaking the tea bush",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "ningxiang",
+        "weishan",
+        "hunan"
+      ],
+      "name_any": [
+        "weishan",
+        "wei shan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "溈山靈祐",
+        "pinyin": "wéishān língyòu",
+        "gloss": "Lingyou of Weishan, called Guishan in many English books"
+      },
+      {
+        "original": "仰山慧寂",
+        "pinyin": "yǎngshān huìjì",
+        "gloss": "Huiji of Yangshan"
+      },
+      {
+        "original": "溈仰宗",
+        "pinyin": "wéiyǎng zōng",
+        "gloss": "the Weiyang school"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the ninth century the Chan master Lingyou lived on this mountain, and the monks picked their own tea. One day he was out picking with his student Huiji.\n\nAll day long I have heard your voice, said the master, and I haven’t seen you. Show yourself.\n\nHuiji shook a tea bush.\n\nYou have shown me what it does, said the master. You haven’t shown me what it is.\n\nAnd you, Master? asked Huiji.\n\nThe master said nothing for a long time.\n\nYou have shown me what it is, said Huiji, and not what it does.\n\nI’ll let you off thirty blows, said the master.\n\nHuiji later taught on a mountain called Yangshan. One of the five schools of Chan is named after the two mountains, Wei and Yang.",
+    "sourceIds": [
+      "sohu-guishan-lingyou-2018",
+      "sohu-weishan-ningxiang-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "weishan-maojian:temple-story",
+    "pageId": "weishan-maojian",
+    "sectionKey": "temple-story",
+    "label": "The bushes in the temple yard",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "ningxiang",
+        "weishan",
+        "hunan"
+      ],
+      "name_any": [
+        "weishan",
+        "wei shan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "密印寺",
+        "pinyin": "mìyìn sì",
+        "gloss": "Miyin temple"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lingyou’s temple is called Miyin, and it’s still there. A gazetteer from before 1949 says the tea of Weishan gives nothing away to Wuyi or Longjing, and that the best of it comes from a few bushes inside the temple yard.\n\nThe same book says where it was sold: in Gansu and Xinjiang, far away in the north west, and it earned good money for a long time. People there thought of it as the best tea to give as a present.",
+    "sourceIds": [
+      "sohu-weishan-ningxiang-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wenshan-baozhong:definition",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "definition",
+    "label": "The twisted oolong of the north",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "文山包种",
+        "pinyin": "Wenshan baozhong",
+        "gloss": "paper-wrapped tea of the Wenshan district"
+      }
+    ],
+    "rev": 1,
+    "scope": "identity, area and shape",
+    "text": "Wenshan Baozhong is a lightly oxidised oolong from the hills south and east of Taipei, left as long twisted leaves where most Taiwanese oolong is rolled into balls. The Wenshan name covers a group of districts, among them Pinglin, Shiding, Xindian, Shenkeng, Xizhi and Nangang. One reference puts its oxidation at only 7 to 13 percent, the lightest of the oolongs. Striped Baozhong is still made here, while other districts turned to balled leaf.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-wenshan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wenshan-baozhong:floral-why",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "floral-why",
+    "label": "Where the flowers come from",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "aroma formation and catechin retention",
+    "text": "Shaking oolong leaf bruises its edges, and the leaf answers as to an injury. A 2021 study following turned-over leaves for 220 minutes found genes switching on within ten minutes of the wounding, and aroma compounds building through the rest that follows. Jasmine lactone, one of the sweet floral scents of tea, is made this way: continued mechanical damage drives an enzyme that works on the leaf's fatty acids. Light oxidation also spares the catechins. In a study of Taiwanese teas, Baozhong samples were among those that lost no more than about a fifth of them, against around 70 percent in black tea and Oriental Beauty.",
+    "sourceIds": [
+      "hung-taiwan-native-teas-2026",
+      "jasmine-lactone-2018",
+      "oolong-wounding-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wenshan-baozhong:history",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "history",
+    "label": "From flower scent to leaf scent",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "南港式制茶法",
+        "pinyin": "Nangang shi zhicha fa",
+        "gloss": "the Nangang way of making tea"
+      },
+      {
+        "original": "魏静时",
+        "pinyin": "Wei Jingshi",
+        "gloss": "tea maker of Nangang"
+      },
+      {
+        "original": "王水锦",
+        "pinyin": "Wang Shuijin",
+        "gloss": "tea maker of Nangang"
+      }
+    ],
+    "rev": 1,
+    "scope": "1873 to the 1920s",
+    "text": "Baozhong began in Taiwan as a rescue. When the island's oolong stopped selling in 1873, merchants sent it to Fuzhou to be scented with flowers, and by 1881 a Fujian merchant, Wu Fuyuan, was making such tea in Taipei. Around 1921 Wang Shuijin and Wei Jingshi, working at Nangang, worked out that careful withering and shaking brought out a flowery smell with no flowers at all. Tea seminars spread it from 1922. The colonial government engaged Wei to teach what became known as the Nangang method, which one account dates to 1916, so the years do not quite agree.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-baozhong"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wenshan-baozhong:making",
+    "pageId": "wenshan-baozhong",
+    "sectionKey": "making",
+    "label": "Less sun, gentler hands",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "baozhong",
+        "pouchong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "processing differences",
+    "text": "A description from the Japanese years sets out how it parts from the older Fujian-style oolong. The leaf is wilted in the sun only about half as much, rests longer indoors, and is tossed more gently, so it oxidises about half as far. It is then fired hotter and for a shorter time, which leaves a dark green leaf and a golden cup. The finished tea is a strip, green in colour, where balled oolongs are kneaded into pellets.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-wenshan"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "wenshan-baozhong:name",
     "pageId": "wenshan-baozhong",
     "sectionKey": "name",
@@ -517,444 +959,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Early ripe tea was often fermented only part of the way, and such tea has been sold as raw to people who did not know the difference. Age blurs the line further, since old leaf of both kinds darkens. White Needle Golden Lotus is a ripe tea's name, so a raw label beside it is a contradiction to settle from the leaf and not from the wording.",
     "sourceIds": [
       "global-tea-hut-2014-09-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white-needle-golden-lotus:swapped-name-story",
-    "pageId": "white-needle-golden-lotus",
-    "sectionKey": "swapped-name-story",
-    "label": "The name that was the wrong way round",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "white-needle-golden-lotus"
-    },
-    "terms": [
-      {
-        "original": "金针白莲",
-        "pinyin": "jīn zhēn bái lián",
-        "gloss": "Golden Needle White Lotus"
-      },
-      {
-        "original": "女儿茶",
-        "pinyin": "nǚ’ér chá",
-        "gloss": "maidens’ tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two tellings of how the name came and changed.",
-    "text": "The tea is made of thin, tight buds with gold down on them, and the leaf around them is chestnut brown with a pale grey cast. People smell lotus in it.\n\nThe Menghai factory had an old tea in mind when they made it. In the Qing dynasty there was a pu'er called maidens' tea, picked by unmarried girls and sent to the palace.\n\nFor years the tea was sold loose, and people called it White Needle Golden Lotus. One writer says that Hong Kong tea merchants gave it the name. Then the blenders at Menghai looked again at what was in front of them. The needles were gold. The pale part was the leaf, and the leaf was where the lotus scent came from. The name had the colours on the wrong things.\n\nSo they swapped them, and registered it as Golden Needle White Lotus. In October 2005 it won a gold medal at a tea fair. Plenty of people still call it by the old name.",
-    "sourceIds": [
-      "sina-golden-needle-2013",
-      "sohu-human-puer-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white-needle-golden-lotus:two-names",
-    "pageId": "white-needle-golden-lotus",
-    "sectionKey": "two-names",
-    "label": "Two orders of the same words",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "white-needle-golden-lotus"
-    },
-    "terms": [
-      {
-        "original": "金针白莲",
-        "pinyin": "jin zhen bai lian",
-        "gloss": "golden needle, white lotus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Relation of the two names",
-    "text": "The Menghai cake sold today is called Golden Needle White Lotus, jin zhen bai lian, with the two colours swapped. White Needle Golden Lotus is commonly given as the earlier name, attached to loose ripe tea of the 1980s. Collectors dispute whether the later cake continues that tea or only borrows its name, and other factories have pressed cakes under both.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white:ageing",
-    "pageId": "white",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing white tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [
-      {
-        "original": "老白茶",
-        "pinyin": "lǎo bái chá",
-        "gloss": "old white tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Well-made, dry white tea is kept to age, and the trade speaks of new white tea and old white tea, lao bai cha. Over the years it changes rather than going stale: the fresh hay and floral notes give way to honey, dried fruit, jujube, herbs and wood, the liquor turns deeper and redder, and the body rounder and thicker. There is no agreed number of years at which white tea counts as aged. Keep it dry, sealed and away from light, damp and strong smells.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white:brewing",
-    "pageId": "white",
-    "sectionKey": "brewing",
-    "label": "Brewing white tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "The more delicate the leaf, the cooler the water. Weigh about 5 grams for 100 ml, roughly a third of a gaiwan, because white tea is light and bulky and a spoon will mislead you. Silver Needle takes water around 85 to 90°C and a first steep of 20 to 30 seconds, since the downy buds give up their flavour slowly. White Peony takes water a little hotter, up to about 95°C, and Shou Mei water at or just off the boil. Add 5 to 10 seconds each round, for five to eight infusions. Aged white tea and cakes take boiling water and a quick rinse, which wakes the leaf; keep the first pours short and lengthen them as the pressed leaf opens.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white:common-impressions",
-    "pageId": "white",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "In young white tea: a sweet, light cup, often floral, with hay and a honeyed finish. Silver Needle is the softest, with hay and gentle flowers; White Peony is fuller; Gong Mei and Shou Mei are stronger and rounder, with dried fruit and herbs.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white:definition",
-    "pageId": "white",
-    "sectionKey": "definition",
-    "label": "What white tea is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [
-      {
-        "original": "白茶",
-        "pinyin": "bái chá",
-        "gloss": "white tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "White tea is the tea made with the fewest steps: the leaf is only withered and dried. It is never heated to stop its change, never rolled and never bruised, so the leaf keeps its natural shape and the white down on its buds stays, which gives the tea its name. It oxidises only lightly and slowly as it withers, by the leaf’s own enzymes; the Chinese trade calls it slightly fermented. White tea is made mainly in Fujian, and other regions, Yunnan among them, now make it too.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white:fuding-and-zhenghe",
-    "pageId": "white",
-    "sectionKey": "fuding-and-zhenghe",
-    "label": "Fuding and Zhenghe",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [
-      {
-        "original": "福鼎大白",
-        "pinyin": "fúdǐng dàbái",
-        "gloss": "Fuding Da Bai"
-      },
-      {
-        "original": "政和大白",
-        "pinyin": "zhènghé dàbái",
-        "gloss": "Zhenghe Da Bai"
-      }
-    ],
-    "rev": 2,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "The two main homes of white tea are Fuding and Zhenghe, both in Fujian, and each grows its own cultivar: Fuding Da Bai, which wakes early and has plump, downy buds, and Zhenghe Da Bai, a bush with larger leaves that buds later. Fuding is the home of Silver Needle and of the best-known white tea; Zhenghe, further inland, is described as making a fuller tea. Jianyang is a white tea county too, known mostly for Gong Mei and Shou Mei.",
-    "sourceIds": [
-      "wikipedia-fuding-dabai-2026",
-      "wikipedia-zhenghe-dabai-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white:grades",
-    "pageId": "white",
-    "sectionKey": "grades",
-    "label": "The kinds of white tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [
-      {
-        "original": "白毫银针",
-        "pinyin": "báiháo yínzhēn",
-        "gloss": "Silver Needle"
-      },
-      {
-        "original": "白牡丹",
-        "pinyin": "bái mǔdān",
-        "gloss": "White Peony"
-      },
-      {
-        "original": "贡眉",
-        "pinyin": "gòng méi",
-        "gloss": "Gong Mei"
-      },
-      {
-        "original": "寿眉",
-        "pinyin": "shòu méi",
-        "gloss": "Shou Mei"
-      }
-    ],
-    "rev": 2,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "White tea is sold by how the leaf was picked. Silver Needle, the top grade and picked in spring, is buds alone. White Peony is a bud with one or two leaves. Gong Mei and Shou Mei are larger, more mature leaf, often picked later in the year, and are the usual leaf for pressed cakes. The national standard uses Gong Mei in a second sense, for leaf from bushes grown from seed. A grade name says how the leaf was picked; it says nothing about where it grew.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white:history",
-    "pageId": "white",
-    "sectionKey": "history",
-    "label": "How white tea began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "White tea in its present form is a Fujian tea of roughly the last two centuries, from the late Qing dynasty. Older Chinese writings use the name white tea for other teas, and the exact year and place of the first white tea are not settled.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white:making",
-    "pageId": "white",
-    "sectionKey": "making",
-    "label": "How white tea is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Withering is the step that makes white tea. The leaf is spread out and left to lose its water slowly, over roughly one to three days, and in that time small changes soften its grassy edge and shape its aroma and taste. It can be withered in the sun, indoors in moving air, or indoors with gentle warmth, and many makers combine them, choosing by the weather. Too short a wither leaves the tea grassy and bitter; too long leaves it thin and dull, and the maker judges by the leaf’s softness and smell. The leaf is then dried at low heat until it keeps, and sorted.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white:notice-aged",
-    "pageId": "white",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged white tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Honey, dried fruit or jujube, something herbal and woody, a rounder, thicker body and a darker, redder liquor, with less lift in the aroma than a young tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "white:pressing",
-    "pageId": "white",
-    "sectionKey": "pressing",
-    "label": "Pressed white tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "White tea was sold loose until recently. Pressed cakes appeared in the 2000s and became common in the 2010s, mostly made from Shou Mei and Gong Mei, because a cake is easier to keep. Pressed and kept, white tea moves from light and floral towards something deeper and sweeter.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wild:definition",
-    "pageId": "wild",
-    "sectionKey": "definition",
-    "label": "What wild means on a tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wild"
-    },
-    "terms": [
-      {
-        "original": "野生",
-        "pinyin": "yěshēng",
-        "gloss": "wild"
-      },
-      {
-        "original": "荒野",
-        "pinyin": "huāngyě",
-        "gloss": "wild-grown; a planted garden left untended"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wild",
-    "text": "Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. A good deal of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye: abandoned gardens, which is about being left alone rather than being wild. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wild:ye-fang",
-    "pageId": "wild",
-    "sectionKey": "ye-fang",
-    "label": "Ye fang on a label",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wild"
-    },
-    "terms": [
-      {
-        "original": "野放",
-        "pinyin": "yěfàng",
-        "gloss": "let go wild; planted trees left untended"
-      },
-      {
-        "original": "野生",
-        "pinyin": "yěshēng",
-        "gloss": "wild"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ye fang on a wild tea's label",
-    "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wu-yi:definition",
-    "pageId": "wu-yi",
-    "sectionKey": "definition",
-    "label": "A Fujian name in Taiwan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wu-yi"
-    },
-    "terms": [
-      {
-        "original": "武夷",
-        "pinyin": "wu yi",
-        "gloss": "the Wuyi Mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Taiwan cultivar Wu Yi",
-    "text": "In Taiwan, Wu Yi can mean a particular tea plant: an oolong bush brought from China that carries the name of the mountains in northern Fujian. It belongs to the Chinese small leaf type and is listed for Baozhong and oolong. The name on its own is no sign that a tea came from the Wuyi Mountains, and the bush is not the same thing as Wuyi rock oolong.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wu-yi:gardens",
-    "pageId": "wu-yi",
-    "sectionKey": "gardens",
-    "label": "Where it turns up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wu-yi"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Plantings of this cultivar in Taiwan",
-    "text": "It is a minor bush today. Growers in Muzha, the Tieguanyin hills of Taipei, plant a little of it beside Four Seasons Spring and Mei Zhan so that the whole picking does not fall in the same two weeks. It also grows in Pinglin and, less often, around Beipu, where it is sometimes called Da Ye, big leaf. Its leaf is only larger than that of other Taiwan bushes, not large leaf tea in the botanical sense.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p7",
-      "wikipedia-zh-taiwan-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wu-yi:relatives-why",
-    "pageId": "wu-yi",
-    "sectionKey": "relatives-why",
-    "label": "What the DNA says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "wu-yi"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic placement of the cultivar and related accessions",
-    "text": "The name invites a guess that this is one of the familiar bushes of Wuyi, Shui Xian perhaps, which Taiwan also imported. The research station keeps the two apart, as separate introductions from China. A 2014 study compared 55 of its teas at 39 points in their DNA, and Wu Yi fell in the same branch as Qing Xin, Si Ji Chun and Bai Mao Hou, three of the island's oolong bushes. Nor is Wu Yi a single thing. A 2017 list of the island's varieties has a white heart and a red heart Wu Yi beside the plain one.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "lee-its2-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wudong-mountain-chaozhou:altitude-why",
-    "pageId": "wudong-mountain-chaozhou",
-    "sectionKey": "altitude-why",
-    "label": "What height does, and does not do",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "岭头单丛",
-        "pinyin": "Lingtou dancong",
-        "gloss": "the plant used in the 2022 study"
-      }
-    ],
-    "rev": 1,
-    "scope": "Studies of altitude in Chaozhou Dancong",
-    "text": "Height changes the leaf, though not along one straight line. A 2022 study took one plant, Lingtou, from about 250, 560 and 810 metres. Linalool and geraniol, both floral, and hotrienol, which smells of honey, all rose with altitude, and the higher leaf had more of the building block that linalool is made from. A 2025 study of four old Dancong gardens, from 578 to about 1,130 metres, found something less tidy. The lowest garden and the highest had the most aroma in the fresh leaf, and the two between them had the least. Most of the taste compounds differed little, and the minerals in the leaf seemed to matter as much as the metres. So a high garden is a promise of cool air and slow growth, and not of more of everything.",
-    "sourceIds": [
-      "dancong-gardens-2025",
-      "wang-lingtou-2022"
     ],
     "reviewState": "approved"
   }

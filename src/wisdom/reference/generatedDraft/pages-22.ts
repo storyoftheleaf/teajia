@@ -5,6 +5,161 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "zhao-an-county-fujian",
+    "slug": "zhao-an-county-fujian",
+    "kind": "tea_area",
+    "label": "Zhao'an",
+    "visibility": "public",
+    "nativeName": "诏安县",
+    "parentId": "fujian",
+    "leaf": "oolong",
+    "sourceIds": [
+      "wiki-baxian-zh",
+      "wiki-zhaoan-zh",
+      "zhaoan-baxian-turning-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The southern tip of Fujian",
+        "sourceIds": [
+          "wiki-zhaoan-zh"
+        ]
+      },
+      {
+        "key": "baxian-bush-history",
+        "label": "Home of the Ba Xian bush",
+        "sourceIds": [
+          "wiki-baxian-zh"
+        ]
+      },
+      {
+        "key": "turning-why",
+        "label": "What harder turning does",
+        "sourceIds": [
+          "zhaoan-baxian-turning-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhejiang",
+    "slug": "zhejiang",
+    "kind": "major_region",
+    "label": "Zhejiang",
+    "visibility": "public",
+    "nativeName": "浙江",
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-en-anji-bai-cha-2026",
+      "wikipedia-en-zhejiang-2026",
+      "wikipedia-longjing-en",
+      "wikipedia-zh-zhejiang-2026",
+      "zisun-zhwiki"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Hills behind a long coast",
+        "sourceIds": [
+          "wikipedia-en-zhejiang-2026"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "A green tea province",
+        "sourceIds": [
+          "wikipedia-en-anji-bai-cha-2026",
+          "wikipedia-longjing-en"
+        ]
+      },
+      {
+        "key": "lu-yu-history",
+        "label": "Where the first book of tea was finished",
+        "sourceIds": [
+          "wikipedia-zh-zhejiang-2026",
+          "zisun-zhwiki"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhen-pin",
+    "slug": "zhen-pin",
+    "kind": "leaf_grade",
+    "label": "Zhen Pin",
+    "visibility": "draft",
+    "nativeName": "珍品",
+    "parentId": "tieguanyin",
+    "classOf": "tieguanyin",
+    "leaf": "oolong-rolled",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhen Pin means",
+        "sourceIds": []
+      },
+      {
+        "key": "how-graded",
+        "label": "How Tieguanyin is graded",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-sits",
+        "label": "Where Zhen Pin sits",
+        "sourceIds": []
+      },
+      {
+        "key": "names-vary",
+        "label": "Grade names vary by seller",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhenghe",
+    "slug": "zhenghe",
+    "kind": "major_region",
+    "label": "Zhenghe",
+    "visibility": "public",
+    "nativeName": "政和",
+    "parentId": "fujian",
+    "leaf": "white",
+    "sourceIds": [
+      "wikipedia-zh-zhenghe-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Zhenghe is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Zhenghe is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "zhenghe-and-fuding",
+        "label": "Zhenghe and Fuding",
+        "sourceIds": []
+      },
+      {
+        "key": "zhenghe-gongfu",
+        "label": "Zhenghe Gongfu",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Zhenghe's tea story is told",
+        "sourceIds": [
+          "wikipedia-zh-zhenghe-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "zhenghe-da-bai",
     "slug": "zhenghe-da-bai",
     "kind": "cultivar",
@@ -397,6 +552,46 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Zhudong and Oriental Beauty",
         "sourceIds": [
           "wikipedia-zh-taiwan-tea"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhulan-scented",
+    "slug": "zhulan-scented",
+    "kind": "leaf_grade",
+    "label": "Zhulan scented tea",
+    "visibility": "public",
+    "nativeName": "珠蘭花茶",
+    "classOf": "any",
+    "leaf": "green",
+    "sourceIds": [
+      "cnr-voice-of-flowers-zhulan-2019",
+      "paper-huizhou-steles-2023",
+      "sohu-zhulan-huizhou-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The flower like a grain of millet",
+        "sourceIds": [
+          "cnr-voice-of-flowers-zhulan-2019",
+          "sohu-zhulan-huizhou-2023"
+        ]
+      },
+      {
+        "key": "stone-story",
+        "label": "A hundred stalks must weigh four ounces",
+        "sourceIds": [
+          "paper-huizhou-steles-2023"
+        ]
+      },
+      {
+        "key": "home-story",
+        "label": "What he brought home",
+        "sourceIds": [
+          "paper-huizhou-steles-2023",
+          "sohu-zhulan-huizhou-2023"
         ]
       }
     ]

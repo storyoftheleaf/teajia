@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "oolong-storage-2021",
+    "publisher": "Molecules",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Widely Targeted Metabolomics Analysis Reveals Great Changes in Nonvolatile Metabolites of Oolong Teas during Long-Term Storage",
+    "author": "",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658923/"
+  },
+  {
+    "sourceId": "oolong-wounding-2021",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Architecture and Dynamics of the Wounding-Induced Gene Regulatory Network During the Oolong Tea Manufacturing Process",
+    "author": "",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8829136/"
+  },
+  {
+    "sourceId": "oolong-yunnan-fujian-2016",
+    "publisher": "SpringerPlus",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Oolong tea made from tea plants from different locations in Yunnan and Fujian, China showed similar aroma but different taste characteristics (Wang, Lv, Wu, Gao et al.)",
+    "author": "",
+    "publishedDate": "2016-05-10",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864747/"
+  },
+  {
     "sourceId": "osmanthus-black-2026",
     "publisher": "Food Chemistry: X",
     "publisherRoleLabel": "Original research",
@@ -77,6 +104,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://m.thepaper.cn/newsDetail_forward_3273848"
   },
   {
+    "sourceId": "paper-huizhou-steles-2023",
+    "publisher": "Shanghai Review of Books, The Paper",
+    "publisherRoleLabel": "History essay",
+    "title": "History cut into stone: the steles of Huizhou",
+    "author": "Wang Zhenzhong",
+    "publishedDate": "2023",
+    "url": "https://www.thepaper.cn/newsDetail_forward_21777080"
+  },
+  {
     "sourceId": "paper-laoshan-spring-2020",
     "publisher": "Laoshan district news, on The Paper",
     "publisherRoleLabel": "News feature",
@@ -111,6 +147,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024",
     "url": "https://m.thepaper.cn/newsDetail_forward_27211430"
+  },
+  {
+    "sourceId": "paper-pan-huajin-2021",
+    "publisher": "Xinhui district news, on The Paper",
+    "publisherRoleLabel": "Profile",
+    "title": "The tangerine peel man",
+    "author": "",
+    "publishedDate": "2021-12-28",
+    "url": "https://m.thepaper.cn/baijiahao_16049762"
+  },
+  {
+    "sourceId": "paper-shen-jialu-flowers-2021",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "Essay",
+    "title": "Flowers and tea lean on each other",
+    "author": "Shen Jialu",
+    "publishedDate": "2021-09-25",
+    "url": "https://www.thepaper.cn/newsDetail_forward_14657226"
   },
   {
     "sourceId": "paper-tongmu-park-2019",
@@ -725,6 +779,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.sina.com.cn/s/blog_53963c2b0102y13d.html"
   },
   {
+    "sourceId": "sina-lychee-tea-siyi-2015",
+    "publisher": "Siyi Tea House blog, on Sina",
+    "publisherRoleLabel": "Tea history essay",
+    "title": "Fruit and tea: a few things about lychee red",
+    "author": "",
+    "publishedDate": "2015-05-18",
+    "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vpav.html"
+  },
+  {
     "sourceId": "sina-mansong-tears-2017",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -840,68 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
-  },
-  {
-    "sourceId": "sina-zhen-chun-ya-lin",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea collector",
-    "title": "Zhen Chun Ya, with an interview with Lin Zongqi",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_70a43ce2010180rm.html"
-  },
-  {
-    "sourceId": "six-tea-mountains-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Six Great Tea Mountains; Tribute tea)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
-  },
-  {
-    "sourceId": "six-tea-mountains-names-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Six Great Tea Mountains)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
-  },
-  {
-    "sourceId": "sohu-an-cha-2017",
-    "publisher": "Kuanggu Culture, on Sohu",
-    "publisherRoleLabel": "History feature",
-    "title": "Looking for forgotten An Cha",
-    "author": "",
-    "publishedDate": "2017-01-04",
-    "url": "https://www.sohu.com/a/123407756_559413"
-  },
-  {
-    "sourceId": "sohu-anji-white-story-2018",
-    "publisher": "Aijuyou, on Sohu",
-    "publisherRoleLabel": "Local history essay",
-    "title": "The long story of Anji white tea",
-    "author": "",
-    "publishedDate": "2018-08-16",
-    "url": "https://www.sohu.com/a/247560012_100058763"
-  },
-  {
-    "sourceId": "sohu-bailin-2018",
-    "publisher": "Cross-Strait Tea Exchange Association, on Sohu",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Where Bailin Gongfu comes from",
-    "author": "",
-    "publishedDate": "2018-12-05",
-    "url": "https://www.sohu.com/a/279933785_99921346"
-  },
-  {
-    "sourceId": "sohu-baishaxi-qianliang-2021",
-    "publisher": "Baishaxi tea factory, on Sohu",
-    "publisherRoleLabel": "Factory history",
-    "title": "The thousand tael roll at Baishaxi",
-    "author": "",
-    "publishedDate": "2021-08-31",
-    "url": "https://www.sohu.com/a/486753228_99926623"
   }
 ];

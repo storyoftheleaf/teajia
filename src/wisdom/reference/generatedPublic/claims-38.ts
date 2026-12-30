@@ -3,6 +3,247 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "phongsali:border-story",
+    "pageId": "phongsali",
+    "sectionKey": "border-story",
+    "label": "The trees that ended up in another country",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phongsali"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Phongsali and the farmer Insay, as told in 2012 and 2015.",
+    "text": "The large-leaf trees don't stop at the Chinese line. The old name for leaf from the other side was border tea, and it was meant as an insult.\n\nPhongsali is the far north of Laos, pushed up between Yunnan and Vietnam. It was once part of Xishuangbanna. When the French drew their border, the trees ended up in another country.\n\nIn the village of Ban Payasi, at 1,500 metres, a farmer named Insay had tea trees said to be 300 to 400 years old. Reaching him took about three days, much of it by river. Some Russian tea lovers found him and helped carry his tea to the world. Because buyers looked down on border tea, the big money that changed Yunnan's villages stayed away for years.",
+    "sourceIds": [
+      "global-tea-hut-2012-11-p02",
+      "global-tea-hut-2015-10-p03"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phongsali:caravan-history",
+    "pageId": "phongsali",
+    "sectionKey": "caravan-history",
+    "label": "On the road out of Yiwu",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phongsali"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The old caravan road from Yiwu through Phongsali.",
+    "text": "One of the old roads out of Yiwu came through here. Horse caravans carried pu'er to Phongsali, then on to Hanoi, where a train took it to the sea at Haiphong.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phongsali:where-it-is",
+    "pageId": "phongsali",
+    "sectionKey": "where-it-is",
+    "label": "Where Phongsali is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phongsali"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Where the province is, its capital and weather.",
+    "text": "Phongsali is the northernmost province of Laos, with Yunnan on one side and Vietnam on the other. Its capital, also called Phongsali, sits on the slopes of a mountain named Phu Fa, 1,625 metres high. Winters are cold and foggy, summers warm and rainy.",
+    "sourceIds": [
+      "global-tea-hut-2015-10-p03"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phou-san:emperor-legend",
+    "pageId": "phou-san",
+    "sectionKey": "emperor-legend",
+    "label": "Three stories about an emperor",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Phou San has three legends, and there is a Chinese court in each of them. In the first, the tea reached the emperor two hundred years ago, and he liked it so much that he sent for more. The second turns the road around: the emperor sent the seed here, as a gift, and that is how the trees began. In the third, a French trader posted a sample to the Empress Dowager in the last years of the old China.\n\nNone of them has a paper to prove it. What is known starts later. In the early 1930s, when Laos was a French colony, an agronomist named du Pasquier was sent to find the wild tea and judge whether there was money in it.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phou-san:war-history",
+    "pageId": "phou-san",
+    "sectionKey": "war-history",
+    "label": "What the old trees stood through",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 1960s and 1970s Xieng Khouang was the most heavily bombed province in Laos. How much of it fell on the mountain itself we don’t know. But any tree on Phou San that is a hundred years old was already standing then.",
+    "sourceIds": [
+      "wikipedia-xiangkhouang-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phou-san:where-it-is",
+    "pageId": "phou-san",
+    "sectionKey": "where-it-is",
+    "label": "Where Phou San is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of the tea trees stand wild in the forest, and a few are said to be several hundred years old. Others grow in gardens, planted with seed from the wild ones.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phou-san:whole-trees",
+    "pageId": "phou-san",
+    "sectionKey": "whole-trees",
+    "label": "When buyers wanted the whole tree",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Chinese traders buy most of the tea from this province, and much of it leaves as fresh leaf. For a time some of them bought whole trees as well.\n\nThe province now counts its old trees, more than 300,000 by its own figures, and has begun putting a label on them one at a time. The villages have been planting too. In 2015 and 2016, 63 families put 93,000 young tea plants in the ground.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pinghe-county-fujian:grades-why",
+    "pageId": "pinghe-county-fujian",
+    "sectionKey": "grades-why",
+    "label": "What separates the grades",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinghe"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Six competition samples of different grades.",
+    "text": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. ",
+    "sourceIds": [
+      "baiyaqilan-grades-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pinghe-county-fujian:the-teas",
+    "pageId": "pinghe-county-fujian",
+    "sectionKey": "the-teas",
+    "label": "An oolong county",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白芽奇兰",
+        "pinyin": "bai ya qi lan",
+        "gloss": "White Bud Qi Lan"
+      },
+      {
+        "original": "黄旦",
+        "pinyin": "huang dan",
+        "gloss": "Huang Dan"
+      },
+      {
+        "original": "奇兰",
+        "pinyin": "qi lan",
+        "gloss": "Qi Lan"
+      },
+      {
+        "original": "八仙茶",
+        "pinyin": "ba xian cha",
+        "gloss": "Eight Immortals"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas of the county.",
+    "text": "Pinghe is chiefly an oolong county, growing Huang Dan, Qi Lan and Ba Xian. The name it is known by beyond the county is Bai Ya Qi Lan, White Bud Qi Lan, an oolong that is withered, turned, fired, rolled, rolled again in cloth and then roasted. The county runs its own quality contest for it, which drew 215 entries at the seventeenth round in 2024.",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "wikipedia-zh-pinghe"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pinghe-county-fujian:where-it-is",
+    "pageId": "pinghe-county-fujian",
+    "sectionKey": "where-it-is",
+    "label": "Hill county of south western Zhangzhou",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinghe"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Position and crops.",
+    "text": "Pinghe is a county in the south west of Zhangzhou in southern Fujian, on the Guangdong side, with Zhao'an to the south. Most people speak Southern Min, with Hakka the second tongue. The county grows the Guanxi pomelo, a protected fruit, as well as tea.",
+    "sourceIds": [
+      "wikipedia-zh-pinghe"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "pinglin-district-new-taipei:history",
     "pageId": "pinglin-district-new-taipei",
     "sectionKey": "history",
@@ -720,229 +961,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2017-08-p3",
       "purple-leaf-multiomics-2024",
       "ziyan-uv-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "purple-bud:definition",
-    "pageId": "purple-bud",
-    "sectionKey": "definition",
-    "label": "What purple bud means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫芽",
-        "pinyin": "zi ya",
-        "gloss": "purple bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the term",
-    "text": "Zi ya, purple bud, describes the leaf: young shoots that come up purple instead of green. It is a word about the plant, not a kind of tea and not one cultivar, and purple leaf turns up in most families of tea. In Yunnan it appears wherever trees are raised from seed and so left free to vary. On most such trees the purple buds slowly turn green as they open into mature leaves.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "purple-bud:history",
-    "pageId": "purple-bud",
-    "sectionKey": "history",
-    "label": "From nuisance to name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫者上",
-        "pinyin": "zi zhe shang",
-        "gloss": "purple ones are superior"
-      },
-      {
-        "original": "紫笋",
-        "pinyin": "zi sun",
-        "gloss": "purple bamboo shoot, a Zhejiang green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Changing value of purple leaf and the Lu Yu line",
-    "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zisun-zhwiki"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "purple-bud:notice",
-    "pageId": "purple-bud",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of purple bud teas",
-    "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "purple-bud:picking",
-    "pageId": "purple-bud",
-    "sectionKey": "picking",
-    "label": "A few shoots to a tree",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Scarcity and picking of natural purple shoots",
-    "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "purple-bud:relatives",
-    "pageId": "purple-bud",
-    "sectionKey": "relatives",
-    "label": "Three purples",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫娟",
-        "pinyin": "zi juan",
-        "gloss": "purple beauty cultivar"
-      },
-      {
-        "original": "野生紫",
-        "pinyin": "ye sheng zi",
-        "gloss": "wild purple"
-      }
-    ],
-    "rev": 1,
-    "scope": "Purple bud against Zi Juan and wild purple",
-    "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-dan:aroma",
-    "pageId": "qi-dan",
-    "sectionKey": "aroma",
-    "label": "Flowers and fruit in the roast",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-dan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-dan:definition",
-    "pageId": "qi-dan",
-    "sectionKey": "definition",
-    "label": "A bush that comes up red",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-dan"
-    },
-    "terms": [
-      {
-        "original": "奇丹",
-        "pinyin": "qí dān",
-        "gloss": "rare red"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the spring shoots look, and its tie to Da Hong Pao",
-    "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-dan:story",
-    "pageId": "qi-dan",
-    "sectionKey": "story",
-    "label": "The stand-in for Da Hong Pao",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-dan"
-    },
-    "terms": [
-      {
-        "original": "奇丹",
-        "pinyin": "qí dān",
-        "gloss": "rare red"
-      }
-    ],
-    "rev": 1,
-    "scope": "Accounts of the temple, Lin Fuquan and Zhang Tianfu; they differ and the page says so",
-    "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-lan:definition",
-    "pageId": "qi-lan",
-    "sectionKey": "definition",
-    "label": "A southern Fujian orchid",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-lan"
-    },
-    "terms": [
-      {
-        "original": "奇兰",
-        "pinyin": "qilan",
-        "gloss": "wondrous orchid"
-      }
-    ],
-    "rev": 1,
-    "scope": "identity, name and home",
-    "text": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wikipedia-zh-pinghe"
     ],
     "reviewState": "approved"
   }

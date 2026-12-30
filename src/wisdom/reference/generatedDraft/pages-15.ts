@@ -5,6 +5,67 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "qi-lan",
+    "slug": "qi-lan",
+    "kind": "cultivar",
+    "label": "Qi Lan",
+    "visibility": "public",
+    "nativeName": "奇兰",
+    "growsIn": "fujian",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "global-tea-hut-2018-08-p23",
+      "minnan-varieties-2026",
+      "plants-altitude-2025",
+      "qilan-wuyi-hainan-2026",
+      "wikipedia-qilan",
+      "wikipedia-zh-pinghe"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A southern Fujian orchid",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "wikipedia-zh-pinghe"
+        ]
+      },
+      {
+        "key": "white-bud",
+        "label": "The white-budded Pinghe one",
+        "sourceIds": [
+          "baiyaqilan-grades-2026",
+          "minnan-varieties-2026"
+        ]
+      },
+      {
+        "key": "travels",
+        "label": "Up into Wuyi and south to Hainan",
+        "sourceIds": [
+          "qilan-wuyi-hainan-2026",
+          "wikipedia-qilan"
+        ]
+      },
+      {
+        "key": "place-why",
+        "label": "The same bush, higher up",
+        "sourceIds": [
+          "plants-altitude-2025",
+          "qilan-wuyi-hainan-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What to notice",
+        "sourceIds": [
+          "baiyaqilan-grades-2026",
+          "wikipedia-qilan"
+        ]
+      }
+    ]
+  },
+  {
     "id": "qi-men-zhong",
     "slug": "qi-men-zhong",
     "kind": "cultivar",
@@ -624,6 +685,46 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "rose-red",
+    "slug": "rose-red",
+    "kind": "tea_type",
+    "label": "Rose red",
+    "visibility": "public",
+    "nativeName": "玫瑰紅茶",
+    "parentId": "red",
+    "madeIn": [
+      "guangdong"
+    ],
+    "leaf": "red",
+    "sourceIds": [
+      "sohu-suzhou-rose-2024",
+      "sohu-tea-terms-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Red tea and fresh roses",
+        "sourceIds": [
+          "sohu-tea-terms-2023"
+        ]
+      },
+      {
+        "key": "snob-story",
+        "label": "A flower for eating, not for wearing",
+        "sourceIds": [
+          "sohu-suzhou-rose-2024"
+        ]
+      },
+      {
+        "key": "linger-story",
+        "label": "The flower that keeps you hanging about",
+        "sourceIds": [
+          "sohu-suzhou-rose-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "rou-gui",
     "slug": "rou-gui",
     "kind": "cultivar",
@@ -858,80 +959,6 @@ export const PART: readonly DraftReferencePage[] = [
           "japan-breeding-review-2026",
           "japan-ssr-parentage-2021"
         ]
-      }
-    ]
-  },
-  {
-    "id": "saitama-prefecture",
-    "slug": "saitama-prefecture",
-    "kind": "tea_area",
-    "label": "Saitama",
-    "visibility": "public",
-    "nativeName": "埼玉県",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "wikipedia-en-iruma-2026",
-      "wikipedia-en-sayama-tea-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Sayama tea grows",
-        "sourceIds": [
-          "wikipedia-en-iruma-2026",
-          "wikipedia-en-sayama-tea-2026"
-        ]
-      },
-      {
-        "key": "cold",
-        "label": "Tea near its northern edge",
-        "sourceIds": [
-          "wikipedia-en-sayama-tea-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Lost and revived",
-        "sourceIds": [
-          "wikipedia-en-sayama-tea-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "samidori",
-    "slug": "samidori",
-    "kind": "cultivar",
-    "label": "Samidori",
-    "visibility": "public",
-    "nativeName": "さみどり",
-    "growsIn": "uji",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Samidori is",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Its children",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

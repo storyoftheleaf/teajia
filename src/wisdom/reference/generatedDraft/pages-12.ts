@@ -5,6 +5,102 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mei-zhan",
+    "slug": "mei-zhan",
+    "kind": "cultivar",
+    "label": "Mei Zhan",
+    "visibility": "public",
+    "nativeName": "梅占",
+    "growsIn": "anxi",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2018-08-p4",
+      "he-suitability-2022",
+      "lin-meizhan-2022",
+      "ou-meizhan-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "One bush, many teas",
+        "sourceIds": [
+          "he-suitability-2022"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A name read off a doorway",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "global-tea-hut-2018-08-p4"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "Upright, with long joints",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "Where it shows up",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "lin-meizhan-2022"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "A scent that follows the bush",
+        "sourceIds": [
+          "he-suitability-2022",
+          "ou-meizhan-2025"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "ou-meizhan-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meiryoku",
+    "slug": "meiryoku",
+    "kind": "cultivar",
+    "label": "Meiryoku",
+    "visibility": "public",
+    "nativeName": "めいりょく",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Meiryoku is",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "What growers see in it",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage-why",
+        "label": "A father who may not be the one on record",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
     "id": "meitan-cuiya",
     "slug": "meitan-cuiya",
     "kind": "tea_type",
@@ -871,66 +967,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2016-05-p33",
           "japan-breeding-review-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mo-li-xiang-dancong",
-    "slug": "mo-li-xiang-dancong",
-    "kind": "cultivar",
-    "label": "Mo Li Xiang Dancong",
-    "visibility": "public",
-    "nativeName": "茉莉香单丛",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Jasmine without the flower",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "moc-chau-son-la",
-    "slug": "moc-chau-son-la",
-    "kind": "tea_area",
-    "label": "Moc Chau",
-    "visibility": "public",
-    "nativeName": "木州",
-    "parentId": "northern-vietnam-highlands",
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-moc-chau",
-      "wikipedia-son-la"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Moc Chau is",
-        "sourceIds": [
-          "wikipedia-moc-chau",
-          "wikipedia-son-la"
-        ]
-      },
-      {
-        "key": "plateau",
-        "label": "A cool plateau between two rivers",
-        "sourceIds": [
-          "wikipedia-moc-chau"
-        ]
-      },
-      {
-        "key": "tea-and-people",
-        "label": "Green hills and their people",
-        "sourceIds": [
-          "wikipedia-moc-chau"
         ]
       }
     ]

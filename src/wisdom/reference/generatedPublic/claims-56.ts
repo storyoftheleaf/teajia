@@ -3,6 +3,440 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "yi-ji:leaf",
+    "pageId": "yi-ji",
+    "sectionKey": "leaf",
+    "label": "What is in the grade",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "leaf standard in one study, and its limits",
+    "text": "In that study, premium leaf was mainly one bud with one leaf, first grade one bud with two, second grade one bud with three and third grade one bud with four. All four came from one cultivar, one year and one growing area, Anhua. Those counts describe one graded set. Makers do not all draw the lines in the same place, so first grade from two of them need not look alike.",
+    "sourceIds": [
+      "food-chemistry-x-fu-brick-grade-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-ji:other-meanings",
+    "pageId": "yi-ji",
+    "sectionKey": "other-meanings",
+    "label": "First grade on other teas",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "other numbered grade schemes",
+    "text": "The same two characters are a grade name well beyond Hunan, and each scheme sets its own lines. In pu'er the grade numbers follow leaf size, with low numbers for buds and small leaves, and factories have not all drawn them alike. First grade on another kind of tea follows that tea's rules, not Anhua's.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yihong:definition",
+    "pageId": "yihong",
+    "sectionKey": "definition",
+    "label": "What Yihong is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "hunan",
+        "yichang",
+        "enshi"
+      ],
+      "name_any": [
+        "yihong",
+        "yi hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "宜红",
+        "pinyin": "yí hóng",
+        "gloss": "Yi red"
+      },
+      {
+        "original": "宜昌",
+        "pinyin": "yíchāng",
+        "gloss": "Yichang"
+      },
+      {
+        "original": "宜市",
+        "pinyin": "yí shì",
+        "gloss": "Yishi, now part of Hupingshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The red tea of the mountains where Hubei and Hunan meet, a poor, steep country west of Dongting Lake. The leaf is thin and dark with some gold, the cup is red and brisk. When it cools it often turns cloudy, and tea people take that as a good sign.\n\nYi is for Yishi, the small town in Hunan where the man who gave it the name had his tea house. It is for Yichang too, the river port in Hubei, because all these hills counted as Yichang tea country. Another town, Yuyangguan in Hubei, says it was making red tea long before him, with a merchant from Guangdong in 1824.",
+    "sourceIds": [
+      "shimen-taihehe-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yihong:lu-story",
+    "pageId": "yihong",
+    "sectionKey": "lu-story",
+    "label": "Empty hands",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "hunan",
+        "yichang",
+        "enshi"
+      ],
+      "name_any": [
+        "yihong",
+        "yi hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "卢次伦",
+        "pinyin": "lú cìlún",
+        "gloss": "Lu Cilun"
+      },
+      {
+        "original": "泰和合",
+        "pinyin": "tài hé hé",
+        "gloss": "Taihehe, his tea house"
+      },
+      {
+        "original": "空手来，空手去",
+        "pinyin": "kōng shǒu lái, kōng shǒu qù",
+        "gloss": "empty hands coming, empty hands going"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lu Cilun came to these mountains in 1889 to dig copper. He was from Xiangshan in Guangdong, the same village as Sun Yat-sen. The mine failed. He was stuck in Yishi, a small place at the end of a goat path, and one day the owner of a shop gave him a cup of the local tea.\n\nHe went home for money and came back with a plan. The farmers made a plain tea for themselves. He wanted red, for England. They didn’t trust it. So he told them that if they lost anything by it, he would pay. He brought masters from Keemun to teach them.\n\nIt worked. By the third year he was buying across the border in five counties of Hubei as well. He called the house Taihehe. There was still no road, so he built one, hundreds of kilometres of stone slabs wide enough for a sedan chair and a horse to pass, and blew up the rocks in the river that wrecked the boats. A thousand mules carried his tea. He paid for a school, free ferries, rice in bad years and coffins for the poor.\n\nOnce the English buyers in Hankou tried to force his price down. He burned the whole shipment on the wharf.\n\nIn 1916 bandits came, three times. The last time there were five hundred of them. They burned the tea house and half the street and seized his whole family. Meanwhile India was selling more tea than China.\n\nIn 1917 he left the tea house in the care of his best pupil and got on a boat with his family. Several hundred people came down to the river. He never came back. When he died in Guangdong in 1929 the pupil sent a couplet for the funeral. He came with empty hands, it said, and he left with empty hands.",
+    "sourceIds": [
+      "shimen-taihehe-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yihong:song-of-the-sorters",
+    "pageId": "yihong",
+    "sectionKey": "song-of-the-sorters",
+    "label": "The town that sang",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "hunan",
+        "yichang",
+        "enshi"
+      ],
+      "name_any": [
+        "yihong",
+        "yi hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "拣茶",
+        "pinyin": "jiǎn chá",
+        "gloss": "sorting tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The sorting room was the noisy part of Taihehe. Everyone was welcome, women, old people, children of six or seven. You picked stalks out of the tea, got a counter for each tray, and changed the counters for money the same evening. And they sang while they did it.\n\nLu thought the songs people sang in the fields were too rude. So he had new words written to the old tunes. He also brought fiddles and flutes from Guangdong, and an opera company, and rebuilt the stage by the temple. Some of those songs are still sung.",
+    "sourceIds": [
+      "shimen-taihehe-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yilan-county:rain-why",
+    "pageId": "yilan-county",
+    "sectionKey": "rain-why",
+    "label": "Why it rains so much",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蘭雨",
+        "pinyin": "lan yu",
+        "gloss": "Yilan rain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Orographic rain on the Lanyang plain",
+    "text": "Yilan has been known for rain since old times, and an island proverb sets Hsinchu's wind beside Yilan's rain. The cause is the shape of the land. The plain lies like a dustpan, open to the sea and walled behind, so moist air driven in, above all by the winter northeast monsoon, has nowhere to go but up, where it cools and drops its water.",
+    "sourceIds": [
+      "wikipedia-zh-yilan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yilan-county:tea-and-district",
+    "pageId": "yilan-county",
+    "sectionKey": "tea-and-district",
+    "label": "Tea areas and their ties north",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "素馨茶",
+        "pinyin": "su xin cha",
+        "gloss": "Suxin tea of Dongshan"
+      },
+      {
+        "original": "玉蘭茶",
+        "pinyin": "yu lan cha",
+        "gloss": "Yulan tea of Datong"
+      },
+      {
+        "original": "冬山",
+        "pinyin": "dong shan",
+        "gloss": "Dongshan township"
+      },
+      {
+        "original": "大同",
+        "pinyin": "da tong",
+        "gloss": "Datong township"
+      },
+      {
+        "original": "三星",
+        "pinyin": "san xing",
+        "gloss": "Sanxing township"
+      },
+      {
+        "original": "礁溪",
+        "pinyin": "jiao xi",
+        "gloss": "Jiaoxi township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yilan tea townships and history",
+    "text": "The county's gardens are mostly in four townships: Dongshan, Datong, Sanxing and Jiaoxi. Dongshan's tea often goes by the name Suxin and Datong's mountain tea by the name Yulan. The county's ties run north over the hills: under Qing and Japanese rule Yilan was counted in one tea district with Taipei, Taoyuan, Hsinchu and Miaoli.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yilan-county:where-it-is",
+    "pageId": "yilan-county",
+    "sectionKey": "where-it-is",
+    "label": "A plain ringed by mountains",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Yilan County geography",
+    "text": "Yilan is in the northeast, over the hills from Taipei. Its heart is the Lanyang plain, closed by mountains on three sides and open to the Pacific on the fourth, with the Xueshan Range to the west. Tea grows around the edges, where the plain climbs into the hills.",
+    "sourceIds": [
+      "wikipedia-zh-yilan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ying-xiang:definition",
+    "pageId": "ying-xiang",
+    "sectionKey": "definition",
+    "label": "Welcome fragrance",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ying-xiang"
+    },
+    "terms": [
+      {
+        "original": "迎香",
+        "pinyin": "ying xiang",
+        "gloss": "welcoming fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "TTES 20",
+    "text": "Ying Xiang, welcoming fragrance, is number 20 from Taiwan's tea research station. It belongs to the Chinese small leaf type, was bred for Baozhong and oolong, and has been a protected variety since 2004. Number 19 was released with it that year, and the two share a father.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ying-xiang:made-into",
+    "pageId": "ying-xiang",
+    "sectionKey": "made-into",
+    "label": "Baozhong and red oolong",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ying-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made from TTES 20 in station samples",
+    "text": "Baozhong and oolong are what it was bred for, and it can go well beyond the light end. When station tea makers produced reference teas to the national standard for a 2026 study, they used number 20 for one of the three Wenshan Baozhong batches and for one of the three red oolongs, a far more oxidised style.",
+    "sourceIds": [
+      "hung-taiwan-native-teas-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ying-xiang:parentage",
+    "pageId": "ying-xiang",
+    "sectionKey": "parentage",
+    "label": "Its family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ying-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The pedigree of TTES 20",
+    "text": "The father is Qing Xin, the island's main oolong bush. The mother is a breeding line of the station, number 2022, itself a cross of Da Ye Oolong with a plant chosen from Hankou stock. Every name in that family is a Chinese small leaf tea, with no Assam in it. A 2014 comparison of Taiwan's teas grouped Ying Xiang with Da Ye Oolong and that bush's other descendants, on a different branch from its father.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yingde-red:definition",
+    "pageId": "yingde-red",
+    "sectionKey": "definition",
+    "label": "What Yingde red is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong"
+      ],
+      "name_any": [
+        "yingde",
+        "yinghong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "英德红茶",
+        "pinyin": "yīngdé hóngchá",
+        "gloss": "Yingde red tea"
+      },
+      {
+        "original": "英红九号",
+        "pinyin": "yīnghóng jiǔhào",
+        "gloss": "Yinghong No. 9"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute.\n\nIt grows fast, and its buds are thick with down, which turns gold in the finished tea. The cup is deep red, full and sweet.",
+    "sourceIds": [
+      "paper-yinghong-jinhao",
+      "xinhua-yingde-red-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yingde-red:history",
+    "pageId": "yingde-red",
+    "sectionKey": "history",
+    "label": "A tea that people starting again made their own",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong"
+      ],
+      "name_any": [
+        "yingde",
+        "yinghong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The seed came in 1956, and by 1959 there was red tea to send abroad. For thirty years most of it left the country as broken leaf, tea chopped small.\n\nLi Mingshan, a tea grower there now, was nine when he left Vietnam with his father in September 1978. More than ten thousand ethnic Chinese who had to leave Vietnam were settled on the Yingde tea farm around then. When Li finished school in 1987 he learned tea there, like his father. Four years later the state gave up its hold on buying and selling tea, and Yingde’s trade in broken leaf collapsed. No. 9 was growing in little more than the institute’s own plots. Around 2002 Li gave up and planted fruit.\n\nIn 2008 the city offered farmers No. 9 and free teaching. Many doubted it, because nobody had yet made it pay. Li rented four mu, about a quarter of a hectare, and the leaf sold as soon as it was picked. By 2023 every household in his village was growing tea.",
+    "sourceIds": [
+      "chinanews-li-mingshan-2023",
+      "nanfang-yinghong-2013",
+      "paper-yinghong-jinhao"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yiwu-da-ye-zhong:definition",
+    "pageId": "yiwu-da-ye-zhong",
+    "sectionKey": "definition",
+    "label": "What Yiwu large leaf is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yiwu-da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "易武绿芽茶",
+        "pinyin": "Yìwǔ lǜyá chá",
+        "gloss": "Yiwu green bud tea"
+      },
+      {
+        "original": "易武大叶茶",
+        "pinyin": "Yìwǔ dàyè chá",
+        "gloss": "Yiwu large leaf tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, identity and home of the local variety",
+    "text": "Yiwu large leaf is the local tea tree of Yiwu, in Mengla County, Xishuangbanna. Its Chinese name is Yiwu green bud tea. It belongs to the Assam variety, the large leaf tea of southern Yunnan, and it is a population raised from seed, so it is a family of trees and not one plant copied many times. Green bud describes the shoot. It does not mean green tea: most of the leaf becomes raw pu'er.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "yiwu-da-ye-zhong:history",
     "pageId": "yiwu-da-ye-zhong",
     "sectionKey": "history",
@@ -517,447 +951,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Yongde is a county of Lincang, in western Yunnan. Its own Da Xue Shan, big snow mountain, is one of several in Lincang with that name, and one of the county's townships is called after it. Tea grows here both in old village gardens and in newer plantings. A tea that names the county alone has not said which village or slope it came from.",
     "sourceIds": [
       "wikipedia-zh-yongde-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongde:wild-cousin",
-    "pageId": "yongde",
-    "sectionKey": "wild-cousin",
-    "label": "A wild cousin in the forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大理茶",
-        "pinyin": "Dali cha",
-        "gloss": "Dali tea, Camellia taliensis"
-      }
-    ],
-    "rev": 1,
-    "scope": "wild C. taliensis in Yongde",
-    "text": "Yongde's hills are home to Camellia taliensis, a wild relative of the tea plant, known in Chinese as Dali tea. A 2012 study of the species across its range sampled a population at Tanglishan in the county. It is a different species from the large-leaf bushes of the gardens, though the two can cross: a 2024 genetic study of old Yunnan tea trees found one in ten to be hybrids of the two. So a tea sold as wild may come from a different plant, and the word is worth a question.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "liu-2012-taliensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongxi-huoqing:definition",
-    "pageId": "yongxi-huoqing",
-    "sectionKey": "definition",
-    "label": "Mouse droppings",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jing county",
-        "jingxian",
-        "yongxi",
-        "xuancheng",
-        "anhui"
-      ],
-      "name_any": [
-        "huo qing",
-        "huoqing",
-        "yongxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "湧溪火青",
-        "pinyin": "yǒngxī huǒ qīng",
-        "gloss": "Yongxi Huo Qing"
-      },
-      {
-        "original": "老鼠屎",
-        "pinyin": "lǎoshǔ shǐ",
-        "gloss": "mouse droppings"
-      },
-      {
-        "original": "掰老鍋",
-        "pinyin": "bāi lǎo guō",
-        "gloss": "the long turning in the old pan"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "They’re tiny, hard, dark green beads. They ring when you drop them in a cup, and they sink. In hot water each one opens into two leaves and a bud, like an orchid. The cup is a bright apricot yellow, and it smells of orchids. People there call it lao shu shi, mouse droppings.\n\nIt takes about twenty hours. For twelve to fourteen of them, someone presses, pushes and rolls the leaf round a warm pan by hand. The growers have a line for it: work all day, then add the whole night, till your muscles ache and there’s nothing left in you.\n\nHuo qing looks as if it means fire green. That word huo used to be another one, xia, for this slow turning in the pan. In the dialect of Jing county they sound the same.",
-    "sourceIds": [
-      "sohu-huoqing-2025",
-      "sohu-jingxian-teas-2025",
-      "sohu-liu-kui-huoqing-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongxi-huoqing:hill-story",
-    "pageId": "yongxi-huoqing",
-    "sectionKey": "hill-story",
-    "label": "The wrong hill",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jing county",
-        "jingxian",
-        "yongxi",
-        "xuancheng",
-        "anhui"
-      ],
-      "name_any": [
-        "huo qing",
-        "huoqing",
-        "yongxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "劉奎",
-        "pinyin": "liú kuí",
-        "gloss": "Liu Kui"
-      },
-      {
-        "original": "雲霧罩",
-        "pinyin": "yún wù zhào",
-        "gloss": "the cloud cover"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Liu Kui was called the man who couldn’t be killed. In the 1940s he led a band of guerrillas in the hills of southern Anhui. He was wounded several times, and each time the villagers nursed him.\n\nWhile he was up there he got a taste for their tea, and for one tea most of all. It grew wild halfway up a cliff in Yongxi, where there were monkeys and no path. People let themselves down on ropes to pick it. They called it Yun Wu Zhao, the cloud cover.\n\nAfter the war he was a general, and nearly every spring he bought some. He could tell the real one by looking. Once he asked the two people who made it to come and eat with him, poured them his own Maotai and stood up to drink to them. We’ve drunk with Commander Liu, they told everybody afterwards.\n\nIn 1979 he was in hospital in Shanghai and couldn’t go. Somebody bought him two packets, and his son brought him one. He got out of bed, made a cup and took a sip.\n\nThis isn’t the cloud cover, he said. It’s the wrong hill. Don’t try to fool me.\n\nThey looked into it. There had been only one packet of the real one to be had that year. The other was from the next hill.",
-    "sourceIds": [
-      "sohu-liu-kui-huoqing-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yu-lan-xiang:definition",
-    "pageId": "yu-lan-xiang",
-    "sectionKey": "definition",
-    "label": "The magnolia scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "yu-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "玉兰香",
-        "pinyin": "yu lan xiang",
-        "gloss": "magnolia fragrance"
-      },
-      {
-        "original": "官目石",
-        "pinyin": "guan mu shi",
-        "gloss": "a place name on the mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, meaning and size of the group",
-    "text": "Yu Lan Xiang is the magnolia scent of Phoenix Dancong, one of the ten the trade counts. The flower meant is the white magnolia grown around houses and temples in the south, which has a sweet, high scent. Nothing is added to the leaf. It is one of the smaller families, with only a few named bushes, and the one named most is Guan Mu Shi, called after the place on the mountain where its old tree stood.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yuan-an-luyuan:deer-story",
-    "pageId": "yuan-an-luyuan",
-    "sectionKey": "deer-story",
-    "label": "The deer garden",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "yuan'an",
-        "yuan’an",
-        "yuanan",
-        "hubei",
-        "yichang"
-      ],
-      "name_any": [
-        "luyuan",
-        "lu yuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿苑寺",
-        "pinyin": "lùyuàn sì",
-        "gloss": "the Deer Garden temple"
-      },
-      {
-        "original": "鹿溪",
-        "pinyin": "lù xī",
-        "gloss": "Deer Stream"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Luyuan means deer garden. In Yuan’an, in the west of Hubei, a stream runs down through red cliffs, and herds of deer used to live there. People say the place was never quiet for the sound of them.\n\nIn 1225 a temple was built by the stream and took the name, and the tea took its name from the temple. It was a good name for a temple anyway. The Buddha gave his first teaching in a deer park.",
-    "sourceIds": [
-      "hubei-daily-luyuan-2025",
-      "sohu-ten-yellow-teas-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yuan-an-luyuan:definition",
-    "pageId": "yuan-an-luyuan",
-    "sectionKey": "definition",
-    "label": "A ring with fish roe on it",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "yuan'an",
-        "yuan’an",
-        "yuanan",
-        "hubei",
-        "yichang"
-      ],
-      "name_any": [
-        "luyuan",
-        "lu yuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "環子腳",
-        "pinyin": "huánzi jiǎo",
-        "gloss": "ring feet"
-      },
-      {
-        "original": "魚子泡",
-        "pinyin": "yúzǐ pào",
-        "gloss": "fish roe blisters"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Each leaf dries into a little hook or ring. The shape is known as huanzi jiao, ring feet. The color is a dark green with gold in it, and the surface has tiny blisters like fish roe. It is picked as a bud with one or two leaves, heated in the pan, and left in a closed heap to yellow.\n\nIt smells of cooked chestnuts, and the taste is fresh and thick and turns sweet.",
-    "sourceIds": [
-      "netease-small-yellow-2023",
-      "tea-society-yellow-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yuan-an-luyuan:sleep-story",
-    "pageId": "yuan-an-luyuan",
-    "sectionKey": "sleep-story",
-    "label": "The army of sleep",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "yuan'an",
-        "yuan’an",
-        "yuanan",
-        "hubei",
-        "yichang"
-      ],
-      "name_any": [
-        "luyuan",
-        "lu yuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金田",
-        "pinyin": "jīntián",
-        "gloss": "Jintian"
-      },
-      {
-        "original": "睡魔軍",
-        "pinyin": "shuì mó jūn",
-        "gloss": "the army of the sleep demon"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1883 a monk named Jintian came to the temple to teach. They gave him the tea, and he wrote a poem about it.\n\nIt is the spirit of the mountain and the juice of the rock, he says. One smell of it fills your whole face. It clears the heart and brightens the eyes. And when you sit down to meditate, it beats back the army of sleep.\n\nA monk would see the joke. Mara sent an army of demons to pull the Buddha off his seat. What most people have to fight is their own eyelids.",
-    "sourceIds": [
-      "sohu-yichang-yuanan-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yuchi:assam-planting",
-    "pageId": "yuchi",
-    "sectionKey": "assam-planting",
-    "label": "The Assam planting",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yuchi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "紅茶",
-        "pinyin": "hóngchá",
-        "gloss": "red tea (black tea in English)"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Assam planting at Yuchi. No year is stated. Does not cover other Taiwanese red tea regions.",
-    "text": "Under Japanese rule, the colonial government wanted red tea for export and brought in large leaf Assam tea seeds from India. Trial plantings went in at several sites, and Yuchi was the one that did well. Sources give different years for the seeds and the first plantings, so no single date is safe to quote. The Assam type is the root of Yuchi red tea, and plantings of that type are still called Assam red tea here.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yuchi:decline-and-return",
-    "pageId": "yuchi",
-    "sectionKey": "decline-and-return",
-    "label": "Decline and return",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yuchi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The township's red tea industry over time. Not a statement about prices or any one producer.",
-    "text": "Red tea from Yuchi was an export crop and it faded when it could no longer compete. From the 1970s rising wages made hand picked leaf expensive against red tea from other countries, and many growers moved to oolong or to other crops. The 1999 earthquake hit the township hard, and rebuilding turned attention back to local red tea. Since then a younger generation has returned to grow and make it, and Yuchi is again the first place most people name for Taiwanese red tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yuchi:research-station",
-    "pageId": "yuchi",
-    "sectionKey": "research-station",
-    "label": "The research station",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yuchi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "臺茶18號 紅玉",
-        "pinyin": "Táichá shíbā hào Hóngyù",
-        "gloss": "Taicha 18, Ruby"
-      }
-    ],
-    "rev": 2,
-    "scope": "The Yuchi research station and the cultivars it released (Taicha 8, Taicha 18). Not a statement about every Yuchi tea.",
-    "text": "A tea research station was set up at Yuchi to work on red tea, and the station still stands, now a branch of Taiwan's Tea and Beverage Research Station, as the national service has been called since 2023. Its work after the war gave Yuchi its named cultivars, among them the Assam type Taicha 8 and the later Taicha 18, called Ruby (Hong Yu), a cross of a Taiwanese wild tea with a Burmese large leaf red tea. The cultivar is a separate fact from the place: Yuchi makes red tea from more than one of them.",
-    "sourceIds": [
-      "wikipedia-zh-tbrs-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yuchi:where-it-is",
-    "pageId": "yuchi",
-    "sectionKey": "where-it-is",
-    "label": "Where Yuchi is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yuchi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "魚池",
-        "pinyin": "Yúchí",
-        "gloss": "fish pond; the township name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yuchi Township, Nantou: its location and its tea ground. Not any one tea.",
-    "text": "Yuchi is a township in the middle of Nantou County, in central Taiwan, and it holds Sun Moon Lake. It is a basin of gentle hills around the lake, and its tea is grown mostly on slopes at roughly 600 to 800 metres. Tea from here is often sold under the name Sun Moon Lake, which is the better known name for the same ground.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yuchi:why-red-tea",
-    "pageId": "yuchi",
-    "sectionKey": "why-red-tea",
-    "label": "Why red tea grew here",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yuchi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "紅茶",
-        "pinyin": "hóngchá",
-        "gloss": "red tea (black tea in English)"
-      }
-    ],
-    "rev": 1,
-    "scope": "The land and climate of Yuchi, as the trade compares them to Assam. Does not say any one tea tastes a certain way.",
-    "text": "Taiwan is better known for oolong, so red tea in Yuchi needs a reason, and the reason is the land. The basin is warm and wet, with a lot of mist and cloud, deep reddish soil, and a lake that keeps the weather mild and steady. The trade, and the Japanese tea men who first trialled it, compared this to the Assam country of India, where red tea is made from the large leaf variety. That is why Yuchi became Taiwan's red tea place and not only a place that happens to make some.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yuhua:dark-story",
-    "pageId": "yuhua",
-    "sectionKey": "dark-story",
-    "label": "With the lights off",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "nanjing",
-        "jiangsu"
-      ],
-      "name_any": [
-        "yuhua",
-        "yu hua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "陳盛峰",
-        "pinyin": "chén shèngfēng",
-        "gloss": "Chen Shengfeng"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Chen Shengfeng read about tea in Nanjing in a book when he was at farm school in the 1990s, and went to work at the tea factory where Yuhua began. Each of the old makers did it a little differently, so he learned from all of them.\n\nFor a while he turned off the lights in the room and made the tea in the dark, to train his body and his mind to work as one. The pan is close to 180 degrees.\n\nOne pan takes more than an hour and gives about 120 grams. His son, Chen Luyu, stands next to him and watches.",
-    "sourceIds": [
-      "peoples-daily-yuhua-2025"
     ],
     "reviewState": "approved"
   }

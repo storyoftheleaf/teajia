@@ -5,6 +5,105 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-en-maojian",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Xinyang Maojian tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Xinyang_Maojian_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-nishio-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Nishio",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Nishio"
+  },
+  {
+    "sourceId": "wikipedia-en-puer-city-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er City",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Pu'er_City"
+  },
+  {
+    "sourceId": "wikipedia-en-sayama-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Sayama tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Sayama_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-shoumei-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Shoumei tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Shoumei_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-tea-in-japan-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tea in Japan",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Tea_in_Japan"
+  },
+  {
+    "sourceId": "wikipedia-en-uji-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Uji tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Uji_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-wazuka-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Wazuka",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Wazuka"
+  },
+  {
+    "sourceId": "wikipedia-en-yame-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Yame, Fukuoka",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Yame"
+  },
+  {
+    "sourceId": "wikipedia-en-zhejiang-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhejiang",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Zhejiang"
+  },
+  {
+    "sourceId": "wikipedia-fuding-dabai-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Fuding Dabaicha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E9%BC%8E%E5%A4%A7%E7%99%BD%E8%8C%B6"
+  },
+  {
     "sourceId": "wikipedia-genmaicha-en",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -804,104 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E6%B2%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-uji-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Uji tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%AE%87%E6%B2%BB%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-wazuka-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Wazuka Town",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%92%8C%E6%9D%9F%E7%94%BA"
-  },
-  {
-    "sourceId": "wikipedia-zh-wenshan",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Wenshan Baozhong tea",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%96%87%E5%B1%B1%E5%8C%85%E7%A8%AE%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-xiaguan-tuocha-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Xiaguan Tuocha (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E4%B8%8B%E5%85%B3%E6%B2%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-xintai-factory",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "The Xintai tea factory of Hankou",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E6%B3%B0%E8%8C%B6%E5%8E%82"
-  },
-  {
-    "sourceId": "wikipedia-zh-xinyang",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Xinyang Maojian",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E4%BF%A1%E9%98%B3%E6%AF%9B%E5%B0%96"
-  },
-  {
-    "sourceId": "wikipedia-zh-ya-shi-xiang",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yin Hua Xiang Dancong (Ya Shi Xiang)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%B8%AD%E5%B1%8E%E9%A6%99"
-  },
-  {
-    "sourceId": "wikipedia-zh-yilan",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yilan County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%AE%9C%E8%98%AD%E7%B8%A3"
-  },
-  {
-    "sourceId": "wikipedia-zh-yinji",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mark-era teas (Yinji cha)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%8D%B0%E7%BA%A7%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-yongde-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yongde County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B8%E5%BE%B7%E5%8E%BF"
-  },
-  {
-    "sourceId": "wikipedia-zh-zhejiang-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhejiang Province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B5%99%E6%B1%9F%E7%9C%81"
   }
 ];

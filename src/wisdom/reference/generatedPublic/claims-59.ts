@@ -3,6 +3,454 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "zhengyan-area-wuyi:the-line",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "the-line",
+    "label": "Where the line runs",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "正岩",
+        "pinyin": "zhèng yán",
+        "gloss": "true rock, the core area"
+      },
+      {
+        "original": "半岩",
+        "pinyin": "bàn yán",
+        "gloss": "half rock"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the boundary is drawn",
+    "text": "The edge of the core has moved. About 2016, by Global Tea Hut's account, the local government redrew the line, so that everything inside the road around the park counts as zheng yan, including gardens that used to be sold as half rock. The park covers about 70 square kilometres, and the pits and streams are only a small part of it. Some gardens just outside the line give better tea than the poorer ones inside, among them those beside the busy visitor paths. The name of a ravine therefore tells you more than the word zheng yan does.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p19",
+      "global-tea-hut-2019-09-p37"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhi-lan-xiang:definition",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "definition",
+    "label": "A scent, not one bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "芝兰香",
+        "pinyin": "zhi lan xiang",
+        "gloss": "orchid aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the name covers",
+    "text": "Zhi Lan Xiang, orchid aroma, describes how a Dancong smells. It is shared by several strains, each a plant of its own. Inside one scent group the strains can differ in leaf shape, in how early they are ready to pick and in how strong the fragrance runs. A label that says only Zhi Lan therefore tells you what the tea is expected to smell of, and leaves open which plant it came from. When a strain name stands beside it, that name is the plant.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhi-lan-xiang:notice",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the scent group, not of one lot",
+    "text": "A clear orchid scent, quiet rather than loud, that lasts; a sweet liquor with little drying bite; a smooth feeling in the throat, and a sweetness that returns and stays.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhi-lan-xiang:orchid-why",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "orchid-why",
+    "label": "What makes the orchid",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Compounds reported in Zhi Lan samples",
+    "text": "There is no single orchid molecule. A 2026 study that compared three Dancong plants found its Zhi Lan tea defined mostly by myrcene and ocimene, which smell fresh, green and sweet, by linalool, the note of lily of the valley, and by methyl salicylate, the cool note of wintergreen. An earlier study, from 2020, compared nine scent types. Ocimene stood out in its Zhi Lan too, while nerolidol, a heavier, woody flower note, was the lowest of all nine. The two studies used different leaf and different methods, so the numbers cannot be laid side by side. What they share is a scent built from light molecules that rise quickly from the cup.",
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "he-shaking-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhi-lan-xiang:relatives-why",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "relatives-why",
+    "label": "What the DNA does and does not show",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chloroplast study of 30 Dancong kinds",
+    "text": "If Zhi Lan were one family, its strains should sit together on a family tree. A 2022 study read the whole chloroplast genome of 30 Dancong kinds, and the closest pairs cut across the scent names: Ba Xian paired with Lei Kou Chai, and Jilong Kan with a strain called Lan Ren Xiang. Neither paired with the other, or with the bush sampled as Zhi Lan Xiang. This is thin evidence on its own. Chloroplast DNA passes down the mother’s side only and changes very slowly, all 30 genomes were nearly the same, and the authors ask for nuclear DNA before the tree is drawn for good. But nothing in it points to a single orchid line. The scent is something several bushes arrived at.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhi-lan-xiang:strains",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "strains",
+    "label": "The strains behind it",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "八仙",
+        "pinyin": "ba xian",
+        "gloss": "eight immortals"
+      },
+      {
+        "original": "鸡笼刊",
+        "pinyin": "ji long kan",
+        "gloss": "chicken coop"
+      }
+    ],
+    "rev": 1,
+    "scope": "Strains that carry the scent",
+    "text": "Ba Xian, eight immortals, is the strain most often tied to the name. Jilong Kan, chicken coop, is another. A 2025 study of twelve Dancong strains files both under Zhi Lan Xiang, and lists a bush known simply as Zhi Lan Xiang beside them as a third. Chaozhou naming puts the strain first and the scent after it, as in Jilong Kan Zhi Lan Xiang, so that two orchid teas from different bushes can be told apart.",
+    "sourceIds": [
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhong-cha-pai:definition",
+    "pageId": "zhong-cha-pai",
+    "sectionKey": "definition",
+    "label": "What Zhong Cha Pai means on a cake",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhong-cha-pai"
+    },
+    "terms": [
+      {
+        "original": "中茶牌",
+        "pinyin": "zhōngchápái",
+        "gloss": "Zhong Cha brand; the trademark of the China National Tea Corporation"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the Zhong Cha Pai name means: a brand of the China National Tea Corporation, not a leaf grade. Applies to any tea sold under the mark.",
+    "text": "Zhong Cha Pai means “Zhong Cha brand”. It is the name pu’er drinkers give to tea sold under the mark of the China National Tea Corporation, and it appears on ripe cakes, bricks and loose tea alike. It is a brand, not a grade of leaf: it says nothing about how fine or coarse the tea is, and it is not one of the leaf sorts that ripe pu’er is graded by. The company and its mark are covered on the China National Tea Corporation page.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhong-cha-pai:era",
+    "pageId": "zhong-cha-pai",
+    "sectionKey": "era",
+    "label": "Ask when it was made",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhong-cha-pai"
+    },
+    "terms": [
+      {
+        "original": "中茶",
+        "pinyin": "zhōngchá",
+        "gloss": "China Tea; short name of the China National Tea Corporation"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
+    "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhong-cha-pai:one-character-story",
+    "pageId": "zhong-cha-pai",
+    "sectionKey": "one-character-story",
+    "label": "A company that changed one character",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "zhong-cha-pai"
+    },
+    "terms": [
+      {
+        "original": "茶叶",
+        "pinyin": "cháyè",
+        "gloss": "tea leaf"
+      },
+      {
+        "original": "茶业",
+        "pinyin": "cháyè",
+        "gloss": "the tea trade"
+      }
+    ],
+    "rev": 1,
+    "scope": "The company’s first years, told by Xinhua.",
+    "text": "The mark on the wrapper is a green tea in a ring of red. It is meant to be read as a picture: eight times the character zhong, for China, around the character cha, for tea, so the tea goes out in every direction.\n\nThe company behind it began in November 1949, when the new People's Republic was a few weeks old. Its first manager was Wu Juenong, whom many tea people still call the tea sage of modern times. It was approved as the China Tea Leaf Company. But it was going to run everything, from planting and buying to making and selling, and leaf seemed too small a word. In Chinese, leaf and trade are both pronounced ye. So one character on the sign was changed, and it opened as the China Tea Trade Company.\n\nThe mark came in 1951, the first tea trademark of the new country. In about ten years the tea sold abroad under it had earned 140 million US dollars.",
+    "sourceIds": [
+      "xinhua-zhongcha-75-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhong-cha-pai:reading-the-label",
+    "pageId": "zhong-cha-pai",
+    "sectionKey": "reading-the-label",
+    "label": "Look past the wrapper",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhong-cha-pai"
+    },
+    "terms": [
+      {
+        "original": "内飞",
+        "pinyin": "nèifēi",
+        "gloss": "inner ticket pressed into a cake"
+      },
+      {
+        "original": "内票",
+        "pinyin": "nèipiào",
+        "gloss": "insert paper inside the wrapper"
+      }
+    ],
+    "rev": 1,
+    "scope": "What buyers check beyond the wrapper on a Zhong Cha tea, and the caution about copies. Applies to pu'er under the mark.",
+    "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhong-cha-pai:ripe-cakes",
+    "pageId": "zhong-cha-pai",
+    "sectionKey": "ripe-cakes",
+    "label": "Ripe tea under the mark",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhong-cha-pai"
+    },
+    "terms": [
+      {
+        "original": "熟茶",
+        "pinyin": "shúchá",
+        "gloss": "ripe tea; the trade name for shou pu'er"
+      }
+    ],
+    "rev": 2,
+    "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
+    "text": "Ripe pu’er made by wet piling began in the 1970s, so nearly every ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers. How a particular ripe cake tastes depends on the factory, the recipe and how the cake has been stored.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhu-ye-dancong:definition",
+    "pageId": "zhu-ye-dancong",
+    "sectionKey": "definition",
+    "label": "A leaf like bamboo",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhu-ye-dancong"
+    },
+    "terms": [
+      {
+        "original": "竹叶",
+        "pinyin": "zhu ye",
+        "gloss": "bamboo leaf"
+      },
+      {
+        "original": "芝兰香",
+        "pinyin": "zhi lan xiang",
+        "gloss": "orchid fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, leaf and scent",
+    "text": "Zhu Ye, bamboo leaf, is a Dancong bush named for its long, narrow leaf. It is one of about twenty-five Phoenix strains a local scholar counts as named for how the leaf looks. By scent it is most often an orchid tea, and is then sold as Zhu Ye Zhi Lan Xiang. It has nothing to do with Zhu Ye Qing, the green tea of Sichuan, or with real bamboo leaf.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhu-ye-dancong:dna-why",
+    "pageId": "zhu-ye-dancong",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhu-ye-dancong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "In a 2022 study of 30 Dancong kinds, Zhu Ye paired most closely with Po Tou, the bush known for a night flower scent, and not with the orchid teas it is usually sold beside. The study read the chloroplast, whose DNA passes down from the seed parent alone. All the genomes were very alike, and the authors say that nuclear DNA is needed to settle how the bushes are related, so this is a hint about the mother's side only.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhu-ye-qing:definition",
+    "pageId": "zhu-ye-qing",
+    "sectionKey": "definition",
+    "label": "All bud",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "emei",
+        "sichuan",
+        "leshan"
+      ],
+      "name_any": [
+        "zhu ye qing",
+        "zhuyeqing",
+        "bamboo leaf"
+      ]
+    },
+    "terms": [
+      {
+        "original": "竹葉青",
+        "pinyin": "zhú yè qīng",
+        "gloss": "green bamboo leaf"
+      },
+      {
+        "original": "峨眉山",
+        "pinyin": "éméi shān",
+        "gloss": "Mount Emei"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The name means green bamboo leaf, and it looks like one: flat, smooth, pointed at both ends. It’s nothing but buds, picked before Qingming on Mount Emei in Sichuan, from gardens between about 800 and 1,500 meters. Half a kilo takes something like 35,000 to 45,000. It tastes fresh and a little of chestnuts.\n\nIn a glass the buds stand on end, then go up and down. They’re dried so far that there’s air inside them, and it takes the water a while to get in.",
+    "sourceIds": [
+      "peoples-daily-zhu-ye-qing-2013",
+      "sohu-zhu-ye-qing-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhu-ye-qing:name-story",
+    "pageId": "zhu-ye-qing",
+    "sectionKey": "name-story",
+    "label": "It hasn’t got a name",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "emei",
+        "sichuan",
+        "leshan"
+      ],
+      "name_any": [
+        "zhu ye qing",
+        "zhuyeqing",
+        "bamboo leaf"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陳毅",
+        "pinyin": "chén yì",
+        "gloss": "Chen Yi"
+      },
+      {
+        "original": "萬年寺",
+        "pinyin": "wànnián sì",
+        "gloss": "Wannian temple"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In April 1964 Chen Yi, one of the ten marshals of the army and then China’s foreign minister, was on his way through Sichuan. Halfway up Mount Emei he stopped to rest at the Wannian temple. An old monk brought him some of that spring’s tea.\n\nIt was good. Where is it from? he asked. From here, said the monk. We make it ourselves.\n\nWhat’s it called?\n\nIt hasn’t got a name, said the monk. Would you give it one?\n\nChen Yi had to be asked more than once. Then he looked at the leaf. It’s like a bamboo leaf, he said. Call it Zhu Ye Qing.\n\nThat’s how the tea company on the mountain tells it. After that the name was anybody’s, and all kinds of growers used it. In 1999 the trademark office gave it to that one company. The monks’ tea with no name now has a name that only one seller may use.",
+    "sourceIds": [
+      "peoples-daily-zhu-ye-qing-2013"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhuangyuan-hong:definition",
+    "pageId": "zhuangyuan-hong",
+    "sectionKey": "definition",
+    "label": "What Zhuangyuan Hong is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhuangyuan-hong"
+    },
+    "terms": [
+      {
+        "original": "状元红",
+        "pinyin": "zhuang yuan hong",
+        "gloss": "top scholar red"
+      },
+      {
+        "original": "名丛",
+        "pinyin": "ming cong",
+        "gloss": "named bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wuyi named bush, its name and its namesakes",
+    "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
+    "sourceIds": [
+      "global-tea-hut-2021-12-p20",
+      "wikipedia-zh-zhuangyuanhong"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "zhuangyuan-hong:name-why",
     "pageId": "zhuangyuan-hong",
     "sectionKey": "name-why",
@@ -91,6 +539,90 @@ export const PART: readonly PublicClaim[] = [
     "text": "Zhudong is a township in central Hsinchu County, on the south bank of the Touqian River, next to Beipu. Most of it is low ground and terraced hills under 300 metres, falling from the mountain edge in the southeast to the river plain. Its old name, Shuqilin, means the grove of a forest shrub, and it first made its living from camphor, later from timber and industry.",
     "sourceIds": [
       "wikipedia-zh-zhudong"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhulan-scented:definition",
+    "pageId": "zhulan-scented",
+    "sectionKey": "definition",
+    "label": "The flower like a grain of millet",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhulan-scented"
+    },
+    "terms": [
+      {
+        "original": "珠蘭",
+        "pinyin": "zhūlán",
+        "gloss": "pearl orchid, Chloranthus spicatus"
+      },
+      {
+        "original": "香遠近聞無",
+        "pinyin": "xiāng yuǎn jìn wén wú",
+        "gloss": "you smell it from afar, and close up there is nothing"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Zhulan means pearl orchid, but it isn’t an orchid. It’s a small bush with leaves rather like a tea bush’s, and its flowers are yellow and no bigger than grains of millet, strung along a stalk like beads. Put your nose to it and there’s hardly anything. Stand back and you can smell it. The poet Yuan Mei noticed that in the 1700s.\n\nTea scented with it is mostly green tea from the hills around Huangshan in Anhui. The tiny flowers are left in, and in a glass they hang in the water like a bead curtain. It tastes fresh, with a light smell like orchids.",
+    "sourceIds": [
+      "cnr-voice-of-flowers-zhulan-2019",
+      "sohu-zhulan-huizhou-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhulan-scented:home-story",
+    "pageId": "zhulan-scented",
+    "sectionKey": "home-story",
+    "label": "What he brought home",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "zhulan-scented"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People in She county say that the flower came to them in an official’s luggage. A man had a post in Fujian. He lost it, or he left it, and went home, and he took some zhulan bushes with him because they were pretty. For a while they were just something nice to have about the place. Then somebody tried them with tea.\n\nSome say he was a Mr. Xiao from the village of Lincun, and some say a Mr. Jiang. Most tellings put it in the 1700s or the 1800s. But the stone with the flower clerks on it was cut in 1754, and by then there was enough zhulan about to pick sixty thousand stalks a year, so the flower may well have come earlier than people remember.\n\nMost of the tea went to the north of China, and some of it as far as Mongolia and Russia.",
+    "sourceIds": [
+      "paper-huizhou-steles-2023",
+      "sohu-zhulan-huizhou-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhulan-scented:stone-story",
+    "pageId": "zhulan-scented",
+    "sectionKey": "stone-story",
+    "label": "A hundred stalks must weigh four ounces",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "zhulan-scented"
+    },
+    "terms": [
+      {
+        "original": "珠蘭貢茶",
+        "pinyin": "zhūlán gòng chá",
+        "gloss": "zhulan tribute tea"
+      },
+      {
+        "original": "地保",
+        "pinyin": "dìbǎo",
+        "gloss": "village headman"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "There’s a stone in a village in Xiuning, in the hills of southern Anhui, dated 1754. It shows you how a tea for the emperor really got made.\n\nThe tea was scented with zhulan, a tiny yellow flower that grows in strings on a stalk. The court wanted some every year. It paid for it, and the officials were meant to buy the flowers from the people who grew them. The clerks had a better way. They gave the money to the village headmen and told them to go and find the flowers.\n\nWhen the headmen came, the clerks got out the scales. A hundred stalks had to weigh four Chinese ounces, they said, about 150 grams, on the treasury’s own scales. If they weighed less, the headman had to make up the difference. For every hundred, a headman ended up paying two or three tenths of an ounce of silver out of his own pocket.\n\nThe tea needed sixty thousand stalks a year at most. The clerks said they were running short, and called for another eighty thousand on top, so that people would have to buy their way out.\n\nHow could these poor men stand it? the stone asks. Then it forbids the whole thing.",
+    "sourceIds": [
+      "paper-huizhou-steles-2023"
     ],
     "reviewState": "approved"
   },

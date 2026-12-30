@@ -5,6 +5,207 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "xiao-qing-gan",
+    "slug": "xiao-qing-gan",
+    "kind": "leaf_grade",
+    "label": "Xiao Qing Gan, ripe pu-erh in a green mandarin",
+    "visibility": "public",
+    "nativeName": "小青柑",
+    "classOf": "shou",
+    "sourceIds": [
+      "deng-2023",
+      "sina-ganpu-doubts-2022",
+      "sohu-ganpu-luo-tianchi-2018",
+      "xiao-2021",
+      "zheng-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Xiao Qing Gan is",
+        "sourceIds": [
+          "deng-2023"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How it is made",
+        "sourceIds": [
+          "deng-2023",
+          "xiao-2021"
+        ]
+      },
+      {
+        "key": "popularity-history",
+        "label": "An old pairing in a new shape",
+        "sourceIds": [
+          "xiao-2021"
+        ]
+      },
+      {
+        "key": "cold-in-autumn-story",
+        "label": "The wrong water in the pot",
+        "sourceIds": [
+          "sina-ganpu-doubts-2022",
+          "sohu-ganpu-luo-tianchi-2018"
+        ]
+      },
+      {
+        "key": "peel-why",
+        "label": "What a green peel has more of",
+        "sourceIds": [
+          "xiao-2021",
+          "zheng-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "xiao-ye-zhong",
+    "slug": "xiao-ye-zhong",
+    "kind": "cultivar",
+    "label": "Yunnan small leaf (Xiao Ye Zhong)",
+    "visibility": "public",
+    "nativeName": "小叶种",
+    "growsIn": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "an-2022-ovate",
+      "chen-2005-yunnan",
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2021-06-p31",
+      "jingmai-ancient-teagardens-jee-2023",
+      "sohu-standing-tea-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What small leaf means in Yunnan",
+        "sourceIds": []
+      },
+      {
+        "key": "standing-bud-story",
+        "label": "The bud that stood up in the jug",
+        "sourceIds": [
+          "sohu-standing-tea-2025"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "Cat's ear and its neighbours",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "growing",
+        "label": "Where it turns up",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p19",
+          "jingmai-ancient-teagardens-jee-2023"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "Did it come from Sichuan?",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A switch near a leaf size gene",
+        "sourceIds": [
+          "an-2022-ovate"
+        ]
+      },
+      {
+        "key": "relatives-why",
+        "label": "How different is it really?",
+        "sourceIds": [
+          "chen-2005-yunnan"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What to notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "xigui",
+    "slug": "xigui",
+    "kind": "tea_area",
+    "label": "Xigui",
+    "visibility": "public",
+    "nativeName": "昔归",
+    "parentId": "lincang",
+    "leaf": "sheng",
+    "sourceIds": [
+      "lincang-genomes-2022",
+      "puerh-aroma-regions-2025",
+      "sohu-xigui-tuancha-2017"
+    ],
+    "sections": [
+      {
+        "key": "where",
+        "label": "Where Xigui is",
+        "sourceIds": [
+          "puerh-aroma-regions-2025"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Low by the river",
+        "sourceIds": []
+      },
+      {
+        "key": "vine-pruning",
+        "label": "Vine pruning",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "An old name on the river",
+        "sourceIds": []
+      },
+      {
+        "key": "altar-story",
+        "label": "Tea for the altar",
+        "sourceIds": [
+          "sohu-xigui-tuancha-2017"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "Orchid aroma",
+        "sourceIds": [
+          "puerh-aroma-regions-2025"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Why a floral note might show",
+        "sourceIds": [
+          "puerh-aroma-regions-2025"
+        ]
+      },
+      {
+        "key": "origins-why",
+        "label": "What the genomes suggest",
+        "sourceIds": [
+          "lincang-genomes-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "xing-ren-xiang",
     "slug": "xing-ren-xiang",
     "kind": "cultivar",
@@ -773,182 +974,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yellow-label",
-    "slug": "yellow-label",
-    "kind": "leaf_grade",
-    "label": "Yellow Label",
-    "visibility": "public",
-    "nativeName": "黄标",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yellow Label means",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yi-bang-village-yunnan",
-    "slug": "yi-bang-village-yunnan",
-    "kind": "tea_area",
-    "label": "Yibang",
-    "visibility": "public",
-    "nativeName": "倚邦",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-06-p19",
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31",
-      "global-tea-hut-2021-06-p9",
-      "ma-zhefeng-yibang-2022",
-      "peoples-daily-yibang-steles-2022"
-    ],
-    "sections": [
-      {
-        "key": "leaf",
-        "label": "The small leaf",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p19",
-          "global-tea-hut-2021-06-p31",
-          "ma-zhefeng-yibang-2022"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "Where the rules were carved in stone",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p31",
-          "peoples-daily-yibang-steles-2022"
-        ]
-      },
-      {
-        "key": "where-it-is",
-        "label": "Where Yibang is",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p31",
-          "global-tea-hut-2021-06-p9"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "The capital of the tea mountains",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p25",
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "forest-gardens",
-        "label": "Gardens in the forest",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "What Yibang is known for",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "Why no two old trees match",
-        "sourceIds": [
-          "assamica-ancient-trees-plant-diversity-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yi-ji",
-    "slug": "yi-ji",
-    "kind": "leaf_grade",
-    "label": "Yi Ji",
-    "visibility": "public",
-    "nativeName": "一级",
-    "parentId": "anhua-dark",
-    "classOf": "anhua-dark",
-    "leaf": "dark",
-    "sourceIds": [
-      "food-chemistry-x-fu-brick-grade-2026",
-      "global-tea-hut-2014-09-p29"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yi Ji means",
-        "sourceIds": [
-          "food-chemistry-x-fu-brick-grade-2026"
-        ]
-      },
-      {
-        "key": "leaf",
-        "label": "What is in the grade",
-        "sourceIds": [
-          "food-chemistry-x-fu-brick-grade-2026"
-        ]
-      },
-      {
-        "key": "grade-why",
-        "label": "Why the grade changes the cup",
-        "sourceIds": [
-          "food-chemistry-x-fu-brick-grade-2026"
-        ]
-      },
-      {
-        "key": "other-meanings",
-        "label": "First grade on other teas",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yihong",
-    "slug": "yihong",
-    "kind": "tea_type",
-    "label": "Yihong",
-    "visibility": "public",
-    "nativeName": "宜红",
-    "parentId": "red",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "shimen-taihehe-2020"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yihong is",
-        "sourceIds": [
-          "shimen-taihehe-2020"
-        ]
-      },
-      {
-        "key": "lu-story",
-        "label": "Empty hands",
-        "sourceIds": [
-          "shimen-taihehe-2020"
-        ]
-      },
-      {
-        "key": "song-of-the-sorters",
-        "label": "The town that sang",
-        "sourceIds": [
-          "shimen-taihehe-2020"
-        ]
       }
     ]
   }

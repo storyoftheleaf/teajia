@@ -5,6 +5,182 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "yellow-label",
+    "slug": "yellow-label",
+    "kind": "leaf_grade",
+    "label": "Yellow Label",
+    "visibility": "public",
+    "nativeName": "黄标",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yellow Label means",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "yi-bang-village-yunnan",
+    "slug": "yi-bang-village-yunnan",
+    "kind": "tea_area",
+    "label": "Yibang",
+    "visibility": "public",
+    "nativeName": "倚邦",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31",
+      "global-tea-hut-2021-06-p9",
+      "ma-zhefeng-yibang-2022",
+      "peoples-daily-yibang-steles-2022"
+    ],
+    "sections": [
+      {
+        "key": "leaf",
+        "label": "The small leaf",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p19",
+          "global-tea-hut-2021-06-p31",
+          "ma-zhefeng-yibang-2022"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "Where the rules were carved in stone",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31",
+          "peoples-daily-yibang-steles-2022"
+        ]
+      },
+      {
+        "key": "where-it-is",
+        "label": "Where Yibang is",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p31",
+          "global-tea-hut-2021-06-p9"
+        ]
+      },
+      {
+        "key": "history-history",
+        "label": "The capital of the tea mountains",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p25",
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "forest-gardens",
+        "label": "Gardens in the forest",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "What Yibang is known for",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "Why no two old trees match",
+        "sourceIds": [
+          "assamica-ancient-trees-plant-diversity-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yi-ji",
+    "slug": "yi-ji",
+    "kind": "leaf_grade",
+    "label": "Yi Ji",
+    "visibility": "public",
+    "nativeName": "一级",
+    "parentId": "anhua-dark",
+    "classOf": "anhua-dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "food-chemistry-x-fu-brick-grade-2026",
+      "global-tea-hut-2014-09-p29"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yi Ji means",
+        "sourceIds": [
+          "food-chemistry-x-fu-brick-grade-2026"
+        ]
+      },
+      {
+        "key": "leaf",
+        "label": "What is in the grade",
+        "sourceIds": [
+          "food-chemistry-x-fu-brick-grade-2026"
+        ]
+      },
+      {
+        "key": "grade-why",
+        "label": "Why the grade changes the cup",
+        "sourceIds": [
+          "food-chemistry-x-fu-brick-grade-2026"
+        ]
+      },
+      {
+        "key": "other-meanings",
+        "label": "First grade on other teas",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yihong",
+    "slug": "yihong",
+    "kind": "tea_type",
+    "label": "Yihong",
+    "visibility": "public",
+    "nativeName": "宜红",
+    "parentId": "red",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "shimen-taihehe-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yihong is",
+        "sourceIds": [
+          "shimen-taihehe-2020"
+        ]
+      },
+      {
+        "key": "lu-story",
+        "label": "Empty hands",
+        "sourceIds": [
+          "shimen-taihehe-2020"
+        ]
+      },
+      {
+        "key": "song-of-the-sorters",
+        "label": "The town that sang",
+        "sourceIds": [
+          "shimen-taihehe-2020"
+        ]
+      }
+    ]
+  },
+  {
     "id": "yilan-county",
     "slug": "yilan-county",
     "kind": "tea_area",
@@ -767,161 +943,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "zhao-an-county-fujian",
-    "slug": "zhao-an-county-fujian",
-    "kind": "tea_area",
-    "label": "Zhao'an",
-    "visibility": "public",
-    "nativeName": "诏安县",
-    "parentId": "fujian",
-    "leaf": "oolong",
-    "sourceIds": [
-      "wiki-baxian-zh",
-      "wiki-zhaoan-zh",
-      "zhaoan-baxian-turning-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "The southern tip of Fujian",
-        "sourceIds": [
-          "wiki-zhaoan-zh"
-        ]
-      },
-      {
-        "key": "baxian-bush-history",
-        "label": "Home of the Ba Xian bush",
-        "sourceIds": [
-          "wiki-baxian-zh"
-        ]
-      },
-      {
-        "key": "turning-why",
-        "label": "What harder turning does",
-        "sourceIds": [
-          "zhaoan-baxian-turning-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhejiang",
-    "slug": "zhejiang",
-    "kind": "major_region",
-    "label": "Zhejiang",
-    "visibility": "public",
-    "nativeName": "浙江",
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-en-anji-bai-cha-2026",
-      "wikipedia-en-zhejiang-2026",
-      "wikipedia-longjing-en",
-      "wikipedia-zh-zhejiang-2026",
-      "zisun-zhwiki"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Hills behind a long coast",
-        "sourceIds": [
-          "wikipedia-en-zhejiang-2026"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "A green tea province",
-        "sourceIds": [
-          "wikipedia-en-anji-bai-cha-2026",
-          "wikipedia-longjing-en"
-        ]
-      },
-      {
-        "key": "lu-yu-history",
-        "label": "Where the first book of tea was finished",
-        "sourceIds": [
-          "wikipedia-zh-zhejiang-2026",
-          "zisun-zhwiki"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhen-pin",
-    "slug": "zhen-pin",
-    "kind": "leaf_grade",
-    "label": "Zhen Pin",
-    "visibility": "draft",
-    "nativeName": "珍品",
-    "parentId": "tieguanyin",
-    "classOf": "tieguanyin",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhen Pin means",
-        "sourceIds": []
-      },
-      {
-        "key": "how-graded",
-        "label": "How Tieguanyin is graded",
-        "sourceIds": []
-      },
-      {
-        "key": "where-it-sits",
-        "label": "Where Zhen Pin sits",
-        "sourceIds": []
-      },
-      {
-        "key": "names-vary",
-        "label": "Grade names vary by seller",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "zhenghe",
-    "slug": "zhenghe",
-    "kind": "major_region",
-    "label": "Zhenghe",
-    "visibility": "public",
-    "nativeName": "政和",
-    "parentId": "fujian",
-    "leaf": "white",
-    "sourceIds": [
-      "wikipedia-zh-zhenghe-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Zhenghe is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Zhenghe is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "zhenghe-and-fuding",
-        "label": "Zhenghe and Fuding",
-        "sourceIds": []
-      },
-      {
-        "key": "zhenghe-gongfu",
-        "label": "Zhenghe Gongfu",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Zhenghe's tea story is told",
-        "sourceIds": [
-          "wikipedia-zh-zhenghe-2026"
-        ]
       }
     ]
   }

@@ -5,6 +5,80 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "saitama-prefecture",
+    "slug": "saitama-prefecture",
+    "kind": "tea_area",
+    "label": "Saitama",
+    "visibility": "public",
+    "nativeName": "埼玉県",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "wikipedia-en-iruma-2026",
+      "wikipedia-en-sayama-tea-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Sayama tea grows",
+        "sourceIds": [
+          "wikipedia-en-iruma-2026",
+          "wikipedia-en-sayama-tea-2026"
+        ]
+      },
+      {
+        "key": "cold",
+        "label": "Tea near its northern edge",
+        "sourceIds": [
+          "wikipedia-en-sayama-tea-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Lost and revived",
+        "sourceIds": [
+          "wikipedia-en-sayama-tea-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samidori",
+    "slug": "samidori",
+    "kind": "cultivar",
+    "label": "Samidori",
+    "visibility": "public",
+    "nativeName": "さみどり",
+    "growsIn": "uji",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Samidori is",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Its children",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "san-he-liu-bao",
     "slug": "san-he-liu-bao",
     "kind": "named_tea",
@@ -875,85 +949,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What people often notice",
         "sourceIds": [
           "global-tea-hut-2019-09-p45"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "shui-xian",
-    "slug": "shui-xian",
-    "kind": "cultivar",
-    "label": "Shui Xian",
-    "visibility": "public",
-    "nativeName": "水仙",
-    "growsIn": "fujian",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p55",
-      "li-cp-2021",
-      "liu-2022-oolong-chloroplast",
-      "wiki-shuixian-zh",
-      "zhang-wuyi-2024",
-      "zheng-laocong-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A big-leafed bush from northern Fujian",
-        "sourceIds": [
-          "wiki-shuixian-zh",
-          "zhang-wuyi-2024"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The tree by the temple",
-        "sourceIds": [
-          "wiki-shuixian-zh"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "Three sets of chromosomes",
-        "sourceIds": [
-          "li-cp-2021"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "A small tree left unpruned",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p55",
-          "li-cp-2021"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "One bush, several teas",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p55",
-          "wiki-shuixian-zh"
-        ]
-      },
-      {
-        "key": "old-bush-why",
-        "label": "What the old bushes smell of",
-        "sourceIds": [
-          "zheng-laocong-2025"
-        ]
-      },
-      {
-        "key": "lookalikes",
-        "label": "Phoenix Shui Xian is another plant",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "zheng-laocong-2025"
         ]
       }
     ]

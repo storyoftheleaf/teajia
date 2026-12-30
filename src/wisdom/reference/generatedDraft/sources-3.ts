@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2019-04-p4",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Pagoda, 2007 Qian Liang, Anhua, Hunan",
+    "author": "",
+    "publishedDate": "2019-04",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2019-04-p51",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Kuo et al.",
     "publishedDate": "2011",
     "url": "https://europepmc.org/article/MED/20945506"
-  },
-  {
-    "sourceId": "laibin-daily-bainiu-2020",
-    "publisher": "Laibin Daily, on The Paper",
-    "publisherRoleLabel": "News report",
-    "title": "The mystery of Bainiu tea",
-    "author": "Wu Qingwen, Chen Qianli",
-    "publishedDate": "2020-06-13",
-    "url": "https://m.thepaper.cn/newsDetail_forward_7823926"
   }
 ];

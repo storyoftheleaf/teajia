@@ -496,6 +496,15 @@
     "nativeName": "庐山云雾"
   },
   {
+    "id": "lychee-red",
+    "parent": "red",
+    "word": "Lychee red",
+    "names": [
+      "Lychee red"
+    ],
+    "nativeName": "荔枝紅茶"
+  },
+  {
     "id": "matcha",
     "parent": "green",
     "word": "Matcha",
@@ -622,6 +631,15 @@
       "Red oolong"
     ],
     "nativeName": "紅烏龍"
+  },
+  {
+    "id": "rose-red",
+    "parent": "red",
+    "word": "Rose red",
+    "names": [
+      "Rose red"
+    ],
+    "nativeName": "玫瑰紅茶"
   },
   {
     "id": "ruicaokui",
