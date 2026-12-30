@@ -528,9 +528,9 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "the stone that for ever forbids officers squeezing out tea, shoots, bamboo and wood"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "public Tea Wisdom page",
-    "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe old temple it stood in front of was in the village of Qianxiang.",
+    "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe stone used to stand in front of an old temple in the village of Qianxiang.",
     "sourceIds": [
       "guilin-daily-tea-2022"
     ],
@@ -541,6 +541,17 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "public Tea Wisdom page",
         "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe old temple it stood in front of was in the village of Qianxiang.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-F2D247ECA2C290C6EE5A5FBB"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe stone used to stand in front of an old temple in the village of Qianxiang.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [

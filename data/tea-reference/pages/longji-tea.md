@@ -33,4 +33,4 @@ They didn’t leave it at a piece of paper. They had the order cut into stone an
 
 Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever. [cite:guilin-daily-tea-2022]
 
-The old temple it stood in front of was in the village of Qianxiang.
+The stone used to stand in front of an old temple in the village of Qianxiang.
