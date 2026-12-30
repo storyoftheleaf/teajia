@@ -162,6 +162,11 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
+        "key": "name-history",
+        "label": "Tea seeds in a horse’s hoofprints",
+        "sourceIds": []
+      },
+      {
         "key": "kyoto-list-history",
         "label": "On the Kyoto list of 1954",
         "sourceIds": []

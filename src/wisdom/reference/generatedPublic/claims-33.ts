@@ -3,6 +3,59 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "qing-xin:origin-history",
+    "pageId": "qing-xin",
+    "sectionKey": "origin-history",
+    "label": "How it reached Taiwan",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [
+      {
+        "original": "林凤池",
+        "pinyin": "Lin Fengchi",
+        "gloss": "the man of the Dong Ding story"
+      },
+      {
+        "original": "矮脚乌龙",
+        "pinyin": "ai jiao wu long",
+        "gloss": "short-foot oolong, the Fujian bush it is linked to"
+      }
+    ],
+    "rev": 1,
+    "scope": "Arrival and early spread",
+    "text": "A legend told in Lugu has Lin Fengchi bringing plants from Fujian in 1855 and setting them on Dong Ding mountain. Where in Fujian the bush came from is unsettled: Anxi, the Wuyi mountains and Jian'ou are all put forward. What is on firmer ground is that under Japanese rule Qing Xin was one of four old strains recommended to Taiwan's tea farmers, and that it later served as a parent for new cultivars.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-qing-xin"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qing-xin:plant",
+    "pageId": "qing-xin",
+    "sectionKey": "plant",
+    "label": "A delicate bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Growth habit and where growers plant it",
+    "text": "Growers put up with a good deal for Qing Xin. It is a sensitive plant that sickens easily, above all low down, and its leaves are long and narrow, with side veins that leave the midrib at a slant. It does well in cold air, which is why it fills the high mountain gardens. It is not tied to them: one organic grower in Nantou has it thriving on a hill of 400 metres.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "global-tea-hut-2018-09-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "qing-xin:relatives",
     "pageId": "qing-xin",
     "sectionKey": "relatives",
@@ -908,43 +961,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "fan-wuyi-cp-2022",
       "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:place-why",
-    "pageId": "rou-gui",
-    "sectionKey": "place-why",
-    "label": "The same bush on different ground",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [
-      {
-        "original": "正岩",
-        "pinyin": "zhèng yán",
-        "gloss": "true rock, the core area"
-      },
-      {
-        "original": "马头岩",
-        "pinyin": "Mǎtóu Yán",
-        "gloss": "Matou Rock, horse head rock"
-      },
-      {
-        "original": "慧苑坑",
-        "pinyin": "Huìyuàn Kēng",
-        "gloss": "Huiyuan ravine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Effect of growing place on the cultivar",
-    "text": "The same bush gives a different tea on different ground. A 2022 study compared Rou Gui from Matou Rock, which is a peak, from the Huiyuan ravine, and from ordinary gardens in Xin Village. The peak tea showed the cinnamon note most clearly and for longest. The ravine tea was the most floral and fruity. The village tea had some of the spice, but less of it. In a 2024 study one maker worked leaf from four areas, and for both Rou Gui and Shui Xian the tea from Zhengyan, the rock core, came out first with the tasting panel. Both sets were small, so they show that ground can shift the tea and not what every peak or ravine will give.",
-    "sourceIds": [
-      "xu-rougui-2022",
-      "zhang-wuyi-2024"
     ],
     "reviewState": "approved"
   }

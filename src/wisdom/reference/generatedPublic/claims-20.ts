@@ -536,9 +536,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "cultivar name"
       }
     ],
-    "rev": 1,
-    "scope": "Breeding, season, use and weakness",
-    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The number comes from its trial number, Miyazaki 31, and the breeders also read the 31 as plenty of sun.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -651,6 +651,40 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "The 1954 recommended list and what followed",
     "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "komakage:name-history",
+    "pageId": "komakage",
+    "sectionKey": "name-history",
+    "label": "Tea seeds in a horse’s hoofprints",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "明恵",
+        "pinyin": "Myoe",
+        "gloss": "the monk"
+      },
+      {
+        "original": "駒の蹄影",
+        "pinyin": "Koma no Ashikage",
+        "gloss": "the marks of the horse’s feet"
+      },
+      {
+        "original": "栂尾",
+        "pinyin": "Toganoo",
+        "gloss": "hills northwest of Kyoto"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Komakage was picked out of the seed-grown tea by Hirano Jinnojo, and the name is said to come from the garden it was taken from, the one nearest a stone in Uji that remembers an old story. The name has also been read as small shoots and shade.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -811,9 +845,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "Kanaya green"
       }
     ],
-    "rev": 1,
-    "scope": "Breeding, growth and use",
-    "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.\n\nThe name is the fragrance of Suruga. The first character is scent, and the second comes from Suruga, the old name for the middle of Shizuoka.",
     "sourceIds": [
       "japan-ssr-parentage-2021"
     ],
@@ -933,26 +967,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "kunlu-mountain",
     "text": "The trees are tall and mostly unpruned. Wild, transitional and planted types grow together, with large, medium and small leaves mixed. The trade knows the mountain for these old trees.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kunlu-mountain:tribute-history",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "tribute-history",
-    "label": "Tribute tea",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "In the Qing period, tea from Kunlu was made as tribute tea and carried to Beijing by horse caravan, about two months along the Tea Horse Road. Making Pu’er tribute tea in Ning’er is now listed as national intangible cultural heritage. Many sellers call the mountain an imperial tea garden, but the date and the details of that role are not settled.",
     "sourceIds": [],
     "reviewState": "approved"
   }

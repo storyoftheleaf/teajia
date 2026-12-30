@@ -3,6 +3,87 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "shui-xian:plant",
+    "pageId": "shui-xian",
+    "sectionKey": "plant",
+    "label": "A small tree left unpruned",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-xian"
+    },
+    "terms": [
+      {
+        "original": "小乔木",
+        "pinyin": "xiǎo qiáo mù",
+        "gloss": "small tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Growth habit, season and propagation",
+    "text": "Shui Xian grows as a small tree with large leaves, and it buds late in spring. In Wuyi it is by custom never pruned, so the bushes often reach about 2 metres, well above the low shrubs around them. It was registered as a national variety in 1985, and it is multiplied only from cuttings, so every bush is genetically the same plant.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p55",
+      "li-cp-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "si-ji-chun:definition",
+    "pageId": "si-ji-chun",
+    "sectionKey": "definition",
+    "label": "What Si Ji Chun is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "si-ji-chun"
+    },
+    "terms": [
+      {
+        "original": "四季春",
+        "pinyin": "si ji chun",
+        "gloss": "four seasons spring"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Si Ji Chun, four seasons spring, is a small-leaf bush that no breeding station made, so it has no Taiwan Tea number. The name means that it keeps flushing through the year as other bushes do in spring, with at least four harvests. It is one of the three most planted teas in Taiwan. Most of it grows in the low hills of Nantou.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "si-ji-chun:dna-why",
+    "pageId": "si-ji-chun",
+    "sectionKey": "dna-why",
+    "label": "Why DNA points to Qing Xin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "si-ji-chun"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "tie guan yin",
+        "gloss": "the Muzha and Anxi cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "DNA evidence and the Tieguanyin account",
+    "text": "A bush hands its chloroplast and mitochondrial DNA down through the seed parent, so matching markers there point to a shared mother's line. A 2014 study found Si Ji Chun and Qing Xin identical on all ten such markers it used, and only 0.21 apart overall, on a scale where Taiwan's teas averaged 0.49. The authors conclude that Si Ji Chun came from Qing Xin. An older account says it was born of Tieguanyin, the bush its home hills are known for. The same study placed Tieguanyin on a different branch, which does not support that.",
+    "sourceIds": [
+      "global-tea-hut-2019-11-p4",
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "si-ji-chun:first-bush",
     "pageId": "si-ji-chun",
     "sectionKey": "first-bush",
@@ -617,9 +698,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "cultivar name"
       }
     ],
-    "rev": 1,
-    "scope": "Name, use, season, aroma",
-    "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.\n\nThe name is green wind, or fresh breeze.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -881,78 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 2,
     "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: common-impressions",
     "text": "A sour and sweet cup, smooth rather than sharp, where the scent of the citrus peel and the scent of the tea come together.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "suan-gan-cha:definition",
-    "pageId": "suan-gan-cha",
-    "sectionKey": "definition",
-    "label": "What Suan Gan Cha is",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "suan-gan-cha"
-    },
-    "terms": [
-      {
-        "original": "酸柑茶",
-        "pinyin": "suān gān chá",
-        "gloss": "sour citrus tea"
-      }
-    ],
-    "rev": 3,
-    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: definition",
-    "text": "Suan gan cha, sour citrus tea, is a Hakka tea from Taiwan made inside a whole citrus fruit. It is a tea of its own. It is not a pu’er: the leaf inside is Taiwanese tea, today most often oolong or red tea, and in the old farmhouse way it was the broken leaf left over from making the year’s tea. It is often compared with pu’er only because it is pressed hard and keeps for many years.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "suan-gan-cha:how-made",
-    "pageId": "suan-gan-cha",
-    "sectionKey": "how-made",
-    "label": "How it is made",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "suan-gan-cha"
-    },
-    "terms": [
-      {
-        "original": "酸柑茶",
-        "pinyin": "suān gān chá",
-        "gloss": "sour citrus tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: how-made",
-    "text": "It starts with the tiger head citrus, a big, thick-skinned fruit far too sour to eat. The top is cut open and the flesh scooped out, then mixed back with tea leaf and herbs, most often perilla and liquorice, and packed into the empty skin. The fruit is then steamed, pressed, roasted and dried in the sun over and over, for about half a year, until it is as hard as a stone. It is made in the Hakka hill country of Hsinchu and Miaoli, and sellers call it Taiwan’s own pressed tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "suan-gan-cha:what-it-tells",
-    "pageId": "suan-gan-cha",
-    "sectionKey": "what-it-tells",
-    "label": "What the name does and does not tell you",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "suan-gan-cha"
-    },
-    "terms": [
-      {
-        "original": "酸柑茶",
-        "pinyin": "suān gān chá",
-        "gloss": "sour citrus tea"
-      }
-    ],
-    "rev": 3,
-    "scope": "Suan Gan Cha, Hakka sour citrus tea from Taiwan, a tea of its own: what-it-tells",
-    "text": "Sour citrus tea tells you the tea was cured inside a tiger head citrus with its flesh. It does not tell you which tea went in, which herbs, or who made it. Makers use different teas.",
     "sourceIds": [],
     "reviewState": "approved"
   }

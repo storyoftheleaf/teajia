@@ -5,6 +5,177 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "manzhuan:leaf",
+    "pageId": "manzhuan",
+    "sectionKey": "leaf",
+    "label": "One of the two strong ones",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "manzhuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "This is one of the two strong ones, with Youle. The dry leaf is very dark. The liquor is powerful, and the bitterness sits inside something sweet and smooth and takes its time to show itself.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p35"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "This is one of the two strong ones, with Youle. The dry leaf is very dark. The liquor is powerful, and the bitterness sits inside something sweet and smooth and takes its time to show itself.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "evidenceIds": [
+          "EVIDENCE-5BF4DE3987EE7259F3D2CD4F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "manzhuan:story",
+    "pageId": "manzhuan",
+    "sectionKey": "story",
+    "label": "The tea inside other people’s cakes",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "manzhuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Qing writers put Manzhuan beside Yibang as the best tasting of the six. Yet much of its tea was sold under someone else's name.\n\nIt had plenty of tea gardens and very few tea companies. So by the late Qing, the famous houses in Yiwu were buying Manzhuan leaf and pressing it under their own names. There is a saying about it: half of a Yiwu cake is Manzhuan tea.\n\nThree families did well here, the Fengs, the Weis and the Quans. The foundation stones of the Feng house ran more than forty metres. Then came the fires, and then the war, and the trade fell away. Today only about twenty households live in Manzhuang, the old main village, and nearly all of them are still Feng, Wei or Quan.\n\nGrowers remember when tea made a poor present. Relatives who lived far away wanted cured pork. Now they ask for the tea.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p35",
+      "netease-manzhuan-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "Qing writers put Manzhuan beside Yibang as the best tasting of the six. Yet much of its tea was sold under someone else's name.\n\nIt had plenty of tea gardens and very few tea companies. So by the late Qing, the famous houses in Yiwu were buying Manzhuan leaf and pressing it under their own names. There is a saying about it: half of a Yiwu cake is Manzhuan tea.\n\nThree families did well here, the Fengs, the Weis and the Quans. The foundation stones of the Feng house ran more than forty metres. Then came the fires, and then the war, and the trade fell away. Today only about twenty households live in Manzhuang, the old main village, and nearly all of them are still Feng, Wei or Quan.\n\nGrowers remember when tea made a poor present. Relatives who lived far away wanted cured pork. Now they ask for the tea.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "evidenceIds": [
+          "EVIDENCE-BEC69826187AA4DDA04BF7F3",
+          "EVIDENCE-0D5FB690FA68D38C2F626D60",
+          "EVIDENCE-344567D5ABEA6B335B804324",
+          "EVIDENCE-0326F764FC60C9D3E3E2AAFF",
+          "EVIDENCE-0D58C53EA4BEA1B9D7462B3B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "manzhuan:tree-shape-why",
+    "pageId": "manzhuan",
+    "sectionKey": "tree-shape-why",
+    "label": "What a tree left to grow does",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "manzhuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶氨酸",
+        "pinyin": "chá ānsuān",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "A Yunnan pruning trial, not Manzhuan leaf",
+    "text": "The tall, unclipped trees of these old mountains grow a different leaf from clipped bushes, and a trial in Pu'er City measured part of the difference. Two plantations set out in 1980 had some of their trees left unpruned from 2010, while the rest were kept low. Leaf from both was made into the same sun dried green tea. The unpruned trees gave more theanine, the amino acid behind savoury sweetness, with less caffeine and fewer flavonols, and tasters found that tea less bitter and astringent. These were 40 year old plantation trees, so the trial shows what pruning does and says nothing about great age. It also makes Manzhuan's bitterness more interesting, since it must come from something other than clipping.",
+    "sourceIds": [
+      "unpruned-tea-trees-yunnan-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A Yunnan pruning trial, not Manzhuan leaf",
+        "text": "The tall, unclipped trees of these old mountains grow a different leaf from clipped bushes, and a trial in Pu'er City measured part of the difference. Two plantations set out in 1980 had some of their trees left unpruned from 2010, while the rest were kept low. Leaf from both was made into the same sun dried green tea. The unpruned trees gave more theanine, the amino acid behind savoury sweetness, with less caffeine and fewer flavonols, and tasters found that tea less bitter and astringent. These were 40 year old plantation trees, so the trial shows what pruning does and says nothing about great age. It also makes Manzhuan's bitterness more interesting, since it must come from something other than clipping.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; tree age and pruning years corrected",
+        "evidenceIds": [
+          "EVIDENCE-D050A08BBC21F5383A77FAC6",
+          "EVIDENCE-4F39617B817D214CFF94ECF1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "manzhuan:where-it-is",
+    "pageId": "manzhuan",
+    "sectionKey": "where-it-is",
+    "label": "Where Manzhuan is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "manzhuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蛮砖",
+        "pinyin": "Mánzhuān",
+        "gloss": "Manzhuan"
+      },
+      {
+        "original": "彝族",
+        "pinyin": "Yí zú",
+        "gloss": "the Yi people"
+      }
+    ],
+    "rev": 1,
+    "scope": "Place, name and people",
+    "text": "Manzhuan is one of the old Six Great Tea Mountains, in Xiangming township of Mengla County, beside Yibang, Gedeng and Mangzhi. Legend says Zhuge Liang left an iron brick here, and the name is read as brick to this day. There are about twenty villages on the mountain. Most are Yi, settled by families who came from Sichuan, with one Yao village and two Dai villages among them.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p35",
+      "global-tea-hut-2021-06-p9"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Place, name and people",
+        "text": "Manzhuan is one of the old Six Great Tea Mountains, in Xiangming township of Mengla County, beside Yibang, Gedeng and Mangzhi. Legend says Zhuge Liang left an iron brick here, and the name is read as brick to this day. There are about twenty villages on the mountain. Most are Yi, settled by families who came from Sichuan, with one Yao village and two Dai villages among them.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened articles agree; legend told as legend",
+        "evidenceIds": [
+          "EVIDENCE-101B8660F7E64E4AA42696C7",
+          "EVIDENCE-401B5D3E58159FD025637BEB",
+          "EVIDENCE-8BC6402D130E22462F1DFB88"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mao-jian:as-a-grade",
     "pageId": "mao-jian",
     "sectionKey": "as-a-grade",
@@ -793,169 +964,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Registration and its three teas quoted from the 2022 study; home agreed in the note and on the live Anxi page",
         "evidenceIds": [
           "EVIDENCE-418E28421EF43BCA60A029C2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mei-zhan:history",
-    "pageId": "mei-zhan",
-    "sectionKey": "history",
-    "label": "A name read off a doorway",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
-    },
-    "terms": [
-      {
-        "original": "芦田",
-        "pinyin": "lú tián",
-        "gloss": "Lutian township"
-      }
-    ],
-    "rev": 1,
-    "scope": "origin and naming",
-    "text": "Two legends explain the name. In one, visitors from Xiping are asked what an unnamed tree is, look up at a couplet about the plum over a doorway and borrow two words from it. In the other, a local scholar names the tree for its scent. Both are set in the early nineteenth century. Not everyone gives Anxi as the home: one account has the bush coming from Wuyi, in the north of Fujian. In 1985 it was one of six Anxi bushes on China's first list of national tea varieties.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "origin and naming",
-        "text": "Two legends explain the name. In one, visitors from Xiping are asked what an unnamed tree is, look up at a couplet about the plum over a doorway and borrow two words from it. In the other, a local scholar names the tree for its scent. Both are set in the early nineteenth century. Not everyone gives Anxi as the home: one account has the bush coming from Wuyi, in the north of Fujian. In 1985 it was one of six Anxi bushes on China's first list of national tea varieties.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Legends agree in three places in the note; the Wuyi account and 1985 list opened",
-        "evidenceIds": [
-          "EVIDENCE-22AB6E5DC8F11C2724E8255E",
-          "EVIDENCE-408B25ACD5D219E2C6A0E750"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mei-zhan:made-into",
-    "pageId": "mei-zhan",
-    "sectionKey": "made-into",
-    "label": "Where it shows up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
-    },
-    "terms": [
-      {
-        "original": "色种",
-        "pinyin": "sè zhǒng",
-        "gloss": "the other cultivar oolongs of Anxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "teas made from the cultivar",
-    "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "lin-meizhan-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "teas made from the cultivar",
-        "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Naming custom and the black and white comparison opened",
-        "evidenceIds": [
-          "EVIDENCE-7241DC751B0ECE06469B5C71",
-          "EVIDENCE-3AF6154267C005F606FC1E22"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mei-zhan:notice",
-    "pageId": "mei-zhan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions across teas of the cultivar",
-    "text": "Teas made from Mei Zhan often share a high floral scent. The oolong can carry a milky hint, and the black tea a honeyed sweetness.",
-    "sourceIds": [
-      "ou-meizhan-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general impressions across teas of the cultivar",
-        "text": "Teas made from Mei Zhan often share a high floral scent. The oolong can carry a milky hint, and the black tea a honeyed sweetness.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Floral and milky oolong quoted; honeyed black agreed in the note",
-        "evidenceIds": [
-          "EVIDENCE-AB605EA7543A58541C8A998E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mei-zhan:plant",
-    "pageId": "mei-zhan",
-    "sectionKey": "plant",
-    "label": "Upright, with long joints",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
-    },
-    "terms": [
-      {
-        "original": "小乔木",
-        "pinyin": "xiǎo qiáo mù",
-        "gloss": "small tree"
-      },
-      {
-        "original": "高脚乌龙",
-        "pinyin": "gāo jiǎo wū lóng",
-        "gloss": "tall-legged oolong, a local name"
-      }
-    ],
-    "rev": 1,
-    "scope": "growth habit, season, registration",
-    "text": "Mei Zhan grows as a small upright tree with a visible trunk, thick stems, long gaps between the leaves, and large, elongated leaves. It buds in the middle of the season. A local name, gao jiao wu long, tall legged oolong, describes the habit. Its parents are not known.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "growth habit, season, registration",
-        "text": "Mei Zhan grows as a small upright tree with a visible trunk, thick stems, long gaps between the leaves, and large, elongated leaves. It buds in the middle of the season. A local name, gao jiao wu long, tall legged oolong, describes the habit. Its parents are not known.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Habit agreed in four places in the note; leaf shape quoted",
-        "evidenceIds": [
-          "EVIDENCE-EB182C00A8358A19523C741D"
         ]
       }
     ],

@@ -3,6 +3,52 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "fuding-da-bai:plant",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "plant",
+    "label": "How it grows and where it went",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "plant habit, budding, spread and uses",
+    "text": "It is a small tree with medium-sized leaves, and it wakes early. Around Fuding the buds open in the first half of March, and by early April the shoots carry a bud and three leaves, plump, yellow-green and thick with down. It was spread through eastern Fujian from 1950 and into eight more provinces from 1960, from Zhejiang to Sichuan and Guizhou. It suits green and red tea as well as white. In Guizhou in 2000 it was the leaf behind 17 of the province's 36 named teas, so the cultivar on its own does not place a tea in Fuding.",
+    "sourceIds": [
+      "wikipedia-fuding-dabai-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-hao:definition",
+    "pageId": "fuding-da-hao",
+    "sectionKey": "definition",
+    "label": "The bigger of Fuding’s two bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-hao"
+    },
+    "terms": [
+      {
+        "original": "福鼎大毫茶",
+        "pinyin": "fúdǐng dà háo chá",
+        "gloss": "the big down of Fuding"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "This is the bigger of Fuding’s two white tea bushes. The leaf is long, deep green and glossy, and the buds are fat and silver with hair. A hundred young shoots, each a bud with three leaves, weigh about 104 grams, against 63 for Fuding Da Bai. One reason may be inside. Most tea plants carry two sets of chromosomes, and when its genome was read in 2026 this one had three. Older Chinese books count two.",
+    "sourceIds": [
+      "fddh-genome-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "fuding-da-hao:story",
     "pageId": "fuding-da-hao",
     "sectionKey": "story",
@@ -911,30 +957,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "GABA oolong process kit",
     "text": "The figure most often given for calling a tea GABA tea is at least 150 mg of GABA in every 100 grams of dry tea. It is repeated widely for Japan and Taiwan, though no standard document behind it is quoted.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:gedeng-leaf",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "gedeng-leaf",
-    "label": "Gedeng: the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Guides disagree about Gedeng. Some say its leaf is mostly large, others mostly small and medium. The dry tea is black and glossy, and the liquor is golden and smooth, with a bitterness that has sweetness inside it.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p37",
-      "sohu-gedeng-2018",
-      "sohu-gedeng-kongming-2026"
-    ],
     "reviewState": "approved"
   }
 ];

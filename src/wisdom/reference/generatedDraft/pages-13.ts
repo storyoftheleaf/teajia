@@ -899,6 +899,11 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
+        "key": "name-history",
+        "label": "The picker who gave it her name",
+        "sourceIds": []
+      },
+      {
         "key": "aroma-why",
         "label": "The cherry leaf molecule",
         "sourceIds": [

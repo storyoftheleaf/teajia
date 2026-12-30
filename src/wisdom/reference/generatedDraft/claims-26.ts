@@ -5,6 +5,112 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huqiu-township-anxi:huang-jin-gui-history",
+    "pageId": "huqiu-township-anxi",
+    "sectionKey": "huang-jin-gui-history",
+    "label": "Where Huang Jin Gui began",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huqiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄旦",
+        "pinyin": "huang dan",
+        "gloss": "the cultivar"
+      },
+      {
+        "original": "黄金桂",
+        "pinyin": "huang jin gui",
+        "gloss": "golden osmanthus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin legends of the cultivar.",
+    "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
+    "sourceIds": [
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin legends of the cultivar.",
+        "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both legends opened; agrees with the live Huang Jin Gui page",
+        "evidenceIds": [
+          "EVIDENCE-0D289A5CEA28FBE3D01C7518",
+          "EVIDENCE-7645DEDFD3648A4904405295"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huqiu-township-anxi:one-garden-why",
+    "pageId": "huqiu-township-anxi",
+    "sectionKey": "one-garden-why",
+    "label": "One garden, six bushes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huqiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "本山",
+        "pinyin": "ben shan",
+        "gloss": "Ben Shan"
+      },
+      {
+        "original": "梅占",
+        "pinyin": "mei zhan",
+        "gloss": "Mei Zhan"
+      },
+      {
+        "original": "大叶乌龙",
+        "pinyin": "da ye wu long",
+        "gloss": "Big Leaf Oolong"
+      },
+      {
+        "original": "毛蟹",
+        "pinyin": "mao xie",
+        "gloss": "Mao Xie"
+      }
+    ],
+    "rev": 1,
+    "scope": "Design of the six cultivar study.",
+    "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
+    "sourceIds": [
+      "wang-anxi-six-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Design of the six cultivar study.",
+        "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened: May 2024, one Huqiu plantation, six cultivars",
+        "evidenceIds": [
+          "EVIDENCE-5AD4DEFC6FE5DB818428CDBB",
+          "EVIDENCE-2DDEA605FC1EFF7D74268DA1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huqiu-township-anxi:where-it-is",
     "pageId": "huqiu-township-anxi",
     "sectionKey": "where-it-is",
@@ -854,92 +960,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Widely known product, 3 places; uncited",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:beiyuan-history",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "beiyuan-history",
-    "label": "North Park, the Song tribute gardens",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北苑",
-        "pinyin": "Bei Yuan",
-        "gloss": "North Park"
-      },
-      {
-        "original": "凤凰山",
-        "pinyin": "Feng Huang Shan",
-        "gloss": "Phoenix Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
-    "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
-        "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page 55 opened: 933, tribute source, 1107 treatise",
-        "evidenceIds": [
-          "EVIDENCE-90AFE00F1EF33EA049773BF9",
-          "EVIDENCE-42B196F2958088FC6D9C8FCB",
-          "EVIDENCE-CFFF6CFDE734F1D376AFFE2C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:end-of-cakes-history",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "end-of-cakes-history",
-    "label": "The order that ended the cakes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The 1391 decree.",
-    "text": "The end came from the Ming founder. In 1391 Zhu Yuanzhang ordered Jianning to stop making dragon rounds, whose kneading and pressing into silver moulds weighed heavily on the people, and to send whole buds instead. He named four kinds of bud tea and set aside five hundred tea households, freed from forced labour, to grow them. Whole leaf tea was already widely drunk by then, and the order put an end to the court's demand for pressed cakes.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The 1391 decree.",
-        "text": "The end came from the Ming founder. In 1391 Zhu Yuanzhang ordered Jianning to stop making dragon rounds, whose kneading and pressing into silver moulds weighed heavily on the people, and to send whole buds instead. He named four kinds of bud tea and set aside five hundred tea households, freed from forced labour, to grow them. Whole leaf tea was already widely drunk by then, and the order put an end to the court's demand for pressed cakes.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Decree read; claim that it began loose leaf tea removed",
-        "evidenceIds": [
-          "EVIDENCE-83F7357C65E789B741B971C4",
-          "EVIDENCE-0CB7D31B98D15D573BCF79D8"
-        ]
       }
     ],
     "pageVisibility": "public"

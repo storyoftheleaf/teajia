@@ -3,6 +3,48 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "oolong:history",
+    "pageId": "oolong",
+    "sectionKey": "history",
+    "label": "How oolong began",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:making",
+    "pageId": "oolong",
+    "sectionKey": "making",
+    "label": "How oolong is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "做青",
+        "pinyin": "zuò qīng",
+        "gloss": "tossing the leaf in rounds"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "oolong:making-why",
     "pageId": "oolong",
     "sectionKey": "making-why",
@@ -908,50 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The large-leaf trees don't stop at the Chinese line. The old name for leaf from the other side was border tea, and it was meant as an insult.\n\nPhongsali is the far north of Laos, pushed up between Yunnan and Vietnam. It was once part of Xishuangbanna. When the French drew their border, the trees ended up in another country.\n\nIn the village of Ban Payasi, at 1,500 metres, a farmer named Insay had tea trees said to be 300 to 400 years old. Reaching him took about three days, much of it by river. Some Russian tea lovers found him and helped carry his tea to the world. Because buyers looked down on border tea, the big money that changed Yunnan's villages stayed away for years.",
     "sourceIds": [
       "global-tea-hut-2012-11-p02",
-      "global-tea-hut-2015-10-p03"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phongsali:caravan-history",
-    "pageId": "phongsali",
-    "sectionKey": "caravan-history",
-    "label": "On the road out of Yiwu",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phongsali"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The old caravan road from Yiwu through Phongsali.",
-    "text": "One of the old roads out of Yiwu came through here. Horse caravans carried pu'er to Phongsali, then on to Hanoi, where a train took it to the sea at Haiphong.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phongsali:where-it-is",
-    "pageId": "phongsali",
-    "sectionKey": "where-it-is",
-    "label": "Where Phongsali is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phongsali"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Where the province is, its capital and weather.",
-    "text": "Phongsali is the northernmost province of Laos, with Yunnan on one side and Vietnam on the other. Its capital, also called Phongsali, sits on the slopes of a mountain named Phu Fa, 1,625 metres high. Winters are cold and foggy, summers warm and rainy.",
-    "sourceIds": [
       "global-tea-hut-2015-10-p03"
     ],
     "reviewState": "approved"

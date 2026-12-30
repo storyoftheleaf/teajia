@@ -5,6 +5,144 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "ha-gu-lao:definition",
+    "pageId": "ha-gu-lao",
+    "sectionKey": "definition",
+    "label": "The toad",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ha-gu-lao"
+    },
+    "terms": [
+      {
+        "original": "蛤古捞",
+        "pinyin": "ha gu lao",
+        "gloss": "toad, in local speech"
+      }
+    ],
+    "rev": 3,
+    "scope": "Name and what is not agreed",
+    "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and what is not agreed",
+        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the toad; the reasons and scents differ and the page says so",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Name and what is not agreed",
+        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: a summary of Huang Bai Zi's book gives the second name",
+        "evidenceIds": []
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "Name and what is not agreed",
+        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian's correction, 2026-12-29: the name is duck shit, not duck dung. Only that word changed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hai-di-lao-zhen:definition",
+    "pageId": "hai-di-lao-zhen",
+    "sectionKey": "definition",
+    "label": "A needle from the sea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hai-di-lao-zhen"
+    },
+    "terms": [
+      {
+        "original": "海底捞针",
+        "pinyin": "hai di lao zhen",
+        "gloss": "to fish a needle from the bottom of the sea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name story and scent family",
+    "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name story and scent family",
+        "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the name read in the Phoenix Mountain article",
+        "evidenceIds": [
+          "EVIDENCE-FB241E2B910BB28657B02639"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:banpen",
+    "pageId": "hekai",
+    "sectionKey": "banpen",
+    "label": "Banpen, the corner that leans to Bulang",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "班盆",
+        "pinyin": "Banpen",
+        "gloss": "also written Bangpen"
+      }
+    ],
+    "rev": 1,
+    "scope": "Banpen village and its tea.",
+    "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Banpen village and its tea.",
+        "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-36A7C7822CB765643519F69D",
+          "EVIDENCE-FF817731E65A5F005CA15844",
+          "EVIDENCE-2A81E83B2502FA32CB1F4D12"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "hekai:lahu-story",
     "pageId": "hekai",
     "sectionKey": "lahu-story",
@@ -831,120 +969,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read; matches",
         "evidenceIds": [
           "EVIDENCE-7F483299993E09DBE40D88EB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:definition",
-    "pageId": "honey-fragrance",
-    "sectionKey": "definition",
-    "label": "A scent asked of the leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [
-      {
-        "original": "蜜香",
-        "pinyin": "mi xiang",
-        "gloss": "honey fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "honey aroma as a named quality, with its bug bitten form",
-    "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
-    "sourceIds": [
-      "cicada-black-2026",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "honey aroma as a named quality, with its bug bitten form",
-        "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-BB2E4CC5DE5B8C1466B4825A",
-          "EVIDENCE-2ABFB75919058BE92279844D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:diol-why",
-    "pageId": "honey-fragrance",
-    "sectionKey": "diol-why",
-    "label": "From a bite to a honeyed molecule",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "diendiol I and hotrienol in bug bitten tea",
-    "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-    "sourceIds": [
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "diendiol I and hotrienol in bug bitten tea",
-        "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-B5586DE930494E8DB7BF0484"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:farming",
-    "pageId": "honey-fragrance",
-    "sectionKey": "farming",
-    "label": "A pest that growers keep",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "growing for leafhopper teas",
-    "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p61",
-      "qin-2015",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "growing for leafhopper teas",
-        "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-D1B8CA780BE1036AE2231289",
-          "EVIDENCE-482458085F8BD7A3F964D50F",
-          "EVIDENCE-C150261236A3A6A01B834A47"
         ]
       }
     ],

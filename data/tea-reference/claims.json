@@ -32592,10 +32592,15 @@
           "original": "藪南",
           "pinyin": "Yabuminami",
           "gloss": "south of the bamboo grove"
+        },
+        {
+          "original": "大谷嘉兵衛",
+          "pinyin": "Otani Kahei",
+          "gloss": "the merchant who lent him land"
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -32604,6 +32609,18 @@
           "text": "Sugiyama Hikosaburo, a private breeder in Shizuoka, looked for single plants that did better than their neighbours. In 1908 he marked two beside a bamboo grove, one on the north side and one on the south. They became Yabukita, north of the grove, and Yabuminami, south of the grove, and it was the north one that conquered Japan. He had also seen that a good bush’s character is lost when its seed is sown, so that the only way to keep it is to grow it on from cuttings.",
           "approved_at": "2026-12-24",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article opened for the grove and the seed finding; 1908 and the south bush agree in four places",
+          "evidence_ids": [
+            "EVIDENCE-34898F4215F6D3C661A98DAD",
+            "EVIDENCE-889FF89FA0EDDE2A33ACE556"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Sugiyama Hikosaburo walked the tea fields in Shizuoka at the end of the 1800s, going from bush to bush, looking for the one better than its neighbours. He crawled about among the bushes so much that people mocked him as the weasel.\n\nIn 1908 he marked two beside a bamboo grove, one on the north side and one on the south. They became Yabukita, north of the grove, and Yabuminami, south of the grove, and it was the north one that conquered Japan. He had also seen that a good bush’s character is lost when its seed is sown, so that the only way to keep it is to grow it on from cuttings.\n\nA rich tea merchant, Otani Kahei, had paid for land where he could test his plants. In 1934, after that support had ended, the land went to the prefecture. Sugiyama was 77. The bushes he had raised there for more than twenty years were pulled up. Accounts say they were burned, or carried off for firewood. He bought land with his own money and began again.\n\nHe died in 1941. Yabukita went on the national list twelve years later, and from the 1960s it spread until, at its height, it covered about three quarters of Japan’s tea ground. The first bush had stood on his family’s own land. It was made a natural monument of the prefecture in 1963, and it now grows near the Shizuoka Prefectural Museum of Art.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": [
             "EVIDENCE-34898F4215F6D3C661A98DAD",
             "EVIDENCE-889FF89FA0EDDE2A33ACE556"
@@ -48435,7 +48452,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -48444,6 +48461,17 @@
           "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace selection quoted; institute and 1954 list in several Kyoto Prefecture papers",
+          "evidence_ids": [
+            "EVIDENCE-DB1157711512F4CDD607829C"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.\n\nThe name is said to mean the halo of light behind a Buddha.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": [
             "EVIDENCE-DB1157711512F4CDD607829C"
           ]
@@ -50491,7 +50519,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -50500,6 +50528,15 @@
           "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Breeders 2015 abstract read in search, two specialist pages agree",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The number comes from its trial number, Miyazaki 31, and the breeders also read the 31 as plenty of sun.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": []
         }
       ],
@@ -50666,7 +50703,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -50675,6 +50712,17 @@
           "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1999 breeding abstract gives the 1970 cross, yield, cold and anthracnose; parents in the study",
+          "evidence_ids": [
+            "EVIDENCE-85FF15FD617825F2FA63240D"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.\n\nThe name is the fragrance of Suruga. The first character is scent, and the second comes from Suruga, the old name for the middle of Shizuoka.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": [
             "EVIDENCE-85FF15FD617825F2FA63240D"
           ]
@@ -51403,7 +51451,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -51412,6 +51460,15 @@
           "text": "Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Prefectural tables and cultivar pages agree; year kept to the decade as sources give 1986 or 1987",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.\n\nThe name is tea green. Mei is an old word for tea, and ryoku is another reading of green.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": []
         }
       ],
@@ -52580,7 +52637,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -52589,6 +52646,15 @@
           "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cultivar references and the prefecture agree on station, 1987 and lateness",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.\n\nWith hikari, light, the whole name is late light.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": []
         }
       ],
@@ -53249,7 +53315,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -53258,6 +53324,19 @@
           "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Year, share and most planted cross all quoted from the 2026 review",
+          "evidence_ids": [
+            "EVIDENCE-64FE829AD01038493CACB0B1",
+            "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
+            "EVIDENCE-A67BDA453205AF9DBFE0B5D8"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.\n\nThe name is clear green. Sae is brightness and midori is green, for the colour of the young leaf and of the finished tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": [
             "EVIDENCE-64FE829AD01038493CACB0B1",
             "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
@@ -53470,7 +53549,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -53479,6 +53558,18 @@
           "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Private selection and share quoted; breeder and 1954 from Kyoto Prefecture pages",
+          "evidence_ids": [
+            "EVIDENCE-DBA8AEC50589F4AD4AEDA63C",
+            "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.\n\nThe name is early green, the fresh green of new leaves. Koyama Masajiro was the third head of the Uji tea house Yamamasa Koyamaen, and he worked with a farmer, Hirano Jinnojo.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": [
             "EVIDENCE-DBA8AEC50589F4AD4AEDA63C",
             "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
@@ -53979,7 +54070,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -53988,6 +54079,17 @@
           "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Scent quoted from the 2009 abstract; unregistered in prefecture and specialist places",
+          "evidence_ids": [
+            "EVIDENCE-C4BA1D34E819FBE6394A5320"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.\n\nThe stalks are thick, which makes the leaf hard to roll.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": [
             "EVIDENCE-C4BA1D34E819FBE6394A5320"
           ]
@@ -54224,7 +54326,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -54233,6 +54335,15 @@
           "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: National institute, breeding abstract and specialist pages agree",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.\n\nThe name is green wind, or fresh breeze.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": []
         }
       ],
@@ -54979,7 +55090,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -54988,6 +55099,17 @@
           "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace origin quoted; institute, 1954 list and present use in Kyoto Prefecture papers",
+          "evidence_ids": [
+            "EVIDENCE-DB1157711512F4CDD607829C"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.\n\nThe name is light of Uji.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": [
             "EVIDENCE-DB1157711512F4CDD607829C"
           ]
@@ -55722,7 +55844,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -55731,6 +55853,19 @@
           "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Share, earliness and region quoted from both sources",
+          "evidence_ids": [
+            "EVIDENCE-CE5DF3A9F333ADA5E32B8B0A",
+            "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
+            "EVIDENCE-9BC85E85FBBCE18BFA3041B9"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.\n\nThe name is rich, plentiful green. At first it was only Y-2, a number in a trial garden in Shizuoka. It was Kagoshima, in the far south, that gave it the name in 1966.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
           "evidence_ids": [
             "EVIDENCE-CE5DF3A9F333ADA5E32B8B0A",
             "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
@@ -60729,6 +60864,129 @@
             "EVIDENCE-33511078D2CA27E2D6479A92",
             "EVIDENCE-8AE1AA6A3CEA67087FE66332"
           ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shizu-7132:name-history",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "shizu-7132"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "まちこ",
+          "pinyin": "Machiko",
+          "gloss": "a woman’s name"
+        },
+        {
+          "original": "清水",
+          "pinyin": "Shimizu",
+          "gloss": "tea district in Shizuoka"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "It came out of a trial garden in Shizuoka with a number, and was never registered under a name. A farmer in the hills of Shimizu, Mochizuki Tetsuro, planted it because it stood up to disease. The cherry scent was noticed later.\n\nA woman who came to help with the picking heard that the plant had no name. She felt sorry for it, and gave it hers. In Shimizu the tea is still sold as Machiko.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "benifuki:red-tea-history",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "benifuki"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "紅富貴",
+          "pinyin": "Benifuki",
+          "gloss": "red, wealth and honour"
+        },
+        {
+          "original": "多田元吉",
+          "pinyin": "Tada Motokichi",
+          "gloss": "the grower sent to India"
+        },
+        {
+          "original": "丸子",
+          "pinyin": "Mariko",
+          "gloss": "district of Shizuoka"
+        },
+        {
+          "original": "べにほまれ",
+          "pinyin": "Benihomare",
+          "gloss": "cultivar name"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Beni is red. The name is also written with the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, outside Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "komakage:name-history",
+      "basis": "trade_knowledge",
+      "axis": "plant",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "komakage"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "明恵",
+          "pinyin": "Myoe",
+          "gloss": "the monk"
+        },
+        {
+          "original": "駒の蹄影",
+          "pinyin": "Koma no Ashikage",
+          "gloss": "the marks of the horse’s feet"
+        },
+        {
+          "original": "栂尾",
+          "pinyin": "Toganoo",
+          "gloss": "hills northwest of Kyoto"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Komakage was picked out of the seed-grown tea by Hirano Jinnojo, and the name is said to come from the garden it was taken from, the one nearest a stone in Uji that remembers an old story. The name has also been read as small shoots and shade.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+          "evidence_ids": []
         }
       ],
       "withdrawn": null

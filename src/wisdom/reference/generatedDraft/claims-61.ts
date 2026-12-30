@@ -5,6 +5,399 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tie-guan-yin:lookalikes",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "lookalikes",
+    "label": "Its stand-ins",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Substitution among Anxi cultivars",
+    "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
+    "sourceIds": [
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Substitution among Anxi cultivars",
+        "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Substitution and test result both opened in the 2022 study",
+        "evidenceIds": [
+          "EVIDENCE-06C767AC3A48ED3575ACA49D",
+          "EVIDENCE-41B8E32BD223D28BAF56396B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-guan-yin:notice",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "观音韵",
+        "pinyin": "Guanyin yun",
+        "gloss": "Guanyin rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "Commonly noticed traits of the cultivar and its tea",
+    "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Commonly noticed traits of the cultivar and its tea",
+        "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fragrance and Guanyin rhyme quoted in the 2018 article; bush traits proven above",
+        "evidenceIds": [
+          "EVIDENCE-2BA93E5A8BDA9DDE63B2EC68"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-guan-yin:origin",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "origin",
+    "label": "Two first bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "魏说",
+        "pinyin": "Wei shuo",
+        "gloss": "the Wei account"
+      },
+      {
+        "original": "王说",
+        "pinyin": "Wang shuo",
+        "gloss": "the Wang account"
+      }
+    ],
+    "rev": 2,
+    "scope": "The two claimed mother bushes",
+    "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "guo-tieguanyin-benshan-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two claimed mother bushes",
+        "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both legends read in the 2018 article; the two original plants are described in the 2019 study",
+        "evidenceIds": [
+          "EVIDENCE-68C24A0341B44B34BEFC643B",
+          "EVIDENCE-1F3D8228976EFB41837F95E6"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The two claimed mother bushes",
+        "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
+        "approvedAt": "2026-12-29",
+        "reason": "Wording corrected against the sources after a separate reader, 2026-12-29.",
+        "evidenceIds": [
+          "EVIDENCE-68C24A0341B44B34BEFC643B",
+          "EVIDENCE-1F3D8228976EFB41837F95E6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-guan-yin:parentage-why",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "parentage-why",
+    "label": "Known children, unknown parents",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Recorded and DNA supported offspring",
+    "text": "Nobody knows the parents of Tie Guan Yin, because it was found and not bred. Its children are easier to trace. A child takes half its DNA from each parent, so a true parent and child agree at every marker tested. A 2022 study compared 117 Chinese cultivars at 45 single letter markers and found Tie Guan Yin matching two others, Ben Shan and Xingren Cha, as their parent. It also confirmed a cross on record, with Tie Guan Yin as mother and Huang Dan as father, which gave the bred cultivar Jin Guan Yin. The same pair gave Jin Mu Dan.",
+    "sourceIds": [
+      "kong-jinguanyin-2025",
+      "wang-snp-pedigree-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Recorded and DNA supported offspring",
+        "text": "Nobody knows the parents of Tie Guan Yin, because it was found and not bred. Its children are easier to trace. A child takes half its DNA from each parent, so a true parent and child agree at every marker tested. A 2022 study compared 117 Chinese cultivars at 45 single letter markers and found Tie Guan Yin matching two others, Ben Shan and Xingren Cha, as their parent. It also confirmed a cross on record, with Tie Guan Yin as mother and Huang Dan as father, which gave the bred cultivar Jin Guan Yin. The same pair gave Jin Mu Dan.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: DNA study and breeding statement both opened; matches and cross checked",
+        "evidenceIds": [
+          "EVIDENCE-FF9CB77A47677C476DDC2181",
+          "EVIDENCE-4B235B22F0C034261BA6FB96",
+          "EVIDENCE-78A0B56C72955FA71FFFA8EE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-guan-yin:plant",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "plant",
+    "label": "Leaf and shoot",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Field traits",
+    "text": "The leaf is thick and strong, and the purple flush on the young shoot comes from anthocyanin, the same kind of pigment that colours grapes. The two original bushes carry clearly more of it than Ben Shan, their close relative. The thickness matters when the tea is made. The leaf takes hard, repeated rolling in a cloth bag, where a more delicate leaf would be damaged, and this gives the oolong its tight balls.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "guo-tieguanyin-benshan-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Field traits",
+        "text": "The leaf is thick and strong, and the purple flush on the young shoot comes from anthocyanin, the same kind of pigment that colours grapes. The two original bushes carry clearly more of it than Ben Shan, their close relative. The thickness matters when the tea is made. The leaf takes hard, repeated rolling in a cloth bag, where a more delicate leaf would be damaged, and this gives the oolong its tight balls.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Pigment comparison opened; thick leaf and cloth rolling read in the 2018 article",
+        "evidenceIds": [
+          "EVIDENCE-0E66BA631CBBC9FABF2F3B05",
+          "EVIDENCE-8A8D56CA5333C7E76909EF5B",
+          "EVIDENCE-56658D68AF614790F5279142"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-guan-yin:taiwan",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "taiwan",
+    "label": "The bush and the name in Taiwan",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "张迺妙",
+        "pinyin": "Zhang Naimiao",
+        "gloss": "the tea master credited with bringing the bush to Muzha"
+      },
+      {
+        "original": "硬枝红心",
+        "pinyin": "ying zhi hong xin",
+        "gloss": "hard stem red heart, a separate cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Muzha arrival and the Taiwanese use of the name",
+    "text": "The bush crossed to Muzha, in the hills of Taipei, during the years of Japanese rule, and the tea master Zhang Naimiao is credited with bringing it. In Taiwan the word Tieguanyin also came to mean a way of making oolong, rolled into balls in cloth, so the leaf may be from another bush. In Shimen, on the north coast, it has been made since the 1960s from a different cultivar, Ying Zhi Hong Xin, hard stem red heart.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-tieguanyin-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Muzha arrival and the Taiwanese use of the name",
+        "text": "The bush crossed to Muzha, in the hills of Taipei, during the years of Japanese rule, and the tea master Zhang Naimiao is credited with bringing it. In Taiwan the word Tieguanyin also came to mean a way of making oolong, rolled into balls in cloth, so the leaf may be from another bush. In Shimen, on the north coast, it has been made since the 1960s from a different cultivar, Ying Zhi Hong Xin, hard stem red heart.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Arrival and Shimen use opened in two sources and match the live Muzha page",
+        "evidenceIds": [
+          "EVIDENCE-59E92A0A171289348E2344AC",
+          "EVIDENCE-FF96219E6086EEF71E13E4A1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-luo-han:aroma",
+    "pageId": "tie-luo-han",
+    "sectionKey": "aroma",
+    "label": "Roast ahead of perfume",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "For a 2023 study one tea master made rock tea from 16 cultivars. Tie Luo Han, grouped there with the older Wuyi varieties, came out low in floral, fruity and sweet smell and high in roasted smell, and its aroma compounds added up to less than those of most of the newer bushes. One set of teas cannot speak for every garden or roast, but it fits a bush that is valued for body more than for perfume.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One comparison of finished teas",
+        "text": "For a 2023 study one tea master made rock tea from 16 cultivars. Tie Luo Han, grouped there with the older Wuyi varieties, came out low in floral, fruity and sweet smell and high in roasted smell, and its aroma compounds added up to less than those of most of the newer bushes. One set of teas cannot speak for every garden or roast, but it fits a bush that is valued for body more than for perfume.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: odour grouping and low total aroma checked",
+        "evidenceIds": [
+          "EVIDENCE-999BEF89EC0CF56F3267B7E1",
+          "EVIDENCE-A4E145D2284900EA73632B7A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-luo-han:definition",
+    "pageId": "tie-luo-han",
+    "sectionKey": "definition",
+    "label": "The Iron Arhat",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [
+      {
+        "original": "铁罗汉",
+        "pinyin": "tiě luóhàn",
+        "gloss": "Tie Luo Han, iron arhat"
+      },
+      {
+        "original": "大红袍",
+        "pinyin": "dà hóng páo",
+        "gloss": "Da Hong Pao, big red robe"
+      },
+      {
+        "original": "水金龟",
+        "pinyin": "shuǐ jīnguī",
+        "gloss": "Shui Jin Gui, golden water turtle"
+      },
+      {
+        "original": "白鸡冠",
+        "pinyin": "bái jīguān",
+        "gloss": "Bai Ji Guan, white cockscomb"
+      },
+      {
+        "original": "四大名丛",
+        "pinyin": "sì dà míng cóng",
+        "gloss": "four great named bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wuyi cultivar and the oolong made from it",
+    "text": "Tie Luo Han, the Iron Arhat, is one of Wuyi's four famous bushes, with Da Hong Pao, Shui Jin Gui and Bai Ji Guan. An arhat is an awakened disciple of the Buddha. The bush belongs to the small-leaf kind of tea, is grown from cuttings, and is made into Wuyi rock oolong. Legend ties the name to a warrior monk with golden-bronze skin.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45",
+      "wikipedia-tieluohan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Wuyi cultivar and the oolong made from it",
+        "text": "Tie Luo Han, the Iron Arhat, is one of Wuyi's four famous bushes, with Da Hong Pao, Shui Jin Gui and Bai Ji Guan. An arhat is an awakened disciple of the Buddha. The bush belongs to the small-leaf kind of tea, is grown from cuttings, and is made into Wuyi rock oolong. Legend ties the name to a warrior monk with golden-bronze skin.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources opened; legend called legend once",
+        "evidenceIds": [
+          "EVIDENCE-4F3B258D76F7724EE1A0DA63",
+          "EVIDENCE-F32880B546C094587F61D1FF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tie-luo-han:leaf-why",
+    "pageId": "tie-luo-han",
+    "sectionKey": "leaf-why",
+    "label": "What the leaf carries",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [
+      {
+        "original": "白鸡冠",
+        "pinyin": "bái jīguān",
+        "gloss": "Bai Ji Guan, white cockscomb"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh leaf of the cultivar as measured in one study",
+    "text": "A 2018 study measured the fresh leaf of 14 Wuyi cultivars grown under the same conditions. Tie Luo Han was low in free amino acids, the compounds behind a brothy sweetness: 6 milligrams per gram, against 21 in Bai Ji Guan. Its total catechins sat near the middle of the group. It also carried a fair amount, more than 6 milligrams per gram, of a methylated form of EGCG, a catechin that some of the other cultivars barely had at all. Fresh leaf is only the starting point: withering, shaking and roasting remake much of it.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh leaf of the cultivar as measured in one study",
+        "text": "A 2018 study measured the fresh leaf of 14 Wuyi cultivars grown under the same conditions. Tie Luo Han was low in free amino acids, the compounds behind a brothy sweetness: 6 milligrams per gram, against 21 in Bai Ji Guan. Its total catechins sat near the middle of the group. It also carried a fair amount, more than 6 milligrams per gram, of a methylated form of EGCG, a catechin that some of the other cultivars barely had at all. Fresh leaf is only the starting point: withering, shaking and roasting remake much of it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened and table read: 6.01 against 21.07 mg/g, methylated EGCG 6.48",
+        "evidenceIds": [
+          "EVIDENCE-0861A432ED0A551A8D7424F6",
+          "EVIDENCE-D6F43BCA117BF38B855E1226"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tie-luo-han:notice",
     "pageId": "tie-luo-han",
     "sectionKey": "notice",
@@ -564,399 +957,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-24",
         "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:osmanthus",
-    "pageId": "tieguanyin",
-    "sectionKey": "osmanthus",
-    "label": "Osmanthus Tieguanyin",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "anxi"
-      ],
-      "name_includes": [
-        "osmanthus"
-      ]
-    },
-    "terms": [
-      {
-        "original": "桂花铁观音",
-        "pinyin": "guìhuā tiěguānyīn",
-        "gloss": "osmanthus Tieguanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:styles",
-    "pageId": "tieguanyin",
-    "sectionKey": "styles",
-    "label": "Light, roasted and aged",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "清香",
-        "pinyin": "qīngxiāng",
-        "gloss": "light fragrance"
-      },
-      {
-        "original": "浓香",
-        "pinyin": "nóngxiāng",
-        "gloss": "strong fragrance"
-      },
-      {
-        "original": "陈香",
-        "pinyin": "chénxiāng",
-        "gloss": "aged fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tong-tian-xiang:definition",
-    "pageId": "tong-tian-xiang",
-    "sectionKey": "definition",
-    "label": "What Tong Tian Xiang is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tong-tian-xiang"
-    },
-    "terms": [
-      {
-        "original": "通天香",
-        "pinyin": "tong tian xiang",
-        "gloss": "fragrance reaching the sky"
-      },
-      {
-        "original": "姜花香",
-        "pinyin": "jiang hua xiang",
-        "gloss": "ginger flower fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two names and what they mean.",
-    "text": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two names and what they mean.",
-        "text": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three independent places agree; matches live Dancong list",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tong-tian-xiang:family",
-    "pageId": "tong-tian-xiang",
-    "sectionKey": "family",
-    "label": "Ginger among the ten scents",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tong-tian-xiang"
-    },
-    "terms": [
-      {
-        "original": "黄柏梓",
-        "pinyin": "huang bai zi",
-        "gloss": "Phoenix tea scholar"
-      }
-    ],
-    "rev": 1,
-    "scope": "The ten fragrance sorting and its limits.",
-    "text": "Ginger is one of the ten fragrances by which Phoenix Dancong is usually sorted. The sorting is recent, and the local tea scholar Huang Bai Zi calls it a first step, not yet precise or complete. Each heading covers subtypes that differ in leaf, season and strength of scent, so two ginger flower teas need not come from the same kind of tree. No ginger is added to the leaf.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The ten fragrance sorting and its limits.",
-        "text": "Ginger is one of the ten fragrances by which Phoenix Dancong is usually sorted. The sorting is recent, and the local tea scholar Huang Bai Zi calls it a first step, not yet precise or complete. Each heading covers subtypes that differ in leaf, season and strength of scent, so two ginger flower teas need not come from the same kind of tree. No ginger is added to the leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p29 opened",
-        "evidenceIds": [
-          "EVIDENCE-EE80FEA4E9E8368A73030B1F",
-          "EVIDENCE-0A03FA3DF061A75A5063977C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tong-tian-xiang:lookalikes",
-    "pageId": "tong-tian-xiang",
-    "sectionKey": "lookalikes",
-    "label": "Jiang Mu Xiang, its near namesake",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tong-tian-xiang"
-    },
-    "terms": [
-      {
-        "original": "姜母香",
-        "pinyin": "jiang mu xiang",
-        "gloss": "mother ginger fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "The related name and its uncertain boundary.",
-    "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The related name and its uncertain boundary.",
-        "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p29 and Liu 2022 sample list opened",
-        "evidenceIds": [
-          "EVIDENCE-521D1FDD0243757336C9973B",
-          "EVIDENCE-4FFF94A67D342A8894B03B99"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tong-tian-xiang:story",
-    "pageId": "tong-tian-xiang",
-    "sectionKey": "story",
-    "label": "A scent that goes up",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tong-tian-xiang"
-    },
-    "terms": [
-      {
-        "original": "姜母香",
-        "pinyin": "jiang mu xiang",
-        "gloss": "ginger root scent"
-      },
-      {
-        "original": "通天香",
-        "pinyin": "tong tian xiang",
-        "gloss": "the scent that reaches the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "The name story, told as a story",
-    "text": "In some accounts this tea is also called Jiang Mu Xiang, ginger root, for a light ginger warmth in the cup. The grander name comes with a story: when the tea was being made, its scent rose so strongly that it seemed to go on up to the sky. The two names are not always given to the same bush.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The name story, told as a story",
-        "text": "In some accounts this tea is also called Jiang Mu Xiang, ginger root, for a light ginger warmth in the cup. The grander name comes with a story: when the tea was being made, its scent rose so strongly that it seemed to go on up to the sky. The two names are not always given to the same bush.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reworded by the reader so the two names stay an open question",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tongmu-village-wuyi:bushes-why",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "bushes-why",
-    "label": "What the DNA of the old bushes shows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "tongmu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "菜茶",
-        "pinyin": "càichá",
-        "gloss": "Cai Cha, vegetable tea"
-      },
-      {
-        "original": "星村",
-        "pinyin": "Xīngcūn",
-        "gloss": "Xingcun, a town on the rock tea side"
-      },
-      {
-        "original": "桐木关",
-        "pinyin": "Tóngmù Guān",
-        "gloss": "Tongmu pass"
-      },
-      {
-        "original": "建阳",
-        "pinyin": "Jiànyáng",
-        "gloss": "Jianyang, a district of northern Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
-    "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
-    "sourceIds": [
-      "liu-2022-wuyi-snp"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
-        "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: groups, sample count and the authors suggestion all found in the text",
-        "evidenceIds": [
-          "EVIDENCE-F9AE80FBC9192326B7DC4CC9",
-          "EVIDENCE-FE570DF1EA8401F8E060C0A5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tongmu-village-wuyi:forest",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "forest",
-    "label": "Tea inside a reserve",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "tongmu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Protected forest around the village",
-    "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p33",
-      "wiki-wuyi-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Protected forest around the village",
-        "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Reserve area 56,527 ha and pine fires opened; the claim about the largest forest in the world removed",
-        "evidenceIds": [
-          "EVIDENCE-42CB94A7CD6BADD843CB76B5",
-          "EVIDENCE-223F80237A18639A88D328A8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tongmu-village-wuyi:new-tea",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "new-tea",
-    "label": "A village that changed its tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "tongmu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Smoked and unsmoked styles",
-    "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
-    "sourceIds": [
-      "lapsang-enwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Smoked and unsmoked styles",
-        "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia opened; early this century agrees with about 2005 on the live Lapsang page",
-        "evidenceIds": [
-          "EVIDENCE-8D9A0DDF752633A2EC575BBB"
-        ]
       }
     ],
     "pageVisibility": "public"

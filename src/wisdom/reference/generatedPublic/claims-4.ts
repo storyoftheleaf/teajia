@@ -814,6 +814,45 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "benifuki:red-tea-history",
+    "pageId": "benifuki",
+    "sectionKey": "red-tea-history",
+    "label": "A red tea that began with a trip to India",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benifuki"
+    },
+    "terms": [
+      {
+        "original": "紅富貴",
+        "pinyin": "Benifuki",
+        "gloss": "red, wealth and honour"
+      },
+      {
+        "original": "多田元吉",
+        "pinyin": "Tada Motokichi",
+        "gloss": "the grower sent to India"
+      },
+      {
+        "original": "丸子",
+        "pinyin": "Mariko",
+        "gloss": "district of Shizuoka"
+      },
+      {
+        "original": "べにほまれ",
+        "pinyin": "Benihomare",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Beni is red. The name is also written with the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, outside Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "benihikari:definition",
     "pageId": "benihikari",
     "sectionKey": "definition",
@@ -891,58 +930,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Value of the population as germplasm.",
     "text": "That spread is why breeders care about old seed gardens. A single bush with an early bud, a good shape or an unusual chemistry can be picked out and multiplied by cuttings, which is how Longjing 43 came out of the gardens of Hangzhou. The authors of the 2023 study call for these seed grown bushes to be collected, protected and studied. Once a mixed garden is replaced by one clone, the combinations in it are gone.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun-qunti:definition",
-    "pageId": "bi-luo-chun-qunti",
-    "sectionKey": "definition",
-    "label": "What the Qunti is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bi-luo-chun-qunti"
-    },
-    "terms": [
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      },
-      {
-        "original": "洞庭山",
-        "pinyin": "dong ting shan",
-        "gloss": "Dongting mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the population is and where.",
-    "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023",
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bi-luo-chun-qunti:spread-why",
-    "pageId": "bi-luo-chun-qunti",
-    "sectionKey": "spread-why",
-    "label": "How far apart the bushes are",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bi-luo-chun-qunti"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "95 sampled plants in one study.",
-    "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
     "sourceIds": [
       "lei-biluochun-gwas-2023"
     ],

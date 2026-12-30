@@ -5,6 +5,112 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huang-zhi-xiang:definition",
+    "pageId": "huang-zhi-xiang",
+    "sectionKey": "definition",
+    "label": "The gardenia scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-zhi-xiang"
+    },
+    "terms": [
+      {
+        "original": "黄枝香",
+        "pinyin": "huang zhi xiang",
+        "gloss": "yellow branch fragrance"
+      },
+      {
+        "original": "黄栀香",
+        "pinyin": "huang zhi xiang",
+        "gloss": "gardenia fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, meaning and what the group covers",
+    "text": "Huang Zhi Xiang is the gardenia scent of Phoenix Dancong, one of the ten the trade counts. Huang zhi is the mountain's name for the gardenia bush, and written with other characters it reads as yellow sprig, the English name it often goes by. It is a family of plants and not one plant: the bushes in it differ in leaf, in season and in strength of scent, and a tea usually carries the bush or the village first and Huang Zhi Xiang after.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, meaning and what the group covers",
+        "text": "Huang Zhi Xiang is the gardenia scent of Phoenix Dancong, one of the ten the trade counts. Huang zhi is the mountain's name for the gardenia bush, and written with other characters it reads as yellow sprig, the English name it often goes by. It is a family of plants and not one plant: the bushes in it differ in leaf, in season and in strength of scent, and a tea usually carries the bush or the village first and Huang Zhi Xiang after.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; subtypes read in the Phoenix Mountain article",
+        "evidenceIds": [
+          "EVIDENCE-8EB750BE0B89EB6C350F36E7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-zhi-xiang:strains",
+    "pageId": "huang-zhi-xiang",
+    "sectionKey": "strains",
+    "label": "The largest of the families",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-zhi-xiang"
+    },
+    "terms": [
+      {
+        "original": "宋种",
+        "pinyin": "song zhong",
+        "gloss": "Song variety"
+      },
+      {
+        "original": "大乌叶",
+        "pinyin": "da wu ye",
+        "gloss": "big dark leaf"
+      },
+      {
+        "original": "乌叶",
+        "pinyin": "wu ye",
+        "gloss": "dark leaf"
+      }
+    ],
+    "rev": 2,
+    "scope": "Which strains are placed in the group",
+    "text": "More named bushes belong here than to any other scent. Of twelve Dancong plants compared in a 2025 study, seven were of this family, among them Song Zhong, Da Wu Ye, Wu Ye, Dong Fang Hong and Ya Shi Xiang. So the famous duck shit tea is, by scent, a gardenia tea, and so are many of the old Song trees. Lao Xian Weng, Zong Suo Xie and Hai Di Lao Zhen are usually placed here as well.",
+    "sourceIds": [
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Which strains are placed in the group",
+        "text": "More named bushes belong here than to any other scent. Of twelve Dancong plants compared in a 2025 study, seven were of this family, among them Song Zhong, Da Wu Ye, Wu Ye, Dong Fang Hong and Ya Shi Xiang. So the famous duck dung tea is, by scent, a gardenia tea, and so are many of the old Song trees. Lao Xian Weng, Zong Suo Xie and Hai Di Lao Zhen are usually placed here as well.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Isotope study opened, seven of twelve matched; the abbreviations were matched to the strain names in its methods",
+        "evidenceIds": [
+          "EVIDENCE-B06F278B9D1DA8419F7AE477"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Which strains are placed in the group",
+        "text": "More named bushes belong here than to any other scent. Of twelve Dancong plants compared in a 2025 study, seven were of this family, among them Song Zhong, Da Wu Ye, Wu Ye, Dong Fang Hong and Ya Shi Xiang. So the famous duck shit tea is, by scent, a gardenia tea, and so are many of the old Song trees. Lao Xian Weng, Zong Suo Xie and Hai Di Lao Zhen are usually placed here as well.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian's correction, 2026-12-29: the name is duck shit, not duck dung. Only that word changed.",
+        "evidenceIds": [
+          "EVIDENCE-B06F278B9D1DA8419F7AE477"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huangshan-maofeng:aroma-why",
     "pageId": "huangshan-maofeng",
     "sectionKey": "aroma-why",
@@ -863,112 +969,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Figures quoted exactly; secondary report said so in the text",
         "evidenceIds": [
           "EVIDENCE-F9B8F0B30FBA4605B30601F5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huqiu-township-anxi:huang-jin-gui-history",
-    "pageId": "huqiu-township-anxi",
-    "sectionKey": "huang-jin-gui-history",
-    "label": "Where Huang Jin Gui began",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huqiu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄旦",
-        "pinyin": "huang dan",
-        "gloss": "the cultivar"
-      },
-      {
-        "original": "黄金桂",
-        "pinyin": "huang jin gui",
-        "gloss": "golden osmanthus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin legends of the cultivar.",
-    "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
-    "sourceIds": [
-      "wikipedia-en-huangjin-gui-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin legends of the cultivar.",
-        "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both legends opened; agrees with the live Huang Jin Gui page",
-        "evidenceIds": [
-          "EVIDENCE-0D289A5CEA28FBE3D01C7518",
-          "EVIDENCE-7645DEDFD3648A4904405295"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huqiu-township-anxi:one-garden-why",
-    "pageId": "huqiu-township-anxi",
-    "sectionKey": "one-garden-why",
-    "label": "One garden, six bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huqiu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "本山",
-        "pinyin": "ben shan",
-        "gloss": "Ben Shan"
-      },
-      {
-        "original": "梅占",
-        "pinyin": "mei zhan",
-        "gloss": "Mei Zhan"
-      },
-      {
-        "original": "大叶乌龙",
-        "pinyin": "da ye wu long",
-        "gloss": "Big Leaf Oolong"
-      },
-      {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "Mao Xie"
-      }
-    ],
-    "rev": 1,
-    "scope": "Design of the six cultivar study.",
-    "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
-    "sourceIds": [
-      "wang-anxi-six-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Design of the six cultivar study.",
-        "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened: May 2024, one Huqiu plantation, six cultivars",
-        "evidenceIds": [
-          "EVIDENCE-5AD4DEFC6FE5DB818428CDBB",
-          "EVIDENCE-2DDEA605FC1EFF7D74268DA1"
         ]
       }
     ],

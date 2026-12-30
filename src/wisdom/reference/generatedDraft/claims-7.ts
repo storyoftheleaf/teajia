@@ -5,6 +5,42 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bi-luo-chun-qunti:spread-why",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "spread-why",
+    "label": "How far apart the bushes are",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bi-luo-chun-qunti"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "95 sampled plants in one study.",
+    "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "95 sampled plants in one study.",
+        "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Lei 2023 results opened, caffeine and leaf length figures checked",
+        "evidenceIds": [
+          "EVIDENCE-7BCE4313591D8A8C5C55EA95",
+          "EVIDENCE-6D9A0990607C443579454B6B",
+          "EVIDENCE-A107D3D9F97257773F77D813"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bi-luo-chun:bushes-why",
     "pageId": "bi-luo-chun",
     "sectionKey": "bushes-why",
@@ -925,53 +961,5 @@ export const PART: readonly DraftClaim[] = [
       }
     ],
     "pageVisibility": "public"
-  },
-  {
-    "claimId": "blue-seal-green-label:definition",
-    "pageId": "blue-seal-green-label",
-    "sectionKey": "definition",
-    "label": "What the name means",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "blue-seal-green-label"
-    },
-    "terms": [
-      {
-        "original": "蓝印绿标",
-        "pinyin": "lányìn lǜbiāo",
-        "gloss": "blue seal, green label"
-      }
-    ],
-    "rev": null,
-    "scope": "",
-    "text": "Blue Seal Green Label is a collector's name for raw pu’er cakes sold under the China National Tea Corporation mark in the mid twentieth century. It belongs to the family of colour-named designations, Red Seal, Blue Seal, Green Seal and Yellow Seal, which the trade uses to tell old Zhong Cha cakes apart. The colour comes from the print on the wrapper, not from the tea. The exact wording Blue Seal Green Label is not used the same way everywhere, and some sellers treat Blue Seal and Green Seal as one thing and others as two.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Blue Seal Green Label is a collector's name for raw pu’er cakes sold under the China National Tea Corporation mark in the mid twentieth century. It belongs to the family of colour-named designations, Red Seal, Blue Seal, Green Seal and Yellow Seal, which the trade uses to tell old Zhong Cha cakes apart. The colour comes from the print on the wrapper, not from the tea. The exact wording Blue Seal Green Label is not used the same way everywhere, and some sellers treat Blue Seal and Green Seal as one thing and others as two.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "blue-seal-green-label:not-a-grade",
-    "pageId": "blue-seal-green-label",
-    "sectionKey": "not-a-grade",
-    "label": "A name for a wrapper, not a grade",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "blue-seal-green-label"
-    },
-    "terms": [],
-    "rev": null,
-    "scope": "",
-    "text": "Despite the page type, this is not a leaf grade in the sense of Gong Ting or special grade. It does not say how fine the leaf is. The Blue Seal wrappers are marked with a class, usually written as grade A and grade B, but that class belongs to the wrapper and the batch, and the trade does not read it as a standard that holds across years. The colour tells a collector which wrapper is in hand, and nothing more.",
-    "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Despite the page type, this is not a leaf grade in the sense of Gong Ting or special grade. It does not say how fine the leaf is. The Blue Seal wrappers are marked with a class, usually written as grade A and grade B, but that class belongs to the wrapper and the batch, and the trade does not read it as a standard that holds across years. The colour tells a collector which wrapper is in hand, and nothing more.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
   }
 ];

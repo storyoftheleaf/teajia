@@ -3,6 +3,48 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "qi-lan:notice",
+    "pageId": "qi-lan",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for a clean orchid smell and a mild, sweet, slightly nutty cup, cloth-rolled in Pinghe and made as rock oolong in Wuyi. Baiya or White Bud beside the name points to the Pinghe bush.",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "wikipedia-qilan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-lan:place-why",
+    "pageId": "qi-lan",
+    "sectionKey": "place-why",
+    "label": "The same bush, higher up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "environment effects on leaf chemistry and aroma",
+    "text": "A study in Minqing, Fujian, grew Qilan and five other oolong bushes at two heights and made each into tea. Tasters gave the high-grown Qilan the top floral score of 9, about two points above the low-grown, and found it a little sweeter. The leaf did not simply gain everything, though: its soluble sugars and flavonoids were lower up high. A second study grew Qilan at Wuyishan and on Hainan and reported the southern leaf larger and richer in polyphenols, caffeine and amino acids, with a different balance of aromas. Both are single trials, but they show how much place can change one plant.",
+    "sourceIds": [
+      "plants-altitude-2025",
+      "qilan-wuyi-hainan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "qi-lan:travels",
     "pageId": "qi-lan",
     "sectionKey": "travels",
@@ -892,59 +934,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Common impressions of light oolong from this bush",
     "text": "Light oolong from Qing Xin is noted for orchid and other white flowers, a clear pale liquor, and a cool sweetness that comes back on the breath. More oxidation or roast brings rounder fruit and toast.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin:origin-history",
-    "pageId": "qing-xin",
-    "sectionKey": "origin-history",
-    "label": "How it reached Taiwan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "林凤池",
-        "pinyin": "Lin Fengchi",
-        "gloss": "the man of the Dong Ding story"
-      },
-      {
-        "original": "矮脚乌龙",
-        "pinyin": "ai jiao wu long",
-        "gloss": "short-foot oolong, the Fujian bush it is linked to"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival and early spread",
-    "text": "A legend told in Lugu has Lin Fengchi bringing plants from Fujian in 1855 and setting them on Dong Ding mountain. Where in Fujian the bush came from is unsettled: Anxi, the Wuyi mountains and Jian'ou are all put forward. What is on firmer ground is that under Japanese rule Qing Xin was one of four old strains recommended to Taiwan's tea farmers, and that it later served as a parent for new cultivars.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin:plant",
-    "pageId": "qing-xin",
-    "sectionKey": "plant",
-    "label": "A delicate bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Growth habit and where growers plant it",
-    "text": "Growers put up with a good deal for Qing Xin. It is a sensitive plant that sickens easily, above all low down, and its leaves are long and narrow, with side veins that leave the midrib at a slant. It does well in cold air, which is why it fills the high mountain gardens. It is not tied to them: one organic grower in Nantou has it thriving on a hill of 400 metres.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "global-tea-hut-2018-09-p45"
-    ],
     "reviewState": "approved"
   }
 ];

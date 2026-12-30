@@ -3,6 +3,48 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "da-ye-zhong:plant",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "plant",
+    "label": "The plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit, leaf size and what it does and does not indicate",
+    "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-ye-zhong:relatives",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "relatives",
+    "label": "Look-alikes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
+    "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-06-p19",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "da-yeh-oolong:breeding-history",
     "pageId": "da-yeh-oolong",
     "sectionKey": "breeding-history",
@@ -906,62 +948,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Zhi Lan Xiang, the orchid scent of Dancong",
     "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "daping-anxi:mao-xie-home",
-    "pageId": "daping-anxi",
-    "sectionKey": "mao-xie-home",
-    "label": "Home of Mao Xie",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "daping township"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "hairy crab"
-      },
-      {
-        "original": "福美",
-        "pinyin": "Fumei",
-        "gloss": "village"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Maoxie cultivar and its home.",
-    "text": "Daping's name in tea is Mao Xie, hairy crab, which comes from Fumei. It is counted among the four main teas of Anxi, it can be made into oolong, green or red tea, and under the Republic it was also written Mao Wai. In 1985 it was among six Anxi plants on China's first list of national varieties.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wiki-maoxie-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "daping-anxi:where-it-is",
-    "pageId": "daping-anxi",
-    "sectionKey": "where-it-is",
-    "label": "A township of Anxi",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "daping township"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Administrative make-up.",
-    "text": "Daping is a township of Anxi county in southern Fujian, made up of seven villages, Daping, Pingzhou, Fumei, Shuangmei, Qianyang, Xianglun and Maoshan. It is one of the Anxi places whose name is tied to a bush other than Tie Guan Yin.",
-    "sourceIds": [
-      "wiki-daping-anxi-zh"
-    ],
     "reviewState": "approved"
   }
 ];

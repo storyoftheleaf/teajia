@@ -3,6 +3,62 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dongting-mountains-suzhou:local-bushes",
+    "pageId": "dongting-mountains-suzhou",
+    "sectionKey": "local-bushes",
+    "label": "The hills keep their own bushes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dongting mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "95 plants collected on Dongting Mountain.",
+    "text": "The Dongting hills have a varied stock of bushes of their own. A 2023 study read the genes of 95 tea plants collected there, from six places of origin, and they fell into two genetic groups. The plants had crossed with one another over long cultivation, and bushes raised from seed differ far more than bushes raised from cuttings. A Dongting tea may therefore come from a mixed local planting and not from one repeated plant, though the place name alone does not say which.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dongting-mountains-suzhou:where-it-is",
+    "pageId": "dongting-mountains-suzhou",
+    "sectionKey": "where-it-is",
+    "label": "Two hills in Lake Tai",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dongting mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "东山",
+        "pinyin": "Dong Shan",
+        "gloss": "East Mountain"
+      },
+      {
+        "original": "西山",
+        "pinyin": "Xi Shan",
+        "gloss": "West Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and the two parts of the area.",
+    "text": "The Dongting Mountains are tea hills on Lake Tai at Suzhou in Jiangsu, in Wuzhong district. They come in two parts, the East Mountain, Dong Shan, and the West Mountain, Xi Shan, and growers and drinkers speak of them separately. This is the home of Bi Luo Chun. The name has nothing to do with Dongting Lake in Hunan, far to the west, where a different tea island lies.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023",
+      "wiki-biluochun-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "enshi-yulu:definition",
     "pageId": "enshi-yulu",
     "sectionKey": "definition",
@@ -902,52 +958,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "fddb-genome-2026",
       "fuding-chloroplast-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-bai:plant",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "plant",
-    "label": "How it grows and where it went",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "plant habit, budding, spread and uses",
-    "text": "It is a small tree with medium-sized leaves, and it wakes early. Around Fuding the buds open in the first half of March, and by early April the shoots carry a bud and three leaves, plump, yellow-green and thick with down. It was spread through eastern Fujian from 1950 and into eight more provinces from 1960, from Zhejiang to Sichuan and Guizhou. It suits green and red tea as well as white. In Guizhou in 2000 it was the leaf behind 17 of the province's 36 named teas, so the cultivar on its own does not place a tea in Fuding.",
-    "sourceIds": [
-      "wikipedia-fuding-dabai-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-hao:definition",
-    "pageId": "fuding-da-hao",
-    "sectionKey": "definition",
-    "label": "The bigger of Fuding’s two bushes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-hao"
-    },
-    "terms": [
-      {
-        "original": "福鼎大毫茶",
-        "pinyin": "fúdǐng dà háo chá",
-        "gloss": "the big down of Fuding"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the name story, legends told as legends.",
-    "text": "This is the bigger of Fuding’s two white tea bushes. The leaf is long, deep green and glossy, and the buds are fat and silver with hair. A hundred young shoots, each a bud with three leaves, weigh about 104 grams, against 63 for Fuding Da Bai. One reason may be inside. Most tea plants carry two sets of chromosomes, and when its genome was read in 2026 this one had three. Older Chinese books count two.",
-    "sourceIds": [
-      "fddh-genome-2026"
     ],
     "reviewState": "approved"
   }
