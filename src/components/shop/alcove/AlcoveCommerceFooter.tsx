@@ -111,6 +111,11 @@ interface AlcoveCommerceFooterProps {
    * the pricing curve folds in. Whatever the bar displayed is what gets added.
    */
   onAdd?: (grams: number, totalUsd: number) => void;
+  /**
+   * The bar's Add puts the shown amount in the order at once and opens the amounts, asking whether another is
+   * wanted; choosing one there swaps the amount just added for it (Adrian, 2026-12-30: "first click and then confirm").
+   */
+  onSwapAmount?: (fromGrams: number, toGrams: number) => void;
   /** Said in place of the amount and Add when every piece in stock is already in the order. */
   allOrderedNote?: string;
   /**
@@ -174,6 +179,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   formatTotal,
   formatPlainTotal,
   onChooseAmount,
+  onSwapAmount,
   onOpenOrder,
   onAdd,
   allOrderedNote,
@@ -305,6 +311,14 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       : completeRateLabel;
   const [amountsOpen, setAmountsOpen] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
+  // The amount the bar's Add just put in the order, while the amounts (or Other amount) stand open after it.
+  // Once both are shut, a different chosen amount takes its place, however it was chosen.
+  const [swapFrom, setSwapFrom] = useState<number | null>(null);
+  useEffect(() => {
+    if (swapFrom === null || amountsOpen || customMode) return;
+    if (grams !== swapFrom) onSwapAmount?.(swapFrom, grams);
+    setSwapFrom(null);
+  }, [swapFrom, amountsOpen, customMode, grams, onSwapAmount]);
   /* A list this tall covers the page it was opened from, so the way out has to
      be the whole rest of the screen. Tapping anywhere outside the assembly
      shuts it, and so does Escape; without either, the only way back to the tea
@@ -426,6 +440,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 id={amountsId}
                 title={orderBar ? item.name : undefined}
                 inOrderLabel={inOrderGrams > 0 ? inOrderLabel : undefined}
+                justAdded={swapFrom !== null}
                 stockSentence={reserveSentence}
               />
             ) : (
@@ -537,7 +552,13 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 if (navigator.vibrate) navigator.vibrate(8);
                 setJustAdded(true);
                 window.setTimeout(() => setJustAdded(false), 1600);
+                // Ask about another amount only when the order took this one (it can refuse another shop's tea).
+                const packsHeld = () => useAppStore.getState().publicCart
+                  .filter(line => line.id === item.id && (line.packGrams ?? line.quantityGrams) === grams)
+                  .reduce((sum, line) => sum + (line.packs ?? 1), 0);
+                const before = packsHeld();
                 onAdd?.(grams, addTotalUsd);
+                if (onSwapAmount && isTea && !fixedPack && packsHeld() > before) { setSwapFrom(grams); setAmountsOpen(true); }
               }}
               disabled={solePackInOrder}
               className="alcove-dock-add tap-target inline-flex items-center"

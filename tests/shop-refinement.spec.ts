@@ -645,6 +645,9 @@ test.describe('refined public shop', () => {
       await expect(ledger.getByText('Moonlight White', { exact: true })).toBeVisible();
       await expect(ledger.getByRole('button', { name: 'Add to order', exact: true })).toBeVisible();
       await expect(ledger.getByRole('group', { name: 'Amount' }).getByRole('button').first()).toBeVisible();
+      // The ledger starts below the photos, so the bar stands until the ledger comes into view (Adrian, 2026-12-30).
+      await expect(page.locator('.commerce-dock')).toBeVisible();
+      await ledger.evaluate(el => el.scrollIntoView({ block: 'start' }));
       await expect(page.locator('.commerce-dock')).toHaveCount(0);
       await page.setViewportSize({ width: 1000, height: viewport.height });
     }

@@ -3,7 +3,7 @@ import React, { Suspense, lazy, useState, useRef, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useScrollFade } from './alcove/hooks/useScrollFade';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useAppStore } from '../../lib/store';
+import { cartLineKey, lineKeyOf, useAppStore } from '../../lib/store';
 import { api } from '../../lib/api';
 import { useTastingCount, useTastingEntry } from '../../hooks/useTastingCount';
 import { useShopPrice } from './shopPrice';
@@ -335,6 +335,23 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     if (onAddToCart && chosen) onAddToCart(item, chosen.grams, chosen.totalUsd);
   };
 
+  /* Right after the bar's Add, another amount chosen in the open list takes the place of the one just
+     added: one pack of it comes out and the new amount goes in (Adrian, 2026-12-30). */
+  const handleSwapAmount = (fromGrams: number, toGrams: number) => {
+    const from = teaPurchaseQuote(item, fromGrams);
+    const to = teaPurchaseQuote(item, toGrams);
+    if (isSoldOut || !from || !to || !onAddToCart) return;
+    const store = useAppStore.getState();
+    const key = cartLineKey(item.id, from.grams);
+    const line = store.publicCart.find(entry => lineKeyOf(entry) === key);
+    if (line) {
+      const packs = line.packs ?? 1;
+      if (packs > 1) store.updatePublicCartPacks(key, packs - 1);
+      else store.removeFromPublicCart(key);
+    }
+    onAddToCart(item, to.grams, to.totalUsd);
+  };
+
   const handleAdd = () => {
     if (isSoldOut) return;
     setAdded(true);
@@ -394,6 +411,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
       formatPlainTotal={formatPrice ? undefined : shopPrice.plainTotal}
       onChooseAmount={variant === 'docked' ? handleChooseAmount : undefined}
       onAdd={variant === 'docked' ? handleAddAmount : undefined}
+      onSwapAmount={variant === 'docked' ? handleSwapAmount : undefined}
       onOpenOrder={variant === 'docked' ? onOpenOrder : undefined}
       variant={variant}
     />

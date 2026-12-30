@@ -70,7 +70,7 @@ test('publishes from Stock, buys from the profile, pays the seller, and preserve
     await page.screenshot({ path: testInfo.outputPath('02-public-profile-offer.png'), fullPage: true });
     await listing.click();
     await expect(page).toHaveURL(url => `${url.pathname}${url.search}` === exactPath);
-    await page.getByRole('button', { name: 'Add to order', exact: true }).click();
+    await page.getByRole('button', { name: 'Add to order', exact: true }).first().click();
     await page.getByRole('button', { name: /Added .*50 g\. Open order/ }).click();
     const cart = page;
     await expect(cart.getByRole('heading', { name: 'Your order' })).toBeVisible();

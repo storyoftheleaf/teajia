@@ -200,7 +200,7 @@ test('a single fixed pack stays in the order without offering a second Add', asy
   await page.keyboard.press('ArrowRight');
   await expect(card.getByRole('button', { name: /Add to order/ })).toBeEnabled();
   await page.goto('/shop/product/exact');
-  const added = page.getByRole('button', { name: 'In your order', exact: true }).filter({ visible: true });
+  const added = page.getByRole('button', { name: 'In your order', exact: true }).filter({ visible: true }).first();
   await expect(added).toBeDisabled();
   await page.goto('/shop');
   const line = page.locator('[data-tea-ledger-row]').filter({ hasText: 'Fixed pack' });
