@@ -3,6 +3,303 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "mother-tree:why-valued",
+    "pageId": "mother-tree",
+    "sectionKey": "why-valued",
+    "label": "Why it is prized",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mother-tree"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why it is prized",
+    "text": "There is only one of it. A mother tree is usually old and gives little leaf, so a lot from it is small by nature. Its cup is the oldest form of a plant that may now grow across a whole mountain.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mushroom-tuo:definition",
+    "pageId": "mushroom-tuo",
+    "sectionKey": "definition",
+    "label": "A tuo with a stem",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mushroom-tuo"
+    },
+    "terms": [
+      {
+        "original": "紧茶",
+        "pinyin": "jin cha",
+        "gloss": "tight tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The shape and its names, any pu'er",
+    "text": "Jincha looks like a tuo cha that has grown a stalk: a thick head on a short stem, much like a mushroom, usually 250 to 300 grams. The name means simply tight tea, and people also call it mushroom tuo. It was made above all for Tibet. The word names a shape, so it does not tell you the grade of the leaf or the mountain it came from.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-puer",
+      "wikipedia-zh-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mushroom-tuo:notice",
+    "pageId": "mushroom-tuo",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "mushroom-tuo"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Physical and sensory notes",
+    "text": "People often notice a very tight stem and crown that are hard to prise apart, a hollow or looser underside, and, in older pieces from the border trade, a dark, woody, rounded cup whose character owes much to where the tea was kept.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mushroom-tuo:panchen-story",
+    "pageId": "mushroom-tuo",
+    "sectionKey": "panchen-story",
+    "label": "The Panchen Lama's tea",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "mushroom-tuo"
+    },
+    "terms": [
+      {
+        "original": "宝焰",
+        "pinyin": "bǎoyàn",
+        "gloss": "precious flame"
+      },
+      {
+        "original": "班禅紧茶",
+        "pinyin": "bānchán jǐnchá",
+        "gloss": "Panchen jincha"
+      }
+    ],
+    "rev": 1,
+    "scope": "The heart-shaped tea of Xiaguan and the visits of 1986 and 2006.",
+    "text": "This is tea pressed into the shape of a heart, with a stem to hold. It was made for Tibet, where it is boiled hard and churned with butter and salt.\n\nThe shape came from Menghai to the town of Xiaguan in the 1920s, and its brand was Baoyan, the precious flame. Then it stopped. For almost twenty years no hearts were pressed.\n\nIn 1986 the tenth Panchen Lama came to Xiaguan and visited the factory. After his visit the hearts were made again. Tea people still call them Panchen tea.\n\nTwenty years later the eleventh Panchen Lama came to the same factory and wrote a line for them: tea ties for generations, Tibetans and Han in shared joy.",
+    "sourceIds": [
+      "wang-xin-panchen-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mushroom-tuo:tibet",
+    "pageId": "mushroom-tuo",
+    "sectionKey": "tibet",
+    "label": "Made for Tibet",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mushroom-tuo"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Market and use",
+    "text": "This was a border tea. Yunnan pressed it for Tibetan drinkers, who boil their tea and churn it with butter and salt, and most of it was exported that way. One telling adds that the Chinese name sounds like the word for heart to Tibetan ears, and that drinkers there saw a heart in the shape as well. The shape is plain to see, but that story about the sound is not established.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2020-05-p5"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "muzha:history",
+    "pageId": "muzha",
+    "sectionKey": "history",
+    "label": "How Tieguanyin came to Muzha",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "muzha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "張迺妙",
+        "pinyin": "Zhāng Nǎimiào",
+        "gloss": "Zhang Naimiao, the tea master named for bringing Tieguanyin to Muzha"
+      },
+      {
+        "original": "安溪",
+        "pinyin": "Ānxī",
+        "gloss": "Anxi, Fujian, the home of Tieguanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Tieguanyin reached Muzha from Anxi, with the 1895 Zhang Naimiao account as the commonly named start. Later plant shipments are left out.",
+    "text": "Tieguanyin reached Muzha from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and planted them in the Zhanghu part of Muzha. Many tea families in the hills still carry the Zhang name. Later shipments of plants are reported, but the years and numbers differ from place to place, so they are not settled here.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "muzha:known-for",
+    "pageId": "muzha",
+    "sectionKey": "known-for",
+    "label": "The tea Muzha is known for",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "muzha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "木柵鐵觀音",
+        "pinyin": "Mùzhà Tiěguānyīn",
+        "gloss": "Muzha Tieguanyin, the roasted oolong of Muzha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Traditional Muzha Tieguanyin as a style: charcoal-roasted ball-rolled oolong. Describes the style, never the taste of a given lot.",
+    "text": "Muzha is known for Tieguanyin made in the traditional Taiwanese way: a ball-rolled oolong, oxidised part way and then roasted over charcoal. It is far darker and heavier than the green, lightly finished Tieguanyin many people know from Fujian. The trade describes roasted and ripe-fruit notes, nuts and honey, an amber cup with a full body, and a sweet, lingering return. The slow roasting, repeated over many days, is a large part of why the tea costs more.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "muzha:on-a-label",
+    "pageId": "muzha",
+    "sectionKey": "on-a-label",
+    "label": "Muzha on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "muzha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "正欉鐵觀音",
+        "pinyin": "zhèngcóng Tiěguānyīn",
+        "gloss": "Tieguanyin from the true original cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the words Muzha Tieguanyin do and do not prove about cultivar, place and roast.",
+    "text": "Muzha Tieguanyin on a label names a place and a style of making. It is not proof of the plant. True Tieguanyin trees, often called zhengcong, give little leaf and need careful hands, and some growers in Muzha now use other cultivars such as Qingxin oolong for the same style of tea. Tieguanyin is also a name used for a way of making, so leaf sold as Tieguanyin may come from other plants. Place, cultivar and roast are three separate facts, and a label rarely gives all three. How the name sits with the wider tea is on the [Tieguanyin](tieguanyin) page.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "muzha:visiting",
+    "pageId": "muzha",
+    "sectionKey": "visiting",
+    "label": "Visiting the tea hills",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "muzha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Muzha tea farms as visitor destinations. Background only, not a claim about any lot.",
+    "text": "Tea here is also a place people go to. From the later twentieth century the city encouraged tea farms to open to visitors, and the hills now hold tea houses and farms that sell their own leaf. Most of those farms grow Tieguanyin. Buying at the source is common, which makes the farm and the year worth asking about.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "muzha:where-it-is",
+    "pageId": "muzha",
+    "sectionKey": "where-it-is",
+    "label": "Where Muzha is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "muzha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "木柵",
+        "pinyin": "Mùzhà",
+        "gloss": "Muzha, a hill district of southeast Taipei"
+      },
+      {
+        "original": "貓空",
+        "pinyin": "Māokōng",
+        "gloss": "Maokong, the tea hillside in Muzha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Muzha as a place: southeast Taipei hill district, low hills, humid. Not a statement about any one farm.",
+    "text": "Muzha is a hill district in the southeast of Taipei, in Wenshan District, on the edge of the city. The tea slopes are low hills of a few hundred metres, and Maokong, the best known tea hillside, is part of the same tea country. The area is wet, with a large gap between day and night temperatures. Growers and sellers say this resembles Anxi in Fujian, where Tieguanyin comes from.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "myanmar:lahpet-story",
+    "pageId": "myanmar",
+    "sectionKey": "lahpet-story",
+    "label": "The country that eats its tea",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "myanmar"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Lahpet and the king's tea seeds, told as legend.",
+    "text": "In Myanmar tea is a food as much as a drink. Young leaves are steamed, pressed and left to ferment, then eaten with oil, garlic, chilli and fried nuts. This is lahpet.\n\nThey say a king gave tea seeds to a poor Ta'ang farmer high on a mountain. The farmer took them with one hand. One hand is lat-ta-phet, and that is how the leaf got its name. Which king depends on who is telling it. Many say Alaungsithu of Pagan, nine hundred years ago.\n\nThe Ta'ang are still thought of as the first to grow it. A saying goes that if you want good tea, climb the Palaung's hill slowly. Palaung is the name other people give them.\n\nLahpet used to make peace. Kingdoms at war exchanged it and ate it when they settled. In court, after the judge had spoken, lahpet was served. If you ate it, you accepted the verdict.",
+    "sourceIds": [
+      "myanmar-tea-shops-2024",
+      "wikipedia-lahpet-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "naka:against-neighbours",
+    "pageId": "naka",
+    "sectionKey": "against-neighbours",
+    "label": "The fragrant one",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Reputation of Naka tea.",
+    "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "naka:history",
     "pageId": "naka",
     "sectionKey": "history",
@@ -509,6 +806,131 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "nanshan-bai-mao:common-impressions",
+    "pageId": "nanshan-bai-mao",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "nanshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice lotus or a light flower scent, a fresh green taste and a clean, cool finish.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nanshan-bai-mao:definition",
+    "pageId": "nanshan-bai-mao",
+    "sectionKey": "definition",
+    "label": "White hair tea from the jasmine town",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "nanshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "南山白毛茶",
+        "pinyin": "nánshān bái máo chá",
+        "gloss": "South Hill white hair tea"
+      },
+      {
+        "original": "横州",
+        "pinyin": "héngzhōu",
+        "gloss": "Hengzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hengzhou, in the south of Guangxi, is where China grows most of its jasmine. It has an older tea of its own, and this is it. The leaf is small and curled, with white down on the back, and people find lotus in its scent.\n\nIt grows on Nanshan, South Hill, around a temple.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nanshan-bai-mao:emperor-story",
+    "pageId": "nanshan-bai-mao",
+    "sectionKey": "emperor-story",
+    "label": "The emperor who may have got away",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "nanshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "建文",
+        "pinyin": "jiànwén",
+        "gloss": "the emperor Jianwen"
+      },
+      {
+        "original": "应天寺",
+        "pinyin": "yìngtiān sì",
+        "gloss": "Yingtian Temple"
+      },
+      {
+        "original": "圣种",
+        "pinyin": "shèng zhǒng",
+        "gloss": "sacred seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1402 the Ming emperor Jianwen lost his throne to his uncle. The uncle’s army came into Nanjing and the palace burned down. Three bodies were found, and people were told they were the emperor, his wife and their son. But the rumours began at once, and for centuries there were stories that he had slipped out, dressed as a monk, and was living quietly somewhere far away.\n\nHengzhou says it was here. The story goes that he lived fifteen years in the temple on Nanshan and planted seven tea bushes he had carried with him. The temple is named Yingtian, answering heaven, and the tea is still called the sacred seed.\n\nEarly this century there were six or seven old trees beside the temple, with trunks as thick as a bowl. Nobody seems to have tested how old they were. In 2003 the county’s farm office sawed the trunks down, hoping that new shoots would give it young plants to grow.",
+    "sourceIds": [
+      "wikipedia-jianwen"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nanshan-bai-mao:medal",
+    "pageId": "nanshan-bai-mao",
+    "sectionKey": "medal",
+    "label": "The medal from a fair that wasn’t there",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "nanshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Almost every account of this tea says it won a silver medal in Panama in 1822. No trace turns up of a fair in Panama that year, and the canal was nearly a century away. The fair everyone knows is the one held in San Francisco in 1915 to celebrate the new canal, and the tea is said to have won there too. It looks as if one story has been told twice.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "nantou:altitude-bands",
     "pageId": "nantou",
     "sectionKey": "altitude-bands",
@@ -531,427 +953,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "How the trade divides Nantou tea country by height; general, not exact ranges.",
     "text": "The trade splits Nantou's tea country by height. Low hills such as Mingjian grow tea for volume. The middle belt, around Zhushan, Sun Moon Lake and Dong Ding, is where roasted oolong is at home. Above about a thousand metres, around Shan Lin Xi and the high ground of Ren'ai Township, the gardens are cool and misty and make the light, sweet high mountain style. Which style a Nantou oolong follows depends on where in the county it grew, so the county name alone does not tell you whether it will be roasted or green and floral.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:lugu-dong-ding",
-    "pageId": "nantou",
-    "sectionKey": "lugu-dong-ding",
-    "label": "Lugu and Dong Ding",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu; Dong Ding township"
-      }
-    ],
-    "rev": 2,
-    "scope": "Where Lugu and Dong Ding sit within Nantou; does not define Dong Ding oolong itself.",
-    "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Dong Ding page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:ren-ai-and-lishan",
-    "pageId": "nantou",
-    "sectionKey": "ren-ai-and-lishan",
-    "label": "Ren'ai Township and Lishan",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "仁愛",
-        "pinyin": "Rén'ài",
-        "gloss": "Ren'ai Township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ren'ai Township's high mountain tea, and that Lishan and Alishan are in other counties; Dayuling's county is disputed.",
-    "text": "Ren'ai Township, in the east of Nantou, grows high mountain tea at roughly 1,100 to 2,000 metres. Lishan is next door but is not in Nantou. Sources place it in Taichung, and sellers sell it as its own name for tea grown above about 1,800 metres. Teas from the high ground between the two, such as Dayuling, are placed in different counties by different sources, so a seller's county for them is not safe to assume. Alishan, often named with these, is in Chiayi County.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:shan-lin-xi",
-    "pageId": "nantou",
-    "sectionKey": "shan-lin-xi",
-    "label": "Shan Lin Xi",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "杉林溪",
-        "pinyin": "Shānlínxī",
-        "gloss": "Shan Lin Xi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shan Lin Xi's county, township and character; altitude stated as disputed.",
-    "text": "Shan Lin Xi is a high mountain tea area in Zhushan Township, in Nantou, and it is described as lying near Dong Ding. Its gardens are among the county's highest and are known for bamboo forest, mist and steep slopes. Places quote its altitude differently, from the low hundreds of metres up to about 1,950 metres in one account and 1,600 to 1,800 metres in another, so no single range is safe to state.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:sun-moon-lake",
-    "pageId": "nantou",
-    "sectionKey": "sun-moon-lake",
-    "label": "Sun Moon Lake and Yuchi",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "魚池",
-        "pinyin": "Yúchí",
-        "gloss": "Yuchi Township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yuchi and Sun Moon Lake black tea as Nantou context; not oolong.",
-    "text": "Yuchi Township, around Sun Moon Lake, is Nantou's black tea country. It grows Assam type tea, introduced in Japanese times, and its Sun Moon Lake black tea became better known after the 1999 earthquake, when growers there turned to it. It is not oolong, so it matters here only as the other half of Nantou's tea picture.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:where-it-is",
-    "pageId": "nantou",
-    "sectionKey": "where-it-is",
-    "label": "Where Nantou is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南投",
-        "pinyin": "Nántóu",
-        "gloss": "Nantou; south head"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nantou County as a place: landlocked, mountainous, central Taiwan; not any one tea.",
-    "text": "Nantou is a county in the middle of Taiwan, and the only one that does not touch the sea. About four fifths of it is hills and mountains, rising to the Central Mountain Range in the east and to Yushan, the island's highest peak, in the south. Sun Moon Lake, the island's largest lake, lies in the middle. On a tea record, Nantou usually names the county as a whole, and a township or mountain inside it, such as Lugu or Shan Lin Xi, is the finer place.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:why-people-value-it",
-    "pageId": "nantou",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Nantou tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南投",
-        "pinyin": "Nántóu",
-        "gloss": "Nantou"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nantou County as Taiwan's largest tea county and why its range of altitudes gives different teas; not one style.",
-    "text": "Nantou is Taiwan's biggest tea county, with more than half of the island's tea plantings and output. What makes it matter to a buyer is range. In one county the land climbs from low hills to cold mountain gardens, so it makes very different teas side by side: roasted oolong from the lower slopes, lightly oxidised high mountain oolong from the cool heights, and black tea near the lake. A tea sold as Nantou says which county it came from, and the township, mountain or garden says which of those teas it is.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nara-prefecture:old-customs",
-    "pageId": "nara-prefecture",
-    "sectionKey": "old-customs",
-    "label": "Old ties to temple and household",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nara"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大茶盛",
-        "pinyin": "ochamori",
-        "gloss": "the great tea offering"
-      }
-    ],
-    "rev": 1,
-    "scope": "Historical and living customs",
-    "text": "Tea appears early in Nara's temple and village life. A 14th century text lists Muroo in Yamato among the good tea places. At Saidai-ji temple the offering of tea to the Buddha is still kept up in the ceremony called ochamori. In Nakazoshi, in Kashihara, a few families still grind their own leaf on their own millstones and drink it whisked with a pinch of salt.",
-    "sourceIds": [
-      "wikipedia-en-sayama-tea-2026",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nara-prefecture:slow-spring",
-    "pageId": "nara-prefecture",
-    "sectionKey": "slow-spring",
-    "label": "A slower spring",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nara"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and style in Nara",
-    "text": "Height and long, hard winters make the climate cool. Buds open slowly, and around Tsukigase the first harvest comes a week to ten days after Shizuoka or the far south. Slow growth is credited with a bolder sweetness and a thicker liquor. Nara and Kyoto makers also tend to steam for the ordinary, shorter time, trusting the raw leaf.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p03",
-      "global-tea-hut-2020-07-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nara-prefecture:where-it-is",
-    "pageId": "nara-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Nara tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nara"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大和茶",
-        "pinyin": "Yamato-cha",
-        "gloss": "Yamato tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nara tea area",
-    "text": "Nara lies inland, south of Kyoto, and its tea is known as Yamato tea after the old province. One of its tea places is Tsukigase, a village in the mountains just over the border from the southernmost tea village of Kyoto. Gardens there sit at about 300 to 500 metres, which is high for Japanese tea.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p03"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nara-prefecture:yamatomidori",
-    "pageId": "nara-prefecture",
-    "sectionKey": "yamatomidori",
-    "label": "Yamatomidori, Nara's bush",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nara"
-      ]
-    },
-    "terms": [
-      {
-        "original": "やまとみどり",
-        "pinyin": "Yamatomidori",
-        "gloss": "Yamato green"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yamatomidori",
-    "text": "Nara has its own cultivar, Yamatomidori, developed from tea bushes growing wild in the region. It also turns up in another family tree: a 2021 DNA study of Japanese cultivars identified Yamatomidori as a parent, until then unknown, of the cultivar Mie Ryokuho No. 1.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p03",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nishio-city-aichi:matcha",
-    "pageId": "nishio-city-aichi",
-    "sectionKey": "matcha",
-    "label": "A matcha town",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nishio"
-      ]
-    },
-    "terms": [
-      {
-        "original": "西尾の抹茶",
-        "pinyin": "Nishio no matcha",
-        "gloss": "Nishio matcha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nishio matcha",
-    "text": "Nishio is one of the old names in Japanese matcha, beside Uji. The work here is specialised: bushes are shaded, the leaf is steamed and dried flat into tencha, stems and veins are taken out, and the flakes are ground slowly between granite stones. Uji has the longer history. Nishio built its name on doing this one thing, and it did so before the recent rush for matcha turned Kagoshima into the largest grower of the leaf.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "wikipedia-en-nishio-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nishio-city-aichi:tencha-why",
-    "pageId": "nishio-city-aichi",
-    "sectionKey": "tencha-why",
-    "label": "Why the leaf is left flat",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nishio"
-      ]
-    },
-    "terms": [
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "flat shaded leaf for grinding"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tencha processing generally",
-    "text": "Sencha is rolled hard to break the cells, so that the juices come to the surface and the leaf gives up its flavour quickly to water. Tencha skips all of that. It is going to be milled and the whole leaf drunk, so nothing needs to be pressed out in advance. After steaming, the leaves are blown upward in the air, which cools them and parts any that have folded or stuck together, and then they dry open and flat. The stems and tougher veins can then be separated from the thin blade, and only the blade goes to the stone.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "global-tea-hut-2020-07-p29",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nishio-city-aichi:where-it-is",
-    "pageId": "nishio-city-aichi",
-    "sectionKey": "where-it-is",
-    "label": "Where Nishio is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nishio"
-      ]
-    },
-    "terms": [
-      {
-        "original": "矢作川",
-        "pinyin": "Yahagi-gawa",
-        "gloss": "the Yahagi river"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nishio city",
-    "text": "Nishio is a city on the coast of Mikawa Bay in Aichi Prefecture, not far from Nagoya. It lies on the fertile plain of the Yahagi river, sheltered by two peninsulas, in a mild climate where rice, tea and cotton have long been farmed. It earns most of its living from manufacturing and trade, and powdered green tea is what carries its name abroad.",
-    "sourceIds": [
-      "wikipedia-en-nishio-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "northern-vietnam-highlands:beside-yunnan",
-    "pageId": "northern-vietnam-highlands",
-    "sectionKey": "beside-yunnan",
-    "label": "Why it is set beside Yunnan",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "northern vietnam highlands"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Why the trade compares the highlands with Yunnan; the history and size of cross-border trade is not covered",
-    "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p49"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "northern-vietnam-highlands:old-trees",
-    "pageId": "northern-vietnam-highlands",
-    "sectionKey": "old-trees",
-    "label": "Shan Tuyet old trees",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "northern vietnam highlands"
-      ]
-    },
-    "terms": [
-      {
-        "original": "山雪茶",
-        "pinyin": "shānxuě chá",
-        "gloss": "Shan Tuyet (snow mountain) tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Shan Tuyet means and how the trade describes its old trees and who tends them; ages are local estimates",
-    "text": "Shan Tuyet means snow mountain, a name that comes from the fine white down on the buds. It names a family of large-leaf Shan tea trees and not one single cultivar. Many of the trees are old, with some said to be several hundred years, though ages are mostly local estimates and not measured. Mông and Dao communities look after many of the groves, and a number of old stands have been listed as Vietnam heritage trees. People value the tea for these old, lightly managed trees on forested slopes, in the same way they value old-tree leaf in Yunnan.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "northern-vietnam-highlands:on-a-label",
-    "pageId": "northern-vietnam-highlands",
-    "sectionKey": "on-a-label",
-    "label": "The pu'er name on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "northern vietnam highlands"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "How to read a pu'er or Shan Tuyet name on a Vietnamese ripe cake; makes no legal claim about the name",
-    "text": "Whether a ripe cake from Vietnam may be called pu'er is not agreed. Many people hold that the name belongs to tea grown in Yunnan, and some sellers of these teas say so themselves, calling the tea a Vietnamese dark tea made in the pu'er style. Others use the pu'er name freely. A label that says Ha Giang or Shan Tuyet gives a place and a tree type, and not a legal grade, a recipe or an age.",
     "sourceIds": [],
     "reviewState": "approved"
   }

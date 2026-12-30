@@ -5,6 +5,234 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "hojicha:roast-why",
+    "pageId": "hojicha",
+    "sectionKey": "roast-why",
+    "label": "What the roast builds",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "hojicha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "roast chemistry from one study",
+    "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
+    "sourceIds": [
+      "zhu-roasted-green-tea-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "roast chemistry from one study",
+        "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read; matches",
+        "evidenceIds": [
+          "EVIDENCE-7F483299993E09DBE40D88EB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "honey-fragrance:definition",
+    "pageId": "honey-fragrance",
+    "sectionKey": "definition",
+    "label": "A scent asked of the leaf",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "honey-fragrance"
+    },
+    "terms": [
+      {
+        "original": "蜜香",
+        "pinyin": "mi xiang",
+        "gloss": "honey fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "honey aroma as a named quality, with its bug bitten form",
+    "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
+    "sourceIds": [
+      "cicada-black-2026",
+      "scott-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "honey aroma as a named quality, with its bug bitten form",
+        "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-BB2E4CC5DE5B8C1466B4825A",
+          "EVIDENCE-2ABFB75919058BE92279844D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "honey-fragrance:diol-why",
+    "pageId": "honey-fragrance",
+    "sectionKey": "diol-why",
+    "label": "From a bite to a honeyed molecule",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "honey-fragrance"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "diendiol I and hotrienol in bug bitten tea",
+    "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
+    "sourceIds": [
+      "scott-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "diendiol I and hotrienol in bug bitten tea",
+        "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-B5586DE930494E8DB7BF0484"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "honey-fragrance:farming",
+    "pageId": "honey-fragrance",
+    "sectionKey": "farming",
+    "label": "A pest that growers keep",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "honey-fragrance"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "growing for leafhopper teas",
+    "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
+    "sourceIds": [
+      "global-tea-hut-2018-09-p61",
+      "qin-2015",
+      "scott-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "growing for leafhopper teas",
+        "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-D1B8CA780BE1036AE2231289",
+          "EVIDENCE-482458085F8BD7A3F964D50F",
+          "EVIDENCE-C150261236A3A6A01B834A47"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "honey-fragrance:how-much",
+    "pageId": "honey-fragrance",
+    "sectionKey": "how-much",
+    "label": "More bites are not more honey",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "honey-fragrance"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "degree of leafhopper damage and quality",
+    "text": "The bite has a useful range. When Tieguanyin leaf was made in the Beauty style at different degrees of damage, the lightly bitten batch was judged superior, with a richer and longer lasting scent than the heavily bitten one, though both smelled of honey. With two other oolong cultivars, medium damage suited one and light damage the other. In the living leaf, compounds that smell green and musty also climb as insects multiply, some faster than the ones a maker wants.",
+    "sourceIds": [
+      "kong-jinguanyin-2025",
+      "li-beauty-2023",
+      "scott-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "degree of leafhopper damage and quality",
+        "text": "The bite has a useful range. When Tieguanyin leaf was made in the Beauty style at different degrees of damage, the lightly bitten batch was judged superior, with a richer and longer lasting scent than the heavily bitten one, though both smelled of honey. With two other oolong cultivars, medium damage suited one and light damage the other. In the living leaf, compounds that smell green and musty also climb as insects multiply, some faster than the ones a maker wants.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-F44C693E2C0DE29D554B8DF8",
+          "EVIDENCE-9CA2D95B04B4CE231616A5E3",
+          "EVIDENCE-811256CB65239BE2D7657424"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "honey-fragrance:notice",
+    "pageId": "honey-fragrance",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "honey-fragrance"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general impressions of honey fragrance teas",
+    "text": "People often notice a smell of honey, sometimes with rose beside it in red teas, and a sweet, brisk, mellow cup where the same leaf unbitten tasted stronger and slightly bitter.",
+    "sourceIds": [
+      "cicada-black-2026",
+      "li-beauty-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general impressions of honey fragrance teas",
+        "text": "People often notice a smell of honey, sometimes with rose beside it in red teas, and a sweet, brisk, mellow cup where the same leaf unbitten tasted stronger and slightly bitter.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-E04D80FE5F131D368941AC40",
+          "EVIDENCE-2F438A3B225B9188A4582092"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "honey-fragrance:red-why",
     "pageId": "honey-fragrance",
     "sectionKey": "red-why",
@@ -716,250 +944,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hua-juan:definition",
-    "pageId": "hua-juan",
-    "sectionKey": "definition",
-    "label": "What a hua juan is",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "hua-juan"
-    },
-    "terms": [
-      {
-        "original": "花卷",
-        "pinyin": "hua juan",
-        "gloss": "flower roll"
-      },
-      {
-        "original": "千两茶",
-        "pinyin": "qian liang cha",
-        "gloss": "thousand tael tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The form, its sizes and the two readings of the name.",
-    "text": "A hua juan is Anhua dark tea packed into a long, narrow bamboo basket and squeezed until it is as hard and straight as a log. The sizes are named by their old weight, and the large one, Qian Liang, is the thousand tael roll. Two readings of the name are told. One points to the lattice woven into the basket. The other says the tea is named after hua juan, a twisted steamed bread roll. The basket that shapes the tea in the pressing stays on as its wrapping.",
-    "sourceIds": [
-      "global-tea-hut-2019-04-p33",
-      "xia-aroma-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The form, its sizes and the two readings of the name.",
-        "text": "A hua juan is Anhua dark tea packed into a long, narrow bamboo basket and squeezed until it is as hard and straight as a log. The sizes are named by their old weight, and the large one, Qian Liang, is the thousand tael roll. Two readings of the name are told. One points to the lattice woven into the basket. The other says the tea is named after hua juan, a twisted steamed bread roll. The basket that shapes the tea in the pressing stays on as its wrapping.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study introduction and Global Tea Hut article opened; both name readings found in them",
-        "evidenceIds": [
-          "EVIDENCE-09040662ED02795DE90CA6F2",
-          "EVIDENCE-3DD40384302C50CC4001F223",
-          "EVIDENCE-B523845A98CABBCD3E8D57F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hua-juan:making",
-    "pageId": "hua-juan",
-    "sectionKey": "making",
-    "label": "How a log is pressed",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "hua-juan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Secondary processing of the rolls.",
-    "text": "The rough tea is commonly rested two years or more before it is pressed. Then it is picked clean of stems, steamed soft and tamped hot into the basket, over a lining of bamboo leaves and smartweed leaves. A team presses the bundle with a long pole, twists the bamboo tighter with short ones and treads it round after round, singing to keep the pressure in time. The finished logs stand upright under an open canopy, dried by the sun and dampened again by the night dew, for a month to seven weeks.",
-    "sourceIds": [
-      "global-tea-hut-2019-04-p4"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Secondary processing of the rolls.",
-        "text": "The rough tea is commonly rested two years or more before it is pressed. Then it is picked clean of stems, steamed soft and tamped hot into the basket, over a lining of bamboo leaves and smartweed leaves. A team presses the bundle with a long pole, twists the bamboo tighter with short ones and treads it round after round, singing to keep the pressure in time. The finished logs stand upright under an open canopy, dried by the sun and dampened again by the night dew, for a month to seven weeks.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut process account read in full; each step is in it",
-        "evidenceIds": [
-          "EVIDENCE-58EADDEAD9167A8EEBE21CE6",
-          "EVIDENCE-7FB4031445AB2D7940EFF891"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hua-juan:notice",
-    "pageId": "hua-juan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "hua-juan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions, not a promise for any lot.",
-    "text": "People often notice bamboo and leaf from the wrapping and a trace of pine from the fire that dried the rough tea, with older rolls turning woody and herbal.",
-    "sourceIds": [
-      "global-tea-hut-2019-04-p4",
-      "xia-aroma-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions, not a promise for any lot.",
-        "text": "People often notice bamboo and leaf from the wrapping and a trace of pine from the fire that dried the rough tea, with older rolls turning woody and herbal.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Now cited: process account for bamboo and pine, sensory study for age",
-        "evidenceIds": [
-          "EVIDENCE-64E3E349E25309C650828705",
-          "EVIDENCE-559BF2573DFA2DECF59C414C",
-          "EVIDENCE-644105FF72DF757BB39C2BE9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hua-juan:rolls-history",
-    "pageId": "hua-juan",
-    "sectionKey": "rolls-history",
-    "label": "Stopped and recovered",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "hua-juan"
-    },
-    "terms": [
-      {
-        "original": "白沙溪",
-        "pinyin": "Baishaxi",
-        "gloss": "White Sand Creek, the factory"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two published histories; the founding date is disputed.",
-    "text": "Two dates are told for the first thousand tael roll, both crediting merchants from Shanxi: one account has it built up from the smaller hundred tael tea in 1829, another gives it to three brothers named Liu in the Tongzhi reign, 1862 to 1874. In 1952 the state factory at Baishaxi took on the brothers' descendants. In 1958 it went over to bricks and the rolls stopped. When a team tried to bring them back in 1983 they could work out the treading, but nobody knew how to weave the basket, until two craftsmen in their eighties were found who still remembered.",
-    "sourceIds": [
-      "global-tea-hut-2019-04-p33",
-      "global-tea-hut-2019-04-p51"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two published histories; the founding date is disputed.",
-        "text": "Two dates are told for the first thousand tael roll, both crediting merchants from Shanxi: one account has it built up from the smaller hundred tael tea in 1829, another gives it to three brothers named Liu in the Tongzhi reign, 1862 to 1874. In 1952 the state factory at Baishaxi took on the brothers' descendants. In 1958 it went over to bricks and the rolls stopped. When a team tried to bring them back in 1983 they could work out the treading, but nobody knew how to weave the basket, until two craftsmen in their eighties were found who still remembered.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut accounts read in full; every date checked, second account now cited",
-        "evidenceIds": [
-          "EVIDENCE-CF0B06481AE8BD85EF46F06A",
-          "EVIDENCE-CD5581E5CDC12236988E2A37",
-          "EVIDENCE-C11184FB04469A596176171F",
-          "EVIDENCE-2AEC38BAD382CB936850A1D8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hua-juan:storage-why",
-    "pageId": "hua-juan",
-    "sectionKey": "storage-why",
-    "label": "Why a log changes over the years",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "hua-juan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two 2026 studies of stored Qian Liang.",
-    "text": "The log is a small closed world. Tight leaf, a leaf lining and a bamboo basket slow the passage of moisture and air, and moulds that like dry places, such as Eurotium and Aspergillus, go on working inside. A 2026 study of Qian Liang followed the smell through storage: green and fresh in young tea, then woody, aged and herbal. The aged side was tied to methoxybenzenes, to oxygenated terpenes and to fragments of carotenoids, the leaf's own orange pigments. A second study took nine logs from one maker, 2 to 25 years old. Polyphenols, free amino acids and most catechins fell with the years, while caffeine and its relatives stayed fairly steady.",
-    "sourceIds": [
-      "xia-aroma-2026",
-      "xia-taste-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two 2026 studies of stored Qian Liang.",
-        "text": "The log is a small closed world. Tight leaf, a leaf lining and a bamboo basket slow the passage of moisture and air, and moulds that like dry places, such as Eurotium and Aspergillus, go on working inside. A 2026 study of Qian Liang followed the smell through storage: green and fresh in young tea, then woody, aged and herbal. The aged side was tied to methoxybenzenes, to oxygenated terpenes and to fragments of carotenoids, the leaf's own orange pigments. A second study took nine logs from one maker, 2 to 25 years old. Polyphenols, free amino acids and most catechins fell with the years, while caffeine and its relatives stayed fairly steady.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both open studies read; claims match abstract, introduction and sample table",
-        "evidenceIds": [
-          "EVIDENCE-FA477ADDCC139B25C5D46ECF",
-          "EVIDENCE-2FA57176FA80C6A6C0AE83D1",
-          "EVIDENCE-C505B623CD766CB4842C5129",
-          "EVIDENCE-E61A0564E3AE1CDBCA9B2850"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hualien-county:honey-red",
-    "pageId": "hualien-county",
-    "sectionKey": "honey-red",
-    "label": "Honey scented red tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hualien"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蜜香紅茶",
-        "pinyin": "mi xiang hong cha",
-        "gloss": "honey aroma black tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Honey aroma black tea of Wuhe",
-    "text": "The main product of the Wuhe terrace today is a honey scented red tea, mi xiang hong cha. The honey note is put down to the small green leafhopper, whose bites on summer leaf also lie behind the Oriental Beauty of the northwest. There the bitten leaf becomes oolong; here it is fully oxidised. The older oolong name, Tianhe, is still in use, and coffee has come back to some of the same slopes.",
-    "sourceIds": [
-      "wikipedia-zh-ruisui"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Honey aroma black tea of Wuhe",
-        "text": "The main product of the Wuhe terrace today is a honey scented red tea, mi xiang hong cha. The honey note is put down to the small green leafhopper, whose bites on summer leaf also lie behind the Oriental Beauty of the northwest. There the bitten leaf becomes oolong; here it is fully oxidised. The older oolong name, Tianhe, is still in use, and coffee has come back to some of the same slopes.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Main product cited; leafhopper cause agreed in three places and common tea knowledge",
-        "evidenceIds": [
-          "EVIDENCE-D71835D146CB51EA2A9748C0"
-        ]
       }
     ],
     "pageVisibility": "public"

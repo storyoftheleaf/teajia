@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "lincang-genomes-2022",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Whole-genome resequencing reveals the origin of tea in Lincang",
+    "author": "Yahui Lei, Ling Yang and colleagues",
+    "publishedDate": "2022",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.984422/full"
+  },
+  {
     "sourceId": "lincang-resequencing-frontiers-2022",
     "publisher": "Frontiers in Plant Science",
     "publisherRoleLabel": "Original research",
@@ -446,6 +455,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.163.com/dy/article/JBNBTC0K0518HKK2.html"
   },
   {
+    "sourceId": "netease-xishan-letters-2025",
+    "publisher": "Xunzhoufu, on NetEase",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Guiping Xishan: the tea sent to Beijing and the letters that came back",
+    "author": "",
+    "publishedDate": "2025-02-14",
+    "url": "https://www.163.com/dy/article/JOD0VDNU0543HBSA.html"
+  },
+  {
+    "sourceId": "netease-xishan-nuns-2025",
+    "publisher": "Xunzhoufu, on NetEase",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Guiping Xishan: the nuns who changed how a convent lived",
+    "author": "",
+    "publishedDate": "2025-08-14",
+    "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html"
+  },
+  {
     "sourceId": "niu-three-black-teas-2022",
     "publisher": "Molecules",
     "publisherRoleLabel": "Original research",
@@ -579,6 +606,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2023",
     "url": "https://www.thepaper.cn/newsDetail_forward_22773700"
+  },
+  {
+    "sourceId": "peoples-daily-an-cha-2019",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "History feature",
+    "title": "An Cha, the fragrance picked up again",
+    "author": "Si Xiong",
+    "publishedDate": "2019-06-22",
+    "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm"
   },
   {
     "sourceId": "peoples-daily-enshi-2023",
@@ -867,41 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Peng Y et al.",
     "publishedDate": "2023",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020150/"
-  },
-  {
-    "sourceId": "sandasi-2016",
-    "publisher": "Molecules",
-    "publisherRoleLabel": "Original research",
-    "title": "The Application of Vibrational Spectroscopy Techniques in the Qualitative Assessment of Material Traded as Ginseng",
-    "author": "Sandasi et al.",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273312"
-  },
-  {
-    "sourceId": "sanlian-tongmu-red-2014",
-    "publisher": "Sanlian Life Week, carried by CPPCC Daily",
-    "publisherRoleLabel": "Magazine report",
-    "title": "The mountain character of Chinese red tea",
-    "author": "",
-    "publishedDate": "2014-06-03",
-    "url": "https://www.rmzxw.com.cn/c/2014-06-03/332021_1.shtml"
-  },
-  {
-    "sourceId": "scott-2020",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Changes in tea plant secondary metabolite profiles as a function of leafhopper density and damage",
-    "author": "Scott ER",
-    "publishedDate": "2020",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7272924/"
-  },
-  {
-    "sourceId": "seimei-genome-2024",
-    "publisher": "Plant and Cell Physiology",
-    "publisherRoleLabel": "Original research",
-    "title": "Chromosome-scale genome assembly and characterization of the Japanese green tea cultivar Seimei",
-    "author": "Kawahara, Y. et al.",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369818/"
   }
 ];

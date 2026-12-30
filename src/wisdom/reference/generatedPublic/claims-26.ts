@@ -3,6 +3,370 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "lugu:where-it-is",
+    "pageId": "lugu",
+    "sectionKey": "where-it-is",
+    "label": "Where Lugu is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鹿谷",
+        "pinyin": "Lùgǔ",
+        "gloss": "Lugu; literally deer valley"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lugu Township as a place: location in Nantou, setting, and what a record means by it",
+    "text": "Lugu is a mountain township in the south west of Nantou County, in central Taiwan. It sits in the foothills of the Central Mountain Range and is a township of valleys, bamboo forest and tea gardens. Xitou, Shan Lin Xi and Dong Ding mountain are all known place names in or beside it. On a tea record, Lugu names a township, which is a finer place than the county Nantou and a larger one than any single mountain or garden inside it.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lushan-yunwu:bai-juyi",
+    "pageId": "lushan-yunwu",
+    "sectionKey": "bai-juyi",
+    "label": "A letter from the hut",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白居易",
+        "pinyin": "bái jūyì",
+        "gloss": "Bai Juyi"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+    "sourceIds": [
+      "paper-bai-juyi-lushan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lushan-yunwu:definition",
+    "pageId": "lushan-yunwu",
+    "sectionKey": "definition",
+    "label": "What Lushan cloud tea is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "庐山云雾",
+        "pinyin": "lúshān yúnwù",
+        "gloss": "Lushan cloud and mist"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
+    "sourceIds": [
+      "paper-lushan-clouds-2024",
+      "tea-society-lushan-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lushan-yunwu:monks",
+    "pageId": "lushan-yunwu",
+    "sectionKey": "monks",
+    "label": "The tea the monks climbed for",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "钻林茶",
+        "pinyin": "zuān lín chá",
+        "gloss": "through-the-forest tea"
+      },
+      {
+        "original": "慧远",
+        "pinyin": "huìyuǎn",
+        "gloss": "Huiyuan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
+    "sourceIds": [
+      "peoples-daily-lushan-2023",
+      "tea-society-lushan-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luxi:land-and-river",
+    "pageId": "luxi",
+    "sectionKey": "land-and-river",
+    "label": "River, forest and tea ground",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Luxi village and its river valley",
+    "text": "This is low ground among wooded hills, the lowest lying in the county, where five streams join and the river spreads to its widest in Qimen. Old camphor and maple stand along the banks. More than nine tenths of the land around Luxi village is given to forestry, and tea is its second industry. So the tea gardens here are neighbours of woodland and water, not one unbroken sheet of bushes.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luxi:lost-and-revived",
+    "pageId": "luxi",
+    "sectionKey": "lost-and-revived",
+    "label": "The lost decades and the return",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "江南春",
+        "pinyin": "Jiang Nan Chun",
+        "gloss": "an An Cha works founded in 1992"
+      }
+    ],
+    "rev": 1,
+    "scope": "Revival of An Cha in Luxi",
+    "text": "War closed the southern trade, and An Cha making was lost in the 1930s and 1940s. In 1983 a basket of old Sun Yi Shun tea reached Anhui from Hong Kong with a request to make the tea again, and the Qimen tea company began trials in Luxi. Jiangnan Chun, set up in 1992, was Luxi's earliest modern An Cha works. The Sun Yi Shun name was registered again as a company in 1997.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luxi:river-history",
+    "pageId": "luxi",
+    "sectionKey": "river-history",
+    "label": "A port on the way south",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "孙义顺",
+        "pinyin": "Sun Yi Shun",
+        "gloss": "an old An Cha firm"
+      },
+      {
+        "original": "向阳春",
+        "pinyin": "Xiang Yang Chun",
+        "gloss": "an old An Cha firm"
+      }
+    ],
+    "rev": 1,
+    "scope": "Luxi as a river trading place, Ming and Qing onward",
+    "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luxi:river-why",
+    "pageId": "luxi",
+    "sectionKey": "river-why",
+    "label": "Why a village tea was known far away",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why the trade from Luxi faced south",
+    "text": "Luxi's tea makes sense once you follow the water. The river runs from here through Jingdezhen to Poyang Lake, and in its busy years around ten thousand boats and about a hundred docks worked the stretch between Luxi and Jingdezhen. The basket tea that left this way found its drinkers in southern China and Southeast Asia, where people honoured it with the name sacred tea and also added it to medicines. So much of the memory of the tea was kept far from the village. When the making lapsed, it was a tea master in Hong Kong who sent an old basket north, as a sign of how much drinkers there hoped to see it made once more.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15",
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luxi:tea-and-bushes",
+    "pageId": "luxi",
+    "sectionKey": "tea-and-bushes",
+    "label": "One bush, several teas",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "槠叶种",
+        "pinyin": "zhu ye zhong",
+        "gloss": "the local Qimen tea bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tea made in Luxi",
+    "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luxi:where-it-is",
+    "pageId": "luxi",
+    "sectionKey": "where-it-is",
+    "label": "Where Luxi is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芦溪乡",
+        "pinyin": "Luxi xiang",
+        "gloss": "reed stream township"
+      },
+      {
+        "original": "安茶",
+        "pinyin": "an cha",
+        "gloss": "the basket tea of Qimen, also sold as Liu An"
+      }
+    ],
+    "rev": 1,
+    "scope": "Luxi township, Qimen County",
+    "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15",
+      "global-tea-hut-2017-03-p35",
+      "yao-2022",
+      "zh-wikipedia-luxi-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mae-salong-chiang-rai:history",
+    "pageId": "mae-salong-chiang-rai",
+    "sectionKey": "history",
+    "label": "The army that stayed",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mae salong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Settlement of the Nationalist soldiers",
+    "text": "The village was built by soldiers. Nationalist Chinese troops who would not surrender in 1949 fought their way out of Yunnan into Burma, and in 1961 General Tuan Shi-wen led some 4,000 of them across to this mountain. Thailand let them stay in return for guarding the frontier against communist insurgency, and in time granted most of them citizenship. For years the opium trade paid for much of their life here.",
+    "sourceIds": [
+      "wikipedia-santikhiri"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mae-salong-chiang-rai:tea",
+    "pageId": "mae-salong-chiang-rai",
+    "sectionKey": "tea",
+    "label": "Tea from Taiwan in place of opium",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mae salong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Introduction of Taiwanese tea and the present trade",
+    "text": "Tea came as part of the answer to opium. Under Kriangsak Chamanan, a general who became prime minister, a project from 1973 brought tea plants from Taiwan, and crop substitution later spread tea, coffee and fruit where poppies had grown. Today the village is known above all for oolong made in the Taiwanese manner from hill-grown leaf, and tea shops line its streets.",
+    "sourceIds": [
+      "wikipedia-doi-mae-salong",
+      "wikipedia-santikhiri"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "mae-salong-chiang-rai:where-it-is",
     "pageId": "mae-salong-chiang-rai",
     "sectionKey": "where-it-is",
@@ -592,343 +956,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-en-maojian",
       "wikipedia-zh-maojian"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:down-why",
-    "pageId": "mao-jian",
-    "sectionKey": "down-why",
-    "label": "What the down holds",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the chemistry of tea trichomes, measured in white and black tea",
-    "text": "The pale hairs on a young shoot are called trichomes, and they are not just more leaf. A 2024 study separated the hairs from white tea and compared the two. The hairs carried about 16 times less caffeine than the stripped leaf, and many times less of the two main galloyl catechins, which taste bitter and grip the mouth. All three fell below the level a tongue picks up. The hairs did carry fruit and flower aromas, several at about one and a half to two times the level in the leaf. In black tea, another 2024 study judged that the hairs add little to the smell, though they brighten the liquor. So down is first a sign of young picking, and what it gives the cup depends on how the tea was made.",
-    "sourceIds": [
-      "trichome-black-2024",
-      "trichome-white-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:greens",
-    "pageId": "mao-jian",
-    "sectionKey": "greens",
-    "label": "Xinyang, Duyun and others",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [
-      {
-        "original": "信阳毛尖",
-        "pinyin": "Xinyang mao jian",
-        "gloss": "Xinyang downy tips"
-      },
-      {
-        "original": "都匀毛尖",
-        "pinyin": "Duyun mao jian",
-        "gloss": "Duyun downy tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "named teas that carry Mao Jian",
-    "text": "Xinyang Maojian, from southern Henan, is made into thin, straight, smooth strips showing white down, with a smell of cooked chestnut. Duyun Maojian comes from Guizhou, grown on Yunwu Mountain where Duyun meets Guiding County, and it is curled where Xinyang is straight. Huangshan and Qintang have their own green mao jian, while Beigang and Luyuan use the words for yellow teas.",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "wikipedia-zh-maojian",
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:picking",
-    "pageId": "mao-jian",
-    "sectionKey": "picking",
-    "label": "What actually gets picked",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "picking standards of Xinyang and Duyun Maojian",
-    "text": "The word does not fix a picking standard. For Xinyang the special grade is one bud with one leaf just opening, grade one is a bud with two young leaves, and lower grades take two or three. For Duyun the top grade is single unopened buds, the next two are a bud with one leaf, and the last two are a bud with two leaves. The same two words can therefore cover quite different leaf.",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:xinyang-history",
-    "pageId": "mao-jian",
-    "sectionKey": "xinyang-history",
-    "label": "When Xinyang took the name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the history of the name Xinyang Maojian",
-    "text": "Xinyang's teas went by other names before this one: sheet tea and loose tea under the Song, bud tea and leaf tea under the Ming. The name Xinyang Maojian was settled in the Qing. The style drunk today is generally dated to the early twentieth century, when eight new tea societies opened gardens in the hills and worked out its firing. So the tea country is old, but the tea in its present form is a little over a hundred years old.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:aroma",
-    "pageId": "mao-xie",
-    "sectionKey": "aroma",
-    "label": "What it smells of",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Volatiles of one same-garden comparison",
-    "text": "A 2026 study picked six Anxi bushes from one garden and made them all the same light way, so that the plant was the main difference. Mao Xie sat close to Ben Shan and Huang Jin Gui in its overall aroma, and had the least of the alcohols, the group that holds many flowery smells. What set it apart were two esters, one of them, cis-3-hexenyl isovalerate, well above the level a nose can pick up. This was one picking, in May 2024.",
-    "sourceIds": [
-      "wang-anxi-six-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:definition",
-    "pageId": "mao-xie",
-    "sectionKey": "definition",
-    "label": "The hairy crab bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [
-      {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "hairy crab"
-      },
-      {
-        "original": "福美",
-        "pinyin": "Fumei",
-        "gloss": "the village named as its home"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home, habit and standing",
-    "text": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wikipedia-zh-maoxie-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:notice",
-    "pageId": "mao-xie",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Commonly noticed traits",
-    "text": "Mao Xie shows white down on the bud and sometimes on the dry tea, sharply toothed leaves once they open, and a soft floral fragrance.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:plant",
-    "pageId": "mao-xie",
-    "sectionKey": "plant",
-    "label": "Down and teeth",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits and the finished leaf",
-    "text": "Two things mark the bush in the field: the dense white hairs on the buds, and a leaf margin more strongly toothed than in most tea. In the finished tea the down can show as small white tufts. They are a useful clue to Mao Xie, though not every one shows them.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:standing",
-    "pageId": "mao-xie",
-    "sectionKey": "standing",
-    "label": "An everyday Anxi oolong",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Price, substitution and unknown parentage",
-    "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
-    "sourceIds": [
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:trichomes-why",
-    "pageId": "mao-xie",
-    "sectionKey": "trichomes-why",
-    "label": "What is in the down",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea leaf hairs, measured on a different cultivar",
-    "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
-    "sourceIds": [
-      "cao-trichomes-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "matcha:colour-why",
-    "pageId": "matcha",
-    "sectionKey": "colour-why",
-    "label": "Why one powder differs so much from another",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "matcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "覆い香",
-        "pinyin": "ooika",
-        "gloss": "covering aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "theanine range and covering aroma",
-    "text": "Because the whole leaf is drunk, everything in it reaches the bowl, and the growing shows plainly. Shade and an early picking keep theanine, the savoury amino acid, in the leaf and keep catechins down. A 2026 review compared matcha sold in Japan: the three samples richest in theanine averaged about 41 mg per gram and the three poorest about 8.5, and the poorer ones had more of the main catechin. The authors point to later harvests and short shading. The smell that recalls seaweed comes largely from dimethyl sulfide, released from a substance in shaded leaf when it is heated.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "matcha:definition",
-    "pageId": "matcha",
-    "sectionKey": "definition",
-    "label": "What matcha is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "matcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "抹茶",
-        "pinyin": "matcha",
-        "gloss": "ground tea"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "tea for grinding"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition, tencha standard, regions",
-    "text": "Matcha is shaded green tea ground to a fine powder, so the leaf itself is drunk. The powder is made from one thing, tencha: leaf grown under cover, steamed and dried without rolling, then stripped of stem and vein. The Japanese trade's labelling standard draws that line, and calls other ground tea powdered tea. Uji near Kyoto and Nishio in Aichi are the old names for it, and Kagoshima and Shizuoka now grow much of the leaf.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "matcha:history",
-    "pageId": "matcha",
-    "sectionKey": "history",
-    "label": "A Song habit that stayed in Japan",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "matcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "栄西",
-        "pinyin": "Eisai",
-        "gloss": "monk credited with bringing tea to Japan"
-      },
-      {
-        "original": "茶の湯",
-        "pinyin": "chanoyu",
-        "gloss": "the Japanese tea ceremony"
-      }
-    ],
-    "rev": 1,
-    "scope": "transmission from China and start of shading",
-    "text": "Whisked powdered tea was a fashion of Song China. The monk Eisai is credited with bringing tea seed and the practice to Japan around 1191. China later turned to loose leaf, while Japan kept the powder and built the tea ceremony around it. The bright green tea of today needed one more thing, shade. It was long dated to the late 16th century in Uji, but analysis of soil from an old Uji garden now puts it in the first half of the 15th century at the latest.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "wikipedia-matcha-en"
     ],
     "reviewState": "approved"
   }

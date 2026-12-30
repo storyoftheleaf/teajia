@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2014-08-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Spring 2014 Tsui Yu Oolong, Ming Jian, Taiwan",
+    "author": "",
+    "publishedDate": "2014-08",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2014-08-p7",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -893,15 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: Inner Resolve, Aged Sheng Puerh",
     "author": "",
     "publishedDate": "2020-05",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2020-06-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Shan Cha, Wild Red Tea, Nantou, Taiwan",
-    "author": "",
-    "publishedDate": "2020-06",
     "url": "https://globalteahut.org"
   }
 ];

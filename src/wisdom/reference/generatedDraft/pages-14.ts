@@ -5,6 +5,205 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "rou-gui",
+    "slug": "rou-gui",
+    "kind": "cultivar",
+    "label": "Rou Gui",
+    "visibility": "public",
+    "nativeName": "肉桂",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "deng-rougui-2026",
+      "fan-wuyi-cp-2022",
+      "global-tea-hut-2013-09-p3",
+      "liu-2022-oolong-chloroplast",
+      "wu-rougui-2024",
+      "xu-rougui-2022",
+      "zhang-wuyi-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A Wuyi bush named for a spice",
+        "sourceIds": [
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From one rock to the whole mountain",
+        "sourceIds": [
+          "global-tea-hut-2013-09-p3"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "Parents unknown",
+        "sourceIds": [
+          "fan-wuyi-cp-2022",
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "A late shrub",
+        "sourceIds": [
+          "xu-rougui-2022"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Where the cinnamon comes from",
+        "sourceIds": [
+          "deng-rougui-2026",
+          "wu-rougui-2024"
+        ]
+      },
+      {
+        "key": "place-why",
+        "label": "The same bush on different ground",
+        "sourceIds": [
+          "xu-rougui-2022",
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "lookalikes",
+        "label": "Not to be confused with",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast",
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "xu-rougui-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rou-gui-xiang",
+    "slug": "rou-gui-xiang",
+    "kind": "cultivar",
+    "label": "Rou Gui Xiang",
+    "visibility": "public",
+    "nativeName": "肉桂香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The cinnamon scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rui-xiang",
+    "slug": "rui-xiang",
+    "kind": "cultivar",
+    "label": "Rui Xiang",
+    "visibility": "public",
+    "nativeName": "瑞香",
+    "growsIn": "wuyi-mountains",
+    "bredFrom": [
+      "huang-jin-gui"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Easy to grow, easy to like",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "The scent that woke a monk",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma",
+        "label": "Flowers and fruit in the cup",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ruicaokui",
+    "slug": "ruicaokui",
+    "kind": "tea_type",
+    "label": "Ruicaokui",
+    "visibility": "public",
+    "nativeName": "瑞草魁",
+    "parentId": "green",
+    "madeIn": [
+      "anhui"
+    ],
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2019-11-p24",
+      "tang-shaping-2025",
+      "wiki-langxi-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ruicaokui is",
+        "sourceIds": [
+          "wiki-langxi-zh"
+        ]
+      },
+      {
+        "key": "name-history",
+        "label": "A name borrowed from a poem",
+        "sourceIds": [
+          "wiki-langxi-zh"
+        ]
+      },
+      {
+        "key": "old-record",
+        "label": "Ya Mountain in the old books",
+        "sourceIds": [
+          "global-tea-hut-2019-11-p24"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "The tea today",
+        "sourceIds": []
+      },
+      {
+        "key": "shape-why",
+        "label": "What straightening does",
+        "sourceIds": [
+          "tang-shaping-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "saemidori",
     "slug": "saemidori",
     "kind": "cultivar",
@@ -670,253 +869,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2016-05-p33",
           "global-tea-hut-2020-07-p29"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "shou",
-    "slug": "shou",
-    "kind": "tea_type",
-    "label": "Shou (ripe pu’er)",
-    "visibility": "public",
-    "nativeName": "熟普洱",
-    "parentId": "puer",
-    "sourceIds": [
-      "flagstaff-puer-hong-kong-2022",
-      "ifeng-guangdong-puer-2015",
-      "mofcom-menghai-dayi-history",
-      "pu-erh-microbiome-metabolites-2016",
-      "pu-erh-pile-microbiome-2025",
-      "pu-erh-pile-multiomics-2025",
-      "two-ap-foods-review-2017",
-      "white2tea-ripe-puer",
-      "wikipedia-puer",
-      "yee-on-tea-company-history"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What ripe pu’er is",
-        "sourceIds": []
-      },
-      {
-        "key": "wet-piling",
-        "label": "Wet piling",
-        "sourceIds": [
-          "white2tea-ripe-puer"
-        ]
-      },
-      {
-        "key": "wet-piling-why",
-        "label": "What happens in the pile",
-        "sourceIds": [
-          "pu-erh-microbiome-metabolites-2016",
-          "pu-erh-pile-multiomics-2025"
-        ]
-      },
-      {
-        "key": "piling-history",
-        "label": "The first attempts at piling",
-        "sourceIds": []
-      },
-      {
-        "key": "fair-hall-story",
-        "label": "The tea that dried in the trade fair hall",
-        "sourceIds": [
-          "ifeng-guangdong-puer-2015"
-        ]
-      },
-      {
-        "key": "piling-1973",
-        "label": "Yunnan learns the pile",
-        "sourceIds": []
-      },
-      {
-        "key": "piling-today",
-        "label": "Piling today",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "age-settling",
-        "label": "Five to ten years",
-        "sourceIds": []
-      },
-      {
-        "key": "age-aged",
-        "label": "Ten years and more",
-        "sourceIds": []
-      },
-      {
-        "key": "rice-scent",
-        "label": "A sticky rice scent",
-        "sourceIds": [
-          "pu-erh-pile-microbiome-2025",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "rice-scent-why",
-        "label": "Why it smells of sticky rice",
-        "sourceIds": [
-          "pu-erh-pile-microbiome-2025",
-          "two-ap-foods-review-2017"
-        ]
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "hong-kong-cellars-history",
-        "label": "Hong Kong tea houses and cellars",
-        "sourceIds": [
-          "flagstaff-puer-hong-kong-2022",
-          "yee-on-tea-company-history"
-        ]
-      },
-      {
-        "key": "menghai-factory-timeline-history",
-        "label": "Menghai’s factory timeline",
-        "sourceIds": [
-          "mofcom-menghai-dayi-history"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "shou-mei",
-    "slug": "shou-mei",
-    "kind": "tea_type",
-    "label": "Shou Mei",
-    "visibility": "public",
-    "nativeName": "寿眉",
-    "parentId": "white",
-    "madeIn": [
-      "fuding",
-      "zhenghe",
-      "jianyang"
-    ],
-    "leaf": "white",
-    "sourceIds": [
-      "fuding-white-infusions-2018",
-      "fujian-white-cultivars-2026",
-      "hangzhou-gongmei-2025",
-      "shoumei-microbes-2026",
-      "shoumei-storage-2026",
-      "wikipedia-en-shoumei-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The leafy white",
-        "sourceIds": [
-          "wikipedia-en-shoumei-2026"
-        ]
-      },
-      {
-        "key": "gong-mei",
-        "label": "Gong Mei, the sibling",
-        "sourceIds": [
-          "hangzhou-gongmei-2025"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "Why mature leaf is not weak leaf",
-        "sourceIds": [
-          "fuding-white-infusions-2018",
-          "fujian-white-cultivars-2026"
-        ]
-      },
-      {
-        "key": "ageing-why",
-        "label": "What the years change",
-        "sourceIds": [
-          "shoumei-microbes-2026",
-          "shoumei-storage-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "shui-jin-gui",
-    "slug": "shui-jin-gui",
-    "kind": "cultivar",
-    "label": "Shui Jin Gui",
-    "visibility": "public",
-    "nativeName": "水金龟",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites",
-      "global-tea-hut-2019-09-p45",
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast",
-      "wikipedia-zh-shuijingui"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The Golden Water Turtle",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45",
-          "wikipedia-zh-shuijingui"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "What the DNA says about its family",
-        "sourceIds": [
-          "jiang-2024-fujian-snp",
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The bush and where it grows",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "A lively leaf on paper",
-        "sourceIds": [
-          "chen-2018-wuyi-metabolites"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
         ]
       }
     ]

@@ -5,6 +5,212 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "xiao-ye-zhong",
+    "slug": "xiao-ye-zhong",
+    "kind": "cultivar",
+    "label": "Yunnan small leaf (Xiao Ye Zhong)",
+    "visibility": "public",
+    "nativeName": "小叶种",
+    "growsIn": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "an-2022-ovate",
+      "chen-2005-yunnan",
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2021-06-p31",
+      "jingmai-ancient-teagardens-jee-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What small leaf means in Yunnan",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "Cat's ear and its neighbours",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "growing",
+        "label": "Where it turns up",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p19",
+          "jingmai-ancient-teagardens-jee-2023"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "Did it come from Sichuan?",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A switch near a leaf size gene",
+        "sourceIds": [
+          "an-2022-ovate"
+        ]
+      },
+      {
+        "key": "relatives-why",
+        "label": "How different is it really?",
+        "sourceIds": [
+          "chen-2005-yunnan"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What to notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "xigui",
+    "slug": "xigui",
+    "kind": "tea_area",
+    "label": "Xigui",
+    "visibility": "public",
+    "nativeName": "昔归",
+    "parentId": "lincang",
+    "leaf": "sheng",
+    "sourceIds": [
+      "lincang-genomes-2022",
+      "puerh-aroma-regions-2025",
+      "sohu-xigui-tuancha-2017"
+    ],
+    "sections": [
+      {
+        "key": "where",
+        "label": "Where Xigui is",
+        "sourceIds": [
+          "puerh-aroma-regions-2025"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Low by the river",
+        "sourceIds": []
+      },
+      {
+        "key": "vine-pruning",
+        "label": "Vine pruning",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "An old name on the river",
+        "sourceIds": []
+      },
+      {
+        "key": "altar-story",
+        "label": "Tea for the altar",
+        "sourceIds": [
+          "sohu-xigui-tuancha-2017"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "Orchid aroma",
+        "sourceIds": [
+          "puerh-aroma-regions-2025"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Why a floral note might show",
+        "sourceIds": [
+          "puerh-aroma-regions-2025"
+        ]
+      },
+      {
+        "key": "origins-why",
+        "label": "What the genomes suggest",
+        "sourceIds": [
+          "lincang-genomes-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xing-ren-xiang",
+    "slug": "xing-ren-xiang",
+    "kind": "cultivar",
+    "label": "Xing Ren Xiang (almond aroma Dancong)",
+    "visibility": "public",
+    "nativeName": "杏仁香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "global-tea-hut-2018-07-p4",
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The almond scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The saw toothed bush",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage-why",
+        "label": "Its place among the Dancong",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Looking for the almond molecule",
+        "sourceIds": [
+          "dancong-aroma-2020"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Names that sit close",
+        "sourceIds": [
+          "global-tea-hut-2018-07-p4",
+          "global-tea-hut-2018-08-p23"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What to notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "xinghai-tea-factory",
+    "slug": "xinghai-tea-factory",
+    "kind": "reference_topic",
+    "label": "Xinghai Tea Factory",
+    "visibility": "draft",
+    "nativeName": "兴海茶厂",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "maker-history",
+        "label": "A Menghai maker with a thin record",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "xinyang-maojian",
     "slug": "xinyang-maojian",
     "kind": "tea_type",
@@ -775,163 +981,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why no two old trees match",
         "sourceIds": [
           "assamica-ancient-trees-plant-diversity-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yi-ji",
-    "slug": "yi-ji",
-    "kind": "leaf_grade",
-    "label": "Yi Ji",
-    "visibility": "public",
-    "nativeName": "一级",
-    "parentId": "anhua-dark",
-    "classOf": "anhua-dark",
-    "leaf": "dark",
-    "sourceIds": [
-      "food-chemistry-x-fu-brick-grade-2026",
-      "global-tea-hut-2014-09-p29"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yi Ji means",
-        "sourceIds": [
-          "food-chemistry-x-fu-brick-grade-2026"
-        ]
-      },
-      {
-        "key": "leaf",
-        "label": "What is in the grade",
-        "sourceIds": [
-          "food-chemistry-x-fu-brick-grade-2026"
-        ]
-      },
-      {
-        "key": "grade-why",
-        "label": "Why the grade changes the cup",
-        "sourceIds": [
-          "food-chemistry-x-fu-brick-grade-2026"
-        ]
-      },
-      {
-        "key": "other-meanings",
-        "label": "First grade on other teas",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yilan-county",
-    "slug": "yilan-county",
-    "kind": "tea_area",
-    "label": "Yilan",
-    "visibility": "public",
-    "nativeName": "宜蘭",
-    "parentId": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-yilan"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A plain ringed by mountains",
-        "sourceIds": [
-          "wikipedia-zh-yilan"
-        ]
-      },
-      {
-        "key": "rain-why",
-        "label": "Why it rains so much",
-        "sourceIds": [
-          "wikipedia-zh-yilan"
-        ]
-      },
-      {
-        "key": "tea-and-district",
-        "label": "Tea areas and their ties north",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ying-xiang",
-    "slug": "ying-xiang",
-    "kind": "cultivar",
-    "label": "Ying Xiang",
-    "visibility": "public",
-    "nativeName": "迎香",
-    "growsIn": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Welcome fragrance",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "Its family",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Baozhong and red oolong",
-        "sourceIds": [
-          "hung-taiwan-native-teas-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yingde-red",
-    "slug": "yingde-red",
-    "kind": "tea_type",
-    "label": "Yingde red",
-    "visibility": "public",
-    "nativeName": "英德红茶",
-    "parentId": "red",
-    "madeIn": [
-      "guangdong"
-    ],
-    "leaf": "red",
-    "sourceIds": [
-      "chinanews-li-mingshan-2023",
-      "nanfang-yinghong-2013",
-      "paper-yinghong-jinhao",
-      "xinhua-yingde-red-2023"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yingde red is",
-        "sourceIds": [
-          "paper-yinghong-jinhao",
-          "xinhua-yingde-red-2023"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A tea that people starting again made their own",
-        "sourceIds": [
-          "chinanews-li-mingshan-2023",
-          "nanfang-yinghong-2013",
-          "paper-yinghong-jinhao"
         ]
       }
     ]

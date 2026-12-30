@@ -3,6 +3,404 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "tie-bing:notice",
+    "pageId": "tie-bing",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tie-bing"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Physical and sensory notes, raw iron cakes",
+    "text": "People often notice a hard disc that resists the pick, a flat back with no hollow, leaf that opens slowly over several infusions, and a young raw cake that stays green, firm and bitter for longer than a loosely pressed one.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:clone-why",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "clone-why",
+    "label": "Why every bush is a cutting",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genome structure and clonal propagation",
+    "text": "A tea flower generally cannot set seed with its own pollen, so each seedling mixes two parents and comes out as a new plant. Tie Guan Yin is especially mixed inside: when its genome was read in 2021, the two copies it carries differed at 2.31% of positions. A seed from it would not be Tie Guan Yin, so growers copy the bush by cuttings. The authors date its selection to the reign of the Yongzheng emperor, 1723 to 1735. In about 300 years of copying, small mutations have piled up, enough to help researchers tell its two sets of chromosomes apart.",
+    "sourceIds": [
+      "zhang-tieguanyin-genome-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:definition",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "definition",
+    "label": "The bush behind the name",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "tie guan yin",
+        "gloss": "iron Guanyin, the bodhisattva of mercy"
+      },
+      {
+        "original": "红心歪尾桃",
+        "pinyin": "hong xin wai wei tao",
+        "gloss": "red heart, crooked tail peach, a growers' nickname"
+      }
+    ],
+    "rev": 1,
+    "scope": "The cultivar, its home and its habit",
+    "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
+    "sourceIds": [
+      "guo-tieguanyin-benshan-2019",
+      "wikipedia-zh-tieguanyin-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:lookalikes",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "lookalikes",
+    "label": "Its stand-ins",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Substitution among Anxi cultivars",
+    "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
+    "sourceIds": [
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:notice",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "观音韵",
+        "pinyin": "Guanyin yun",
+        "gloss": "Guanyin rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "Commonly noticed traits of the cultivar and its tea",
+    "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:origin",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "origin",
+    "label": "Two first bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "魏说",
+        "pinyin": "Wei shuo",
+        "gloss": "the Wei account"
+      },
+      {
+        "original": "王说",
+        "pinyin": "Wang shuo",
+        "gloss": "the Wang account"
+      }
+    ],
+    "rev": 2,
+    "scope": "The two claimed mother bushes",
+    "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "guo-tieguanyin-benshan-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:parentage-why",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "parentage-why",
+    "label": "Known children, unknown parents",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Recorded and DNA supported offspring",
+    "text": "Nobody knows the parents of Tie Guan Yin, because it was found and not bred. Its children are easier to trace. A child takes half its DNA from each parent, so a true parent and child agree at every marker tested. A 2022 study compared 117 Chinese cultivars at 45 single letter markers and found Tie Guan Yin matching two others, Ben Shan and Xingren Cha, as their parent. It also confirmed a cross on record, with Tie Guan Yin as mother and Huang Dan as father, which gave the bred cultivar Jin Guan Yin. The same pair gave Jin Mu Dan.",
+    "sourceIds": [
+      "kong-jinguanyin-2025",
+      "wang-snp-pedigree-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:plant",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "plant",
+    "label": "Leaf and shoot",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Field traits",
+    "text": "The leaf is thick and strong, and the purple flush on the young shoot comes from anthocyanin, the same kind of pigment that colours grapes. The two original bushes carry clearly more of it than Ben Shan, their close relative. The thickness matters when the tea is made. The leaf takes hard, repeated rolling in a cloth bag, where a more delicate leaf would be damaged, and this gives the oolong its tight balls.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "guo-tieguanyin-benshan-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:taiwan",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "taiwan",
+    "label": "The bush and the name in Taiwan",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "张迺妙",
+        "pinyin": "Zhang Naimiao",
+        "gloss": "the tea master credited with bringing the bush to Muzha"
+      },
+      {
+        "original": "硬枝红心",
+        "pinyin": "ying zhi hong xin",
+        "gloss": "hard stem red heart, a separate cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Muzha arrival and the Taiwanese use of the name",
+    "text": "The bush crossed to Muzha, in the hills of Taipei, during the years of Japanese rule, and the tea master Zhang Naimiao is credited with bringing it. In Taiwan the word Tieguanyin also came to mean a way of making oolong, rolled into balls in cloth, so the leaf may be from another bush. In Shimen, on the north coast, it has been made since the 1960s from a different cultivar, Ying Zhi Hong Xin, hard stem red heart.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-tieguanyin-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-luo-han:aroma",
+    "pageId": "tie-luo-han",
+    "sectionKey": "aroma",
+    "label": "Roast ahead of perfume",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "For a 2023 study one tea master made rock tea from 16 cultivars. Tie Luo Han, grouped there with the older Wuyi varieties, came out low in floral, fruity and sweet smell and high in roasted smell, and its aroma compounds added up to less than those of most of the newer bushes. One set of teas cannot speak for every garden or roast, but it fits a bush that is valued for body more than for perfume.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-luo-han:definition",
+    "pageId": "tie-luo-han",
+    "sectionKey": "definition",
+    "label": "The Iron Arhat",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [
+      {
+        "original": "铁罗汉",
+        "pinyin": "tiě luóhàn",
+        "gloss": "Tie Luo Han, iron arhat"
+      },
+      {
+        "original": "大红袍",
+        "pinyin": "dà hóng páo",
+        "gloss": "Da Hong Pao, big red robe"
+      },
+      {
+        "original": "水金龟",
+        "pinyin": "shuǐ jīnguī",
+        "gloss": "Shui Jin Gui, golden water turtle"
+      },
+      {
+        "original": "白鸡冠",
+        "pinyin": "bái jīguān",
+        "gloss": "Bai Ji Guan, white cockscomb"
+      },
+      {
+        "original": "四大名丛",
+        "pinyin": "sì dà míng cóng",
+        "gloss": "four great named bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wuyi cultivar and the oolong made from it",
+    "text": "Tie Luo Han, the Iron Arhat, is one of Wuyi's four famous bushes, with Da Hong Pao, Shui Jin Gui and Bai Ji Guan. An arhat is an awakened disciple of the Buddha. The bush belongs to the small-leaf kind of tea, is grown from cuttings, and is made into Wuyi rock oolong. Legend ties the name to a warrior monk with golden-bronze skin.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45",
+      "wikipedia-tieluohan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-luo-han:leaf-why",
+    "pageId": "tie-luo-han",
+    "sectionKey": "leaf-why",
+    "label": "What the leaf carries",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [
+      {
+        "original": "白鸡冠",
+        "pinyin": "bái jīguān",
+        "gloss": "Bai Ji Guan, white cockscomb"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh leaf of the cultivar as measured in one study",
+    "text": "A 2018 study measured the fresh leaf of 14 Wuyi cultivars grown under the same conditions. Tie Luo Han was low in free amino acids, the compounds behind a brothy sweetness: 6 milligrams per gram, against 21 in Bai Ji Guan. Its total catechins sat near the middle of the group. It also carried a fair amount, more than 6 milligrams per gram, of a methylated form of EGCG, a catechin that some of the other cultivars barely had at all. Fresh leaf is only the starting point: withering, shaking and roasting remake much of it.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-luo-han:notice",
+    "pageId": "tie-luo-han",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a scent of roasted bamboo, a thick, sweet liquor, a fresh aftertaste and a very clean feel in the mouth.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-luo-han:origin",
+    "pageId": "tie-luo-han",
+    "sectionKey": "origin",
+    "label": "Where the first bush stood",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [
+      {
+        "original": "内鬼洞",
+        "pinyin": "Nèiguǐ Dòng",
+        "gloss": "inner ghost cave"
+      },
+      {
+        "original": "慧苑坑",
+        "pinyin": "Huìyuàn Kēng",
+        "gloss": "Huiyuan ravine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Traditional origin of the cultivar",
+    "text": "The first bushes are placed at the Inner Ghost Cave in Huiyuan Keng, in the heart of the rock country, where they grow in a long, narrow belt beside a small ravine with cliffs on both sides. By tradition Tie Luo Han was named in the Song dynasty, before any other Wuyi bush. That is old lore, and no dated record of the plant goes with it.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-luo-han:parentage-why",
+    "pageId": "tie-luo-han",
+    "sectionKey": "parentage-why",
+    "label": "What the DNA says about its family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [
+      {
+        "original": "武夷菜茶",
+        "pinyin": "Wǔyí càichá",
+        "gloss": "Wuyi Cai Cha, vegetable tea"
+      },
+      {
+        "original": "半天腰",
+        "pinyin": "bàntiān yāo",
+        "gloss": "Ban Tian Yao, halfway up the sky"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
+    "text": "Nobody bred Tie Luo Han by a recorded cross. It was picked out of Wuyi Cai Cha, the mixed seed-grown tea of these mountains, where every seedling is a new combination. A 2022 study compared chloroplast DNA, which passes down the mother's side only. Da Hong Pao, Rou Gui, Bai Ji Guan and Ban Tian Yao all sat on branches within the group named for Tie Luo Han, and the authors count it, with Shui Xian and Shui Jin Gui, among the oolong lines that branched off early. That shows shared mother lines. It does not show who was whose parent.",
+    "sourceIds": [
+      "jiang-2024-fujian-snp",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tie-luo-han:plant",
     "pageId": "tie-luo-han",
     "sectionKey": "plant",
@@ -552,413 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2017-06-p33",
       "wiki-wuyi-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongmu-village-wuyi:new-tea",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "new-tea",
-    "label": "A village that changed its tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "tongmu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Smoked and unsmoked styles",
-    "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
-    "sourceIds": [
-      "lapsang-enwiki"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongmu-village-wuyi:weather",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "weather",
-    "label": "Cold, wet and short of sun",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "tongmu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and soil of the Tongmu growing area",
-    "text": "Weather sets this ground apart. Mountains close in on all sides, the air is cold, and more than 2,300 millimetres of rain fall in a year. Fog comes on more than 100 days, the hours of sun are short, and the frost season is long. The soil is moist, loose and rich in organic matter. Together these conditions keep the young shoots tender for longer.",
-    "sourceIds": [
-      "wiki-xiaozhong-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongmu-village-wuyi:where-it-is",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "where-it-is",
-    "label": "Where Tongmu is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "tongmu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "桐木",
-        "pinyin": "Tóngmù",
-        "gloss": "Tongmu village"
-      },
-      {
-        "original": "桐木关",
-        "pinyin": "Tóngmù Guān",
-        "gloss": "Tongmu pass"
-      },
-      {
-        "original": "正山小种",
-        "pinyin": "Zhèngshān Xiǎozhǒng",
-        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and setting",
-    "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
-    "sourceIds": [
-      "wiki-wuyi-en",
-      "wiki-xiaozhong-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongqinghao:antique-cakes",
-    "pageId": "tongqinghao",
-    "sectionKey": "antique-cakes",
-    "label": "Antique cakes and the price of the name",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "standing of antique cakes",
-    "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "global-tea-hut-2018-06-p43"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongqinghao:bridge-story",
-    "pageId": "tongqinghao",
-    "sectionKey": "bridge-story",
-    "label": "The bridge that kept washing away",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永安桥",
-        "pinyin": "yǒng’ān qiáo",
-        "gloss": "the bridge of eternal peace"
-      },
-      {
-        "original": "承天桥",
-        "pinyin": "chéngtiān qiáo",
-        "gloss": "the bridge that holds up the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "The three bridges over the Mozhe river.",
-    "text": "Tongqinghao pressed its Yiwu leaf into loose round cakes, and they left by horse caravan. The road north crossed the Mozhe river. Every summer the river flooded.\n\nThe first stone bridge was begun in 1830 and took six years. They named it Yong'an, eternal peace. A few years later a flood took it. The second was finished in 1850 and lasted about fifty years. Then a flood took that one.\n\nIn 1917 Liu Kuiguang, who owned Tongqinghao, helped raise the money for a third. It cost about 19,000 silver coins and only about 14,000 came in, so his family paid the rest. They called it the bridge that holds up the sky. In 1920 he was given a tablet for doing what was right, and people who carry on the Tongqing name still print its words on their business cards.\n\nThat bridge stood for more than eighty years. In 2002 a flood took it.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongqinghao:cakes-history",
-    "pageId": "tongqinghao",
-    "sectionKey": "cakes-history",
-    "label": "Loose pressing, a white horse and two lions",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "龙马同庆",
-        "pinyin": "long ma tong qing",
-        "gloss": "dragon horse mark"
-      },
-      {
-        "original": "双狮旗图",
-        "pinyin": "shuang shi qi tu",
-        "gloss": "twin lions and flags mark"
-      },
-      {
-        "original": "刘葵光",
-        "pinyin": "Liu Kuiguang",
-        "gloss": "head of the house about 1920"
-      }
-    ],
-    "rev": 2,
-    "scope": "pressing, inner slips, bridge",
-    "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "wikipedia-tongqinghao-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongqinghao:old-and-new",
-    "pageId": "tongqinghao",
-    "sectionKey": "old-and-new",
-    "label": "The old house and the name today",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "end of private house, modern company",
-    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "wikipedia-tongqinghao-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongqinghao:who",
-    "pageId": "tongqinghao",
-    "sectionKey": "who",
-    "label": "A Yiwu house of the Liu family",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "同庆",
-        "pinyin": "tong qing",
-        "gloss": "shared celebration"
-      },
-      {
-        "original": "刘汉成",
-        "pinyin": "Liu Hancheng",
-        "gloss": "Liu forebear who traded tea"
-      },
-      {
-        "original": "石屏",
-        "pinyin": "Shiping",
-        "gloss": "county in southern Yunnan"
-      }
-    ],
-    "rev": 1,
-    "scope": "family, founding, name",
-    "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "wikipedia-tongqinghao-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongqinghao:who-holds-the-name",
-    "pageId": "tongqinghao",
-    "sectionKey": "who-holds-the-name",
-    "label": "When the name is on a label",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "copies and reuse of the name",
-    "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "wikipedia-tongqinghao-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tribute-tea:burden-why",
-    "pageId": "tribute-tea",
-    "sectionKey": "burden-why",
-    "label": "Why an honour was a burden",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tribute-tea"
-    },
-    "terms": [
-      {
-        "original": "斤",
-        "pinyin": "jin",
-        "gloss": "a Chinese weight unit"
-      }
-    ],
-    "rev": 1,
-    "scope": "the burden of tribute as described in a Ming memorial",
-    "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tribute-tea:definition",
-    "pageId": "tribute-tea",
-    "sectionKey": "definition",
-    "label": "Tea sent to the court",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tribute-tea"
-    },
-    "terms": [
-      {
-        "original": "贡茶",
-        "pinyin": "gong cha",
-        "gloss": "tribute tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "the historical institution of tribute tea in China",
-    "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53",
-      "wikipedia-zh-gongcha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tribute-tea:ming-history",
-    "pageId": "tribute-tea",
-    "sectionKey": "ming-history",
-    "label": "The order to stop the cakes",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tribute-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the Ming decrees of 1375 and 1391",
-    "text": "In 1391 the first Ming emperor ordered the dragon rounds abolished, because making them strained the people, and asked for tea buds in their place. It was his second such order: in 1375 he had already stopped the cakes of Guzhu in Zhejiang. By then whole leaf tea was widely drunk elsewhere, so the decree did not invent loose tea. It ended the court's demand for pressed cakes and the old art built around them.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53",
-      "wikipedia-zh-gongcha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tribute-tea:on-a-label",
-    "pageId": "tribute-tea",
-    "sectionKey": "on-a-label",
-    "label": "What the word on a label means now",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tribute-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the word on modern labels",
-    "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p35"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tribute-tea:palace-story",
-    "pageId": "tribute-tea",
-    "sectionKey": "palace-story",
-    "label": "The emperor's leftover tea",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "tribute-tea"
-    },
-    "terms": [
-      {
-        "original": "王郁风",
-        "pinyin": "wáng yùfēng",
-        "gloss": "Wang Yufeng"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wang Yufeng's account, read as quoted; the original article was not seen.",
-    "text": "The palace's pu'er was wrapped in cloth and twisted into balls. The big ones were the size of a watermelon. The small ones were like tennis balls or ping-pong balls. After a century they were brown-black, with no mould, and you could still see the weave of the cloth on them.\n\nWhen the last emperor was gone, there were still tonnes of tribute tea in the Forbidden City. In 1963 the palace cleared out more than two tonnes of it.\n\nOn 23 October that year a tea man named Wang Yufeng happened to be at the Beijing tea factory and saw it there. He put one of the big balls on a scale. It weighed two and three quarter kilos.\n\nTea was short in the early 1960s, and the shops needed something to sell. So the emperor's pu'er was smashed, sieved, mixed into ordinary loose tea and sold. Somewhere in Beijing, people drank it without ever knowing.\n\nA few balls were kept. Experts brewed a little of one, and said the liquor had colour but the tea was old and thin. When one travelled back to Pu'er in 2007, it and two other pieces of palace tea were insured for 19.99 million yuan.",
-    "sourceIds": [
-      "sina-palace-puer"
     ],
     "reviewState": "approved"
   }

@@ -5,6 +5,113 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "luxi",
+    "slug": "luxi",
+    "kind": "tea_area",
+    "label": "Luxi",
+    "visibility": "public",
+    "nativeName": "芦溪乡",
+    "parentId": "qimen",
+    "leaf": "dark",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15",
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3",
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-03-p41",
+      "yao-2022",
+      "zh-wikipedia-luxi-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Luxi is",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p15",
+          "global-tea-hut-2017-03-p35",
+          "yao-2022",
+          "zh-wikipedia-luxi-2026"
+        ]
+      },
+      {
+        "key": "land-and-river",
+        "label": "River, forest and tea ground",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p15"
+        ]
+      },
+      {
+        "key": "tea-and-bushes",
+        "label": "One bush, several teas",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p19",
+          "global-tea-hut-2017-03-p3"
+        ]
+      },
+      {
+        "key": "river-history",
+        "label": "A port on the way south",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p15"
+        ]
+      },
+      {
+        "key": "lost-and-revived",
+        "label": "The lost decades and the return",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35",
+          "global-tea-hut-2017-03-p41"
+        ]
+      },
+      {
+        "key": "river-why",
+        "label": "Why a village tea was known far away",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p15",
+          "global-tea-hut-2017-03-p35"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mae-salong-chiang-rai",
+    "slug": "mae-salong-chiang-rai",
+    "kind": "tea_area",
+    "label": "Mae Salong",
+    "visibility": "public",
+    "nativeName": "美斯乐",
+    "parentId": "chiang-rai-province",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "wikipedia-doi-mae-salong",
+      "wikipedia-santikhiri"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A Chinese village on a Thai ridge",
+        "sourceIds": [
+          "wikipedia-santikhiri"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The army that stayed",
+        "sourceIds": [
+          "wikipedia-santikhiri"
+        ]
+      },
+      {
+        "key": "tea",
+        "label": "Tea from Taiwan in place of opium",
+        "sourceIds": [
+          "wikipedia-doi-mae-salong",
+          "wikipedia-santikhiri"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mahei",
     "slug": "mahei",
     "kind": "tea_area",
@@ -852,94 +959,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2014-09-p29"
         ]
-      }
-    ]
-  },
-  {
-    "id": "menghai-tea-mountain-circuit",
-    "slug": "menghai-tea-mountain-circuit",
-    "kind": "reference_topic",
-    "label": "Menghai Tea Mountain Circuit",
-    "visibility": "draft",
-    "parentId": "menghai-county",
-    "sourceIds": [
-      "ctma-menghai-seven-mountains-2025"
-    ],
-    "sections": [
-      {
-        "key": "editorial-boundary",
-        "label": "An itinerary, not an origin",
-        "sourceIds": [
-          "ctma-menghai-seven-mountains-2025"
-        ]
-      },
-      {
-        "key": "seven-mountain-route",
-        "label": "Seven mountain stops",
-        "sourceIds": [
-          "ctma-menghai-seven-mountains-2025"
-        ]
-      },
-      {
-        "key": "reading-the-circuit",
-        "label": "Reading the circuit",
-        "sourceIds": [
-          "ctma-menghai-seven-mountains-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mengku-da-ye-zhong",
-    "slug": "mengku-da-ye-zhong",
-    "kind": "cultivar",
-    "label": "Mengku large leaf",
-    "visibility": "public",
-    "nativeName": "勐库大叶种",
-    "growsIn": "mengku-township-lincang",
-    "leaf": "sheng",
-    "sourceIds": [
-      "lincang-resequencing-frontiers-2022",
-      "mengku-daye-zhwiki"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Mengku large leaf is",
-        "sourceIds": [
-          "mengku-daye-zhwiki"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The plant",
-        "sourceIds": [
-          "mengku-daye-zhwiki"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "The Bingdao gardens",
-        "sourceIds": [
-          "mengku-daye-zhwiki"
-        ]
-      },
-      {
-        "key": "spread-why",
-        "label": "A trail in the genome",
-        "sourceIds": [
-          "lincang-resequencing-frontiers-2022"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Names around it",
-        "sourceIds": []
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

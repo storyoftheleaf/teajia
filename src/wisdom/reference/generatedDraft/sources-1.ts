@@ -194,6 +194,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7590688/"
   },
   {
+    "sourceId": "cao-tea-hairs-2020",
+    "publisher": "Biomolecules",
+    "publisherRoleLabel": "Original research",
+    "title": "Integrative Transcriptomic and Metabolic Analyses Provide Insights into the Role of Trichomes in Tea Plant",
+    "author": "Cao H and others",
+    "publishedDate": "2020",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072466/"
+  },
+  {
     "sourceId": "cao-trichomes-2020",
     "publisher": "Biomolecules",
     "publisherRoleLabel": "Original research",
@@ -893,15 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Liu Bao Cha, by Luo Ying Yin, Global Tea Hut, February 2014",
     "author": "",
     "publishedDate": "2014-02",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2014-08-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Spring 2014 Tsui Yu Oolong, Ming Jian, Taiwan",
-    "author": "",
-    "publishedDate": "2014-08",
     "url": "https://globalteahut.org"
   }
 ];

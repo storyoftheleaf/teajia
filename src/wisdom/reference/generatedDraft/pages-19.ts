@@ -5,6 +5,163 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "yi-ji",
+    "slug": "yi-ji",
+    "kind": "leaf_grade",
+    "label": "Yi Ji",
+    "visibility": "public",
+    "nativeName": "一级",
+    "parentId": "anhua-dark",
+    "classOf": "anhua-dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "food-chemistry-x-fu-brick-grade-2026",
+      "global-tea-hut-2014-09-p29"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yi Ji means",
+        "sourceIds": [
+          "food-chemistry-x-fu-brick-grade-2026"
+        ]
+      },
+      {
+        "key": "leaf",
+        "label": "What is in the grade",
+        "sourceIds": [
+          "food-chemistry-x-fu-brick-grade-2026"
+        ]
+      },
+      {
+        "key": "grade-why",
+        "label": "Why the grade changes the cup",
+        "sourceIds": [
+          "food-chemistry-x-fu-brick-grade-2026"
+        ]
+      },
+      {
+        "key": "other-meanings",
+        "label": "First grade on other teas",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yilan-county",
+    "slug": "yilan-county",
+    "kind": "tea_area",
+    "label": "Yilan",
+    "visibility": "public",
+    "nativeName": "宜蘭",
+    "parentId": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-yilan"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A plain ringed by mountains",
+        "sourceIds": [
+          "wikipedia-zh-yilan"
+        ]
+      },
+      {
+        "key": "rain-why",
+        "label": "Why it rains so much",
+        "sourceIds": [
+          "wikipedia-zh-yilan"
+        ]
+      },
+      {
+        "key": "tea-and-district",
+        "label": "Tea areas and their ties north",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ying-xiang",
+    "slug": "ying-xiang",
+    "kind": "cultivar",
+    "label": "Ying Xiang",
+    "visibility": "public",
+    "nativeName": "迎香",
+    "growsIn": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "hung-taiwan-native-teas-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Welcome fragrance",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "Its family",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "Baozhong and red oolong",
+        "sourceIds": [
+          "hung-taiwan-native-teas-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yingde-red",
+    "slug": "yingde-red",
+    "kind": "tea_type",
+    "label": "Yingde red",
+    "visibility": "public",
+    "nativeName": "英德红茶",
+    "parentId": "red",
+    "madeIn": [
+      "guangdong"
+    ],
+    "leaf": "red",
+    "sourceIds": [
+      "chinanews-li-mingshan-2023",
+      "nanfang-yinghong-2013",
+      "paper-yinghong-jinhao",
+      "xinhua-yingde-red-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yingde red is",
+        "sourceIds": [
+          "paper-yinghong-jinhao",
+          "xinhua-yingde-red-2023"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A tea that people starting again made their own",
+        "sourceIds": [
+          "chinanews-li-mingshan-2023",
+          "nanfang-yinghong-2013",
+          "paper-yinghong-jinhao"
+        ]
+      }
+    ]
+  },
+  {
     "id": "yiwu-da-ye-zhong",
     "slug": "yiwu-da-ye-zhong",
     "kind": "cultivar",
@@ -804,173 +961,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "reading-the-label",
         "label": "Look past the wrapper",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "zhu-ye-dancong",
-    "slug": "zhu-ye-dancong",
-    "kind": "cultivar",
-    "label": "Zhu Ye Dancong",
-    "visibility": "public",
-    "nativeName": "竹叶单丛",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A leaf like bamboo",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhuangyuan-hong",
-    "slug": "zhuangyuan-hong",
-    "kind": "cultivar",
-    "label": "Zhuangyuan Hong",
-    "visibility": "public",
-    "nativeName": "状元红",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "global-tea-hut-2021-12-p20",
-      "wikipedia-zh-zhuangyuanhong"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhuangyuan Hong is",
-        "sourceIds": [
-          "global-tea-hut-2021-12-p20",
-          "wikipedia-zh-zhuangyuanhong"
-        ]
-      },
-      {
-        "key": "name-why",
-        "label": "Why one bush can have a name of its own",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhudong",
-    "slug": "zhudong",
-    "kind": "tea_area",
-    "label": "Zhudong",
-    "visibility": "public",
-    "nativeName": "竹東",
-    "parentId": "hsinchu",
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "wikipedia-zh-taiwan-tea",
-      "wikipedia-zh-zhudong"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Zhudong is",
-        "sourceIds": [
-          "wikipedia-zh-zhudong"
-        ]
-      },
-      {
-        "key": "in-oriental-beauty",
-        "label": "Zhudong and Oriental Beauty",
-        "sourceIds": [
-          "wikipedia-zh-taiwan-tea"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zi-juan",
-    "slug": "zi-juan",
-    "kind": "cultivar",
-    "label": "Zi Juan",
-    "visibility": "public",
-    "nativeName": "紫娟",
-    "growsIn": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3",
-      "thepaper-tea-mountains-2022",
-      "thepaper-zijuan-ctss-2021",
-      "zijuan-f1-2022",
-      "zijuan-metabolites-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zi Juan is",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "zijuan-metabolites-2021"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "One plant among 600,000",
-        "sourceIds": [
-          "csan1-zijuan-scirep-2016",
-          "global-tea-hut-2017-08-p15",
-          "global-tea-hut-2017-08-p3"
-        ]
-      },
-      {
-        "key": "purple-tip-story",
-        "label": "First it was called Purple Tip",
-        "sourceIds": [
-          "thepaper-tea-mountains-2022",
-          "thepaper-zijuan-ctss-2021"
-        ]
-      },
-      {
-        "key": "colour-why",
-        "label": "Why it is purple",
-        "sourceIds": [
-          "csan1-zijuan-scirep-2016"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "In the leaf and the cup",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "zijuan-metabolites-2021"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not every purple tea",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "global-tea-hut-2017-08-p3",
-          "zijuan-f1-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
         "sourceIds": []
       }
     ]

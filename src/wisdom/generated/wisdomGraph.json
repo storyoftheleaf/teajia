@@ -797,6 +797,17 @@
       "growsIn": "phoenix-mountain"
     },
     {
+      "id": "guiping-xishan",
+      "label": "Guiping Xishan",
+      "kind": "tea_type",
+      "cn": "桂平西山茶",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "guangxi"
+      ]
+    },
+    {
       "id": "gunpowder",
       "label": "Gunpowder",
       "kind": "tea_type",
@@ -1341,6 +1352,17 @@
       "growsIn": "phoenix-mountain"
     },
     {
+      "id": "lingyun-bai-hao",
+      "label": "Lingyun Bai Hao",
+      "kind": "tea_type",
+      "cn": "凌云白毫",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "guangxi"
+      ]
+    },
+    {
       "id": "liu-an",
       "label": "Liu An",
       "kind": "tea_type",
@@ -1719,6 +1741,17 @@
       "cn": "南峤瑞贡金砖",
       "parent": "shou",
       "kindOf": "shou"
+    },
+    {
+      "id": "nanshan-bai-mao",
+      "label": "Nanshan Bai Mao",
+      "kind": "tea_type",
+      "cn": "南山白毛茶",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "guangxi"
+      ]
     },
     {
       "id": "nantou",

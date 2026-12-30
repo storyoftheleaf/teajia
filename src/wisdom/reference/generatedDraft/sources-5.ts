@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sandasi-2016",
+    "publisher": "Molecules",
+    "publisherRoleLabel": "Original research",
+    "title": "The Application of Vibrational Spectroscopy Techniques in the Qualitative Assessment of Material Traded as Ginseng",
+    "author": "Sandasi et al.",
+    "publishedDate": "2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273312"
+  },
+  {
+    "sourceId": "sanlian-tongmu-red-2014",
+    "publisher": "Sanlian Life Week, carried by CPPCC Daily",
+    "publisherRoleLabel": "Magazine report",
+    "title": "The mountain character of Chinese red tea",
+    "author": "",
+    "publishedDate": "2014-06-03",
+    "url": "https://www.rmzxw.com.cn/c/2014-06-03/332021_1.shtml"
+  },
+  {
+    "sourceId": "scott-2020",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Changes in tea plant secondary metabolite profiles as a function of leafhopper density and damage",
+    "author": "Scott ER",
+    "publishedDate": "2020",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7272924/"
+  },
+  {
+    "sourceId": "seimei-genome-2024",
+    "publisher": "Plant and Cell Physiology",
+    "publisherRoleLabel": "Original research",
+    "title": "Chromosome-scale genome assembly and characterization of the Japanese green tea cultivar Seimei",
+    "author": "Kawahara, Y. et al.",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369818/"
+  },
+  {
     "sourceId": "shoot-metabolism-2026",
     "publisher": "Food Research International",
     "publisherRoleLabel": "Original research",
@@ -140,6 +176,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
   },
   {
+    "sourceId": "sohu-an-cha-2017",
+    "publisher": "Kuanggu Culture, on Sohu",
+    "publisherRoleLabel": "History feature",
+    "title": "Looking for forgotten An Cha",
+    "author": "",
+    "publishedDate": "2017-01-04",
+    "url": "https://www.sohu.com/a/123407756_559413"
+  },
+  {
     "sourceId": "sohu-chuncheng-factory-2024",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea producer",
@@ -203,6 +248,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/1090789547_121123844"
   },
   {
+    "sourceId": "sohu-guiping-xishan-2020",
+    "publisher": "Guiping Jiefang, on Sohu",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Guiping Xishan tea and its thousand years",
+    "author": "",
+    "publishedDate": "2020-11-12",
+    "url": "https://www.sohu.com/a/431402720_120053185"
+  },
+  {
     "sourceId": "sohu-kunming-ripe-tea-2025",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -219,6 +273,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-08-03",
     "url": "https://www.sohu.com/a/570444880_120671058"
+  },
+  {
+    "sourceId": "sohu-lingyun-2022",
+    "publisher": "Guangxi Haoye, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Lingyun white down",
+    "author": "",
+    "publishedDate": "2022-05-13",
+    "url": "https://www.sohu.com/a/546717401_120077001"
   },
   {
     "sourceId": "sohu-moonlight-white-2016",
@@ -840,68 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-huangshan-district-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan District",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1%E5%8C%BA"
-  },
-  {
-    "sourceId": "wiki-huoshan-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huoshan Huangya (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%9C%8D%E5%B1%B1%E9%BB%84%E8%8A%BD"
-  },
-  {
-    "sourceId": "wiki-huqiu-town-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huqiu Town",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%99%8E%E9%82%B1%E9%95%87"
-  },
-  {
-    "sourceId": "wiki-jianou-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jian'ou City",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E7%93%AF%E5%B8%82"
-  },
-  {
-    "sourceId": "wiki-jinjunmei-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jin Jun Mei (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E9%AA%8F%E7%9C%89"
-  },
-  {
-    "sourceId": "wiki-jinzhai-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jinzhai County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E5%AF%A8%E5%8E%BF"
-  },
-  {
-    "sourceId": "wiki-junshan-island-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Junshan Island",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Junshan_Island"
   }
 ];

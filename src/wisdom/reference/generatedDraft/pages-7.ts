@@ -5,6 +5,50 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "huang-pian",
+    "slug": "huang-pian",
+    "kind": "leaf_grade",
+    "label": "Huang pian, yellow leaf",
+    "visibility": "public",
+    "nativeName": "黄片",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2015-05-p21",
+      "global-tea-hut-2019-04-p4",
+      "li-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What huang pian is",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "sorting",
+        "label": "Where it comes from",
+        "sourceIds": [
+          "global-tea-hut-2015-05-p21",
+          "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "leaf-age-why",
+        "label": "What changes as a leaf grows old",
+        "sourceIds": [
+          "li-2016"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "huang-zhi-xiang",
     "slug": "huang-zhi-xiang",
     "kind": "cultivar",
@@ -875,70 +919,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "yue-2023-wuyi-aroma"
         ]
-      }
-    ]
-  },
-  {
-    "id": "jin-xuan",
-    "slug": "jin-xuan",
-    "kind": "cultivar",
-    "label": "Jin Xuan (TTES 12)",
-    "visibility": "public",
-    "nativeName": "金萱",
-    "growsIn": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2015-03-p3",
-      "hu-taiwan-ssr-2023",
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-jin-xuan-en",
-      "wikipedia-wu-zhenduo"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Jin Xuan is",
-        "sourceIds": [
-          "global-tea-hut-2015-03-p3",
-          "hu-tea-germplasm-2014",
-          "wikipedia-wu-zhenduo"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A grandchild of Qing Xin",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The bush",
-        "sourceIds": [
-          "global-tea-hut-2015-03-p3",
-          "hu-taiwan-ssr-2023"
-        ]
-      },
-      {
-        "key": "milk",
-        "label": "The milk note",
-        "sourceIds": [
-          "global-tea-hut-2015-03-p3",
-          "wikipedia-jin-xuan-en"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "What it is made into",
-        "sourceIds": [
-          "hung-taiwan-native-teas-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

@@ -94,6 +94,54 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "guiping-xishan",
+    "slug": "guiping-xishan",
+    "kind": "tea_type",
+    "label": "Guiping Xishan",
+    "visibility": "public",
+    "nativeName": "桂平西山茶",
+    "parentId": "green",
+    "madeIn": [
+      "guangxi"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "netease-xishan-letters-2025",
+      "netease-xishan-nuns-2025",
+      "sohu-guiping-xishan-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A tea grown among boulders",
+        "sourceIds": [
+          "sohu-guiping-xishan-2020"
+        ]
+      },
+      {
+        "key": "nuns-story",
+        "label": "The nuns who borrowed hoes",
+        "sourceIds": [
+          "netease-xishan-letters-2025",
+          "netease-xishan-nuns-2025",
+          "sohu-guiping-xishan-2020"
+        ]
+      },
+      {
+        "key": "chess-legend",
+        "label": "One game of chess",
+        "sourceIds": [
+          "sohu-guiping-xishan-2020"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "gunpowder",
     "slug": "gunpowder",
     "kind": "tea_type",
@@ -921,50 +969,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2018-08-p4"
         ]
-      }
-    ]
-  },
-  {
-    "id": "huang-pian",
-    "slug": "huang-pian",
-    "kind": "leaf_grade",
-    "label": "Huang pian, yellow leaf",
-    "visibility": "public",
-    "nativeName": "黄片",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2015-05-p21",
-      "global-tea-hut-2019-04-p4",
-      "li-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What huang pian is",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p4"
-        ]
-      },
-      {
-        "key": "sorting",
-        "label": "Where it comes from",
-        "sourceIds": [
-          "global-tea-hut-2015-05-p21",
-          "global-tea-hut-2019-04-p4"
-        ]
-      },
-      {
-        "key": "leaf-age-why",
-        "label": "What changes as a leaf grows old",
-        "sourceIds": [
-          "li-2016"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

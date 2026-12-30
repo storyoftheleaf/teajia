@@ -5,6 +5,77 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "lao-man-e",
+    "slug": "lao-man-e",
+    "kind": "tea_area",
+    "label": "Lao Man'e",
+    "visibility": "public",
+    "nativeName": "老曼峨",
+    "parentId": "bulang-mountain",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p17",
+      "global-tea-hut-2021-07-p27",
+      "wang-xishuangbanna-metabolomics-2026",
+      "yan-laomane-consecration-2023",
+      "zhang-puerh-raw-material-2022"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Lao Man'e is",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p17",
+          "global-tea-hut-2021-07-p27"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The village the others paid",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p27"
+        ]
+      },
+      {
+        "key": "salt-story",
+        "label": "Fifty kilos of tea for one of salt",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p27"
+        ]
+      },
+      {
+        "key": "temple-and-trees",
+        "label": "Temple and tea trees",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p27",
+          "yan-laomane-consecration-2023"
+        ]
+      },
+      {
+        "key": "bitter-and-sweet",
+        "label": "Bitter tea and sweet tea",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p27"
+        ]
+      },
+      {
+        "key": "against-neighbours",
+        "label": "Beside Banzhang",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p27"
+        ]
+      },
+      {
+        "key": "bitterness-why",
+        "label": "What bitterness is made of",
+        "sourceIds": [
+          "wang-xishuangbanna-metabolomics-2026",
+          "zhang-puerh-raw-material-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "lao-xian-weng",
     "slug": "lao-xian-weng",
     "kind": "cultivar",
@@ -261,6 +332,51 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "lingyun-bai-hao",
+    "slug": "lingyun-bai-hao",
+    "kind": "tea_type",
+    "label": "Lingyun Bai Hao",
+    "visibility": "public",
+    "nativeName": "凌云白毫",
+    "parentId": "green",
+    "madeIn": [
+      "guangxi"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "cao-tea-hairs-2020",
+      "sohu-lingyun-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The tree with furry leaves",
+        "sourceIds": [
+          "sohu-lingyun-2022"
+        ]
+      },
+      {
+        "key": "six-teas",
+        "label": "One leaf, six teas",
+        "sourceIds": [
+          "sohu-lingyun-2022"
+        ]
+      },
+      {
+        "key": "down-why",
+        "label": "What is in the down",
+        "sourceIds": [
+          "cao-tea-hairs-2020"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "liu-an",
     "slug": "liu-an",
     "kind": "tea_type",
@@ -276,6 +392,8 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2017-03-p3",
       "global-tea-hut-2017-03-p35",
       "global-tea-hut-2017-03-p41",
+      "peoples-daily-an-cha-2019",
+      "sohu-an-cha-2017",
       "wikipedia-ionone-2026",
       "yao-2022",
       "ye-2025"
@@ -290,6 +408,21 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "making",
         "label": "How Liu An is made",
         "sourceIds": []
+      },
+      {
+        "key": "parcel-story",
+        "label": "The basket that came in the post",
+        "sourceIds": [
+          "peoples-daily-an-cha-2019",
+          "sohu-an-cha-2017"
+        ]
+      },
+      {
+        "key": "dew-legend",
+        "label": "The leaf she forgot",
+        "sourceIds": [
+          "sohu-an-cha-2017"
+        ]
       },
       {
         "key": "basket",
@@ -840,113 +973,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A letter from the hut",
         "sourceIds": [
           "paper-bai-juyi-lushan"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "luxi",
-    "slug": "luxi",
-    "kind": "tea_area",
-    "label": "Luxi",
-    "visibility": "public",
-    "nativeName": "芦溪乡",
-    "parentId": "qimen",
-    "leaf": "dark",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-03-p3",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2017-03-p41",
-      "yao-2022",
-      "zh-wikipedia-luxi-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Luxi is",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15",
-          "global-tea-hut-2017-03-p35",
-          "yao-2022",
-          "zh-wikipedia-luxi-2026"
-        ]
-      },
-      {
-        "key": "land-and-river",
-        "label": "River, forest and tea ground",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15"
-        ]
-      },
-      {
-        "key": "tea-and-bushes",
-        "label": "One bush, several teas",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p19",
-          "global-tea-hut-2017-03-p3"
-        ]
-      },
-      {
-        "key": "river-history",
-        "label": "A port on the way south",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15"
-        ]
-      },
-      {
-        "key": "lost-and-revived",
-        "label": "The lost decades and the return",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p35",
-          "global-tea-hut-2017-03-p41"
-        ]
-      },
-      {
-        "key": "river-why",
-        "label": "Why a village tea was known far away",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15",
-          "global-tea-hut-2017-03-p35"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mae-salong-chiang-rai",
-    "slug": "mae-salong-chiang-rai",
-    "kind": "tea_area",
-    "label": "Mae Salong",
-    "visibility": "public",
-    "nativeName": "美斯乐",
-    "parentId": "chiang-rai-province",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "wikipedia-doi-mae-salong",
-      "wikipedia-santikhiri"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A Chinese village on a Thai ridge",
-        "sourceIds": [
-          "wikipedia-santikhiri"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The army that stayed",
-        "sourceIds": [
-          "wikipedia-santikhiri"
-        ]
-      },
-      {
-        "key": "tea",
-        "label": "Tea from Taiwan in place of opium",
-        "sourceIds": [
-          "wikipedia-doi-mae-salong",
-          "wikipedia-santikhiri"
         ]
       }
     ]
