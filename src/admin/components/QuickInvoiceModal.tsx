@@ -1042,7 +1042,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
         className="surface-warm bg-tea-bg w-full max-w-xl lg:max-w-[1440px] shadow-2xl relative flex flex-col h-[100dvh] sm:h-[88vh] sm:rounded-xl sm:overflow-hidden lg:grid lg:h-[92vh] lg:w-[96vw] lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_minmax(0,1fr)_auto] animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 duration-300">
 
         {/* Head: who it is for, and the number, which opens another invoice */}
-        <header className="shrink-0 border-b border-tea-border px-4 py-1.5 lg:col-start-2 lg:row-start-1 lg:border-l lg:bg-tea-surface" data-testid="invoice-head">
+        <header className="pt-status sm:pt-1.5 shrink-0 border-b border-tea-border px-4 pb-1.5 lg:col-start-2 lg:row-start-1 lg:border-l lg:bg-tea-surface" data-testid="invoice-head">
           <div className="flex items-center gap-1.5">
             <Button variant="icon" aria-label="Close" className="-ml-2.5 shrink-0" onClick={close}><X size={18} /></Button>
             <div ref={customerRef} className="relative min-w-0 flex-1">
@@ -1108,11 +1108,11 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
 
         {/* On a phone: what is on it, the total, and the way to the invoice */}
         {!reviewing && (
-          <div className="shrink-0 px-2 pb-nav-gap pt-1 lg:hidden">
-            <div className="flex h-14 items-center gap-3 rounded-xl border border-tea-border bg-tea-bg pl-2.5 pr-2 shadow-2xl" data-testid="invoice-plate">
+          <div className="shrink-0 px-[var(--bottom-nav-side)] pb-nav-dock pt-2 lg:hidden">
+            <div className="nav-capsule paper-surface flex items-center gap-3 px-4" data-testid="invoice-plate">
               {lineItems.length > 0 && (
-                <span className="flex shrink-0 [&>*+*]:-ml-4 [&>*]:h-10 [&>*]:w-10" aria-hidden>
-                  {lineItems.slice(-3).map(item => {
+                <span className="flex shrink-0 [&>*+*]:-ml-4 [&>.tea-pick-photo]:h-9 [&>.tea-pick-photo]:w-9" aria-hidden>
+                  {lineItems.slice(-2).map(item => {
                     const product = productById.get(item.productId ?? '');
                     return <PickPhoto key={item.localId} tea={{ photo: product?.imageUrl, chineseName: product?.chineseName, unit: item.unit }} />;
                   })}
@@ -1255,7 +1255,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
         </div>
 
         {/* Foot: the words line, the total and Send, under the thumb */}
-        <footer className={`${reviewing ? 'block' : 'hidden'} shrink-0 border-t border-tea-border bg-tea-bg px-4 pt-1 pb-nav-gap lg:col-start-2 lg:row-start-3 lg:block lg:border-l lg:bg-tea-surface lg:pb-3`} data-testid="invoice-foot">
+        <footer className={`${reviewing ? 'block' : 'hidden'} shrink-0 border-t border-tea-border bg-tea-bg px-4 pt-1 pb-nav-dock lg:col-start-2 lg:row-start-3 lg:block lg:border-l lg:bg-tea-surface lg:pb-3`} data-testid="invoice-foot">
           <InvoiceWordsLine {...wordsProps} />
           {creationUnconfirmed && (
             <div className="mt-2 flex flex-wrap items-center gap-3">

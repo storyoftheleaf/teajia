@@ -438,7 +438,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
                 : <span className="font-display text-ui-20 text-tea-gold-lt">{displayName.charAt(0).toUpperCase()}</span>}
             </button>
             <div className="min-w-0">
-              <p className={`m-0 truncate font-display font-normal leading-none tracking-[0.01em] text-tea-text ${worksHere ? 'text-ui-26' : 'text-ui-36 lg:text-ui-40'}`} title={displayName}>{displayName}</p>
+              <p className={`cut-line truncate font-display font-normal leading-none tracking-[0.01em] text-tea-text ${worksHere ? 'text-ui-26' : 'text-ui-36 lg:text-ui-40'}`} title={displayName}>{displayName}</p>
               {worksHere && <p className="m-0 mt-1.5 font-sans text-ui-13 leading-none text-tea-text-sec" data-testid="ledger-day">{[date, waitingWords(total)].filter(Boolean).join(' · ')}</p>}
             </div>
           </div>

@@ -3420,6 +3420,23 @@ input[type="number"]::-webkit-outer-spin-button {
 .pb-nav-gap-lg { padding-bottom: calc(2rem + 80px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 1024px) { .pb-nav-gap-lg { padding-bottom: 2rem; } }
 
+/* The foot of a full-screen sheet, when what stands there is a bar or buttons
+   of its own rather than the end of a page: one small gap above the
+   navigation, where a tea page's order bar stands. */
+.pb-nav-dock { padding-bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap)); }
+@media (min-width: 1024px) { .pb-nav-dock { padding-bottom: 1rem; } }
+
+/* The top of a full-screen sheet on a phone starts under the clock. From
+   640px such a sheet is a centred card, clear of it. */
+@media (width < 640px) {
+  .pt-status { padding-top: calc(var(--status-strip-h) + var(--space-1)); }
+}
+
+/* A line cut with an ellipsis is clipped at its own box, and close leading
+   makes that box shorter than the letters: the tails of g, p and y went. This
+   gives them their room without moving what stands below. */
+.cut-line { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+
 /* Tab can land on a control that the browser considers visible behind the bar.
    Public pages scroll the document. Manage scrolls its own page container. */
 @media (width < 1024px) {
@@ -3648,6 +3665,26 @@ input[type="number"]::-webkit-outer-spin-button {
      round corners. */
   .commerce-dock[data-page-order]:not([data-tea-product-order]) { padding: var(--space-2) var(--space-3); }
 }
+
+/* A bar that stands on the navigation and is not a shop page's order: Your
+   Table's quick starts and its choosing bar (Storey), the invoice's Review
+   bar. It is the navigation's own capsule again: the same ground, paper,
+   keyline, height and round ends, in both themes (Adrian, 2026-12-30: the
+   price list's near-black "does not match anything here"). The paper comes
+   from .paper-surface. */
+.nav-capsule {
+  isolation: isolate;
+  height: var(--bottom-nav-h);
+  overflow: hidden;
+  border: var(--border-w) solid var(--tea-keyline);
+  border-radius: var(--bottom-nav-cap-r);
+  background: rgb(var(--tea-bg-rgb) / 0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--nav-storey-shadow), inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.06);
+}
+/* What clears the upper bar clears this one's full height. */
+:root:has(.nav-storey.nav-capsule) { --nav-storey-h: var(--bottom-nav-h); }
 
 
 /* The strip itself: 58px, its own darker wash over the assembly's ground. */

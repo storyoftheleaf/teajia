@@ -1,0 +1,78 @@
+import { expect, test, type Page } from './fixtures';
+import { primaryNav } from './helpers/navigation';
+import { IPHONE, openPhoneShop } from './helpers/phoneShop';
+
+// The bars and the clock on a shop owner's iPhone (Adrian, 2026-12-30): the
+// bar over the navigation is made of the navigation, a full-screen sheet
+// starts under the clock, and no letter loses its tail to an ellipsis box.
+
+const material = (page: Page, testId: string) => page.getByTestId(testId).evaluate(el => {
+  const { left, right, top, bottom, height } = el.getBoundingClientRect();
+  const { backgroundColor, borderTopColor, borderTopLeftRadius } = getComputedStyle(el);
+  return { left, right, top, bottom, height, look: { backgroundColor, borderTopColor, borderTopLeftRadius: Math.min(parseFloat(borderTopLeftRadius), height / 2) } };
+});
+
+for (const theme of ['dark', 'light'] as const) {
+  test(`the quick starts are the navigation's own capsule in ${theme}`, async ({ page }) => {
+    await openPhoneShop(page, { theme });
+    await page.goto('/account');
+    await expect(page.locator('html')).toHaveClass(new RegExp(`\\b${theme}\\b`));
+    await expect(page.getByTestId('ledger-starts')).toBeVisible();
+    // The navigation slides up as the page opens: measure it once it rests.
+    await expect(async () => {
+      const [bar, nav] = [await material(page, 'ledger-starts'), await material(page, 'bottom-tab-bar')];
+      expect(bar.look).toEqual(nav.look);
+      expect([bar.left, bar.right, bar.height]).toEqual([nav.left, nav.right, nav.height]);
+      expect(nav.top - bar.bottom).toBeCloseTo(8, 0);
+    }).toPass({ timeout: 10_000 });
+  });
+}
+
+test('every quick start keeps its word whole and a full tap on narrow phones', async ({ page }) => {
+  await openPhoneShop(page);
+  await page.goto('/account');
+  const bar = page.getByTestId('ledger-starts');
+  await expect(bar).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 360, 375, 393, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect.poll(() => bar.evaluate(el => {
+      const cells = [...el.querySelectorAll('a, button')].map(cell => {
+        const words = document.createRange();
+        words.selectNodeContents(cell);
+        return { cell: cell.getBoundingClientRect(), words: words.getBoundingClientRect(), label: cell.getAttribute('aria-label') };
+      });
+      const faults = cells.filter(({ cell, words }) => cell.width < 44 || cell.height < 44 || words.width > cell.width).map(({ label }) => label);
+      return { count: cells.length, faults, wide: document.documentElement.scrollWidth > innerWidth };
+    }), { message: `quick starts at ${width}px` }).toEqual({ count: 6, faults: [], wide: false });
+  }
+});
+
+test('no cut line on Your Table clips its letters, and an ask says itself in two lines', async ({ page }) => {
+  await openPhoneShop(page);
+  await page.goto('/account');
+  const ledger = page.getByTestId('your-table-ledger');
+  await expect(ledger.getByText('Yugi Gray')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const clipped = await ledger.evaluate(el => [...el.querySelectorAll<HTMLElement>('.truncate')]
+    .filter(line => line.scrollHeight > line.clientHeight + 1).map(line => line.textContent));
+  expect(clipped).toEqual([]);
+  const long = ledger.getByText(/Offers an article/);
+  expect(await long.evaluate(line => Math.round(line.getBoundingClientRect().height / parseFloat(getComputedStyle(line).lineHeight)))).toBe(2);
+});
+
+test('the invoice opens under the clock and its bar stands just above the navigation', async ({ page }) => {
+  await openPhoneShop(page);
+  await page.goto('/admin/activity?tab=orders&qi=1');
+  await expect(page.getByTestId('tea-pick-row').first()).toBeVisible();
+  await expect(primaryNav(page)).toBeVisible();
+  await expect(async () => {
+    for (const control of [page.getByRole('button', { name: 'Close', exact: true }), page.getByTestId('invoice-number'), page.getByRole('textbox', { name: 'Customer name' })]) {
+      expect((await control.boundingBox())!.y).toBeGreaterThanOrEqual(IPHONE.top);
+    }
+    const [plate, nav] = [await material(page, 'invoice-plate'), await material(page, 'bottom-tab-bar')];
+    expect(plate.look).toEqual(nav.look);
+    expect([plate.left, plate.right]).toEqual([nav.left, nav.right]);
+    expect(nav.top - plate.bottom).toBeCloseTo(8, 0);
+  }).toPass({ timeout: 10_000 });
+});

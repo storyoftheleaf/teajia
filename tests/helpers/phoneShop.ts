@@ -36,6 +36,8 @@ export async function openPhoneShop(page: Page, { width = IPHONE.width, height =
   }, { theme });
   await mockInventoryApi(page);
   await page.route('**/api/auth/refresh', route => route.fulfill({ json: { token: FAKE_TOKEN } }));
+  await page.route('**/api/analytics/**', route => route.fulfill({ status: 404, json: { error: 'Not found' } }));
+  await page.route('**/rfm', route => route.fulfill({ json: { top10: [], lapsed: [], new_this_month: [] } }));
   await page.route('**/api/me/needs-you', route => route.fulfill({ json: NEEDS }));
   await page.route('**/api/me/hosting', route => route.fulfill({ json: { doors: ['shop'] } }));
   await page.route('**/api/attention', route => route.fulfill({ json: { items: [], counts: { requests: 0, unpriced: 0, claims: 0, unsent: 0 }, teas: null } }));

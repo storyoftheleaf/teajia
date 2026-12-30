@@ -222,7 +222,7 @@ function LedgerAskButton({ action, about, quiet }: { action: LedgerActionDef; ab
 /**
  * Something that waits on the person, as one hairline row (Adrian chose "One
  * pile at a time", 2026-12-24): who or what in the display face, what they
- * want in one italic line, how long, how much, then its buttons, the yes on
+ * want in italics, two lines at most, how long, how much, then its buttons, the yes on
  * the right. Pressing the words opens the row (`onOpen`) to say more; `tick`
  * takes the buttons' place while several are being chosen.
  */
@@ -257,11 +257,12 @@ export function LedgerAsk({ tile, title, wrapTitle, meta, note, days, amount, ac
   const second = [meta, note].filter(Boolean).join(' · ');
   // Never put cents or an order number behind an ellipsis.
   const wrap = 'break-words text-balance';
-  const fit = wrapTitle || amount ? wrap : 'truncate';
+  // A cut line is clipped at its own box: `cut-line` gives g, p and y their room.
+  const fit = wrapTitle || amount ? wrap : 'cut-line truncate';
   const words = (
     <>
       <span className={`block ${fit} font-display text-ui-20 font-medium leading-tight text-tea-text`}>{title}</span>
-      {second && <span className={`block ${amount ? wrap : 'truncate'} font-body text-ui-14 italic leading-snug text-tea-text-sec`}>{second}</span>}
+      {second && <span className={`${amount ? `block ${wrap}` : 'line-clamp-2'} font-body text-ui-14 italic leading-normal text-tea-text-sec`}>{second}</span>}
     </>
   );
   const press = tick ? tick.toggle : tick === null ? undefined : onOpen;
