@@ -41,7 +41,7 @@ it('pairs the shipped connector over HTTP, searches and reads the real Worker qu
   const rawFile = `---\ntitle: Yiwu field notebook\n---\n${exactText}`;
   const originalHash = createHash('sha256').update(rawFile).digest('hex');
   const privatePath = '/private/synthetic-archive/yiwu.md';
-  let currentSource = { id: sourceId, title: 'Yiwu field notebook', hash: originalHash, text: exactText, raw: rawFile, path: privatePath, rootId: 'synthetic-private-root' };
+  let currentSource = { id: sourceId, title: 'Yiwu field notebook', hash: originalHash, text: exactText, raw: rawFile, path: privatePath, rootId: 'library' };
   const arCalls: Array<{ method: string; path: string; authorization?: string }> = [];
   const pairPollQueries: string[] = [];
   let sourceReads = 0;
@@ -146,7 +146,9 @@ it('pairs the shipped connector over HTTP, searches and reads the real Worker qu
   const readResult = await checked(await userCall(`/requests/${read.id}`));
   expect(readResult.result).toEqual({ source: { id: sourceId, title: 'Yiwu field notebook', hash: originalHash, text: exactText } });
   expect(JSON.stringify(readResult)).not.toContain(privatePath);
-  expect(JSON.stringify(readResult)).not.toContain('synthetic-private-root');
+  // The root id must be on the connector's shareable list to be read at all, so it can no longer be a
+  // unique sentinel string. The exact-equality check above already proves it is not sent; this names it.
+  expect(readResult.result.source).not.toHaveProperty('rootId');
 
   const excerpt = 'Spring harvest from Yiwu, with unchanged spacing.';
   const start = exactText.indexOf(excerpt);
