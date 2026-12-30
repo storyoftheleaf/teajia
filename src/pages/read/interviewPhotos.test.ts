@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ARTICLE_LIVE } from './articleLive';
 
 /**
  * The photographs in Porcelain and Tea are Yan Jinwen's own, lent for his
@@ -27,8 +28,10 @@ describe("Yan Jinwen's photographs", () => {
 
   // An unpublished piece's files answer 404 to a visitor (functions/readAssetDelivery.ts),
   // so its photographs look right to the owner and broken to everyone else.
-  it('and no other page borrows a photograph from the essay, whose files are held back until it is published', () => {
-    const borrowed = files('src').filter(path => !path.startsWith('src/pages/read/') && /\/read\/essay\/[\w-]+\.(?:jpe?g|webp|png)/.test(readFileSync(path, 'utf8')));
+  it('and no other page borrows a photograph from a piece that is not published, whose files are held back', () => {
+    const held = Object.keys(ARTICLE_LIVE).filter(piece => !ARTICLE_LIVE[piece]).map(piece => piece.slice('/read/'.length));
+    const photo = new RegExp(`/read/(?:${held.join('|')})/[\\w-]+\\.(?:jpe?g|webp|png)`);
+    const borrowed = files('src').filter(path => !path.startsWith('src/pages/read/') && photo.test(readFileSync(path, 'utf8')));
     expect(borrowed).toEqual([]);
   });
 });
