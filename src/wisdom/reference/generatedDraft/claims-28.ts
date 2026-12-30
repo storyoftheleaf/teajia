@@ -5,6 +5,112 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jin-mu-dan:aroma",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit over the roast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-mu-dan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "Every rock tea is roasted, but Jin Mu Dan's own scent comes through. When one tea master made rock tea from 16 bushes for a 2023 study, it was one of six that scored high for both flowers and fruit. Older Wuyi bushes in the same test, such as Tie Luo Han and Bei Dou, leaned to roast instead.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One comparison of finished teas",
+        "text": "Every rock tea is roasted, but Jin Mu Dan's own scent comes through. When one tea master made rock tea from 16 bushes for a 2023 study, it was one of six that scored high for both flowers and fruit. Older Wuyi bushes in the same test, such as Tie Luo Han and Bei Dou, leaned to roast instead.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": [
+          "EVIDENCE-D34E1BFAEF4C615B3311C954"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jin-mu-dan:definition",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "definition",
+    "label": "A glossy leaf with a purple bud",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-mu-dan"
+    },
+    "terms": [
+      {
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "golden peony"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the leaf looks",
+    "text": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the leaf looks",
+        "text": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jin-mu-dan:story",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "story",
+    "label": "The flower that refused an empress",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-mu-dan"
+    },
+    "terms": [
+      {
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "golden peony"
+      }
+    ],
+    "rev": 1,
+    "scope": "The legend of the peony, told as a legend, and how the plant was bred",
+    "text": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The legend of the peony, told as a legend, and how the plant was bred",
+        "text": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jin-xuan:definition",
     "pageId": "jin-xuan",
     "sectionKey": "definition",
@@ -399,6 +505,58 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three places agree on name, area and planted old trees; no number given",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu:mooncake-story",
+    "pageId": "jinggu",
+    "sectionKey": "mooncake-story",
+    "label": "The tea that stopped rolling away",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "李文相",
+        "pinyin": "lǐ wénxiàng",
+        "gloss": "Li Wenxiang"
+      },
+      {
+        "original": "谷茶",
+        "pinyin": "gǔ chá",
+        "gloss": "the Jinggu mooncake tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Li family firm’s own telling; Xiaguan’s is given beside it.",
+    "text": "Jinggu's leaf used to be pressed into balls. When a horse stumbled on a mountain path, the balls fell out and rolled down the cliff. That is how the Li family of Jinggu tell it.\n\nLi Wenxiang had followed the caravans since he was a boy, selling salt on the border and tea in Burma and Tibet. In 1900 he opened a workshop in Jinggu and steamed the leaf into a flat round, like a mooncake. Each one was wrapped in oiled paper, and a row of them was packed in straw. They were smaller than a brick or a big cake, so they were easier to buy.\n\nThey sold well as far as Xiaguan. Two trading houses there copied them and pressed them into a bowl shape. That bowl became the tuo cha.\n\nIn Xiaguan they tell it differently. There, the tuo cha was born in 1902, in a trading house called Yongchangxiang.",
+    "sourceIds": [
+      "sohu-li-guzhuang-2022",
+      "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Li family firm’s own telling; Xiaguan’s is given beside it.",
+        "text": "Jinggu's leaf used to be pressed into balls. When a horse stumbled on a mountain path, the balls fell out and rolled down the cliff. That is how the Li family of Jinggu tell it.\n\nLi Wenxiang had followed the caravans since he was a boy, selling salt on the border and tea in Burma and Tibet. In 1900 he opened a workshop in Jinggu and steamed the leaf into a flat round, like a mooncake. Each one was wrapped in oiled paper, and a row of them was packed in straw. They were smaller than a brick or a big cake, so they were easier to buy.\n\nThey sold well as far as Xiaguan. Two trading houses there copied them and pressed them into a bowl shape. That bowl became the tuo cha.\n\nIn Xiaguan they tell it differently. There, the tuo cha was born in 1902, in a trading house called Yongchangxiang.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-4132C1ED2A6543FE512ADDA9",
+          "EVIDENCE-E5E477DC1B36E001E3830EB8",
+          "EVIDENCE-736FC661BF91ACF57CE392FF",
+          "EVIDENCE-ACE8BD70466F53D22B82D16A",
+          "EVIDENCE-1582D48B5B6D8FE0B65B7724"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -802,135 +960,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-C0C7C2C54C48054AF7677803",
           "EVIDENCE-0364AA4CD4474332D911B17D",
           "EVIDENCE-89E342D08E0882B8FED815D7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jingmai:nearly-lost",
-    "pageId": "jingmai",
-    "sectionKey": "nearly-lost",
-    "label": "The elder who said stop",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苏国文",
-        "pinyin": "sū guówén",
-        "gloss": "Su Guowen"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop.",
-    "sourceIds": [
-      "red-star-jingmai-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
-        "evidenceIds": [
-          "EVIDENCE-98877FFBDD48CE86F555E7A3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jingmai:pests-why",
-    "pageId": "jingmai",
-    "sectionKey": "pests-why",
-    "label": "Why spiders matter in a tea forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小绿叶蝉",
-        "pinyin": "xiǎo lǜ yèchán",
-        "gloss": "tea green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "One interview study and one ecological comparison",
-    "text": "Growers at Jingmai leave spider webs alone on purpose, because the webs catch pests, and spiders are the animals seen most often on the old trees. A 2021 study shows why that can work. It compared tea grown for centuries among forest trees with tea planted as a single crop. The forest gardens had more kinds of plant eating insects, and more kinds of the hunters that eat them. The plantations had more insects altogether, because one pest, a small leafhopper, had multiplied there. Variety keeps any one creature from taking over. The published summary does not say which mountains were compared, so this explains the idea and does not measure Jingmai itself.",
-    "sourceIds": [
-      "jingmai-ancient-teagardens-jee-2023",
-      "meng-forest-tea-arthropods-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One interview study and one ecological comparison",
-        "text": "Growers at Jingmai leave spider webs alone on purpose, because the webs catch pests, and spiders are the animals seen most often on the old trees. A 2021 study shows why that can work. It compared tea grown for centuries among forest trees with tea planted as a single crop. The forest gardens had more kinds of plant eating insects, and more kinds of the hunters that eat them. The plantations had more insects altogether, because one pest, a small leafhopper, had multiplied there. Variety keeps any one creature from taking over. The published summary does not say which mountains were compared, so this explains the idea and does not measure Jingmai itself.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study and abstract opened; the comparison is not claimed for Jingmai",
-        "evidenceIds": [
-          "EVIDENCE-82554CD0C553C43DC8CD5BA5",
-          "EVIDENCE-47F98C370470FA928ED0E3A6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jingmai:story",
-    "pageId": "jingmai",
-    "sectionKey": "story",
-    "label": "The inheritance",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗族",
-        "pinyin": "bùlǎng zú",
-        "gloss": "Bulang people"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.\n\nAt Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up.",
-    "sourceIds": [
-      "red-star-jingmai-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.\n\nAt Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
-        "evidenceIds": [
-          "EVIDENCE-91DEAC326DD33B2DFC9FDE94",
-          "EVIDENCE-A22CE43AB4C049CE1810735D"
         ]
       }
     ],

@@ -3,6 +3,246 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "yi-bang-village-yunnan:where-it-is",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "where-it-is",
+    "label": "Where Yibang is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "倚邦",
+        "pinyin": "Yǐbāng",
+        "gloss": "Yibang"
+      },
+      {
+        "original": "磨臘倚邦",
+        "pinyin": "Mólà Yǐbāng",
+        "gloss": "the Ming name of Yibang"
+      },
+      {
+        "original": "象明",
+        "pinyin": "Xiàngmíng",
+        "gloss": "Xiangming township"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mountain, its township and its name",
+    "text": "Yibang is one of the old Six Great Tea Mountains, in the north of Mengla County in Xishuangbanna. It lies in Xiangming township with three others of the six, Manzhuan, Gedeng and Mangzhi. The name covers both the mountain and its old market town. In the Ming it was Mola Yibang, which in the Dai language means a place with tea trees and water wells. A later legend gives another origin: Zhuge Liang, the minister of the Three Kingdoms, left a wooden clapper here and the mountain was named for it.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p31",
+      "global-tea-hut-2021-06-p9"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-ji:definition",
+    "pageId": "yi-ji",
+    "sectionKey": "definition",
+    "label": "What Yi Ji means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [
+      {
+        "original": "一级",
+        "pinyin": "yi ji",
+        "gloss": "first grade"
+      },
+      {
+        "original": "特级",
+        "pinyin": "te ji",
+        "gloss": "premium or special grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "meaning of the grade in Anhua raw leaf",
+    "text": "Yi Ji is Chinese for first grade. On Anhua dark tea it refers to the raw leaf, sorted by how young the shoot was when it was picked. It is a high grade but not always the top one. In the four grades a 2026 study used, taken from a Hunan standard, a premium grade stood above first, and second and third came below. The word describes the leaf that went in, not how well the tea was made.",
+    "sourceIds": [
+      "food-chemistry-x-fu-brick-grade-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-ji:grade-why",
+    "pageId": "yi-ji",
+    "sectionKey": "grade-why",
+    "label": "Why the grade changes the cup",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [
+      {
+        "original": "发花",
+        "pinyin": "fa hua",
+        "gloss": "flowering, the growth of golden mould"
+      }
+    ],
+    "rev": 1,
+    "scope": "Liu et al. 2026, Fu brick from four grades",
+    "text": "Young and older leaf start out with different chemistry, and pressing does not erase it. Researchers made Fu bricks from the four Anhua grades by one shared method and followed them through fifteen days of flowering, the stage when the golden mould grows. The premium and first grade bricks came out richer, more savoury and smoother. The grades also kept different timetables: the lower two made their main changes between days 3 and 9, the upper two between days 9 and 12. The authors suspect that tender leaf packs into a denser brick and lets in less oxygen, which they have still to test. All of this was measured in Fu brick from a single batch, so it does not rank every Anhua tea.",
+    "sourceIds": [
+      "food-chemistry-x-fu-brick-grade-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-ji:leaf",
+    "pageId": "yi-ji",
+    "sectionKey": "leaf",
+    "label": "What is in the grade",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "leaf standard in one study, and its limits",
+    "text": "In that study, premium leaf was mainly one bud with one leaf, first grade one bud with two, second grade one bud with three and third grade one bud with four. All four came from one cultivar, one year and one growing area, Anhua. Those counts describe one graded set. Makers do not all draw the lines in the same place, so first grade from two of them need not look alike.",
+    "sourceIds": [
+      "food-chemistry-x-fu-brick-grade-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-ji:other-meanings",
+    "pageId": "yi-ji",
+    "sectionKey": "other-meanings",
+    "label": "First grade on other teas",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "yi-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "other numbered grade schemes",
+    "text": "The same two characters are a grade name well beyond Hunan, and each scheme sets its own lines. In pu'er the grade numbers follow leaf size, with low numbers for buds and small leaves, and factories have not all drawn them alike. First grade on another kind of tea follows that tea's rules, not Anhua's.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yilan-county:rain-why",
+    "pageId": "yilan-county",
+    "sectionKey": "rain-why",
+    "label": "Why it rains so much",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蘭雨",
+        "pinyin": "lan yu",
+        "gloss": "Yilan rain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Orographic rain on the Lanyang plain",
+    "text": "Yilan has been known for rain since old times, and an island proverb sets Hsinchu's wind beside Yilan's rain. The cause is the shape of the land. The plain lies like a dustpan, open to the sea and walled behind, so moist air driven in, above all by the winter northeast monsoon, has nowhere to go but up, where it cools and drops its water.",
+    "sourceIds": [
+      "wikipedia-zh-yilan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yilan-county:tea-and-district",
+    "pageId": "yilan-county",
+    "sectionKey": "tea-and-district",
+    "label": "Tea areas and their ties north",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "素馨茶",
+        "pinyin": "su xin cha",
+        "gloss": "Suxin tea of Dongshan"
+      },
+      {
+        "original": "玉蘭茶",
+        "pinyin": "yu lan cha",
+        "gloss": "Yulan tea of Datong"
+      },
+      {
+        "original": "冬山",
+        "pinyin": "dong shan",
+        "gloss": "Dongshan township"
+      },
+      {
+        "original": "大同",
+        "pinyin": "da tong",
+        "gloss": "Datong township"
+      },
+      {
+        "original": "三星",
+        "pinyin": "san xing",
+        "gloss": "Sanxing township"
+      },
+      {
+        "original": "礁溪",
+        "pinyin": "jiao xi",
+        "gloss": "Jiaoxi township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yilan tea townships and history",
+    "text": "The county's gardens are mostly in four townships: Dongshan, Datong, Sanxing and Jiaoxi. Dongshan's tea often goes by the name Suxin and Datong's mountain tea by the name Yulan. The county's ties run north over the hills: under Qing and Japanese rule Yilan was counted in one tea district with Taipei, Taoyuan, Hsinchu and Miaoli.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yilan-county:where-it-is",
+    "pageId": "yilan-county",
+    "sectionKey": "where-it-is",
+    "label": "A plain ringed by mountains",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Yilan County geography",
+    "text": "Yilan is in the northeast, over the hills from Taipei. Its heart is the Lanyang plain, closed by mountains on three sides and open to the Pacific on the fourth, with the Xueshan Range to the west. Tea grows around the edges, where the plain climbs into the hills.",
+    "sourceIds": [
+      "wikipedia-zh-yilan"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ying-xiang:definition",
     "pageId": "ying-xiang",
     "sectionKey": "definition",
@@ -712,254 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
     "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too. Two explanations are given for the name: the look of the leaf, dark on top and silver beneath, like the moon in a dark sky, and a story that it was picked or withered by moonlight.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan:geographic-frame",
-    "pageId": "yunnan",
-    "sectionKey": "geographic-frame",
-    "label": "The geographic frame",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Pu’er is unusually place-bound for a broad tea family. Yunnan is the central geographic frame, while comparable processing outside the province does not by itself make a tea Yunnan Pu’er.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan:geographic-frame-why",
-    "pageId": "yunnan",
-    "sectionKey": "geographic-frame-why",
-    "label": "Tea trees, read by their genes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 2,
-    "scope": "Tea trees, read by their genes",
-    "text": "Yunnan's large-leaf tea, var. assamica, has been looked at closely by geneticists. A 2024 study in Plant Diversity read 16 DNA markers across 381 ancient trees from 26 Yunnan populations. The trees fell into three gene pools that matched where they grow, and the authors suggest Chinese Assam tea was domesticated separately in three of them: Puer, Lincang and Xishuangbanna. So the province's tea has more than one root.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan:reading-labels",
-    "pageId": "yunnan",
-    "sectionKey": "reading-labels",
-    "label": "Read labels with care",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Regional schemes are editorial aids rather than a single settled ladder. Boundaries, spellings, and the prominence given to one place over another vary, and famous names also function as commercial language. A place label is useful context, not proof of a tea’s exact origin.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yunnan:regional-map",
-    "pageId": "yunnan",
-    "sectionKey": "regional-map",
-    "label": "A map of regions",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan Pu’er Regions",
-    "text": "Reference maps commonly begin with Xishuangbanna, Pu’er Prefecture, and Lincang, then move toward counties, mountain areas, villages, and local names. Xishuangbanna is often divided into eastern and western tea areas, while other production extends through Yunnan beyond those best-known centers.",
-    "sourceIds": [
-      "teadb-yunnan-overview"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yutakamidori:cold-why",
-    "pageId": "yutakamidori",
-    "sectionKey": "cold-why",
-    "label": "Why it belongs in the warm south",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "yutakamidori"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Cold hardiness against Yabukita",
-    "text": "A tea bud hardens against frost through autumn and softens again towards spring, and cultivars keep different clocks. Researchers in Kagoshima froze buds of Yabukita and Yutakamidori week by week through 10 winters to follow this. Yabukita began hardening earlier and did it faster. It also needed stronger cold and longer days before it started to let go, and then let go more slowly. Yutakamidori is the readier of the two to wake. That gives an early crop where winters are mild, and leaves young growth open to a late cold night where they are not.",
-    "sourceIds": [
-      "tea-cold-hardiness-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yutakamidori:definition",
-    "pageId": "yutakamidori",
-    "sectionKey": "definition",
-    "label": "What Yutakamidori is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "yutakamidori"
-    },
-    "terms": [
-      {
-        "original": "ゆたかみどり",
-        "pinyin": "Yutakamidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Season, share, home",
-    "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yutakamidori:parentage",
-    "pageId": "yutakamidori",
-    "sectionKey": "parentage",
-    "label": "A daughter of Asatsuyu",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "yutakamidori"
-    },
-    "terms": [
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Parentage",
-    "text": "Yutakamidori was selected from a seedling of Asatsuyu, one of the cultivars registered in 1953. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zairai:definition",
-    "pageId": "zairai",
-    "sectionKey": "definition",
-    "label": "What zairai is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zairai"
-    },
-    "terms": [
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "native, long established; tea grown from seed"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning and kind",
-    "text": "Zairai, native, is Japan’s word for tea grown from seed, the mixed local bushes that filled the gardens before named cultivars. It is a way of propagating and a kind of population, not a cultivar. Within one plot, and even within one basket of fresh leaf, shoots can differ in size, shape and colour.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zairai:genetics-why",
-    "pageId": "zairai",
-    "sectionKey": "genetics-why",
-    "label": "Uji and Shizuoka seed teas differ",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zairai"
-    },
-    "terms": [
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "ごこう",
-        "pinyin": "Goko",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic structure of landraces",
-    "text": "Seed tea is not one stock. A 2019 study read thousands of single-letter DNA differences in 96 Japanese tea plants, old seed-grown lines among them. The seed teas of Uji, the oldest tea district, fell into their own group, and those of Shizuoka formed two more. So zairai from one region carries a different inheritance from zairai elsewhere. These old gardens are also what the first cultivars were picked out of: Asahi, Samidori and Goko from Uji seed, Yabukita from a Shizuoka garden, though its genes look unlike its neighbours’.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "yabukita-snp-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zairai:history",
-    "pageId": "zairai",
-    "sectionKey": "history",
-    "label": "How cuttings took over",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zairai"
-    },
-    "terms": [
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Replacement by clones",
-    "text": "Japan began registering cultivars in 1953, and by the 1970s most new and replanted gardens were set with cuttings. Shizuoka made the largest change, moving from seed-grown bushes to Yabukita mainly between 1975 and 1980, and the rest of the country followed. The seed gardens that remain are few.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p13"
-    ],
     "reviewState": "approved"
   }
 ];

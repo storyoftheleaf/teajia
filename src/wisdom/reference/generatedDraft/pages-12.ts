@@ -5,6 +5,82 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "phongsali",
+    "slug": "phongsali",
+    "kind": "major_region",
+    "label": "Phongsali",
+    "visibility": "public",
+    "nativeName": "ຜົ້ງສາລີ",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2012-11-p02",
+      "global-tea-hut-2015-10-p03",
+      "global-tea-hut-2018-12-p19"
+    ],
+    "sections": [
+      {
+        "key": "border-story",
+        "label": "The trees that ended up in another country",
+        "sourceIds": [
+          "global-tea-hut-2012-11-p02",
+          "global-tea-hut-2015-10-p03"
+        ]
+      },
+      {
+        "key": "where-it-is",
+        "label": "Where Phongsali is",
+        "sourceIds": [
+          "global-tea-hut-2015-10-p03"
+        ]
+      },
+      {
+        "key": "caravan-history",
+        "label": "On the road out of Yiwu",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pinghe-county-fujian",
+    "slug": "pinghe-county-fujian",
+    "kind": "tea_area",
+    "label": "Pinghe",
+    "visibility": "public",
+    "nativeName": "平和县",
+    "parentId": "fujian",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "wikipedia-zh-pinghe"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Hill county of south western Zhangzhou",
+        "sourceIds": [
+          "wikipedia-zh-pinghe"
+        ]
+      },
+      {
+        "key": "the-teas",
+        "label": "An oolong county",
+        "sourceIds": [
+          "baiyaqilan-grades-2026",
+          "wikipedia-zh-pinghe"
+        ]
+      },
+      {
+        "key": "grades-why",
+        "label": "What separates the grades",
+        "sourceIds": [
+          "baiyaqilan-grades-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "pinglin-district-new-taipei",
     "slug": "pinglin-district-new-taipei",
     "kind": "tea_area",
@@ -140,6 +216,7 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2014-09-p11",
+      "global-tea-hut-2021-06-p25",
       "li-ancient-tea-trees-2024",
       "wikipedia-en-puer-city-2026",
       "zhwiki-puer-city-2026"
@@ -157,6 +234,13 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Simao that became Pu'er",
         "sourceIds": [
           "zhwiki-puer-city-2026"
+        ]
+      },
+      {
+        "key": "caravan-story",
+        "label": "168 days to Beijing",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p25"
         ]
       },
       {
@@ -894,56 +978,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Smelling black tea under pressure",
         "sourceIds": [
           "black-tea-aroma-stress-2018"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "red-oolong",
-    "slug": "red-oolong",
-    "kind": "tea_type",
-    "label": "Red oolong",
-    "visibility": "public",
-    "nativeName": "紅烏龍",
-    "parentId": "oolong",
-    "madeIn": [
-      "taiwan"
-    ],
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "business-weekly-red-oolong",
-      "moa-red-oolong-2012",
-      "pts-red-oolong-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What red oolong is",
-        "sourceIds": [
-          "moa-red-oolong-2012"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A tea made to save a district",
-        "sourceIds": [
-          "business-weekly-red-oolong",
-          "moa-red-oolong-2012"
-        ]
-      },
-      {
-        "key": "patent",
-        "label": "A claim from across the water",
-        "sourceIds": [
-          "pts-red-oolong-2021"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "business-weekly-red-oolong",
-          "moa-red-oolong-2012"
         ]
       }
     ]

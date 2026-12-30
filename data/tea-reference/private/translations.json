@@ -4522,6 +4522,57 @@
               "section_key": "against-neighbours"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5308E3898F32FFE40EFA8913",
+          "locator": {
+            "heading": "The Bulang Village of Lao Man’e",
+            "section": "The Bulang Village of Lao Man’e",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5308e3898f32ffe40efa8913397d3aa29f714290f6040837680dd491d5d3af72",
+          "uses": [
+            {
+              "page_id": "lao-man-e",
+              "section_key": "salt-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8429208DC008106DA6CE1431",
+          "locator": {
+            "heading": "The Bulang Village of Lao Man’e",
+            "section": "The Bulang Village of Lao Man’e",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8429208dc008106da6ce1431450e2ce01d2eee578474e492dd776a6871f543d2",
+          "uses": [
+            {
+              "page_id": "lao-man-e",
+              "section_key": "salt-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3F94A618944E2654FB690E47",
+          "locator": {
+            "heading": "The Bulang Village of Lao Man’e",
+            "section": "The Bulang Village of Lao Man’e",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3f94a618944e2654fb690e47db5241dc29b1c8df7adb894838e69e0957e7da5e",
+          "uses": [
+            {
+              "page_id": "lao-man-e",
+              "section_key": "salt-story"
+            }
+          ]
         }
       ]
     },
@@ -11844,6 +11895,125 @@
               "section_key": "story"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9B754230E15C806C3D1308DE",
+          "locator": {
+            "heading": "The Three Bridges to Yiwu",
+            "section": "The Three Bridges to Yiwu",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9b754230e15c806c3d1308de08f9f307f30b0cef5920338ef480f797682e569c",
+          "uses": [
+            {
+              "page_id": "tongqinghao",
+              "section_key": "bridge-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5E540E45BADD46D8BF560D1A",
+          "locator": {
+            "heading": "The Three Bridges to Yiwu",
+            "section": "The Three Bridges to Yiwu",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5e540e45badd46d8bf560d1a156ae99a4b853bdd750644b2debdc120991bcf2c",
+          "uses": [
+            {
+              "page_id": "tongqinghao",
+              "section_key": "bridge-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5DA5EFA135E0007D277AFBE0",
+          "locator": {
+            "heading": "The Three Bridges to Yiwu",
+            "section": "The Three Bridges to Yiwu",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5da5efa135e0007d277afbe0747277e6a24630e8e96f58e6417ab6cbd2d3a10b",
+          "uses": [
+            {
+              "page_id": "tongqinghao",
+              "section_key": "bridge-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D9101D8094F0A23CD7D36045",
+          "locator": {
+            "heading": "The Three Bridges to Yiwu",
+            "section": "The Three Bridges to Yiwu",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d9101d8094f0a23cd7d360453663d6ae9a26d2a38df62fa0c0d9e8440e7e1eee",
+          "uses": [
+            {
+              "page_id": "tongqinghao",
+              "section_key": "bridge-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C011BFC92D3FE6B8E4643E99",
+          "locator": {
+            "heading": "An Auspicious Tribute to the Celestial Empire",
+            "section": "An Auspicious Tribute to the Celestial Empire",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c011bfc92d3fe6b8e4643e995f5b084a4fce3baae2668255f6039f31e4aad202",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "plaque-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-33511078D2CA27E2D6479A92",
+          "locator": {
+            "heading": "An Auspicious Tribute to the Celestial Empire",
+            "section": "An Auspicious Tribute to the Celestial Empire",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "33511078d2ca27e2d6479a92d51ad62c2c73c08a483030b6f534e0970938a4d5",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "plaque-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8AE1AA6A3CEA67087FE66332",
+          "locator": {
+            "heading": "An Auspicious Tribute to the Celestial Empire",
+            "section": "An Auspicious Tribute to the Celestial Empire",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8ae1aa6a3cea67087fe663329a6d3dd0b282276ed8c1a33148b8b8289a9287cf",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "plaque-story"
+            }
+          ]
         }
       ]
     },
@@ -12435,6 +12605,74 @@
             {
               "page_id": "guafengzhai",
               "section_key": "known-for"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1EDFC6D38882DD2E1ECF4DE6",
+          "locator": {
+            "heading": "The Yao Village of Guafeng",
+            "section": "The Yao Village of Guafeng",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1edfc6d38882dd2e1ecf4de6ce132e748d2a155d51879a520d4caf8841f8f58a",
+          "uses": [
+            {
+              "page_id": "guafengzhai",
+              "section_key": "salt-walk-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A79EEBCA618FEAD1F8CF7948",
+          "locator": {
+            "heading": "The Yao Village of Guafeng",
+            "section": "The Yao Village of Guafeng",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a79eebca618fead1f8cf7948d99db471b7b3c5539a46417dbbc18333c5356116",
+          "uses": [
+            {
+              "page_id": "guafengzhai",
+              "section_key": "salt-walk-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-476DB315657EFAEB11BA14E9",
+          "locator": {
+            "heading": "The Yao Village of Guafeng",
+            "section": "The Yao Village of Guafeng",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "476db315657efaeb11ba14e913638f5472ac3164e7dcd9eeac29f8d953509cdf",
+          "uses": [
+            {
+              "page_id": "guafengzhai",
+              "section_key": "salt-walk-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-483A7DF4A330FFABE4DE73D4",
+          "locator": {
+            "heading": "The Yao Village of Guafeng",
+            "section": "The Yao Village of Guafeng",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "483a7df4a330ffabe4de73d47fa307df731675e23c3d34ea1b2a3aaba08c0ab0",
+          "uses": [
+            {
+              "page_id": "guafengzhai",
+              "section_key": "salt-walk-story"
             }
           ]
         }
@@ -18451,6 +18689,40 @@
               "section_key": "puer-history"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D90F63012E4311BBAF78CD1D",
+          "locator": {
+            "heading": "The Yi People",
+            "section": "The Yi People",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d90f63012e4311bbaf78cd1d0ccbe1963635c078cddb304f7d153251b4840dfa",
+          "uses": [
+            {
+              "page_id": "pu-er-city-yunnan",
+              "section_key": "caravan-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-58F78D251726C3B6A80E20EA",
+          "locator": {
+            "heading": "The Yi People",
+            "section": "The Yi People",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "58f78d251726c3b6a80e20ea7d396ac3a9e3c3a301fa3d1e4a74db7b6371ecb1",
+          "uses": [
+            {
+              "page_id": "pu-er-city-yunnan",
+              "section_key": "caravan-story"
+            }
+          ]
         }
       ]
     },
@@ -19533,6 +19805,23 @@
               "section_key": "mengsong-mountain"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-138E197B09036CB2CCD74EE2",
+          "locator": {
+            "heading": "A Former Tribute Tea",
+            "section": "A Former Tribute Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "138e197b09036cb2ccd74ee2141b9d01071da13b0ae7f939574791ff4c7ef881",
+          "uses": [
+            {
+              "page_id": "naka",
+              "section_key": "school-story"
+            }
+          ]
         }
       ]
     },
@@ -19734,6 +20023,40 @@
             {
               "page_id": "mengsong",
               "section_key": "known-for"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7652D57F4CB4567840845D73",
+          "locator": {
+            "heading": "Economy & Change",
+            "section": "Economy & Change",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7652d57f4cb4567840845d734ebb6961ee1b5ff7a783db4f3a8876cfd1a0d09a",
+          "uses": [
+            {
+              "page_id": "naka",
+              "section_key": "school-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A40DC83969CF391703010774",
+          "locator": {
+            "heading": "Economy & Change",
+            "section": "Economy & Change",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a40dc83969cf3917030107745a42c9aa90ffbb8285643d3c8466f0e84a21dcf9",
+          "uses": [
+            {
+              "page_id": "naka",
+              "section_key": "school-story"
             }
           ]
         }
@@ -24289,6 +24612,10 @@
             {
               "page_id": "tuo-cha",
               "section_key": "xiaguan-history"
+            },
+            {
+              "page_id": "jinggu",
+              "section_key": "mooncake-story"
             }
           ]
         },
@@ -24306,6 +24633,10 @@
             {
               "page_id": "tuo-cha",
               "section_key": "xiaguan-history"
+            },
+            {
+              "page_id": "jinggu",
+              "section_key": "mooncake-story"
             }
           ]
         },
@@ -31126,6 +31457,74 @@
             {
               "page_id": "mengsong",
               "section_key": "baotang"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-52692EF5E65E3707686E9308",
+          "locator": {
+            "heading": "Living a Life of Tea",
+            "section": "Living a Life of Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "52692ef5e65e3707686e9308acc207bed92e24180e7f8f6bd987e526b3026695",
+          "uses": [
+            {
+              "page_id": "mengsong",
+              "section_key": "tree-picker-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-013E0057DCD271E13D247A5D",
+          "locator": {
+            "heading": "Living a Life of Tea",
+            "section": "Living a Life of Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "013e0057dcd271e13d247a5dc883e67ebc1c42910d94c976f942268e975a762d",
+          "uses": [
+            {
+              "page_id": "mengsong",
+              "section_key": "tree-picker-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-41CC2BB3B025295A6B1CAC30",
+          "locator": {
+            "heading": "Old Baotang Village",
+            "section": "Old Baotang Village",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "41cc2bb3b025295a6b1cac3069e0ddafb9d6a3db9702bb0208bb8dadc79aa592",
+          "uses": [
+            {
+              "page_id": "mengsong",
+              "section_key": "tree-picker-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1009864EE9E881629FFEE55D",
+          "locator": {
+            "heading": "Old Baotang Village",
+            "section": "Old Baotang Village",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1009864ee9e881629ffee55d9e24034b0fb42c9cdef8a824911776b7be0256b8",
+          "uses": [
+            {
+              "page_id": "mengsong",
+              "section_key": "tree-picker-story"
             }
           ]
         }
@@ -46584,6 +46983,519 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "sina-menghai-factory-history",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Tea writer",
+        "title": "The past of the Menghai Tea Factory",
+        "url": "https://blog.sina.com.cn/s/blog_4bbf94590102edvb.html"
+      },
+      "original_title": "大益的前世和今生(勐海茶厂历史故事记录)",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D6B9CA7E941611F3678A0539",
+          "locator": {
+            "heading": "1939 and 1940",
+            "section": "1939 and 1940",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d6b9ca7e941611f3678a05390fdbc48e4e9dbb299274d31967842ee23f4850f4",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ox-factory-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9A21AFADE87BE3C37D68C546",
+          "locator": {
+            "heading": "1939 and 1940",
+            "section": "1939 and 1940",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9a21afade87be3c37d68c54640796fe4210ee1c5338c3db9665ba825f369b5f8",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ox-factory-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A454EE738D0FDD2BFFF7F27E",
+          "locator": {
+            "heading": "The war",
+            "section": "The war",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a454ee738d0fdd2bfff7f27eed3bd5d16c17dc1136fe0411ccc0f999d9c8da95",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ox-factory-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-194B0155A5AF9291FFB0517A",
+          "locator": {
+            "heading": "The war",
+            "section": "The war",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "194b0155a5af9291ffb0517aa58283d5c77c8beb2a9805144d458c4f7ad610a1",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ox-factory-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2B295D7E40004017B821798E",
+          "locator": {
+            "heading": "After the war",
+            "section": "After the war",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2b295d7e40004017b821798edc170e336ec3191fd240657a81d94313db1cbb9d",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ox-factory-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5DE4A249DFB398B193F59D5D",
+          "locator": {
+            "heading": "After the war",
+            "section": "After the war",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5de4a249dfb398b193f59d5d790c373181fe9835491524f50b16e51111dd8955",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ox-factory-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1DCF2C0355AA58E977888341",
+          "locator": {
+            "heading": "The machines",
+            "section": "The machines",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1dcf2c0355aa58e977888341e34f9f918c678ec2d481d5f106aa1459747a450e",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ox-factory-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-four-factories-2016",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Yunnan’s four state tea factories",
+        "url": "https://m.sohu.com/n/472610334/",
+        "published_date": "2016-11-08"
+      },
+      "original_title": "云南的四个国营茶厂，你喜欢哪家的茶？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-9178E1E8ECF511E832BAF7F4",
+          "locator": {
+            "heading": "Menghai Tea Factory",
+            "section": "Menghai Tea Factory",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9178e1e8ecf511e832baf7f47fa1e6065ea0476839724296c379e821ac0c8f12",
+          "uses": [
+            {
+              "page_id": "menghai-county",
+              "section_key": "ox-factory-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "china-news-tuocha-france-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China News Service",
+        "publisher_role_label": "News report",
+        "title": "Yunnan tuo cha’s 45 years in France",
+        "url": "https://www.chinanews.com.cn/cj/shipin/cns/2021/12-29/news911640.shtml",
+        "published_date": "2021-12-29"
+      },
+      "original_title": "风靡法国45年 云南沱茶“旅法奇遇记”",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-9014DCEA1D7545F000DA31E2",
+          "locator": {
+            "heading": "The tea shop in Hong Kong",
+            "section": "The tea shop in Hong Kong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9014dcea1d7545f000da31e23305f25c61a6494206d8935463cc4e95e0ad1eb9",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "france-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A83CA71EB87B1BED2671A5AE",
+          "locator": {
+            "heading": "The order",
+            "section": "The order",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a83ca71eb87b1bed2671a5ae9946a9ede21739c50aed7a11bbad1ff0cc3a5801",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "france-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9E0A2CD81BDC2CC70A23F8DB",
+          "locator": {
+            "heading": "In France",
+            "section": "In France",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9e0a2cd81bdc2cc70a23f8db2ff2cde71a0e15380fb79d5318a9016af4ec88c1",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "france-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5BFF92F9ED76F24682B76414",
+          "locator": {
+            "heading": "In France",
+            "section": "In France",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5bff92f9ed76f24682b764146bd5a1799719ef30c03a88b785fce8d180267399",
+          "uses": [
+            {
+              "page_id": "xiaguan-tea-factory",
+              "section_key": "france-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "china-news-li-xingchang-2010",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China News Service",
+        "publisher_role_label": "News report",
+        "title": "The keeper of tribute pu’er tells how it was made",
+        "url": "https://www.chinanews.com.cn/cul/2010/10-23/2607783.shtml",
+        "published_date": "2010-10-23"
+      },
+      "original_title": "普洱贡茶制作技艺传承人解密300年“贡茶”技术",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F5A65A4F96E18014AFC7D66D",
+          "locator": {
+            "heading": "The garden",
+            "section": "The garden",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f5a65a4f96e18014afc7d66db30c3ba13a6b68ed6f7dc75569961273d2f21094",
+          "uses": [
+            {
+              "page_id": "kunlu-mountain",
+              "section_key": "mother-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1F860E4D9B8DEAA46E0191BE",
+          "locator": {
+            "heading": "The garden",
+            "section": "The garden",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1f860e4d9b8deaa46e0191be0831300b7ac49b48ff75f9159d0b70d8104feac3",
+          "uses": [
+            {
+              "page_id": "kunlu-mountain",
+              "section_key": "mother-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-62F5DEEFD7D23AB49D915EB5",
+          "locator": {
+            "heading": "The return of the tea ball",
+            "section": "The return of the tea ball",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "62f5deefd7d23ab49d915eb5134aba9d0c423482b52d79f60426afd43a632e24",
+          "uses": [
+            {
+              "page_id": "kunlu-mountain",
+              "section_key": "mother-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xu-xiake-diary-dian-12",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikisource",
+        "publisher_role_label": "Historical text",
+        "title": "Xu Xiake’s travels, Yunnan diary, part twelve",
+        "url": "https://zh.wikisource.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E9%81%8A%E8%A8%98/%E6%BB%87%E9%81%8A%E6%97%A5%E8%A8%98%E5%8D%81%E4%BA%8C",
+        "author": "Xu Xiake",
+        "published_date": "1639"
+      },
+      "original_title": "徐霞客遊記·滇遊日記十二",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2E6BF10B6D66D85CAF99A3CF",
+          "locator": {
+            "heading": "The fourteenth day of the eighth month",
+            "section": "The fourteenth day of the eighth month",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2e6bf10b6d66d85caf99a3cfe1afb00d6da182292ed1dce84dd6d77e25a0e449",
+          "uses": [
+            {
+              "page_id": "fengqing",
+              "section_key": "xu-xiake-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-237695B2F0E9EAF056529A28",
+          "locator": {
+            "heading": "The fifteenth day",
+            "section": "The fifteenth day",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "237695b2f0e9eaf056529a285d2e62d5d8ae24805448bdadcc94814c6eb49974",
+          "uses": [
+            {
+              "page_id": "fengqing",
+              "section_key": "xu-xiake-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-xigui-tuancha-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea merchant",
+        "title": "Walking into Xigui, a tasting",
+        "url": "https://m.sohu.com/a/203964407_712541/",
+        "published_date": "2017-11-12"
+      },
+      "original_title": "走进昔归",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-30F98D378DFE5A5BFDB0CE75",
+          "locator": {
+            "heading": "The ball tea",
+            "section": "The ball tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "30f98d378dfe5a5bfdb0ce7562ac812d8a1d5b6ce5a6a151bf734c636136bece",
+          "uses": [
+            {
+              "page_id": "xigui",
+              "section_key": "altar-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-28AC1E1AE9344B98CEED4245",
+          "locator": {
+            "heading": "The ball tea",
+            "section": "The ball tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "28ac1e1ae9344b98ceed4245c2866f76fff081ea4a2f13c2418dc1833071e508",
+          "uses": [
+            {
+              "page_id": "xigui",
+              "section_key": "altar-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E4040EDD419A70DA3CC4EDF4",
+          "locator": {
+            "heading": "The ferry",
+            "section": "The ferry",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e4040edd419a70da3cc4edf4a558c8e761ebf76ebdb7117a8f1f75f759ce3dcf",
+          "uses": [
+            {
+              "page_id": "xigui",
+              "section_key": "altar-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-748A030A80E840819B2457C2",
+          "locator": {
+            "heading": "Fame",
+            "section": "Fame",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "748a030a80e840819b2457c2b28a70acd35b21af29071e5eb7abb714b753ee15",
+          "uses": [
+            {
+              "page_id": "xigui",
+              "section_key": "altar-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-li-guzhuang-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea producer",
+        "title": "1900, the year Li Ji Gu Zhuang began",
+        "url": "https://www.sohu.com/a/570444880_120671058",
+        "published_date": "2022-08-03"
+      },
+      "original_title": "李记谷庄1900，改写普洱茶历史的那一年",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-736FC661BF91ACF57CE392FF",
+          "locator": {
+            "heading": "Li Wenxiang",
+            "section": "Li Wenxiang",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "736fc661bf91acf57ce392ffe613ec66366a7bee626262cde7f8d6b2fce3a5aa",
+          "uses": [
+            {
+              "page_id": "jinggu",
+              "section_key": "mooncake-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-ACE8BD70466F53D22B82D16A",
+          "locator": {
+            "heading": "Li Wenxiang",
+            "section": "Li Wenxiang",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ace8bd70466f53d22b82d16a78e88dc94e48cbd9fb218a57af20952b90999e05",
+          "uses": [
+            {
+              "page_id": "jinggu",
+              "section_key": "mooncake-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1582D48B5B6D8FE0B65B7724",
+          "locator": {
+            "heading": "Down to Xiaguan",
+            "section": "Down to Xiaguan",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1582d48b5b6d8fe0b65b7724d001642ffb98f2b6a233bae4301c09dffdd00113",
+          "uses": [
+            {
+              "page_id": "jinggu",
+              "section_key": "mooncake-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -54079,6 +54991,414 @@
       },
       "original": "2006年，十一世班禅额尔德尼·确吉杰布 再临下关茶厂，并亲笔题写“世代茶缘、藏汉合欢”",
       "english": "In 2006 the eleventh Panchen came to the Xiaguan factory and wrote in his own hand: tea ties for generations, Tibetans and Han in shared joy.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-D6B9CA7E941611F3678A0539",
+      "source_id": "sina-menghai-factory-history",
+      "locator": {
+        "heading": "1939 and 1940",
+        "section": "1939 and 1940",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "4月1日，范和钧、张石城由昆明出发，经大理、保山、腊戌、仰光、景栋等地，最终于5月26日到达佛海。",
+      "english": "On 1 April Fan Hejun and Zhang Shicheng set out from Kunming, by way of Dali, Baoshan, Lashio, Rangoon and Kengtung, and at last reached Fohai on 26 May.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-9A21AFADE87BE3C37D68C546",
+      "source_id": "sina-menghai-factory-history",
+      "locator": {
+        "heading": "1939 and 1940",
+        "section": "1939 and 1940",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "本年，佛海实验茶厂生产红茶93担，绿茶39担，圆茶400担（委托同昌号和玉溪人陈玺加工）。另外，云南全省经济委员会佛海服务社生产紧茶1000担。",
+      "english": "That year the Fohai experimental factory made 93 loads of red tea, 39 of green and 400 of round cakes, and the provincial service office at Fohai made 1,000 loads of tight tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-A454EE738D0FDD2BFFF7F27E",
+      "source_id": "sina-menghai-factory-history",
+      "locator": {
+        "heading": "The war",
+        "section": "The war",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "部分运到葛伦堡销售，部分被炸，部分疏散在勐海各茶庄。",
+      "english": "Part was carried to Kalimpong and sold, part was bombed, and part was spread among the tea shops of Menghai.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-194B0155A5AF9291FFB0517A",
+      "source_id": "sina-menghai-factory-history",
+      "locator": {
+        "heading": "The war",
+        "section": "The war",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1942年，由于日军攻入缅甸，佛海茶叶出境通道被阻，同时，日机轰炸佛海，佛海茶厂大多数员工撤退",
+      "english": "In 1942 the Japanese army entered Burma and the way out for Fohai’s tea was blocked. Japanese planes also bombed Fohai, and most of the factory’s staff withdrew.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-2B295D7E40004017B821798E",
+      "source_id": "sina-menghai-factory-history",
+      "locator": {
+        "heading": "After the war",
+        "section": "After the war",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1946年，佛海茶厂1942年所收购的紧茶数千担被售与思茅恒盛公，后者将这批茶全部销往西藏。",
+      "english": "In 1946 the several thousand loads of tight tea bought by the factory in 1942 were sold to Hengshenggong of Simao, which sold all of it to Tibet.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-5DE4A249DFB398B193F59D5D",
+      "source_id": "sina-menghai-factory-history",
+      "locator": {
+        "heading": "After the war",
+        "section": "After the war",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1947年，佛海茶厂留守的职员周光泽，利用佛海茶厂的油印机开办《佛海旬刊》，共出版10期。",
+      "english": "In 1947 Zhou Guangze, one of the staff who had stayed, used the factory’s mimeograph to start the Fohai ten-day paper. Ten issues came out.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-1DCF2C0355AA58E977888341",
+      "source_id": "sina-menghai-factory-history",
+      "locator": {
+        "heading": "The machines",
+        "section": "The machines",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "牛力发动机一台，烘茶机两台，切茶机一台，牛力揉茶机一台",
+      "english": "One ox-powered engine, two tea dryers, one tea cutter, one ox-powered rolling machine.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-9178E1E8ECF511E832BAF7F4",
+      "source_id": "sohu-four-factories-2016",
+      "locator": {
+        "heading": "Menghai Tea Factory",
+        "section": "Menghai Tea Factory",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "毕业于法国巴黎大学的范和钧先生与毕业于清华大学的张石城先生带领90多位茶叶技术工作者赴勐海县筹建茶厂",
+      "english": "Fan Hejun, a graduate of the University of Paris, and Zhang Shicheng, a graduate of Tsinghua, led more than ninety tea workers to Menghai to set up a factory.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-9014DCEA1D7545F000DA31E2",
+      "source_id": "china-news-tuocha-france-2021",
+      "locator": {
+        "heading": "The tea shop in Hong Kong",
+        "section": "The tea shop in Hong Kong",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "就走到一家茶叶店，进去一看，看了以后他就发现沱茶做得像鸟窝一样",
+      "english": "They came to a tea shop and went in to look, and he found the tuo cha was made like a bird’s nest.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-A83CA71EB87B1BED2671A5AE",
+      "source_id": "china-news-tuocha-france-2021",
+      "locator": {
+        "heading": "The order",
+        "section": "The order",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这位时年已60岁的老人非常激动，回到法国后就立即订了2吨云南沱茶",
+      "english": "The man, by then sixty, was very excited, and as soon as he was back in France he ordered two tonnes of Yunnan tuo cha.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-9E0A2CD81BDC2CC70A23F8DB",
+      "source_id": "china-news-tuocha-france-2021",
+      "locator": {
+        "heading": "In France",
+        "section": "In France",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当时在法国的药店和保健品专柜卖沱茶，高血脂病人去看医生，医生开的处方就是云南沱茶",
+      "english": "At that time tuo cha was sold in French pharmacies and health counters. Patients with high blood fats went to the doctor, and what the doctor prescribed was Yunnan tuo cha.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-5BFF92F9ED76F24682B76414",
+      "source_id": "china-news-tuocha-france-2021",
+      "locator": {
+        "heading": "In France",
+        "section": "In France",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "云南沱茶、青岛啤酒，是每一个法国人都知道的",
+      "english": "Yunnan tuo cha and Tsingtao beer were known to every French person.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-F5A65A4F96E18014AFC7D66D",
+      "source_id": "china-news-li-xingchang-2010",
+      "locator": {
+        "heading": "The garden",
+        "section": "The garden",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1987年，李兴昌已有80高龄的母亲匡志英不顾家人反对，花800元购买了集体经营多年的困鹿山“大茶园”",
+      "english": "In 1987 Li Xingchang’s mother Kuang Zhiying, already eighty, went against her family and paid 800 yuan for the “big tea garden” on Kunlu Mountain that the collective had run for years.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-1F860E4D9B8DEAA46E0191BE",
+      "source_id": "china-news-li-xingchang-2010",
+      "locator": {
+        "heading": "The garden",
+        "section": "The garden",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "早在明清时候，每年春天采茶季节，官府都要派人来守护这片茶园，不让人随便采摘，直到做成贡品进献京城。",
+      "english": "In Ming and Qing times, every spring at picking time, the officials sent people to guard this garden and let nobody pick freely until the tribute had been made and sent to the capital.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-62F5DEEFD7D23AB49D915EB5",
+      "source_id": "china-news-li-xingchang-2010",
+      "locator": {
+        "heading": "The return of the tea ball",
+        "section": "The return of the tea ball",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "珍藏在千里之外的万寿龙团，无论从形状、大小还是重量来看，都几乎与自己的母亲描述的一模一样",
+      "english": "The tea ball kept a thousand miles away was, in shape, size and weight, almost exactly as his mother had described.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-2E6BF10B6D66D85CAF99A3CF",
+      "source_id": "xu-xiake-diary-dian-12",
+      "locator": {
+        "heading": "The fourteenth day of the eighth month",
+        "section": "The fourteenth day of the eighth month",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "已昏黑。又下二里，而宿於高簡槽。店主老人梅姓，頗能慰客，特煎太華茶飲予。",
+      "english": "It was already dark. Two li further down I put up for the night at Gaojiancao. The innkeeper, an old man named Mei, was very good at comforting a guest, and made Taihua tea specially for me to drink.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-237695B2F0E9EAF056529A28",
+      "source_id": "xu-xiake-diary-dian-12",
+      "locator": {
+        "heading": "The fifteenth day",
+        "section": "The fifteenth day",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "舟適南來，遂受之北渡，時駝騎在後，不能待也。",
+      "english": "The boat was just coming south, so I took it across to the north. The pack horses were behind and I could not wait for them.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-30F98D378DFE5A5BFDB0CE75",
+      "source_id": "sohu-xigui-tuancha-2017",
+      "locator": {
+        "heading": "The ball tea",
+        "section": "The ball tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "最开始做贡茶是先把茶叶蒸软后混合米汤\n揉捏成团状，用于在祭祀时摆在供桌上的贡茶。",
+      "english": "At first this offering tea was made by steaming the leaf soft, mixing it with rice water and kneading it into a ball, to be set on the altar table at ceremonies.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-28AC1E1AE9344B98CEED4245",
+      "source_id": "sohu-xigui-tuancha-2017",
+      "locator": {
+        "heading": "The ball tea",
+        "section": "The ball tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "昔归最早做团茶的是苏家（彝族），后面昔归村的阮家（傣族）也开始慢慢做团茶。",
+      "english": "The first to make ball tea in Xigui were the Su family, who are Yi. Later the Ruan family of the village, who are Dai, slowly began to make it too.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-E4040EDD419A70DA3CC4EDF4",
+      "source_id": "sohu-xigui-tuancha-2017",
+      "locator": {
+        "heading": "The ferry",
+        "section": "The ferry",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有客栈、有茶馆、有集市、为来往临沧，普洱的人提供了便利。",
+      "english": "There were inns, tea houses and a market, which served people going between Lincang and Pu’er.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-748A030A80E840819B2457C2",
+      "source_id": "sohu-xigui-tuancha-2017",
+      "locator": {
+        "heading": "Fame",
+        "section": "Fame",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "昔归村民每年要上交100公斤忙麓山古茶到县上",
+      "english": "Every year the people of Xigui had to hand over 100 kilos of old-tree tea from Manglu Mountain to the county.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-736FC661BF91ACF57CE392FF",
+      "source_id": "sohu-li-guzhuang-2022",
+      "locator": {
+        "heading": "Li Wenxiang",
+        "section": "Li Wenxiang",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "据说最初的团茶为“球状”，马帮运输时一旦马失前蹄，团茶掉出就会直接滚下山崖，损失极大。",
+      "english": "It is said that the first ball tea was round as a ball. When a caravan horse stumbled, the tea fell out and rolled straight down the cliff, a great loss.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-ACE8BD70466F53D22B82D16A",
+      "source_id": "sohu-li-guzhuang-2022",
+      "locator": {
+        "heading": "Li Wenxiang",
+        "section": "Li Wenxiang",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "光绪二十六年即1900年，李文相在景谷创办制茶作坊，用优质晒青毛茶作原料，土法蒸压月饼形团茶",
+      "english": "In 1900 Li Wenxiang opened a tea workshop in Jinggu, and with good sun-dried leaf he steamed and pressed tea in the shape of mooncakes.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-1582D48B5B6D8FE0B65B7724",
+      "source_id": "sohu-li-guzhuang-2022",
+      "locator": {
+        "heading": "Down to Xiaguan",
+        "section": "Down to Xiaguan",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "运销至下关，被私商“茂恒”、“永昌祥”仿制成碗形茶",
+      "english": "Sold as far as Xiaguan, it was copied there by the private traders Maoheng and Yongchangxiang and made into a bowl shape.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

@@ -807,6 +807,7 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "下关茶厂",
     "leaf": "sheng",
     "sourceIds": [
+      "china-news-tuocha-france-2021",
       "global-tea-hut-2014-09-p29",
       "global-tea-hut-2017-11-p19",
       "global-tea-hut-2017-11-p23",
@@ -843,6 +844,13 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2017-11-p19",
           "global-tea-hut-2017-11-p23",
           "global-tea-hut-2017-11-p39"
+        ]
+      },
+      {
+        "key": "france-story",
+        "label": "The bird's nest sold in French pharmacies",
+        "sourceIds": [
+          "china-news-tuocha-france-2021"
         ]
       },
       {

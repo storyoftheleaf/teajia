@@ -5,6 +5,567 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "pu-er-city-yunnan:old-trees-why",
+    "pageId": "pu-er-city-yunnan",
+    "sectionKey": "old-trees-why",
+    "label": "Why its old trees matter to geneticists",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "puer city"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetics of sampled ancient trees from the Pu'er area",
+    "text": "Where is the variety in old Yunnan tea? A 2024 study read 16 DNA markers in ancient trees of the large-leaf variety from three areas, and those from Pu'er had the highest gene diversity, a little above Xishuangbanna and Lincang. The authors treat Pu'er as one of three gene pools in which this tea was domesticated separately, parted from the other two by the Lancang River. Trade along the old tea roads, which moved seed and plants about, may help explain the mixture.",
+    "sourceIds": [
+      "li-ancient-tea-trees-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetics of sampled ancient trees from the Pu'er area",
+        "text": "Where is the variety in old Yunnan tea? A 2024 study read 16 DNA markers in ancient trees of the large-leaf variety from three areas, and those from Pu'er had the highest gene diversity, a little above Xishuangbanna and Lincang. The authors treat Pu'er as one of three gene pools in which this tea was domesticated separately, parted from the other two by the Lancang River. Trade along the old tea roads, which moved seed and plants about, may help explain the mixture.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; diversity 0.673 against 0.625 and 0.617",
+        "evidenceIds": [
+          "EVIDENCE-163E5CEA69F86B994DF9034C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pu-er-city-yunnan:where-it-is",
+    "pageId": "pu-er-city-yunnan",
+    "sectionKey": "where-it-is",
+    "label": "Where Pu'er City is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "puer city"
+      ]
+    },
+    "terms": [
+      {
+        "original": "澜沧江",
+        "pinyin": "lan cang jiang",
+        "gloss": "the upper Mekong"
+      },
+      {
+        "original": "景谷",
+        "pinyin": "jing gu",
+        "gloss": "Jinggu"
+      },
+      {
+        "original": "江城",
+        "pinyin": "jiang cheng",
+        "gloss": "Jiangcheng"
+      },
+      {
+        "original": "镇沅",
+        "pinyin": "zhen yuan",
+        "gloss": "Zhenyuan"
+      },
+      {
+        "original": "临沧",
+        "pinyin": "lin cang",
+        "gloss": "Lincang"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location, terrain, borders, seat and counties",
+    "text": "Pu'er City is a large prefecture of southern Yunnan, a city in name and mountain country in fact: mountains cover about 98% of it. The Lancang, the upper Mekong, runs through it from north to south. Lincang lies to the west and Xishuangbanna to the south, and it borders Myanmar, Laos and Vietnam. Its urban centre is Simao District, and its counties take in Jinggu, Jiangcheng, Zhenyuan and Lancang.",
+    "sourceIds": [
+      "wikipedia-en-puer-city-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location, terrain, borders, seat and counties",
+        "text": "Pu'er City is a large prefecture of southern Yunnan, a city in name and mountain country in fact: mountains cover about 98% of it. The Lancang, the upper Mekong, runs through it from north to south. Lincang lies to the west and Xishuangbanna to the south, and it borders Myanmar, Laos and Vietnam. Its urban centre is Simao District, and its counties take in Jinggu, Jiangcheng, Zhenyuan and Lancang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Terrain and borders read in the city article",
+        "evidenceIds": [
+          "EVIDENCE-BDC88DADB0237AA71393AEF2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "puer:crash-story",
+    "pageId": "puer",
+    "sectionKey": "crash-story",
+    "label": "2007, the year pu'er crashed",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [
+      {
+        "original": "思茅",
+        "pinyin": "sīmáo",
+        "gloss": "Simao, renamed Pu’er in 2007"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 2007 price crash, from two Chinese news reports.",
+    "text": "The tea everyone was trading was a plain young raw cake, Dayi 7542, sold by the 30-kilo case. Much of it was bought to store and sell on, not to drink.\n\nOn 8 April 2007 the city of Simao changed its name to Pu'er. The tea had never been worth more. In Guangzhou a case of 7542 had reached about 23,000 yuan.\n\nTwelve days later it dropped to around 17,000, in one day. On 20 May it fell from 16,000 to 11,000, also in one day. By November a case was a little over 8,000.\n\nMa Bo had sold tea on Beijing's tea street for fourteen years. He told a reporter he had known all along that someone was working the price and that it would end. \"I just didn't expect it so soon.\" He had planned to sell everything by the end of the year. He lost several hundred thousand yuan.\n\nA Lincang tea maker had a friend who wasn't in the trade at all and had bought ten tonnes. Three years later it was still piled up in his house.\n\nIn the villages it was worse. By 2008 and 2009 a day's picking earned about 40 yuan, less than it cost to hire the picker. Some farmers left for work in the cities. Some cut their tea trees down.",
+    "sourceIds": [
+      "china-news-puer-2010",
+      "china-securities-puer-2007"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The 2007 price crash, from two Chinese news reports.",
+        "text": "The tea everyone was trading was a plain young raw cake, Dayi 7542, sold by the 30-kilo case. Much of it was bought to store and sell on, not to drink.\n\nOn 8 April 2007 the city of Simao changed its name to Pu'er. The tea had never been worth more. In Guangzhou a case of 7542 had reached about 23,000 yuan.\n\nTwelve days later it dropped to around 17,000, in one day. On 20 May it fell from 16,000 to 11,000, also in one day. By November a case was a little over 8,000.\n\nMa Bo had sold tea on Beijing's tea street for fourteen years. He told a reporter he had known all along that someone was working the price and that it would end. \"I just didn't expect it so soon.\" He had planned to sell everything by the end of the year. He lost several hundred thousand yuan.\n\nA Lincang tea maker had a friend who wasn't in the trade at all and had bought ten tonnes. Three years later it was still piled up in his house.\n\nIn the villages it was worse. By 2008 and 2009 a day's picking earned about 40 yuan, less than it cost to hire the picker. Some farmers left for work in the cities. Some cut their tea trees down.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": [
+          "EVIDENCE-CF5E1DFBEB5C0E3FDAA73A2D",
+          "EVIDENCE-3C07C31BB20EDBDDB26953B9",
+          "EVIDENCE-578E187E564C3F22E124A646",
+          "EVIDENCE-CE091A4E6C0DDED2566DE419",
+          "EVIDENCE-4EED16843DEA5B406D388C05",
+          "EVIDENCE-E774ACD225907283D2328110",
+          "EVIDENCE-B357CB45888C4DCCA455D479"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "puer:history",
+    "pageId": "puer",
+    "sectionKey": "history",
+    "label": "Trade and continuity",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pu’er",
+        "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-5829FD880D9AD20B72092E01"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "puer:hong-kong-story",
+    "pageId": "puer",
+    "sectionKey": "hong-kong-story",
+    "label": "How Hong Kong made aged pu'er by accident",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [
+      {
+        "original": "嘆茶",
+        "pinyin": "taan3 caa4",
+        "gloss": "to sigh over tea, going out for tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hong Kong tea houses, raw cakes and storage, told by Chen Ganbang.",
+    "text": "Raw pu'er is pressed hard, and young it is bitter and rough. Decades later the same cake can pour dark red, smooth and sweet. For a long time nobody planned that. It happened to the cakes nobody wanted.\n\nUntil the 1970s, Hong Kong's tea houses were mostly for men talking business. Each had his own gaiwan of Shui Xian, Tie Guan Yin or Shou Mei. Then the factories filled up, women went out to work, and families had money for dim sum at the weekend. Children couldn't manage gaiwans and might break them, so restaurants changed to big pots. Shui Xian left sitting in a big pot turned bitter. Pu'er didn't mind the wait, and it was cheap.\n\nWhat the shops wanted was ripe pu'er. Raw cakes were called troublesome tea. They were hard as stone and unpleasant to drink. To get rid of them, wholesalers slipped a few bundles into orders for ripe tea and acted as if they hadn't noticed. Shopkeepers sent them back.\n\nSo the raw cakes piled up. Some went into damp underground stores to hurry them along. Many were broken up and mixed into cheap restaurant tea, including the Yellow Marks that collectors now hunt for. Some restaurant tea came out so musty that people added chrysanthemum to cover it, and that became a drink of its own.\n\nThen the old tea houses began to close. When their storerooms were cleared, the forgotten cakes came out, and by then collectors from Taiwan were looking for them. The tea a shopkeeper couldn't give away had turned into treasure.\n\nPeople in Hong Kong still have their own word for going out to tea. They don't say drink. They say tancha, to sigh over tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong tea houses, raw cakes and storage, told by Chen Ganbang.",
+        "text": "Raw pu'er is pressed hard, and young it is bitter and rough. Decades later the same cake can pour dark red, smooth and sweet. For a long time nobody planned that. It happened to the cakes nobody wanted.\n\nUntil the 1970s, Hong Kong's tea houses were mostly for men talking business. Each had his own gaiwan of Shui Xian, Tie Guan Yin or Shou Mei. Then the factories filled up, women went out to work, and families had money for dim sum at the weekend. Children couldn't manage gaiwans and might break them, so restaurants changed to big pots. Shui Xian left sitting in a big pot turned bitter. Pu'er didn't mind the wait, and it was cheap.\n\nWhat the shops wanted was ripe pu'er. Raw cakes were called troublesome tea. They were hard as stone and unpleasant to drink. To get rid of them, wholesalers slipped a few bundles into orders for ripe tea and acted as if they hadn't noticed. Shopkeepers sent them back.\n\nSo the raw cakes piled up. Some went into damp underground stores to hurry them along. Many were broken up and mixed into cheap restaurant tea, including the Yellow Marks that collectors now hunt for. Some restaurant tea came out so musty that people added chrysanthemum to cover it, and that became a drink of its own.\n\nThen the old tea houses began to close. When their storerooms were cleared, the forgotten cakes came out, and by then collectors from Taiwan were looking for them. The tea a shopkeeper couldn't give away had turned into treasure.\n\nPeople in Hong Kong still have their own word for going out to tea. They don't say drink. They say tancha, to sigh over tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": [
+          "EVIDENCE-D91CF9580A2FE0997D60D460",
+          "EVIDENCE-C09FF43686F04037C6BBBB9B",
+          "EVIDENCE-80FA1960B69B73E59C6B373C",
+          "EVIDENCE-A8D192C07A5760186263FC9C",
+          "EVIDENCE-804E5E315395CC68383FD9D7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "puer:identity",
+    "pageId": "puer",
+    "sectionKey": "identity",
+    "label": "A tea rooted in Yunnan",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Pu’er belongs to Yunnan’s long tea history. The name now gathers a family of teas whose identity is tied not only to manufacture, but also to material, place, and the traditions that developed around them.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pu’er",
+        "text": "Pu’er belongs to Yunnan’s long tea history. The name now gathers a family of teas whose identity is tied not only to manufacture, but also to material, place, and the traditions that developed around them.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-5B1AC33CAC9C5C015CA7CA80"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "puer:modern-family",
+    "pageId": "puer",
+    "sectionKey": "modern-family",
+    "label": "The modern family",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pu’er",
+        "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-AAAA07C79A04F58BAF100676"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "purple-bud:colour-why",
+    "pageId": "purple-bud",
+    "sectionKey": "colour-why",
+    "label": "Sunscreen in the leaf",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫娟",
+        "pinyin": "zi juan",
+        "gloss": "purple beauty cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Pigment chemistry, light, and born against stress colour",
+    "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
+    "sourceIds": [
+      "csan1-zijuan-scirep-2016",
+      "global-tea-hut-2017-08-p3",
+      "purple-leaf-multiomics-2024",
+      "ziyan-uv-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pigment chemistry, light, and born against stress colour",
+        "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three studies opened; 66 percent, CsAN1 and two types match",
+        "evidenceIds": [
+          "EVIDENCE-89FD33C3C4869638B1829EDD",
+          "EVIDENCE-FE1077E63D339F00D304BE54",
+          "EVIDENCE-B85B18AF60A8802BE1F7062E",
+          "EVIDENCE-A27C6657774EEA4DF8E8C326"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "purple-bud:definition",
+    "pageId": "purple-bud",
+    "sectionKey": "definition",
+    "label": "What purple bud means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫芽",
+        "pinyin": "zi ya",
+        "gloss": "purple bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the term",
+    "text": "Zi ya, purple bud, describes the leaf: young shoots that come up purple instead of green. It is a word about the plant, not a kind of tea and not one cultivar, and purple leaf turns up in most families of tea. In Yunnan it appears wherever trees are raised from seed and so left free to vary. On most such trees the purple buds slowly turn green as they open into mature leaves.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Meaning of the term",
+        "text": "Zi ya, purple bud, describes the leaf: young shoots that come up purple instead of green. It is a word about the plant, not a kind of tea and not one cultivar, and purple leaf turns up in most families of tea. In Yunnan it appears wherever trees are raised from seed and so left free to vary. On most such trees the purple buds slowly turn green as they open into mature leaves.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Opened: not a genre, seed raised trees, buds turning green",
+        "evidenceIds": [
+          "EVIDENCE-604542EE40BAC4F14A2BE72B",
+          "EVIDENCE-D66646DC4635315C8D92320A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "purple-bud:history",
+    "pageId": "purple-bud",
+    "sectionKey": "history",
+    "label": "From nuisance to name",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫者上",
+        "pinyin": "zi zhe shang",
+        "gloss": "purple ones are superior"
+      },
+      {
+        "original": "紫笋",
+        "pinyin": "zi sun",
+        "gloss": "purple bamboo shoot, a Zhejiang green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Changing value of purple leaf and the Lu Yu line",
+    "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "zisun-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Changing value of purple leaf and the Lu Yu line",
+        "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2000 and 2008 opened; Zi Sun naming opened",
+        "evidenceIds": [
+          "EVIDENCE-03396BFE7CF3BEF49017B829",
+          "EVIDENCE-EDBD5F7BBEDA1C9DCF0A07AC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "purple-bud:notice",
+    "pageId": "purple-bud",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of purple bud teas",
+    "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of purple bud teas",
+        "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three of four places agree",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "purple-bud:picking",
+    "pageId": "purple-bud",
+    "sectionKey": "picking",
+    "label": "A few shoots to a tree",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Scarcity and picking of natural purple shoots",
+    "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Scarcity and picking of natural purple shoots",
+        "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Count corrected to the source: three to about twenty shoots",
+        "evidenceIds": [
+          "EVIDENCE-E9DBCA29FA583A49D4871B2D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "purple-bud:relatives",
+    "pageId": "purple-bud",
+    "sectionKey": "relatives",
+    "label": "Three purples",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫娟",
+        "pinyin": "zi juan",
+        "gloss": "purple beauty cultivar"
+      },
+      {
+        "original": "野生紫",
+        "pinyin": "ye sheng zi",
+        "gloss": "wild purple"
+      }
+    ],
+    "rev": 1,
+    "scope": "Purple bud against Zi Juan and wild purple",
+    "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "global-tea-hut-2017-08-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Purple bud against Zi Juan and wild purple",
+        "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three kinds, Dehong variety and 1985 tree opened",
+        "evidenceIds": [
+          "EVIDENCE-ED0D984AD5911EDC6EF07FBA",
+          "EVIDENCE-043F0ACC29844DFF2A562A8A",
+          "EVIDENCE-3189A43612190A5F04F77ABD"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "qi-dan:aroma",
+    "pageId": "qi-dan",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit in the roast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-dan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One comparison of finished teas",
+        "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": [
+          "EVIDENCE-D34E1BFAEF4C615B3311C954"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "qi-dan:definition",
     "pageId": "qi-dan",
     "sectionKey": "definition",
@@ -389,582 +950,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-14F190F02B8CFD508191661F",
           "EVIDENCE-ECCA5518CD1AEA9C91B3C880"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:origin-history",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "origin-history",
-    "label": "Older than the red tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "安茶",
-        "pinyin": "An cha",
-        "gloss": "the basket tea of Qimen, also sold as Liu An"
-      }
-    ],
-    "rev": 1,
-    "scope": "what the bushes made before and after 1875",
-    "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21",
-      "global-tea-hut-2017-06-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "what the bushes made before and after 1875",
-        "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut articles read in full; 1875 and 1984 are in them; recognition date dropped as unproven",
-        "evidenceIds": [
-          "EVIDENCE-66FB5FB60C3B1C56036B2EBB",
-          "EVIDENCE-84A0551769C30E15AB4678C6",
-          "EVIDENCE-BE6DDE8BA881D99A0FAA9891"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:parentage",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "parentage",
-    "label": "What the DNA says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "genetic study of Huangshan landraces",
-    "text": "A population grown from seed has many parents, so there is no single cross to name. A 2025 study took 287 local tea plants from six districts and counties around Huangshan, Qimen among them. It found plenty of difference from plant to plant and little distance between one county and the next, which the authors put down to how close together they lie. The same paper warns that these old seed gardens have been shrinking as farmers replant with clones.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "genetic study of Huangshan landraces",
-        "text": "A population grown from seed has many parents, so there is no single cross to name. A 2025 study took 287 local tea plants from six districts and counties around Huangshan, Qimen among them. It found plenty of difference from plant to plant and little distance between one county and the next, which the authors put down to how close together they lie. The same paper warns that these old seed gardens have been shrinking as farmers replant with clones.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Open DNA study read; sample size, result and the authors' own reason match",
-        "evidenceIds": [
-          "EVIDENCE-C48174F5FCEC1822610E6E87",
-          "EVIDENCE-3DA36B697EFBDC75129A15F8",
-          "EVIDENCE-D90BF4C66576F1D3645C224B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:plant",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "plant",
-    "label": "The leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "leaf form and seed propagation",
-    "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "leaf form and seed propagation",
-        "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; explains the small-leaf wording on the live Qimen page",
-        "evidenceIds": [
-          "EVIDENCE-B3F9705F2695DFE578CB8A5A",
-          "EVIDENCE-E3DB3058D593F2EAC06558A2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:relatives",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "relatives",
-    "label": "Not the only Keemun bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "other material and names used for Keemun",
-    "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3",
-      "keemun-process-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "other material and names used for Keemun",
-        "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Magazine and study abstract read; the clone name nobody could cite was removed",
-        "evidenceIds": [
-          "EVIDENCE-25BEB57BC94B6B2A84FCA7A2",
-          "EVIDENCE-F4BCD5FF720A7EFBED14373C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:uses",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "uses",
-    "label": "One leaf, three teas",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "六安茶",
-        "pinyin": "Liu An cha",
-        "gloss": "basket-aged dark tea of Luxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "teas made from Qimen leaf",
-    "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "teas made from Qimen leaf",
-        "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; order of picking and volumes are in it",
-        "evidenceIds": [
-          "EVIDENCE-BE82BA7D54A89BBA87E964BC",
-          "EVIDENCE-910FD2423653ADEC009D1065"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:auction-story",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "auction-story",
-    "label": "The most expensive pot of pu'er",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "福元昌",
-        "pinyin": "fúyuánchāng",
-        "gloss": "Fuyuanchang"
-      }
-    ],
-    "rev": 1,
-    "scope": "The 2019 auction of a Fuyuanchang bundle, and fakes old and new.",
-    "text": "Seven cakes, wrapped together in bamboo around 1920 and never separated. The leaf is wide, thick and chestnut brown. It came from Fuyuanchang, a tea house in Yiwu run by a man named Yu Fusheng.\n\nOn 27 May 2019 the bundle went up for auction in Hong Kong. It sold for 26.32 million Hong Kong dollars. That is 3.76 million a cake. If you brewed it with 7.5 grams to the pot, each pot would cost about 88,000.\n\nPrices like that bring fakes, and pu'er is easy to fake because so much of it is a name on paper. In the 2010s Lao Banzhang picked perhaps seven tonnes of spring tea a year. In Guangzhou's market, more than three thousand tonnes had its name on the label.\n\nIt isn't new either. A Chinese book from 1765 already warned that tea from Sichuan was being passed off as pu'er. It gave a way to tell: the fakes were not pressed as tight, and not as green.",
-    "sourceIds": [
-      "global-tea-hut-2015-10-p03",
-      "global-tea-hut-2018-12-p19",
-      "sohu-fuyuanchang-auction-2",
-      "sohu-fuyuanchang-auction-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The 2019 auction of a Fuyuanchang bundle, and fakes old and new.",
-        "text": "Seven cakes, wrapped together in bamboo around 1920 and never separated. The leaf is wide, thick and chestnut brown. It came from Fuyuanchang, a tea house in Yiwu run by a man named Yu Fusheng.\n\nOn 27 May 2019 the bundle went up for auction in Hong Kong. It sold for 26.32 million Hong Kong dollars. That is 3.76 million a cake. If you brewed it with 7.5 grams to the pot, each pot would cost about 88,000.\n\nPrices like that bring fakes, and pu'er is easy to fake because so much of it is a name on paper. In the 2010s Lao Banzhang picked perhaps seven tonnes of spring tea a year. In Guangzhou's market, more than three thousand tonnes had its name on the label.\n\nIt isn't new either. A Chinese book from 1765 already warned that tea from Sichuan was being passed off as pu'er. It gave a way to tell: the fakes were not pressed as tight, and not as green.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
-        "evidenceIds": [
-          "EVIDENCE-F0A0F23DFCD743FE9944C20A",
-          "EVIDENCE-3DD64022AAEE34BCFC5BB943",
-          "EVIDENCE-4D932BF40C685166CAEC1FB0",
-          "EVIDENCE-006FA1C0AEE1C4FF1AC9299B",
-          "EVIDENCE-4DCDF1205CD50DF419A8BC15",
-          "EVIDENCE-90D919F25FA05ED08721F0C2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:definition",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "definition",
-    "label": "Seven cakes, one name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "七子饼",
-        "pinyin": "qi zi bing",
-        "gloss": "seven son cake"
-      },
-      {
-        "original": "圆茶",
-        "pinyin": "yuan cha",
-        "gloss": "round tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cake and its name, any pu'er",
-    "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
-    "sourceIds": [
-      "wikipedia-puer",
-      "wikipedia-zh-puer",
-      "wikipedia-zh-qizi-bing"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The cake and its name, any pu'er",
-        "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-4B12820DEC53CFAFD4C1FB81",
-          "EVIDENCE-73246770A3E026DA26B9A96D",
-          "EVIDENCE-3B5486A87F88C0B4B2D2485C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:history",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "history",
-    "label": "From round tea to seven sons",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "雍正",
-        "pinyin": "Yongzheng",
-        "gloss": "emperor who reigned 1722 to 1735"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and bundle history; dates as told",
-    "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
-    "sourceIds": [
-      "global-tea-hut-2020-05-p5",
-      "wikipedia-zh-qizi-bing"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and bundle history; dates as told",
-        "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-3A47D5C9A6F0BF00772F368B",
-          "EVIDENCE-82CB637772F5361B99B7E6FC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:papers",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "papers",
-    "label": "What travels with a cake",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nei fei",
-        "gloss": "trademark ticket pressed into the cake"
-      },
-      {
-        "original": "内票",
-        "pinyin": "nei piao",
-        "gloss": "inner slip"
-      },
-      {
-        "original": "大票",
-        "pinyin": "da piao",
-        "gloss": "case label"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tickets and recipe numbers on factory cakes",
-    "text": "A cake may carry several kinds of paper. The nei fei is a small ticket pressed into the leaf, so it stays with the tea when the wrapper is lost. The nei piao is a loose slip between cake and wrapper. A case once carried a large label, the da piao, naming the batch and recipe. Factory recipe numbers such as 7542 name a blend, and their first two digits give the year the recipe began, not the year a particular cake was made.",
-    "sourceIds": [
-      "global-tea-hut-2020-05-p5"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tickets and recipe numbers on factory cakes",
-        "text": "A cake may carry several kinds of paper. The nei fei is a small ticket pressed into the leaf, so it stays with the tea when the wrapper is lost. The nei piao is a loose slip between cake and wrapper. A case once carried a large label, the da piao, naming the batch and recipe. Factory recipe numbers such as 7542 name a blend, and their first two digits give the year the recipe began, not the year a particular cake was made.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-2BB293A78EB49452EDEFD66A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:tong",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "tong",
-    "label": "The tong and the case",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "筒",
-        "pinyin": "tong",
-        "gloss": "a wrapped stack of seven cakes"
-      },
-      {
-        "original": "件",
-        "pinyin": "jian",
-        "gloss": "a case of twelve tong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wrapping and case units",
-    "text": "The stack of seven is a tong. It is wrapped in the papery sheath that bamboo sheds as it grows, often mistaken for leaves. Twelve tong usually make a jian, the traditional case of 84 cakes, though some factories count differently. The sheath does more than bundle the cakes: it shields them from too much humidity and from mould.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-05-p35",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wrapping and case units",
-        "text": "The stack of seven is a tong. It is wrapped in the papery sheath that bamboo sheds as it grows, often mistaken for leaves. Twelve tong usually make a jian, the traditional case of 84 cakes, though some factories count differently. The sheath does more than bundle the cakes: it shields them from too much humidity and from mould.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-13353C2B9E99B76723676407",
-          "EVIDENCE-48D356AF7A3F8834222E0DE9",
-          "EVIDENCE-8F759944DB6ACBA4DDF10B84"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-zi-bing:weight-why",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "weight-why",
-    "label": "Why 357 grams",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The arithmetic of the standard weight",
-    "text": "The odd number makes sense as a stack. Seven cakes of 357 grams come to 2.5 kilograms, and twelve such tong give a case of about 30 kilograms, a round load to count, stack and carry. It is easy to suppose that the old Qing standard set this weight, but what it is quoted as fixing is the count of seven to a tong. The metric figure belongs to modern packing. It is a custom and not a rule: cakes are pressed from 100 grams to 5 kilograms and more, and 400 and 500 grams are common too.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "wikipedia-puer",
-      "wikipedia-zh-qizi-bing"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The arithmetic of the standard weight",
-        "text": "The odd number makes sense as a stack. Seven cakes of 357 grams come to 2.5 kilograms, and twelve such tong give a case of about 30 kilograms, a round load to count, stack and carry. It is easy to suppose that the old Qing standard set this weight, but what it is quoted as fixing is the count of seven to a tong. The metric figure belongs to modern packing. It is a custom and not a rule: cakes are pressed from 100 grams to 5 kilograms and more, and 400 and 500 grams are common too.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-A1EC0D5B6237E45ED8B76C8E",
-          "EVIDENCE-A75A713B694C39E187BD0D65",
-          "EVIDENCE-43FF2558EBA612EF3C0A1AD2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qimen:how-keemun-began",
-    "pageId": "qimen",
-    "sectionKey": "how-keemun-began",
-    "label": "How Keemun began",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "胡元龙",
-        "pinyin": "Hú Yuánlóng",
-        "gloss": "Hu Yuanlong, usually named as Keemun's founder"
-      },
-      {
-        "original": "余干臣",
-        "pinyin": "Yú Gànchén",
-        "gloss": "Yu Gancheng, tea merchant sometimes given the credit"
-      },
-      {
-        "original": "日顺",
-        "pinyin": "Rìshùn",
-        "gloss": "Rishun, name of the tea factory"
-      }
-    ],
-    "rev": 2,
-    "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
-    "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to Yu Ganchen, a native of the next county who came home from Fujian and opened tea shops in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
-        "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to the tea merchant Yu Gancheng, who opened buying stations in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "How Keemun began in Qimen in the late Qing, and the disputed founder",
-        "text": "Before the 1870s Qimen made green tea. Red tea was made there from about 1875, using methods carried in from Fujian, by way of Jiangxi in most tellings, after green tea sales fell. Hu Yuanlong, a local man who set up the Rishun tea factory, is the name most often given as the founder. Another account gives the credit to Yu Ganchen, a native of the next county who came home from Fujian and opened tea shops in Qimen. The accounts disagree and the exact order of events is not established. What is agreed is the period, the late Qing dynasty, and that Western buyers were looking for the tea within a few years.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": [
-          "EVIDENCE-56F03BF894AA5B027A9940DE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qimen:known-for",
-    "pageId": "qimen",
-    "sectionKey": "known-for",
-    "label": "Why people know Qimen",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门",
-        "pinyin": "Qímén",
-        "gloss": "Qimen"
-      },
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qímén hóngchá",
-        "gloss": "Keemun, Qimen red tea"
-      },
-      {
-        "original": "祁门香",
-        "pinyin": "Qímén xiāng",
-        "gloss": "Qimen aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why Qimen is known: Keemun, its setting and the Qimen aroma",
-    "text": "Qimen is known for one tea, Keemun, the red tea named after the county. The land suits it: hilly, wooded ground with mild, damp weather, plenty of rain and frequent cloud and mist. Keemun is made mostly from a small-leaved local tea plant, and the trade prizes its scent above everything else. That scent is so closely tied to the county that it has its own name, Qimen aroma. People describe it as floral and fruity, sometimes with a faint smokiness, over a smooth, sweet cup with little astringency. It is one of the classic Chinese teas of the export trade, and it has long been used in English-style breakfast blends.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why Qimen is known: Keemun, its setting and the Qimen aroma",
-        "text": "Qimen is known for one tea, Keemun, the red tea named after the county. The land suits it: hilly, wooded ground with mild, damp weather, plenty of rain and frequent cloud and mist. Keemun is made mostly from a small-leaved local tea plant, and the trade prizes its scent above everything else. That scent is so closely tied to the county that it has its own name, Qimen aroma. People describe it as floral and fruity, sometimes with a faint smokiness, over a smooth, sweet cup with little astringency. It is one of the classic Chinese teas of the export trade, and it has long been used in English-style breakfast blends.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

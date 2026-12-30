@@ -8,6 +8,7 @@ parent: none
 leaf: sheng
 visibility: public
 source_ids:
+  - china-news-tuocha-france-2021
   - global-tea-hut-2014-09-p29
   - global-tea-hut-2017-11-p19
   - global-tea-hut-2017-11-p23
@@ -30,6 +31,18 @@ Tight tea, a mushroom shape made for Tibet, and the bowl shaped tuo are the two 
 ## Ripe pu'er at Xiaguan {#ripe-pu-er}
 
 Xiaguan was one of the three Yunnan factories sent to learn wet piling in Guangdong, a trip usually dated to 1973. [cite:global-tea-hut-2017-11-p23] [cite:global-tea-hut-2017-11-p19] Ho King Shing, a Hong Kong merchant, remembers it differently: a first attempt that failed, a return in 1971, and Xiaguan succeeding before the others but staying with raw tea for the border. [cite:global-tea-hut-2017-11-p19] Its ripe tuo, number 7663, is remembered among the well made ripe teas of the early years. [cite:global-tea-hut-2017-11-p39]
+
+## The bird's nest sold in French pharmacies {#france-story}
+
+This is a small dome of pu'er with a hollow underneath, made at Xiaguan since 1975. The French call its smell toasted. At the factory they call it smoky.
+
+In 1976 a French businessman named Fred Kempler finished some work in Hong Kong and went for a walk. In a tea shop he saw a tea shaped like a bird's nest, and asked what it was. The owner told him it was tuo cha, from Yunnan.
+
+He was about sixty. He went through diplomats to get himself into the factory in Dali and watched the tea being made. When he got home he ordered two tonnes.
+
+In France it wasn't sold with the groceries. It went into pharmacies and health shops. The factory's head of quality says doctors even wrote it on prescriptions for patients with high blood fats, who took the paper to the pharmacy and went home to make tea.
+
+In the 1980s and 90s he used to ask people in France which Chinese products they knew. They all knew two: Yunnan tuo cha and Tsingtao beer. [cite:china-news-tuocha-france-2021]
 
 ## What the Xiaguan name tells you {#reading-the-name}
 

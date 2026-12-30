@@ -3,6 +3,181 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "qi-lan:travels",
+    "pageId": "qi-lan",
+    "sectionKey": "travels",
+    "label": "Up into Wuyi and south to Hainan",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "spread and other uses",
+    "text": "Qi Lan has since moved well away from home. In the Wuyi Mountains it is made as rock oolong, a mild cup with a sweet, nutty smell. It is also grown on Hainan island, far to the south, where one study made it into red tea. Qi Lan on a label therefore does not say by itself where the leaf grew or how it was made, and the origin is worth reading beside the name.",
+    "sourceIds": [
+      "qilan-wuyi-hainan-2026",
+      "wikipedia-qilan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-lan:white-bud",
+    "pageId": "qi-lan",
+    "sectionKey": "white-bud",
+    "label": "The white-budded Pinghe one",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-lan"
+    },
+    "terms": [
+      {
+        "original": "白芽奇兰",
+        "pinyin": "baiya qilan",
+        "gloss": "white-bud wondrous orchid"
+      },
+      {
+        "original": "做青",
+        "pinyin": "zuoqing",
+        "gloss": "shaking and resting the leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Baiya Qilan and its making",
+    "text": "The most fully described form is Baiya Qilan, White Bud Qilan, named for its pale green buds and grown around Pinghe. It is made as a rolled oolong: withered, shaken, fired, rolled, kneaded in cloth and roasted, with the shaking and roast adjusted to keep its fresh floral smell. Among five southern Fujian oolongs compared in one study, it stood out for a lasting orchid scent.",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "minnan-varieties-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:aroma-why",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "aroma-why",
+    "label": "What makes the Keemun scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "祁门香",
+        "pinyin": "Qimen xiang",
+        "gloss": "Qimen aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "key aroma compounds in Keemun made from Qimen leaf",
+    "text": "Keemun's scent has a name of its own, Qimen aroma, and no single molecule owns it. A 2026 study made Keemun from leaf of the Qimen bush and weighed each compound against the least a nose can detect. Six stood out. In the finished tea beta-ionone, a scent of violets, came first, at nearly 9,000 times its threshold. Linalool followed at about 3,100 times and geraniol at about 500, both flowery. Linalool and geraniol are partly stored in the leaf bound to sugars, without a smell, until enzymes and heat set them free. The honeyed phenylacetaldehyde rose while the tea dried, just as the tasters noticed more sweetness.",
+    "sourceIds": [
+      "keemun-drying-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:definition",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "definition",
+    "label": "What the Qimen bush is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "祁门种",
+        "pinyin": "Qimen zhong",
+        "gloss": "Qimen variety"
+      },
+      {
+        "original": "槠叶种",
+        "pinyin": "zhu ye zhong",
+        "gloss": "zhu-leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "name and kind of plant",
+    "text": "Qimen Zhong, the Qimen variety, is the local tea bush of Qimen county in southern Anhui, the plant behind Keemun red tea. It is a population and not a clone. The bushes were raised from seed, so they share a home and a general character while each one differs a little. The type most often named within it is Zhuye Zhong, after a leaf likened to that of the zhu, an evergreen tree of the oak family, and the two names are often used for one another.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:notice",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "red tea from Qimen leaf, not one lot",
+    "text": "In red tea from the Qimen bush people often notice fine, dark strips of leaf, a smell of honey or orchids, sometimes a faint smokiness, and a sweet, delicate cup.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:origin-history",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "origin-history",
+    "label": "Older than the red tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [
+      {
+        "original": "安茶",
+        "pinyin": "An cha",
+        "gloss": "the basket tea of Qimen, also sold as Liu An"
+      }
+    ],
+    "rev": 1,
+    "scope": "what the bushes made before and after 1875",
+    "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21",
+      "global-tea-hut-2017-06-p37"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qi-men-zhong:parentage",
+    "pageId": "qi-men-zhong",
+    "sectionKey": "parentage",
+    "label": "What the DNA says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qi-men-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "genetic study of Huangshan landraces",
+    "text": "A population grown from seed has many parents, so there is no single cross to name. A 2025 study took 287 local tea plants from six districts and counties around Huangshan, Qimen among them. It found plenty of difference from plant to plant and little distance between one county and the next, which the authors put down to how close together they lie. The same paper warns that these old seed gardens have been shrinking as farmers replant with clones.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "qi-men-zhong:plant",
     "pageId": "qi-men-zhong",
     "sectionKey": "plant",
@@ -770,184 +945,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2016-09-p29",
       "global-tea-hut-2018-09-p45"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin:relatives",
-    "pageId": "qing-xin",
-    "sectionKey": "relatives",
-    "label": "Names that look alike",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin"
-    },
-    "terms": [
-      {
-        "original": "青心大冇",
-        "pinyin": "qing xin da mao",
-        "gloss": "the Oriental Beauty bush"
-      },
-      {
-        "original": "青心柑仔",
-        "pinyin": "qing xin gan zi",
-        "gloss": "the Sanxia green tea bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lookalike names and relatives",
-    "text": "Three Taiwan bushes begin with the words Qing Xin and are different plants: this one, Qing Xin Da Mao of Oriental Beauty, and Qing Xin Gan Zi of Sanxia green tea. A closer relative goes by another name. In DNA tests Si Ji Chun sits much nearer to Qing Xin than Taiwan's teas usually sit to each other. Qing Xin is also the father of TTES 19 and TTES 20, two oolong cultivars released in 2004.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-zhuan:definition",
-    "pageId": "qing-zhuan",
-    "sectionKey": "definition",
-    "label": "What Qing zhuan is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_any": [
-        "qingzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "青砖",
-        "pinyin": "qing zhuan",
-        "gloss": "green brick"
-      },
-      {
-        "original": "赤壁",
-        "pinyin": "Chibi",
-        "gloss": "county-level city in Hubei"
-      }
-    ],
-    "rev": 1,
-    "scope": "the style",
-    "text": "Qing zhuan, green brick, is the pressed dark tea of Hubei, and Chibi, in the south of the province, is its old centre. The green in the name should not mislead: the leaf is pile fermented before it is pressed, so it belongs with the dark teas. It has long been a daily drink in Mongolia, Xinjiang, Qinghai and Gansu.",
-    "sourceIds": [
-      "feng-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-zhuan:history",
-    "pageId": "qing-zhuan",
-    "sectionKey": "history",
-    "label": "Yangloudong and the road north",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_any": [
-        "qingzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "羊楼洞",
-        "pinyin": "Yang Lou Dong",
-        "gloss": "old tea town in Chibi"
-      }
-    ],
-    "rev": 1,
-    "scope": "the town's role in the brick trade",
-    "text": "The old name to know is Yangloudong, a town in the south west of Chibi, near the Hunan border. Through the Ming, Qing and Republican years it was Hubei's most famous gathering point for brick tea, and Shanxi and Russian merchants shipped large amounts from it to Russia. At its height it had 40,000 people, more than the county seat, and was nicknamed Little Hankou. Its stone paved street from those centuries still stands.",
-    "sourceIds": [
-      "zh-wikipedia-yangloudong-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-zhuan:making",
-    "pageId": "qing-zhuan",
-    "sectionKey": "making",
-    "label": "How the brick is made",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_any": [
-        "qingzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "process as described at a Chibi factory",
-    "text": "The leaf is mature: one study describes a bud with five leaves. It is fixed at high heat, rolled and dried in the sun, which gives a rough raw tea. That is wetted and heaped in a large pile, turned three times, and then left to rest for some months. Only after this is it steamed, pressed into bricks and dried.",
-    "sourceIds": [
-      "feng-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-zhuan:pile-why",
-    "pageId": "qing-zhuan",
-    "sectionKey": "pile-why",
-    "label": "What happens in the pile",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "hubei"
-      ],
-      "name_any": [
-        "qingzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "two studies from one Hubei research group",
-    "text": "A 2023 study sampled a factory pile in Chibi ten times, every other day, and read the DNA of what was living in it. The community shifted from one led by bacteria to one rich in fungi. As the heap warmed, heat loving moulds of the Talaromyces and Rasamsonia kinds appeared, and they grew strongly in the last stage, while Aspergillus was present from start to end. The authors name these moulds, together with Penicillium, as key makers of the tea's character. An earlier study followed the leaf itself through every step of making and found that the pile changes its chemistry more than any other stage.",
-    "sourceIds": [
-      "feng-2020",
-      "feng-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "que-she:definition",
-    "pageId": "que-she",
-    "sectionKey": "definition",
-    "label": "What Que She is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "que-she"
-    },
-    "terms": [
-      {
-        "original": "雀舌",
-        "pinyin": "que she",
-        "gloss": "sparrow's tongue"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and kind of plant.",
-    "text": "Que She, Sparrow's Tongue, is a Wuyi bush for rock oolong, named for its small, narrow, pointed leaves. The same words are better known from green and yellow tea, where they describe a slim young bud of that shape. In Wuyi they name a plant, and the finished tea is a dark twisted oolong like its neighbours.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

@@ -552,6 +552,50 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "greater-yiwu:plaque-story",
+    "pageId": "greater-yiwu",
+    "sectionKey": "plaque-story",
+    "label": "Two families and one plaque",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "瑞贡天朝",
+        "pinyin": "ruì gòng tiāncháo",
+        "gloss": "an auspicious tribute to the Celestial Empire"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two tellings of the Yiwu plaque, both as told there.",
+    "text": "The tea was rich and mellow, and they say an emperor loved it.\n\nOn the old street of Yiwu hangs a wooden board that reads: an auspicious tribute to the Celestial Empire. The Che family say it was given to them. Their ancestor, Che Shunlai, went to Beijing for the imperial exams, and sent some of his own tea to the palace to say thank you. The Daoguang emperor liked it so much that he sent back the board and asked for the tea every year.\n\nOthers say it was Li Kaiji. In 1894 he gave some tea balls to an official who was going to court. The words came back to him on a scroll, and he had them carved and hung over his door.\n\nThe board on the street is a copy. One writer had to go looking for the real one, and paid 20 yuan to take its picture. The next time he came, the copy was hanging by the road, and nobody was looking at it.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two tellings of the Yiwu plaque, both as told there.",
+        "text": "The tea was rich and mellow, and they say an emperor loved it.\n\nOn the old street of Yiwu hangs a wooden board that reads: an auspicious tribute to the Celestial Empire. The Che family say it was given to them. Their ancestor, Che Shunlai, went to Beijing for the imperial exams, and sent some of his own tea to the palace to say thank you. The Daoguang emperor liked it so much that he sent back the board and asked for the tea every year.\n\nOthers say it was Li Kaiji. In 1894 he gave some tea balls to an official who was going to court. The words came back to him on a scroll, and he had them carved and hung over his door.\n\nThe board on the street is a copy. One writer had to go looking for the real one, and paid 20 yuan to take its picture. The next time he came, the copy was hanging by the road, and nobody was looking at it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-C011BFC92D3FE6B8E4643E99",
+          "EVIDENCE-33511078D2CA27E2D6479A92",
+          "EVIDENCE-8AE1AA6A3CEA67087FE66332"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "greater-yiwu:return-story",
     "pageId": "greater-yiwu",
     "sectionKey": "return-story",
@@ -896,67 +940,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "Green tea family kit",
         "text": "Green tea is made in three steps, and each has a reason. First the leaf is fixed, heated fast in a hot pan or drum, or with steam, to stop the enzymes; the Chinese trade calls this killing the green, and it is the step that makes the tea green. Then the leaf is rolled, twisted and pressed, so it takes its shape and lets out a little juice. Last it is dried, by pan, oven heat or sun, until only a few percent of water is left, so it keeps and does not go mouldy.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the green tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "green:styles",
-    "pageId": "green",
-    "sectionKey": "styles",
-    "label": "The main styles",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [
-      {
-        "original": "炒青",
-        "pinyin": "chǎo qīng",
-        "gloss": "pan-fired green tea"
-      },
-      {
-        "original": "蒸青",
-        "pinyin": "zhēng qīng",
-        "gloss": "steamed green tea"
-      },
-      {
-        "original": "烘青",
-        "pinyin": "hōng qīng",
-        "gloss": "oven-dried green tea"
-      },
-      {
-        "original": "晒青",
-        "pinyin": "shài qīng",
-        "gloss": "sun-dried green tea"
-      },
-      {
-        "original": "西湖龙井",
-        "pinyin": "xī hú lóngjǐng",
-        "gloss": "West Lake Longjing"
-      },
-      {
-        "original": "碧螺春",
-        "pinyin": "bìluóchūn",
-        "gloss": "Biluochun"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "Green tea is sorted by how it is fixed and how it is dried. Pan-fired tea is dried in the pan and is the usual Chinese way; West Lake Longjing from Zhejiang, flat and straight, is the best-known example, and Biluochun from Jiangsu is curled into small snails. Steamed tea is fixed with steam, which is the usual Japanese way, and it gives a deeper green leaf and a grassier, sometimes seaweed-like taste. Oven-dried tea is dried over gentle heat after fixing, which leaves the leaf looser and keeps more of its white down. Sun-dried tea is dried in sunlight.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Green tea family kit",
-        "text": "Green tea is sorted by how it is fixed and how it is dried. Pan-fired tea is dried in the pan and is the usual Chinese way; West Lake Longjing from Zhejiang, flat and straight, is the best-known example, and Biluochun from Jiangsu is curled into small snails. Steamed tea is fixed with steam, which is the usual Japanese way, and it gives a deeper green leaf and a grassier, sometimes seaweed-like taste. Oven-dried tea is dried over gentle heat after fixing, which leaves the leaf looser and keeps more of its white down. Sun-dried tea is dried in sunlight.",
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the green tea kit 2026-11-25",
         "evidenceIds": []

@@ -3,6 +3,47 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "high-mountain:taiwan-line",
+    "pageId": "high-mountain",
+    "sectionKey": "taiwan-line",
+    "label": "Taiwan's thousand metres",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "high-mountain"
+    },
+    "terms": [
+      {
+        "original": "平地茶",
+        "pinyin": "ping di cha",
+        "gloss": "flatland tea"
+      },
+      {
+        "original": "阿里山",
+        "pinyin": "Alishan",
+        "gloss": "a tea area in Chiayi"
+      },
+      {
+        "original": "杉林溪",
+        "pinyin": "Shanlinxi",
+        "gloss": "a tea area in Nantou"
+      },
+      {
+        "original": "梨山",
+        "pinyin": "Lishan",
+        "gloss": "a tea area in Taichung"
+      }
+    ],
+    "rev": 1,
+    "scope": "Taiwan usage of the term",
+    "text": "In Taiwan, high mountain tea means tea from gardens at 1,000 metres and higher. It is not the tea of one place but a class set against flatland tea, and most of it is oolong. Alishan, Shanlinxi and Lishan are the areas usually named first. The line is one of height only, so it says nothing about how the garden was tended, the season or the roast.",
+    "sourceIds": [
+      "wikipedia-zh-gaoshan"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "hojicha:definition",
     "pageId": "hojicha",
     "sectionKey": "definition",
@@ -920,32 +961,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
     "sourceIds": [
       "wikipedia-zh-ruisui"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huang-guan-yin:aroma",
-    "pageId": "huang-guan-yin",
-    "sectionKey": "aroma",
-    "label": "What it does as rock tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "铁罗汉",
-        "pinyin": "tiě luóhàn",
-        "gloss": "Tie Luo Han, iron arhat"
-      }
-    ],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
     ],
     "reviewState": "approved"
   }

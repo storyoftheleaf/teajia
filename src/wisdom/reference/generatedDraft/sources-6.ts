@@ -5,6 +5,60 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-en-baimudan-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Baimudan tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Baimudan_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-history-of-tea-in-japan-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "History of tea in Japan",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/History_of_tea_in_Japan"
+  },
+  {
+    "sourceId": "wikipedia-en-huangjin-gui-2023",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Huangjin Gui",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://en.wikipedia.org/wiki/Huangjin_Gui"
+  },
+  {
+    "sourceId": "wikipedia-en-iruma-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Iruma, Saitama",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Iruma,_Saitama"
+  },
+  {
+    "sourceId": "wikipedia-en-jasmine-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jasmine tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Jasmine_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-jian-ware-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jian ware",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Jian_ware"
+  },
+  {
     "sourceId": "wikipedia-en-kagoshima-prefecture-2026",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -849,59 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E5%92%8C%E6%9D%9F%E7%94%BA"
-  },
-  {
-    "sourceId": "wikipedia-zh-wenshan",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Wenshan Baozhong tea",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%96%87%E5%B1%B1%E5%8C%85%E7%A8%AE%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-xiaguan-tuocha-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Xiaguan Tuocha (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E4%B8%8B%E5%85%B3%E6%B2%B1%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-xinyang",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Xinyang Maojian",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E4%BF%A1%E9%98%B3%E6%AF%9B%E5%B0%96"
-  },
-  {
-    "sourceId": "wikipedia-zh-ya-shi-xiang",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yin Hua Xiang Dancong (Ya Shi Xiang)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%B8%AD%E5%B1%8E%E9%A6%99"
-  },
-  {
-    "sourceId": "wikipedia-zh-yilan",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yilan County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%AE%9C%E8%98%AD%E7%B8%A3"
-  },
-  {
-    "sourceId": "wikipedia-zh-yinji",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mark-era teas (Yinji cha)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%8D%B0%E7%BA%A7%E8%8C%B6"
   }
 ];

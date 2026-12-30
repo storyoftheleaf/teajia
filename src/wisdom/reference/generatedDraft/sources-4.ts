@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "longjing-altitude-2024",
+    "publisher": "Europe PMC abstract",
+    "publisherRoleLabel": "Original research",
+    "title": "Differential accumulation patterns of flavor compounds in Longjing 43 and Qunti fresh leaves and during processing responding to altitude changes",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://europepmc.org/article/MED/38763654"
+  },
+  {
+    "sourceId": "longjing-flat-aroma-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Research of Processing Technology of Longjing Tea with Baiye 1 Based on Non-Targeted Aroma Metabolomics",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11083364/"
+  },
+  {
     "sourceId": "longjing-isotopes-2026",
     "publisher": "Food Chemistry: X",
     "publisherRoleLabel": "Original research",
@@ -770,6 +788,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
   },
   {
+    "sourceId": "sina-menghai-factory-history",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The past of the Menghai Tea Factory",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_4bbf94590102edvb.html"
+  },
+  {
     "sourceId": "sina-palace-puer",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -824,6 +851,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://m.sohu.com/n/469374250/"
   },
   {
+    "sourceId": "sohu-four-factories-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Yunnan’s four state tea factories",
+    "author": "",
+    "publishedDate": "2016-11-08",
+    "url": "https://m.sohu.com/n/472610334/"
+  },
+  {
     "sourceId": "sohu-fuyuanchang-auction-2",
     "publisher": "Sohu",
     "publisherRoleLabel": "Auction report",
@@ -860,48 +896,12 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/1090789547_121123844"
   },
   {
-    "sourceId": "sohu-yiwu-villages-2016",
+    "sourceId": "sohu-li-guzhuang-2022",
     "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Seven villages and eight hamlets of Yiwu",
+    "publisherRoleLabel": "Tea producer",
+    "title": "1900, the year Li Ji Gu Zhuang began",
     "author": "",
-    "publishedDate": "2016-09-02",
-    "url": "https://m.sohu.com/n/467373626/"
-  },
-  {
-    "sourceId": "song-zhong-legend",
-    "publisher": "Rishi Tea",
-    "publisherRoleLabel": "Tea merchant",
-    "title": "Phoenix Dancong Song Zhong",
-    "author": "",
-    "publishedDate": "2024",
-    "url": "https://www.rishi-tea.com/products/phoenix-dancong-song-zhong"
-  },
-  {
-    "sourceId": "souchong-smoking-stages-2024",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Different smoking processes with the special fuel rods: Impart a smoky aroma to Souchong black tea (Tian, Feng, Wang et al.)",
-    "author": "",
-    "publishedDate": "2024-12-29",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754824/"
-  },
-  {
-    "sourceId": "stavrianidi-2018",
-    "publisher": "Natural Product Research",
-    "publisherRoleLabel": "Original research",
-    "title": "Structure elucidation of sweet-tasting cycloartane-type saponins from ginseng oolong tea and Abrus precatorius L. leaves",
-    "author": "Stavrianidi et al.",
-    "publishedDate": "2018",
-    "url": "https://europepmc.org/article/MED/29251993"
-  },
-  {
-    "sourceId": "strobilanthes-black-tea-2022",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Effect of Strobilanthes tonkinensis Lindau Addition on Black Tea Flavor Quality and Volatile Metabolite Content",
-    "author": "",
-    "publishedDate": "2022-06-07",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222377/"
+    "publishedDate": "2022-08-03",
+    "url": "https://www.sohu.com/a/570444880_120671058"
   }
 ];

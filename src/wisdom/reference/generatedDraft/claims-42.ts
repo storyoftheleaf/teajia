@@ -5,6 +5,392 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "mie-prefecture:where-it-is",
+    "pageId": "mie-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Mie is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mie"
+      ]
+    },
+    "terms": [
+      {
+        "original": "伊勢茶",
+        "pinyin": "Ise-cha",
+        "gloss": "Ise tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Mie Prefecture",
+    "text": "Mie runs down the eastern side of the Kii peninsula, south of Nagoya and east of Kyoto and Nara. It is third in Japan for tea ground, after Shizuoka and Kagoshima, though its name is heard far less than theirs or Uji's. Its tea is often called Ise tea, after the old province.",
+    "sourceIds": [
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Mie Prefecture",
+        "text": "Mie runs down the eastern side of the Kii peninsula, south of Nagoya and east of Kyoto and Nara. It is third in Japan for tea ground, after Shizuoka and Kagoshima, though its name is heard far less than theirs or Uji's. Its tea is often called Ise tea, after the old province.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-423D720A75FCF66570C1EAFA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mingjian-township-nantou:songbai-history",
+    "pageId": "mingjian-township-nantou",
+    "sectionKey": "songbai-history",
+    "label": "Older than the high mountains",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mingjian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "松柏坑",
+        "pinyin": "Songbai Keng",
+        "gloss": "pine and cypress hollow"
+      },
+      {
+        "original": "埔中茶",
+        "pinyin": "Puzhong cha",
+        "gloss": "Puzhong tea"
+      },
+      {
+        "original": "松柏長青茶",
+        "pinyin": "Songbai Changqing cha",
+        "gloss": "evergreen pine and cypress tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Mingjian oolong history",
+    "text": "Mingjian has its own old name in oolong. Its Songbai Keng tea, also called Puzhong tea, followed the southern Fujian way of the Tieguanyin makers, kneaded in cloth and roasted slowly. The cloth rolling brought from Anxi in 1939 reached Mingjian, and moved on to Dong Ding after 1941. In 1984 a Mingjian man built a machine to tie the cloth bundles. In 1975 Chiang Ching-kuo gave the local tea the name Songbai Changqing, evergreen pine and cypress.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Mingjian oolong history",
+        "text": "Mingjian has its own old name in oolong. Its Songbai Keng tea, also called Puzhong tea, followed the southern Fujian way of the Tieguanyin makers, kneaded in cloth and roasted slowly. The cloth rolling brought from Anxi in 1939 reached Mingjian, and moved on to Dong Ding after 1941. In 1984 a Mingjian man built a machine to tie the cloth bundles. In 1975 Chiang Ching-kuo gave the local tea the name Songbai Changqing, evergreen pine and cypress.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; dates match live Dong Ding page; 1975 naming in 3 places",
+        "evidenceIds": [
+          "EVIDENCE-1F57A2367D5D295438A795B6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mingjian-township-nantou:summer-leaf-why",
+    "pageId": "mingjian-township-nantou",
+    "sectionKey": "summer-leaf-why",
+    "label": "Why low summer leaf turns red and honeyed",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mingjian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Si Ji Chun and bitten summer leaf in Mingjian",
+    "text": "Two things happen to leaf in these low, open gardens. Strong sun on the young shoots makes Si Ji Chun flush reddish purple, because the leaf builds anthocyanins, the same group of pigments that colours red cabbage, in answer to ultraviolet light. And in summer the tea green leafhopper reaches its peak. It bites the tender leaf, and oxidation begins while the leaf is still on the bush. A maker who then oxidizes and roasts that leaf further can bring out a scent of honey. The idea began with Oriental Beauty in the north and spread to Nantou later, helped by growers who had stopped spraying and had to find a use for bitten leaf.",
+    "sourceIds": [
+      "global-tea-hut-2016-11-p03"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Si Ji Chun and bitten summer leaf in Mingjian",
+        "text": "Two things happen to leaf in these low, open gardens. Strong sun on the young shoots makes Si Ji Chun flush reddish purple, because the leaf builds anthocyanins, the same group of pigments that colours red cabbage, in answer to ultraviolet light. And in summer the tea green leafhopper reaches its peak. It bites the tender leaf, and oxidation begins while the leaf is still on the bush. A maker who then oxidizes and roasts that leaf further can bring out a scent of honey. The idea began with Oriental Beauty in the north and spread to Nantou later, helped by growers who had stopped spraying and had to find a use for bitten leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; anthocyanin, leafhopper peak and spread from Beipu all in it",
+        "evidenceIds": [
+          "EVIDENCE-541073D6A2265D87745B46EF",
+          "EVIDENCE-19A8A12CCD687D980535F1A8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mingjian-township-nantou:where-it-is",
+    "pageId": "mingjian-township-nantou",
+    "sectionKey": "where-it-is",
+    "label": "Where Mingjian is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mingjian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "名間",
+        "pinyin": "Mingjian",
+        "gloss": "the township"
+      },
+      {
+        "original": "松柏嶺",
+        "pinyin": "Songboling",
+        "gloss": "pine and cypress ridge"
+      }
+    ],
+    "rev": 1,
+    "scope": "township location",
+    "text": "Mingjian is a township in the west of Nantou County, on the north bank of the Zhuoshui River. Its western edge is the scarp of the Bagua tableland, looking down on the plain of Changhua. The name to know inside it is Songboling, pine and cypress ridge, which often stands for the township's tea. It is low country, and tea is the main crop of its dry fields.",
+    "sourceIds": [
+      "wikipedia-zh-mingjian-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "township location",
+        "text": "Mingjian is a township in the west of Nantou County, on the north bank of the Zhuoshui River. Its western edge is the scarp of the Bagua tableland, looking down on the plain of Changhua. The name to know inside it is Songboling, pine and cypress ridge, which often stands for the township's tea. It is low country, and tea is the main crop of its dry fields.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia opened; river, scarp and tea as main dry crop match",
+        "evidenceIds": [
+          "EVIDENCE-9E364505466162F8F4A2EC38",
+          "EVIDENCE-320C9298902A2F4B627486CE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mingjian-township-nantou:working-tea-country",
+    "pageId": "mingjian-township-nantou",
+    "sectionKey": "working-tea-country",
+    "label": "Taiwan's working tea country",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mingjian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Mingjian today",
+    "text": "Low, sunny ground lets the bushes flush often, up to six times a year. As high mountain oolong took the top of the market, Mingjian prospered by growing at scale, for lower-priced export and for bottled tea. Almost all of the picking is done by machine. Small family makers work here too, and a group of them have turned their gardens organic, so the township name does not fix the quality of a tea.",
+    "sourceIds": [
+      "global-tea-hut-2016-11-p03",
+      "global-tea-hut-2017-04-p03",
+      "global-tea-hut-2018-09-p61"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Mingjian today",
+        "text": "Low, sunny ground lets the bushes flush often, up to six times a year. As high mountain oolong took the top of the market, Mingjian prospered by growing at scale, for lower-priced export and for bottled tea. Almost all of the picking is done by machine. Small family makers work here too, and a group of them have turned their gardens organic, so the township name does not fix the quality of a tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three articles opened; machine picking added; uncited bush list cut",
+        "evidenceIds": [
+          "EVIDENCE-4D15D7DE7560AC46803A29DC",
+          "EVIDENCE-BAEEF361787D66C6EAB53691",
+          "EVIDENCE-27142C0EA8A83D9C58DC4628"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "miyazaki-prefecture:cultivars",
+    "pageId": "miyazaki-prefecture",
+    "sectionKey": "cultivars",
+    "label": "A southern cultivar",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miyazaki"
+      ]
+    },
+    "terms": [
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "abundant green"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yutakamidori in Miyazaki",
+    "text": "With Kagoshima, Miyazaki is a chief home of Yutakamidori, the second most planted cultivar in Japan after Yabukita, though a long way behind at 6 percent of the tea ground. It was selected from a seedling of Asatsuyu and buds earlier than Yabukita, which suits a southern spring.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yutakamidori in Miyazaki",
+        "text": "With Kagoshima, Miyazaki is a chief home of Yutakamidori, the second most planted cultivar in Japan after Yabukita, though a long way behind at 6 percent of the tea ground. It was selected from a seedling of Asatsuyu and buds earlier than Yabukita, which suits a southern spring.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-F0F8651CCF78DB619364421A",
+          "EVIDENCE-23B8FE23A282226533821B67"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "miyazaki-prefecture:kamairicha",
+    "pageId": "miyazaki-prefecture",
+    "sectionKey": "kamairicha",
+    "label": "Pan-fired tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miyazaki"
+      ]
+    },
+    "terms": [
+      {
+        "original": "釜炒り茶",
+        "pinyin": "kamairicha",
+        "gloss": "pan-fired tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kamairicha as made in Miyazaki and Kyushu",
+    "text": "Most Japanese green tea is steamed. Kamairicha is heated in a hot iron pan, a way that came from China and stayed on in Kyushu, Miyazaki included. The leaf is rolled but not drawn into straight needles, so it dries curled like a comma, and the flavour leans to gentle roast and sweetness with little bite.",
+    "sourceIds": [
+      "wikipedia-en-kamairicha-2026",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Kamairicha as made in Miyazaki and Kyushu",
+        "text": "Most Japanese green tea is steamed. Kamairicha is heated in a hot iron pan, a way that came from China and stayed on in Kyushu, Miyazaki included. The leaf is rolled but not drawn into straight needles, so it dries curled like a comma, and the flavour leans to gentle roast and sweetness with little bite.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-F5945F9EFC0870CE832076D4",
+          "EVIDENCE-71C385FDD88ED099F3F4CBDB",
+          "EVIDENCE-F094D7435B82D622DEFAD437"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "miyazaki-prefecture:where-it-is",
+    "pageId": "miyazaki-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Miyazaki is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miyazaki"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Miyazaki Prefecture",
+    "text": "Miyazaki is on the Pacific side of southern Kyushu, next to Kagoshima, mild near the sea and mountainous inland. It is one of the Kyushu prefectures where tea matters, growing steamed green tea and also keeping up the older pan-fired kind.",
+    "sourceIds": [
+      "wikipedia-en-kamairicha-2026",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Miyazaki Prefecture",
+        "text": "Miyazaki is on the Pacific side of southern Kyushu, next to Kagoshima, mild near the sea and mountainous inland. It is one of the Kyushu prefectures where tea matters, growing steamed green tea and also keeping up the older pan-fired kind.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-95D016506A6CE139583E9990",
+          "EVIDENCE-23C9F091FBCFB5C947D2D43A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mo-li-xiang-dancong:definition",
+    "pageId": "mo-li-xiang-dancong",
+    "sectionKey": "definition",
+    "label": "Jasmine without the flower",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mo-li-xiang-dancong"
+    },
+    "terms": [
+      {
+        "original": "茉莉香",
+        "pinyin": "mo li xiang",
+        "gloss": "jasmine fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and how it differs from jasmine tea",
+    "text": "Mo Li Xiang is the jasmine scent of Phoenix Dancong. It is easy to mistake for jasmine tea, but the two are made in different ways: jasmine tea is laid with fresh blossoms until it takes their smell, and this is an oolong whose own leaf recalls the flower. It is the tenth in most lists of the ten scents, and it is a small family, with a couple of named bushes.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and how it differs from jasmine tea",
+        "text": "Mo Li Xiang is the jasmine scent of Phoenix Dancong. It is easy to mistake for jasmine tea, but the two are made in different ways: jasmine tea is laid with fresh blossoms until it takes their smell, and this is an oolong whose own leaf recalls the flower. It is the tenth in most lists of the ten scents, and it is a small family, with a couple of named bushes.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the ten read in the Phoenix Mountain article",
+        "evidenceIds": [
+          "EVIDENCE-8EB750BE0B89EB6C350F36E7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "moc-chau-son-la:plateau",
     "pageId": "moc-chau-son-la",
     "sectionKey": "plateau",
@@ -557,410 +943,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "myanmar:lahpet-story",
-    "pageId": "myanmar",
-    "sectionKey": "lahpet-story",
-    "label": "The country that eats its tea",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "myanmar"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lahpet and the king's tea seeds, told as legend.",
-    "text": "In Myanmar tea is a food as much as a drink. Young leaves are steamed, pressed and left to ferment, then eaten with oil, garlic, chilli and fried nuts. This is lahpet.\n\nThey say a king gave tea seeds to a poor Ta'ang farmer high on a mountain. The farmer took them with one hand. One hand is lat-ta-phet, and that is how the leaf got its name. Which king depends on who is telling it. Many say Alaungsithu of Pagan, nine hundred years ago.\n\nThe Ta'ang are still thought of as the first to grow it. A saying goes that if you want good tea, climb the Palaung's hill slowly. Palaung is the name other people give them.\n\nLahpet used to make peace. Kingdoms at war exchanged it and ate it when they settled. In court, after the judge had spoken, lahpet was served. If you ate it, you accepted the verdict.",
-    "sourceIds": [
-      "myanmar-tea-shops-2024",
-      "wikipedia-lahpet-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lahpet and the king's tea seeds, told as legend.",
-        "text": "In Myanmar tea is a food as much as a drink. Young leaves are steamed, pressed and left to ferment, then eaten with oil, garlic, chilli and fried nuts. This is lahpet.\n\nThey say a king gave tea seeds to a poor Ta'ang farmer high on a mountain. The farmer took them with one hand. One hand is lat-ta-phet, and that is how the leaf got its name. Which king depends on who is telling it. Many say Alaungsithu of Pagan, nine hundred years ago.\n\nThe Ta'ang are still thought of as the first to grow it. A saying goes that if you want good tea, climb the Palaung's hill slowly. Palaung is the name other people give them.\n\nLahpet used to make peace. Kingdoms at war exchanged it and ate it when they settled. In court, after the judge had spoken, lahpet was served. If you ate it, you accepted the verdict.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
-        "evidenceIds": [
-          "EVIDENCE-92EDD0483F22EACB0089D960",
-          "EVIDENCE-F9F3DA692BA31AB4EEA7BE3C",
-          "EVIDENCE-5CCE8665FF12FAE56AC02FD6",
-          "EVIDENCE-DA5F3D5222A91600C42163ED",
-          "EVIDENCE-8D94AAF9AB8D08D5C69EC0EC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "naka:against-neighbours",
-    "pageId": "naka",
-    "sectionKey": "against-neighbours",
-    "label": "The fragrant one",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reputation of Naka tea.",
-    "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15",
-      "global-tea-hut-2018-03-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reputation of Naka tea.",
-        "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in three Global Tea Hut articles.",
-        "evidenceIds": [
-          "EVIDENCE-67746C330C01A4C5AD1FF734",
-          "EVIDENCE-C20C3132CADAF1101D8F7A32",
-          "EVIDENCE-C105779A3C091DD440D0DE38"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "naka:history",
-    "pageId": "naka",
-    "sectionKey": "history",
-    "label": "Bamboo tubes and tribute",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "竹筒茶",
-        "pinyin": "zhutong cha",
-        "gloss": "tea packed and dried in a bamboo tube"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tribute tradition and recent market history.",
-    "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tribute tradition and recent market history.",
-        "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Tribute told as told; the buying company is not named or mentioned.",
-        "evidenceIds": [
-          "EVIDENCE-0DAAA33795875C9624189924",
-          "EVIDENCE-A8B92BEC84426FE0305FB338",
-          "EVIDENCE-10BA6727F77A0685922914ED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "naka:mengsong-mountain",
-    "pageId": "naka",
-    "sectionKey": "mengsong-mountain",
-    "label": "Mengsong, and which Mengsong",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "勐宋",
-        "pinyin": "Mengsong",
-        "gloss": "the Menghai township and its mountain"
-      },
-      {
-        "original": "滑竹梁子",
-        "pinyin": "Huazhu Liangzi",
-        "gloss": "the smooth bamboo ridge, the high peak"
-      },
-      {
-        "original": "小勐宋",
-        "pinyin": "Xiao Mengsong",
-        "gloss": "Little Mengsong, in Jinghong"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Mengsong mountain and the two places named Mengsong.",
-    "text": "The mountain behind Naka is Huazhu Liangzi, about 2430 metres and the highest point in Xishuangbanna. Menghai's Mengsong is a township facing Nannuo across the Liusha river. Jinghong has a Mengsong of its own, a village in Damenglong town known as Little Mengsong. They are different places, and a label that says only Mengsong does not tell you which.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15",
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Mengsong mountain and the two places named Mengsong.",
-        "text": "The mountain behind Naka is Huazhu Liangzi, about 2430 metres and the highest point in Xishuangbanna. Menghai's Mengsong is a township facing Nannuo across the Liusha river. Jinghong has a Mengsong of its own, a village in Damenglong town known as Little Mengsong. They are different places, and a label that says only Mengsong does not tell you which.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Mengsongs confirmed in two sources; peak height from Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-BA4B0FB061D4CEBC059AF5E4",
-          "EVIDENCE-861FEBA1DF248385AC347560",
-          "EVIDENCE-15E8ADB4530F1CDE4484A1B4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "naka:seed-why",
-    "pageId": "naka",
-    "sectionKey": "seed-why",
-    "label": "Why no two trees match",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
-    "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-03-p04"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
-        "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Figures checked in the abstract; agrees with the live Yunnan page.",
-        "evidenceIds": [
-          "EVIDENCE-0A414DB7AF07BD58463A227D",
-          "EVIDENCE-1D74390272AE91722281D8A8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "naka:trees",
-    "pageId": "naka",
-    "sectionKey": "trees",
-    "label": "Small leaves on rocky ground",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The tea trees of Naka.",
-    "text": "Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees whose leaf is on the smaller side, with other plants living on their bark. They are grown from seed, so leaf size differs from tree to tree and some put out purple buds. On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The tea trees of Naka.",
-        "text": "Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees whose leaf is on the smaller side, with other plants living on their bark. They are grown from seed, so leaf size differs from tree to tree and some put out purple buds. On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Larger leaved trees sentence removed: not supported.",
-        "evidenceIds": [
-          "EVIDENCE-E639CFF4711D154288DBD888",
-          "EVIDENCE-E20CF8807E91EED265B65BF3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "naka:where-it-is",
-    "pageId": "naka",
-    "sectionKey": "where-it-is",
-    "label": "A Lahu village on Mengsong",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "那卡",
-        "pinyin": "Naka",
-        "gloss": "a Chinese spelling of a Lahu name"
-      },
-      {
-        "original": "腊卡",
-        "pinyin": "Laka",
-        "gloss": "another spelling of the same village"
-      },
-      {
-        "original": "大曼吕",
-        "pinyin": "Da Manlü",
-        "gloss": "the village that administers Naka"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, name and soil of Naka.",
-    "text": "Naka is a Lahu village on the Mengsong mountains in the north of Menghai County, about five kilometres from Da Manlü, the village that administers it. Its name is a Lahu word written in Chinese by sound, which is why it also appears as Laka. The old tea grows at about 1740 metres, on well drained yellow sandy soil.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location, name and soil of Naka.",
-        "text": "Naka is a Lahu village on the Mengsong mountains in the north of Menghai County, about five kilometres from Da Manlü, the village that administers it. Its name is a Lahu word written in Chinese by sound, which is why it also appears as Laka. The old tea grows at about 1740 metres, on well drained yellow sandy soil.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-49F9B78712A988968087D41A",
-          "EVIDENCE-5CC96798224776C3F04743B6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nangang-district-taipei:coal-and-after",
-    "pageId": "nangang-district-taipei",
-    "sectionKey": "coal-and-after",
-    "label": "Coal took the gardens",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nangang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "包種",
-        "pinyin": "bao zhong",
-        "gloss": "the wrapped kind, a lightly oxidised striped oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Decline and survival of Nangang tea",
-    "text": "Nangang's tea did not last as a large trade. Late in Japanese rule it faded as coal mining and brickmaking boomed, with the mines in Dakeng and Jiuzhuang, the very ground the bushes had started on. Later industry and the city took more. What stayed is small: striped Baozhong, still skilfully made here when most districts went over to balled leaf, and a tea demonstration house in Jiuzhuang.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Decline and survival of Nangang tea",
-        "text": "Nangang's tea did not last as a large trade. Late in Japanese rule it faded as coal mining and brickmaking boomed, with the mines in Dakeng and Jiuzhuang, the very ground the bushes had started on. Later industry and the city took more. What stayed is small: striped Baozhong, still skilfully made here when most districts went over to balled leaf, and a tea demonstration house in Jiuzhuang.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Decline, coal and brick read in the district article; striped leaf in the magazine",
-        "evidenceIds": [
-          "EVIDENCE-40EC3BBDF3BB7B069DE58836",
-          "EVIDENCE-9F694B77F058C930B7E70A4D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nangang-district-taipei:first-bushes",
-    "pageId": "nangang-district-taipei",
-    "sectionKey": "first-bushes",
-    "label": "Camphor camp to tea hills",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nangang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "王水錦",
-        "pinyin": "wang shui jin",
-        "gloss": "Wang Shuijin"
-      },
-      {
-        "original": "魏靜時",
-        "pinyin": "wei jing shi",
-        "gloss": "Wei Jingshi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival of tea planting in Nangang",
-    "text": "In 1885 two men from Anxi, Wang Shuijin and Wei Jingshi, came to a camphor camp at Dakeng. They judged the warmth, rain and soil right for tea and planted it, and Nangang is counted as the birthplace of Taiwan's Baozhong. Some thirty five years on, the same two men worked out how to bring a flower scent from the leaf alone.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Arrival of tea planting in Nangang",
-        "text": "In 1885 two men from Anxi, Wang Shuijin and Wei Jingshi, came to a camphor camp at Dakeng. They judged the warmth, rain and soil right for tea and planted it, and Nangang is counted as the birthplace of Taiwan's Baozhong. Some thirty five years on, the same two men worked out how to bring a flower scent from the leaf alone.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1885 and both names opened; later method about 1921 agrees with the live Baozhong page",
-        "evidenceIds": [
-          "EVIDENCE-83B6FBF1328C2A4396775239",
-          "EVIDENCE-FACE8138E71C69A6578F21D5"
-        ]
       }
     ],
     "pageVisibility": "public"

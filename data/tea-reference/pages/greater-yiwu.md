@@ -9,6 +9,7 @@ leaf: sheng
 visibility: public
 source_ids:
   - global-tea-hut-2015-01-p09
+  - global-tea-hut-2018-06-p43
   - sina-zhen-chun-ya
   - sina-zhen-chun-ya-lin
   - six-tea-mountains-enwiki
@@ -44,6 +45,16 @@ Yiwu became an important collection and distribution point for tea from the old 
 ## The six mountains and a legend {#history-history}
 
 English Wikipedia lists the Six Great Tea Mountains as Gedeng, Yiwu, Mangzhi, Manzhuan, Yibang and Youle, and notes the list has been changed or given differently over time. A Qing record of Pu'er prefecture is said to explain the oldest names as six items Zhuge Liang left in the hills, a tale to be read as legend. It also says a large pumpkin-ribbed pressed shape was made for the Qing emperors from the best Yiwu leaf. [cite:six-tea-mountains-names-enwiki] [cite:six-tea-mountains-enwiki] [cite:yiwu-tribute-tea-enwiki]
+
+## Two families and one plaque {#plaque-story}
+
+The tea was rich and mellow, and they say an emperor loved it.
+
+On the old street of Yiwu hangs a wooden board that reads: an auspicious tribute to the Celestial Empire. The Che family say it was given to them. Their ancestor, Che Shunlai, went to Beijing for the imperial exams, and sent some of his own tea to the palace to say thank you. The Daoguang emperor liked it so much that he sent back the board and asked for the tea every year.
+
+Others say it was Li Kaiji. In 1894 he gave some tea balls to an official who was going to court. The words came back to him on a scroll, and he had them carved and hung over his door.
+
+The board on the street is a copy. One writer had to go looking for the real one, and paid 20 yuan to take its picture. The next time he came, the copy was hanging by the road, and nobody was looking at it. [cite:global-tea-hut-2018-06-p43]
 
 ## Where Yiwu is {#where-it-is}
 

@@ -9,6 +9,7 @@ leaf: red
 visibility: public
 source_ids:
   - lincang-genomes-2022
+  - xu-xiake-diary-dian-12
   - zhwiki-fengqing-county-2026
   - zhwiki-fengqing-large-leaf-2026
 ---
@@ -21,9 +22,19 @@ Fengqing is a county of Lincang, in western Yunnan, crossed by the Lancang. Sout
 
 The county has its own large-leaf tea, a tree with very large leaves, grown from seed and early to bud. Spring buds open in early March, and it stands cold better than the Mengku and Menghai large leaves. It is used for red, green and pu'er tea and is now planted in other southern provinces too. [cite:zhwiki-fengqing-large-leaf-2026]
 
-## A cup in 1639 {#history}
+## The innkeeper who made tea for a stranger {#xu-xiake-story}
 
-The traveller Xu Xiake reached Fengqing in 1639 and wrote that his host, a shopkeeper named Mei, served him Taihua tea, so tea was part of hospitality here before the Qing. In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here. [cite:zhwiki-fengqing-large-leaf-2026]
+The tea in this story was called Taihua, after a mountain beside Kunming. Nobody in it says how it tasted, only that it was made with care.
+
+In 1639 Xu Xiake, the great traveller of the Ming dynasty, was walking across Yunnan. On the night before the Mid-Autumn Festival he was still on the road after dark. He came to a small place above the Lancang river, in what is now Fengqing, and found a bed.
+
+He wrote in his diary: the innkeeper, an old man named Mei, was very good at comforting a guest, and he made Taihua tea specially for me to drink.
+
+At first light he went down to the river. It ran muddy and fast. The ferry was just coming in, so he crossed without waiting for his pack horses. He had to keep moving. But he had stopped to write down the tea, and the old man's name. [cite:xu-xiake-diary-dian-12]
+
+## Where Dian Hong began {#history}
+
+In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here. [cite:zhwiki-fengqing-large-leaf-2026]
 
 ## The great tree at Xiangzhuqing {#jinxiu-tree}
 

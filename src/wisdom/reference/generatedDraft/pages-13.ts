@@ -5,6 +5,56 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "red-oolong",
+    "slug": "red-oolong",
+    "kind": "tea_type",
+    "label": "Red oolong",
+    "visibility": "public",
+    "nativeName": "紅烏龍",
+    "parentId": "oolong",
+    "madeIn": [
+      "taiwan"
+    ],
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "business-weekly-red-oolong",
+      "moa-red-oolong-2012",
+      "pts-red-oolong-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What red oolong is",
+        "sourceIds": [
+          "moa-red-oolong-2012"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A tea made to save a district",
+        "sourceIds": [
+          "business-weekly-red-oolong",
+          "moa-red-oolong-2012"
+        ]
+      },
+      {
+        "key": "patent",
+        "label": "A claim from across the water",
+        "sourceIds": [
+          "pts-red-oolong-2021"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": [
+          "business-weekly-red-oolong",
+          "moa-red-oolong-2012"
+        ]
+      }
+    ]
+  },
+  {
     "id": "red-seal",
     "slug": "red-seal",
     "kind": "leaf_grade",

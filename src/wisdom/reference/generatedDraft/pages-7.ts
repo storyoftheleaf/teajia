@@ -484,7 +484,9 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "jinggu-white-aroma-2024",
       "puerh-origin-isotopes-foods-2024",
-      "wikipedia-zh-jinggu-2026"
+      "sohu-li-guzhuang-2022",
+      "wikipedia-zh-jinggu-2026",
+      "wikipedia-zh-xiaguan-tuocha-2026"
     ],
     "sections": [
       {
@@ -512,6 +514,14 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "kuzhushan",
         "label": "Kuzhushan and Xiaojinggu",
         "sourceIds": []
+      },
+      {
+        "key": "mooncake-story",
+        "label": "The tea that stopped rolling away",
+        "sourceIds": [
+          "sohu-li-guzhuang-2022",
+          "wikipedia-zh-xiaguan-tuocha-2026"
+        ]
       },
       {
         "key": "soil-mark",

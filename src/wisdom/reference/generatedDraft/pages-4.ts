@@ -199,6 +199,7 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "red",
     "sourceIds": [
       "lincang-genomes-2022",
+      "xu-xiake-diary-dian-12",
       "zhwiki-fengqing-county-2026",
       "zhwiki-fengqing-large-leaf-2026"
     ],
@@ -218,8 +219,15 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
+        "key": "xu-xiake-story",
+        "label": "The innkeeper who made tea for a stranger",
+        "sourceIds": [
+          "xu-xiake-diary-dian-12"
+        ]
+      },
+      {
         "key": "history",
-        "label": "A cup in 1639",
+        "label": "Where Dian Hong began",
         "sourceIds": [
           "zhwiki-fengqing-large-leaf-2026"
         ]
@@ -940,40 +948,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "sandasi-2016"
         ]
-      }
-    ]
-  },
-  {
-    "id": "goko",
-    "slug": "goko",
-    "kind": "cultivar",
-    "label": "Goko",
-    "visibility": "public",
-    "nativeName": "ごこう",
-    "growsIn": "uji",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Goko is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "landrace",
-        "label": "Out of the seed gardens",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

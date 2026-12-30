@@ -8,9 +8,11 @@ parent: yunnan
 leaf: sheng
 visibility: public
 source_ids:
-  - teadb-menghai-county
   - menghai-factory-zhwiki
   - menghai-factory-zhwiki-wetpile
+  - sina-menghai-factory-history
+  - sohu-four-factories-2016
+  - teadb-menghai-county
   - wodui-menghai-enwiki
 ---
 
@@ -29,6 +31,18 @@ Menghai’s forceful reputation belongs mostly to its Bulang side, where raw pu�
 ## Why the name is so well known {#history}
 
 Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai. [cite:teadb-menghai-county]
+
+## The factory that ran on an ox {#ox-factory-story}
+
+In 1940 most of the tea pressed in Menghai for its new factory and the office beside it was for Tibet. It came to about fifty tonnes of tight tea, against twenty tonnes of round cakes.
+
+The town was called Fohai then. At the end of the 1930s two men were sent from Kunming to build the factory. Fan Hejun had studied in Paris, Zhang Shicheng at Tsinghua in Beijing. To reach the south of their own province they had to leave the country. They went west into Burma, down to Rangoon and back up through Kengtung. They set out on 1 April and arrived on 26 May.
+
+It had electric generators, two tea dryers and a cutting machine. The factory's rolling machine was turned by an ox.
+
+In 1942 Japan took Burma, and that was the road the tea left by. Planes bombed the town. Most of the workers were pulled out and a few people stayed behind to look after the place. Some of the tea waiting for Tibet was destroyed. The rest was spread among the tea shops, where it sat until 1946. Then it was sold, thousands of loads of it, and all of it went to Tibet.
+
+One of the men who stayed was Zhou Guangze. In 1947, with the factory still shut, he used its printing machine to start a local newspaper. It ran for ten issues. [cite:sina-menghai-factory-history] [cite:sohu-four-factories-2016]
 
 ## Mengsong and Naka {#mengsong-naka}
 

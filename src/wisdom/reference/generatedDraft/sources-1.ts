@@ -275,6 +275,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.chinacoop.gov.cn/news.html?aid=1752516"
   },
   {
+    "sourceId": "china-news-li-xingchang-2010",
+    "publisher": "China News Service",
+    "publisherRoleLabel": "News report",
+    "title": "The keeper of tribute pu’er tells how it was made",
+    "author": "",
+    "publishedDate": "2010-10-23",
+    "url": "https://www.chinanews.com.cn/cul/2010/10-23/2607783.shtml"
+  },
+  {
     "sourceId": "china-news-puer-2010",
     "publisher": "China News Service",
     "publisherRoleLabel": "News report",
@@ -282,6 +291,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2010-04-02",
     "url": "https://www.chinanews.com.cn/cj/news/2010/04-02/2204657.shtml"
+  },
+  {
+    "sourceId": "china-news-tuocha-france-2021",
+    "publisher": "China News Service",
+    "publisherRoleLabel": "News report",
+    "title": "Yunnan tuo cha’s 45 years in France",
+    "author": "",
+    "publishedDate": "2021-12-29",
+    "url": "https://www.chinanews.com.cn/cj/shipin/cns/2021/12-29/news911640.shtml"
   },
   {
     "sourceId": "china-newsweek-bingdao-2021",
@@ -882,24 +900,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
     "title": "The Production and Processing of Puerh Tea",
-    "author": "Wu De",
-    "publishedDate": "2014-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2014-09-p29",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Three Eras of Puerh Tea",
-    "author": "Wu De",
-    "publishedDate": "2014-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2014-09-p49",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Long-term Storage of Puerh Tea",
     "author": "Wu De",
     "publishedDate": "2014-09",
     "url": "https://globalteahut.org"

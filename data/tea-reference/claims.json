@@ -20847,7 +20847,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -20856,6 +20856,19 @@
           "text": "The traveller Xu Xiake reached Fengqing in 1639 and wrote that his host, a shopkeeper named Mei, served him Taihua tea, so tea was part of hospitality here before the Qing. In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
           "approved_at": "2026-12-24",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both episodes checked in the Chinese entry; the factory line left to the Dian Hong page.",
+          "evidence_ids": [
+            "EVIDENCE-FDC529E15CDF8C52521DB353",
+            "EVIDENCE-DEA991ED5476AC744E713E6A",
+            "EVIDENCE-D8D34725570434EDB7D7B7C7"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Two dated episodes, 1639 and 1938.",
+          "text": "In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
+          "approved_at": "2026-12-30",
+          "reason": "The story beside it now tells the line taken out.",
           "evidence_ids": [
             "EVIDENCE-FDC529E15CDF8C52521DB353",
             "EVIDENCE-DEA991ED5476AC744E713E6A",
@@ -21904,7 +21917,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -21913,6 +21926,18 @@
           "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. They did not yet know how to fire the leaf and at first added water to the pan, as if cooking dinner. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
           "approved_at": "2026-12-24",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2003 and 2004 checked in two opened articles",
+          "evidence_ids": [
+            "EVIDENCE-36A617F9066D8581FB8A3F65",
+            "EVIDENCE-6801760D25A2DE1B40470B53"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "How the village came to sell tea",
+          "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
+          "approved_at": "2026-12-30",
+          "reason": "The story beside it now tells the line taken out.",
           "evidence_ids": [
             "EVIDENCE-36A617F9066D8581FB8A3F65",
             "EVIDENCE-6801760D25A2DE1B40470B53"
@@ -54636,7 +54661,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -54645,6 +54670,19 @@
           "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
           "approved_at": "2026-12-25",
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+          "evidence_ids": [
+            "EVIDENCE-6E6142476C37D2CAA833C416",
+            "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
+            "EVIDENCE-DFF82C4158B828363596A8C1"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "pressing, inner slips, bridge",
+          "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips.",
+          "approved_at": "2026-12-30",
+          "reason": "The story beside it now tells the line taken out.",
           "evidence_ids": [
             "EVIDENCE-6E6142476C37D2CAA833C416",
             "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
@@ -60180,6 +60218,516 @@
             "EVIDENCE-5CCE8665FF12FAE56AC02FD6",
             "EVIDENCE-DA5F3D5222A91600C42163ED",
             "EVIDENCE-8D94AAF9AB8D08D5C69EC0EC"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "menghai-county:ox-factory-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "menghai"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "佛海",
+          "pinyin": "fóhǎi",
+          "gloss": "Fohai, the old name of Menghai"
+        },
+        {
+          "original": "范和钧",
+          "pinyin": "fàn héjūn",
+          "gloss": "Fan Hejun"
+        },
+        {
+          "original": "张石城",
+          "pinyin": "zhāng shíchéng",
+          "gloss": "Zhang Shicheng"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The first years of the Fohai factory, from one Chinese chronology.",
+          "text": "In 1940 most of the tea pressed in Menghai for its new factory and the office beside it was for Tibet. It came to about fifty tonnes of tight tea, against twenty tonnes of round cakes.\n\nThe town was called Fohai then. At the end of the 1930s two men were sent from Kunming to build the factory. Fan Hejun had studied in Paris, Zhang Shicheng at Tsinghua in Beijing. To reach the south of their own province they had to leave the country. They went west into Burma, down to Rangoon and back up through Kengtung. They set out on 1 April and arrived on 26 May.\n\nIt had electric generators, two tea dryers and a cutting machine. The factory's rolling machine was turned by an ox.\n\nIn 1942 Japan took Burma, and that was the road the tea left by. Planes bombed the town. Most of the workers were pulled out and a few people stayed behind to look after the place. Some of the tea waiting for Tibet was destroyed. The rest was spread among the tea shops, where it sat until 1946. Then it was sold, thousands of loads of it, and all of it went to Tibet.\n\nOne of the men who stayed was Zhou Guangze. In 1947, with the factory still shut, he used its printing machine to start a local newspaper. It ran for ten issues.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-D6B9CA7E941611F3678A0539",
+            "EVIDENCE-9A21AFADE87BE3C37D68C546",
+            "EVIDENCE-A454EE738D0FDD2BFFF7F27E",
+            "EVIDENCE-194B0155A5AF9291FFB0517A",
+            "EVIDENCE-2B295D7E40004017B821798E",
+            "EVIDENCE-5DE4A249DFB398B193F59D5D",
+            "EVIDENCE-1DCF2C0355AA58E977888341",
+            "EVIDENCE-9178E1E8ECF511E832BAF7F4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mengsong:tree-picker-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "mengsong"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Old Baotang as visitors saw it in 2009.",
+          "text": "Tea from Old Baotang smells of nectar before you even drink it. It has a light bitterness that turns sweet and stays. The trees are tall, and the Lahu who pick them climb up with no ladder and drop the leaves to the ground.\n\nIn 2009 some visitors walking there saw something move in a tree. It was an old man, picking. He took no notice of them. After a while he slid down and stirred a small pile of ashes with a twig until a flame came up. Then he burst out laughing, clapped his hands and lit his silver pipe. He kept the ashes going so that he never had to make a new fire for his smoke.\n\nThe government had given the village a row of concrete houses. Nobody moved in. The bamboo houses they had built themselves were cooler. It had also given every home a television. The visitors were shown one, sitting on a cabinet in an empty concrete house. Nobody had ever watched it, and they weren't sure the village had electricity.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-52692EF5E65E3707686E9308",
+            "EVIDENCE-013E0057DCD271E13D247A5D",
+            "EVIDENCE-41CC2BB3B025295A6B1CAC30",
+            "EVIDENCE-1009864EE9E881629FFEE55D"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "naka:school-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "naka"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "竹筒茶",
+          "pinyin": "zhútǒng chá",
+          "gloss": "bamboo tube tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Naka schoolchildren and their tea, told in 2018.",
+          "text": "Naka's leaf is small for Yunnan. Its tea is fragrant and sweet, with a bitter note underneath, and the Lahu who live there still pack it into bamboo tubes.\n\nWhen Naka's teenagers went down to middle school, the walk took about six hours. They carried bamboo tubes of tea from home and traded them for what they needed. At the weekend they walked back up, from dawn until dusk.\n\nAt bedtime the teachers often had to go out looking for them. They weren't used to sleeping in concrete rooms. They would be outside somewhere, asleep by a fire under the stars, not bothered by the dark or the mosquitoes.\n\nIn 2003 the tea from their village sold for more than Banzhang's.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-138E197B09036CB2CCD74EE2",
+            "EVIDENCE-7652D57F4CB4567840845D73",
+            "EVIDENCE-A40DC83969CF391703010774"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lao-man-e:salt-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "lao mane"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Tea, salt and the brand signs, told in 2021.",
+          "text": "Lao Man'e's bitter tea is so strong that the village calls its other tea sweet, and visitors find that one bitter too. Keep the bitter kind for three to five years and it turns thick and rich, with a long finish.\n\nIn the first half of the last century the Bulang here didn't weave their own cloth. They got it from the Dai in the valley, along with salt and iron tools, and they paid in tea. A whole load of tea, about fifty kilos, bought one kilo of salt.\n\nThen it turned around. Dai people now climb the mountain to work as tea pickers.\n\nWhen the price of Lao Banzhang's tea shot up, the tea brands came to Lao Man'e too. Their signs filled the village and the forest around it, each one bigger than the last. Then one spring the signs were gone. The villagers had decided together to stop being somebody else's supplier and sell under a name of their own.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-5308E3898F32FFE40EFA8913",
+            "EVIDENCE-8429208DC008106DA6CE1431",
+            "EVIDENCE-3F94A618944E2654FB690E47"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "guafengzhai:salt-walk-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "guafengzhai"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Ma Xuewen’s own memories of the village.",
+          "text": "Tea from the old trees of Guafengzhai is sweet and fresh, with a scent that stays in the mouth. The first tea the village sold tasted of something else.\n\nMa Xuewen grew up there. Salt was the only seasoning on the table, and fetching it took three days. You walked over the ridges to Mahei and slept there. The next day you walked to Yiwu and back to Mahei, and slept there again. Lamp oil came home in a piece of bamboo with a hole drilled in it. In the early 1980s some villagers brought two empty beer bottles back from Yiwu, and everyone thought they must be rich.\n\nThe road came in 2001. Ma sold fourteen cattle to buy a tractor.\n\nWhen they heard that tea could be sold, they carried their cooking pans nearly twenty kilometres up the mountain to the trees. Nobody knew how to fry tea. They thought it was like making dinner, so they added water. Down in Yiwu, people said the tea from Guafengzhai had a special Yao flavour. It was a while before the village found out why.\n\nMa used to earn fifty yuan a month. Now he pays out hundreds of thousands a year in wages. Aiyo, yo, yo, as the Yao say.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-1EDFC6D38882DD2E1ECF4DE6",
+            "EVIDENCE-A79EEBCA618FEAD1F8CF7948",
+            "EVIDENCE-476DB315657EFAEB11BA14E9",
+            "EVIDENCE-483A7DF4A330FFABE4DE73D4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tongqinghao:bridge-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "name_any": [
+          "tongqinghao",
+          "tongqing"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "永安桥",
+          "pinyin": "yǒng’ān qiáo",
+          "gloss": "the bridge of eternal peace"
+        },
+        {
+          "original": "承天桥",
+          "pinyin": "chéngtiān qiáo",
+          "gloss": "the bridge that holds up the sky"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The three bridges over the Mozhe river.",
+          "text": "Tongqinghao pressed its Yiwu leaf into loose round cakes, and they left by horse caravan. The road north crossed the Mozhe river. Every summer the river flooded.\n\nThe first stone bridge was begun in 1830 and took six years. They named it Yong'an, eternal peace. A few years later a flood took it. The second was finished in 1850 and lasted about fifty years. Then a flood took that one.\n\nIn 1917 Liu Kuiguang, who owned Tongqinghao, helped raise the money for a third. It cost about 19,000 silver coins and only about 14,000 came in, so his family paid the rest. They called it the bridge that holds up the sky. In 1920 he was given a tablet for doing what was right, and people who carry on the Tongqing name still print its words on their business cards.\n\nThat bridge stood for more than eighty years. In 2002 a flood took it.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-9B754230E15C806C3D1308DE",
+            "EVIDENCE-5E540E45BADD46D8BF560D1A",
+            "EVIDENCE-5DA5EFA135E0007D277AFBE0",
+            "EVIDENCE-D9101D8094F0A23CD7D36045"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "xiaguan-tea-factory:france-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "name_any": [
+          "xiaguan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "销法沱",
+          "pinyin": "xiāo fǎ tuó",
+          "gloss": "the tuo sold to France"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The tuo cha in France, told by the factory’s head of quality; no health claim is made.",
+          "text": "This is a small dome of pu'er with a hollow underneath, made at Xiaguan since 1975. The French call its smell toasted. At the factory they call it smoky.\n\nIn 1976 a French businessman named Fred Kempler finished some work in Hong Kong and went for a walk. In a tea shop he saw a tea shaped like a bird's nest, and asked what it was. The owner told him it was tuo cha, from Yunnan.\n\nHe was about sixty. He went through diplomats to get himself into the factory in Dali and watched the tea being made. When he got home he ordered two tonnes.\n\nIn France it wasn't sold with the groceries. It went into pharmacies and health shops. The factory's head of quality says doctors even wrote it on prescriptions for patients with high blood fats, who took the paper to the pharmacy and went home to make tea.\n\nIn the 1980s and 90s he used to ask people in France which Chinese products they knew. They all knew two: Yunnan tuo cha and Tsingtao beer.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-9014DCEA1D7545F000DA31E2",
+            "EVIDENCE-A83CA71EB87B1BED2671A5AE",
+            "EVIDENCE-9E0A2CD81BDC2CC70A23F8DB",
+            "EVIDENCE-5BFF92F9ED76F24682B76414"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "kunlu-mountain:mother-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "kunlu mountain"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "匡志英",
+          "pinyin": "kuāng zhìyīng",
+          "gloss": "Kuang Zhiying"
+        },
+        {
+          "original": "李兴昌",
+          "pinyin": "lǐ xìngchāng",
+          "gloss": "Li Xingchang"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Li Xingchang’s own account of his mother.",
+          "text": "Kunlu's tea has a light, graceful scent and turns sweet after you swallow. It comes from tall old trees, with big leaves and small leaves growing side by side.\n\nIn 1987 Kuang Zhiying was about eighty. There was an old tea garden on Kunlu that the village collective had run for years, and she bought it for 800 yuan. Her family was against it.\n\nShe told her son, Li Xingchang, what it was. In the days of the emperors, officials sent people every spring to guard that garden. Nobody could pick there until the tribute tea was made. Then she taught him how the tribute tea was made, step by step, and told him to follow it exactly.\n\nTwenty years later, in April 2007, one of the palace's old tea balls came home to Pu'er. The Forbidden City had kept it for more than a century. Li Xingchang went to see it. The shape, the size and the weight were almost exactly what his mother had described.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-F5A65A4F96E18014AFC7D66D",
+            "EVIDENCE-1F860E4D9B8DEAA46E0191BE",
+            "EVIDENCE-62F5DEEFD7D23AB49D915EB5"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pu-er-city-yunnan:caravan-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "puer city"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "马锅头",
+          "pinyin": "mǎguōtóu",
+          "gloss": "caravan leader"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The caravan of 2005; other reports count 120 horses.",
+          "text": "Pu'er was pressed into cakes and bricks because it had so far to go. By horse, the tribute tea took months to reach the emperor.\n\nIn May 2005 people from Pu'er walked it again. They set out for Beijing with 124 horses, forty-three handlers and six caravan leaders. In Yunnan a leader is called maguotou, the head of the horses and the pot. The caravans started from different places and joined up on the old road. It took them 168 days.\n\nOne of the leaders was Yang Dingzhang. To most people the Tea Horse Road is only a name now. He has spent a lot of his time on it with horses, and he remembers it.\n\nTwo years after the caravan left, the city took back the name of the tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-D90F63012E4311BBAF78CD1D",
+            "EVIDENCE-58F78D251726C3B6A80E20EA"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "fengqing:xu-xiake-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "fengqing"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "太华茶",
+          "pinyin": "tàihuá chá",
+          "gloss": "Taihua tea"
+        },
+        {
+          "original": "徐霞客",
+          "pinyin": "xú xiákè",
+          "gloss": "Xu Xiake"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Xu Xiake’s own diary for the 14th and 15th of the eighth month, 1639.",
+          "text": "The tea in this story was called Taihua, after a mountain beside Kunming. Nobody in it says how it tasted, only that it was made with care.\n\nIn 1639 Xu Xiake, the great traveller of the Ming dynasty, was walking across Yunnan. On the night before the Mid-Autumn Festival he was still on the road after dark. He came to a small place above the Lancang river, in what is now Fengqing, and found a bed.\n\nHe wrote in his diary: the innkeeper, an old man named Mei, was very good at comforting a guest, and he made Taihua tea specially for me to drink.\n\nAt first light he went down to the river. It ran muddy and fast. The ferry was just coming in, so he crossed without waiting for his pack horses. He had to keep moving. But he had stopped to write down the tea, and the old man's name.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-2E6BF10B6D66D85CAF99A3CF",
+            "EVIDENCE-237695B2F0E9EAF056529A28"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "xigui:altar-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "xigui"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "昔归团茶",
+          "pinyin": "xīguī tuánchá",
+          "gloss": "Xigui ball tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Xigui’s ball tea and ferry, told by people of the trade there.",
+          "text": "Before Xigui's tea was pressed into cakes it was made into balls. The leaf was steamed soft, mixed with the water rice was boiled in, and kneaded by hand until it kept its shape. The balls were made for the altar, to set out at ceremonies.\n\nThe Su family, who are Yi, made them first. Later the Ruan family, who are Dai, began to make them too. Su Qiliang still does. In 2017 he made 1,600, and it took fourteen days from the first ball to the last one dried and wrapped.\n\nXigui is a Dai name, and it means the place where they twist hemp rope. When the ferry was busy there were inns, tea houses and a market here for people crossing between Lincang and Pu'er. Around 1970 the village had to send a hundred kilos of its old-tree tea to the county every year. People called it the county committee's tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-30F98D378DFE5A5BFDB0CE75",
+            "EVIDENCE-28AC1E1AE9344B98CEED4245",
+            "EVIDENCE-E4040EDD419A70DA3CC4EDF4",
+            "EVIDENCE-748A030A80E840819B2457C2"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jinggu:mooncake-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "jinggu"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "李文相",
+          "pinyin": "lǐ wénxiàng",
+          "gloss": "Li Wenxiang"
+        },
+        {
+          "original": "谷茶",
+          "pinyin": "gǔ chá",
+          "gloss": "the Jinggu mooncake tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Li family firm’s own telling; Xiaguan’s is given beside it.",
+          "text": "Jinggu's leaf used to be pressed into balls. When a horse stumbled on a mountain path, the balls fell out and rolled down the cliff. That is how the Li family of Jinggu tell it.\n\nLi Wenxiang had followed the caravans since he was a boy, selling salt on the border and tea in Burma and Tibet. In 1900 he opened a workshop in Jinggu and steamed the leaf into a flat round, like a mooncake. Each one was wrapped in oiled paper, and a row of them was packed in straw. They were smaller than a brick or a big cake, so they were easier to buy.\n\nThey sold well as far as Xiaguan. Two trading houses there copied them and pressed them into a bowl shape. That bowl became the tuo cha.\n\nIn Xiaguan they tell it differently. There, the tuo cha was born in 1902, in a trading house called Yongchangxiang.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-4132C1ED2A6543FE512ADDA9",
+            "EVIDENCE-E5E477DC1B36E001E3830EB8",
+            "EVIDENCE-736FC661BF91ACF57CE392FF",
+            "EVIDENCE-ACE8BD70466F53D22B82D16A",
+            "EVIDENCE-1582D48B5B6D8FE0B65B7724"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "greater-yiwu:plaque-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yiwu"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "瑞贡天朝",
+          "pinyin": "ruì gòng tiāncháo",
+          "gloss": "an auspicious tribute to the Celestial Empire"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Two tellings of the Yiwu plaque, both as told there.",
+          "text": "The tea was rich and mellow, and they say an emperor loved it.\n\nOn the old street of Yiwu hangs a wooden board that reads: an auspicious tribute to the Celestial Empire. The Che family say it was given to them. Their ancestor, Che Shunlai, went to Beijing for the imperial exams, and sent some of his own tea to the palace to say thank you. The Daoguang emperor liked it so much that he sent back the board and asked for the tea every year.\n\nOthers say it was Li Kaiji. In 1894 he gave some tea balls to an official who was going to court. The words came back to him on a scroll, and he had them carved and hung over his door.\n\nThe board on the street is a copy. One writer had to go looking for the real one, and paid 20 yuan to take its picture. The next time he came, the copy was hanging by the road, and nobody was looking at it.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+          "evidence_ids": [
+            "EVIDENCE-C011BFC92D3FE6B8E4643E99",
+            "EVIDENCE-33511078D2CA27E2D6479A92",
+            "EVIDENCE-8AE1AA6A3CEA67087FE66332"
           ]
         }
       ],

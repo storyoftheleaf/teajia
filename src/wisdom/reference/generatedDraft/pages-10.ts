@@ -5,6 +5,88 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "meiryoku",
+    "slug": "meiryoku",
+    "kind": "cultivar",
+    "label": "Meiryoku",
+    "visibility": "public",
+    "nativeName": "めいりょく",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Meiryoku is",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "What growers see in it",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage-why",
+        "label": "A father who may not be the one on record",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mengding-ganlu-green",
+    "slug": "mengding-ganlu-green",
+    "kind": "tea_type",
+    "label": "Mengding Ganlu",
+    "visibility": "public",
+    "nativeName": "蒙顶甘露",
+    "parentId": "green",
+    "madeIn": [
+      "mengding-mountain-ya-an"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "mengding-green-aroma-2025",
+      "mengshan-ganlu-aroma-2014",
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The sweet dew of Meng Mountain",
+        "sourceIds": [
+          "wikipedia-mengding-ganlu-en"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Three pannings, three rollings",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "An old name on a remade tea",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma-why",
+        "label": "What a sweet dew smells of",
+        "sourceIds": [
+          "mengding-green-aroma-2025",
+          "mengshan-ganlu-aroma-2014"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "mengding-huangya",
     "slug": "mengding-huangya",
     "kind": "tea_type",
@@ -131,6 +213,8 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "menghai-factory-zhwiki",
       "menghai-factory-zhwiki-wetpile",
+      "sina-menghai-factory-history",
+      "sohu-four-factories-2016",
       "teadb-menghai-county",
       "wodui-menghai-enwiki"
     ],
@@ -159,6 +243,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why the name is so well known",
         "sourceIds": [
           "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "ox-factory-story",
+        "label": "The factory that ran on an ox",
+        "sourceIds": [
+          "sina-menghai-factory-history",
+          "sohu-four-factories-2016"
         ]
       },
       {
@@ -435,6 +527,13 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "baotang",
         "label": "Baotang, old and new",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p25"
+        ]
+      },
+      {
+        "key": "tree-picker-story",
+        "label": "The old man in the tea tree",
         "sourceIds": [
           "global-tea-hut-2018-03-p25"
         ]
@@ -873,97 +972,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Muzha on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "myanmar",
-    "slug": "myanmar",
-    "kind": "major_region",
-    "label": "Myanmar",
-    "visibility": "public",
-    "nativeName": "မြန်မာ",
-    "leaf": "green",
-    "sourceIds": [
-      "myanmar-tea-shops-2024",
-      "wikipedia-lahpet-2026"
-    ],
-    "sections": [
-      {
-        "key": "lahpet-story",
-        "label": "The country that eats its tea",
-        "sourceIds": [
-          "myanmar-tea-shops-2024",
-          "wikipedia-lahpet-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "naka",
-    "slug": "naka",
-    "kind": "tea_area",
-    "label": "Naka",
-    "visibility": "public",
-    "nativeName": "那卡",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15",
-      "global-tea-hut-2018-03-p45",
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A Lahu village on Mengsong",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04"
-        ]
-      },
-      {
-        "key": "mengsong-mountain",
-        "label": "Mengsong, and which Mengsong",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15",
-          "wang-xishuangbanna-metabolomics-2026"
-        ]
-      },
-      {
-        "key": "trees",
-        "label": "Small leaves on rocky ground",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Bamboo tubes and tribute",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "against-neighbours",
-        "label": "The fragrant one",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15",
-          "global-tea-hut-2018-03-p45"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why no two trees match",
-        "sourceIds": [
-          "assamica-ancient-trees-plant-diversity-2024",
-          "global-tea-hut-2018-03-p04"
-        ]
       }
     ]
   }

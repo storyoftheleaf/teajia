@@ -650,6 +650,13 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
+        "key": "bridge-story",
+        "label": "The bridge that kept washing away",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43"
+        ]
+      },
+      {
         "key": "old-and-new",
         "label": "The old house and the name today",
         "sourceIds": [

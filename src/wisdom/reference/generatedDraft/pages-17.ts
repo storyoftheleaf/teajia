@@ -15,7 +15,8 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "sheng",
     "sourceIds": [
       "lincang-genomes-2022",
-      "puerh-aroma-regions-2025"
+      "puerh-aroma-regions-2025",
+      "sohu-xigui-tuancha-2017"
     ],
     "sections": [
       {
@@ -39,6 +40,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "history",
         "label": "An old name on the river",
         "sourceIds": []
+      },
+      {
+        "key": "altar-story",
+        "label": "Tea for the altar",
+        "sourceIds": [
+          "sohu-xigui-tuancha-2017"
+        ]
       },
       {
         "key": "known-for",
