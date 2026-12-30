@@ -5,6 +5,428 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "ginseng-oolong:coating",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "coating",
+    "label": "The coating",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "making",
+    "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "making",
+        "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 3 independent places agree on the coating and roots",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ginseng-oolong:definition",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "definition",
+    "label": "What ginseng oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [
+      {
+        "original": "人参乌龙",
+        "pinyin": "ren shen wu long",
+        "gloss": "ginseng oolong"
+      },
+      {
+        "original": "兰贵人",
+        "pinyin": "lan gui ren",
+        "gloss": "a trade name for it"
+      }
+    ],
+    "rev": 1,
+    "scope": "the style",
+    "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the style",
+        "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Trade common knowledge in 3 places; decorative citation removed",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ginseng-oolong:ginseng-name",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "ginseng-name",
+    "label": "Which ginseng",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the word ginseng in trade",
+    "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
+    "sourceIds": [
+      "sandasi-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the word ginseng in trade",
+        "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; species list and substitution warning match",
+        "evidenceIds": [
+          "EVIDENCE-8F84B9C38F0E15C08D861139",
+          "EVIDENCE-CA3D635661272DC4B4A0191D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ginseng-oolong:sweetness-why",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "sweetness-why",
+    "label": "Why the sweetness lasts",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "four commercial samples only",
+    "text": "The long sweetness may not come from ginseng. In 2018 chemists took ginseng oolong apart to find its sweet compounds. What they found were abrusosides, sweet saponins known from the leaves of Abrus precatorius, a climbing vine and no relation of ginseng, along with six new relatives of them. They then compared four teas bought on the market with the vine's own leaves and found the same family of compounds. The original ginsenosides, the saponins that mark true ginseng, were not detected in their extract. The authors suggest the abrusosides stand in for them as the source of the sweet taste. Four teas are not every ginseng oolong, but in those the name and the sweetness came from different plants.",
+    "sourceIds": [
+      "stavrianidi-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "four commercial samples only",
+        "text": "The long sweetness may not come from ginseng. In 2018 chemists took ginseng oolong apart to find its sweet compounds. What they found were abrusosides, sweet saponins known from the leaves of Abrus precatorius, a climbing vine and no relation of ginseng, along with six new relatives of them. They then compared four teas bought on the market with the vine's own leaves and found the same family of compounds. The original ginsenosides, the saponins that mark true ginseng, were not detected in their extract. The authors suggest the abrusosides stand in for them as the source of the sweet taste. Four teas are not every ginseng oolong, but in those the name and the sweetness came from different plants.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; four samples, six new compounds, no ginsenosides match; no health remark",
+        "evidenceIds": [
+          "EVIDENCE-57A5CFDB8C85F4632363B27F",
+          "EVIDENCE-6B83FEAF68F03F064CBE6A6B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "goishi-cha:common-impressions",
+    "pageId": "goishi-cha",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "goishi"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice a clear sourness, dried plum, a whiff of pickle or straw, and very little bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People often notice a clear sourness, dried plum, a whiff of pickle or straw, and very little bitterness.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "goishi-cha:definition",
+    "pageId": "goishi-cha",
+    "sectionKey": "definition",
+    "label": "The black stones on the mat",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "goishi"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碁石茶",
+        "pinyin": "goishicha",
+        "gloss": "go stone tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Goishi are the black stones used in the board game go. Laid out in rows on straw mats to dry in the sun, that is just what this tea looks like: small, thick, black squares.\n\nIt is made in Otoyo, deep in the mountains of Kochi, on the Japanese island of Shikoku. Whole branches are cut in summer and steamed. The leaves then lie under mats for about a week, until mould grows on them. After that they are packed into a wooden tub under heavy stones, where they turn sour like pickles. The pressed block is cut into squares with a knife. The cup is yellow brown and tart, a little like dried plum.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Goishi are the black stones used in the board game go. Laid out in rows on straw mats to dry in the sun, that is just what this tea looks like: small, thick, black squares.\n\nIt is made in Otoyo, deep in the mountains of Kochi, on the Japanese island of Shikoku. Whole branches are cut in summer and steamed. The leaves then lie under mats for about a week, until mould grows on them. After that they are packed into a wooden tub under heavy stones, where they turn sour like pickles. The pressed block is cut into squares with a knife. The cup is yellow brown and tart, a little like dried plum.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "goishi-cha:salt-story",
+    "pageId": "goishi-cha",
+    "sectionKey": "salt-story",
+    "label": "The tea its own village didn’t drink",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "goishi"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小笠原",
+        "pinyin": "ogasawara",
+        "gloss": "the Ogasawara family"
+      },
+      {
+        "original": "茶粥",
+        "pinyin": "chagayu",
+        "gloss": "tea porridge"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The people of Otoyo hardly drank it. They made it to trade.\n\nIn the mountains there was no salt. On the small islands of the Inland Sea there was plenty, and even the well water tasted of it. The islanders cooked their rice porridge in tea, and with that water this sour tea made the better porridge. So the black squares went over the mountains and across the sea, and salt came back.\n\nSailors cooked the same porridge on board, with water carried from land and nothing in it but rice. The strong brown tea was also used to keep fishing nets and ropes from rotting.\n\nHundreds of farms once made it. By the 1970s there was one left, the Ogasawara family. They kept on, others learned it again, and a few households make it today.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The people of Otoyo hardly drank it. They made it to trade.\n\nIn the mountains there was no salt. On the small islands of the Inland Sea there was plenty, and even the well water tasted of it. The islanders cooked their rice porridge in tea, and with that water this sour tea made the better porridge. So the black squares went over the mountains and across the sea, and salt came back.\n\nSailors cooked the same porridge on board, with water carried from land and nothing in it but rice. The strong brown tea was also used to keep fishing nets and ropes from rotting.\n\nHundreds of farms once made it. By the 1970s there was one left, the Ogasawara family. They kept on, others learned it again, and a few households make it today.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "goko:definition",
+    "pageId": "goko",
+    "sectionKey": "definition",
+    "label": "What Goko is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "goko"
+    },
+    "terms": [
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.\n\nThe name is said to mean the halo of light behind a Buddha.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin and use",
+        "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace selection quoted; institute and 1954 list in several Kyoto Prefecture papers",
+        "evidenceIds": [
+          "EVIDENCE-DB1157711512F4CDD607829C"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.\n\nThe name is said to mean the halo of light behind a Buddha.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": [
+          "EVIDENCE-DB1157711512F4CDD607829C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "goko:landrace",
+    "pageId": "goko",
+    "sectionKey": "landrace",
+    "label": "Out of the seed gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "goko"
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the Uji selections were made",
+    "text": "Before there were cultivars, Uji tea was zairai, grown from seed. Tea rarely sets seed with its own pollen, so every seedling is a new mixture and a single garden was made of many slightly different bushes. A bush whose shaded leaf stood out could only be kept by taking cuttings, which copy it exactly. Goko is one of those chosen bushes, and its parents are unknown.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the Uji selections were made",
+        "text": "Before there were cultivars, Uji tea was zairai, grown from seed. Tea rarely sets seed with its own pollen, so every seedling is a new mixture and a single garden was made of many slightly different bushes. A bush whose shaded leaf stood out could only be kept by taking cuttings, which copy it exactly. Goko is one of those chosen bushes, and its parents are unknown.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Outcrossing and landrace make-up quoted from the study introduction",
+        "evidenceIds": [
+          "EVIDENCE-6F1CB8DF67BA832C21AF32D5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "goko:notice",
     "pageId": "goko",
     "sectionKey": "notice",
@@ -539,416 +961,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Gong Ting is the finest grade of loose ripe pu’er, sorted out for its small leaf and high share of buds. In the market it sits one step above special grade.",
         "approvedAt": "2026-11-23",
         "reason": "Narrowed to loose ripe pu’er grading (pilot correction demo; awaiting Adrian’s review)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:grade-and-quality",
-    "pageId": "gong-ting",
-    "sectionKey": "grade-and-quality",
-    "label": "Grade is not quality",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "A grade describes leaf size and the style of the cup, not how good the tea is. A well made coarser grade can drink better than a poorly made Gong Ting, and where each grade line falls differs from one maker to the next.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:name-on-the-label",
-    "pageId": "gong-ting",
-    "sectionKey": "name-on-the-label",
-    "label": "A grade, and a selling word",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:other-names",
-    "pageId": "gong-ting",
-    "sectionKey": "other-names",
-    "label": "Other names and other teas",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [
-      {
-        "original": "宫廷",
-        "pinyin": "gōngtíng",
-        "gloss": "palace; Palace Grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:reference-samples-2004-history",
-    "pageId": "gong-ting",
-    "sectionKey": "reference-samples-2004-history",
-    "label": "How two fine grades were compared",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
-    "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
-    "sourceIds": [
-      "food-science-puer-reference-grades-2008"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
-        "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
-        "approvedAt": "2026-12-20",
-        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
-        "evidenceIds": [
-          "EVIDENCE-1B17B0DF47562408D9CD2351"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gongjian:among-three-tips",
-    "pageId": "gongjian",
-    "sectionKey": "among-three-tips",
-    "label": "Where it sits among the three tips",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip; the middle grade of the three Anhua tips"
-      },
-      {
-        "original": "天尖",
-        "pinyin": "tiānjiān",
-        "gloss": "heavenly tip, the finest of the three"
-      },
-      {
-        "original": "生尖",
-        "pinyin": "shēngjiān",
-        "gloss": "the coarsest of the three tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gongjian",
-    "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim (Gongjian as the middle of Anhua's three tips, made mainly from second grade leaf, with Tianjian more tender and Shengjian coarser) is in the research note's agreed list (point 3, 3 of 3 sources) and is common trade knowledge; it ties the grade to Anhua tea rather than mixing it with An Cha, and it contains no em-dashes or hype.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gongjian:definition",
-    "pageId": "gongjian",
-    "sectionKey": "definition",
-    "label": "What Gongjian means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian"
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip, a grade of basket dark tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "Gongjian",
-    "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it is met mostly in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it turns up in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is in the research note's agreed list or is common trade knowledge: Gongjian means tribute tip, it is a tenderness grade on both Anhua and Qimen An Cha basket teas, and its rank differs between the two. Type, place and grade stay separate, the section matches class: any, and it follows the house voice with no em dashes.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it is met mostly in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gongjian:on-an-cha",
-    "pageId": "gongjian",
-    "sectionKey": "on-an-cha",
-    "label": "Gongjian on An Cha",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian",
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "特贡",
-        "pinyin": "tègòng",
-        "gloss": "special tribute, the grade above Gongjian on An Cha"
-      },
-      {
-        "original": "毛尖",
-        "pinyin": "máojiān",
-        "gloss": "the plain grade below Gongjian on An Cha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gongjian",
-    "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is in the research note's agreed list: Gongjian is a grade on Qimen An Cha (3 of 3 full reads), it sits above Maojian (Chawang full read plus one educator snippet) and below Tegong, special tribute, which is made from more tender leaf (white2tea and Weee full reads), and the closing line honestly matches the note's finding that the order of the lower grades is unsettled; it keeps An Cha's ranking apart from Anhua's and follows the page rules and house voice.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "greater-yiwu:common-character",
-    "pageId": "greater-yiwu",
-    "sectionKey": "common-character",
-    "label": "Shared reputation, varied tea",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "attribution": {
-      "sourceId": "teadb-greater-yiwu",
-      "sourceRole": "specialist_editorial",
-      "sample": "Regional convention reported in specialist writing about Greater Yiwu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Greater Yiwu",
-    "text": "Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea.",
-    "sourceIds": [
-      "teadb-greater-yiwu"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Greater Yiwu",
-        "text": "Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-063C59A9C3026FEBF80765F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "greater-yiwu:history",
-    "pageId": "greater-yiwu",
-    "sectionKey": "history",
-    "label": "Trade history",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Greater Yiwu",
-    "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
-    "sourceIds": [
-      "teadb-greater-yiwu"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Greater Yiwu",
-        "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-A856667D478345A121C24FD6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "greater-yiwu:history-history",
-    "pageId": "greater-yiwu",
-    "sectionKey": "history-history",
-    "label": "The six mountains and a legend",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "The six mountains and a legend",
-    "text": "English Wikipedia lists the Six Great Tea Mountains as Gedeng, Yiwu, Mangzhi, Manzhuan, Yibang and Youle, and notes the list has been changed or given differently over time. A Qing record of Pu'er prefecture is said to explain the oldest names as six items Zhuge Liang left in the hills, a tale to be read as legend. It also says a large pumpkin-ribbed pressed shape was made for the Qing emperors from the best Yiwu leaf.",
-    "sourceIds": [
-      "six-tea-mountains-enwiki",
-      "six-tea-mountains-names-enwiki",
-      "yiwu-tribute-tea-enwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The six mountains and a legend",
-        "text": "English Wikipedia lists the Six Great Tea Mountains as Gedeng, Yiwu, Mangzhi, Manzhuan, Yibang and Youle, and notes the list has been changed or given differently over time. A Qing record of Pu'er prefecture is said to explain the oldest names as six items Zhuge Liang left in the hills, a tale to be read as legend. It also says a large pumpkin-ribbed pressed shape was made for the Qing emperors from the best Yiwu leaf.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (English Wikipedia None, English Wikipedia None, English Wikipedia None).",
-        "evidenceIds": [
-          "EVIDENCE-6EBB4DA993E3F2B3D286DB5A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "greater-yiwu:known-for",
-    "pageId": "greater-yiwu",
-    "sectionKey": "known-for",
-    "label": "What Yiwu is known for",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yiwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "易武",
-        "pinyin": "Yìwǔ",
-        "gloss": "Yiwu"
-      }
-    ],
-    "rev": 1,
-    "scope": "The regional tendency of Yiwu raw pu'er (soft, sweet, floral and honeyed, little bitterness); not a promise for any single tea.",
-    "text": "Yiwu is known for raw pu’er that drinks soft and sweet rather than forceful. The trade describes a smooth, thick liquor with little bitterness, a floral and honeyed fragrance, and a sweet aftertaste that lasts through many infusions. People like it because it is easy to drink young and is said to hold up well with age. It is the usual contrast to the heavier teas of Menghai and Bulang. This is a regional tendency. The area is large, and the tea from one village can taste quite different from another.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The regional tendency of Yiwu raw pu'er (soft, sweet, floral and honeyed, little bitterness); not a promise for any single tea.",
-        "text": "Yiwu is known for raw pu’er that drinks soft and sweet rather than forceful. The trade describes a smooth, thick liquor with little bitterness, a floral and honeyed fragrance, and a sweet aftertaste that lasts through many infusions. People like it because it is easy to drink young and is said to hold up well with age. It is the usual contrast to the heavier teas of Menghai and Bulang. This is a regional tendency. The area is large, and the tea from one village can taste quite different from another.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],

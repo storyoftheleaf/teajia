@@ -3843,6 +3843,57 @@
               "section_key": "tea-street-history"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4F315829C0AD31A047642C99",
+          "locator": {
+            "heading": "page 40",
+            "section": "page 40",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4f315829c0ad31a047642c99f7974817ae9b1d3e069f7f344c0dfd03e1f864c0",
+          "uses": [
+            {
+              "page_id": "liubao-town",
+              "section_key": "king-tree-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2DEA1463942DC56D4091C1EC",
+          "locator": {
+            "heading": "pages 36 to 37",
+            "section": "pages 36 to 37",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2dea1463942dc56d4091c1ecc591feee9d9b1c009fa658dc0d1dfe5aa7f8f559",
+          "uses": [
+            {
+              "page_id": "liubao-town",
+              "section_key": "fifty-catties-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5C2FB91863F1F29629D99582",
+          "locator": {
+            "heading": "page 34",
+            "section": "page 34",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5c2fb91863f1f29629d9958269dc92520be72e9fc858eef18c9d6cc5afb4e108",
+          "uses": [
+            {
+              "page_id": "liubao-town",
+              "section_key": "boats-history"
+            }
+          ]
         }
       ]
     },
@@ -52701,6 +52752,564 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "guilin-daily-tea-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Guilin Daily, on Sina",
+        "publisher_role_label": "News feature",
+        "title": "The teas Guilin was once famous for",
+        "url": "https://k.sina.cn/article_7517400647_1c0126e4705903lu6g.html",
+        "published_date": "2022-06-17"
+      },
+      "original_title": "拥有辉煌历史的桂林茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-705C63071F03BB9E4A60DC40",
+          "locator": {
+            "heading": "Tea for tax",
+            "section": "Tea for tax",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "705c63071f03bb9e4a60dc407f6bf16b54cbf17bfa3532e22ee1007d1067b166",
+          "uses": [
+            {
+              "page_id": "longji-tea",
+              "section_key": "stone-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8BF8A0EF376D056FD6245937",
+          "locator": {
+            "heading": "1792",
+            "section": "1792",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8bf8a0ef376d056fd624593708108760a58faecda34509be73ffb382bed24b99",
+          "uses": [
+            {
+              "page_id": "longji-tea",
+              "section_key": "stone-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F2D247ECA2C290C6EE5A5FBB",
+          "locator": {
+            "heading": "Liudong",
+            "section": "Liudong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f2d247eca2c290c6ee5a5fbbe817f4e095b87257e76e2c109a16692508e22f1a",
+          "uses": [
+            {
+              "page_id": "longji-tea",
+              "section_key": "liudong-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BCECFF4EC671E6AC46B44040",
+          "locator": {
+            "heading": "The leaf",
+            "section": "The leaf",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bcecff4ec671e6ac46b440409f8e8d33ecb95bc52ddef8985f8ea1744cc17292",
+          "uses": [
+            {
+              "page_id": "longji-tea",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-farmhouse-liubao-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Home of Liu Bao Tea, on Sohu",
+        "publisher_role_label": "Interview",
+        "title": "Li Jianbin on farmhouse Liu Bao",
+        "url": "https://m.sohu.com/n/493812369/",
+        "published_date": "2017-05-20"
+      },
+      "original_title": "六堡茶茶人专访系列（一）：深度解读六堡农家茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6A43960ED00934F047A49C56",
+          "locator": {
+            "heading": "The kitchen",
+            "section": "The kitchen",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6a43960ed00934f047a49c5690dde8827b70c0d9fc7f9367b70d4b8bc81ec5ac",
+          "uses": [
+            {
+              "page_id": "farmhouse-liu-bao",
+              "section_key": "kitchen-smoke"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EBFB579AE5F6D0AE4F799686",
+          "locator": {
+            "heading": "Old tea wife",
+            "section": "Old tea wife",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ebfb579ae5f6d0ae4f799686e86a0481e4a3b3a027130c65547709ed8894f0dd",
+          "uses": [
+            {
+              "page_id": "farmhouse-liu-bao",
+              "section_key": "old-tea-wife"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-farmhouse-market-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Home of Liu Bao Tea, on Sohu",
+        "publisher_role_label": "Market report",
+        "title": "Half a year among the makers of farmhouse Liu Bao",
+        "url": "https://www.sohu.com/a/205482530_627293",
+        "published_date": "2017-11-20"
+      },
+      "original_title": "繁华落尽，名归何处——六堡茶市场调研之农家茶篇",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A4DB5D2A00346E230FC1C193",
+          "locator": {
+            "heading": "Heaping overnight",
+            "section": "Heaping overnight",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a4db5d2a00346e230fc1c19396c717d64a25ba4f5e962f595a7e4954c6efd6b5",
+          "uses": [
+            {
+              "page_id": "farmhouse-liu-bao",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E7AA1C065DBDAD02AF314CDD",
+          "locator": {
+            "heading": "The chicken",
+            "section": "The chicken",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e7aa1c065dbdad02af314cdde37beead64cca5be0c3bf9fe3fe2a615192c8810",
+          "uses": [
+            {
+              "page_id": "farmhouse-liu-bao",
+              "section_key": "chicken-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A1ACA742E5675443CF7959E4",
+          "locator": {
+            "heading": "Five years",
+            "section": "Five years",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a1aca742e5675443cf7959e41fbe2c7bfce7206e82cc2b389f0484b1b60f6a71",
+          "uses": [
+            {
+              "page_id": "farmhouse-liu-bao",
+              "section_key": "chicken-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-lao-cha-po-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Huang Lihua, on Sina",
+        "publisher_role_label": "Tea writer’s blog",
+        "title": "The old tea wife of Liubao",
+        "url": "https://blog.sina.com.cn/s/blog_53963c2b0102y13d.html",
+        "published_date": "2018-10-09"
+      },
+      "original_title": "六堡老茶婆",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-68017D59DA4E7A3BD578D282",
+          "locator": {
+            "heading": "After first frost",
+            "section": "After first frost",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "68017d59da4e7a3bd578d282c708529aca9ee53bbe09d54d72334774cb9b6b6c",
+          "uses": [
+            {
+              "page_id": "farmhouse-liu-bao",
+              "section_key": "old-tea-wife"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5D4C6D11DCC90B0D016D2051",
+          "locator": {
+            "heading": "The insects",
+            "section": "The insects",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5d4c6d11dcc90b0d016d2051a457f8f0870827f4c05e2e5fdb254a6196be83cb",
+          "uses": [
+            {
+              "page_id": "insect-tea",
+              "section_key": "liubao"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "peoples-digest-fei-xiaotong-2012",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People’s Digest",
+        "publisher_role_label": "Extract from a family memoir",
+        "title": "Fei Xiaotong: love buried deep in the Great Yao Mountains",
+        "url": "https://paper.people.com.cn/rmwz/html/2012-07/01/content_1101517.htm",
+        "author": "Fei Wan",
+        "published_date": "2012-07-01"
+      },
+      "original_title": "费孝通：深埋大瑶山的爱",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-93781C4928FA017BE6EF0208",
+          "locator": {
+            "heading": "The trap",
+            "section": "The trap",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "93781c4928fa017be6ef02087d6315fe7f16e36a82f52b89bd04583208ef54c3",
+          "uses": [
+            {
+              "page_id": "dayao-mountain",
+              "section_key": "tiger-trap-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5D2E01EE82C628F4A768E1CE",
+          "locator": {
+            "heading": "The next place",
+            "section": "The next place",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5d2e01ee82c628f4a768e1ce14877fe4c4b8835e329f4ddacd8568230e739c19",
+          "uses": [
+            {
+              "page_id": "dayao-mountain",
+              "section_key": "tiger-trap-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "laibin-daily-bainiu-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Laibin Daily, on The Paper",
+        "publisher_role_label": "News report",
+        "title": "The mystery of Bainiu tea",
+        "url": "https://m.thepaper.cn/newsDetail_forward_7823926",
+        "author": "Wu Qingwen, Chen Qianli",
+        "published_date": "2020-06-13"
+      },
+      "original_title": "【千名记者一线行】牛！牛！牛！白牛屯里白牛茶，神奇又神秘...",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-091CFA6366CC9E452F320C73",
+          "locator": {
+            "heading": "The coin",
+            "section": "The coin",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "091cfa6366cc9e452f320c73d7d212ebd8a9151af43784cbb1e635e06c841add",
+          "uses": [
+            {
+              "page_id": "dayao-mountain",
+              "section_key": "coin-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-shiya-tea-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A reader’s column, on Sina",
+        "publisher_role_label": "Personal essay",
+        "title": "The tea only monkeys could pick",
+        "url": "https://k.sina.cn/article_7068915843_1a557188300100m98c.html",
+        "published_date": "2019-12-05"
+      },
+      "original_title": "传说是猴子才能采到的茶，好像只有广西有",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CA6E6F31D58AF75BE48F8CC7",
+          "locator": {
+            "heading": "Monkeys",
+            "section": "Monkeys",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ca6e6f31d58af75be48f8cc76a75bed32935c88d772920ca57e67e4d587630b5",
+          "uses": [
+            {
+              "page_id": "dayao-mountain",
+              "section_key": "cliff-tea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "adinandra-nitida-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Comparative study on the antioxidant efficacy of Adinandra nitida extracts in inhibiting lipid oxidation in edible oils",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402160/",
+        "published_date": "2024"
+      },
+      "original_title": "Comparative study on the antioxidant efficacy of Adinandra nitida extracts in inhibiting lipid oxidation in edible oils",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-97998AD2152FA4925E420FA4",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "97998ad2152fa4925e420fa495cb8cd5212a999af20ed2df611b8e3d7f3a52e2",
+          "uses": [
+            {
+              "page_id": "dayao-mountain",
+              "section_key": "cliff-tea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "peoples-daily-buyang-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People’s Daily Overseas Edition",
+        "publisher_role_label": "Travel feature",
+        "title": "Buyang, a Dong village that smells of tea",
+        "url": "https://paper.people.com.cn/rmrbhwb/html/2019-11/15/content_1956041.htm",
+        "author": "Wu Lianxun",
+        "published_date": "2019-11-15"
+      },
+      "original_title": "布央侗寨：风光宜人茶飘香",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CDACE4BB022247023FC384E3",
+          "locator": {
+            "heading": "The song",
+            "section": "The song",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cdace4bb022247023fc384e3e57ee2234053caaed6bca1ca05361f32c4f2fe84",
+          "uses": [
+            {
+              "page_id": "sanjiang",
+              "section_key": "buyang-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4EFC189549EAA767E98791C3",
+          "locator": {
+            "heading": "A hundred times",
+            "section": "A hundred times",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4efc189549eaa767e98791c3ff796fa580a566f5cdf81b8902179b0b70f4dff3",
+          "uses": [
+            {
+              "page_id": "sanjiang",
+              "section_key": "buyang-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "economic-daily-sanjiang-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Economic Daily, on The Paper",
+        "publisher_role_label": "News report",
+        "title": "Tea and rice in Sanjiang",
+        "url": "https://m.thepaper.cn/newsDetail_forward_8420382",
+        "author": "Tong Zheng, Zhou Xiaojun",
+        "published_date": "2020-07-24"
+      },
+      "original_title": "林草扶贫丨广西三江：“种茶种稻”致富可靠",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4E07B8433B0AC8B71A04578B",
+          "locator": {
+            "heading": "Oil hills",
+            "section": "Oil hills",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4e07b8433b0ac8b71a04578b2d30ae940d6a428983ea74ee78ba9508f88a5787",
+          "uses": [
+            {
+              "page_id": "oil-tea",
+              "section_key": "other-oil-tea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "insect-tea-hawk-tea-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Insects",
+        "publisher_role_label": "Original research",
+        "title": "Effects of differently processed hawk tea on Aglossa dimidiata larval growth and insect tea composition and antioxidant activity",
+        "url": "https://doi.org/10.3390/insects17111156",
+        "published_date": "2026"
+      },
+      "original_title": "Effects of differently processed hawk tea on Aglossa dimidiata larval growth and insect tea composition and antioxidant activity",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0E08A42FD816484AF8FE5C16",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0e08a42fd816484af8fe5c16470365eb6c1854097fd5f5c17337abfb638fc918",
+          "uses": [
+            {
+              "page_id": "insect-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AC74C696BE10CFBC45FCBD5C",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ac74c696be10cfbc45fcbd5c158d76cf65b8684523a0be992fcbccf9d4c997a3",
+          "uses": [
+            {
+              "page_id": "insect-tea",
+              "section_key": "science-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "liubao-insect-tea-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry",
+        "publisher_role_label": "Original research",
+        "title": "Liubao insect tea polyphenols ameliorate DSS-induced experimental colitis by protecting intestinal barrier and regulating intestinal microbiota",
+        "url": "https://doi.org/10.1016/j.foodchem.2024.142156",
+        "published_date": "2024"
+      },
+      "original_title": "Liubao insect tea polyphenols ameliorate DSS-induced experimental colitis by protecting intestinal barrier and regulating intestinal microbiota",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D7DC034336F5EEFF5E7F5E00",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d7dc034336f5eeff5e7f5e003409034c1af5cde664defc69a92e66c88cb5ea2d",
+          "uses": [
+            {
+              "page_id": "insect-tea",
+              "section_key": "liubao"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -63647,6 +64256,312 @@
       },
       "original": "2010年，这件文物被正式鉴定为现存最早的安化“千两茶”实物",
       "english": "In 2010 it was formally identified as the oldest surviving piece of Anhua thousand tael tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-705C63071F03BB9E4A60DC40",
+      "source_id": "guilin-daily-tea-2022",
+      "locator": {
+        "heading": "Tea for tax",
+        "section": "Tea for tax",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当时规定以茶代税，不准上市，茶民深受其害",
+      "english": "The rule was that tea was given in place of tax and could not be sold at market, and the tea people suffered badly from it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-8BF8A0EF376D056FD6245937",
+      "source_id": "guilin-daily-tea-2022",
+      "locator": {
+        "heading": "1792",
+        "section": "1792",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "乾隆五十七年，龙脊村民潘天红等为民请愿，上书柳州府",
+      "english": "In 1792 Pan Tianhong and other villagers of Longji pleaded for the people in a letter to the prefecture of Liuzhou.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F2D247ECA2C290C6EE5A5FBB",
+      "source_id": "guilin-daily-tea-2022",
+      "locator": {
+        "heading": "Liudong",
+        "section": "Liudong",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "记载了六垌头目控告知县勒买六垌茶进贡事项",
+      "english": "It records how the headmen of Liudong accused the county magistrate of forcing them to sell Liudong tea for tribute.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-BCECFF4EC671E6AC46B44040",
+      "source_id": "guilin-daily-tea-2022",
+      "locator": {
+        "heading": "The leaf",
+        "section": "The leaf",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶树所在海拔800米以上，是桂北大叶种系列代表品种",
+      "english": "The bushes stand above 800 metres and are a typical large-leaf kind of northern Guangxi.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-6A43960ED00934F047A49C56",
+      "source_id": "sohu-farmhouse-liubao-2017",
+      "locator": {
+        "heading": "The kitchen",
+        "section": "The kitchen",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有些农户把茶叶放在高处，而下面就是灶台，做饭时的烟就会熏到上面的茶叶",
+      "english": "Some families keep the tea up high with the stove below it, and the smoke of cooking gets into the tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-EBFB579AE5F6D0AE4F799686",
+      "source_id": "sohu-farmhouse-liubao-2017",
+      "locator": {
+        "heading": "Old tea wife",
+        "section": "Old tea wife",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "20年以上的老茶婆已经很少了吧",
+      "english": "There can’t be much old tea wife over twenty years old left.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A4DB5D2A00346E230FC1C193",
+      "source_id": "sohu-farmhouse-market-2017",
+      "locator": {
+        "heading": "Heaping overnight",
+        "section": "Heaping overnight",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "堆放隔夜",
+      "english": "left in a heap overnight",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E7AA1C065DBDAD02AF314CDD",
+      "source_id": "sohu-farmhouse-market-2017",
+      "locator": {
+        "heading": "The chicken",
+        "section": "The chicken",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "你吃过白切鸡吗？白切鸡讲求原味，对原料要求高",
+      "english": "Have you ever eaten white cut chicken? It is all about the taste of the bird itself, so the bird has to be good.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A1ACA742E5675443CF7959E4",
+      "source_id": "sohu-farmhouse-market-2017",
+      "locator": {
+        "heading": "Five years",
+        "section": "Five years",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "农家茶要经过至少5年的自然陈化",
+      "english": "Farmhouse tea needs at least five years of ageing by itself.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-68017D59DA4E7A3BD578D282",
+      "source_id": "sina-lao-cha-po-2018",
+      "locator": {
+        "heading": "After first frost",
+        "section": "After first frost",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "老茶婆是采摘霜降后的新鲜嫩叶",
+      "english": "Old tea wife is fresh tender leaf picked after Frost’s Descent.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5D4C6D11DCC90B0D016D2051",
+      "source_id": "sina-lao-cha-po-2018",
+      "locator": {
+        "heading": "The insects",
+        "section": "The insects",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "六堡的虫屎茶基本是来自老茶婆",
+      "english": "Liubao’s insect droppings tea comes mostly from old tea wife.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-93781C4928FA017BE6EF0208",
+      "source_id": "peoples-digest-fei-xiaotong-2012",
+      "locator": {
+        "heading": "The trap",
+        "section": "The trap",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "原来这是瑶民设下的捕虎陷阱",
+      "english": "It was a tiger trap that the Yao had set.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5D2E01EE82C628F4A768E1CE",
+      "source_id": "peoples-digest-fei-xiaotong-2012",
+      "locator": {
+        "heading": "The next place",
+        "section": "The next place",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "向下一个茶山瑶的调查地点罗运转移",
+      "english": "They moved on towards Luoyun, the next place they meant to study, among the Tea Mountain Yao.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-091CFA6366CC9E452F320C73",
+      "source_id": "laibin-daily-bainiu-2020",
+      "locator": {
+        "heading": "The coin",
+        "section": "The coin",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "原本硬邦邦的铜钱竟被嚼碎了",
+      "english": "The hard copper coin had been chewed to bits.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-CA6E6F31D58AF75BE48F8CC7",
+      "source_id": "sina-shiya-tea-2019",
+      "locator": {
+        "heading": "Monkeys",
+        "section": "Monkeys",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "传说古时驯猴采摘，民间又称为\"猴摘茶\"",
+      "english": "The story goes that in old times monkeys were trained to pick it, and people also call it monkey-picked tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-CDACE4BB022247023FC384E3",
+      "source_id": "peoples-daily-buyang-2019",
+      "locator": {
+        "heading": "The song",
+        "section": "The song",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有女莫要嫁布央，山穷水瘦满坡荒",
+      "english": "If you have a daughter, don’t marry her into Buyang. The hills are poor, the water is thin and the slopes lie bare.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4EFC189549EAA767E98791C3",
+      "source_id": "peoples-daily-buyang-2019",
+      "locator": {
+        "heading": "A hundred times",
+        "section": "A hundred times",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "人均年收入从1988年的150元变成现在的1.5万多元，涨了100倍",
+      "english": "Income a head has gone from 150 yuan a year in 1988 to more than 15,000 now, a hundred times over.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4E07B8433B0AC8B71A04578B",
+      "source_id": "economic-daily-sanjiang-2020",
+      "locator": {
+        "heading": "Oil hills",
+        "section": "Oil hills",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "三江全县油茶林面积达61.7万亩",
+      "english": "Sanjiang has 617,000 mu of oil camellia forest.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

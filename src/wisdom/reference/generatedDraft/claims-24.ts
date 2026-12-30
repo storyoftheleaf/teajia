@@ -5,6 +5,385 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "guangxi:wuzhou-and-cangwu",
+    "pageId": "guangxi",
+    "sectionKey": "wuzhou-and-cangwu",
+    "label": "How Wuzhou and Cangwu sit inside it",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu"
+      },
+      {
+        "original": "六堡",
+        "pinyin": "Liùbǎo",
+        "gloss": "Liubao"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Wuzhou city, Cangwu county and Liubao town nest inside Guangxi, as place names on Liu Bao",
+    "text": "Wuzhou is the city in eastern Guangxi that anchors the Liu Bao trade, and Cangwu is a county under it. Liubao town, which gave the tea its name, lies in Cangwu. When a label says Wuzhou it names the wider tea area and the city's factories, and when it says Cangwu or Liubao it points to the original home of the tea. Making has since spread to other counties around Wuzhou, so the three names are nested rather than interchangeable.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How Wuzhou city, Cangwu county and Liubao town nest inside Guangxi, as place names on Liu Bao",
+        "text": "Wuzhou is the city in eastern Guangxi that anchors the Liu Bao trade, and Cangwu is a county under it. Liubao town, which gave the tea its name, lies in Cangwu. When a label says Wuzhou it names the wider tea area and the city's factories, and when it says Cangwu or Liubao it points to the original home of the tea. Making has since spread to other counties around Wuzhou, so the three names are nested rather than interchangeable.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-hua-xiang:definition",
+    "pageId": "gui-hua-xiang",
+    "sectionKey": "definition",
+    "label": "What Gui Hua Xiang is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "gui-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "桂花香",
+        "pinyin": "gui hua xiang",
+        "gloss": "osmanthus fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, scent family, two uses of the name.",
+    "text": "Gui Hua Xiang, osmanthus fragrance, is a Phoenix Mountain Dancong named for the small gold blossom that scents autumn in southern China. It is one of the ten fragrances by which Dancong is usually sorted. The words work in two ways, as the name of bushes grown for that scent and as a description of what a finished tea recalls. No flower goes near the leaf, which sets it apart from oolong scented with real osmanthus.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, scent family, two uses of the name.",
+        "text": "Gui Hua Xiang, osmanthus fragrance, is a Phoenix Mountain Dancong named for the small gold blossom that scents autumn in southern China. It is one of the ten fragrances by which Dancong is usually sorted. The words work in two ways, as the name of bushes grown for that scent and as a description of what a finished tea recalls. No flower goes near the leaf, which sets it apart from oolong scented with real osmanthus.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p27 and p29 opened",
+        "evidenceIds": [
+          "EVIDENCE-A900638D4327533183596BFC",
+          "EVIDENCE-5B3D12EEA5F51D359FB34CA8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-hua-xiang:dna-why",
+    "pageId": "gui-hua-xiang",
+    "sectionKey": "dna-why",
+    "label": "Its nearest match in the chloroplast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "gui-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "南姜香",
+        "pinyin": "nan jiang xiang",
+        "gloss": "galangal fragrance, a Phoenix bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study.",
+    "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. The pollen parent stays unseen.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample in one chloroplast study.",
+        "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. The pollen parent stays unseen.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 phylogeny text and figure legend opened",
+        "evidenceIds": [
+          "EVIDENCE-0D43687924C613D68073A2F1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gui-hua-xiang:plant",
+    "pageId": "gui-hua-xiang",
+    "sectionKey": "plant",
+    "label": "One name, more than one bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "gui-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "凤凰水仙",
+        "pinyin": "feng huang shui xian",
+        "gloss": "Phoenix narcissus, the parent population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin in Phoenix Shuixian and variation inside a fragrance type.",
+    "text": "Dancong strains were picked out by generations of growers from Phoenix Shuixian, a mixed stock of bushes with many leaf shapes. A scent family gathers trees by what the cup recalls, so bushes under one heading can differ in leaf, in how early they are ready and in how strongly they smell. An osmanthus label tells you the direction of the aroma and leaves open which tree gave the leaf.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin in Phoenix Shuixian and variation inside a fragrance type.",
+        "text": "Dancong strains were picked out by generations of growers from Phoenix Shuixian, a mixed stock of bushes with many leaf shapes. A scent family gathers trees by what the cup recalls, so bushes under one heading can differ in leaf, in how early they are ready and in how strongly they smell. An osmanthus label tells you the direction of the aroma and leaves open which tree gave the leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 methods and Global Tea Hut p27, p29 opened",
+        "evidenceIds": [
+          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
+          "EVIDENCE-714B2DCC9AB172A4FBC64197"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guiping-xishan:chess-legend",
+    "pageId": "guiping-xishan",
+    "sectionKey": "chess-legend",
+    "label": "One game of chess",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "棋盘石",
+        "pinyin": "qípán shí",
+        "gloss": "Chessboard Rock"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "High on the hill is a huge rock called the Chessboard. The story goes that a woodcutter once came by and found two old men playing there. He loved the game, so he stopped to watch. They gave him a cup of tea, and when he praised it, a tea seed to take home.\n\nWhen he picked up his axe the handle had rotted away. In the village nobody knew him. They did have a story about a man who went up the hill for firewood a hundred years ago and never came home.\n\nHe felt in his pocket for the seed, and it was gone. He went back up to look, and under the Chessboard, where it must have dropped, there were tea bushes everywhere.",
+    "sourceIds": [
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "High on the hill is a huge rock called the Chessboard. The story goes that a woodcutter once came by and found two old men playing there. He loved the game, so he stopped to watch. They gave him a cup of tea, and when he praised it, a tea seed to take home.\n\nWhen he picked up his axe the handle had rotted away. In the village nobody knew him. They did have a story about a man who went up the hill for firewood a hundred years ago and never came home.\n\nHe felt in his pocket for the seed, and it was gone. He went back up to look, and under the Chessboard, where it must have dropped, there were tea bushes everywhere.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-AEDA5E4E78A81F467DACF937"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guiping-xishan:common-impressions",
+    "pageId": "guiping-xishan",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guiping-xishan:definition",
+    "pageId": "guiping-xishan",
+    "sectionKey": "definition",
+    "label": "A tea grown among boulders",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "西山",
+        "pinyin": "xīshān",
+        "gloss": "West Hill"
+      },
+      {
+        "original": "桂平",
+        "pinyin": "guìpíng",
+        "gloss": "Guiping"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
+    "sourceIds": [
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-432F91CAC94141E8E74EFA4B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guiping-xishan:nuns-story",
+    "pageId": "guiping-xishan",
+    "sectionKey": "nuns-story",
+    "label": "The nuns who borrowed hoes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "宽能",
+        "pinyin": "kuānnéng",
+        "gloss": "Kuanneng"
+      },
+      {
+        "original": "昌慧",
+        "pinyin": "chānghuì",
+        "gloss": "Changhui"
+      },
+      {
+        "original": "洗石庵",
+        "pinyin": "xǐshí ān",
+        "gloss": "Stone Washing Convent"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
+    "sourceIds": [
+      "netease-xishan-letters-2025",
+      "netease-xishan-nuns-2025",
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety three. The convent is still known for its tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E410B903C304FE65B014687C",
+          "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
+          "EVIDENCE-487F3112215303DB52C6A9EC",
+          "EVIDENCE-4C0700F533871F69D7164493"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E410B903C304FE65B014687C",
+          "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
+          "EVIDENCE-487F3112215303DB52C6A9EC",
+          "EVIDENCE-4C0700F533871F69D7164493"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "gunpowder:definition",
     "pageId": "gunpowder",
     "sectionKey": "definition",
@@ -573,403 +952,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:shade-why",
-    "pageId": "gyokuro",
-    "sectionKey": "shade-why",
-    "label": "What the dark does",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [
-      {
-        "original": "覆い香",
-        "pinyin": "ooika",
-        "gloss": "covering aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "shading chemistry, measured values from one review",
-    "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "shading chemistry, measured values from one review",
-        "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tables 3 and 5 read: 31 against 20.4 theanine, 53 against 67.5 EGCG, 35 against 31 caffeine",
-        "evidenceIds": [
-          "EVIDENCE-83F1532731FE7E1843E1415E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ha-gu-lao:definition",
-    "pageId": "ha-gu-lao",
-    "sectionKey": "definition",
-    "label": "The toad",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ha-gu-lao"
-    },
-    "terms": [
-      {
-        "original": "蛤古捞",
-        "pinyin": "ha gu lao",
-        "gloss": "toad, in local speech"
-      }
-    ],
-    "rev": 3,
-    "scope": "Name and what is not agreed",
-    "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and what is not agreed",
-        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the toad; the reasons and scents differ and the page says so",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Name and what is not agreed",
-        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: a summary of Huang Bai Zi's book gives the second name",
-        "evidenceIds": []
-      },
-      {
-        "rev": 3,
-        "origin": "approved",
-        "scope": "Name and what is not agreed",
-        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian's correction, 2026-12-29: the name is duck shit, not duck dung. Only that word changed.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hai-di-lao-zhen:definition",
-    "pageId": "hai-di-lao-zhen",
-    "sectionKey": "definition",
-    "label": "A needle from the sea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hai-di-lao-zhen"
-    },
-    "terms": [
-      {
-        "original": "海底捞针",
-        "pinyin": "hai di lao zhen",
-        "gloss": "to fish a needle from the bottom of the sea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name story and scent family",
-    "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name story and scent family",
-        "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the name read in the Phoenix Mountain article",
-        "evidenceIds": [
-          "EVIDENCE-FB241E2B910BB28657B02639"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:banpen",
-    "pageId": "hekai",
-    "sectionKey": "banpen",
-    "label": "Banpen, the corner that leans to Bulang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "班盆",
-        "pinyin": "Banpen",
-        "gloss": "also written Bangpen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Banpen village and its tea.",
-    "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Banpen village and its tea.",
-        "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-36A7C7822CB765643519F69D",
-          "EVIDENCE-FF817731E65A5F005CA15844",
-          "EVIDENCE-2A81E83B2502FA32CB1F4D12"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:lahu-story",
-    "pageId": "hekai",
-    "sectionKey": "lahu-story",
-    "label": "The people who came out of a gourd",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "厄莎",
-        "pinyin": "èshā",
-        "gloss": "Esha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lahu tradition, told as theirs.",
-    "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lahu tradition, told as theirs.",
-        "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
-        "evidenceIds": [
-          "EVIDENCE-D3B63D2483F03274AB10FE99",
-          "EVIDENCE-D620AD9AAB518C5DA1640ACC",
-          "EVIDENCE-A4EE04AB2EDFB20D8F80EB0C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:old-gardens",
-    "pageId": "hekai",
-    "sectionKey": "old-gardens",
-    "label": "A forest you can walk into",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼弄",
-        "pinyin": "Manlong",
-        "gloss": "a Lahu settlement with old gardens"
-      },
-      {
-        "original": "曼迈",
-        "pinyin": "Manmai",
-        "gloss": "a Lahu settlement with old gardens"
-      },
-      {
-        "original": "曼囡",
-        "pinyin": "Mannan",
-        "gloss": "a Lahu settlement with old gardens"
-      }
-    ],
-    "rev": 1,
-    "scope": "The old tea area and its villages.",
-    "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The old tea area and its villages.",
-        "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Area and settlements checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-BD75E28AFF74045AB60E8B4A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:old-gardens-why",
-    "pageId": "hekai",
-    "sectionKey": "old-gardens-why",
-    "label": "What separates old garden leaf from terrace leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Ancient garden against terrace samples, Yunnan wide.",
-    "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
-    "sourceIds": [
-      "zhang-puerh-raw-material-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ancient garden against terrace samples, Yunnan wide.",
-        "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Sample counts and theanine figures checked in the open paper.",
-        "evidenceIds": [
-          "EVIDENCE-C7783FA49FB190B61EA03BBF",
-          "EVIDENCE-30DDA06E28729E8104F63EAB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:people",
-    "pageId": "hekai",
-    "sectionKey": "people",
-    "label": "The Lahu and an older planting",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "拉祜",
-        "pinyin": "Lahu",
-        "gloss": "a mountain people of southwest Yunnan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Planting history and Lahu tea.",
-    "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39",
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Planting history and Lahu tea.",
-        "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources read and the wording follows them.",
-        "evidenceIds": [
-          "EVIDENCE-1A74A89C13C7856054872C33",
-          "EVIDENCE-B7A9B52EBDD2552F242420C8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:umbrella-trees",
-    "pageId": "hekai",
-    "sectionKey": "umbrella-trees",
-    "label": "Trees shaped by their pickers",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The form of Hekai's old trees.",
-    "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The form of Hekai's old trees.",
-        "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut, which gives the picking as the likely cause.",
-        "evidenceIds": [
-          "EVIDENCE-7A244E736BB93994C21395D2"
-        ]
       }
     ],
     "pageVisibility": "public"

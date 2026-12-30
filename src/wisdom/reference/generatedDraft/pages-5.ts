@@ -5,6 +5,95 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "fu-brick",
+    "slug": "fu-brick",
+    "kind": "leaf_grade",
+    "label": "Fu brick",
+    "visibility": "public",
+    "nativeName": "茯砖茶",
+    "classOf": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "xiang-2022",
+      "xiao-2022",
+      "yan-2026",
+      "zhao-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What sets Fu brick apart",
+        "sourceIds": [
+          "xiang-2022"
+        ]
+      },
+      {
+        "key": "raw-leaf-why",
+        "label": "Why the raw leaf matters to the flower",
+        "sourceIds": [
+          "zhao-2025"
+        ]
+      },
+      {
+        "key": "where-made",
+        "label": "Not only one province",
+        "sourceIds": [
+          "xiao-2022"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "xiao-2022",
+          "yan-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fuding",
+    "slug": "fuding",
+    "kind": "major_region",
+    "label": "Fuding",
+    "visibility": "public",
+    "nativeName": "福鼎",
+    "parentId": "fujian",
+    "leaf": "white",
+    "sourceIds": [
+      "baimudan-origin-2024"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Fuding is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-it-matters",
+        "label": "Why people value Fuding",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Fuding is known for",
+        "sourceIds": [
+          "baimudan-origin-2024"
+        ]
+      },
+      {
+        "key": "inside-fuding",
+        "label": "Taimu, Bailin and the other districts",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Fuding on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "fuding-da-bai",
     "slug": "fuding-da-bai",
     "kind": "cultivar",
@@ -880,53 +969,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gu-hua-cha",
-    "slug": "gu-hua-cha",
-    "kind": "leaf_grade",
-    "label": "Gu hua, autumn pu'er",
-    "visibility": "public",
-    "nativeName": "谷花茶",
-    "classOf": "puer",
-    "leaf": "sheng",
-    "sourceIds": [
-      "huang-2025",
-      "li-amino-2025",
-      "sina-gu-hua-cha-2015",
-      "wikipedia-zh-puer"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What gu hua means",
-        "sourceIds": [
-          "wikipedia-zh-puer"
-        ]
-      },
-      {
-        "key": "seasons",
-        "label": "Its place in the year",
-        "sourceIds": [
-          "wikipedia-zh-puer"
-        ]
-      },
-      {
-        "key": "dry-rice-story",
-        "label": "Named by the rice in the next field",
-        "sourceIds": [
-          "sina-gu-hua-cha-2015"
-        ]
-      },
-      {
-        "key": "season-why",
-        "label": "Why autumn leaf differs from spring",
-        "sourceIds": [
-          "huang-2025",
-          "li-amino-2025"
-        ]
       }
     ]
   }

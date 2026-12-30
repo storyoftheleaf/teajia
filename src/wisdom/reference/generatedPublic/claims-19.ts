@@ -3,6 +3,375 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "huoshan-huangya:yellowing-why",
+    "pageId": "huoshan-huangya",
+    "sectionKey": "yellowing-why",
+    "label": "Warmer, damper, shorter",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "huangya",
+        "huoshan"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One processing optimisation of Huoshan Huangya as reported in a 2025 paper",
+    "text": "How a maker sets the yellowing shows in the cup. In one trial on Huoshan Huangya, reported in a 2025 paper on another yellow tea, the leaf was yellowed warmer, damper and for less time: 34 degrees Celsius where it had been 20, 67 percent humidity where it had been 55, and 16 hours where it had been 48. Yellowness rose by 40.5 percent and sweetness by 43.2 percent. Several aroma compounds also sat at suitable levels, among them dimethyl sulfide, which can smell of cooked corn, and the floral geraniol and linalool. All three settings moved together, so the trial does not show which one did the most.",
+    "sourceIds": [
+      "pingyang-yellowing-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huqiu-township-anxi:huang-jin-gui-history",
+    "pageId": "huqiu-township-anxi",
+    "sectionKey": "huang-jin-gui-history",
+    "label": "Where Huang Jin Gui began",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huqiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄旦",
+        "pinyin": "huang dan",
+        "gloss": "the cultivar"
+      },
+      {
+        "original": "黄金桂",
+        "pinyin": "huang jin gui",
+        "gloss": "golden osmanthus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin legends of the cultivar.",
+    "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
+    "sourceIds": [
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huqiu-township-anxi:one-garden-why",
+    "pageId": "huqiu-township-anxi",
+    "sectionKey": "one-garden-why",
+    "label": "One garden, six bushes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huqiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "本山",
+        "pinyin": "ben shan",
+        "gloss": "Ben Shan"
+      },
+      {
+        "original": "梅占",
+        "pinyin": "mei zhan",
+        "gloss": "Mei Zhan"
+      },
+      {
+        "original": "大叶乌龙",
+        "pinyin": "da ye wu long",
+        "gloss": "Big Leaf Oolong"
+      },
+      {
+        "original": "毛蟹",
+        "pinyin": "mao xie",
+        "gloss": "Mao Xie"
+      }
+    ],
+    "rev": 1,
+    "scope": "Design of the six cultivar study.",
+    "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
+    "sourceIds": [
+      "wang-anxi-six-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huqiu-township-anxi:where-it-is",
+    "pageId": "huqiu-township-anxi",
+    "sectionKey": "where-it-is",
+    "label": "The town called Huqiu",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huqiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "湖邱",
+        "pinyin": "Hu Qiu",
+        "gloss": "lake mound"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and make-up.",
+    "text": "Huqiu is a town of Anxi county in southern Fujian. Its name began with the village where the town government sits, Hu Qiu, lake mound, a spot ringed by hills on four sides like a lake. It was later dressed up into the characters that echo Tiger Hill, the well known sight at Suzhou. Luoyan and Meizhuang are among its eighteen villages.",
+    "sourceIds": [
+      "wiki-huqiu-town-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "india:history",
+    "pageId": "india",
+    "sectionKey": "history",
+    "label": "How an industry was built",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Colonial founding of the industry and its labour",
+    "text": "The Singpho people of the north east were drinking tea from local plants before the British took an interest. The first British tea garden followed at Chabua in Upper Assam in 1837, and commercial making began with the Assam Tea Company around 1840. Between 1848 and 1851 Robert Fortune carried plants and skilled workers out of China. Most of the plants died, and the workers' skill mattered more. The plantations relied heavily on indentured labour, much of it women, often recruited by coercion or trickery.",
+    "sourceIds": [
+      "wikipedia-history-tea-india"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "india:known-for",
+    "pageId": "india",
+    "sectionKey": "known-for",
+    "label": "Three names, three landscapes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Character of Assam, Darjeeling and Nilgiri",
+    "text": "Three place names carry most of India's reputation. Assam is warm, low river country planted with its own large-leaf tea, the base of many strong red teas. Darjeeling is steep, cool hill country that grows mostly bushes of Chinese descent. The Nilgiris have two monsoons a year and spells of fog, and their brisk, fragrant tea goes largely into blends. Much of what the country grows it drinks itself, more than 70 percent of it.",
+    "sourceIds": [
+      "wikipedia-history-tea-india",
+      "wikipedia-nilgiri-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "india:two-teas-why",
+    "pageId": "india",
+    "sectionKey": "two-teas-why",
+    "label": "Two teas domesticated apart",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "DNA of sampled cultivated tea in China and India",
+    "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
+    "sourceIds": [
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "india:where-it-is",
+    "pageId": "india",
+    "sectionKey": "where-it-is",
+    "label": "Where India's tea grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "States and regions that grow tea",
+    "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
+    "sourceIds": [
+      "wikipedia-history-tea-india"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "insect-tea:definition",
+    "pageId": "insect-tea",
+    "sectionKey": "definition",
+    "label": "Yes, it is droppings",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "insect-tea"
+    },
+    "terms": [
+      {
+        "original": "虫茶",
+        "pinyin": "chóng chá",
+        "gloss": "insect tea"
+      },
+      {
+        "original": "虫屎茶",
+        "pinyin": "chóng shǐ chá",
+        "gloss": "insect shit tea"
+      },
+      {
+        "original": "龙珠茶",
+        "pinyin": "lóngzhū chá",
+        "gloss": "dragon pearl tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Insect tea looks like coarse black sand. Each grain is the dropping of a small caterpillar that has eaten nothing but leaves. In hot water the grains sink one by one and trail a thread of dark red behind them. The cup is clear and smooth, with a taste of old wood and medicine and hardly any bitterness.\n\nIn Guangxi people say it straight, chong shi cha, insect shit tea. Shops prefer dragon pearl tea.",
+    "sourceIds": [
+      "insect-tea-hawk-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "insect-tea:liubao",
+    "pageId": "insect-tea",
+    "sectionKey": "liubao",
+    "label": "The one that is really tea",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "insect-tea"
+    },
+    "terms": [
+      {
+        "original": "六堡虫屎茶",
+        "pinyin": "liùbǎo chóng shǐ chá",
+        "gloss": "Liubao insect shit tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In Liubao the insects eat tea. They like the old tea wife best, the late autumn leaf that lies in the loft for years. Nobody has to bring them. A family opens the basket, sees holes in the leaves and black grains underneath, and has two teas.\n\nThe insect there is a small brown moth, Hydrillodes repugnalis.",
+    "sourceIds": [
+      "liubao-insect-tea-2024",
+      "sina-lao-cha-po-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "insect-tea:making-story",
+    "pageId": "insect-tea",
+    "sectionKey": "making-story",
+    "label": "A basket nobody opened",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "insect-tea"
+    },
+    "terms": [
+      {
+        "original": "城步",
+        "pinyin": "chéngbù",
+        "gloss": "Chengbu, in Hunan"
+      },
+      {
+        "original": "三叶海棠",
+        "pinyin": "sānyè hǎitáng",
+        "gloss": "the crab apple whose leaves are used"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "It is a tea of the hill peoples of southern China, the Miao, the Dong and the Yao, where Hunan, Guizhou and Guangxi meet.\n\nIn the mountains of Chengbu, in Hunan, they don’t use tea leaves at all. They fill a basket or a barrel with the leaves of wild trees, a crab apple most of all, wet it with rice water and shut it away somewhere warm. Moths find it. Their eggs hatch, and the caterpillars eat until only the ribs of the leaves are left. What lies at the bottom is sieved, dried in the sun and roasted.\n\nNobody knows who first poured water on it. The usual guess is a family who opened an old basket, found the leaves gone and only black grains in their place, and couldn’t afford to throw them away. Chengbu says its tea was later sent to the emperor.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "insect-tea:science-why",
+    "pageId": "insect-tea",
+    "sectionKey": "science-why",
+    "label": "Fifty days of eating",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "insect-tea"
+    },
+    "terms": [
+      {
+        "original": "老鹰茶",
+        "pinyin": "lǎoyīng chá",
+        "gloss": "hawk tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 2026 researchers raised one of these caterpillars on hawk tea, the leaf of a wild laurel from the south-west. It needed fifty two or fifty three days to grow up, whatever it was given.\n\nBut it was fussy. They had made the same leaf four ways, like green tea, oolong, red tea and the old local way. On the green one more than a quarter of the caterpillars died in their first days, and the rest left much less behind. On the other three about nine in ten lived through that first stage.",
+    "sourceIds": [
+      "insect-tea-hawk-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "inzatsu-131:aroma-why",
+    "pageId": "inzatsu-131",
+    "sectionKey": "aroma-why",
+    "label": "The grape note",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "inzatsu-131"
+    },
+    "terms": [
+      {
+        "original": "そうふう",
+        "pinyin": "Sofu",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma compound and inheritance to Sofu",
+    "text": "Its child of note is Sofu, a cross with Yabukita in which Inzatsu 131 gave the pollen. Sofu smells unlike other Japanese tea, and in 2004 researchers traced this to methyl anthranilate, the compound that gives Concord grapes their smell. Of the Japanese cultivars they tested, Sofu alone had it. They then found it in Inzatsu 131 as well, and concluded that it had come down from the Assam side of the family. A later study added methyl jasmonate, a jasmine-like compound, to the explanation: the one gives the fruit, the other the flower.",
+    "sourceIds": [
+      "japan-volatiles-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "inzatsu-131:definition",
     "pageId": "inzatsu-131",
     "sectionKey": "definition",
@@ -572,368 +941,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The end came from the Ming founder. In 1391 Zhu Yuanzhang ordered Jianning to stop making dragon rounds, whose kneading and pressing into silver moulds weighed heavily on the people, and to send whole buds instead. He named four kinds of bud tea and set aside five hundred tea households, freed from forced labour, to grow them. Whole leaf tea was already widely drunk by then, and the order put an end to the court's demand for pressed cakes.",
     "sourceIds": [
       "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:where-it-is",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "where-it-is",
-    "label": "The old seat of northern Fujian",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "建州",
-        "pinyin": "Jianzhou",
-        "gloss": "the Tang prefecture"
-      },
-      {
-        "original": "建宁",
-        "pinyin": "Jianning",
-        "gloss": "the later prefecture name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Position and old name.",
-    "text": "Jian'ou is a county level city of Nanping in northern Fujian, south east of the Wuyi range on the upper Min river. It was once Jianzhou, and the old name Jianning in court records points here too. It is the largest county level area in the province, with wide bamboo forest beside its tea and fruit.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53",
-      "wiki-jianou-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiang-hua-xiang:definition",
-    "pageId": "jiang-hua-xiang",
-    "sectionKey": "definition",
-    "label": "The ginger flower scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jiang-hua-xiang"
-    },
-    "terms": [
-      {
-        "original": "姜花香",
-        "pinyin": "jiang hua xiang",
-        "gloss": "ginger flower fragrance"
-      },
-      {
-        "original": "姜母香",
-        "pinyin": "jiang mu xiang",
-        "gloss": "ginger root fragrance"
-      },
-      {
-        "original": "通天香",
-        "pinyin": "tong tian xiang",
-        "gloss": "fragrance that reaches the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, meaning and the strain named for it",
-    "text": "Jiang Hua Xiang is the ginger flower scent of Phoenix Dancong, one of the ten the trade counts. The flower is the white ginger lily, not the kitchen root. Some lists call the same scent Jiang Mu Xiang, after mature ginger root, for the light warmth some people find in the liquor, while others keep the root and the flower apart as different bushes. Tong Tian Xiang, the scent that reaches the sky, is the strain most often named for it.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiang-hua-xiang:strains",
-    "pageId": "jiang-hua-xiang",
-    "sectionKey": "strains",
-    "label": "Two plants behind one scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jiang-hua-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two strains in one isotope study",
-    "text": "A 2025 study compared twelve Dancong plants and placed two of them under ginger flower: Xia Pu Jiang Xiang and Nan Jiang Xiang. They fell into one group with the orchid plant Zhi Lan Xiang, apart from the gardenia bushes. The measure was the balance of light and heavy atoms in the leaf, which is used to tell where and how a tea grew, so it shows likeness and not family.",
-    "sourceIds": [
-      "liu-isotope-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:beside-yiwu",
-    "pageId": "jiangcheng",
-    "sectionKey": "beside-yiwu",
-    "label": "Next door to Yiwu",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Trade with neighbouring Yiwu",
-    "text": "Jiangcheng borders the old tea mountains of Xishuangbanna on their north side, and some of its leaf crosses that line. One writer on Yiwu noted that terrace tea brought in from Jiangcheng was cheap enough to keep down the price of Yiwu's own. So the two places meet in the market as well as on the map, though the old reputation belongs to Yiwu and its mountains and not to the county next door.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:land",
-    "pageId": "jiangcheng",
-    "sectionKey": "land",
-    "label": "Warm, wet and mixed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "整董",
-        "pinyin": "Zhěngdǒng",
-        "gloss": "Zhengdong town"
-      }
-    ],
-    "rev": 1,
-    "scope": "County-wide climate and crops",
-    "text": "The county lies at the tail end of the Wuliang mountains, falling from about 2,200 metres to river valleys not much above 300. It is warm and wet, near 19 degrees Celsius on average, with around 2,000 mm of rain a year and no frost. Tea is one crop among many here, beside rubber, coffee, rice, corn and bananas. Zhengdong, one of its towns, is home to a herd of about 44 wild Asian elephants.",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:places-why",
-    "pageId": "jiangcheng",
-    "sectionKey": "places-why",
-    "label": "How much can a county explain?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One study of 26 mountains across Pu'er City; not a test of Jiangcheng",
-    "text": "Jiangcheng is a county, not a mountain, so what does a county's name tell you about a tea? A 2024 study asked something close to that. It took raw pu'er from 26 tea mountains across Pu'er City, all made with the same settings, and measured 225 aroma compounds. County turned out to matter more than latitude, longitude or height for the type of aroma a tea had. The authors suspect that is partly people: growers in one county tend their trees in similar ways. Yet all four factors together explained only about 37% of the differences in aroma. The rest has to come from somewhere closer to the leaf, such as the trees themselves and the garden they stand in.",
-    "sourceIds": [
-      "puer-mountain-aroma-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:stone-lion-story",
-    "pageId": "jiangcheng",
-    "sectionKey": "stone-lion-story",
-    "label": "The stone lion on the hill",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狮子梁",
-        "pinyin": "shīzi liáng",
-        "gloss": "Lion Ridge"
-      },
-      {
-        "original": "敬昌号",
-        "pinyin": "jìngchāng hào",
-        "gloss": "Jingchang"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two tea houses of Jiangcheng, from one local history.",
-    "text": "Old Jiangcheng cakes are famous for being soft. The tea from the Jingchang house is so fine in the mouth that it seems to melt.\n\nIn the 1920s this small border town was rich. Mule and ox trains filled the main street, and the tea went by boat down the Lixian river to Vietnam and on to Hong Kong. Li Yangyao sent out tea and brought back kerosene lamps, umbrellas, flashlights and gramophones. He had his house painted and carved by the best men in town.\n\nThen he and his son wanted to be the greatest family on the street. They had a lion cut from stone and set it on the ridge above the town, to press down everyone else. The ridge is still called Lion Ridge. Li died in 1931, his son a few years later, and the family sank. In the 1960s, when the ridge was dug away for a public hall, the lion's body came out of the ground. The head was gone.\n\nAnother house, Tongxingchang, went in about 1942. A servant was looking for something at night with a burning pine stick, and the tea caught. The back building was full of loose leaf, and it burned for three days. Eight folding iron chairs from Vietnam were all that came through.\n\nBy then the trade was over anyway. Japan had taken Indochina, the river road was cut, and the tea gardens went wild.",
-    "sourceIds": [
-      "sina-jiangcheng-houses-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:where-it-is",
-    "pageId": "jiangcheng",
-    "sectionKey": "where-it-is",
-    "label": "Where Jiangcheng is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "江城",
-        "pinyin": "Jiāngchéng",
-        "gloss": "river town"
-      },
-      {
-        "original": "李仙江",
-        "pinyin": "Lǐxiān Jiāng",
-        "gloss": "Lixian River"
-      },
-      {
-        "original": "曼老江",
-        "pinyin": "Mànlǎo Jiāng",
-        "gloss": "Manlao River"
-      },
-      {
-        "original": "勐野江",
-        "pinyin": "Měngyě Jiāng",
-        "gloss": "Mengye River"
-      },
-      {
-        "original": "一城连三国",
-        "pinyin": "yī chéng lián sān guó",
-        "gloss": "one town joining three countries"
-      }
-    ],
-    "rev": 1,
-    "scope": "The county, its name and borders",
-    "text": "Jiangcheng, river town, is a county of Pu'er City in the far south of Yunnan. It takes its name from the three rivers around it, the Lixian, the Manlao and the Mengye. It is the only county in China that borders both Laos and Vietnam, so people call it one town joining three countries. The county was set up in 1929 from parts of Ning'er, Mojiang and Yuanjiang, and is now a Hani and Yi autonomous county.",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020",
-      "zhwiki-jiangcheng-county-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jianyang:hares-fur-why",
-    "pageId": "jianyang",
-    "sectionKey": "hares-fur-why",
-    "label": "Why the glaze grows fur",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianyang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jian ware glaze",
-    "text": "The lines are not painted. The potters used local clay rich in iron, and mixed the glaze from much the same clay with wood ash to make it melt. At about 1,300 degrees the molten glaze separates, excess iron is forced out of it, and the pattern called hare's fur appears. The glaze is also on the move: where a bowl stood tilted in the kiln, it ran down the side in drips and pooled, and stayed that way when it cooled. The kiln decided the pattern, which is why the effects fall at random and no potter could draw the same bowl twice.",
-    "sourceIds": [
-      "wikipedia-en-jian-ware-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jianyang:jian-ware",
-    "pageId": "jianyang",
-    "sectionKey": "jian-ware",
-    "label": "The black bowls of Shuiji",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianyang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "水吉",
-        "pinyin": "Shuiji",
-        "gloss": "the town of the kilns"
-      },
-      {
-        "original": "建盏",
-        "pinyin": "jian zhan",
-        "gloss": "Jian tea bowl"
-      },
-      {
-        "original": "天目",
-        "pinyin": "tian mu",
-        "gloss": "tenmoku in Japanese"
-      }
-    ],
-    "rev": 1,
-    "scope": "Jian ware kilns at Shuiji",
-    "text": "At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls. In the Song dynasty people whisked tea and judged it in contests, and the experts at these contests were fond of the black bowls, with glazes lined like rabbit fur or spotted like oil. The court and high officials valued them too, and kilns all over Fujian began to imitate them. Pale froth shows up well against a dark glaze. Japan knows this family of wares as tenmoku. Since the 1990s potters near Shuiji have been making the bowls again from the original clay.",
-    "sourceIds": [
-      "global-tea-hut-2018-05-p25",
-      "wikipedia-en-jian-ware-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jianyang:shui-xian-home",
-    "pageId": "jianyang",
-    "sectionKey": "shui-xian-home",
-    "label": "Home of Shui Xian",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianyang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "水仙白",
-        "pinyin": "Shui Xian bai",
-        "gloss": "Shui Xian white tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shui Xian origin and Shui Xian white",
-    "text": "The Shui Xian bush, now grown across Wuyi and beyond, is traced to Jianyang, and the first white tea made from it, Shui Xian Bai, was made here too. That white tea uses a big leaf better known for oolong, so it sits a little apart from the Silver Needle and White Peony made from the Da Bai bushes. ",
-    "sourceIds": [
-      "wikipedia-zh-jianyang-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jianyang:where-it-is",
-    "pageId": "jianyang",
-    "sectionKey": "where-it-is",
-    "label": "Where Jianyang is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianyang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "建阳",
-        "pinyin": "Jianyang",
-        "gloss": "the district"
-      }
-    ],
-    "rev": 1,
-    "scope": "district location and age",
-    "text": "Jianyang is a district of Nanping in northern Fujian, at the southern foot of the Wuyi Mountains. It was founded as a county in 205 and is counted among the earliest in the province. Wuyi's rock tea country lies to the north and Zhenghe to the east, so it is easy to pass over on the way to either. Its own claims are a tea bush, a white tea and a black bowl.",
-    "sourceIds": [
-      "wikipedia-zh-jianyang-2026"
     ],
     "reviewState": "approved"
   }

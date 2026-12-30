@@ -741,6 +741,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://teajia.com/wisdom/region/dayao-mountain</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://teajia.com/wisdom/region/dehong</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -1297,6 +1302,11 @@
   </url>
   <url>
     <loc>https://teajia.com/wisdom/region/saitama-prefecture</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://teajia.com/wisdom/region/sanjiang</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
   </url>

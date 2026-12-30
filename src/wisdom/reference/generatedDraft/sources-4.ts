@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "li-anthracnose-2026",
+    "publisher": "BMC Plant Biology",
+    "publisherRoleLabel": "Original research",
+    "title": "Multi-omics profiling of defense enzymes and phenylpropanoid regulation in Camellia sinensis post-Colletotrichum camelliae inoculation",
+    "author": "Min Li et al.",
+    "publishedDate": "2026-09",
+    "url": "https://doaj.org/article/71543c8dd74947f09437fa2ddd05dd4f"
+  },
+  {
+    "sourceId": "li-beauty-2023",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Chemical and Quality Analysis of Beauty Tea Processed from Fresh Leaves of Tieguanyin Variety with Different Puncturing Degrees",
+    "author": "Li M and others",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10178084/"
+  },
+  {
+    "sourceId": "li-cp-2021",
+    "publisher": "BMC Genomics",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparative chloroplast genomes: insights into the evolution of the chloroplast genome of Camellia sinensis and the phylogeny of Camellia",
+    "author": "Li Li, Yunfei Hu et al.",
+    "publishedDate": "2021-02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7912895/"
+  },
+  {
+    "sourceId": "li-pile-aroma-2024",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Exploring microbial and moist-heat effects on Pu-erh tea volatiles and understanding the methoxybenzene formation mechanism using molecular sensory science",
+    "author": "Li Tiehan and colleagues",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11231526/"
+  },
+  {
+    "sourceId": "li-water-2024",
+    "publisher": "MDPI Water",
+    "publisherRoleLabel": "Original research",
+    "title": "Estimation of Pollution Export Coefficients of Tea Farms and Its Application in Watershed Management",
+    "author": "Chia-Chun Ho and others",
+    "publishedDate": "2024",
+    "url": "https://www.mdpi.com/2073-4441/16/11/1603"
+  },
+  {
     "sourceId": "li-white-leaf-proteome-2011",
     "publisher": "Proteome Science",
     "publisherRoleLabel": "Original research",
@@ -129,6 +174,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Liu Zhi-Wei and colleagues",
     "publishedDate": "2017",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
+  },
+  {
+    "sourceId": "liubao-insect-tea-2024",
+    "publisher": "Food Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Liubao insect tea polyphenols ameliorate DSS-induced experimental colitis by protecting intestinal barrier and regulating intestinal microbiota",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://doi.org/10.1016/j.foodchem.2024.142156"
   },
   {
     "sourceId": "liubao-zhwiki",
@@ -698,6 +752,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm"
   },
   {
+    "sourceId": "peoples-daily-buyang-2019",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "Travel feature",
+    "title": "Buyang, a Dong village that smells of tea",
+    "author": "Wu Lianxun",
+    "publishedDate": "2019-11-15",
+    "url": "https://paper.people.com.cn/rmrbhwb/html/2019-11/15/content_1956041.htm"
+  },
+  {
     "sourceId": "peoples-daily-enshi-2023",
     "publisher": "People’s Daily",
     "publisherRoleLabel": "News report",
@@ -723,6 +786,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-02-24",
     "url": "https://paper.people.com.cn/hwbwap/html/2022-02/24/content_25904791.htm"
+  },
+  {
+    "sourceId": "peoples-digest-fei-xiaotong-2012",
+    "publisher": "People’s Digest",
+    "publisherRoleLabel": "Extract from a family memoir",
+    "title": "Fei Xiaotong: love buried deep in the Great Yao Mountains",
+    "author": "Fei Wan",
+    "publishedDate": "2012-07-01",
+    "url": "https://paper.people.com.cn/rmwz/html/2012-07/01/content_1101517.htm"
   },
   {
     "sourceId": "phoenix-mountain-wiki",
@@ -831,77 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835838/"
-  },
-  {
-    "sourceId": "puerh-aroma-regions-2025",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of primary aroma compounds in Pu-erh raw tea sourced from various regions using gas chromatography-mass spectrometry and headspace solid-phase microextraction",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11673521/"
-  },
-  {
-    "sourceId": "puerh-containers-2026",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "A novel perspective on the aging of raw Pu-erh tea: the impact of different storage containers on flavor quality",
-    "author": "Tian D and others",
-    "publishedDate": "2026-06",
-    "url": "https://europepmc.org/article/MED/42562509"
-  },
-  {
-    "sourceId": "puerh-origin-isotopes-foods-2024",
-    "publisher": "Foods (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Effects of Geographical Origin and Tree Age on the Stable Isotopes and Multi-Elements of Pu-erh Tea (Chen, Liao, Qian, Zou et al.)",
-    "author": "",
-    "publishedDate": "2024-02-02",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10855849/"
-  },
-  {
-    "sourceId": "puerh-origin-isotopes-sites-2024",
-    "publisher": "Foods (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Effects of Geographical Origin and Tree Age on the Stable Isotopes and Multi-Elements of Pu-erh Tea (Chen, Liao, Qian, Zou et al.)",
-    "author": "",
-    "publishedDate": "2024-02-02",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10855849/"
-  },
-  {
-    "sourceId": "purple-leaf-multiomics-2024",
-    "publisher": "Plants",
-    "publisherRoleLabel": "Original research",
-    "title": "Multi-Omics Research Accelerates the Clarification of the Formation Mechanism and the Influence of Leaf Color Variation in Tea Plants",
-    "author": "Yan-Gen Fan et al.",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857240/"
-  },
-  {
-    "sourceId": "qianjiazhai-laser-scan-2025",
-    "publisher": "Plants (MDPI)",
-    "publisherRoleLabel": "Original research",
-    "title": "Stand Structure Extraction and Analysis of Camellia taliensis Communities in Qianjiazhai, Ailao Mountain, China, Based on Backpack Laser Scanning",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://www.mdpi.com/2223-7747/14/16/2485"
-  },
-  {
-    "sourceId": "qidan-kinetics-2025",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Formation Mechanisms and Kinetic Modeling of Key Aroma Compounds During Qidan Tea Roasting",
-    "author": "Gao X and others",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191808/"
-  },
-  {
-    "sourceId": "qidan-roast-aroma-2024",
-    "publisher": "Foods (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Dynamic Changes in Qidan Aroma during Roasting: Characterization of Aroma Compounds and Their Kinetic Fitting (Wang, Duan, Song)",
-    "author": "",
-    "publishedDate": "2024-05-22",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11172064/"
   }
 ];

@@ -5,6 +5,225 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "keemun",
+    "slug": "keemun",
+    "kind": "tea_type",
+    "label": "Keemun (Qimen red tea)",
+    "visibility": "public",
+    "nativeName": "祁门红茶",
+    "parentId": "red",
+    "madeIn": [
+      "qimen"
+    ],
+    "leaf": "red-dark",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3",
+      "global-tea-hut-2017-06-p37",
+      "netease-keemun-origins",
+      "wiki-keemun-en",
+      "wiki-qihong-zh",
+      "xinhua-keemun-2023",
+      "xu-keemun-processing-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Keemun is",
+        "sourceIds": [
+          "wiki-keemun-en"
+        ]
+      },
+      {
+        "key": "leaf",
+        "label": "Many mountains and little sun",
+        "sourceIds": [
+          "xinhua-keemun-2023"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The two men behind Keemun",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p37",
+          "netease-keemun-origins",
+          "wiki-qihong-zh",
+          "xinhua-keemun-2023"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Why it is called gongfu",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p3"
+        ]
+      },
+      {
+        "key": "shapes",
+        "label": "Congou, Hao Ya and the newer shapes",
+        "sourceIds": [
+          "xu-keemun-processing-2023"
+        ]
+      },
+      {
+        "key": "shapes-why",
+        "label": "Same leaf, different scent",
+        "sourceIds": [
+          "xu-keemun-processing-2023"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "kirari-31",
+    "slug": "kirari-31",
+    "kind": "cultivar",
+    "label": "Kirari 31",
+    "visibility": "public",
+    "nativeName": "きらり31",
+    "growsIn": "miyazaki-prefecture",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Kirari 31 is",
+        "sourceIds": []
+      },
+      {
+        "key": "family",
+        "label": "Three generations of southern breeding",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "komakage",
+    "slug": "komakage",
+    "kind": "cultivar",
+    "label": "Komakage",
+    "visibility": "public",
+    "nativeName": "こまかげ",
+    "growsIn": "uji",
+    "leaf": "green",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Komakage is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "name-history",
+        "label": "Tea seeds in a horse’s hoofprints",
+        "sourceIds": []
+      },
+      {
+        "key": "kyoto-list-history",
+        "label": "On the Kyoto list of 1954",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "korean-green-tea",
+    "slug": "korean-green-tea",
+    "kind": "tea_type",
+    "label": "Korean green tea",
+    "visibility": "public",
+    "nativeName": "녹차",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27",
+      "wikipedia-cho-ui",
+      "wikipedia-chong-yagyong",
+      "wikipedia-korean-tea",
+      "wikipedia-korean-tea-ceremony"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Korean green tea is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p27"
+        ]
+      },
+      {
+        "key": "forgotten",
+        "label": "A tea a king did not know",
+        "sourceIds": [
+          "wikipedia-korean-tea",
+          "wikipedia-korean-tea-ceremony"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The man who begged for tea in a poem",
+        "sourceIds": [
+          "wikipedia-cho-ui",
+          "wikipedia-chong-yagyong"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "koshun",
+    "slug": "koshun",
+    "kind": "cultivar",
+    "label": "Koshun",
+    "visibility": "public",
+    "nativeName": "香駿",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "coumarin-japan-green-tea-2009",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Koshun is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A pedigree that passed the test",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "cherry-leaf",
+        "label": "A trace of cherry leaf",
+        "sourceIds": [
+          "coumarin-japan-green-tea-2009"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "kunlu-mountain",
     "slug": "kunlu-mountain",
     "kind": "tea_area",
@@ -751,229 +970,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice-aged",
         "label": "What people often notice in aged Liu Bao",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "liubao-town",
-    "slug": "liubao-town",
-    "kind": "tea_area",
-    "label": "Liubao town",
-    "visibility": "public",
-    "nativeName": "六堡镇",
-    "parentId": "cangwu",
-    "leaf": "dark",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p17",
-      "global-tea-hut-2016-12-p43",
-      "global-tea-hut-2017-12-p15",
-      "global-tea-hut-2017-12-p29",
-      "wiki-liubao-town-zh",
-      "xiangcun-zhu-xuelan-2026",
-      "yao-liupao-2025"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A town of many villages",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p15",
-          "wiki-liubao-town-zh"
-        ]
-      },
-      {
-        "key": "black-stone-story",
-        "label": "The two trees at Black Stone",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p17"
-        ]
-      },
-      {
-        "key": "shanping-history",
-        "label": "The girl who was not meant to learn",
-        "sourceIds": [
-          "xiangcun-zhu-xuelan-2026"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Fog, sandy slopes and streams",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p15"
-        ]
-      },
-      {
-        "key": "named-places",
-        "label": "The names on old baskets",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p15",
-          "global-tea-hut-2017-12-p29"
-        ]
-      },
-      {
-        "key": "old-population",
-        "label": "The original Liubao bush",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p17",
-          "global-tea-hut-2017-12-p15"
-        ]
-      },
-      {
-        "key": "old-population-why",
-        "label": "A borrowed set of genes",
-        "sourceIds": [
-          "yao-liupao-2025"
-        ]
-      },
-      {
-        "key": "tea-street-history",
-        "label": "Hekou Street",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p43",
-          "global-tea-hut-2017-12-p29"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "long-jing-43",
-    "slug": "long-jing-43",
-    "kind": "cultivar",
-    "label": "Long Jing No. 43",
-    "visibility": "public",
-    "nativeName": "龙井43号",
-    "growsIn": "west-lake-hangzhou",
-    "leaf": "green",
-    "sourceIds": [
-      "longjing-peptides-2025",
-      "wang-2020-longjing43-genome"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Longjing 43 is",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "Why gardens plant it",
-        "sourceIds": [
-          "wang-2020-longjing43-genome"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "The clone and the crowd, measured",
-        "sourceIds": [
-          "longjing-peptides-2025"
-        ]
-      },
-      {
-        "key": "genome-why",
-        "label": "The bush whose genome was read",
-        "sourceIds": [
-          "wang-2020-longjing43-genome"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "long-jing-qunti-zhong",
-    "slug": "long-jing-qunti-zhong",
-    "kind": "cultivar",
-    "label": "Long Jing Qunti (seed grown population)",
-    "visibility": "public",
-    "nativeName": "龙井群体种",
-    "growsIn": "west-lake-hangzhou",
-    "leaf": "green",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023",
-      "longjing-altitude-2024",
-      "longjing-peptides-2025",
-      "wiki-xihu-longjing-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Qunti means",
-        "sourceIds": [
-          "wiki-xihu-longjing-zh"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why no two bushes match",
-        "sourceIds": [
-          "lei-biluochun-gwas-2023"
-        ]
-      },
-      {
-        "key": "leaf",
-        "label": "Beside Number 43",
-        "sourceIds": [
-          "longjing-altitude-2024",
-          "longjing-peptides-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "longjing",
-    "slug": "longjing",
-    "kind": "tea_type",
-    "label": "Longjing (Dragon Well)",
-    "visibility": "public",
-    "nativeName": "龙井",
-    "parentId": "green",
-    "madeIn": [
-      "west-lake-hangzhou"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2019-07-p49",
-      "longjing-flat-aroma-2024",
-      "wiki-longjing-zh",
-      "wiki-xihu-longjing-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Longjing is",
-        "sourceIds": [
-          "wiki-longjing-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "One pan, no rolling",
-        "sourceIds": [
-          "wiki-xihu-longjing-zh"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Temple tea to tribute",
-        "sourceIds": [
-          "global-tea-hut-2019-07-p49",
-          "wiki-longjing-zh"
-        ]
-      },
-      {
-        "key": "bushes",
-        "label": "Old seed bushes and Number 43",
-        "sourceIds": []
-      },
-      {
-        "key": "chestnut-why",
-        "label": "Where the chestnut smell comes from",
-        "sourceIds": [
-          "longjing-flat-aroma-2024"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
         "sourceIds": []
       }
     ]

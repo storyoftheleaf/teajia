@@ -5,6 +5,392 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "zairai",
+    "slug": "zairai",
+    "kind": "cultivar",
+    "label": "Zairai",
+    "visibility": "public",
+    "nativeName": "在来",
+    "growsIn": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p13",
+      "japan-ssr-parentage-2021",
+      "yabukita-snp-2019"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What zairai is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "seed-why",
+        "label": "Why no two bushes match",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "genetics-why",
+        "label": "Uji and Shizuoka seed teas differ",
+        "sourceIds": [
+          "japan-ssr-parentage-2021",
+          "yabukita-snp-2019"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How cuttings took over",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "global-tea-hut-2020-07-p13"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhangping-shui-xian",
+    "slug": "zhangping-shui-xian",
+    "kind": "tea_type",
+    "label": "Zhangping Shui Xian",
+    "visibility": "public",
+    "nativeName": "漳平水仙",
+    "parentId": "oolong",
+    "leaf": "oolong",
+    "sourceIds": [
+      "fujian-daily-zhangping-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The oolong in a paper packet",
+        "sourceIds": [
+          "fujian-daily-zhangping-2021"
+        ]
+      },
+      {
+        "key": "two-villages-story",
+        "label": "Two villages, one square",
+        "sourceIds": [
+          "fujian-daily-zhangping-2021"
+        ]
+      },
+      {
+        "key": "half-day-sun",
+        "label": "Half a day of sun",
+        "sourceIds": [
+          "fujian-daily-zhangping-2021"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhao-an-county-fujian",
+    "slug": "zhao-an-county-fujian",
+    "kind": "tea_area",
+    "label": "Zhao'an",
+    "visibility": "public",
+    "nativeName": "诏安县",
+    "parentId": "fujian",
+    "leaf": "oolong",
+    "sourceIds": [
+      "wiki-baxian-zh",
+      "wiki-zhaoan-zh",
+      "zhaoan-baxian-turning-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The southern tip of Fujian",
+        "sourceIds": [
+          "wiki-zhaoan-zh"
+        ]
+      },
+      {
+        "key": "baxian-bush-history",
+        "label": "Home of the Ba Xian bush",
+        "sourceIds": [
+          "wiki-baxian-zh"
+        ]
+      },
+      {
+        "key": "turning-why",
+        "label": "What harder turning does",
+        "sourceIds": [
+          "zhaoan-baxian-turning-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhejiang",
+    "slug": "zhejiang",
+    "kind": "major_region",
+    "label": "Zhejiang",
+    "visibility": "public",
+    "nativeName": "浙江",
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-en-anji-bai-cha-2026",
+      "wikipedia-en-zhejiang-2026",
+      "wikipedia-longjing-en",
+      "wikipedia-zh-zhejiang-2026",
+      "zisun-zhwiki"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Hills behind a long coast",
+        "sourceIds": [
+          "wikipedia-en-zhejiang-2026"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "A green tea province",
+        "sourceIds": [
+          "wikipedia-en-anji-bai-cha-2026",
+          "wikipedia-longjing-en"
+        ]
+      },
+      {
+        "key": "lu-yu-history",
+        "label": "Where the first book of tea was finished",
+        "sourceIds": [
+          "wikipedia-zh-zhejiang-2026",
+          "zisun-zhwiki"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhen-pin",
+    "slug": "zhen-pin",
+    "kind": "leaf_grade",
+    "label": "Zhen Pin",
+    "visibility": "draft",
+    "nativeName": "珍品",
+    "parentId": "tieguanyin",
+    "classOf": "tieguanyin",
+    "leaf": "oolong-rolled",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhen Pin means",
+        "sourceIds": []
+      },
+      {
+        "key": "how-graded",
+        "label": "How Tieguanyin is graded",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-sits",
+        "label": "Where Zhen Pin sits",
+        "sourceIds": []
+      },
+      {
+        "key": "names-vary",
+        "label": "Grade names vary by seller",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhenghe",
+    "slug": "zhenghe",
+    "kind": "major_region",
+    "label": "Zhenghe",
+    "visibility": "public",
+    "nativeName": "政和",
+    "parentId": "fujian",
+    "leaf": "white",
+    "sourceIds": [
+      "wikipedia-zh-zhenghe-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Zhenghe is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Zhenghe is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "zhenghe-and-fuding",
+        "label": "Zhenghe and Fuding",
+        "sourceIds": []
+      },
+      {
+        "key": "zhenghe-gongfu",
+        "label": "Zhenghe Gongfu",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Zhenghe's tea story is told",
+        "sourceIds": [
+          "wikipedia-zh-zhenghe-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhenghe-da-bai",
+    "slug": "zhenghe-da-bai",
+    "kind": "cultivar",
+    "label": "Zhenghe Da Bai",
+    "visibility": "public",
+    "nativeName": "政和大白茶",
+    "growsIn": "zhenghe",
+    "leaf": "white",
+    "sourceIds": [
+      "fddh-genome-2026",
+      "fujian-white-cultivars-2026",
+      "tea-shoot-angle-2021",
+      "triploid-leaf-2023",
+      "wikipedia-fuding-dabai-2026",
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhenghe Da Bai is",
+        "sourceIds": [
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "Where it came from",
+        "sourceIds": [
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "triploid-why",
+        "label": "Three sets of chromosomes",
+        "sourceIds": [
+          "triploid-leaf-2023"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "How it stands in the garden",
+        "sourceIds": [
+          "tea-shoot-angle-2021",
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Not to be confused with",
+        "sourceIds": [
+          "fddh-genome-2026",
+          "fujian-white-cultivars-2026",
+          "wikipedia-fuding-dabai-2026"
+        ]
+      },
+      {
+        "key": "white-tea-why",
+        "label": "Why its white tea runs darker",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhengyan-area-wuyi",
+    "slug": "zhengyan-area-wuyi",
+    "kind": "tea_area",
+    "label": "Zhengyan, the rock core",
+    "visibility": "public",
+    "nativeName": "正岩",
+    "parentId": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p19",
+      "global-tea-hut-2019-09-p37",
+      "jia-rhizosphere-2025",
+      "lin-elements-2026",
+      "ye-rock-zones-2024",
+      "zhang-wuyi-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhengyan means",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p37",
+          "ye-rock-zones-2024"
+        ]
+      },
+      {
+        "key": "pits-and-gullies",
+        "label": "Three pits and two streams",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      },
+      {
+        "key": "the-ground",
+        "label": "Cliffs, gravel and shade",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      },
+      {
+        "key": "soil-why",
+        "label": "What the soil studies find",
+        "sourceIds": [
+          "jia-rhizosphere-2025",
+          "lin-elements-2026",
+          "ye-rock-zones-2024"
+        ]
+      },
+      {
+        "key": "same-hand-why",
+        "label": "The same maker, four places",
+        "sourceIds": [
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "the-line",
+        "label": "Where the line runs",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p19",
+          "global-tea-hut-2019-09-p37"
+        ]
+      }
+    ]
+  },
+  {
     "id": "zhi-lan-xiang",
     "slug": "zhi-lan-xiang",
     "kind": "cultivar",

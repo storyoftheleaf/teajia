@@ -302,6 +302,15 @@
     "nativeName": "六堡茶"
   },
   {
+    "id": "longji-tea",
+    "parent": "green",
+    "word": "Longji tea",
+    "names": [
+      "Longji tea"
+    ],
+    "nativeName": "龙脊茶"
+  },
+  {
     "id": "longjing",
     "parent": "green",
     "word": "Longjing",

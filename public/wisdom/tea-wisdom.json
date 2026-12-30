@@ -8,7 +8,7 @@
     "contact": "hello@teajia.com",
     "counts": {
       "cultivars": 110,
-      "regions": 208,
+      "regions": 210,
       "teaVarieties": 316,
       "producers": 10,
       "styles": 10,
@@ -412,6 +412,15 @@
       "altitude": "About 600 to 2,000 metres",
       "climate": "Cool dry winters, a heavy monsoon and frequent cloud.",
       "description": "Himalayan hill country growing mostly China type bushes, picked in four flushes."
+    },
+    {
+      "id": "dayao-mountain",
+      "name": "Dayao Mountain",
+      "country": "China",
+      "province": "Guangxi",
+      "altitude": "Peaks near 2,000 metres",
+      "climate": null,
+      "description": "A steep forested mountain in central Guangxi where the Yao pick wild tea."
     },
     {
       "id": "dehong",
@@ -1361,6 +1370,15 @@
       "altitude": null,
       "climate": "Cool for tea, with frost in winter.",
       "description": "Home of Sayama tea, grown on volcanic loam northwest of Tokyo."
+    },
+    {
+      "id": "sanjiang",
+      "name": "Sanjiang",
+      "country": "China",
+      "province": "Guangxi",
+      "altitude": null,
+      "climate": null,
+      "description": "A Dong county in northern Guangxi known for very early spring green tea and for oil tea."
     },
     {
       "id": "shan-lin-xi-nantou",

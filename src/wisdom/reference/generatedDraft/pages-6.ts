@@ -5,6 +5,53 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "gu-hua-cha",
+    "slug": "gu-hua-cha",
+    "kind": "leaf_grade",
+    "label": "Gu hua, autumn pu'er",
+    "visibility": "public",
+    "nativeName": "谷花茶",
+    "classOf": "puer",
+    "leaf": "sheng",
+    "sourceIds": [
+      "huang-2025",
+      "li-amino-2025",
+      "sina-gu-hua-cha-2015",
+      "wikipedia-zh-puer"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What gu hua means",
+        "sourceIds": [
+          "wikipedia-zh-puer"
+        ]
+      },
+      {
+        "key": "seasons",
+        "label": "Its place in the year",
+        "sourceIds": [
+          "wikipedia-zh-puer"
+        ]
+      },
+      {
+        "key": "dry-rice-story",
+        "label": "Named by the rice in the next field",
+        "sourceIds": [
+          "sina-gu-hua-cha-2015"
+        ]
+      },
+      {
+        "key": "season-why",
+        "label": "Why autumn leaf differs from spring",
+        "sourceIds": [
+          "huang-2025",
+          "li-amino-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "guafengzhai",
     "slug": "guafengzhai",
     "kind": "tea_area",
@@ -866,120 +913,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Hsinchu on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "hua-juan",
-    "slug": "hua-juan",
-    "kind": "leaf_grade",
-    "label": "Hua juan, the Anhua rolled logs",
-    "visibility": "public",
-    "nativeName": "花卷茶",
-    "parentId": "anhua-dark",
-    "classOf": "anhua-dark",
-    "sourceIds": [
-      "global-tea-hut-2019-04-p33",
-      "global-tea-hut-2019-04-p39",
-      "global-tea-hut-2019-04-p4",
-      "global-tea-hut-2019-04-p51",
-      "national-geographic-china-anhua-2015",
-      "xia-aroma-2026",
-      "xia-taste-2026",
-      "xinhua-palace-tea-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What a hua juan is",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p33",
-          "xia-aroma-2026"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How a log is pressed",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p4"
-        ]
-      },
-      {
-        "key": "rolls-history",
-        "label": "Stopped and recovered",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p33",
-          "global-tea-hut-2019-04-p51"
-        ]
-      },
-      {
-        "key": "basket-name",
-        "label": "The name on the basket",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p39",
-          "national-geographic-china-anhua-2015"
-        ]
-      },
-      {
-        "key": "palace-tea",
-        "label": "The emperor’s tea with the wrong label",
-        "sourceIds": [
-          "xinhua-palace-tea-2021"
-        ]
-      },
-      {
-        "key": "storage-why",
-        "label": "Why a log changes over the years",
-        "sourceIds": [
-          "xia-aroma-2026",
-          "xia-taste-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p4",
-          "xia-aroma-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hualien-county",
-    "slug": "hualien-county",
-    "kind": "tea_area",
-    "label": "Hualien",
-    "visibility": "public",
-    "nativeName": "花蓮",
-    "parentId": "taiwan",
-    "leaf": "red",
-    "sourceIds": [
-      "wikipedia-zh-hualien",
-      "wikipedia-zh-ruisui"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "The long east coast county",
-        "sourceIds": [
-          "wikipedia-zh-hualien",
-          "wikipedia-zh-ruisui"
-        ]
-      },
-      {
-        "key": "wuhe-history",
-        "label": "A tea terrace from 1973",
-        "sourceIds": [
-          "wikipedia-zh-ruisui"
-        ]
-      },
-      {
-        "key": "honey-red",
-        "label": "Honey scented red tea",
-        "sourceIds": [
-          "wikipedia-zh-ruisui"
-        ]
       }
     ]
   }

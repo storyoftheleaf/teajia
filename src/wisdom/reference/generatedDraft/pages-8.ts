@@ -5,6 +5,155 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "jiangcheng",
+    "slug": "jiangcheng",
+    "kind": "tea_area",
+    "label": "Jiangcheng",
+    "visibility": "public",
+    "nativeName": "江城",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "cao-jiangcheng-plants-2020",
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2018-06-p37",
+      "puer-mountain-aroma-2024",
+      "sina-jiangcheng-houses-2014",
+      "zhwiki-jiangcheng-county-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Jiangcheng is",
+        "sourceIds": [
+          "cao-jiangcheng-plants-2020",
+          "zhwiki-jiangcheng-county-2026"
+        ]
+      },
+      {
+        "key": "stone-lion-story",
+        "label": "The stone lion on the hill",
+        "sourceIds": [
+          "sina-jiangcheng-houses-2014"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Warm, wet and mixed",
+        "sourceIds": [
+          "cao-jiangcheng-plants-2020"
+        ]
+      },
+      {
+        "key": "beside-yiwu",
+        "label": "Next door to Yiwu",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p25",
+          "global-tea-hut-2018-06-p37"
+        ]
+      },
+      {
+        "key": "places-why",
+        "label": "How much can a county explain?",
+        "sourceIds": [
+          "puer-mountain-aroma-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jianyang",
+    "slug": "jianyang",
+    "kind": "tea_area",
+    "label": "Jianyang",
+    "visibility": "public",
+    "nativeName": "建阳",
+    "parentId": "fujian",
+    "leaf": "white",
+    "sourceIds": [
+      "global-tea-hut-2018-05-p25",
+      "wikipedia-en-jian-ware-2026",
+      "wikipedia-zh-jianyang-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Jianyang is",
+        "sourceIds": [
+          "wikipedia-zh-jianyang-2026"
+        ]
+      },
+      {
+        "key": "shui-xian-home",
+        "label": "Home of Shui Xian",
+        "sourceIds": [
+          "wikipedia-zh-jianyang-2026"
+        ]
+      },
+      {
+        "key": "zhangdun-gong-mei",
+        "label": "Zhangdun and Gong Mei",
+        "sourceIds": [
+          "wikipedia-zh-jianyang-2026"
+        ]
+      },
+      {
+        "key": "jian-ware",
+        "label": "The black bowls of Shuiji",
+        "sourceIds": [
+          "global-tea-hut-2018-05-p25",
+          "wikipedia-en-jian-ware-2026"
+        ]
+      },
+      {
+        "key": "hares-fur-why",
+        "label": "Why the glaze grows fur",
+        "sourceIds": [
+          "wikipedia-en-jian-ware-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jilong-kan",
+    "slug": "jilong-kan",
+    "kind": "cultivar",
+    "label": "Jilong Kan",
+    "visibility": "public",
+    "nativeName": "鸡笼刊",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "An orchid strain named for its shape",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast",
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "name",
+        "label": "A tree that looks like a coop",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "relatives-why",
+        "label": "Its nearest match on paper",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jin-jun-mei",
     "slug": "jin-jun-mei",
     "kind": "tea_type",
@@ -761,225 +910,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "cao-1998"
         ]
-      }
-    ]
-  },
-  {
-    "id": "keemun",
-    "slug": "keemun",
-    "kind": "tea_type",
-    "label": "Keemun (Qimen red tea)",
-    "visibility": "public",
-    "nativeName": "祁门红茶",
-    "parentId": "red",
-    "madeIn": [
-      "qimen"
-    ],
-    "leaf": "red-dark",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3",
-      "global-tea-hut-2017-06-p37",
-      "netease-keemun-origins",
-      "wiki-keemun-en",
-      "wiki-qihong-zh",
-      "xinhua-keemun-2023",
-      "xu-keemun-processing-2023"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Keemun is",
-        "sourceIds": [
-          "wiki-keemun-en"
-        ]
-      },
-      {
-        "key": "leaf",
-        "label": "Many mountains and little sun",
-        "sourceIds": [
-          "xinhua-keemun-2023"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The two men behind Keemun",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p37",
-          "netease-keemun-origins",
-          "wiki-qihong-zh",
-          "xinhua-keemun-2023"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Why it is called gongfu",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p3"
-        ]
-      },
-      {
-        "key": "shapes",
-        "label": "Congou, Hao Ya and the newer shapes",
-        "sourceIds": [
-          "xu-keemun-processing-2023"
-        ]
-      },
-      {
-        "key": "shapes-why",
-        "label": "Same leaf, different scent",
-        "sourceIds": [
-          "xu-keemun-processing-2023"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "kirari-31",
-    "slug": "kirari-31",
-    "kind": "cultivar",
-    "label": "Kirari 31",
-    "visibility": "public",
-    "nativeName": "きらり31",
-    "growsIn": "miyazaki-prefecture",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Kirari 31 is",
-        "sourceIds": []
-      },
-      {
-        "key": "family",
-        "label": "Three generations of southern breeding",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "komakage",
-    "slug": "komakage",
-    "kind": "cultivar",
-    "label": "Komakage",
-    "visibility": "public",
-    "nativeName": "こまかげ",
-    "growsIn": "uji",
-    "leaf": "green",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Komakage is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "Tea seeds in a horse’s hoofprints",
-        "sourceIds": []
-      },
-      {
-        "key": "kyoto-list-history",
-        "label": "On the Kyoto list of 1954",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "korean-green-tea",
-    "slug": "korean-green-tea",
-    "kind": "tea_type",
-    "label": "Korean green tea",
-    "visibility": "public",
-    "nativeName": "녹차",
-    "parentId": "green",
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p27",
-      "wikipedia-cho-ui",
-      "wikipedia-chong-yagyong",
-      "wikipedia-korean-tea",
-      "wikipedia-korean-tea-ceremony"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Korean green tea is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p27"
-        ]
-      },
-      {
-        "key": "forgotten",
-        "label": "A tea a king did not know",
-        "sourceIds": [
-          "wikipedia-korean-tea",
-          "wikipedia-korean-tea-ceremony"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The man who begged for tea in a poem",
-        "sourceIds": [
-          "wikipedia-cho-ui",
-          "wikipedia-chong-yagyong"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "koshun",
-    "slug": "koshun",
-    "kind": "cultivar",
-    "label": "Koshun",
-    "visibility": "public",
-    "nativeName": "香駿",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "coumarin-japan-green-tea-2009",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Koshun is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A pedigree that passed the test",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "cherry-leaf",
-        "label": "A trace of cherry leaf",
-        "sourceIds": [
-          "coumarin-japan-green-tea-2009"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }
