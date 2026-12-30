@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sohu-yuhua-sixty-2019",
+    "publisher": "Nanjing tea fair report, on Sohu",
+    "publisherRoleLabel": "News feature",
+    "title": "Sixty years of Yuhua tea",
+    "author": "",
+    "publishedDate": "2019-05-03",
+    "url": "https://www.sohu.com/a/311610595_120010786"
+  },
+  {
     "sourceId": "sohu-zhangdun-revival-2023",
     "publisher": "A local report, on Sohu",
     "publisherRoleLabel": "Local report",
@@ -482,6 +491,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.udn.com/Kevin218/175149290"
   },
   {
+    "sourceId": "udn-guanxi-tea-works-2023",
+    "publisher": "A visitor’s blog, on UDN",
+    "publisherRoleLabel": "Visit report",
+    "title": "A visit to the old tea works in Guanxi, Hsinchu",
+    "author": "",
+    "publishedDate": "2023-04-13",
+    "url": "https://blog.udn.com/SmileTang/179036337"
+  },
+  {
     "sourceId": "unban-miang-2026",
     "publisher": "Foods",
     "publisherRoleLabel": "Original research",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E6%9D%89%E6%9E%97%E6%BA%AA"
-  },
-  {
-    "sourceId": "wiki-taiwan-tea-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiwanese tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Taiwanese_tea"
-  },
-  {
-    "sourceId": "wiki-wuyi-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Wuyi Mountains",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Wuyi_Mountains"
   }
 ];

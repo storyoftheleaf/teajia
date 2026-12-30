@@ -3,6 +3,45 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "liu-an:an-cha-wild",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-wild",
+    "label": "What wild means on An Cha",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "荒野",
+        "pinyin": "huang ye",
+        "gloss": "wild, often said of gardens left untended"
+      },
+      {
+        "original": "谷雨",
+        "pinyin": "gu yu",
+        "gloss": "Grain Rain, a solar term in late April"
+      }
+    ],
+    "rev": 1,
+    "scope": "The word wild on an An Cha label",
+    "text": "Wild is not one of the An Cha grades, and it has no fixed meaning on a basket. An old belief says the leaf comes from old mountain trees. A Luxi maker has said plainly that it does not: it is picked in the ten or so days around Grain Rain, in late April and early May. Where wild does appear, it often speaks of how a garden was kept, bushes that were planted and then left alone for some years. It does not date the bushes, and on its own it does not show that they were never planted.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "liu-an:basket",
     "pageId": "liu-an",
     "sectionKey": "basket",
@@ -898,60 +937,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Tea here grows on hills and low mountains of sandstone and shale, which break down into a loose, sandy, slightly acid soil. From autumn to spring the area is mostly wrapped in thick fog, and the higher western villages have a wide swing between day and night. Slope matters to local people. Leaf from ridges and hillsides is counted rich and fragrant, while leaf from flat fields fed with nitrogen comes out weak, and they call it tea from the belly of the fields.",
     "sourceIds": [
       "global-tea-hut-2017-12-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "liubao-town:named-places",
-    "pageId": "liubao-town",
-    "sectionKey": "named-places",
-    "label": "The names on old baskets",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "liubao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黑石",
-        "pinyin": "Hēishí",
-        "gloss": "black stone"
-      },
-      {
-        "original": "蘆荻",
-        "pinyin": "Lúdí",
-        "gloss": "reeds"
-      },
-      {
-        "original": "恭州",
-        "pinyin": "Gōngzhōu",
-        "gloss": "old name of eastern Yatang"
-      },
-      {
-        "original": "蝦鬥茶",
-        "pinyin": "xiā dòu chá",
-        "gloss": "shrimp fight tea"
-      },
-      {
-        "original": "下頭茶",
-        "pinyin": "xià tóu chá",
-        "gloss": "tea from down below"
-      },
-      {
-        "original": "双髻山",
-        "pinyin": "Shuāngjì shān",
-        "gloss": "Double Topknot Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Named growing spots inside the town",
-    "text": "Liubao sorted its own tea by place. The spots named most are Heishi, the black stone ground in Tangping, Ludi in Siliu, and Gongzhou in Buyi. All three count as strong teas, each in its own way. Xiadou, from the slopes of Shuangji Mountain, was praised for colour and aroma with a lighter taste. The characters mean shrimp fight, and they are a mistake: the tea was called Xiatou, from down below, and Cantonese buyers misheard it. The wrong name sold so well that nobody corrected it.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p15",
-      "global-tea-hut-2017-12-p29"
     ],
     "reviewState": "approved"
   }

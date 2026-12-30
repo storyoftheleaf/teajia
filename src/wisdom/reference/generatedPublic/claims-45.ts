@@ -3,6 +3,26 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "sheng:processing",
+    "pageId": "sheng",
+    "sectionKey": "processing",
+    "label": "From maocha to finished tea",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sheng Pu’er",
+    "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
+    "sourceIds": [
+      "teaguardian-raw-cooked-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "sheng:storage",
     "pageId": "sheng",
     "sectionKey": "storage",
@@ -924,34 +944,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Current factory practice in general",
     "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:rice-scent",
-    "pageId": "shou",
-    "sectionKey": "rice-scent",
-    "label": "A sticky rice scent",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "grade": "sticky-rice"
-    },
-    "terms": [
-      {
-        "original": "糯米香",
-        "pinyin": "nuòmǐ xiāng",
-        "gloss": "sticky rice scent"
-      }
-    ],
-    "rev": 2,
-    "scope": "Shou (ripe pu’er)",
-    "text": "Some ripe pu’er smells of cooked sticky rice. Most often that comes from nuomi xiang, a Yunnan herb whose leaves are added to the tea. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the pile can bring a popcorn note of its own, though a clear sticky rice scent usually means the herb.",
-    "sourceIds": [
-      "pu-erh-pile-microbiome-2025",
-      "wikipedia-puer"
-    ],
     "reviewState": "approved"
   }
 ];

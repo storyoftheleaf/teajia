@@ -5,6 +5,115 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huang-pian:definition",
+    "pageId": "huang-pian",
+    "sectionKey": "definition",
+    "label": "What huang pian is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [
+      {
+        "original": "黄片",
+        "pinyin": "huang pian",
+        "gloss": "yellow piece"
+      },
+      {
+        "original": "老黄片",
+        "pinyin": "lao huang pian",
+        "gloss": "old yellow piece"
+      }
+    ],
+    "rev": 1,
+    "scope": "The meaning of the term and its two uses.",
+    "text": "Huang pian means yellow piece. It is the name for the bigger, older leaves set apart from the rest of a tea when the rough leaf is sorted. The word covers two things: leaf that stayed on the tree until it was mature, and leaf that came out too yellow in the making. Both are judged against the tea in hand, so what one region sorts out, another picks on purpose, as Hunan does for its dark tea. It is most familiar from pu'er, where the sorted leaf is also pressed and sold as a tea of its own.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The meaning of the term and its two uses.",
+        "text": "Huang pian means yellow piece. It is the name for the bigger, older leaves set apart from the rest of a tea when the rough leaf is sorted. The word covers two things: leaf that stayed on the tree until it was mature, and leaf that came out too yellow in the making. Both are judged against the tea in hand, so what one region sorts out, another picks on purpose, as Hunan does for its dark tea. It is most familiar from pu'er, where the sorted leaf is also pressed and sold as a tea of its own.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut passage read in full; pu'er use agreed by several trade places",
+        "evidenceIds": [
+          "EVIDENCE-F8457298E7351B2414C55674"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-pian:leaf-age-why",
+    "pageId": "huang-pian",
+    "sectionKey": "leaf-age-why",
+    "label": "What changes as a leaf grows old",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chemistry of fresh leaf by position on the shoot; not a test of finished huang pian.",
+    "text": "A leaf's chemistry shifts with its place on the shoot. A 2016 study compared tea leaves from young to mature and found that nitrogen fell steadily, mainly because caffeine and amino acids dropped away. Soluble sugar fell as well, while starch built up. Less caffeine, which is bitter, fits the mild cup people describe in yellow leaf. The sweetness they also describe is harder to explain, because the mature leaf in that study had less free sugar than the young, not more. It may simply be easier to taste when there is less bitterness in the way. The study measured fresh leaf, not finished huang pian.",
+    "sourceIds": [
+      "li-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chemistry of fresh leaf by position on the shoot; not a test of finished huang pian.",
+        "text": "A leaf's chemistry shifts with its place on the shoot. A 2016 study compared tea leaves from young to mature and found that nitrogen fell steadily, mainly because caffeine and amino acids dropped away. Soluble sugar fell as well, while starch built up. Less caffeine, which is bitter, fits the mild cup people describe in yellow leaf. The sweetness they also describe is harder to explain, because the mature leaf in that study had less free sugar than the young, not more. It may simply be easier to taste when there is less bitterness in the way. The study measured fresh leaf, not finished huang pian.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: PubMed abstract read; inference is marked as such and the limit is stated",
+        "evidenceIds": [
+          "EVIDENCE-D86E295CA6D00BD206A13E71"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-pian:notice",
+    "pageId": "huang-pian",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "In huang pian people often notice a mild, sweet cup with little bitterness and a lighter body than the same tea made from young shoots.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions, not a promise for any lot.",
+        "text": "In huang pian people often notice a mild, sweet cup with little bitterness and a lighter body than the same tea made from young shoots.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four independent trade and drinker places agree on sweet, mild, low bitterness; endurance claim cut",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huang-pian:shennong-story",
     "pageId": "huang-pian",
     "sectionKey": "shennong-story",
@@ -834,121 +943,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-62474D28376E14940697A89C",
           "EVIDENCE-80811BF53FEB9C038A881BA0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huoshan-huangdacha:basket-story",
-    "pageId": "huoshan-huangdacha",
-    "sectionKey": "basket-story",
-    "label": "The men who trod the baskets",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "huoshan",
-        "jinzhai",
-        "yuexi",
-        "lu'an",
-        "anhui"
-      ],
-      "name_any": [
-        "huangdacha",
-        "huang da cha",
-        "big yellow",
-        "large yellow"
-      ]
-    },
-    "terms": [
-      {
-        "original": "踩簍子",
-        "pinyin": "cǎi lǒuzi",
-        "gloss": "treading the baskets"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "A man who grew up in Yuexi in the 1960s wrote down how it was done. Everyone picked together in the morning and worked the pans together in the afternoon, stirring with a brush of bamboo twigs a metre long. One woman, whom he called little grandmother, wasn’t much good at the pan. She dried the leaf over charcoal, and she was always the last to get home.\n\nThen it was sold to the state supply co-op, where it lay heaped up in a hot room for days and turned yellow.\n\nThe last fire was the hard one. It was June or July. The charcoal was burning with a flame, and two men lifted a big basket with twelve kilos of tea in it on and off the fire, turning the tea every few seconds. Sometimes it began to smoke, and they had to be quick, because nobody wants tea that tastes of smoke. While it was still hot they trod it down into bamboo baskets with their feet. It was baking inside and baking outside, and their faces were black. By the end of the season each of them had lost more than five kilos.\n\nIn 1985 the county brought out a green tea that sold for far more. The co-op was being reorganised as well, and it stopped buying the yellow. Young people there, he says, don’t know what it is any more.",
-    "sourceIds": [
-      "anqing-evening-huangdacha-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "A man who grew up in Yuexi in the 1960s wrote down how it was done. Everyone picked together in the morning and worked the pans together in the afternoon, stirring with a brush of bamboo twigs a metre long. One woman, whom he called little grandmother, wasn’t much good at the pan. She dried the leaf over charcoal, and she was always the last to get home.\n\nThen it was sold to the state supply co-op, where it lay heaped up in a hot room for days and turned yellow.\n\nThe last fire was the hard one. It was June or July. The charcoal was burning with a flame, and two men lifted a big basket with twelve kilos of tea in it on and off the fire, turning the tea every few seconds. Sometimes it began to smoke, and they had to be quick, because nobody wants tea that tastes of smoke. While it was still hot they trod it down into bamboo baskets with their feet. It was baking inside and baking outside, and their faces were black. By the end of the season each of them had lost more than five kilos.\n\nIn 1985 the county brought out a green tea that sold for far more. The co-op was being reorganised as well, and it stopped buying the yellow. Young people there, he says, don’t know what it is any more.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-B3D3CB76488E50FF8598D048",
-          "EVIDENCE-DE6F496DE0F67AB36A2FA44C",
-          "EVIDENCE-A8BD9B5CA527E4ECCD670E82"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "huoshan-huangdacha:definition",
-    "pageId": "huoshan-huangdacha",
-    "sectionKey": "definition",
-    "label": "Enough stalk to pole a boat",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "huoshan",
-        "jinzhai",
-        "yuexi",
-        "lu'an",
-        "anhui"
-      ],
-      "name_any": [
-        "huangdacha",
-        "huang da cha",
-        "big yellow",
-        "large yellow"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黃大茶",
-        "pinyin": "huáng dà chá",
-        "gloss": "big yellow tea"
-      },
-      {
-        "original": "鍋巴香",
-        "pinyin": "guōbā xiāng",
-        "gloss": "the smell of rice crust"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Most teas are proud of how small they are. This one is a bud with four or five leaves and the whole stalk, ten centimetres long or more. The people who grow it have a joke about it. The stalk can pole a boat, they say, and the leaf can wrap your salt.\n\nIt is a yellow tea from the Dabie Mountains in the west of Anhui, and the last fire is what makes it. The stalks go gold, the leaves go brown with a pale bloom on them, and everything snaps when you bend it. It smells of the crust at the bottom of the rice pot.",
-    "sourceIds": [
-      "anqing-evening-huangdacha-2023",
-      "tea-society-yellow-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Most teas are proud of how small they are. This one is a bud with four or five leaves and the whole stalk, ten centimetres long or more. The people who grow it have a joke about it. The stalk can pole a boat, they say, and the leaf can wrap your salt.\n\nIt is a yellow tea from the Dabie Mountains in the west of Anhui, and the last fire is what makes it. The stalks go gold, the leaves go brown with a pale bloom on them, and everything snaps when you bend it. It smells of the crust at the bottom of the rice pot.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-74EC20B283C1E0C7EE699362",
-          "EVIDENCE-070EF6DA3664372338A35ACB"
         ]
       }
     ],

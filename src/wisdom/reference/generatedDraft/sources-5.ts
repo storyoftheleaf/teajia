@@ -383,6 +383,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://paper.people.com.cn/rmrbhwb/html/2020-09/14/content_2008620.htm"
   },
   {
+    "sourceId": "peoples-daily-veterans-2013",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "News report",
+    "title": "Taiwan’s old soldiers",
+    "author": "",
+    "publishedDate": "2013-11-22",
+    "url": "https://paper.people.com.cn/rmrbhwb/html/2013-11/22/content_1328381.htm"
+  },
+  {
     "sourceId": "peoples-daily-yibang-steles-2022",
     "publisher": "People's Daily Overseas Edition",
     "publisherRoleLabel": "News report",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2015-10-18",
     "url": "https://blog.sina.com.cn/s/blog_142b3c34a0102w2kr.html"
-  },
-  {
-    "sourceId": "sina-huang-pian-2017",
-    "publisher": "Sina News",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Plain on the outside, gentle inside: yellow leaf",
-    "author": "",
-    "publishedDate": "2017-12-21",
-    "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html"
   }
 ];

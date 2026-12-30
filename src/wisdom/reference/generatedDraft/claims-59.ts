@@ -5,6 +5,53 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "oriental-beauty:beauty-history",
+    "pageId": "oriental-beauty",
+    "sectionKey": "beauty-history",
+    "label": "The queen in the name",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "oriental",
+        "dongfang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "膨风茶",
+        "pinyin": "pengfeng cha",
+        "gloss": "braggart's tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The naming legends, told as legend.",
+    "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
+    "sourceIds": [
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The naming legends, told as legend.",
+        "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both naming stories read in the refetched entry and marked as legend; agrees with the live Hsinchu page",
+        "evidenceIds": [
+          "EVIDENCE-5E6D6822C681B965BC51D407"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "oriental-beauty:definition",
     "pageId": "oriental-beauty",
     "sectionKey": "definition",
@@ -910,49 +957,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-F4A21463550ECEE9BEDD388F"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "phoenix-mountain:old-trees",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "old-trees",
-    "label": "The old trees",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古茶树",
-        "pinyin": "gǔ cháshù",
-        "gloss": "old tea tree"
-      },
-      {
-        "original": "宋种",
-        "pinyin": "Sòngzhǒng",
-        "gloss": "Song variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
-    "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
-        "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

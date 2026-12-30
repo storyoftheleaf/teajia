@@ -5,6 +5,60 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jinuo-mountain:story",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "story",
+    "label": "The people who were left behind",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "攸乐",
+        "pinyin": "yōulè",
+        "gloss": "Youle"
+      },
+      {
+        "original": "操腰",
+        "pinyin": "cāoyāo",
+        "gloss": "Caoyao"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
+    "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p41",
+      "jino-people-zhwiki",
+      "sina-jino-mountain"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
+        "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "evidenceIds": [
+          "EVIDENCE-01270B6FA3FF6B6E1833178A",
+          "EVIDENCE-A8FD7122811327628B68341A",
+          "EVIDENCE-625906A4FE1E6FB638F65957",
+          "EVIDENCE-F27E242C161462AE3AF22B4C",
+          "EVIDENCE-66AF31F99A215A0BBD1EDF51"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jinuo-mountain:where-it-is",
     "pageId": "jinuo-mountain",
     "sectionKey": "where-it-is",
@@ -918,52 +972,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-8107203531A1522EEB4E4FDE",
           "EVIDENCE-AF54AE7BD12FA5823B1D99ED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kagoshima-prefecture:where-it-is",
-    "pageId": "kagoshima-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Kagoshima is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kagoshima"
-      ]
-    },
-    "terms": [
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "shaded leaf dried flat, ground into matcha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Kagoshima Prefecture",
-    "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
-    "sourceIds": [
-      "wikipedia-en-kagoshima-prefecture-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Kagoshima Prefecture",
-        "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; 2024 and 2025 lead added from an opened entry",
-        "evidenceIds": [
-          "EVIDENCE-6AA17F998F212F8BC6889162",
-          "EVIDENCE-3103E46DF544A6C98C6F6773",
-          "EVIDENCE-CE097FBDA5886CCE0C8F1D27"
         ]
       }
     ],

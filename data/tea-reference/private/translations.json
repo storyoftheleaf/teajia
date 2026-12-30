@@ -62551,6 +62551,87 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "udn-guanxi-tea-works-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A visitor’s blog, on UDN",
+        "publisher_role_label": "Visit report",
+        "title": "A visit to the old tea works in Guanxi, Hsinchu",
+        "url": "https://blog.udn.com/SmileTang/179036337",
+        "published_date": "2023-04-13"
+      },
+      "original_title": "◎新竹◎臺紅茶業文化館. 關西老茶廠80年茶香飄揚不斷",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A52728589E71A809B1A14350",
+          "locator": {
+            "heading": "The antelopes",
+            "section": "The antelopes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a52728589e71a809b1a143502ec475d47e9afd18aea7b83050429f39fbf201e1",
+          "uses": [
+            {
+              "page_id": "hsinchu",
+              "section_key": "antelope-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "peoples-daily-veterans-2013",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People’s Daily Overseas Edition",
+        "publisher_role_label": "News report",
+        "title": "Taiwan’s old soldiers",
+        "url": "https://paper.people.com.cn/rmrbhwb/html/2013-11/22/content_1328381.htm",
+        "published_date": "2013-11-22"
+      },
+      "original_title": "荣民 台湾不该遗忘",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-702DB024CC96B147AC916705",
+          "locator": {
+            "heading": "The road",
+            "section": "The road",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "702db024cc96b147ac916705545e27c7d914e5c11a9587dd55e417554c2e3640",
+          "uses": [
+            {
+              "page_id": "nantou",
+              "section_key": "road-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E199F13432B4A17C520B8894",
+          "locator": {
+            "heading": "They stayed",
+            "section": "They stayed",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e199f13432b4a17c520b8894f129330bbcc0c35dc5857f5174edfe3752728098",
+          "uses": [
+            {
+              "page_id": "nantou",
+              "section_key": "road-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -79328,6 +79409,57 @@
       },
       "original": "请仙子（采茶）——认亲人（挑选茶叶）——日月辉（萎凋）——迎红叶（揉捻）——财入室（捂堆酵化）——复收张（再次包揉成形）——定终身（干燥定型）",
       "english": "Asking the fairies (picking), meeting the family (sorting), sun and moon shining (wilting), welcoming the red leaf (rolling), riches entering the room (heaping), gathering again (wrapping and rolling once more), settled for life (drying).",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A52728589E71A809B1A14350",
+      "source_id": "udn-guanxi-tea-works-2023",
+      "locator": {
+        "heading": "The antelopes",
+        "section": "The antelopes",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "搬運工人一見到外箱上有著兩隻羚羊的圖騰，就能立即判別是關西茶的木箱包裝",
+      "english": "As soon as the porters saw the two antelopes on a box, they knew it was tea from Guanxi.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-702DB024CC96B147AC916705",
+      "source_id": "peoples-daily-veterans-2013",
+      "locator": {
+        "heading": "The road",
+        "section": "The road",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "牺牲在这条路上的一共212人，平均一公里就有一条人命",
+      "english": "In all 212 people died on this road, about one life for every kilometre.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E199F13432B4A17C520B8894",
+      "source_id": "peoples-daily-veterans-2013",
+      "locator": {
+        "heading": "They stayed",
+        "section": "They stayed",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "他们在蛮荒的山地上开垦浇灌，种茶种果",
+      "english": "They cleared and watered the wild mountain land, and grew tea and fruit.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

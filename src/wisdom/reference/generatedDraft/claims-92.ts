@@ -5,6 +5,220 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "yunnan:regional-map",
+    "pageId": "yunnan",
+    "sectionKey": "regional-map",
+    "label": "A map of regions",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Yunnan Pu’er Regions",
+    "text": "Reference maps commonly begin with Xishuangbanna, Pu’er Prefecture, and Lincang, then move toward counties, mountain areas, villages, and local names. Xishuangbanna is often divided into eastern and western tea areas, while other production extends through Yunnan beyond those best-known centers.",
+    "sourceIds": [
+      "teadb-yunnan-overview"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yunnan Pu’er Regions",
+        "text": "Reference maps commonly begin with Xishuangbanna, Pu’er Prefecture, and Lincang, then move toward counties, mountain areas, villages, and local names. Xishuangbanna is often divided into eastern and western tea areas, while other production extends through Yunnan beyond those best-known centers.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-F9F875FFED47BD47BC79EC6C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yutakamidori:cold-why",
+    "pageId": "yutakamidori",
+    "sectionKey": "cold-why",
+    "label": "Why it belongs in the warm south",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yutakamidori"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Cold hardiness against Yabukita",
+    "text": "A tea bud hardens against frost through autumn and softens again towards spring, and cultivars keep different clocks. Researchers in Kagoshima froze buds of Yabukita and Yutakamidori week by week through 10 winters to follow this. Yabukita began hardening earlier and did it faster. It also needed stronger cold and longer days before it started to let go, and then let go more slowly. Yutakamidori is the readier of the two to wake. That gives an early crop where winters are mild, and leaves young growth open to a late cold night where they are not.",
+    "sourceIds": [
+      "tea-cold-hardiness-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cold hardiness against Yabukita",
+        "text": "A tea bud hardens against frost through autumn and softens again towards spring, and cultivars keep different clocks. Researchers in Kagoshima froze buds of Yabukita and Yutakamidori week by week through 10 winters to follow this. Yabukita began hardening earlier and did it faster. It also needed stronger cold and longer days before it started to let go, and then let go more slowly. Yutakamidori is the readier of the two to wake. That gives an early crop where winters are mild, and leaves young growth open to a late cold night where they are not.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Annals of Botany paper opened; weekly freezing tests over 10 years and both contrasts quoted",
+        "evidenceIds": [
+          "EVIDENCE-EB027D14816ACA1DE4DA0E37",
+          "EVIDENCE-7BDFA20AAD92E2D533AE2D92"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yutakamidori:definition",
+    "pageId": "yutakamidori",
+    "sectionKey": "definition",
+    "label": "What Yutakamidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yutakamidori"
+    },
+    "terms": [
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.\n\nThe name is rich, plentiful green. At first it was only Y-2, a number in a trial garden in Shizuoka. It was Kagoshima, in the far south, that gave it the name in 1966.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Season, share, home",
+        "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Share, earliness and region quoted from both sources",
+        "evidenceIds": [
+          "EVIDENCE-CE5DF3A9F333ADA5E32B8B0A",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
+          "EVIDENCE-9BC85E85FBBCE18BFA3041B9"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.\n\nThe name is rich, plentiful green. At first it was only Y-2, a number in a trial garden in Shizuoka. It was Kagoshima, in the far south, that gave it the name in 1966.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": [
+          "EVIDENCE-CE5DF3A9F333ADA5E32B8B0A",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
+          "EVIDENCE-9BC85E85FBBCE18BFA3041B9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yutakamidori:parentage",
+    "pageId": "yutakamidori",
+    "sectionKey": "parentage",
+    "label": "A daughter of Asatsuyu",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yutakamidori"
+    },
+    "terms": [
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage",
+    "text": "Yutakamidori was selected from a seedling of Asatsuyu, one of the cultivars registered in 1953. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Parentage",
+        "text": "Yutakamidori was selected from a seedling of Asatsuyu, one of the cultivars registered in 1953. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Seedling origin and outcross both quoted; key renamed as too short for a why",
+        "evidenceIds": [
+          "EVIDENCE-4391B07EC3C9748F8AEE8E8D",
+          "EVIDENCE-6EF3309AF0CB0E9E85652EE0",
+          "EVIDENCE-23B8FE23A282226533821B67"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zairai:definition",
+    "pageId": "zairai",
+    "sectionKey": "definition",
+    "label": "What zairai is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zairai"
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning and kind",
+    "text": "Zairai, native, is Japan’s word for tea grown from seed, the mixed local bushes that filled the gardens before named cultivars. It is a way of propagating and a kind of population, not a cultivar. Within one plot, and even within one basket of fresh leaf, shoots can differ in size, shape and colour.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Meaning and kind",
+        "text": "Zairai, native, is Japan’s word for tea grown from seed, the mixed local bushes that filled the gardens before named cultivars. It is a way of propagating and a kind of population, not a cultivar. Within one plot, and even within one basket of fresh leaf, shoots can differ in size, shape and colour.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace description and the basket image both quoted",
+        "evidenceIds": [
+          "EVIDENCE-38CAAA579AFD2C913C8B3DCD",
+          "EVIDENCE-611766A5BF4DFD9C0DDF48C4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "zairai:genetics-why",
     "pageId": "zairai",
     "sectionKey": "genetics-why",
@@ -731,234 +945,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-CEF500EE4B3A810A0F1EB661",
           "EVIDENCE-9E9148ABE24ABB52D4657153",
           "EVIDENCE-B50ED1BDFE0C3D16BFAFACB3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe-da-bai:notice",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "white tea from this cultivar, not one lot",
-    "text": "In white tea from Zhenghe Da Bai people often notice a deeper coloured liquor and a smell that leans to herbs, wood and age more than to flowers and fruit.",
-    "sourceIds": [
-      "fujian-white-cultivars-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "white tea from this cultivar, not one lot",
-        "text": "In white tea from Zhenghe Da Bai people often notice a deeper coloured liquor and a smell that leans to herbs, wood and age more than to flowers and fruit.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Open sensory study read; bud shape and body claims removed as unsupported",
-        "evidenceIds": [
-          "EVIDENCE-A2E3DB2F0B4173AB8A9268B5",
-          "EVIDENCE-5B9A50EE25686A4CFC34F097"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe-da-bai:origin-history",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "origin-history",
-    "label": "Where it came from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "early history in Zhenghe",
-    "text": "Tieshan is agreed on as the home of the bush. The date is not. One reference has Zhenghe already replanting its gardens with the big white between 1851 and 1874, while the usual local telling puts the discovery of the first plant later, around 1880. Who found it is told in more than one way. From northern and eastern Fujian it was carried after 1960 into Guangdong, Zhejiang, Jiangxi, Anhui, Hunan and Sichuan.",
-    "sourceIds": [
-      "wikipedia-zhenghe-dabai-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "early history in Zhenghe",
-        "text": "Tieshan is agreed on as the home of the bush. The date is not. One reference has Zhenghe already replanting its gardens with the big white between 1851 and 1874, while the usual local telling puts the discovery of the first plant later, around 1880. Who found it is told in more than one way. From northern and eastern Fujian it was carried after 1960 into Guangdong, Zhejiang, Jiangxi, Anhui, Hunan and Sichuan.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both datings given, so it agrees with the live Zhenghe page",
-        "evidenceIds": [
-          "EVIDENCE-596564989019101783CDCFE9",
-          "EVIDENCE-2F1EC2E3C8D24B2F5B38E84A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe-da-bai:plant",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "plant",
-    "label": "How it stands in the garden",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "habit, leaf, hardiness",
-    "text": "It grows tall for a tea bush, with branches that stand up instead of spreading. The leaves are oval, deep green, glossy and downy, and the yield is high. It takes cold and drought well and is weak against leafhoppers and red spider mites. Its spring comes after that of the Fuding bushes.",
-    "sourceIds": [
-      "tea-shoot-angle-2021",
-      "wikipedia-zhenghe-dabai-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "habit, leaf, hardiness",
-        "text": "It grows tall for a tea bush, with branches that stand up instead of spreading. The leaves are oval, deep green, glossy and downy, and the yield is high. It takes cold and drought well and is weak against leafhoppers and red spider mites. Its spring comes after that of the Fuding bushes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia entry and branch angle study opened; both say so",
-        "evidenceIds": [
-          "EVIDENCE-D9D879A76B2282F736907767",
-          "EVIDENCE-5544E3636913017048F55AAC",
-          "EVIDENCE-FC70EBA56AB8DCBB0A58753D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe-da-bai:relatives",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "relatives",
-    "label": "Not to be confused with",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
-    },
-    "terms": [
-      {
-        "original": "福安大白茶",
-        "pinyin": "Fu'an Da Bai Cha",
-        "gloss": "Fu'an big white tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "neighbouring big white cultivars",
-    "text": "Several Fujian bushes are called big white. The name describes the pale down on the buds and does not make them one family. Fuding Da Bai has smaller leaves and buds early. Fuding Da Hao is early too, but like Zhenghe Da Bai it has three sets of chromosomes. Fu'an Da Bai is a fourth white tea bush, and its white tea comes out dark in the cup as Zhenghe's does. A label that says only big white leaves the bush unnamed.",
-    "sourceIds": [
-      "fddh-genome-2026",
-      "fujian-white-cultivars-2026",
-      "wikipedia-fuding-dabai-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "neighbouring big white cultivars",
-        "text": "Several Fujian bushes are called big white. The name describes the pale down on the buds and does not make them one family. Fuding Da Bai has smaller leaves and buds early. Fuding Da Hao is early too, but like Zhenghe Da Bai it has three sets of chromosomes. Fu'an Da Bai is a fourth white tea bush, and its white tea comes out dark in the cup as Zhenghe's does. A label that says only big white leaves the bush unnamed.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Each comparison now cites a source that states it; a citation that only named the plant was replaced",
-        "evidenceIds": [
-          "EVIDENCE-6EFDE3061665F82C129E0B05",
-          "EVIDENCE-25DDFB2FFF069792EF05FC74",
-          "EVIDENCE-445C80C7324E9C184049538B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe-da-bai:triploid-why",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "triploid-why",
-    "label": "Three sets of chromosomes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
-    },
-    "terms": [
-      {
-        "original": "三倍体",
-        "pinyin": "san bei ti",
-        "gloss": "triploid"
-      }
-    ],
-    "rev": 1,
-    "scope": "what a third set of chromosomes does",
-    "text": "Most tea plants have two sets of chromosomes, 30 in all. Zhenghe Da Bai is counted as a natural triploid, with three sets and 45. Three sets cannot be shared out evenly when a plant makes pollen and egg cells, which is why the bush flowers but sets little or no seed, and why growers raise it from cuttings and layers. An extra set also tends to build bigger parts. A 2023 study compared a tea bush with a triploid made from its seed by radiation, and the triploid leaf was 59.81% larger, with pores that were bigger and half as crowded. That was a different pair of plants, but it shows what a third set can do to a tea leaf.",
-    "sourceIds": [
-      "triploid-leaf-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "what a third set of chromosomes does",
-        "text": "Most tea plants have two sets of chromosomes, 30 in all. Zhenghe Da Bai is counted as a natural triploid, with three sets and 45. Three sets cannot be shared out evenly when a plant makes pollen and egg cells, which is why the bush flowers but sets little or no seed, and why growers raise it from cuttings and layers. An extra set also tends to build bigger parts. A 2023 study compared a tea bush with a triploid made from its seed by radiation, and the triploid leaf was 59.81% larger, with pores that were bigger and half as crowded. That was a different pair of plants, but it shows what a third set can do to a tea leaf.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three Chinese references call it triploid; the leaf study was read and is named as another plant",
-        "evidenceIds": [
-          "EVIDENCE-D785DB093774D3E679EDBA4C",
-          "EVIDENCE-B941AB282FF7A5D44814C9A6",
-          "EVIDENCE-DDEBD104A4F64FD750154A20"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe-da-bai:white-tea-why",
-    "pageId": "zhenghe-da-bai",
-    "sectionKey": "white-tea-why",
-    "label": "Why its white tea runs darker",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhenghe-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "cultivar comparison in white tea, one study",
-    "text": "In 2024 researchers made white tea from four Fujian bushes at three picking grades, all by the usual local method. Zhenghe Da Bai gave an orange to dark yellow liquor where the two Fuding bushes stayed pale. Its tea was lower in simple catechins and showed more signs of oxidation. It also had much more manganese and iron, and the authors offer a reason: those metals serve the enzymes that brown a leaf, and the soil of Zhenghe is rich in them, so the leaf may oxidise further as it withers. They did not test that link. One season of tea cannot separate the bush from its ground either.",
-    "sourceIds": [
-      "fujian-white-cultivars-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "cultivar comparison in white tea, one study",
-        "text": "In 2024 researchers made white tea from four Fujian bushes at three picking grades, all by the usual local method. Zhenghe Da Bai gave an orange to dark yellow liquor where the two Fuding bushes stayed pale. Its tea was lower in simple catechins and showed more signs of oxidation. It also had much more manganese and iron, and the authors offer a reason: those metals serve the enzymes that brown a leaf, and the soil of Zhenghe is rich in them, so the leaf may oxidise further as it withers. They did not test that link. One season of tea cannot separate the bush from its ground either.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Open study read; mineral link is reported as the authors' suggestion",
-        "evidenceIds": [
-          "EVIDENCE-B18425928362AA0990C2BE4E",
-          "EVIDENCE-51BADF3DAC469E903FCEDAFE"
         ]
       }
     ],

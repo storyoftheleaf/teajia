@@ -5,6 +5,226 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "zhi-lan-xiang:notice",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the scent group, not of one lot",
+    "text": "A clear orchid scent, quiet rather than loud, that lasts; a sweet liquor with little drying bite; a smooth feeling in the throat, and a sweetness that returns and stays.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of the scent group, not of one lot",
+        "text": "A clear orchid scent, quiet rather than loud, that lasts; a sweet liquor with little drying bite; a smooth feeling in the throat, and a sweetness that returns and stays.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three places agree; worded to match the live Dancong page",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhi-lan-xiang:orchid-why",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "orchid-why",
+    "label": "What makes the orchid",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Compounds reported in Zhi Lan samples",
+    "text": "There is no single orchid molecule. A 2026 study that compared three Dancong plants found its Zhi Lan tea defined mostly by myrcene and ocimene, which smell fresh, green and sweet, by linalool, the note of lily of the valley, and by methyl salicylate, the cool note of wintergreen. An earlier study, from 2020, compared nine scent types. Ocimene stood out in its Zhi Lan too, while nerolidol, a heavier, woody flower note, was the lowest of all nine. The two studies used different leaf and different methods, so the numbers cannot be laid side by side. What they share is a scent built from light molecules that rise quickly from the cup.",
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "he-shaking-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Compounds reported in Zhi Lan samples",
+        "text": "There is no single orchid molecule. A 2026 study that compared three Dancong plants found its Zhi Lan tea defined mostly by myrcene and ocimene, which smell fresh, green and sweet, by linalool, the note of lily of the valley, and by methyl salicylate, the cool note of wintergreen. An earlier study, from 2020, compared nine scent types. Ocimene stood out in its Zhi Lan too, while nerolidol, a heavier, woody flower note, was the lowest of all nine. The two studies used different leaf and different methods, so the numbers cannot be laid side by side. What they share is a scent built from light molecules that rise quickly from the cup.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2026 abstract opened on DOAJ; 2020 paper opened, ocimene found in both and nerolidol lowest",
+        "evidenceIds": [
+          "EVIDENCE-11CB2ECC86A73C2C910CC88F",
+          "EVIDENCE-72BB85318DD6F02FA9137FE8",
+          "EVIDENCE-0DEE7342A9ED3D61FE809649"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhi-lan-xiang:relatives-why",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "relatives-why",
+    "label": "What the DNA does and does not show",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chloroplast study of 30 Dancong kinds",
+    "text": "If Zhi Lan were one family, its strains should sit together on a family tree. A 2022 study read the whole chloroplast genome of 30 Dancong kinds, and the closest pairs cut across the scent names: Ba Xian paired with Lei Kou Chai, and Jilong Kan with a strain called Lan Ren Xiang. Neither paired with the other, or with the bush sampled as Zhi Lan Xiang. This is thin evidence on its own. Chloroplast DNA passes down the mother’s side only and changes very slowly, all 30 genomes were nearly the same, and the authors ask for nuclear DNA before the tree is drawn for good. But nothing in it points to a single orchid line. The scent is something several bushes arrived at.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chloroplast study of 30 Dancong kinds",
+        "text": "If Zhi Lan were one family, its strains should sit together on a family tree. A 2022 study read the whole chloroplast genome of 30 Dancong kinds, and the closest pairs cut across the scent names: Ba Xian paired with Lei Kou Chai, and Jilong Kan with a strain called Lan Ren Xiang. Neither paired with the other, or with the bush sampled as Zhi Lan Xiang. This is thin evidence on its own. Chloroplast DNA passes down the mother’s side only and changes very slowly, all 30 genomes were nearly the same, and the authors ask for nuclear DNA before the tree is drawn for good. But nothing in it points to a single orchid line. The scent is something several bushes arrived at.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Paper opened; pairs and the authors own caution matched",
+        "evidenceIds": [
+          "EVIDENCE-A7649D68E928E2824AAE3FC2",
+          "EVIDENCE-0FB43F356B08D35AB1F68F79"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhi-lan-xiang:strains",
+    "pageId": "zhi-lan-xiang",
+    "sectionKey": "strains",
+    "label": "The strains behind it",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zhi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "八仙",
+        "pinyin": "ba xian",
+        "gloss": "eight immortals"
+      },
+      {
+        "original": "鸡笼刊",
+        "pinyin": "ji long kan",
+        "gloss": "chicken coop"
+      }
+    ],
+    "rev": 1,
+    "scope": "Strains that carry the scent",
+    "text": "Ba Xian, eight immortals, is the strain most often tied to the name. Jilong Kan, chicken coop, is another. A 2025 study of twelve Dancong strains files both under Zhi Lan Xiang, and lists a bush known simply as Zhi Lan Xiang beside them as a third. Chaozhou naming puts the strain first and the scent after it, as in Jilong Kan Zhi Lan Xiang, so that two orchid teas from different bushes can be told apart.",
+    "sourceIds": [
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Strains that carry the scent",
+        "text": "Ba Xian, eight immortals, is the strain most often tied to the name. Jilong Kan, chicken coop, is another. A 2025 study of twelve Dancong strains files both under Zhi Lan Xiang, and lists a bush known simply as Zhi Lan Xiang beside them as a third. Chaozhou naming puts the strain first and the scent after it, as in Jilong Kan Zhi Lan Xiang, so that two orchid teas from different bushes can be told apart.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened and groups matched; Zhu Ye removed, only search results placed it here",
+        "evidenceIds": [
+          "EVIDENCE-B06F278B9D1DA8419F7AE477",
+          "EVIDENCE-90E53BC7CBF38A1C1F4E721B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhong-cha-pai:definition",
+    "pageId": "zhong-cha-pai",
+    "sectionKey": "definition",
+    "label": "What Zhong Cha Pai means on a cake",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhong-cha-pai"
+    },
+    "terms": [
+      {
+        "original": "中茶牌",
+        "pinyin": "zhōngchápái",
+        "gloss": "Zhong Cha brand; the trademark of the China National Tea Corporation"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the Zhong Cha Pai name means: a brand of the China National Tea Corporation, not a leaf grade. Applies to any tea sold under the mark.",
+    "text": "Zhong Cha Pai means “Zhong Cha brand”. It is the name pu’er drinkers give to tea sold under the mark of the China National Tea Corporation, and it appears on ripe cakes, bricks and loose tea alike. It is a brand, not a grade of leaf: it says nothing about how fine or coarse the tea is, and it is not one of the leaf sorts that ripe pu’er is graded by. The company and its mark are covered on the China National Tea Corporation page.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the Zhong Cha Pai name means: a brand of the China National Tea Corporation, not a leaf grade. Applies to any tea sold under the mark.",
+        "text": "Zhong Cha Pai means “Zhong Cha brand”. It is the name pu’er drinkers give to tea sold under the mark of the China National Tea Corporation, and it appears on ripe cakes, bricks and loose tea alike. It is a brand, not a grade of leaf: it says nothing about how fine or coarse the tea is, and it is not one of the leaf sorts that ripe pu’er is graded by. The company and its mark are covered on the China National Tea Corporation page.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhong-cha-pai:era",
+    "pageId": "zhong-cha-pai",
+    "sectionKey": "era",
+    "label": "Ask when it was made",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhong-cha-pai"
+    },
+    "terms": [
+      {
+        "original": "中茶",
+        "pinyin": "zhōngchá",
+        "gloss": "China Tea; short name of the China National Tea Corporation"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
+    "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
+        "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "zhong-cha-pai:one-character-story",
     "pageId": "zhong-cha-pai",
     "sectionKey": "one-character-story",
@@ -718,256 +938,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-D16CA7CAC3C0FA46564E70D4",
           "EVIDENCE-EE004A29A2FCBEE77A5EF0EA"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zi-juan:made-into",
-    "pageId": "zi-juan",
-    "sectionKey": "made-into",
-    "label": "In the leaf and the cup",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "云抗",
-        "pinyin": "Yunkang",
-        "gloss": "a green-leaved Yunnan cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Uses, look and measured difference",
-    "text": "Zi Juan is made as green tea and pressed into pu’er cakes. The dry leaf is a glossy purple black that is easy to pick out, and the liquor can pour a pale purple. A 2021 study made green tea from it beside Yunkang, a green-leaved Yunnan plant from the same garden, picked and worked at the same time. Anthocyanins were the clearest difference between the two and were far higher in Zi Juan. The total of ordinary catechins was almost the same.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zijuan-metabolites-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Uses, look and measured difference",
-        "text": "Zi Juan is made as green tea and pressed into pu’er cakes. The dry leaf is a glossy purple black that is easy to pick out, and the liquor can pour a pale purple. A 2021 study made green tea from it beside Yunkang, a green-leaved Yunnan plant from the same garden, picked and worked at the same time. Anthocyanins were the clearest difference between the two and were far higher in Zi Juan. The total of ordinary catechins was almost the same.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study and article opened; red tea claim not carried by any source and removed",
-        "evidenceIds": [
-          "EVIDENCE-77977495628599724142336D",
-          "EVIDENCE-5CBFD40578251F2167912749",
-          "EVIDENCE-66AEB0A60F2E41B606B8F0B7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zi-juan:notice",
-    "pageId": "zi-juan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Commonly repeated impressions of Zi Juan teas",
-    "text": "In teas made from Zi Juan, a dark purple-black leaf, a purplish or dusky liquor, and a bitterness and astringency that show early.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Commonly repeated impressions of Zi Juan teas",
-        "text": "In teas made from Zi Juan, a dark purple-black leaf, a purplish or dusky liquor, and a bitterness and astringency that show early.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three places agree on leaf, liquor and bitterness",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zi-juan:origin",
-    "pageId": "zi-juan",
-    "sectionKey": "origin",
-    "label": "One plant among 600,000",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "南糯山",
-        "pinyin": "Nannuo shan",
-        "gloss": "Nannuo Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Discovery and selection",
-    "text": "Researchers had noticed purple shoots among the tea on Nannuo Mountain and let them be. Then, as the story is usually told, in 1985 they came upon a single tree in a large-leaf plantation of 600,000 whose buds, leaves and stems were purple all over, and from the next year they began to raise more from it. Some writers suggest it was a cross with a purple bush from Wuyi. The genetic papers describe something simpler: a mutant that arose on a Yunnan large-leaf plant and was selected from it.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Discovery and selection",
-        "text": "Researchers had noticed purple shoots among the tea on Nannuo Mountain and let them be. Then, as the story is usually told, in 1985 they came upon a single tree in a large-leaf plantation of 600,000 whose buds, leaves and stems were purple all over, and from the next year they began to raise more from it. Some writers suggest it was a cross with a purple bush from Wuyi. The genetic papers describe something simpler: a mutant that arose on a Yunnan large-leaf plant and was selected from it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both articles and the genetic study read; 1954 sighting had one place and is out",
-        "evidenceIds": [
-          "EVIDENCE-359BA1E49E2E4DC9A9BC47FD",
-          "EVIDENCE-25662A9E8021A3D8EA165A12",
-          "EVIDENCE-89960B110F6A75F426F39925"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zi-juan:purple-tip-story",
-    "pageId": "zi-juan",
-    "sectionKey": "purple-tip-story",
-    "label": "First it was called Purple Tip",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "紫尖",
-        "pinyin": "zǐ jiān",
-        "gloss": "Purple Tip"
-      }
-    ],
-    "rev": 1,
-    "scope": "The finding of the plant, told by the China Tea Science Society.",
-    "text": "The buds, leaves and stems of this plant are all purple. Even the seed pods have a purple tinge.\n\nThe first person to notice the colour was Zhou Pengju, a tea researcher. In 1954 he saw some bushes with purplish shoots among the old tea on Nannuo Mountain. In the same years he and the botanist Cai Xitao found the huge old tree on Nannuo that became famous as the king of tea trees.\n\nThe purple bushes had to wait. Later two of his colleagues, Wang Chaoji and Wang Ping, took up what he had told them. They went through a garden that had been grown from Nannuo tea, and there was one plant that was purple all the way through. They called it Zi Jian, Purple Tip. Only afterwards did it become Zi Juan, Purple Beauty.\n\nThe king of tea trees died in 1994. The purple plant has been raised from cuttings ever since, and now grows in most of China's tea regions.",
-    "sourceIds": [
-      "thepaper-tea-mountains-2022",
-      "thepaper-zijuan-ctss-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The finding of the plant, told by the China Tea Science Society.",
-        "text": "The buds, leaves and stems of this plant are all purple. Even the seed pods have a purple tinge.\n\nThe first person to notice the colour was Zhou Pengju, a tea researcher. In 1954 he saw some bushes with purplish shoots among the old tea on Nannuo Mountain. In the same years he and the botanist Cai Xitao found the huge old tree on Nannuo that became famous as the king of tea trees.\n\nThe purple bushes had to wait. Later two of his colleagues, Wang Chaoji and Wang Ping, took up what he had told them. They went through a garden that had been grown from Nannuo tea, and there was one plant that was purple all the way through. They called it Zi Jian, Purple Tip. Only afterwards did it become Zi Juan, Purple Beauty.\n\nThe king of tea trees died in 1994. The purple plant has been raised from cuttings ever since, and now grows in most of China's tea regions.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-49D1772A567C374BCA97CB82",
-          "EVIDENCE-0E45A8657949427F2F0E95D6",
-          "EVIDENCE-6787750B38AF023408972BFB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zi-juan:relatives",
-    "pageId": "zi-juan",
-    "sectionKey": "relatives",
-    "label": "Not every purple tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zi-juan"
-    },
-    "terms": [
-      {
-        "original": "紫芽",
-        "pinyin": "zi ya",
-        "gloss": "purple bud"
-      },
-      {
-        "original": "野生紫",
-        "pinyin": "ye sheng zi",
-        "gloss": "wild purple"
-      },
-      {
-        "original": "福鼎大白",
-        "pinyin": "Fuding Da Bai",
-        "gloss": "a green-leaved Fujian plant"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zi Juan against purple bud and wild purple",
-    "text": "Zi Juan is often taken for the same thing as purple bud, zi ya. Purple bud is a trait that turns up here and there on old seed-grown trees, usually on a few shoots. Zi Juan is one selected plant, purple from bud to stem, grown as whole gardens. Yunnan’s wild purple, ye sheng zi, from Dehong, is a third thing, a type of forest tree. Zi Juan passes its colour on, but unevenly: crossed with the green Fuding Da Bai, its seedlings ranged from yellow-green to dark purple.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3",
-      "zijuan-f1-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zi Juan against purple bud and wild purple",
-        "text": "Zi Juan is often taken for the same thing as purple bud, zi ya. Purple bud is a trait that turns up here and there on old seed-grown trees, usually on a few shoots. Zi Juan is one selected plant, purple from bud to stem, grown as whole gardens. Yunnan’s wild purple, ye sheng zi, from Dehong, is a third thing, a type of forest tree. Zi Juan passes its colour on, but unevenly: crossed with the green Fuding Da Bai, its seedlings ranged from yellow-green to dark purple.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three opened; range of seedling colours matched",
-        "evidenceIds": [
-          "EVIDENCE-4B733F1DF3E13F9B1E78DDD1",
-          "EVIDENCE-9F6F7F400B29393B8AAD407A",
-          "EVIDENCE-EBEF0F2BF1731C73B79B6667"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zong-suo-xie:definition",
-    "pageId": "zong-suo-xie",
-    "sectionKey": "definition",
-    "label": "Carried home under a rain cape",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zong-suo-xie"
-    },
-    "terms": [
-      {
-        "original": "棕蓑挟",
-        "pinyin": "zong suo xie",
-        "gloss": "carried under the palm cape"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name story and scent family",
-    "text": "Zong Suo Xie is an old named bush of Phoenix Mountain. A zong suo is the rain cape once worn by farmers, woven from palm fibre, and xie is to carry something under the arm. The story goes that a grower was caught in heavy rain with the leaf just picked, wrapped it in the cape, and hurried home; the tea turned out well and the tree kept the name. Most lists place it in the gardenia family, Huang Zhi Xiang, and some with orchid.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name story and scent family",
-        "text": "Zong Suo Xie is an old named bush of Phoenix Mountain. A zong suo is the rain cape once worn by farmers, woven from palm fibre, and xie is to carry something under the arm. The story goes that a grower was caught in heavy rain with the leaf just picked, wrapped it in the cape, and hurried home; the tea turned out well and the tree kept the name. Most lists place it in the gardenia family, Huang Zhi Xiang, and some with orchid.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; lists differ on the scent family and the page says so",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

@@ -5,6 +5,42 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "nannuo-mountain:old-gardens",
+    "pageId": "nannuo-mountain",
+    "sectionKey": "old-gardens",
+    "label": "Old gardens on the slopes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nannuo"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The kind of gardens and trees on Nannuo.",
+    "text": "The old tea here is planted tea, set out by people and then left to grow into trees among the forest. The trunks are the thing to notice: Nannuo's old trees are known for being tall, straight and thick. Large stretches of old garden survive beside newer terraced and pruned planting, so one mountain name covers very different plants.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The kind of gardens and trees on Nannuo.",
+        "text": "The old tea here is planted tea, set out by people and then left to grow into trees among the forest. The trunks are the thing to notice: Nannuo's old trees are known for being tall, straight and thick. Large stretches of old garden survive beside newer terraced and pruned planting, so one mountain name covers very different plants.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Removed the claim that growers elsewhere say it; the description is the magazine own.",
+        "evidenceIds": [
+          "EVIDENCE-9227AD605E903EEEAF3881BB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "nannuo-mountain:people",
     "pageId": "nannuo-mountain",
     "sectionKey": "people",
@@ -473,6 +509,49 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "nantou:road-story",
+    "pageId": "nantou",
+    "sectionKey": "road-story",
+    "label": "The soldiers who stayed on the mountain",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "nantou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "荣民",
+        "pinyin": "róngmín",
+        "gloss": "veterans"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Taiwan has a wall of mountains down the middle, and Nantou lies up against it. Once there was no road across. The one they built climbs from the plain to more than three thousand metres, and in some places it’s cut through sheer rock.\n\nTen thousand former soldiers built it. They had come over from China around 1949 with the army that lost the civil war. They thought they’d be home in three years. They waited for forty. They had left mothers there, and wives. Now they were out of the army, and they went up the mountain with pickaxes and dynamite and hardly any machines. Two hundred and twelve of them died on that road.\n\nWhen it was done, some of them stayed up there. They cleared the ground along the road and planted fruit and tea, and lived from it. One of the farms they started is Qingjing, in the hills of Nantou. People go there on holiday now, and many of them don’t know who made it.",
+    "sourceIds": [
+      "peoples-daily-veterans-2013"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Taiwan has a wall of mountains down the middle, and Nantou lies up against it. Once there was no road across. The one they built climbs from the plain to more than three thousand metres, and in some places it’s cut through sheer rock.\n\nTen thousand former soldiers built it. They had come over from China around 1949 with the army that lost the civil war. They thought they’d be home in three years. They waited for forty. They had left mothers there, and wives. Now they were out of the army, and they went up the mountain with pickaxes and dynamite and hardly any machines. Two hundred and twelve of them died on that road.\n\nWhen it was done, some of them stayed up there. They cleared the ground along the road and planted fruit and tea, and lived from it. One of the farms they started is Qingjing, in the hills of Nantou. People go there on holiday now, and many of them don’t know who made it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-702DB024CC96B147AC916705",
+          "EVIDENCE-E199F13432B4A17C520B8894"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "nantou:shan-lin-xi",
     "pageId": "nantou",
     "sectionKey": "shan-lin-xi",
@@ -876,54 +955,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
           "EVIDENCE-A4120758BFCEE76F7CB29E08"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nilgiri-tea:prisoners-story",
-    "pageId": "nilgiri-tea",
-    "sectionKey": "prisoners-story",
-    "label": "Twelve prisoners on a stormy night",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "india",
-        "nilgiri",
-        "nilgiris",
-        "tamil nadu"
-      ],
-      "name_any": [
-        "nilgiri",
-        "frost tea"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the 1860s the British jails in Singapore and Malaya were full, so Chinese prisoners were shipped to India. Some of them were set to building in the Nilgiri hills.\n\nOne night in July, in a storm, twelve of them broke out. Parties of armed police went after them. One party of four didn’t come back. The prisoners were caught two weeks later, with police weapons on them.\n\nIt was September before the four policemen were found, in the jungle. They were laid out neatly in a row, and their heads had been cut off and put back on their shoulders. The prisoners had pretended to give up. Then they had taken the policemen’s own weapons.\n\nOther Chinese prisoners served their time and stayed. They married Tamil women and grew vegetables and coffee. Later an English scientist came by, who went around India measuring people. He offered them money for it, as he always did. They sent back a polite message. They didn’t want his money. They would like copies of their photographs.\n\nYou may hear that these prisoners planted the first tea here. The accounts we read don’t say so. They do say that one of the first tea gardens, Allport’s, was made by a woman called Margaret Cockburn and a Chinese gardener. It opened in 1863. Nobody gives his name.",
-    "sourceIds": [
-      "wikipedia-chindians",
-      "wikipedia-naduvattam",
-      "wikipedia-nilgiris-district"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In the 1860s the British jails in Singapore and Malaya were full, so Chinese prisoners were shipped to India. Some of them were set to building in the Nilgiri hills.\n\nOne night in July, in a storm, twelve of them broke out. Parties of armed police went after them. One party of four didn’t come back. The prisoners were caught two weeks later, with police weapons on them.\n\nIt was September before the four policemen were found, in the jungle. They were laid out neatly in a row, and their heads had been cut off and put back on their shoulders. The prisoners had pretended to give up. Then they had taken the policemen’s own weapons.\n\nOther Chinese prisoners served their time and stayed. They married Tamil women and grew vegetables and coffee. Later an English scientist came by, who went around India measuring people. He offered them money for it, as he always did. They sent back a polite message. They didn’t want his money. They would like copies of their photographs.\n\nYou may hear that these prisoners planted the first tea here. The accounts we read don’t say so. They do say that one of the first tea gardens, Allport’s, was made by a woman called Margaret Cockburn and a Chinese gardener. It opened in 1863. Nobody gives his name.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-E892C82BD5A0FE93BA3274BB",
-          "EVIDENCE-E2F5464FE093158D003FE666",
-          "EVIDENCE-37C6B40187CA822847F34ED1"
         ]
       }
     ],

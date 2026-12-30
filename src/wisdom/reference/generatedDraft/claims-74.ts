@@ -5,6 +5,95 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "taiwan-oolong:definition",
+    "pageId": "taiwan-oolong",
+    "sectionKey": "definition",
+    "label": "What Taiwan oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青心烏龍",
+        "pinyin": "qīngxīn wūlóng",
+        "gloss": "Qingxin oolong"
+      },
+      {
+        "original": "金萱",
+        "pinyin": "jīnxuān",
+        "gloss": "Jinxuan"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Taiwan oolong is the oolong of Taiwan, whose tea plants and craft came from Fujian. Most of it is lightly to moderately oxidised and rolled into balls, and Qingxin oolong is the main cultivar, with Jinxuan the other common one. The island makes several distinct styles: high mountain tea, Dong Ding from Lugu in Nantou, Baozhong from the north, and Oriental Beauty from Hsinchu and Miaoli.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Taiwan oolong is the oolong of Taiwan, whose tea plants and craft came from Fujian. Most of it is lightly to moderately oxidised and rolled into balls, and Qingxin oolong is the main cultivar, with Jinxuan the other common one. The island makes several distinct styles: high mountain tea, Dong Ding from Lugu in Nantou, Baozhong from the north, and Oriental Beauty from Hsinchu and Miaoli.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "taiwan-oolong:dodd-story",
+    "pageId": "taiwan-oolong",
+    "sectionKey": "dodd-story",
+    "label": "The man they called Three Legs",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "三腳仔",
+        "pinyin": "sann-kha-á",
+        "gloss": "Three Legs"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Taiwan’s oolong got its name abroad because of a man who had come to buy something else. John Dodd was born in England, of Scottish family. At twelve he went to Hong Kong as an errand boy. In 1864 he was in northern Taiwan, going from village to village buying camphor, and he saw that the hills were good for tea.\n\nHe worked with a Chinese merchant, Li Chunsheng. Li fetched young tea bushes from Anxi. They lent the farmers money to plant them, and then bought everything they picked. In 1869 they sent two sailing ships straight to New York with about 128 tonnes of Formosa Oolong. A year later five times as much was going abroad.\n\nIn 1871 a French ship was wrecked on the coast. Dodd went out to help the sailors and was hurt, and after that he walked with a stick. People called him Three Legs.\n\nThen Chinese merchants took over the trade, and in 1877 his tea warehouse burned down. I’m so poor I can’t move, he wrote to his sister. He didn’t think he would ever live in England again. Ten years later an uncle died and left him fifteen thousand pounds. He went home in 1890 and never came back.",
+    "sourceIds": [
+      "wikipedia-zh-john-dodd"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Taiwan’s oolong got its name abroad because of a man who had come to buy something else. John Dodd was born in England, of Scottish family. At twelve he went to Hong Kong as an errand boy. In 1864 he was in northern Taiwan, going from village to village buying camphor, and he saw that the hills were good for tea.\n\nHe worked with a Chinese merchant, Li Chunsheng. Li fetched young tea bushes from Anxi. They lent the farmers money to plant them, and then bought everything they picked. In 1869 they sent two sailing ships straight to New York with about 128 tonnes of Formosa Oolong. A year later five times as much was going abroad.\n\nIn 1871 a French ship was wrecked on the coast. Dodd went out to help the sailors and was hurt, and after that he walked with a stick. People called him Three Legs.\n\nThen Chinese merchants took over the trade, and in 1877 his tea warehouse burned down. I’m so poor I can’t move, he wrote to his sister. He didn’t think he would ever live in England again. Ten years later an uncle died and left him fifteen thousand pounds. He went home in 1890 and never came back.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-ED7601405C5FA7FB0A57323D",
+          "EVIDENCE-38CD779A3A9DA2406A49D534",
+          "EVIDENCE-4A901383A1DF7FC986B701D4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "taiwan-oolong:dong-ding",
     "pageId": "taiwan-oolong",
     "sectionKey": "dong-ding",
@@ -852,104 +941,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1971 breeding paper abstract and two other places agree on the cross",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tangerine-peel:collapse-story",
-    "pageId": "tangerine-peel",
-    "sectionKey": "collapse-story",
-    "label": "From 136,000 to 700",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "tangerine-peel"
-    },
-    "terms": [
-      {
-        "original": "潘華金",
-        "pinyin": "pān huájīn",
-        "gloss": "Pan Huajin"
-      },
-      {
-        "original": "支農柑",
-        "pinyin": "zhī nóng gān",
-        "gloss": "mandarins bought to help the farmers"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Xinhui in Guangdong grows the mandarin whose dried peel goes into tea. In 1988 Pan Huajin finished agricultural college and went home there to work with the trees. He walked into a disaster. Nobody was buying the fruit. Everyone who worked for the government was buying some, to help the farmers. And a disease had got into the orchards and was turning the trees yellow. Xinhui had had 136,000 mu of mandarins, more than 20,000 acres. It came down to 700, a bit over a hundred acres.\n\nHe spent twelve years out in the orchards, growing young trees that didn’t have the disease and learning how to graft them. Local people didn’t think much of him to begin with. Then a man pumped too much river mud on his field and drowned his trees. Pan showed him how to open up the soil and bring them round, and they fruited that same year.\n\nIt was the peel that brought the trees back. In 2002 he and the farmers set up an association, and a few years later it decided to sell peel, and peel with pu’er. By 2020 there were 100,000 mu again, about 16,000 acres.",
-    "sourceIds": [
-      "paper-pan-huajin-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Xinhui in Guangdong grows the mandarin whose dried peel goes into tea. In 1988 Pan Huajin finished agricultural college and went home there to work with the trees. He walked into a disaster. Nobody was buying the fruit. Everyone who worked for the government was buying some, to help the farmers. And a disease had got into the orchards and was turning the trees yellow. Xinhui had had 136,000 mu of mandarins, more than 20,000 acres. It came down to 700, a bit over a hundred acres.\n\nHe spent twelve years out in the orchards, growing young trees that didn’t have the disease and learning how to graft them. Local people didn’t think much of him to begin with. Then a man pumped too much river mud on his field and drowned his trees. Pan showed him how to open up the soil and bring them round, and they fruited that same year.\n\nIt was the peel that brought the trees back. In 2002 he and the farmers set up an association, and a few years later it decided to sell peel, and peel with pu’er. By 2020 there were 100,000 mu again, about 16,000 acres.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-95ACF33772EAC5233EC15C1A",
-          "EVIDENCE-FD1DDAC197D599647D1A752B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tangerine-peel:definition",
-    "pageId": "tangerine-peel",
-    "sectionKey": "definition",
-    "label": "The fruit is what they throw away",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tangerine-peel"
-    },
-    "terms": [
-      {
-        "original": "陳皮",
-        "pinyin": "chén pí",
-        "gloss": "old peel"
-      },
-      {
-        "original": "新會",
-        "pinyin": "xīnhuì",
-        "gloss": "Xinhui"
-      },
-      {
-        "original": "茶枝柑",
-        "pinyin": "cházhī gān",
-        "gloss": "the chazhi mandarin"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Chen pi means old peel. The kind that tea people talk about comes from Xinhui in Guangdong, from one local mandarin, the chazhi. The peel is opened in three petals, dried in the sun and put away. At three years it may be called chen pi, and people keep it for ten or twenty. A young one smells sharp, like lemon and sweet orange. That goes, and an old, deeper smell comes up, sometimes with a cool edge like mint.\n\nTea people often drink it with ripe pu’er, broken up and mixed in with the leaf. When a small green mandarin is stuffed with the tea whole, that’s xiao qing gan.",
-    "sourceIds": [
-      "netease-old-peel-2024",
-      "paper-pan-huajin-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Chen pi means old peel. The kind that tea people talk about comes from Xinhui in Guangdong, from one local mandarin, the chazhi. The peel is opened in three petals, dried in the sun and put away. At three years it may be called chen pi, and people keep it for ten or twenty. A young one smells sharp, like lemon and sweet orange. That goes, and an old, deeper smell comes up, sometimes with a cool edge like mint.\n\nTea people often drink it with ripe pu’er, broken up and mixed in with the leaf. When a small green mandarin is stuffed with the tea whole, that’s xiao qing gan.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-96C1A5B8A67E48C5EE04C134",
-          "EVIDENCE-05C3F0F9B1E213F89609D8F9"
-        ]
       }
     ],
     "pageVisibility": "public"

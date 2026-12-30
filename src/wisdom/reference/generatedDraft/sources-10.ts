@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "xinyang-population-2023",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Transcriptome-based variations in the Xinyang Maojian tea population",
+    "author": "Cheng L. et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986275/"
+  },
+  {
+    "sourceId": "xinyang-shaping-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of different shaping processes on the quality of Xinyang Maojian green tea",
+    "author": "Luo J. et al.",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13742501/"
+  },
+  {
     "sourceId": "xu-anji-acetylome-2017",
     "publisher": "Frontiers in Plant Science",
     "publisherRoleLabel": "Original research",

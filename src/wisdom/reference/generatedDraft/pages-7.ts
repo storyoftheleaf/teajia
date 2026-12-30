@@ -782,12 +782,21 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "新竹",
     "parentId": "taiwan",
     "leaf": "oolong-tippy",
-    "sourceIds": [],
+    "sourceIds": [
+      "udn-guanxi-tea-works-2023"
+    ],
     "sections": [
       {
         "key": "where-it-is",
         "label": "Where Hsinchu is",
         "sourceIds": []
+      },
+      {
+        "key": "antelope-story",
+        "label": "Two antelopes on the box",
+        "sourceIds": [
+          "udn-guanxi-tea-works-2023"
+        ]
       },
       {
         "key": "why-people-value-it",

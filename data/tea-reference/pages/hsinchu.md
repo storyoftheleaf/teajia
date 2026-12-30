@@ -7,11 +7,21 @@ native_name: 新竹
 parent: taiwan
 leaf: oolong-tippy
 visibility: public
+source_ids:
+  - udn-guanxi-tea-works-2023
 ---
 
 ## Where Hsinchu is {#where-it-is}
 
 Hsinchu is a county in the north west of Taiwan, with Taoyuan to the north, Miaoli to the south and the Taiwan Strait to the west. Most of it is hills and uplands, rising to the Xueshan and Dabajian ranges in the east. Most of its people are Hakka. Hsinchu City is a separate city and not part of the county, so on a tea record Hsinchu normally means the county, and a township such as Emei or Beipu is the finer place.
+
+## Two antelopes on the box {#antelope-story}
+
+In 1937 a tea company was set up in Guanxi, a small town in Hsinchu. It made red tea, and it sent it all over the world, to more than eighty ports. The works are still there, though they mostly make green tea now, and you can book a tour.
+
+The guide there tells this story. One wall upstairs is full of thin metal plates with letters cut out of them. They were laid on the wooden tea boxes and brushed over with ink, so that every box said what was in it and where it was going.
+
+But the men who carried the boxes in the harbours mostly couldn’t read well. They took the wrong ones, and the tea got delayed. So somebody at the other end said, why don’t you put a picture on it? After that the boxes from Guanxi had two antelopes on them, and the men knew them as soon as they saw them. [cite:udn-guanxi-tea-works-2023]
 
 ## Why people value Hsinchu tea {#why-people-value-it}
 
@@ -35,4 +45,4 @@ Oriental Beauty is also called bai hao oolong, meaning white tip oolong, after t
 
 ## Hsinchu on a label {#on-a-label}
 
-Hsinchu on a label names the county, and it does not by itself say which township or what kind of tea. Oriental Beauty is not made only in Hsinchu, and accounts say that production has spread to nearby areas such as Miaoli and Taoyuan, so the county name is part of what a buyer is paying for. A county name with a township, such as Emei or Beipu, says more. Whether Hsinchu makes other teas in quantity, such as green or red tea, is not established here, though small amounts of Baozhong, high mountain oolong and black tea are served at local tea events.
+Hsinchu on a label names the county, and it does not by itself say which township or what kind of tea. Oriental Beauty is not made only in Hsinchu, and accounts say that production has spread to nearby areas such as Miaoli and Taoyuan, so the county name is part of what a buyer is paying for. A county name with a township, such as Emei or Beipu, says more. Other teas come from the county too: the works in Guanxi made red tea for export and mostly makes green tea now, and small amounts of Baozhong and high mountain oolong are served at local tea events.
