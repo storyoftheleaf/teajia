@@ -294,8 +294,13 @@ describe('places', () => {
 });
 
 describe('Tea Wisdom', () => {
-  it('reads the Wisdom records and says what a tea is missing', async () => {
+  it('gives a whole record to the platform owner alone', async () => {
     const db = await makeDb();
+    expect(await call(db, 'get_wisdom_entry', { holding: 'namedTeas', id: 'courage' })).toMatchObject({ error: 'platform_owner_only' });
+  });
+
+  it('reads the Wisdom records and says what a tea is missing', async () => {
+    const db = await makeDb({ platformOwner: true });
     const found = await call(db, 'search_wisdom', { query: 'Menghai' });
     const region = found.matches.find((m: any) => m.holding === 'regions');
     expect(region.page).toBe(`https://www.teajia.com/wisdom/region/${region.id}`);

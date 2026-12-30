@@ -7,8 +7,8 @@
  *
  * - `search_wisdom` finds an entry by name and answers with its page. mcp.ts
  *   also offers it on the public connector, where shoppers' assistants ask.
- * - `get_wisdom_entry` (shop connector only) reads one record in full. It stays
- *   off the public connector, where walking every id would copy the base.
+ * - `get_wisdom_entry` (the platform owner only) reads one record in full.
+ *   Anyone else, signed up or not, could copy the base by walking every id.
  * - `wisdom_records_for_tea` (owner) says which of a Stock tea's place,
  *   cultivar and producer already have a Wisdom record and which do not, the
  *   first question before composing its entry. The full list of what an entry
@@ -16,6 +16,7 @@
  *   drafts in the repository too.
  */
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolModule } from './registry';
+import { isPlatformOwner } from '../platformOwner';
 import records from '../wisdomRecords.json';
 
 interface Holding { name: string; folder: string; page: boolean; records: Array<{ id: string }> }
@@ -64,7 +65,8 @@ export async function searchWisdom(env: { APP_URL?: string }, args: any) {
   };
 }
 
-export async function getWisdomEntry(env: { APP_URL?: string }, args: any) {
+async function getWisdomEntry(env: ToolEnv, auth: ToolAuth, args: any) {
+  if (!await isPlatformOwner(env.DB, auth.userId)) return { error: 'platform_owner_only', message: 'Find the entry with search_wisdom and read it on its page.' };
   const holdingName = typeof args?.holding === 'string' ? args.holding.trim() : '';
   const id = typeof args?.id === 'string' ? args.id.trim() : '';
   if (!holdingName || !/^[a-z0-9-]{1,120}$/.test(id)) return { error: 'holding_and_id_required' };
@@ -123,7 +125,7 @@ const defs: ToolDefinition[] = [
   {
     name: 'get_wisdom_entry',
     scope: 'inventory:read',
-    description: 'One Tea Wisdom record in full: what is known about a cultivar, region, producer, mark, style or named tea, with its page on teajia.com.',
+    description: 'One Tea Wisdom record in full: what is known about a cultivar, region, producer, mark, style or named tea, with its page on teajia.com. For the platform owner only.',
     inputSchema: {
       type: 'object',
       properties: { holding: { type: 'string', description: 'From search_wisdom, e.g. cultivars or regions.' }, id: { type: 'string' } },
@@ -143,7 +145,7 @@ export const wisdomRecordTools: ToolModule = {
   defs,
   handlers: {
     search_wisdom: (env, _auth, args) => searchWisdom(env, args),
-    get_wisdom_entry: (env, _auth, args) => getWisdomEntry(env, args),
+    get_wisdom_entry: getWisdomEntry,
     wisdom_records_for_tea: wisdomRecordsForTea,
   },
 };

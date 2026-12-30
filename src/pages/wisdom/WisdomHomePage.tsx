@@ -91,7 +91,7 @@ export const WisdomHomeContent: React.FC<{
   visibility?: ReturnType<typeof usePublicWisdomVisibility>;
   previewDiagnostic?: string;
   pageClassName?: string;
-  /** Rows listed above the holdings that are not part of the static dataset's count, such as Tea Types. */
+  /** Rows listed above the holdings that are not part of the entry count, such as Tea Types. */
   leading?: Holding[];
   /** Rows listed after them, also outside the count: the stories, which are told rather than looked up. */
   trailing?: Holding[];
@@ -212,7 +212,7 @@ export const WisdomHomeContent: React.FC<{
  * Tea Types (families, then the types they hold) opens the list, because it is
  * the top of the hierarchy a tea sits in. Its rows come from the live catalogue
  * (the written pages joined to the shop's teas), so it is counted apart from the
- * static dataset's total below.
+ * entry total below.
  */
 export function teaTypesHolding(catalogue: { families: unknown[]; types: unknown[] } | null): Holding {
   return {

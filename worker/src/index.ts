@@ -3187,7 +3187,7 @@ const PUBLIC_FIELDS = [
   // decides which amounts the shop may offer at all: a sealed box has no 25 g
   // rung, and a reader who cannot see that picks an amount nobody can send.
   'sold_in_whole_units', 'exact_pack_price_usd',
-  // The plant. Public because it is a pointer into the open wisdom base rather
+  // The plant. Public because it is a pointer into the public Wisdom pages rather
   // than a fact about the business: the shop stores the cultivar's written name
   // and the base resolves it to a page. No cost, supply or margin travels with
   // it. The maker is deliberately absent, because the base resolves that from

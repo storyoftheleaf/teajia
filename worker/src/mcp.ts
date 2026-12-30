@@ -186,7 +186,7 @@ type Env = {
   hostSeats?: HostSeatService;
   launch3?: Launch3Services;
   pageRoutes?: import('./mcpTools/registry').PageRouteService;
-  /** The site's address, where the open Wisdom dataset is read from. */
+  /** The site's address, for the links to its pages. */
   APP_URL?: string;
   JWT_SECRET: string;
   FAVOURITES_OPEN?: string;

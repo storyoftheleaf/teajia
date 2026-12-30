@@ -201,6 +201,6 @@ Adrian, 2026-12-30: "I don't want this whole thing to be an open dataset, it's j
 Run `node scripts/export-wisdom-dataset.mjs` after any record changes. It writes two files:
 
 - `public/wisdom/sitemap.xml`: the address of every page.
-- `worker/src/wisdomRecords.json`: the records the shop's own connector reads (`search_wisdom`, `get_wisdom_entry`, `wisdom_records_for_tea`). It ships inside the worker and is never served as a file. The public connector has `search_wisdom` only, which answers with names and page links.
+- `worker/src/wisdomRecords.json`: the records the signed-in connector reads (`search_wisdom`, `wisdom_records_for_tea`, and `get_wisdom_entry`, which gives a whole record to the platform owner alone). It ships inside the worker and is never served as a file. The public connector has `search_wisdom` only, which answers with names and page links.
 
 Guard: `scripts/__tests__/export-wisdom-provenance.test.ts` fails if a data file returns to `public/wisdom/` or `llms.txt` offers one.
