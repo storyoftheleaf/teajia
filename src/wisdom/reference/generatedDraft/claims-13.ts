@@ -5,6 +5,108 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "dancong:strain-count",
+    "pageId": "dancong",
+    "sectionKey": "strain-count",
+    "label": "How many there are",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Counts of names and trees",
+    "text": "There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Counts of names and trees",
+        "text": "There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Huang Bai Zi article opened; 136, 5,120 and 123 read on page 29",
+        "evidenceIds": [
+          "EVIDENCE-5D09CA704EB7CF21A4941D8A",
+          "EVIDENCE-425FF499630169C9866201B0",
+          "EVIDENCE-A8951866111F9477714D3B21",
+          "EVIDENCE-E1C426B79471C85C9F19C240"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dancong:strain-names",
+    "pageId": "dancong",
+    "sectionKey": "strain-names",
+    "label": "How the bushes got their names",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "娘仔伞",
+        "pinyin": "niang zai san",
+        "gloss": "a bride's umbrella, a tree name"
+      },
+      {
+        "original": "竹叶",
+        "pinyin": "zhu ye",
+        "gloss": "bamboo leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Dancong strains are named",
+    "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How Dancong strains are named",
+        "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Huang Bai Zi article opened; all three counts read on pages 27 and 29",
+        "evidenceIds": [
+          "EVIDENCE-C8EEAF024ABDFE4ECDA551EF",
+          "EVIDENCE-C51A02282F2BE9C8F22F2EE5",
+          "EVIDENCE-56E03F8FCF6D7AB1ED346D10"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "dancong:ya-shi-xiang",
     "pageId": "dancong",
     "sectionKey": "ya-shi-xiang",
@@ -858,70 +960,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
         "evidenceIds": [
           "EVIDENCE-A8A14A5B1D64363EB2E0F477"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dian-hong:history",
-    "pageId": "dian-hong",
-    "sectionKey": "history",
-    "label": "The tea that was meant to buy guns",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冯绍裘",
-        "pinyin": "féng shàoqiú",
-        "gloss": "Feng Shaoqiu"
-      },
-      {
-        "original": "云红",
-        "pinyin": "yún hóng",
-        "gloss": "Yun Hong, cloud red"
-      }
-    ],
-    "rev": 2,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "In 1938 the war had cut China off from Keemun and the red teas of Fujian, and tea was one of the main things it could sell abroad for weapons. The tea expert Wu Juenong called it a defence good. Feng Shaoqiu and a colleague, Zheng Hechun, were sent to find out whether Yunnan could make red tea. It never had.\n\nIt took three days by road and then about ten more by horse and on foot to reach Shunning, now Fengqing. Feng found buds an inch long and grown leaves like a loquat’s. He picked some leaf, made half a kilo of red tea and half a kilo of green, and sent them to Hong Kong. Both were judged to be of high grade.\n\nThen he needed a factory. The machines were taken to pieces in Dali and came in on mules. At one river the loads were taken off, the merchants crossed on bamboo rafts, and the horses swam. Until the machines were running, people rolled the tea in wooden tubs by hand and dried it in bamboo baskets. The first tea, about 25 tons, was ready in 1939. It left in bamboo baskets, because there were no chests.\n\nFeng called it Yun Hong. Yun is for Yunnan, and it also means cloud, for the red skies there in the morning and evening. The company preferred Dian, the old short name of the province. His trial factory became today’s Fengqing factory. For decades nearly all Dian Hong went abroad, and it was sold widely at home only from the 1980s.",
-    "sourceIds": [
-      "paper-dian-hong-war-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All red tea; Dian Hong where the origin is Yunnan",
-        "text": "When the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company looked to Yunnan’s large leaf. Feng Shaoqiu reached Shunning, now Fengqing, in late 1938 and made a trial batch from one bud and two leaves. An experimental factory followed there in 1939, the start of today’s Fengqing factory. For decades nearly all Dian Hong went abroad; it was sold widely at home only from the 1980s.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 15)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "In 1938 the war had cut China off from Keemun and the red teas of Fujian, and tea was one of the main things it could sell abroad for weapons. The tea expert Wu Juenong called it a defence good. Feng Shaoqiu and a colleague, Zheng Hechun, were sent to find out whether Yunnan could make red tea. It never had.\n\nIt took three days by road and then about ten more by horse and on foot to reach Shunning, now Fengqing. Feng found buds an inch long and grown leaves like a loquat’s. He picked some leaf, made half a kilo of red tea and half a kilo of green, and sent them to Hong Kong. Both were judged to be of high grade.\n\nThen he needed a factory. The machines were taken to pieces in Dali and came in on mules. At one river the loads were taken off, the merchants crossed on bamboo rafts, and the horses swam. Until the machines were running, people rolled the tea in wooden tubs by hand and dried it in bamboo baskets. The first tea, about 25 tons, was ready in 1939. It left in bamboo baskets, because there were no chests.\n\nFeng called it Yun Hong. Yun is for Yunnan, and it also means cloud, for the red skies there in the morning and evening. The company preferred Dian, the old short name of the province. His trial factory became today’s Fengqing factory. For decades nearly all Dian Hong went abroad, and it was sold widely at home only from the 1980s.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
-        "evidenceIds": [
-          "EVIDENCE-915887832555801D46D244A5",
-          "EVIDENCE-D263BE5D5B4DE46982180E0E",
-          "EVIDENCE-4F4D9FB9895C7C127993FBDB",
-          "EVIDENCE-3C53F3267AF1F0EE15D7A064"
         ]
       }
     ],

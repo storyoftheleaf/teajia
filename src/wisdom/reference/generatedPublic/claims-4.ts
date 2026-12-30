@@ -846,9 +846,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "cultivar name"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "public Tea Wisdom page",
-    "text": "Beni is red. The name is also written with the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, outside Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
+    "text": "Beni is red. One way of writing the rest of the name uses the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea, black tea to most of the West, was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, just outside the city of Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
     "sourceIds": [],
     "reviewState": "approved"
   },

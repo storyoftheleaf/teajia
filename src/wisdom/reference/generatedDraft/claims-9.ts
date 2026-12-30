@@ -5,6 +5,49 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "cangwu:on-a-label",
+    "pageId": "cangwu",
+    "sectionKey": "on-a-label",
+    "label": "Cangwu on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "cangwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu"
+      },
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the word Cangwu does and does not show about a tea's leaf on a label",
+    "text": "Cangwu on a label names a county, and Liubao names a town inside it. They tell a buyer more than Wuzhou or Guangxi do, because the protected Liu Bao name covers the wider Wuzhou area and the leaf there does not all come from Cangwu. A label that says Cangwu is still not proof of leaf from the Liubao mountains, so a named village or a named maker backs it up better than the county word alone.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the word Cangwu does and does not show about a tea's leaf on a label",
+        "text": "Cangwu on a label names a county, and Liubao names a town inside it. They tell a buyer more than Wuzhou or Guangxi do, because the protected Liu Bao name covers the wider Wuzhou area and the leaf there does not all come from Cangwu. A label that says Cangwu is still not proof of leaf from the Liubao mountains, so a named village or a named maker backs it up better than the county word alone.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "cangwu:tea-boat-road",
     "pageId": "cangwu",
     "sectionKey": "tea-boat-road",
@@ -889,63 +932,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-55DE5F68241F1049C4123D04",
           "EVIDENCE-95DCFC909C924787875C1CCF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "chiayi-county:where-it-is",
-    "pageId": "chiayi-county",
-    "sectionKey": "where-it-is",
-    "label": "From the coast to Yushan",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiayi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿里山",
-        "pinyin": "a li shan",
-        "gloss": "Alishan"
-      },
-      {
-        "original": "竹崎",
-        "pinyin": "zhu qi",
-        "gloss": "Zhuqi township"
-      },
-      {
-        "original": "番路",
-        "pinyin": "fan lu",
-        "gloss": "Fanlu township"
-      },
-      {
-        "original": "梅山",
-        "pinyin": "mei shan",
-        "gloss": "Meishan township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Chiayi County geography and tea townships",
-    "text": "Chiayi is in southwestern Taiwan and stretches from a flat western coast to high mountains in the east, where the land belongs to the Yushan group of the central ranges. The tea is in the eastern hills, in Meishan, Zhuqi, Fanlu and Alishan townships, and much of it travels under the mountain name Alishan rather than the county's.",
-    "sourceIds": [
-      "wikipedia-zh-chiayi"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chiayi County geography and tea townships",
-        "text": "Chiayi is in southwestern Taiwan and stretches from a flat western coast to high mountains in the east, where the land belongs to the Yushan group of the central ranges. The tea is in the eastern hills, in Meishan, Zhuqi, Fanlu and Alishan townships, and much of it travels under the mountain name Alishan rather than the county's.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Geography cited; townships match the live Alishan page",
-        "evidenceIds": [
-          "EVIDENCE-E53015E788B3610BC0EDBC62"
         ]
       }
     ],

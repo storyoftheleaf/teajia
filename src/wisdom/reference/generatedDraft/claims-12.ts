@@ -5,6 +5,92 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "dali:on-a-label",
+    "pageId": "dali",
+    "sectionKey": "on-a-label",
+    "label": "Pressed in Dali, grown elsewhere",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuóchá",
+        "gloss": "bowl tea, a bowl shaped compressed tea"
+      },
+      {
+        "original": "下关",
+        "pinyin": "Xiàguān",
+        "gloss": "Xiaguan, the tea town of Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "A Dali or Xiaguan name on pressed pu'er; not a statement about any one maker's blends.",
+    "text": "Dali on a tuocha or cake says where the tea was pressed, not where the leaf grew. The Xiaguan trade has long blended leaf brought in from other parts of Yunnan, with Lincang counties such as Fengqing often named among them. Reading a Xiaguan tuocha as Dali leaf is a mistake. It is better read as a Dali pressing of Yunnan leaf, and the maker is a separate question from the place.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A Dali or Xiaguan name on pressed pu'er; not a statement about any one maker's blends.",
+        "text": "Dali on a tuocha or cake says where the tea was pressed, not where the leaf grew. The Xiaguan trade has long blended leaf brought in from other parts of Yunnan, with Lincang counties such as Fengqing often named among them. Reading a Xiaguan tuocha as Dali leaf is a mistake. It is better read as a Dali pressing of Yunnan leaf, and the maker is a separate question from the place.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dali:tuocha-trade",
+    "pageId": "dali",
+    "sectionKey": "tuocha-trade",
+    "label": "The tuocha trade at Xiaguan",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuóchá",
+        "gloss": "bowl tea, a bowl shaped compressed tea"
+      },
+      {
+        "original": "下关",
+        "pinyin": "Xiàguān",
+        "gloss": "Xiaguan, the tea town of Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "Xiaguan as a compressed tea trading and pressing town; the tuocha tied to it. Not the factory's own history, which has its own page.",
+    "text": "Xiaguan stood on the old caravan routes that carried Yunnan tea north to Sichuan and Tibet, and from the early twentieth century it was a gathering and pressing town for compressed tea. The bowl shaped tuocha is tied to Xiaguan: trading houses there are credited with developing it, and it is pressed there still. Sources give different years for when the shape first appeared, so no date is settled here. The trade at Xiaguan is the reason the name Dali shows up on pu’er at all.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Xiaguan as a compressed tea trading and pressing town; the tuocha tied to it. Not the factory's own history, which has its own page.",
+        "text": "Xiaguan stood on the old caravan routes that carried Yunnan tea north to Sichuan and Tibet, and from the early twentieth century it was a gathering and pressing town for compressed tea. The bowl shaped tuocha is tied to Xiaguan: trading houses there are credited with developing it, and it is pressed there still. Sources give different years for when the shape first appeared, so no date is settled here. The trade at Xiaguan is the reason the name Dali shows up on pu’er at all.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "dali:where-it-is",
     "pageId": "dali",
     "sectionKey": "where-it-is",
@@ -868,108 +954,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:strain-count",
-    "pageId": "dancong",
-    "sectionKey": "strain-count",
-    "label": "How many there are",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Counts of names and trees",
-    "text": "There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Counts of names and trees",
-        "text": "There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Huang Bai Zi article opened; 136, 5,120 and 123 read on page 29",
-        "evidenceIds": [
-          "EVIDENCE-5D09CA704EB7CF21A4941D8A",
-          "EVIDENCE-425FF499630169C9866201B0",
-          "EVIDENCE-A8951866111F9477714D3B21",
-          "EVIDENCE-E1C426B79471C85C9F19C240"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:strain-names",
-    "pageId": "dancong",
-    "sectionKey": "strain-names",
-    "label": "How the bushes got their names",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "娘仔伞",
-        "pinyin": "niang zai san",
-        "gloss": "a bride's umbrella, a tree name"
-      },
-      {
-        "original": "竹叶",
-        "pinyin": "zhu ye",
-        "gloss": "bamboo leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Dancong strains are named",
-    "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Dancong strains are named",
-        "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Huang Bai Zi article opened; all three counts read on pages 27 and 29",
-        "evidenceIds": [
-          "EVIDENCE-C8EEAF024ABDFE4ECDA551EF",
-          "EVIDENCE-C51A02282F2BE9C8F22F2EE5",
-          "EVIDENCE-56E03F8FCF6D7AB1ED346D10"
-        ]
       }
     ],
     "pageVisibility": "public"

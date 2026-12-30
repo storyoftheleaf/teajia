@@ -5,6 +5,42 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "basket-tea:history",
+    "pageId": "basket-tea",
+    "sectionKey": "history",
+    "label": "Packed for the boat",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu Bao's move to pressed baskets and river trade",
+    "text": "Loose leaf broke on the road and took up room. Liu Bao makers found that steaming the leaf and pressing it in fitted two and a half to five times as much into the same basket and saved it from crushing on the way to Guangdong, Hong Kong and Southeast Asia. The first stage was by raft along the river. Splashing water and hot sun kept the baskets damp and warm, and one Liu Bao writer credits that journey with starting the ageing.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-12-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao's move to pressed baskets and river trade",
+        "text": "Loose leaf broke on the road and took up room. Liu Bao makers found that steaming the leaf and pressing it in fitted two and a half to five times as much into the same basket and saved it from crushing on the way to Guangdong, Hong Kong and Southeast Asia. The first stage was by raft along the river. Splashing water and hot sun kept the baskets damp and warm, and one Liu Bao writer credits that journey with starting the ageing.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-F9DD21CBE619A67AA8682CBA",
+          "EVIDENCE-4DBBE0D42C1B4A1CC0085530"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "basket-tea:making",
     "pageId": "basket-tea",
     "sectionKey": "making",
@@ -775,9 +811,9 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "cultivar name"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "public Tea Wisdom page",
-    "text": "Beni is red. The name is also written with the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, outside Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
+    "text": "Beni is red. One way of writing the rest of the name uses the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea, black tea to most of the West, was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, just outside the city of Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
@@ -788,6 +824,15 @@ export const PART: readonly DraftClaim[] = [
         "text": "Beni is red. The name is also written with the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, outside Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Beni is red. One way of writing the rest of the name uses the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea, black tea to most of the West, was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, just outside the city of Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
         "evidenceIds": []
       }
     ],
@@ -915,53 +960,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-6D9A0990607C443579454B6B",
           "EVIDENCE-4AB48C309CA561FD7A4C4DC1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun-qunti:definition",
-    "pageId": "bi-luo-chun-qunti",
-    "sectionKey": "definition",
-    "label": "What the Qunti is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bi-luo-chun-qunti"
-    },
-    "terms": [
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      },
-      {
-        "original": "洞庭山",
-        "pinyin": "dong ting shan",
-        "gloss": "Dongting mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the population is and where.",
-    "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023",
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the population is and where.",
-        "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chinese Wikipedia and Lei 2023 opened",
-        "evidenceIds": [
-          "EVIDENCE-864766BF14E0CD80DE9DC766",
-          "EVIDENCE-CB7B46CA1666A776F4BA4988"
         ]
       }
     ],

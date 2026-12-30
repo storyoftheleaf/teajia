@@ -5,6 +5,56 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "enshi-yulu:revival",
+    "pageId": "enshi-yulu",
+    "sectionKey": "revival",
+    "label": "Go over the old",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_includes": [
+        "enshi",
+        "yulu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "温故知新",
+        "pinyin": "wēn gù zhī xīn",
+        "gloss": "go over the old and learn the new"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
+    "sourceIds": [
+      "peoples-daily-enshi-2023",
+      "tea-society-enshi-yulu-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-00FD03B4666293C98F59571D",
+          "EVIDENCE-C4B42865B2B19E015874DF52",
+          "EVIDENCE-3910799EA00B6142319FD16D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "fengqing:genes-why",
     "pageId": "fengqing",
     "sectionKey": "genes-why",
@@ -898,75 +948,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-7AA4822C3F56ED053298E43E",
           "EVIDENCE-3B69463935ADDBA32B8D4C0F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-brick:raw-leaf-why",
-    "pageId": "fu-brick",
-    "sectionKey": "raw-leaf-why",
-    "label": "Why the raw leaf matters to the flower",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "one controlled 2025 experiment",
-    "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf.",
-    "sourceIds": [
-      "zhao-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "one controlled 2025 experiment",
-        "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; all numbers match; cause softened to association as authors state",
-        "evidenceIds": [
-          "EVIDENCE-657147638809E5303D4C8C01",
-          "EVIDENCE-5B2367C78988D38EAD7D20E3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-brick:where-made",
-    "pageId": "fu-brick",
-    "sectionKey": "where-made",
-    "label": "Not only one province",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "comparison of bricks from five provinces",
-    "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask.",
-    "sourceIds": [
-      "xiao-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "comparison of bricks from five provinces",
-        "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract and sample list opened; one maker per province now said",
-        "evidenceIds": [
-          "EVIDENCE-180E54DE057993DE0858AFA3"
         ]
       }
     ],

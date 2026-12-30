@@ -5,6 +5,52 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "gyokuro:shade-why",
+    "pageId": "gyokuro",
+    "sectionKey": "shade-why",
+    "label": "What the dark does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "gyokuro"
+      ]
+    },
+    "terms": [
+      {
+        "original": "覆い香",
+        "pinyin": "ooika",
+        "gloss": "covering aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "shading chemistry, measured values from one review",
+    "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
+    "sourceIds": [
+      "japan-green-tea-compounds-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "shading chemistry, measured values from one review",
+        "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tables 3 and 5 read: 31 against 20.4 theanine, 53 against 67.5 EGCG, 35 against 31 caffeine",
+        "evidenceIds": [
+          "EVIDENCE-83F1532731FE7E1843E1415E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "ha-gu-lao:definition",
     "pageId": "ha-gu-lao",
     "sectionKey": "definition",
@@ -930,46 +976,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 5 places",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hojicha:roast-why",
-    "pageId": "hojicha",
-    "sectionKey": "roast-why",
-    "label": "What the roast builds",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "roast chemistry from one study",
-    "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
-    "sourceIds": [
-      "zhu-roasted-green-tea-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "roast chemistry from one study",
-        "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read; matches",
-        "evidenceIds": [
-          "EVIDENCE-7F483299993E09DBE40D88EB"
-        ]
       }
     ],
     "pageVisibility": "public"

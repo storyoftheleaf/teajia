@@ -17,7 +17,7 @@ source_ids:
 
 Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro. [cite:japan-ssr-parentage-2021] [cite:wikipedia-gyokuro]
 
-It is slow to repay the work. Growers speak of a modest crop and a short time to pick it, and in Uji the leaf is picked by hand. Kyoto notes that it is much used for competition teas.
+Asahi asks a lot of its growers. They speak of a modest crop and a short time to pick it, and in Uji the leaf is picked by hand. Kyoto Prefecture notes that it is much used for competition teas.
 
 ## What DNA showed about its child {#parentage-why}
 

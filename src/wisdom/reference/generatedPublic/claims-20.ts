@@ -536,9 +536,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "cultivar name"
       }
     ],
-    "rev": 2,
+    "rev": 3,
     "scope": "public Tea Wisdom page",
-    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The number comes from its trial number, Miyazaki 31, and the breeders also read the 31 as plenty of sun.",
+    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The 31 is from its trial name, Miyazaki 31.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -682,9 +682,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "hills northwest of Kyoto"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "public Tea Wisdom page",
-    "text": "Komakage was picked out of the seed-grown tea by Hirano Jinnojo, and the name is said to come from the garden it was taken from, the one nearest a stone in Uji that remembers an old story. The name has also been read as small shoots and shade.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.",
+    "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
     "sourceIds": [],
     "reviewState": "approved"
   },

@@ -348,15 +348,14 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "shaded, rolled green tea"
       }
     ],
-    "rev": 1,
-    "scope": "Origin and use of the cultivar",
-    "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.",
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.\n\nAsahi asks a lot of its growers. They speak of a modest crop and a short time to pick it, and in Uji the leaf is picked by hand. Kyoto Prefecture notes that it is much used for competition teas.",
     "sourceIds": [
       "japan-ssr-parentage-2021",
       "wikipedia-gyokuro"
     ],
-    "reviewState": "pending",
-    "pendingText": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.\n\nIt is slow to repay the work. Growers speak of a modest crop and a short time to pick it, and in Uji the leaf is picked by hand. Kyoto notes that it is much used for competition teas.",
+    "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
@@ -365,6 +364,18 @@ export const PART: readonly DraftClaim[] = [
         "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.",
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Parentage study opened; private selection from Kyoto landrace and tencha use quoted",
+        "evidenceIds": [
+          "EVIDENCE-AD9EDE2549AE635883D92C6E",
+          "EVIDENCE-B4A988C3FF574F5687B318F7"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.\n\nAsahi asks a lot of its growers. They speak of a modest crop and a short time to pick it, and in Uji the leaf is picked by hand. Kyoto Prefecture notes that it is much used for competition teas.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
         "evidenceIds": [
           "EVIDENCE-AD9EDE2549AE635883D92C6E",
           "EVIDENCE-B4A988C3FF574F5687B318F7"
@@ -936,42 +947,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-449B9D4E987088EE3D256B2C"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ba-xian:notice",
-    "pageId": "ba-xian",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "山韵",
-        "pinyin": "shan yun",
-        "gloss": "mountain rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ba Xian Dancong in general",
-    "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ba Xian Dancong in general",
-        "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common description in three places",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

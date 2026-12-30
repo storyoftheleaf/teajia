@@ -17,7 +17,7 @@ source_ids:
 
 Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.
 
-Kirari is a flash of light. The number comes from its trial number, Miyazaki 31, and the breeders also read the 31 as plenty of sun.
+Kirari is a flash of light. The 31 is from its trial name, Miyazaki 31.
 
 ## Three generations of southern breeding {#family}
 

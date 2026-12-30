@@ -18,9 +18,11 @@ Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen
 
 ## Tea seeds in a horse’s hoofprints {#name-history}
 
-Komakage was picked out of the seed-grown tea by Hirano Jinnojo, and the name is said to come from the garden it was taken from, the one nearest a stone in Uji that remembers an old story. The name has also been read as small shoots and shade.
+An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.
 
 The story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.
+
+There is a plainer reading of the plant’s name too: small shoots, and shade.
 
 ## On the Kyoto list of 1954 {#kyoto-list-history}
 

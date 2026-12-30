@@ -15,7 +15,7 @@ source_ids:
 
 Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.
 
-With hikari, light, the whole name is late light.
+Hikari is light, so the name reads as late light.
 
 ## A Japanese mother, a Chinese father {#parentage}
 
