@@ -15,8 +15,8 @@ const WisdomRoom: React.FC = () => {
     <ImmersiveRoot>
       <ReadRoomBar here="wisdom" progress={progress} />
       <div style={{ position: 'relative', zIndex: 1 }}>
-        {/* The room's gutter, the same as Stories' and Lessons' columns. */}
-        <div style={{ padding: '0 clamp(24px,5vw,56px)' }}>
+        {/* The room's gutter, the same as Stories' and Lessons' columns, named so `page-bleed` can reach the edges. */}
+        <div style={{ '--main-pad-x': 'clamp(24px,5vw,56px)', padding: '0 var(--main-pad-x)' } as React.CSSProperties}>
           <Outlet />
         </div>
       </div>

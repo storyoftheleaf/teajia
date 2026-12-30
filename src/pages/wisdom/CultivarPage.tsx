@@ -8,6 +8,7 @@
  */
 import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import { Helmet } from 'react-helmet-async';
 import { findCultivarById, type Cultivar, type CultivarStory } from '../../wisdom';
 import {
@@ -381,6 +382,7 @@ const CultivarPage: React.FC = () => {
 
       <Invitation subject={`Cultivar: ${cultivar.name}`} />
     </article>
+    <WisdomNext id={cultivar.id} />
     </WisdomPublicStateGate>
   );
 };
