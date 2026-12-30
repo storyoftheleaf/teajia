@@ -4,6 +4,7 @@
  * scroll, pinch, click, a push or pull on a phone. Nothing snaps, and a scroll never does two jobs.
  */
 import { type Aim, type Box, type Coast, INERTIA_MS, clamp, frameAt, pinchStep, rowHeights, smooth, stillCoasting, wheelStep } from './namesZoomMath';
+import { FIT_SCALES, SMALL, closeOnTop, onTrackpadPinch, openOnTop } from './zoomWindow';
 
 interface Row { root: HTMLElement; head: HTMLElement; body: HTMLElement; lift: number; lit: number; height: number; top: number }
 
@@ -15,7 +16,7 @@ export interface StageHooks {
   kinOf: (index: number) => ReadonlySet<number>;
 }
 
-const HEAD_REST = 44, HEAD_DEEP = 84, TEASER_ROOM = 104, SMALL = '(max-width: 819px), (max-height: 31em)', FOLLOW = 22, HOVER = 11, DIVE_MS = 620;
+const HEAD_REST = 44, HEAD_DEEP = 84, TEASER_ROOM = 104, FOLLOW = 22, HOVER = 11, DIVE_MS = 620;
 
 export class NamesZoomStage {
   private rows: Row[] = [];
@@ -26,7 +27,6 @@ export class NamesZoomStage {
   private dive: { from: number; to: number; at: number } | null = null;
   private frame = 0; private last = 0; private outAt = -1e6; private settled: number | null = null;
   private touch: { y: number; depth: number; on: boolean; spread: number } | null = null;
-  private pinch = 1;
   private coast: Coast | null = null;
   /** Opened from a link, so its row may be nowhere near the window. */
   private linked = false;
@@ -44,14 +44,7 @@ export class NamesZoomStage {
     on('pointermove', event => { if (event.pointerType === 'mouse') this.point(event); });
     on('pointerleave', event => { if (event.pointerType === 'mouse' && !this.depth && !this.seen) this.pick(null); });
     on('touchstart', event => this.touchStart(event)); on('touchmove', event => this.touchMove(event)); on('touchend', () => this.touchEnd());
-    // Safari on a Mac reports a trackpad pinch only this way.
-    for (const type of ['gesturestart', 'gesturechange']) stage.addEventListener(type, event => {
-      const { scale, clientX, clientY } = event as Event & { scale: number; clientX: number; clientY: number };
-      if (navigator.maxTouchPoints > 1) return;
-      event.preventDefault();
-      if (type === 'gesturestart') { this.pinch = 1; return; }
-      this.move(pinchStep(scale, this.pinch), clientX, clientY); this.pinch = scale;
-    }, live);
+    onTrackpadPinch(stage, signal, (scale, before, x, y) => this.move(pinchStep(scale, before), x, y));
     window.addEventListener('resize', () => { this.fit(); this.paint(); }, { signal });
     this.paint();
   }
@@ -133,7 +126,7 @@ export class NamesZoomStage {
     if (!page) return;
     if (this.phone) { page.style.cssText = `width:${w - 32}px`; return; }
     const columns = page.lastElementChild as HTMLElement, first = page.firstElementChild as HTMLElement;
-    for (const scale of [1, 0.94, 0.88, 0.82, 0.76, 0.7]) {
+    for (const scale of FIT_SCALES) {
       page.style.cssText = `width:${(w - 48) / scale}px;height:${(h - HEAD_DEEP - 20) / scale}px;zoom:${scale}`;
       if (columns.scrollWidth <= columns.clientWidth + 4 && first.scrollHeight <= first.clientHeight + 2) break;
     }
@@ -228,7 +221,7 @@ export class NamesZoomStage {
     if (settled !== this.settled) { this.settled = settled; this.hooks.onSettled(settled); }
   }
 
-  /** Over everything while it is open: the browser's top layer, so no parent can clip it. */
+  /** Over everything while it is open. */
   private enterWindow() {
     if (this.stage.hasAttribute('data-in')) return;
     this.stage.setAttribute('data-in', '');
@@ -236,11 +229,11 @@ export class NamesZoomStage {
     this.everywhere?.abort(); this.everywhere = new AbortController();
     // Back on the page, a ctrl wheel elsewhere is the browser's own zoom again, not ours.
     window.addEventListener('wheel', event => { if (!event.defaultPrevented && (this.isIn || !event.ctrlKey)) this.wheel(event); }, { signal: this.everywhere.signal, passive: false });
-    if (typeof this.stage.showPopover === 'function') { this.stage.setAttribute('popover', 'manual'); this.stage.showPopover(); }
+    openOnTop(this.stage);
   }
   private leaveWindow() {
     if (!this.stage.hasAttribute('data-in')) return;
-    if (this.stage.hasAttribute('popover')) { this.stage.hidePopover(); this.stage.removeAttribute('popover'); }
+    closeOnTop(this.stage);
     this.stage.removeAttribute('data-in'); this.stage.style.cssText = '';
     this.rows.forEach(row => { row.body.scrollTop = 0; });
     this.outAt = performance.now(); this.aim = null; this.linked = false;
