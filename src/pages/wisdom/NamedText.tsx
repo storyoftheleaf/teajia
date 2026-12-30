@@ -6,7 +6,8 @@
  */
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import type { Piece } from '../../wisdom/reference/mentions';
+import { mentions, type Piece } from '../../wisdom/reference/mentions';
+import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { QUIET_LINK } from './frame';
 import { hiddenFrom, usePublicWisdomVisibility } from './publicIndexVisibility';
 
@@ -34,3 +35,13 @@ export function paragraphsOf(pieces: readonly Piece[]): Piece[][] {
   }
   return paragraphs;
 }
+
+/**
+ * Words kept outside the reference pages (the Yixing clays, the old teapots), named the same way:
+ * plain until the tea pages' data is here. `own` are the pages the words stand on.
+ */
+export const NamedParagraphs: React.FC<{ texts: readonly string[]; own?: readonly string[]; className: string }> = ({ texts, own = [], className }) => {
+  const ready = useWisdomData();
+  const cut = ready ? mentions().cutAll(texts, own) : texts.map(text => [{ text }]);
+  return <>{texts.map((text, index) => <p key={text} className={className}><NamedText pieces={cut[index]} /></p>)}</>;
+};

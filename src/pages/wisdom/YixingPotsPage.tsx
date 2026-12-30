@@ -10,6 +10,7 @@ import { Helmet } from 'react-helmet-async';
 import { useParams } from 'react-router-dom';
 import file from '../../../data/tea-wisdom-source/yixing-pot-stories.json';
 import { yixingClayHref } from '../../wisdom/yixingClays';
+import { NamedParagraphs } from './NamedText';
 import {
   AXIS_INDENT, CELL, FACT, HoldingNotFound, HoldingRow, IndexList, Invitation, MEASURE, PAGE, PageHead,
   QUIET_LINK, SPACE, SectionHead, WisdomSubNav,
@@ -23,7 +24,7 @@ const Prose: React.FC<{ label: string; paragraphs: string[] }> = ({ label, parag
   <section aria-label={label} className={SPACE.section}>
     <SectionHead label={label} />
     <div className={`${MEASURE} ${AXIS_INDENT}`}>
-      {paragraphs.map(text => <p key={text} className={`${FACT} m-0 [&+p]:mt-4`}>{text}</p>)}
+      <NamedParagraphs texts={paragraphs} className={`${FACT} m-0 [&+p]:mt-4`} />
     </div>
   </section>
 );

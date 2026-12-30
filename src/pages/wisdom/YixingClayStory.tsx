@@ -10,6 +10,8 @@ import NamesZoom from '../../components/shared/NamesZoom';
 import { claySurface, museumCard, museumClays, museumFired, museumRock, pairKey, pairsWith } from '../../wisdom/yixingClayGuide';
 import { YIXING_CLAY_WORDS } from '../../wisdom/yixingClayWords';
 import { YIXING_CLAYS, YIXING_CLAY_PATH, yixingClayById, yixingClayHref, type YixingClay } from '../../wisdom/yixingClays';
+import { clayMention } from '../../wisdom/reference/mentions';
+import { NamedParagraphs } from './NamedText';
 import type { ClayFact } from './YixingClayGlance';
 import ClayGlance from './YixingClayGlance';
 import { AXIS_INDENT, CELL, FACT, FOLD, FOLD_NAME, FoldMark, MEASURE, QUIET_LINK, SPACE, SectionHead, ZoomThread } from './wisdomShared';
@@ -58,8 +60,10 @@ export const ClayMuseum: React.FC<{ clay: YixingClay }> = ({ clay }) => {
   );
 };
 
-const Paragraphs: React.FC<{ text: string[] }> = ({ text }) => (
-  <>{text.map(paragraph => <p key={paragraph} className={`${FACT} m-0 [&+p]:mt-3`}>{paragraph}</p>)}</>
+/** On a clay's page Da Hong Pao is the clay of that name, never the tea. */
+export const ownOfClay = (id: string) => [clayMention(id), 'da-hong-pao'];
+const Paragraphs: React.FC<{ text: string[]; clay: string }> = ({ text, clay }) => (
+  <NamedParagraphs texts={text} own={ownOfClay(clay)} className={`${FACT} m-0 [&+p]:mt-3`} />
 );
 
 export const ClayStorySections: React.FC<{ clay: YixingClay; stories: ClayStories }> = ({ clay, stories }) => {
@@ -91,7 +95,7 @@ export const ClayStorySections: React.FC<{ clay: YixingClay; stories: ClayStorie
       </section>
       <section aria-label="Its story" className={SPACE.section}>
         <SectionHead label="Its story" />
-        <div className={`${MEASURE} ${AXIS_INDENT}`}><Paragraphs text={told.story} /></div>
+        <div className={`${MEASURE} ${AXIS_INDENT}`}><Paragraphs text={told.story} clay={clay.id} /></div>
         {told.more.length > 0 && (
           <div className={`${AXIS_INDENT} mt-6`}>
             {told.more.map(({ title, text }) => (
@@ -100,7 +104,7 @@ export const ClayStorySections: React.FC<{ clay: YixingClay; stories: ClayStorie
                   <span className={`${FOLD_NAME} flex-1 min-w-0`}>{title}</span>
                   <FoldMark className="group-open/story:rotate-180" />
                 </summary>
-                <div className={`${MEASURE} pb-5`}><Paragraphs text={text} /></div>
+                <div className={`${MEASURE} pb-5`}><Paragraphs text={text} clay={clay.id} /></div>
               </details>
             ))}
           </div>
@@ -157,7 +161,7 @@ export const ClayZoom: React.FC<{ stories: ClayStories }> = ({ stories }) => {
         </>,
         <>
           <h3 className="font-display text-ui-26 font-normal text-tea-text m-0 mb-2 max-lg:mt-6">The story</h3>
-          <Paragraphs text={told.story} />
+          <Paragraphs text={told.story} clay={id} />
           {ties.map(thread => (
             <ZoomThread key={thread.name} title={thread.name} name={clay?.name ?? ''} part={thread.names[id]} mark=":"
               others={Object.entries(thread.names).filter(([other]) => other !== id)
