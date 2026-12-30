@@ -64,7 +64,9 @@ export function forgetKeepSit() {
 
 /** The credential belongs to this recap's history entry. Never copy it to a tea link. */
 export function currentAfterSitCredential(state: { afterSitCredential?: unknown } | null) {
-  const credential: unknown = history.state?.afterSitCredential ?? state?.afterSitCredential;
+  // A link opened in a tab already on this page draws once before `hashchange` moves its credential into history.
+  const inAddress = /^\/after-sit\/?$/.test(location.pathname) ? location.hash.slice(1) : '';
+  const credential: unknown = credentialFormat.test(inAddress) ? inAddress : history.state?.afterSitCredential ?? state?.afterSitCredential;
   return typeof credential === 'string' && /^[a-f0-9]{64}$/.test(credential) ? credential : '';
 }
 
