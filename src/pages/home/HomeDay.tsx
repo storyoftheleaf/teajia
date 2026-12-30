@@ -11,8 +11,8 @@ import './homeDay.css';
 const HOURS = [
   { hour: 'dawn', han: '曉', picture: { url: '/photos/wisdom/wuyi-mountains.webp', x: 0.36, y: 0.5 } },
   { hour: 'morning', han: '朝', picture: { url: '/photos/lessons/cover-discover.webp', x: 0.5, y: 0.6 } },
-  { hour: 'noon', han: '午', picture: { url: '/read/essay/dark-cup.jpg', x: 0.5, y: 0.5 } },
-  { hour: 'dusk', han: '暮', picture: { url: '/read/essay/pot-shadow.jpg', x: 0.5, y: 0.7 } },
+  { hour: 'noon', han: '午', picture: { url: '/photos/table/dark-cup.jpg', x: 0.5, y: 0.5 } },
+  { hour: 'dusk', han: '暮', picture: { url: '/photos/table/pot-shadow.jpg', x: 0.5, y: 0.7 } },
   { hour: 'night', han: '夜', picture: { url: '/photos/tea-spaces/tatami-circle-cover.webp', x: 0.78, y: 0.8 } },
 ];
 /** Screens of scrolling from one hour to the next. The night then holds for as long as homeDay.css leaves after it. */

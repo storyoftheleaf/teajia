@@ -16,7 +16,7 @@ import { Stack } from '@phosphor-icons/react/dist/csr/Stack';
 import { SampleIcon } from './Icons';
 import { useSampleCartStore } from '../samples/sampleCartStore';
 import { useManageNav, isManagePathActive, TODAY_PATH, type ManageItem } from './manageNav';
-import { barSections, barSectionActive } from './navSections';
+import { barSections, barSectionActive, sectionMap } from './navSections';
 import { homeBarOpen } from '../lib/homeBar';
 
 // One rail for everyone, a drawer for the people who run the shop
@@ -154,6 +154,8 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
     ? [userName, locationLine].filter(Boolean).join(' · ')
     : 'Sign in';
 
+  const leaves = sectionMap();
+
   // ── Render ────────────────────────────────────────────────────────────────
   // A long single word ("offerings") is set a size down with no added spacing, so it keeps air inside the 60px rail.
   const railWord = (active: boolean, long = false) =>
@@ -199,8 +201,10 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
           />
         </button>
 
-        <nav className="flex flex-col items-center gap-[18px] mt-9" aria-label="Browse">
+        <nav className="flex w-full flex-col items-center gap-[18px] mt-9" aria-label="Browse">
           {browseItems.map(item => {
+            // What is behind the word, in a leaf beside it while the pointer rests there (Adrian, 2026-12-30).
+            const inside = isAdminRoute ? undefined : leaves.find(entry => entry.id === item.id);
             const isActive = !isAdminRoute && barSectionActive(item, currentPath, activeSection, location.search);
             // A word always opens its front page, filters cleared; only on
             // that front already does it scroll to the top (barFront.ts).
@@ -224,14 +228,28 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
             // `rail-stacked` sets a two-word label on two lines held close
             // ("tea" over "table"), so it fits the rail and reads as one word.
             const long = !item.label.includes(' ') && item.label.length > 8;
-            return item.path ? (
-              <Link key={item.id} to={item.path} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive, long)}`} style={isActive ? activeGlow : undefined}>
+            const word = item.path ? (
+              <Link to={item.path} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive, long)}`} style={isActive ? activeGlow : undefined}>
                 {item.label}
               </Link>
             ) : (
-              <button key={item.id} data-preload={sectionToPath(item.section)} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive, long)}`} style={isActive ? activeGlow : undefined}>
+              <button data-preload={sectionToPath(item.section)} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive, long)}`} style={isActive ? activeGlow : undefined}>
                 {item.label}
               </button>
+            );
+            return (
+              <div key={item.id} className="rail-leaf-host">
+                {word}
+                {inside && (
+                  <div className="rail-leaf" data-rail-leaf={item.id}>
+                    {inside.links.map(link => (
+                      <Link key={link.to} to={link.to} className="rail-leaf-word font-display text-ui-14 lowercase text-tea-text-sec hover:text-tea-text">
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             );
           })}
 
