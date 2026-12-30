@@ -22,7 +22,7 @@ It comes from the misty mountains of Lingyun, in the north west of Guangxi, near
 
 ## One leaf, six teas {#six-teas}
 
-This is an unusually willing leaf. People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. [cite:sohu-lingyun-2022] So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.
+People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. [cite:sohu-lingyun-2022] So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.
 
 ## What is in the down {#down-why}
 

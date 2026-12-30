@@ -33,7 +33,7 @@ The first year’s tea came to about eight and a half kilos. Three years later i
 
 For about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. [cite:sohu-guiping-xishan-2020] The nuns bought cloth with it, and each had a new jacket made. [cite:netease-xishan-nuns-2025]
 
-In the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety three. The convent is still known for its tea.
+In the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.
 
 ## One game of chess {#chess-legend}
 
