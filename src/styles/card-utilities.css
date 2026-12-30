@@ -3626,16 +3626,28 @@ input[type="number"]::-webkit-outer-spin-button {
   opacity: 0;
   transition: opacity 150ms ease, visibility 0s linear 150ms;
 }
-.rail-leaf-host:hover .rail-leaf,
-.rail-leaf-host:focus-within .rail-leaf {
+/* `:focus-visible`, not `:focus-within`: a clicked word keeps focus, and the
+   leaf would stay open over the page after the pointer had gone. Hover only
+   where there is a real pointer, so a tap on a wide tablet leaves none stuck. */
+.rail-leaf-host:has(:focus-visible) .rail-leaf {
   visibility: visible;
   opacity: 1;
   transition: opacity 150ms ease 140ms, visibility 0s linear 140ms;
 }
+@media (hover: hover) {
+  .rail-leaf-host:hover .rail-leaf {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 150ms ease 140ms, visibility 0s linear 140ms;
+  }
+}
+/* The leaf reaches over the page, whose own sticky bars share the rail's
+   layer and come later: the rail steps up one while a leaf is open. */
+aside:has(.rail-leaf-host:hover, .rail-leaf-host :focus-visible) { z-index: theme('zIndex.overlay'); }
 .rail-leaf-word { line-height: 1; letter-spacing: 0.04em; transition: color 150ms ease; }
 .rail-leaf-word:focus-visible { outline: 2px solid rgb(var(--tea-gold-rgb) / 0.5); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  .rail-leaf, .rail-leaf-host:hover .rail-leaf, .rail-leaf-host:focus-within .rail-leaf { transition: none; }
+  .rail-leaf, .rail-leaf-host:hover .rail-leaf, .rail-leaf-host:has(:focus-visible) .rail-leaf { transition: none; }
 }
 
 /* A two-word rail label on two lines held close, so "tea" over "table"
