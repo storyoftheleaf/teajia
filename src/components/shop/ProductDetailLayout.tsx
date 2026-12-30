@@ -1,6 +1,6 @@
 import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { ORDERS_PAUSED_MESSAGE } from '../../lib/shopPurchase';
-import { cloneElement, createContext, isValidElement, useCallback, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addProductPhotograph } from '../../lib/familyApi';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -157,6 +157,18 @@ export function ProductDetailLayout({
   // (Adrian, 2026-12-20: the in-between widths take the ledger too, a little narrower).
   const ledgerWide = useIsWide(1024);
   const showLedger = Boolean(ledger) && ledgerWide;
+  // Beside the reading the ledger starts below a tea's photos, so until it comes into view the bar stands at the
+  // foot of the screen with the price and Add (Adrian, 2026-12-30).
+  const [ledgerEl, setLedgerEl] = useState<HTMLElement | null>(null);
+  const [ledgerSeen, setLedgerSeen] = useState(false);
+  useEffect(() => {
+    if (!ledgerEl || typeof IntersectionObserver !== 'function') { setLedgerSeen(false); return undefined; }
+    // Seen once enough of it is on screen to show its own Add; scrolled past counts as seen too.
+    const observer = new IntersectionObserver(([entry]) => setLedgerSeen(entry.isIntersecting || entry.boundingClientRect.top < 0), { rootMargin: '0px 0px -40% 0px' });
+    observer.observe(ledgerEl);
+    return () => observer.disconnect();
+  }, [ledgerEl]);
+  const showDock = Boolean(order) && (!showLedger || !ledgerSeen);
   // Folio (Adrian, 2026-12-16): a tea's plate carries its names and its one
   // line; the row under the photos keeps the place, the figures and the cup.
   const isTea = item.category === 'tea';
@@ -252,11 +264,11 @@ export function ProductDetailLayout({
           {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
         </div>
         <div className="tea-product-reading" data-ledger={showLedger ? '' : undefined}>
-          {showLedger && <aside className="tea-product-ledger" aria-label="Order" inert={privatePreview || undefined}>{ledger}</aside>}
+          {showLedger && <aside ref={setLedgerEl} className="tea-product-ledger" aria-label="Order" inert={privatePreview || undefined}>{ledger}</aside>}
           {reading?.yixing && <YixingClayPanel teapot={reading.yixing} photo={gallery.allImages[0]} />}
           {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
           {tasting}
-          {order && !showLedger && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
+          {showDock && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
           {/* One reading, in order (Adrian, 2026-12-15): the tea's own words, then what Wisdom knows of
               its kind, then what people notice in that kind, and only then the threads away. */}
           {reading && <AlcoveAboutSection reading={reading} variant="page" />}
