@@ -160,29 +160,29 @@ const CARDS: CardSeed[] = [
   { code: 'V17T3', name: 'Rou Gui', type: 'Oolong', supplier: 'V17', created: 4, price: [1500, 1000], tasting: tasted(8), decision: 'selected', inStock: true },
   { code: 'V17T4', name: 'Da Hong Pao', type: 'Oolong', supplier: 'V17', created: 4, price: [1600, 1000], tasting: tasted(8), decision: 'selected', inStock: true, given: 'big red robe' },
   // V17's new samples, in hand, to taste.
-  { code: 'V17T5', photo: '/read/porcelain-and-tea/cup-on-wood.jpg', name: 'Huang Zhi Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [900, 1000], sample: 'received', grams: 25 },
-  { code: 'V17T6', photo: '/read/porcelain-and-tea/white-footed-bowl.jpg', name: 'Zhi Lan Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [1100, 1000], sample: 'received', grams: 25 },
+  { code: 'V17T5', photo: '/photos/pour-leaves/oolong.jpg', name: 'Huang Zhi Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [900, 1000], sample: 'received', grams: 25 },
+  { code: 'V17T6', photo: '/photos/pour-leaves/oolong.jpg', name: 'Zhi Lan Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [1100, 1000], sample: 'received', grams: 25 },
   { code: 'V17T7', name: 'Yu Lan Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [850, 1000], sample: 'received', grams: 25 },
   { code: 'V17T8', name: 'Xing Ren Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [1200, 1000], sample: 'received', grams: 25 },
   { code: 'V17T9', name: 'Ye Lai Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 24, price: [950, 1000], sample: 'received', grams: 25 },
   // Tasted, no verdict, no decision yet.
-  { code: 'V17T10', photo: '/read/porcelain-and-tea/pouring.jpg', name: 'Ya Shi Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 18, price: [1300, 1000], sample: 'tasted', grams: 25, tasting: { quality: 7, flavor: ['Gardenia'], notes: [] }, decision: 'considering' },
+  { code: 'V17T10', photo: '/photos/pour-leaves/oolong.jpg', name: 'Ya Shi Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 18, price: [1300, 1000], sample: 'tasted', grams: 25, tasting: { quality: 7, flavor: ['Gardenia'], notes: [] }, decision: 'considering' },
   { code: 'V17T11', name: 'Gui Hua Xiang Dancong', type: 'Oolong', supplier: 'V17', created: 18, price: [1000, 1000], sample: 'tasted', grams: 25, tasting: { quality: 6, flavor: ['Osmanthus'], notes: [] }, decision: 'considering' },
-  { code: 'V1T5', photo: '/read/porcelain-and-tea/teapot-on-gold-dish.jpg', name: 'Zheng Shan Xiao Zhong', type: 'Red', supplier: 'V1', created: 16, price: [1400, 1000], sample: 'tasted', grams: 20, tasting: { quality: 8, flavor: ['Pine smoke'], notes: [] }, decision: 'considering' },
+  { code: 'V1T5', photo: '/photos/pour-leaves/red.jpg', name: 'Zheng Shan Xiao Zhong', type: 'Red', supplier: 'V1', created: 16, price: [1400, 1000], sample: 'tasted', grams: 20, tasting: { quality: 8, flavor: ['Pine smoke'], notes: [] }, decision: 'considering' },
   { code: 'V1T6', name: 'Bai Hao Yin Zhen', type: 'White', supplier: 'V1', created: 16, price: [2600, 1000], sample: 'tasted', grams: 20, tasting: { quality: 5, flavor: ['Hay'], notes: [] }, decision: 'considering' },
   { code: 'V1T7', name: 'Shou Mei Cake', type: 'White', supplier: 'V1', created: 22, price: [380, 357], sample: 'received', grams: 20 },
   { code: 'V37T4', name: 'Bulang Gushu', type: 'Sheng', supplier: 'V37', created: 12, price: [1800, 357], decision: 'considering' },
   // One of each of Waiting's other steps: an arrival to approve, a Stock tea never counted, one with no cost.
   { code: 'V40T4', photo: '/home/standin-tea.webp', name: 'Liu An Lao Cha', type: 'Dark', supplier: 'V40', created: 14, price: [1100, 500], tasting: tasted(8), decision: 'selected' },
-  { code: 'V40T5', photo: '/read/porcelain-and-tea/jar-in-hand.jpg', name: 'Tian Jian', type: 'Dark', supplier: 'V40', created: 6, price: [800, 1000], tasting: tasted(7), decision: 'selected', inStock: true },
-  { code: 'V37T6', photo: '/read/porcelain-and-tea/gold-seam-bowl.jpg', name: 'Jingmai Gushu', type: 'Sheng', supplier: 'V37', created: 6, price: [430, 357], tasting: tasted(8), decision: 'selected', inStock: true },
+  { code: 'V40T5', photo: '/photos/pour-leaves/dark.jpg', name: 'Tian Jian', type: 'Dark', supplier: 'V40', created: 6, price: [800, 1000], tasting: tasted(7), decision: 'selected', inStock: true },
+  { code: 'V37T6', photo: '/photos/pour-leaves/sheng.jpg', name: 'Jingmai Gushu', type: 'Sheng', supplier: 'V37', created: 6, price: [430, 357], tasting: tasted(8), decision: 'selected', inStock: true },
   // Chosen, not in Stock: one with no amount yet, one already ordered (previewSession seeds its order).
-  { code: 'V1T8', photo: '/read/porcelain-and-tea/cup-on-wood.jpg', name: 'Bai Mu Dan', type: 'White', supplier: 'V1', created: 20, price: [1200, 1000], tasting: tasted(8), decision: 'selected' },
-  { code: 'V1T9', photo: '/read/porcelain-and-tea/pouring.jpg', name: 'Qimen Hao Ya', type: 'Red', supplier: 'V1', created: 19, price: [1500, 1000], tasting: tasted(8), decision: 'selected' },
+  { code: 'V1T8', photo: '/photos/pour-leaves/white.jpg', name: 'Bai Mu Dan', type: 'White', supplier: 'V1', created: 20, price: [1200, 1000], tasting: tasted(8), decision: 'selected' },
+  { code: 'V1T9', photo: '/photos/pour-leaves/red.jpg', name: 'Qimen Hao Ya', type: 'Red', supplier: 'V1', created: 19, price: [1500, 1000], tasting: tasted(8), decision: 'selected' },
   // Ordered and on their way, one on each leg (ORDERED below holds their orders and the shop's logistics rows).
-  { code: 'V1T10', photo: '/read/porcelain-and-tea/teapot-on-gold-dish.jpg', name: 'Dian Hong Jin Ya', type: 'Red', supplier: 'V1', created: 21, price: [1100, 1000], tasting: tasted(8), decision: 'selected' },
-  { code: 'V37T7', photo: '/read/porcelain-and-tea/white-footed-bowl.jpg', name: 'Bingdao Huang Pian', type: 'Sheng', supplier: 'V37', created: 9, price: [520, 357], tasting: tasted(8), decision: 'selected' },
-  { code: 'V37T8', photo: '/read/porcelain-and-tea/jar-in-hand.jpg', name: 'Nannuo Shou', type: 'Shou', supplier: 'V37', created: 5, price: [380, 357], tasting: tasted(7), decision: 'selected' },
+  { code: 'V1T10', photo: '/photos/pour-leaves/red.jpg', name: 'Dian Hong Jin Ya', type: 'Red', supplier: 'V1', created: 21, price: [1100, 1000], tasting: tasted(8), decision: 'selected' },
+  { code: 'V37T7', photo: '/photos/pour-leaves/sheng.jpg', name: 'Bingdao Huang Pian', type: 'Sheng', supplier: 'V37', created: 9, price: [520, 357], tasting: tasted(8), decision: 'selected' },
+  { code: 'V37T8', photo: '/photos/pour-leaves/shou.jpg', name: 'Nannuo Shou', type: 'Shou', supplier: 'V37', created: 5, price: [380, 357], tasting: tasted(7), decision: 'selected' },
   { code: 'V37T5', name: 'Lincang Wild', type: 'Sheng', supplier: 'V37', created: 10, price: [700, 357], decision: 'passed_on', tasting: { quality: 4, notes: [] } },
 ];
 

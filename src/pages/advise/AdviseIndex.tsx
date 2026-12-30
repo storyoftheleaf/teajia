@@ -80,7 +80,7 @@ const STEP_MEDIA: React.ReactNode[] = [
   </BandDrawing>,
   <BandPhoto key="have" src="/start/open-a-space-row-2.webp" />,
   <BandDrawing key="bring" wide><TeaTableDrawing /></BandDrawing>,
-  <BandPhoto key="stay" src="/read/porcelain-and-tea/kettle-over-charcoal.jpg" position="40% 62%" />,
+  <BandPhoto key="stay" src="/photos/lessons/soon-brew.webp" position="50% 60%" />,
 ];
 
 const SPACES_MADE: AdviseSubRowData[] = [
@@ -402,7 +402,7 @@ const AdviseIndex: React.FC = () => {
             rather than navigating. Its accessible name is fixed at "Start a
             conversation", matched exactly by tests/inquiry-delivery.spec.ts. */}
         <ActionBand
-          src="/read/porcelain-and-tea/setting-cups.jpg"
+          src="/read/essay/sharing.jpg"
           kicker="Start here"
           title="Start a"
           italic="conversation"

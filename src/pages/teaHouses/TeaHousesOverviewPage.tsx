@@ -47,7 +47,7 @@ const DOOR_PICTURES: Record<string, BandDoorPicture> = {
   '/advise': { drawing: <RoomPlan kind="quiet" /> },
   '/for-your-space': { photo: '/start/business-cover.webp', position: '50% 60%' },
   '/store-launch-playbook': { drawing: <ShelfDrawing /> },
-  '/tea-houses/build': { photo: '/read/porcelain-and-tea/pouring.jpg', position: '50% 64%' },
+  '/tea-houses/build': { photo: '/start/open-a-space-row-1.webp', position: '50% 55%' },
   '/tea-houses/work': { drawing: <TeaTableDrawing /> },
 };
 const FALLBACK_PICTURE: BandDoorPicture = { drawing: <KettleDrawing /> };
