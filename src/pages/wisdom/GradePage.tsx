@@ -18,6 +18,7 @@
 import React, { useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import {
   AXIS_INDENT,
   FOOTNOTE,
@@ -103,6 +104,7 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
   }
 
   return (
+    <>
     <article className={PREVIEW_PAGE} data-wisdom-grade-page="true">
       <Helmet>
         <title>{page ? `${page.label} · ${copy.plural} · Teajia` : `${copy.label} · Teajia`}</title>
@@ -142,6 +144,8 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
         </>
       )}
     </article>
+    {page && <WisdomNext id={page.id} />}
+    </>
   );
 };
 
