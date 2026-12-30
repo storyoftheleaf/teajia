@@ -10,6 +10,7 @@ visibility: public
 source_ids:
   - lincang-genomes-2022
   - puerh-aroma-regions-2025
+  - sohu-xigui-tuancha-2017
 ---
 
 ## Where Xigui is {#where}
@@ -27,6 +28,14 @@ One habit sets Xigui and a few Lincang neighbours apart to the eye. In vine prun
 ## An old name on the river {#history}
 
 The name has been around for some time. The county gazetteers of the Qing and Republican years are said to have noted the teas of Manglu and Xigui, written then with different characters, as good local tea. There was also an old ferry crossing on the Lancang below the village, so tea and travellers passed the same way.
+
+## Tea for the altar {#altar-story}
+
+Before Xigui's tea was pressed into cakes it was made into balls. The leaf was steamed soft, mixed with the water rice was boiled in, and kneaded by hand until it kept its shape. The balls were made for the altar, to set out at ceremonies.
+
+The Su family, who are Yi, made them first. Later the Ruan family, who are Dai, began to make them too. Su Qiliang still does. In 2017 he made 1,600, and it took fourteen days from the first ball to the last one dried and wrapped.
+
+Xigui is a Dai name, and it means the place where they twist hemp rope. When the ferry was busy there were inns, tea houses and a market here for people crossing between Lincang and Pu'er. Around 1970 the village had to send a hundred kilos of its old-tree tea to the county every year. People called it the county committee's tea. [cite:sohu-xigui-tuancha-2017]
 
 ## Orchid aroma {#known-for}
 

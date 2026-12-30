@@ -3,6 +3,254 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "yunnan:geographic-frame",
+    "pageId": "yunnan",
+    "sectionKey": "geographic-frame",
+    "label": "The geographic frame",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Yunnan Pu’er Regions",
+    "text": "Pu’er is unusually place-bound for a broad tea family. Yunnan is the central geographic frame, while comparable processing outside the province does not by itself make a tea Yunnan Pu’er.",
+    "sourceIds": [
+      "teadb-yunnan-overview"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yunnan:geographic-frame-why",
+    "pageId": "yunnan",
+    "sectionKey": "geographic-frame-why",
+    "label": "Tea trees, read by their genes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 2,
+    "scope": "Tea trees, read by their genes",
+    "text": "Yunnan's large-leaf tea, var. assamica, has been looked at closely by geneticists. A 2024 study in Plant Diversity read 16 DNA markers across 381 ancient trees from 26 Yunnan populations. The trees fell into three gene pools that matched where they grow, and the authors suggest Chinese Assam tea was domesticated separately in three of them: Puer, Lincang and Xishuangbanna. So the province's tea has more than one root.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yunnan:reading-labels",
+    "pageId": "yunnan",
+    "sectionKey": "reading-labels",
+    "label": "Read labels with care",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Yunnan Pu’er Regions",
+    "text": "Regional schemes are editorial aids rather than a single settled ladder. Boundaries, spellings, and the prominence given to one place over another vary, and famous names also function as commercial language. A place label is useful context, not proof of a tea’s exact origin.",
+    "sourceIds": [
+      "teadb-yunnan-overview"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yunnan:regional-map",
+    "pageId": "yunnan",
+    "sectionKey": "regional-map",
+    "label": "A map of regions",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Yunnan Pu’er Regions",
+    "text": "Reference maps commonly begin with Xishuangbanna, Pu’er Prefecture, and Lincang, then move toward counties, mountain areas, villages, and local names. Xishuangbanna is often divided into eastern and western tea areas, while other production extends through Yunnan beyond those best-known centers.",
+    "sourceIds": [
+      "teadb-yunnan-overview"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yutakamidori:cold-why",
+    "pageId": "yutakamidori",
+    "sectionKey": "cold-why",
+    "label": "Why it belongs in the warm south",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yutakamidori"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Cold hardiness against Yabukita",
+    "text": "A tea bud hardens against frost through autumn and softens again towards spring, and cultivars keep different clocks. Researchers in Kagoshima froze buds of Yabukita and Yutakamidori week by week through 10 winters to follow this. Yabukita began hardening earlier and did it faster. It also needed stronger cold and longer days before it started to let go, and then let go more slowly. Yutakamidori is the readier of the two to wake. That gives an early crop where winters are mild, and leaves young growth open to a late cold night where they are not.",
+    "sourceIds": [
+      "tea-cold-hardiness-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yutakamidori:definition",
+    "pageId": "yutakamidori",
+    "sectionKey": "definition",
+    "label": "What Yutakamidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yutakamidori"
+    },
+    "terms": [
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Season, share, home",
+    "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yutakamidori:parentage",
+    "pageId": "yutakamidori",
+    "sectionKey": "parentage",
+    "label": "A daughter of Asatsuyu",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "yutakamidori"
+    },
+    "terms": [
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage",
+    "text": "Yutakamidori was selected from a seedling of Asatsuyu, one of the cultivars registered in 1953. Who the father was is not known. Tea can rarely be fertilised by its own pollen, and DNA work points the same way: another bush supplied the other half, and Asatsuyu did not pollinate itself.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zairai:definition",
+    "pageId": "zairai",
+    "sectionKey": "definition",
+    "label": "What zairai is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zairai"
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning and kind",
+    "text": "Zairai, native, is Japan’s word for tea grown from seed, the mixed local bushes that filled the gardens before named cultivars. It is a way of propagating and a kind of population, not a cultivar. Within one plot, and even within one basket of fresh leaf, shoots can differ in size, shape and colour.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zairai:genetics-why",
+    "pageId": "zairai",
+    "sectionKey": "genetics-why",
+    "label": "Uji and Shizuoka seed teas differ",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zairai"
+    },
+    "terms": [
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetic structure of landraces",
+    "text": "Seed tea is not one stock. A 2019 study read thousands of single-letter DNA differences in 96 Japanese tea plants, old seed-grown lines among them. The seed teas of Uji, the oldest tea district, fell into their own group, and those of Shizuoka formed two more. So zairai from one region carries a different inheritance from zairai elsewhere. These old gardens are also what the first cultivars were picked out of: Asahi, Samidori and Goko from Uji seed, Yabukita from a Shizuoka garden, though its genes look unlike its neighbours’.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "yabukita-snp-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zairai:history",
+    "pageId": "zairai",
+    "sectionKey": "history",
+    "label": "How cuttings took over",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zairai"
+    },
+    "terms": [
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Replacement by clones",
+    "text": "Japan began registering cultivars in 1953, and by the 1970s most new and replanted gardens were set with cuttings. Shizuoka made the largest change, moving from seed-grown bushes to Yabukita mainly between 1975 and 1980, and the rest of the country followed. The seed gardens that remain are few.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p13"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "zairai:seed-why",
     "pageId": "zairai",
     "sectionKey": "seed-why",
@@ -710,257 +958,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2019-09-p19",
       "global-tea-hut-2019-09-p37"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:the-line",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "the-line",
-    "label": "Where the line runs",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正岩",
-        "pinyin": "zhèng yán",
-        "gloss": "true rock, the core area"
-      },
-      {
-        "original": "半岩",
-        "pinyin": "bàn yán",
-        "gloss": "half rock"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the boundary is drawn",
-    "text": "The edge of the core has moved. About 2016, by Global Tea Hut's account, the local government redrew the line, so that everything inside the road around the park counts as zheng yan, including gardens that used to be sold as half rock. The park covers about 70 square kilometres, and the pits and streams are only a small part of it. Some gardens just outside the line give better tea than the poorer ones inside, among them those beside the busy visitor paths. The name of a ravine therefore tells you more than the word zheng yan does.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhi-lan-xiang:definition",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "definition",
-    "label": "A scent, not one bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "芝兰香",
-        "pinyin": "zhi lan xiang",
-        "gloss": "orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the name covers",
-    "text": "Zhi Lan Xiang, orchid aroma, describes how a Dancong smells. It is shared by several strains, each a plant of its own. Inside one scent group the strains can differ in leaf shape, in how early they are ready to pick and in how strong the fragrance runs. A label that says only Zhi Lan therefore tells you what the tea is expected to smell of, and leaves open which plant it came from. When a strain name stands beside it, that name is the plant.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhi-lan-xiang:notice",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the scent group, not of one lot",
-    "text": "A clear orchid scent, quiet rather than loud, that lasts; a sweet liquor with little drying bite; a smooth feeling in the throat, and a sweetness that returns and stays.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhi-lan-xiang:orchid-why",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "orchid-why",
-    "label": "What makes the orchid",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Compounds reported in Zhi Lan samples",
-    "text": "There is no single orchid molecule. A 2026 study that compared three Dancong plants found its Zhi Lan tea defined mostly by myrcene and ocimene, which smell fresh, green and sweet, by linalool, the note of lily of the valley, and by methyl salicylate, the cool note of wintergreen. An earlier study, from 2020, compared nine scent types. Ocimene stood out in its Zhi Lan too, while nerolidol, a heavier, woody flower note, was the lowest of all nine. The two studies used different leaf and different methods, so the numbers cannot be laid side by side. What they share is a scent built from light molecules that rise quickly from the cup.",
-    "sourceIds": [
-      "dancong-aroma-2020",
-      "he-shaking-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhi-lan-xiang:relatives-why",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "relatives-why",
-    "label": "What the DNA does and does not show",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chloroplast study of 30 Dancong kinds",
-    "text": "If Zhi Lan were one family, its strains should sit together on a family tree. A 2022 study read the whole chloroplast genome of 30 Dancong kinds, and the closest pairs cut across the scent names: Ba Xian paired with Lei Kou Chai, and Jilong Kan with a strain called Lan Ren Xiang. Neither paired with the other, or with the bush sampled as Zhi Lan Xiang. This is thin evidence on its own. Chloroplast DNA passes down the mother’s side only and changes very slowly, all 30 genomes were nearly the same, and the authors ask for nuclear DNA before the tree is drawn for good. But nothing in it points to a single orchid line. The scent is something several bushes arrived at.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhi-lan-xiang:strains",
-    "pageId": "zhi-lan-xiang",
-    "sectionKey": "strains",
-    "label": "The strains behind it",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhi-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "八仙",
-        "pinyin": "ba xian",
-        "gloss": "eight immortals"
-      },
-      {
-        "original": "鸡笼刊",
-        "pinyin": "ji long kan",
-        "gloss": "chicken coop"
-      }
-    ],
-    "rev": 1,
-    "scope": "Strains that carry the scent",
-    "text": "Ba Xian, eight immortals, is the strain most often tied to the name. Jilong Kan, chicken coop, is another. A 2025 study of twelve Dancong strains files both under Zhi Lan Xiang, and lists a bush known simply as Zhi Lan Xiang beside them as a third. Chaozhou naming puts the strain first and the scent after it, as in Jilong Kan Zhi Lan Xiang, so that two orchid teas from different bushes can be told apart.",
-    "sourceIds": [
-      "liu-isotope-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhong-cha-pai:definition",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "definition",
-    "label": "What Zhong Cha Pai means on a cake",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "中茶牌",
-        "pinyin": "zhōngchápái",
-        "gloss": "Zhong Cha brand; the trademark of the China National Tea Corporation"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the Zhong Cha Pai name means: a brand of the China National Tea Corporation, not a leaf grade. Applies to any tea sold under the mark.",
-    "text": "Zhong Cha Pai means “Zhong Cha brand”. It is the name pu’er drinkers give to tea sold under the mark of the China National Tea Corporation, and it appears on ripe cakes, bricks and loose tea alike. It is a brand, not a grade of leaf: it says nothing about how fine or coarse the tea is, and it is not one of the leaf sorts that ripe pu’er is graded by. The company and its mark are covered on the China National Tea Corporation page.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhong-cha-pai:era",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "era",
-    "label": "Ask when it was made",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "中茶",
-        "pinyin": "zhōngchá",
-        "gloss": "China Tea; short name of the China National Tea Corporation"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two eras of the mark: state factories under the company until the 1980s, then newer and smaller makers licensed to use it. Applies to pu'er under the mark.",
-    "text": "On a Zhong Cha tea, the year of manufacture tells you more than the mark does. Until the 1980s the big state factories made pu’er for the company, and the mark sat on teas that came out of one tightly run system. From the late 1980s the larger factories moved to their own names, and newer and smaller makers took up the Zhong Cha label, reportedly paying the company for the right. Two cakes with the same wrapper can therefore come from very different hands.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhong-cha-pai:reading-the-label",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "reading-the-label",
-    "label": "Look past the wrapper",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nèifēi",
-        "gloss": "inner ticket pressed into a cake"
-      },
-      {
-        "original": "内票",
-        "pinyin": "nèipiào",
-        "gloss": "insert paper inside the wrapper"
-      }
-    ],
-    "rev": 1,
-    "scope": "What buyers check beyond the wrapper on a Zhong Cha tea, and the caution about copies. Applies to pu'er under the mark.",
-    "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "zhong-cha-pai:ripe-cakes",
-    "pageId": "zhong-cha-pai",
-    "sectionKey": "ripe-cakes",
-    "label": "Ripe tea under the mark",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhong-cha-pai"
-    },
-    "terms": [
-      {
-        "original": "熟茶",
-        "pinyin": "shúchá",
-        "gloss": "ripe tea; the trade name for shou pu'er"
-      }
-    ],
-    "rev": 2,
-    "scope": "Ripe pu'er under the mark can date only from the 1970s on; most met today are from the 1990s on. Applies to ripe (shou) pu'er sold under the mark.",
-    "text": "Ripe pu’er made by wet piling began in the 1970s, so nearly every ripe cake under the mark is from that decade or later. Most ripe Zhong Cha cakes people meet today date from the 1990s onward, the time when the label was being used by many makers. How a particular ripe cake tastes depends on the factory, the recipe and how the cake has been stored.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

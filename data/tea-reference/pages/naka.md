@@ -31,6 +31,16 @@ Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees 
 
 Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. [cite:global-tea-hut-2018-03-p04] Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. [cite:global-tea-hut-2018-03-p15] In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering. [cite:global-tea-hut-2018-03-p04]
 
+## Six hours to school, with tea to trade {#school-story}
+
+Naka's leaf is small for Yunnan. Its tea is fragrant and sweet, with a bitter note underneath, and the Lahu who live there still pack it into bamboo tubes.
+
+When Naka's teenagers went down to middle school, the walk took about six hours. They carried bamboo tubes of tea from home and traded them for what they needed. At the weekend they walked back up, from dawn until dusk.
+
+At bedtime the teachers often had to go out looking for them. They weren't used to sleeping in concrete rooms. They would be outside somewhere, asleep by a fire under the stars, not bothered by the dark or the mosquitoes.
+
+In 2003 the tea from their village sold for more than Banzhang's. [cite:global-tea-hut-2018-03-p15] [cite:global-tea-hut-2018-03-p04]
+
 ## The fragrant one {#against-neighbours}
 
 Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. [cite:global-tea-hut-2018-03-p04] Some call it the rock tea of pu'er, pointing to the stony ground. [cite:global-tea-hut-2018-03-p15] Neighbouring Da Manlü measures its own tea against Naka's fragrance. [cite:global-tea-hut-2018-03-p45]

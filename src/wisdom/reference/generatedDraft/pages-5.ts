@@ -5,6 +5,40 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "goko",
+    "slug": "goko",
+    "kind": "cultivar",
+    "label": "Goko",
+    "visibility": "public",
+    "nativeName": "ごこう",
+    "growsIn": "uji",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Goko is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "landrace",
+        "label": "Out of the seed gardens",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "golden-bull",
     "slug": "golden-bull",
     "kind": "leaf_grade",
@@ -212,6 +246,7 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "sheng",
     "sourceIds": [
       "global-tea-hut-2015-01-p09",
+      "global-tea-hut-2018-06-p43",
       "sina-zhen-chun-ya",
       "sina-zhen-chun-ya-lin",
       "six-tea-mountains-enwiki",
@@ -257,6 +292,13 @@ export const PART: readonly DraftReferencePage[] = [
           "six-tea-mountains-enwiki",
           "six-tea-mountains-names-enwiki",
           "yiwu-tribute-tea-enwiki"
+        ]
+      },
+      {
+        "key": "plaque-story",
+        "label": "Two families and one plaque",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43"
         ]
       },
       {
@@ -399,6 +441,13 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A young name in tea",
         "sourceIds": [
           "global-tea-hut-2018-06-p25",
+          "global-tea-hut-2021-06-p21"
+        ]
+      },
+      {
+        "key": "salt-walk-story",
+        "label": "Three days for a sack of salt",
+        "sourceIds": [
           "global-tea-hut-2021-06-p21"
         ]
       },
@@ -903,53 +952,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "ren-altitude-2025"
         ]
-      }
-    ]
-  },
-  {
-    "id": "hojicha",
-    "slug": "hojicha",
-    "kind": "tea_type",
-    "label": "Hojicha",
-    "visibility": "public",
-    "nativeName": "ほうじ茶",
-    "parentId": "green",
-    "madeIn": [
-      "japan"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-hojicha-en",
-      "zhu-roasted-green-tea-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What hojicha is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "wikipedia-hojicha-en"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A Kyoto answer to leftover leaf",
-        "sourceIds": [
-          "wikipedia-hojicha-en"
-        ]
-      },
-      {
-        "key": "roast-why",
-        "label": "What the roast builds",
-        "sourceIds": [
-          "zhu-roasted-green-tea-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

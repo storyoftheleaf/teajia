@@ -3,6 +3,35 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jingmai:companions",
+    "pageId": "jingmai",
+    "sectionKey": "companions",
+    "label": "Plants that live on the tea trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "附生植物",
+        "pinyin": "fùshēng zhíwù",
+        "gloss": "epiphytes"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two botanical surveys; the orchid count covers three mountains",
+    "text": "The old tea trees carry gardens of their own. A survey of 343 trees at Jingmai found epiphytes, plants that perch on bark, on 27% of them, 19 species in all. The wider the canopy and the thicker the base of the trunk, the more it carried. A later search of three old tea gardens, at Jingmai, Jinuo and Lao Banzhang, counted 88 kinds of orchid across them.",
+    "sourceIds": [
+      "wang-jingmai-epiphytes-2017",
+      "wu-tea-garden-orchids-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jingmai:forest-tea",
     "pageId": "jingmai",
     "sectionKey": "forest-tea",
@@ -931,35 +960,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The yellow is mostly what is left when the green goes. Fresh leaf carries green chlorophyll beside yellow carotenoids. In the warm, closed damp of yellowing, chlorophyll loses the magnesium at its centre and turns into pheophytin, a dull olive pigment, while the carotenoids barely change, so the yellow that was there all along begins to show. A 2025 study measured this in Pingyang Huangtang, a yellow tea from Zhejiang. It had less chlorophyll and more pheophytin than green tea, with nearly the same carotenoids, and hotter yellowing destroyed more of the green. The liquor is another matter: its color probably comes from catechins that have lightly oxidised into new pigments. The study did not include Junshan, but the closed, warm step is one that both teas share.",
     "sourceIds": [
       "pingyang-yellowing-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kagoshima-prefecture:cultivars",
-    "pageId": "kagoshima-prefecture",
-    "sectionKey": "cultivars",
-    "label": "Bushes chosen for the south",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kagoshima"
-      ]
-    },
-    "terms": [
-      {
-        "original": "ゆたかみどり",
-        "pinyin": "Yutakamidori",
-        "gloss": "abundant green"
-      }
-    ],
-    "rev": 1,
-    "scope": "Cultivars tied to Kagoshima by the sources",
-    "text": "Yabukita rules most of Japan, and the south has its own answer. Yutakamidori, selected from a seedling of Asatsuyu, buds earlier than Yabukita and is grown mainly here and in neighbouring Miyazaki. It is the second most planted tea cultivar in the country. Early budding suits a place with a mild spring, where the race is to be first.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026"
     ],
     "reviewState": "approved"
   }

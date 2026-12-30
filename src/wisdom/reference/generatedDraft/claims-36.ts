@@ -5,6 +5,299 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "luan-guapian:bushes",
+    "pageId": "luan-guapian",
+    "sectionKey": "bushes",
+    "label": "The bushes behind it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "seed grown local population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Three kinds of bush compared in one study",
+    "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness.",
+    "sourceIds": [
+      "guapian-varieties-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Three kinds of bush compared in one study",
+        "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three varieties and their notes quoted from the abstract",
+        "evidenceIds": [
+          "EVIDENCE-FF506E29DAA0548E255DC328"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luan-guapian:common-impressions",
+    "pageId": "luan-guapian",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas of this type, no one lot",
+    "text": "People often notice a roasted, nutty smell, sometimes of ripe chestnut, a mellow taste with more body than a bud green, and single leaves that open whole.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-grain-rain-2024",
+      "guapian-roasting-2026",
+      "guapian-varieties-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas of this type, no one lot",
+        "text": "People often notice a roasted, nutty smell, sometimes of ripe chestnut, a mellow taste with more body than a bud green, and single leaves that open whole.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Roasted and mellow in two studies; chestnut in the opened Global Tea Hut article",
+        "evidenceIds": [
+          "EVIDENCE-BE39001E5FA61E51BEFE15DB",
+          "EVIDENCE-7206A176F8F8B846B2ED58C6",
+          "EVIDENCE-FF506E29DAA0548E255DC328",
+          "EVIDENCE-2E982AE735FA616D1DEC0787"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luan-guapian:definition",
+    "pageId": "luan-guapian",
+    "sectionKey": "definition",
+    "label": "A green tea with no bud",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "瓜片",
+        "pinyin": "gua pian",
+        "gloss": "melon seed slice"
+      }
+    ],
+    "rev": 1,
+    "scope": "The tea as a type",
+    "text": "Lu'an Guapian is a green tea from the hills of Lu'an in western Anhui, around Jinzhai, Huoshan and Yu'an. Gua pian is short for melon seed pieces, after the shape of the leaf. The finished tea is single leaves, with neither bud nor stem, each a flat, smooth piece with slightly raised edges. It is a green tea, and quite separate from Liu An, the dark basket tea of Qimen.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The tea as a type",
+        "text": "Lu'an Guapian is a green tea from the hills of Lu'an in western Anhui, around Jinzhai, Huoshan and Yu'an. Gua pian is short for melon seed pieces, after the shape of the leaf. The finished tea is single leaves, with neither bud nor stem, each a flat, smooth piece with slightly raised edges. It is a green tea, and quite separate from Liu An, the dark basket tea of Qimen.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study and specialist article opened; Liu An split matches live pages",
+        "evidenceIds": [
+          "EVIDENCE-C638E577EE787CF8EB647F81",
+          "EVIDENCE-2E732F6A8BBE983C5F9BF24D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luan-guapian:history",
+    "pageId": "luan-guapian",
+    "sectionKey": "history",
+    "label": "A name about a century old",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "瓜子片",
+        "pinyin": "gua zi pian",
+        "gloss": "seed pieces, the early name"
+      }
+    ],
+    "rev": 1,
+    "scope": "History of the name and its origin stories",
+    "text": "Tea from Lu'an was already tribute in the early Ming, though a book of that time complains that local makers fired it badly, so it lacked fragrance and tasted bitter. The name Guapian is much younger, from the end of the Qing and the start of the Republic. One story credits a tea firm that called its leaf sunflower seed pieces for the shape, another a household related to Yuan Shikai, a third a young woman of a local tea family. All three may be wrong.",
+    "sourceIds": [
+      "wikipedia-luan-guapian-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "History of the name and its origin stories",
+        "text": "Tea from Lu'an was already tribute in the early Ming, though a book of that time complains that local makers fired it badly, so it lacked fragrance and tasted bitter. The name Guapian is much younger, from the end of the Qing and the start of the Republic. One story credits a tea firm that called its leaf sunflower seed pieces for the shape, another a household related to Yuan Shikai, a third a young woman of a local tea family. All three may be wrong.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in full; first story corrected, it is a tea firm and sunflower seed shape",
+        "evidenceIds": [
+          "EVIDENCE-71CC280F96C968715733FD38",
+          "EVIDENCE-6B9A8E9797C5462965EE4517"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luan-guapian:making",
+    "pageId": "luan-guapian",
+    "sectionKey": "making",
+    "label": "Three fires, the last one fierce",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "拉老火",
+        "pinyin": "la lao huo",
+        "gloss": "the final strong fire"
+      }
+    ],
+    "rev": 1,
+    "scope": "The traditional method as followed for one study batch",
+    "text": "The leaf is first fixed in a hot pan, then moved to bamboo baskets and dried three times. In one batch followed for a study, a first fire made the rough tea and a gentle charcoal fire followed a day later. After 3 to 5 days of rest came the high fire, at about 300 degrees Celsius. Two workers lifted the basket on and off the charcoal, 120 to 180 times in about an hour and a half.",
+    "sourceIds": [
+      "guapian-roasting-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The traditional method as followed for one study batch",
+        "text": "The leaf is first fixed in a hot pan, then moved to bamboo baskets and dried three times. In one batch followed for a study, a first fire made the rough tea and a gentle charcoal fire followed a day later. After 3 to 5 days of rest came the high fire, at about 300 degrees Celsius. Two workers lifted the basket on and off the charcoal, 120 to 180 times in about an hour and a half.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: All figures read in the sample preparation section",
+        "evidenceIds": [
+          "EVIDENCE-6CF97176C2D9106CF959039D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luan-guapian:picking",
+    "pageId": "luan-guapian",
+    "sectionKey": "picking",
+    "label": "Waiting for Grain Rain",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "谷雨",
+        "pinyin": "gu yu",
+        "gloss": "Grain Rain, the solar term from about 20 April"
+      }
+    ],
+    "rev": 1,
+    "scope": "Harvest time and picking standard",
+    "text": "Where many greens race to be picked before Qingming in early April, Guapian waits. Its main harvest falls around Grain Rain, late in April, when the leaves have had time to open. The makers' stated preference is for strength over delicacy, and the cup is fuller than that of a bud tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-grain-rain-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Harvest time and picking standard",
+        "text": "Where many greens race to be picked before Qingming in early April, Guapian waits. Its main harvest falls around Grain Rain, late in April, when the leaves have had time to open. The makers' stated preference is for strength over delicacy, and the cup is fuller than that of a bud tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Season and preference quoted from the 2024 study",
+        "evidenceIds": [
+          "EVIDENCE-2378BB10FAB51132E2386370",
+          "EVIDENCE-D46239754AA667063BE7DE82"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "luan-guapian:roast-why",
     "pageId": "luan-guapian",
     "sectionKey": "roast-why",
@@ -638,335 +931,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-2A588CABC43CEEE21E07C90A",
           "EVIDENCE-16D45652E71C2A00A53DFB2C",
           "EVIDENCE-90A17C962803596571DC1A34"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:where-it-is",
-    "pageId": "luxi",
-    "sectionKey": "where-it-is",
-    "label": "Where Luxi is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芦溪乡",
-        "pinyin": "Luxi xiang",
-        "gloss": "reed stream township"
-      },
-      {
-        "original": "安茶",
-        "pinyin": "an cha",
-        "gloss": "the basket tea of Qimen, also sold as Liu An"
-      }
-    ],
-    "rev": 1,
-    "scope": "Luxi township, Qimen County",
-    "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p35",
-      "yao-2022",
-      "zh-wikipedia-luxi-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Luxi township, Qimen County",
-        "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Villages, river and An Cha link each opened; direction taken from the 2022 study",
-        "evidenceIds": [
-          "EVIDENCE-3A803778A491862A1F50B74E",
-          "EVIDENCE-596E14410781C72E36BAC2CE",
-          "EVIDENCE-F31818931E26AB889301C1F8",
-          "EVIDENCE-4DC05E0740AFF22C687F1B23"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mae-salong-chiang-rai:history",
-    "pageId": "mae-salong-chiang-rai",
-    "sectionKey": "history",
-    "label": "The army that stayed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mae salong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Settlement of the Nationalist soldiers",
-    "text": "The village was built by soldiers. Nationalist Chinese troops who would not surrender in 1949 fought their way out of Yunnan into Burma, and in 1961 General Tuan Shi-wen led some 4,000 of them across to this mountain. Thailand let them stay in return for guarding the frontier against communist insurgency, and in time granted most of them citizenship. For years the opium trade paid for much of their life here.",
-    "sourceIds": [
-      "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Settlement of the Nationalist soldiers",
-        "text": "The village was built by soldiers. Nationalist Chinese troops who would not surrender in 1949 fought their way out of Yunnan into Burma, and in 1961 General Tuan Shi-wen led some 4,000 of them across to this mountain. Thailand let them stay in return for guarding the frontier against communist insurgency, and in time granted most of them citizenship. For years the opium trade paid for much of their life here.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1961, General Tuan and citizenship read in the village article",
-        "evidenceIds": [
-          "EVIDENCE-EB66F7B397E1E84DBA4F76B4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mae-salong-chiang-rai:tea",
-    "pageId": "mae-salong-chiang-rai",
-    "sectionKey": "tea",
-    "label": "Tea from Taiwan in place of opium",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mae salong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Introduction of Taiwanese tea and the present trade",
-    "text": "Tea came as part of the answer to opium. Under Kriangsak Chamanan, a general who became prime minister, a project from 1973 brought tea plants from Taiwan, and crop substitution later spread tea, coffee and fruit where poppies had grown. Today the village is known above all for oolong made in the Taiwanese manner from hill-grown leaf, and tea shops line its streets.",
-    "sourceIds": [
-      "wikipedia-doi-mae-salong",
-      "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Introduction of Taiwanese tea and the present trade",
-        "text": "Tea came as part of the answer to opium. Under Kriangsak Chamanan, a general who became prime minister, a project from 1973 brought tea plants from Taiwan, and crop substitution later spread tea, coffee and fruit where poppies had grown. Today the village is known above all for oolong made in the Taiwanese manner from hill-grown leaf, and tea shops line its streets.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened: 1973 project and later crop substitution",
-        "evidenceIds": [
-          "EVIDENCE-6CFD34566F26762BD481E08A",
-          "EVIDENCE-8219C46288DBE3159B7536E2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mae-salong-chiang-rai:where-it-is",
-    "pageId": "mae-salong-chiang-rai",
-    "sectionKey": "where-it-is",
-    "label": "A Chinese village on a Thai ridge",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mae salong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "美斯乐",
-        "pinyin": "Meisile",
-        "gloss": "Chinese name of Mae Salong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, names, height and people",
-    "text": "Mae Salong is a village on Doi Mae Salong, a mountain of the Daen Lao range in Mae Fa Luang district of Chiang Rai, near Myanmar. Its official Thai name, Santikhiri, means hill of peace. Tea gardens cover slopes at about 1,200 to 1,400 metres, and many villagers are of Yunnanese Chinese descent.",
-    "sourceIds": [
-      "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location, names, height and people",
-        "text": "Mae Salong is a village on Doi Mae Salong, a mountain of the Daen Lao range in Mae Fa Luang district of Chiang Rai, near Myanmar. Its official Thai name, Santikhiri, means hill of peace. Tea gardens cover slopes at about 1,200 to 1,400 metres, and many villagers are of Yunnanese Chinese descent.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Village article opened",
-        "evidenceIds": [
-          "EVIDENCE-3582B6E07B81433197E79671"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mahei-gushu-red:tea-name",
-    "pageId": "mahei-gushu-red",
-    "sectionKey": "tea-name",
-    "label": "Reading the tea’s name",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "mahei-gushu-red"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The recorded name and its meaning. It supplies no tree measurement.",
-    "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
-    "sourceIds": [
-      "teajia-mahei-red"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The recorded name and its meaning. It supplies no tree measurement.",
-        "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
-        "evidenceIds": [
-          "EVIDENCE-D2D75741CFD44DE469A12F65"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mahei:leaf",
-    "pageId": "mahei",
-    "sectionKey": "leaf",
-    "label": "Yiwu at its clearest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mahei"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Mahei leaf is broad, thick and dark green, and it dries to tight, black, glossy strips. The village stands inside the forest, with old tea trees among the other trees. One Chinese guide holds it up as the clearest example of Yiwu in the cup: a lifted scent and a soft liquor.",
-    "sourceIds": [
-      "sohu-yiwu-villages-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "Mahei leaf is broad, thick and dark green, and it dries to tight, black, glossy strips. The village stands inside the forest, with old tea trees among the other trees. One Chinese guide holds it up as the clearest example of Yiwu in the cup: a lifted scent and a soft liquor.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
-        "evidenceIds": [
-          "EVIDENCE-2033B00AE6D879BFFA25E760"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mahei:story",
-    "pageId": "mahei",
-    "sectionKey": "story",
-    "label": "The village that came from Shiping",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "mahei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "石屏",
-        "pinyin": "shípíng",
-        "gloss": "Shiping"
-      },
-      {
-        "original": "何金成",
-        "pinyin": "hé jīnchéng",
-        "gloss": "He Jincheng"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Much of Xishuangbanna is home to the Dai, the Hani, the Bulang and other peoples. Mahei is Han, and its families came for the tea.\n\nThey came from Shiping, a county to the northeast. Until about 1789 the Shiping people came and went with no settled home, in hills an old inscription remembers for their malarial mists. A man named He Jincheng stayed. He settled on a hillside at Songshulin, Pine Forest, and opened a tea shop, Cheng Xing Chang. His two sons went on to a place called Shimenkan, Stone Gate, and planted a great deal of tea. Some time before 1967 the family moved once more, to Mahei. The writer Zhou Chonglin counts seven generations of the He family.\n\nWhen Zhou wrote in 2018, the village had sixty-three households, and nearly every one traced itself to Shiping. They still talk the Shiping way.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "Much of Xishuangbanna is home to the Dai, the Hani, the Bulang and other peoples. Mahei is Han, and its families came for the tea.\n\nThey came from Shiping, a county to the northeast. Until about 1789 the Shiping people came and went with no settled home, in hills an old inscription remembers for their malarial mists. A man named He Jincheng stayed. He settled on a hillside at Songshulin, Pine Forest, and opened a tea shop, Cheng Xing Chang. His two sons went on to a place called Shimenkan, Stone Gate, and planted a great deal of tea. Some time before 1967 the family moved once more, to Mahei. The writer Zhou Chonglin counts seven generations of the He family.\n\nWhen Zhou wrote in 2018, the village had sixty-three households, and nearly every one traced itself to Shiping. They still talk the Shiping way.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
-        "evidenceIds": [
-          "EVIDENCE-9BDBBBC9789DF4401B8141AA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mahei:village-road-and-harvest",
-    "pageId": "mahei",
-    "sectionKey": "village-road-and-harvest",
-    "label": "The road through Mahei",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mahei",
-        "yiwu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The documented Mahei road and one grower’s 2024 field account.",
-    "text": "A section of the old Tea Horse Road passes through Mahei. Ma Zhefeng photographed it while tracing the route through Yiwu. In April 2024, local reporters met Mahei farmer Ding Wanchun picking spring tea with his crew. He said his family needed more than twenty pickers a day.",
-    "sourceIds": [
-      "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The documented Mahei road and one grower’s 2024 field account.",
-        "text": "A section of the old Tea Horse Road passes through Mahei. Ma Zhefeng photographed it while tracing the route through Yiwu. In April 2024, local reporters met Mahei farmer Ding Wanchun picking spring tea with his crew. He said his family needed more than twenty pickers a day.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
-        "evidenceIds": [
-          "EVIDENCE-44151BAAF5BCA58F985D91EE",
-          "EVIDENCE-80742578E49E9441F6CC59CF",
-          "EVIDENCE-7D86F61C923CB5E76CC2CCD4"
         ]
       }
     ],

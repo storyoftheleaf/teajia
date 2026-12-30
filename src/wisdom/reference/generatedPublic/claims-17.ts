@@ -3,6 +3,40 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "huoshan-huangya:definition",
+    "pageId": "huoshan-huangya",
+    "sectionKey": "definition",
+    "label": "Huoshan's yellow sprout",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "huangya",
+        "huoshan"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雀舌",
+        "pinyin": "que she",
+        "gloss": "sparrow's tongue"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity, picking and shape",
+    "text": "Huoshan Huangya is a yellow tea from Huoshan county in western Anhui, its name meaning the yellow sprouts of Huo Mountain. It is picked in early April as one bud with a leaf or two barely open. The finished tea is tight and slim, likened to a sparrow's tongue, golden and showing white down.",
+    "sourceIds": [
+      "wiki-huoshan-zh",
+      "wikipedia-huoshan-huangya-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "huoshan-huangya:history",
     "pageId": "huoshan-huangya",
     "sectionKey": "history",

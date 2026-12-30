@@ -825,6 +825,40 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "jinggu:mooncake-story",
+    "pageId": "jinggu",
+    "sectionKey": "mooncake-story",
+    "label": "The tea that stopped rolling away",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "李文相",
+        "pinyin": "lǐ wénxiàng",
+        "gloss": "Li Wenxiang"
+      },
+      {
+        "original": "谷茶",
+        "pinyin": "gǔ chá",
+        "gloss": "the Jinggu mooncake tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Li family firm’s own telling; Xiaguan’s is given beside it.",
+    "text": "Jinggu's leaf used to be pressed into balls. When a horse stumbled on a mountain path, the balls fell out and rolled down the cliff. That is how the Li family of Jinggu tell it.\n\nLi Wenxiang had followed the caravans since he was a boy, selling salt on the border and tea in Burma and Tibet. In 1900 he opened a workshop in Jinggu and steamed the leaf into a flat round, like a mooncake. Each one was wrapped in oiled paper, and a row of them was packed in straw. They were smaller than a brick or a big cake, so they were easier to buy.\n\nThey sold well as far as Xiaguan. Two trading houses there copied them and pressed them into a bowl shape. That bowl became the tuo cha.\n\nIn Xiaguan they tell it differently. There, the tuo cha was born in 1902, in a trading house called Yongchangxiang.",
+    "sourceIds": [
+      "sohu-li-guzhuang-2022",
+      "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jinggu:soil-mark",
     "pageId": "jinggu",
     "sectionKey": "soil-mark",
@@ -930,35 +964,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "jingmai",
     "text": "Sellers and drinkers most often name a strong flower or fruit fragrance and a sweetness that comes early and lasts. Some find the bitterness light and the astringency stronger. Spring tea is said to carry more fragrance than summer or autumn tea.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:companions",
-    "pageId": "jingmai",
-    "sectionKey": "companions",
-    "label": "Plants that live on the tea trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "附生植物",
-        "pinyin": "fùshēng zhíwù",
-        "gloss": "epiphytes"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two botanical surveys; the orchid count covers three mountains",
-    "text": "The old tea trees carry gardens of their own. A survey of 343 trees at Jingmai found epiphytes, plants that perch on bark, on 27% of them, 19 species in all. The wider the canopy and the thicker the base of the trunk, the more it carried. A later search of three old tea gardens, at Jingmai, Jinuo and Lao Banzhang, counted 88 kinds of orchid across them.",
-    "sourceIds": [
-      "wang-jingmai-epiphytes-2017",
-      "wu-tea-garden-orchids-2024"
-    ],
     "reviewState": "approved"
   }
 ];

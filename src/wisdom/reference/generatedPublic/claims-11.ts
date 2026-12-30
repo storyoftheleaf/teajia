@@ -3,6 +3,30 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "fuding-da-hao:story",
+    "pageId": "fuding-da-hao",
+    "sectionKey": "story",
+    "label": "Big, or downy",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-hao"
+    },
+    "terms": [
+      {
+        "original": "福鼎大毫茶",
+        "pinyin": "fúdǐng dà háo chá",
+        "gloss": "the big down of Fuding"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "The county’s own record passes on a finder and a year. It is said that in 1880 Lin Shengsong, from the village of Wangjiayang, came on a tea plant at Wupuling, at the foot of Taimu Mountain, and moved it home. It gave more tea than the others and better, and it spread from garden to garden.\n\nPeople called it da hao bai mao cha, the big-size white-hair tea. In that name hao means size. Today the name is written with another character that sounds almost the same and means fine down. Perhaps that is how the big one became the downy one. Both are true.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "fuding:inside-fuding",
     "pageId": "fuding",
     "sectionKey": "inside-fuding",
@@ -910,40 +934,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2018-06-p37",
       "sohu-gedeng-2018",
       "sohu-gedeng-kongming-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:gedeng-story",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "gedeng-story",
-    "label": "Gedeng: the mountain of the king tree",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "king tea tree"
-      },
-      {
-        "original": "孔明山",
-        "pinyin": "kǒngmíng shān",
-        "gloss": "Kongming Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The king tree, told as local memory; its death and the pit seen through search only",
-    "text": "Gedeng is the smallest of the six mountains, and it had the most famous tree. The old records of the region say it stood taller than every tea tree around it, and that nobody picked until wine had been poured for it.\n\nPeople said Zhuge Liang had left it there. He was the great strategist of the Three Kingdoms, who marched south about 1,800 years ago, and tea growers here still honour him as the father of tea. The tree faced a mountain that carries his other name, Kongming.\n\nIn the Qing, they say, thousands of people came to the long grassy slope beside the tree. They bowed towards Kongming Mountain, poured wine, sang and danced. Whatever you sang from that ridge, the mountain sang back.\n\nThe tree died about a hundred years ago. What is left is the hole where it stood. People call it the king tree pit, and villagers still come and make offerings to it.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "sohu-gedeng-2018"
     ],
     "reviewState": "approved"
   }

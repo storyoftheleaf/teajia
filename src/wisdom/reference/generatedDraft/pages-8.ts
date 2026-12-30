@@ -261,7 +261,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "困鹿山",
     "parentId": "yunnan",
     "leaf": "sheng",
-    "sourceIds": [],
+    "sourceIds": [
+      "china-news-li-xingchang-2010"
+    ],
     "sections": [
       {
         "key": "where",
@@ -277,6 +279,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "tribute-history",
         "label": "Tribute tea",
         "sourceIds": []
+      },
+      {
+        "key": "mother-story",
+        "label": "The mother who bought the emperor's tea garden",
+        "sourceIds": [
+          "china-news-li-xingchang-2010"
+        ]
       },
       {
         "key": "common-impressions",
@@ -408,6 +417,13 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "history",
         "label": "The village the others paid",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p27"
+        ]
+      },
+      {
+        "key": "salt-story",
+        "label": "Fifty kilos of tea for one of salt",
         "sourceIds": [
           "global-tea-hut-2021-07-p27"
         ]
@@ -902,72 +918,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice-aged",
         "label": "What people often notice in aged Liu Bao",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "liubao-town",
-    "slug": "liubao-town",
-    "kind": "tea_area",
-    "label": "Liubao town",
-    "visibility": "public",
-    "nativeName": "六堡镇",
-    "parentId": "cangwu",
-    "leaf": "dark",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p17",
-      "global-tea-hut-2016-12-p43",
-      "global-tea-hut-2017-12-p15",
-      "global-tea-hut-2017-12-p29",
-      "wiki-liubao-town-zh",
-      "yao-liupao-2025"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A town of many villages",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p15",
-          "wiki-liubao-town-zh"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Fog, sandy slopes and streams",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p15"
-        ]
-      },
-      {
-        "key": "named-places",
-        "label": "The names on old baskets",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p15",
-          "global-tea-hut-2017-12-p29"
-        ]
-      },
-      {
-        "key": "old-population",
-        "label": "The original Liubao bush",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p17",
-          "global-tea-hut-2017-12-p15"
-        ]
-      },
-      {
-        "key": "old-population-why",
-        "label": "A borrowed set of genes",
-        "sourceIds": [
-          "yao-liupao-2025"
-        ]
-      },
-      {
-        "key": "tea-street-history",
-        "label": "Hekou Street",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p43",
-          "global-tea-hut-2017-12-p29"
-        ]
       }
     ]
   }

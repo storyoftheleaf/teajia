@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2021-06-p35",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Manzhuan",
+    "author": "Luo Yingyin",
+    "publishedDate": "2021-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-06-p39",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Jino People",
+    "author": "Yan Jie",
+    "publishedDate": "2021-06",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2021-06-p41",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-03-15 (vol. 43, no. 6, pp. 50-55; doi 10.13386/j.issn1002-0306.2021070198)",
     "url": "https://www.spgykj.com/cn/article/doi/10.13386/j.issn1002-0306.2021070198"
-  },
-  {
-    "sourceId": "longjing-altitude-2024",
-    "publisher": "Europe PMC abstract",
-    "publisherRoleLabel": "Original research",
-    "title": "Differential accumulation patterns of flavor compounds in Longjing 43 and Qunti fresh leaves and during processing responding to altitude changes",
-    "author": "",
-    "publishedDate": "2024",
-    "url": "https://europepmc.org/article/MED/38763654"
-  },
-  {
-    "sourceId": "longjing-flat-aroma-2024",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Research of Processing Technology of Longjing Tea with Baiye 1 Based on Non-Targeted Aroma Metabolomics",
-    "author": "",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11083364/"
   }
 ];

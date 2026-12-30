@@ -5,6 +5,60 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-zh-wenshan",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Wenshan Baozhong tea",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%96%87%E5%B1%B1%E5%8C%85%E7%A8%AE%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-xiaguan-tuocha-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Xiaguan Tuocha (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%8B%E5%85%B3%E6%B2%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-xinyang",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Xinyang Maojian",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E4%BF%A1%E9%98%B3%E6%AF%9B%E5%B0%96"
+  },
+  {
+    "sourceId": "wikipedia-zh-ya-shi-xiang",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Yin Hua Xiang Dancong (Ya Shi Xiang)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E9%B8%AD%E5%B1%8E%E9%A6%99"
+  },
+  {
+    "sourceId": "wikipedia-zh-yilan",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Yilan County",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%AE%9C%E8%98%AD%E7%B8%A3"
+  },
+  {
+    "sourceId": "wikipedia-zh-yinji",
+    "publisher": "Wikipedia (Chinese)",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Mark-era teas (Yinji cha)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8D%B0%E7%BA%A7%E8%8C%B6"
+  },
+  {
     "sourceId": "wikipedia-zh-yongde-2026",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -255,6 +309,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Kai Xu, Caiyun Tian et al.",
     "publishedDate": "2022",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222269/"
+  },
+  {
+    "sourceId": "xu-xiake-diary-dian-12",
+    "publisher": "Wikisource",
+    "publisherRoleLabel": "Historical text",
+    "title": "Xu Xiake’s travels, Yunnan diary, part twelve",
+    "author": "Xu Xiake",
+    "publishedDate": "1639",
+    "url": "https://zh.wikisource.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E9%81%8A%E8%A8%98/%E6%BB%87%E9%81%8A%E6%97%A5%E8%A8%98%E5%8D%81%E4%BA%8C"
   },
   {
     "sourceId": "yabukita-snp-2019",

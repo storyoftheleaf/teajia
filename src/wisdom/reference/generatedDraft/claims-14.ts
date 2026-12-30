@@ -890,7 +890,7 @@ export const PART: readonly DraftClaim[] = [
     "claimId": "fengqing:history",
     "pageId": "fengqing",
     "sectionKey": "history",
-    "label": "A cup in 1639",
+    "label": "Where Dian Hong began",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
@@ -916,9 +916,9 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "tea technician"
       }
     ],
-    "rev": 1,
+    "rev": 2,
     "scope": "Two dated episodes, 1639 and 1938.",
-    "text": "The traveller Xu Xiake reached Fengqing in 1639 and wrote that his host, a shopkeeper named Mei, served him Taihua tea, so tea was part of hospitality here before the Qing. In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
+    "text": "In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
     "sourceIds": [
       "zhwiki-fengqing-large-leaf-2026"
     ],
@@ -931,6 +931,19 @@ export const PART: readonly DraftClaim[] = [
         "text": "The traveller Xu Xiake reached Fengqing in 1639 and wrote that his host, a shopkeeper named Mei, served him Taihua tea, so tea was part of hospitality here before the Qing. In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
         "approvedAt": "2026-12-24",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both episodes checked in the Chinese entry; the factory line left to the Dian Hong page.",
+        "evidenceIds": [
+          "EVIDENCE-FDC529E15CDF8C52521DB353",
+          "EVIDENCE-DEA991ED5476AC744E713E6A",
+          "EVIDENCE-D8D34725570434EDB7D7B7C7"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Two dated episodes, 1639 and 1938.",
+        "text": "In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
+        "approvedAt": "2026-12-30",
+        "reason": "The story beside it now tells the line taken out.",
         "evidenceIds": [
           "EVIDENCE-FDC529E15CDF8C52521DB353",
           "EVIDENCE-DEA991ED5476AC744E713E6A",

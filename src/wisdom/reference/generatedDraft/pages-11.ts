@@ -5,6 +5,105 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "myanmar",
+    "slug": "myanmar",
+    "kind": "major_region",
+    "label": "Myanmar",
+    "visibility": "public",
+    "nativeName": "မြန်မာ",
+    "leaf": "green",
+    "sourceIds": [
+      "myanmar-tea-shops-2024",
+      "wikipedia-lahpet-2026"
+    ],
+    "sections": [
+      {
+        "key": "lahpet-story",
+        "label": "The country that eats its tea",
+        "sourceIds": [
+          "myanmar-tea-shops-2024",
+          "wikipedia-lahpet-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "naka",
+    "slug": "naka",
+    "kind": "tea_area",
+    "label": "Naka",
+    "visibility": "public",
+    "nativeName": "那卡",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45",
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A Lahu village on Mengsong",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04"
+        ]
+      },
+      {
+        "key": "mengsong-mountain",
+        "label": "Mengsong, and which Mengsong",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04",
+          "global-tea-hut-2018-03-p15",
+          "wang-xishuangbanna-metabolomics-2026"
+        ]
+      },
+      {
+        "key": "trees",
+        "label": "Small leaves on rocky ground",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04",
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Bamboo tubes and tribute",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04",
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "school-story",
+        "label": "Six hours to school, with tea to trade",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04",
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "against-neighbours",
+        "label": "The fragrant one",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04",
+          "global-tea-hut-2018-03-p15",
+          "global-tea-hut-2018-03-p45"
+        ]
+      },
+      {
+        "key": "seed-why",
+        "label": "Why no two trees match",
+        "sourceIds": [
+          "assamica-ancient-trees-plant-diversity-2024",
+          "global-tea-hut-2018-03-p04"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nangang-district-taipei",
     "slug": "nangang-district-taipei",
     "kind": "tea_area",
@@ -877,82 +976,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Dark leaf and pale leaf",
         "sourceIds": [
           "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "phongsali",
-    "slug": "phongsali",
-    "kind": "major_region",
-    "label": "Phongsali",
-    "visibility": "public",
-    "nativeName": "ຜົ້ງສາລີ",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2012-11-p02",
-      "global-tea-hut-2015-10-p03",
-      "global-tea-hut-2018-12-p19"
-    ],
-    "sections": [
-      {
-        "key": "border-story",
-        "label": "The trees that ended up in another country",
-        "sourceIds": [
-          "global-tea-hut-2012-11-p02",
-          "global-tea-hut-2015-10-p03"
-        ]
-      },
-      {
-        "key": "where-it-is",
-        "label": "Where Phongsali is",
-        "sourceIds": [
-          "global-tea-hut-2015-10-p03"
-        ]
-      },
-      {
-        "key": "caravan-history",
-        "label": "On the road out of Yiwu",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pinghe-county-fujian",
-    "slug": "pinghe-county-fujian",
-    "kind": "tea_area",
-    "label": "Pinghe",
-    "visibility": "public",
-    "nativeName": "平和县",
-    "parentId": "fujian",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "wikipedia-zh-pinghe"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Hill county of south western Zhangzhou",
-        "sourceIds": [
-          "wikipedia-zh-pinghe"
-        ]
-      },
-      {
-        "key": "the-teas",
-        "label": "An oolong county",
-        "sourceIds": [
-          "baiyaqilan-grades-2026",
-          "wikipedia-zh-pinghe"
-        ]
-      },
-      {
-        "key": "grades-why",
-        "label": "What separates the grades",
-        "sourceIds": [
-          "baiyaqilan-grades-2026"
         ]
       }
     ]

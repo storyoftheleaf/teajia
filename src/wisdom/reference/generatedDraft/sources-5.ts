@@ -5,6 +5,60 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sohu-xigui-tuancha-2017",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea merchant",
+    "title": "Walking into Xigui, a tasting",
+    "author": "",
+    "publishedDate": "2017-11-12",
+    "url": "https://m.sohu.com/a/203964407_712541/"
+  },
+  {
+    "sourceId": "sohu-yiwu-villages-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Seven villages and eight hamlets of Yiwu",
+    "author": "",
+    "publishedDate": "2016-09-02",
+    "url": "https://m.sohu.com/n/467373626/"
+  },
+  {
+    "sourceId": "song-zhong-legend",
+    "publisher": "Rishi Tea",
+    "publisherRoleLabel": "Tea merchant",
+    "title": "Phoenix Dancong Song Zhong",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://www.rishi-tea.com/products/phoenix-dancong-song-zhong"
+  },
+  {
+    "sourceId": "souchong-smoking-stages-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Different smoking processes with the special fuel rods: Impart a smoky aroma to Souchong black tea (Tian, Feng, Wang et al.)",
+    "author": "",
+    "publishedDate": "2024-12-29",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754824/"
+  },
+  {
+    "sourceId": "stavrianidi-2018",
+    "publisher": "Natural Product Research",
+    "publisherRoleLabel": "Original research",
+    "title": "Structure elucidation of sweet-tasting cycloartane-type saponins from ginseng oolong tea and Abrus precatorius L. leaves",
+    "author": "Stavrianidi et al.",
+    "publishedDate": "2018",
+    "url": "https://europepmc.org/article/MED/29251993"
+  },
+  {
+    "sourceId": "strobilanthes-black-tea-2022",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Effect of Strobilanthes tonkinensis Lindau Addition on Black Tea Flavor Quality and Volatile Metabolite Content",
+    "author": "",
+    "publishedDate": "2022-06-07",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222377/"
+  },
+  {
     "sourceId": "super-barcodes-thea-2024",
     "publisher": "Peer-reviewed article",
     "publisherRoleLabel": "Original research",
@@ -849,59 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Baihao_Yinzhen"
-  },
-  {
-    "sourceId": "wikipedia-en-baimudan-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Baimudan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Baimudan_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-history-of-tea-in-japan-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "History of tea in Japan",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/History_of_tea_in_Japan"
-  },
-  {
-    "sourceId": "wikipedia-en-huangjin-gui-2023",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangjin Gui",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://en.wikipedia.org/wiki/Huangjin_Gui"
-  },
-  {
-    "sourceId": "wikipedia-en-iruma-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Iruma, Saitama",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Iruma,_Saitama"
-  },
-  {
-    "sourceId": "wikipedia-en-jasmine-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jasmine tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jasmine_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-jian-ware-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jian ware",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jian_ware"
   }
 ];

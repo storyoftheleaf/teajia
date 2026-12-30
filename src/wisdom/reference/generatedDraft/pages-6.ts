@@ -5,6 +5,53 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "hojicha",
+    "slug": "hojicha",
+    "kind": "tea_type",
+    "label": "Hojicha",
+    "visibility": "public",
+    "nativeName": "ほうじ茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-hojicha-en",
+      "zhu-roasted-green-tea-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What hojicha is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-hojicha-en"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A Kyoto answer to leftover leaf",
+        "sourceIds": [
+          "wikipedia-hojicha-en"
+        ]
+      },
+      {
+        "key": "roast-why",
+        "label": "What the roast builds",
+        "sourceIds": [
+          "zhu-roasted-green-tea-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "honey-fragrance",
     "slug": "honey-fragrance",
     "kind": "leaf_grade",

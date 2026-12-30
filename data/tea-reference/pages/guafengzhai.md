@@ -25,7 +25,19 @@ No old tea grows at the village itself. Most of it comes from Tea King Tree, a f
 
 ## A young name in tea {#history-history}
 
-Guafengzhai made very little tea before about 2003. [cite:global-tea-hut-2018-06-p25] The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. They did not yet know how to fire the leaf and at first added water to the pan, as if cooking dinner. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either. [cite:global-tea-hut-2021-06-p21]
+Guafengzhai made very little tea before about 2003. [cite:global-tea-hut-2018-06-p25] The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either. [cite:global-tea-hut-2021-06-p21]
+
+## Three days for a sack of salt {#salt-walk-story}
+
+Tea from the old trees of Guafengzhai is sweet and fresh, with a scent that stays in the mouth. The first tea the village sold tasted of something else.
+
+Ma Xuewen grew up there. Salt was the only seasoning on the table, and fetching it took three days. You walked over the ridges to Mahei and slept there. The next day you walked to Yiwu and back to Mahei, and slept there again. Lamp oil came home in a piece of bamboo with a hole drilled in it. In the early 1980s some villagers brought two empty beer bottles back from Yiwu, and everyone thought they must be rich.
+
+The road came in 2001. Ma sold fourteen cattle to buy a tractor.
+
+When they heard that tea could be sold, they carried their cooking pans nearly twenty kilometres up the mountain to the trees. Nobody knew how to fry tea. They thought it was like making dinner, so they added water. Down in Yiwu, people said the tea from Guafengzhai had a special Yao flavour. It was a while before the village found out why.
+
+Ma used to earn fifty yuan a month. Now he pays out hundreds of thousands a year in wages. Aiyo, yo, yo, as the Yao say. [cite:global-tea-hut-2021-06-p21]
 
 ## Trees that look like bushes {#regrown-trees}
 

@@ -5,6 +5,72 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "liubao-town",
+    "slug": "liubao-town",
+    "kind": "tea_area",
+    "label": "Liubao town",
+    "visibility": "public",
+    "nativeName": "六堡镇",
+    "parentId": "cangwu",
+    "leaf": "dark",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p17",
+      "global-tea-hut-2016-12-p43",
+      "global-tea-hut-2017-12-p15",
+      "global-tea-hut-2017-12-p29",
+      "wiki-liubao-town-zh",
+      "yao-liupao-2025"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A town of many villages",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p15",
+          "wiki-liubao-town-zh"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Fog, sandy slopes and streams",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p15"
+        ]
+      },
+      {
+        "key": "named-places",
+        "label": "The names on old baskets",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p15",
+          "global-tea-hut-2017-12-p29"
+        ]
+      },
+      {
+        "key": "old-population",
+        "label": "The original Liubao bush",
+        "sourceIds": [
+          "global-tea-hut-2016-12-p17",
+          "global-tea-hut-2017-12-p15"
+        ]
+      },
+      {
+        "key": "old-population-why",
+        "label": "A borrowed set of genes",
+        "sourceIds": [
+          "yao-liupao-2025"
+        ]
+      },
+      {
+        "key": "tea-street-history",
+        "label": "Hekou Street",
+        "sourceIds": [
+          "global-tea-hut-2016-12-p43",
+          "global-tea-hut-2017-12-p29"
+        ]
+      }
+    ]
+  },
+  {
     "id": "long-jing-43",
     "slug": "long-jing-43",
     "kind": "cultivar",
@@ -893,88 +959,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "ou-meizhan-2025"
         ]
-      }
-    ]
-  },
-  {
-    "id": "meiryoku",
-    "slug": "meiryoku",
-    "kind": "cultivar",
-    "label": "Meiryoku",
-    "visibility": "public",
-    "nativeName": "めいりょく",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Meiryoku is",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "What growers see in it",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage-why",
-        "label": "A father who may not be the one on record",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mengding-ganlu-green",
-    "slug": "mengding-ganlu-green",
-    "kind": "tea_type",
-    "label": "Mengding Ganlu",
-    "visibility": "public",
-    "nativeName": "蒙顶甘露",
-    "parentId": "green",
-    "madeIn": [
-      "mengding-mountain-ya-an"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "mengding-green-aroma-2025",
-      "mengshan-ganlu-aroma-2014",
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The sweet dew of Meng Mountain",
-        "sourceIds": [
-          "wikipedia-mengding-ganlu-en"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Three pannings, three rollings",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "An old name on a remade tea",
-        "sourceIds": []
-      },
-      {
-        "key": "aroma-why",
-        "label": "What a sweet dew smells of",
-        "sourceIds": [
-          "mengding-green-aroma-2025",
-          "mengshan-ganlu-aroma-2014"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }
