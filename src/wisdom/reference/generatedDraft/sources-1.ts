@@ -815,6 +815,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://europepmc.org/article/MED/30319839"
   },
   {
+    "sourceId": "fujian-daily-tanyang-2023",
+    "publisher": "Tea Ceremony magazine, in Fujian Daily",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tanyang Gongfu, a tea that takes work",
+    "author": "",
+    "publishedDate": "2023-01-17",
+    "url": "https://www.fjdaily.com/app/content/2023-01/17/content_1742415.html"
+  },
+  {
     "sourceId": "fujian-daily-zhangping-2021",
     "publisher": "Fujian Daily",
     "publisherRoleLabel": "History feature",
@@ -831,6 +840,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12896726/"
+  },
+  {
+    "sourceId": "fujian-yanhuang-jinping-2018",
+    "publisher": "Fujian Yanhuang magazine",
+    "publisherRoleLabel": "Travel essay",
+    "title": "Asking about tea in Jinping",
+    "author": "He Shaochuan",
+    "publishedDate": "2018-06-07",
+    "url": "https://fjsyhzh.com/zh/zjbm/352.html"
   },
   {
     "sourceId": "gao-2008-taliensis",
@@ -884,24 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: 2011 Summer Bai Hao Oolong, Beipu Taiwan",
     "author": "",
     "publishedDate": "2012-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2012-11-p02",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: 2012 Spring Puerh, Phongsali, Laos",
-    "author": "",
-    "publishedDate": "2012-11",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2012-11-p26",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Tea magazine",
-    "title": "A Handful of Leaves, by Wu De, Global Tea Hut, November 2012",
-    "author": "",
-    "publishedDate": "2012-11",
     "url": "https://globalteahut.org"
   }
 ];

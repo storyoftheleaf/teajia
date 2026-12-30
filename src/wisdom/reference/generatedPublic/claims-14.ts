@@ -3,6 +3,183 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "genmaicha:rice-why",
+    "pageId": "genmaicha",
+    "sectionKey": "rice-why",
+    "label": "Where the toast smell comes from",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "genmaicha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "rice aroma from a study of rice-only tea",
+    "text": "The toasted smell belongs to the rice. Heat joins its sugars and amino acids in browning reactions, the same family that works on crust and coffee. A 2023 study of roasted rice tea, made from rice alone, found 67 volatile compounds in all. Furans gave sweet notes, 13 different pyrazines gave roasted and nutty ones, and aldehydes something greener and more floral. How much bran was left on the grain changed the mix: rice with a light 2 percent polish kept the most aroma compounds. So the choice and roast of the rice shape a genmaicha as much as the leaf does.",
+    "sourceIds": [
+      "brown-rice-tea-milling-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ginseng-oolong:coating",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "coating",
+    "label": "The coating",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "making",
+    "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ginseng-oolong:definition",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "definition",
+    "label": "What ginseng oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [
+      {
+        "original": "人参乌龙",
+        "pinyin": "ren shen wu long",
+        "gloss": "ginseng oolong"
+      },
+      {
+        "original": "兰贵人",
+        "pinyin": "lan gui ren",
+        "gloss": "a trade name for it"
+      }
+    ],
+    "rev": 1,
+    "scope": "the style",
+    "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ginseng-oolong:ginseng-name",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "ginseng-name",
+    "label": "Which ginseng",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the word ginseng in trade",
+    "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
+    "sourceIds": [
+      "sandasi-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ginseng-oolong:sweetness-why",
+    "pageId": "ginseng-oolong",
+    "sectionKey": "sweetness-why",
+    "label": "Why the sweetness lasts",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "ginseng",
+        "renshen",
+        "languiren"
+      ],
+      "origin_includes": [
+        "taiwan",
+        "fujian",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "four commercial samples only",
+    "text": "The long sweetness may not come from ginseng. In 2018 chemists took ginseng oolong apart to find its sweet compounds. What they found were abrusosides, sweet saponins known from the leaves of Abrus precatorius, a climbing vine and no relation of ginseng, along with six new relatives of them. They then compared four teas bought on the market with the vine's own leaves and found the same family of compounds. The original ginsenosides, the saponins that mark true ginseng, were not detected in their extract. The authors suggest the abrusosides stand in for them as the source of the sweet taste. Four teas are not every ginseng oolong, but in those the name and the sweetness came from different plants.",
+    "sourceIds": [
+      "stavrianidi-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "goishi-cha:common-impressions",
+    "pageId": "goishi-cha",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "goishi"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice a clear sourness, dried plum, a whiff of pickle or straw, and very little bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "goishi-cha:definition",
     "pageId": "goishi-cha",
     "sectionKey": "definition",
@@ -763,171 +940,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "teadb-greater-yiwu"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "greater-yiwu:where-it-is",
-    "pageId": "greater-yiwu",
-    "sectionKey": "where-it-is",
-    "label": "Where Yiwu is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yiwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "易武",
-        "pinyin": "Yìwǔ",
-        "gloss": "Yiwu"
-      },
-      {
-        "original": "勐腊",
-        "pinyin": "Měnglà",
-        "gloss": "Mengla"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Yiwu sits: Mengla County, east of the Lancang River, one of the Six Famous Tea Mountains; any tea whose origin says Yiwu.",
-    "text": "Yiwu is in the north of Mengla County, the eastern county of Xishuangbanna in southern Yunnan, on the east side of the Lancang River (the upper Mekong). It is one of the old Six Famous Tea Mountains, and the town of Yiwu has long been where tea from the surrounding villages is gathered and processed. Mahei, Mansa and Luoshuidong are among the villages around it where old trees still grow.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "green:ageing",
-    "pageId": "green",
-    "sectionKey": "ageing",
-    "label": "Keeping green tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "Green tea is a tea to drink fresh. The sources read give its best time as within about a year of picking, and a shelf life of a year or two when it is sealed. After that it goes flat: the fresh smell fades and the cup turns dull. Nothing read describes a tradition of ageing green tea, and it does not mature the way pu’er or white tea can. Keep it sealed, dark, dry and away from strong smells. If a green tea is sold as old, what counts is how it was kept, because the type itself does not promise anything.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "green:anhui",
-    "pageId": "green",
-    "sectionKey": "anhui",
-    "label": "Anhui green tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄山毛峰",
-        "pinyin": "huángshān máofēng",
-        "gloss": "Huangshan Maofeng"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "Anhui is one of the main green tea provinces of China. Its best-known green tea is Huangshan Maofeng, from the Huangshan mountains: a slightly curled leaf covered in fine white down, fixed and then dried over gentle heat rather than in a pan, which is why it counts as oven-dried and not pan-fired.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "green:brewing",
-    "pageId": "green",
-    "sectionKey": "brewing",
-    "label": "Brewing green tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Green tea family kit",
-    "text": "Use about 3 to 5 grams to 100 ml in a gaiwan or a small glass, with water well below the boil, about 80 to 85°C, because hotter water scalds the tender leaf and draws out bitterness. A rinse is optional; if you give one, keep it to a few seconds. Start with 10 to 15 seconds and add a few seconds each round. It gives fewer infusions than oolong, usually four or five. The youngest bud teas like the cooler end; larger, older leaf can take a little more heat and time. If a cup turns bitter, cool the water or pour sooner.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "green:common-impressions",
-    "pageId": "green",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "A fresh, clean cup that many call crisp, with a sweet, soft finish, and a pale green to yellow-green liquor. The smell runs from fresh leaf to flowers, and steamed teas lean grassy or seaweed-like. Too much heat or too long a steep turns the cup bitter and drying.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "green:definition",
-    "pageId": "green",
-    "sectionKey": "definition",
-    "label": "What green tea is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [
-      {
-        "original": "绿茶",
-        "pinyin": "lǜ chá",
-        "gloss": "green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "Green tea is the tea whose leaf is never allowed to oxidise. Soon after picking, the leaf is heated, and the heat stops the leaf’s own enzymes before they can turn it brown, so it keeps its green colour and its fresh, leafy taste. That sets it apart from red tea, where the change is let run to the end, and from oolong, where it is stopped halfway. Green tea is made in many provinces of China, Zhejiang, Jiangsu and Anhui among them, and in Japan, Taiwan and elsewhere.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "green:making",
-    "pageId": "green",
-    "sectionKey": "making",
-    "label": "How green tea is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [
-      {
-        "original": "杀青",
-        "pinyin": "shā qīng",
-        "gloss": "fixing, killing the green"
-      },
-      {
-        "original": "揉捻",
-        "pinyin": "róu niǎn",
-        "gloss": "rolling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "Green tea is made in three steps, and each has a reason. First the leaf is fixed, heated fast in a hot pan or drum, or with steam, to stop the enzymes; the Chinese trade calls this killing the green, and it is the step that makes the tea green. Then the leaf is rolled, twisted and pressed, so it takes its shape and lets out a little juice. Last it is dried, by pan, oven heat or sun, until only a few percent of water is left, so it keeps and does not go mouldy.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

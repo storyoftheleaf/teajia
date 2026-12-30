@@ -3,6 +3,170 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "gui-hua-xiang:plant",
+    "pageId": "gui-hua-xiang",
+    "sectionKey": "plant",
+    "label": "One name, more than one bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "gui-hua-xiang"
+    },
+    "terms": [
+      {
+        "original": "凤凰水仙",
+        "pinyin": "feng huang shui xian",
+        "gloss": "Phoenix narcissus, the parent population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin in Phoenix Shuixian and variation inside a fragrance type.",
+    "text": "Dancong strains were picked out by generations of growers from Phoenix Shuixian, a mixed stock of bushes with many leaf shapes. A scent family gathers trees by what the cup recalls, so bushes under one heading can differ in leaf, in how early they are ready and in how strongly they smell. An osmanthus label tells you the direction of the aroma and leaves open which tree gave the leaf.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guiping-xishan:chess-legend",
+    "pageId": "guiping-xishan",
+    "sectionKey": "chess-legend",
+    "label": "One game of chess",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "棋盘石",
+        "pinyin": "qípán shí",
+        "gloss": "Chessboard Rock"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "High on the hill is a huge rock called the Chessboard. The story goes that a woodcutter once came by and found two old men playing there. He loved the game, so he stopped to watch. They gave him a cup of tea, and when he praised it, a tea seed to take home.\n\nWhen he picked up his axe the handle had rotted away. In the village nobody knew him. They did have a story about a man who went up the hill for firewood a hundred years ago and never came home.\n\nHe felt in his pocket for the seed, and it was gone. He went back up to look, and under the Chessboard, where it must have dropped, there were tea bushes everywhere.",
+    "sourceIds": [
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guiping-xishan:common-impressions",
+    "pageId": "guiping-xishan",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guiping-xishan:definition",
+    "pageId": "guiping-xishan",
+    "sectionKey": "definition",
+    "label": "A tea grown among boulders",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "西山",
+        "pinyin": "xīshān",
+        "gloss": "West Hill"
+      },
+      {
+        "original": "桂平",
+        "pinyin": "guìpíng",
+        "gloss": "Guiping"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
+    "sourceIds": [
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guiping-xishan:nuns-story",
+    "pageId": "guiping-xishan",
+    "sectionKey": "nuns-story",
+    "label": "The nuns who borrowed hoes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "宽能",
+        "pinyin": "kuānnéng",
+        "gloss": "Kuanneng"
+      },
+      {
+        "original": "昌慧",
+        "pinyin": "chānghuì",
+        "gloss": "Changhui"
+      },
+      {
+        "original": "洗石庵",
+        "pinyin": "xǐshí ān",
+        "gloss": "Stone Washing Convent"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
+    "sourceIds": [
+      "netease-xishan-letters-2025",
+      "netease-xishan-nuns-2025",
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "gunpowder:definition",
     "pageId": "gunpowder",
     "sectionKey": "definition",
@@ -782,166 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "It is often said that mountain leaf is richer in theanine, the sweet and savoury amino acid. It is not always so. In the Phoenix Mountains study, theanine was lowest in the highest of three gardens, and the authors point to soil as well as height. Soil, cultivar, picking season and making all change along with altitude, so the metres alone cannot tell you how a tea will drink.",
     "sourceIds": [
       "ren-altitude-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "high-mountain:taiwan-line",
-    "pageId": "high-mountain",
-    "sectionKey": "taiwan-line",
-    "label": "Taiwan's thousand metres",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "平地茶",
-        "pinyin": "ping di cha",
-        "gloss": "flatland tea"
-      },
-      {
-        "original": "阿里山",
-        "pinyin": "Alishan",
-        "gloss": "a tea area in Chiayi"
-      },
-      {
-        "original": "杉林溪",
-        "pinyin": "Shanlinxi",
-        "gloss": "a tea area in Nantou"
-      },
-      {
-        "original": "梨山",
-        "pinyin": "Lishan",
-        "gloss": "a tea area in Taichung"
-      }
-    ],
-    "rev": 1,
-    "scope": "Taiwan usage of the term",
-    "text": "In Taiwan, high mountain tea means tea from gardens at 1,000 metres and higher. It is not the tea of one place but a class set against flatland tea, and most of it is oolong. Alishan, Shanlinxi and Lishan are the areas usually named first. The line is one of height only, so it says nothing about how the garden was tended, the season or the roast.",
-    "sourceIds": [
-      "wikipedia-zh-gaoshan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hojicha:definition",
-    "pageId": "hojicha",
-    "sectionKey": "definition",
-    "label": "What hojicha is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "焙じ茶",
-        "pinyin": "hojicha",
-        "gloss": "roasted tea"
-      },
-      {
-        "original": "番茶",
-        "pinyin": "bancha",
-        "gloss": "later-picked, coarser tea"
-      },
-      {
-        "original": "茎茶",
-        "pinyin": "kukicha",
-        "gloss": "stem tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition and base leaf",
-    "text": "Hojicha is finished Japanese green tea roasted brown over strong heat. The base is most often bancha, the coarser leaf of later pickings, but sencha and the stems sold as kukicha are roasted too, so the raw material varies a great deal from one hojicha to another. The roast moves it far from its starting point: the green, grassy side gives way to toast, nut and caramel, and the liquor turns reddish brown.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-hojicha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hojicha:history",
-    "pageId": "hojicha",
-    "sectionKey": "history",
-    "label": "A Kyoto answer to leftover leaf",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "origin story, told as an account",
-    "text": "The usual account places the beginning in Kyoto around 1920, when a merchant roasted bancha that would not sell and found he had something new. That makes it a young tea by Japanese standards, two centuries younger than sencha.",
-    "sourceIds": [
-      "wikipedia-hojicha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hojicha:notice",
-    "pageId": "hojicha",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general character of the type",
-    "text": "People often notice brown leaf and stem, a smell of toast, roasted nuts and caramel, a light reddish brown liquor, and very little bitterness or astringency.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hojicha:roast-why",
-    "pageId": "hojicha",
-    "sectionKey": "roast-why",
-    "label": "What the roast builds",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "roast chemistry from one study",
-    "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
-    "sourceIds": [
-      "zhu-roasted-green-tea-2021"
     ],
     "reviewState": "approved"
   }

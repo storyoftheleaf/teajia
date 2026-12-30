@@ -5,6 +5,165 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "china-national-tea-corporation:logo-contest-story",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "logo-contest-story",
+    "label": "A prize for the best drawing",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曹承熙",
+        "pinyin": "cáo chéngxī",
+        "gloss": "Cao Chengxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trademark notice of March 1951, as the company tells it.",
+    "text": "On the old cakes the first thing you notice is the mark: one green character for tea, with eight red ones around it. It came out of a newspaper competition.\n\nThe company was not two years old and had no mark of its own. For three days in March 1951 it put the same notice on the front page of the People's Daily. Anybody could send in a drawing. It had to be simple, it had to say something about tea, it had to work when it was printed small, and it could use two colours at most.\n\nFirst prize was one million yuan. That was in the old money, and it came to about three months' pay for an ordinary official.\n\nMore than a hundred drawings arrived at the office in a Beijing lane. The winner was Cao Chengxi, from Shanghai. He had used exactly two colours. Red China, green tea, going out in every direction.",
+    "sourceIds": [
+      "thepaper-red-eight-zhong-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The trademark notice of March 1951, as the company tells it.",
+        "text": "On the old cakes the first thing you notice is the mark: one green character for tea, with eight red ones around it. It came out of a newspaper competition.\n\nThe company was not two years old and had no mark of its own. For three days in March 1951 it put the same notice on the front page of the People's Daily. Anybody could send in a drawing. It had to be simple, it had to say something about tea, it had to work when it was printed small, and it could use two colours at most.\n\nFirst prize was one million yuan. That was in the old money, and it came to about three months' pay for an ordinary official.\n\nMore than a hundred drawings arrived at the office in a Beijing lane. The winner was Cao Chengxi, from Shanghai. He had used exactly two colours. Red China, green tea, going out in every direction.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-BBD318E213A48E9E1E580432",
+          "EVIDENCE-0BF6540BD5D4EA510504EF89",
+          "EVIDENCE-D7B7D3CB21D6A961B44352E9",
+          "EVIDENCE-AE0DF858CA9A1FFA4A42D8EB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "china-national-tea-corporation:many-factories",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "many-factories",
+    "label": "Many factories, one mark",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "内飞",
+        "pinyin": "nei fei",
+        "gloss": "ticket pressed into the cake"
+      }
+    ],
+    "rev": 2,
+    "scope": "pu'er wrappers of the state era",
+    "text": "The company sold the tea and its factories made it, chiefly Menghai, Xiaguan and Kunming. In the early 1970s the ring of small print on the wrapper changed to China National Native Produce and Animal By-Products Import and Export Corporation, the CNNP of collectors. That change records a reshuffle in the state trading company. The wrapper carried the seller's name, while the maker's, when it was given, went on the small ticket pressed into the cake.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2017-11-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Which makers produced pu'er under the mark, and how that changed",
+        "text": "Through the state era, pu’er from several Yunnan factories reached the market under the Zhong Cha mark, chiefly Kunming, Menghai and Xiaguan. The company was the trader and brand owner, and the factories made the tea. After the factories moved to their own brands in the 1980s and 1990s, Zhong Cha was also put on tea from smaller and newer makers. For that reason the mark belongs to the company, not to one factory or one style of tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "pu'er wrappers of the state era",
+        "text": "The company sold the tea and its factories made it, chiefly Menghai, Xiaguan and Kunming. In the early 1970s the ring of small print on the wrapper changed to China National Native Produce and Animal By-Products Import and Export Corporation, the CNNP of collectors. That change records a reshuffle in the state trading company. The wrapper carried the seller's name, while the maker's, when it was given, went on the small ticket pressed into the cake.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: both articles opened; claim about unchanged recipes removed because one source contradicts it",
+        "evidenceIds": [
+          "EVIDENCE-E09ADA10A363CB4E5A9BFF75",
+          "EVIDENCE-FCFA1DEBFF78654E14641210"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "china-national-tea-corporation:seal-names-why",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "seal-names-why",
+    "label": "Why the old cakes have colour names",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "红印",
+        "pinyin": "hong yin",
+        "gloss": "red seal"
+      },
+      {
+        "original": "蓝印",
+        "pinyin": "lan yin",
+        "gloss": "blue seal"
+      }
+    ],
+    "rev": 1,
+    "scope": "names such as Red Seal and Blue Seal",
+    "text": "Red Seal and Blue Seal sound like official grades, and they are collectors' shorthand. Most of the names now used for the old families of pu'er came out of scholarship in the 1990s. In their own day these cakes were everyday goods, and nobody was sorting them for posterity. Red Seal began in the market as a quick way to say the cake in the red wrapper, and it had nothing to do with the name of the unit that made it. Even the lines between eras were drawn afterwards, so a cake made near a boundary can fall on either side depending on whom you read. A colour name points to a family of wrappers, and each cake still has to be identified on its own evidence.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2018-12-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "names such as Red Seal and Blue Seal",
+        "text": "Red Seal and Blue Seal sound like official grades, and they are collectors' shorthand. Most of the names now used for the old families of pu'er came out of scholarship in the 1990s. In their own day these cakes were everyday goods, and nobody was sorting them for posterity. Red Seal began in the market as a quick way to say the cake in the red wrapper, and it had nothing to do with the name of the unit that made it. Even the lines between eras were drawn afterwards, so a cake made near a boundary can fall on either side depending on whom you read. A colour name points to a family of wrappers, and each cake still has to be identified on its own evidence.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: two opened specialist articles support each step",
+        "evidenceIds": [
+          "EVIDENCE-51BF753D5B8142E5D28113BB",
+          "EVIDENCE-D8A3DF053BF067521864E32E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "china-national-tea-corporation:today",
     "pageId": "china-national-tea-corporation",
     "sectionKey": "today",
@@ -175,6 +334,123 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-FAF061B78D0A839E55F362C1",
           "EVIDENCE-A37A8F29F6EAF9B109D1242F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chuanhong:debt-story",
+    "pageId": "chuanhong",
+    "sectionKey": "debt-story",
+    "label": "Tea to pay a debt",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "sichuan",
+        "yibin"
+      ],
+      "name_any": [
+        "chuanhong",
+        "chuan hong",
+        "sichuan red",
+        "zao bai jian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "筠连",
+        "pinyin": "jūnlián",
+        "gloss": "Junlian"
+      },
+      {
+        "original": "早白尖",
+        "pinyin": "zǎo bái jiān",
+        "gloss": "early white tip"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "This one has no legend about an emperor. It was made to pay back a loan.\n\nIn 1950 China had borrowed from the Soviet Union to build itself up, and had little to pay with. The Soviets drank red tea. Sichuan made mostly green tea and dark tea for Tibet. So in March 1951 a station was opened in Junlian, in the hills south of Yibin, to teach farmers a tea most of them had never made. By the end of the same year the first of it was sent. The Soviets liked it, and it had a name.\n\nIt got very good. In 1978 one of its teas, an early picking called Zao Bai Jian, was priced at 12,000 dollars a tonne at the trade fair in Guangzhou, and the whole hall talked about it.\n\nThen the customer disappeared. The Soviet Union broke up in 1991. In 1996 the factory in Junlian stopped. It was sold in 2000, and the tea is being made again.",
+    "sourceIds": [
+      "sohu-chuanhong-2023",
+      "sohu-chuanhong-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "This one has no legend about an emperor. It was made to pay back a loan.\n\nIn 1950 China had borrowed from the Soviet Union to build itself up, and had little to pay with. The Soviets drank red tea. Sichuan made mostly green tea and dark tea for Tibet. So in March 1951 a station was opened in Junlian, in the hills south of Yibin, to teach farmers a tea most of them had never made. By the end of the same year the first of it was sent. The Soviets liked it, and it had a name.\n\nIt got very good. In 1978 one of its teas, an early picking called Zao Bai Jian, was priced at 12,000 dollars a tonne at the trade fair in Guangzhou, and the whole hall talked about it.\n\nThen the customer disappeared. The Soviet Union broke up in 1991. In 1996 the factory in Junlian stopped. It was sold in 2000, and the tea is being made again.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-54F315881DD7D290CECDFE2B",
+          "EVIDENCE-BDCB7CA8A0D51A1389C426E8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chuanhong:definition",
+    "pageId": "chuanhong",
+    "sectionKey": "definition",
+    "label": "What Sichuan red is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "sichuan",
+        "yibin"
+      ],
+      "name_any": [
+        "chuanhong",
+        "chuan hong",
+        "sichuan red",
+        "zao bai jian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "川红",
+        "pinyin": "chuān hóng",
+        "gloss": "Sichuan red"
+      },
+      {
+        "original": "宜宾",
+        "pinyin": "yíbīn",
+        "gloss": "Yibin"
+      },
+      {
+        "original": "橘糖香",
+        "pinyin": "jú táng xiāng",
+        "gloss": "the scent of candied orange"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Chuan Hong is the gongfu red tea of Yibin, in the south of Sichuan, where the Yangtze begins to be called by that name. The mountains keep the cold out, and the bushes wake up about forty days before those in the west of the province. So the red tea is early too.\n\nThe leaf is thin and long with gold tips. What people love in it is a smell between orange peel and caramel.",
+    "sourceIds": [
+      "sohu-chuanhong-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Chuan Hong is the gongfu red tea of Yibin, in the south of Sichuan, where the Yangtze begins to be called by that name. The mountains keep the cold out, and the bushes wake up about forty days before those in the west of the province. So the red tea is early too.\n\nThe leaf is thin and long with gold tips. What people love in it is a smell between orange peel and caramel.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-D3056C7865E55DE6C05B517D"
         ]
       }
     ],
@@ -701,255 +977,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-DD95EF5BEF042D928E44BC47",
           "EVIDENCE-ED1CD239EC8DBA40E975D613",
           "EVIDENCE-EF4F56F76EED33B1126ADCC8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:chemistry-why",
-    "pageId": "da-li-cha",
-    "sectionKey": "chemistry-why",
-    "label": "Caffeine, catechins and tannins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf chemistry of Camellia taliensis in the cited samples",
-    "text": "Dali tea is a caffeine plant. A 2008 analysis of green tea made from its leaf found caffeine and plenty of catechins, much like the Yunnan large leaf tea plant, and also many hydrolysable tannins, a family of large tannins that stood out as typical of the species. Later comparisons point lower for some things. One 2024 study found most catechins lower in Dali tea than in a Yunnan large leaf cultivar, and another found far less caffeine in its Dali sample than in its ordinary tea. Each compared particular trees, so there is no single caffeine figure to give for the species.",
-    "sourceIds": [
-      "dali-yunkang-2024",
-      "gao-2008-taliensis",
-      "li-2024-two-camellia"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf chemistry of Camellia taliensis in the cited samples",
-        "text": "Dali tea is a caffeine plant. A 2008 analysis of green tea made from its leaf found caffeine and plenty of catechins, much like the Yunnan large leaf tea plant, and also many hydrolysable tannins, a family of large tannins that stood out as typical of the species. Later comparisons point lower for some things. One 2024 study found most catechins lower in Dali tea than in a Yunnan large leaf cultivar, and another found far less caffeine in its Dali sample than in its ordinary tea. Each compared particular trees, so there is no single caffeine figure to give for the species.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three studies matched and their differences stated",
-        "evidenceIds": [
-          "EVIDENCE-180B4327A1463561C007F343",
-          "EVIDENCE-48FEB03D309B5B80048018A6",
-          "EVIDENCE-D7D17096D65E86BD4379CB35"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:definition",
-    "pageId": "da-li-cha",
-    "sectionKey": "definition",
-    "label": "What Dali tea is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [
-      {
-        "original": "大理茶",
-        "pinyin": "da li cha",
-        "gloss": "Dali tea"
-      },
-      {
-        "original": "野茶",
-        "pinyin": "ye cha",
-        "gloss": "wild tea"
-      },
-      {
-        "original": "本山茶",
-        "pinyin": "ben shan cha",
-        "gloss": "local mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The species Camellia taliensis",
-    "text": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
-    "sourceIds": [
-      "zhao-2014-taliensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The species Camellia taliensis",
-        "text": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height, range and names read in the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-531EBBC5661BC02A822D3BF9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:origin",
-    "pageId": "da-li-cha",
-    "sectionKey": "origin",
-    "label": "Planted trees from the forest",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Domestication of Camellia taliensis in Yunnan",
-    "text": "Dali tea is not only a forest tree. Old planted trees stand in Yunnan villages, and growers have more recently moved wild ones onto their land. A 2014 study compared 587 trees from 25 wild, planted and newly tamed groups at 14 DNA markers. The wild groups had lost more diversity than the newly tamed ones, which the authors put down to overpicking and broken forest. Their tests suggest the planted trees were first taken from the neighbouring central forest of western Yunnan and then carried by people to distant places.",
-    "sourceIds": [
-      "zhao-2014-taliensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Domestication of Camellia taliensis in Yunnan",
-        "text": "Dali tea is not only a forest tree. Old planted trees stand in Yunnan villages, and growers have more recently moved wild ones onto their land. A 2014 study compared 587 trees from 25 wild, planted and newly tamed groups at 14 DNA markers. The wild groups had lost more diversity than the newly tamed ones, which the authors put down to overpicking and broken forest. Their tests suggest the planted trees were first taken from the neighbouring central forest of western Yunnan and then carried by people to distant places.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 587 trees, 25 groups and 14 markers matched",
-        "evidenceIds": [
-          "EVIDENCE-69E291CE0BE181BE4001E963"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:parentage-why",
-    "pageId": "da-li-cha",
-    "sectionKey": "parentage-why",
-    "label": "A wild cousin in the family tree",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA evidence on isolation and gene flow of Camellia taliensis",
-    "text": "Chloroplast DNA travels only in the seed, from the mother. A 2012 study of Dali tea across its range in China found just 1.25% of that variation inside a population and 98.75% between populations, a sign that seed rarely moves from one forest to the next. Pollen and people carry genes further. A 2024 study of old large leaf tea trees in Yunnan found that about one in ten was a hybrid with Dali tea. A second study that year, on 468 Yunnan samples, named Dali tea the main donor of genes that had crossed into large leaf tea. So the line between the two species is real and also leaky.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "ddrad-yunnan-2024",
-      "liu-2012-taliensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "DNA evidence on isolation and gene flow of Camellia taliensis",
-        "text": "Chloroplast DNA travels only in the seed, from the mother. A 2012 study of Dali tea across its range in China found just 1.25% of that variation inside a population and 98.75% between populations, a sign that seed rarely moves from one forest to the next. Pollen and people carry genes further. A 2024 study of old large leaf tea trees in Yunnan found that about one in ten was a hybrid with Dali tea. A second study that year, on 468 Yunnan samples, named Dali tea the main donor of genes that had crossed into large leaf tea. So the line between the two species is real and also leaky.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1.25 and 98.75 percent, one in ten and the main donor all matched",
-        "evidenceIds": [
-          "EVIDENCE-63ABA533C1B52ED794704F4B",
-          "EVIDENCE-5B161EA5783E125BEEB8985E",
-          "EVIDENCE-6B7BA8F9277B94E022744FA3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:plant",
-    "pageId": "da-li-cha",
-    "sectionKey": "plant",
-    "label": "How it is told from tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [
-      {
-        "original": "野生茶",
-        "pinyin": "ye sheng cha",
-        "gloss": "wild tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Telling Camellia taliensis from Camellia sinensis, including wild grown var. assamica",
-    "text": "The surest mark is inside the flower and fruit: Dali tea has five chambers in its ovary, the tea plant has three. Its end buds are usually bare or thinly haired, where ordinary tea buds carry silvery silky down. Bud hair is a guide and not a rule, since one 2024 study described a Dali tea sample with densely downy buds. A dry cake shows no ovary. A large leaf Assam tree that has grown wild in the forest is still the tea species, whatever its age.",
-    "sourceIds": [
-      "li-2024-two-camellia",
-      "liu-2012-taliensis",
-      "zhao-2014-taliensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Telling Camellia taliensis from Camellia sinensis, including wild grown var. assamica",
-        "text": "The surest mark is inside the flower and fruit: Dali tea has five chambers in its ovary, the tea plant has three. Its end buds are usually bare or thinly haired, where ordinary tea buds carry silvery silky down. Bud hair is a guide and not a rule, since one 2024 study described a Dali tea sample with densely downy buds. A dry cake shows no ovary. A large leaf Assam tree that has grown wild in the forest is still the tea species, whatever its age.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ovary and bud marks read, with the exception stated",
-        "evidenceIds": [
-          "EVIDENCE-C734CE8EA601C1639DDCFDB0",
-          "EVIDENCE-57DB3DC32F2448518D4581EF",
-          "EVIDENCE-B0F66B12A127504100C78B46"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:protection-history",
-    "pageId": "da-li-cha",
-    "sectionKey": "protection-history",
-    "label": "A protected plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [
-      {
-        "original": "国家重点保护野生植物名录",
-        "pinyin": "guo jia zhong dian bao hu ye sheng zhi wu ming lu",
-        "gloss": "list of nationally protected wild plants"
-      }
-    ],
-    "rev": 1,
-    "scope": "Legal protection and conservation",
-    "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
-    "sourceIds": [
-      "enwiki-taliensis",
-      "liu-2012-taliensis",
-      "zhwiki-protected-plants-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Legal protection and conservation",
-        "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Second class listing and both threat ratings read",
-        "evidenceIds": [
-          "EVIDENCE-E121F65AC28C8690B83C6A19",
-          "EVIDENCE-E8943BC5E0076627A83397BA",
-          "EVIDENCE-E6A1F984BC973406F72902B6",
-          "EVIDENCE-17B17DF12992BF3F70FF1468"
         ]
       }
     ],

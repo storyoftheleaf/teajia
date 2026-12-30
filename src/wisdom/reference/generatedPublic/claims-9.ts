@@ -3,6 +3,162 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "da-xue-shan:where-it-is",
+    "pageId": "da-xue-shan",
+    "sectionKey": "where-it-is",
+    "label": "One name, several mountains",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "da xue shan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大雪山",
+        "pinyin": "dàxuěshān",
+        "gloss": "Big Snow Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
+    "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-xue-shan:which-one",
+    "pageId": "da-xue-shan",
+    "sectionKey": "which-one",
+    "label": "The one the trade usually means",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da xue shan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
+    "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-xue-shan:wild-and-old",
+    "pageId": "da-xue-shan",
+    "sectionKey": "wild-and-old",
+    "label": "Wild tea is not the same as old garden tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da xue shan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
+    "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-xue-shan:wild-trees",
+    "pageId": "da-xue-shan",
+    "sectionKey": "wild-trees",
+    "label": "Wild trees in the forest",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "da xue shan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
+    "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-ye-zhong:definition",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "definition",
+    "label": "What Yunnan large leaf is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "云南大叶种",
+        "pinyin": "yunnan da ye zhong",
+        "gloss": "Yunnan large-leaf kind"
+      },
+      {
+        "original": "普洱茶树",
+        "pinyin": "pu er cha shu",
+        "gloss": "pu'er tea tree, another name for the variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
+    "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
+    "sourceIds": [
+      "dayecha-zhwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-ye-zhong:notice",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of teas from Yunnan large leaf.",
+    "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-ye-zhong:origin-why",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "origin-why",
+    "label": "More than one birth",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
+    "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
+    "sourceIds": [
+      "tea-domestication-frontiers-2018",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "da-ye-zhong:parentage-why",
     "pageId": "da-ye-zhong",
     "sectionKey": "parentage-why",
@@ -784,176 +940,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Phoenix Dancong style kit",
     "text": "Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:notice-aged",
-    "pageId": "dancong",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Dancong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What people often notice in aged Dancong",
-    "text": "A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood or dried fruit, and a deeper amber liquor.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:old-bushes",
-    "pageId": "dancong",
-    "sectionKey": "old-bushes",
-    "label": "Old bushes and Song tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老丛",
-        "pinyin": "lǎocóng",
-        "gloss": "old bush"
-      },
-      {
-        "original": "宋种",
-        "pinyin": "sòngzhǒng",
-        "gloss": "Song variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Old bushes, laocong, are prized for depth and a lasting sweetness, and give little leaf; no age is agreed for when a bush counts as old. Song variety, songzhong, is a market label for the oldest named lines, Huangzhi above all, not a proven age. A legend gives the old trees their name: the last Song emperor, fleeing as a boy, was given tea on the mountain by a phoenix.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:strain-count",
-    "pageId": "dancong",
-    "sectionKey": "strain-count",
-    "label": "How many there are",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Counts of names and trees",
-    "text": "There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:strain-names",
-    "pageId": "dancong",
-    "sectionKey": "strain-names",
-    "label": "How the bushes got their names",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "娘仔伞",
-        "pinyin": "niang zai san",
-        "gloss": "a bride's umbrella, a tree name"
-      },
-      {
-        "original": "竹叶",
-        "pinyin": "zhu ye",
-        "gloss": "bamboo leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Dancong strains are named",
-    "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:ya-shi-xiang",
-    "pageId": "dancong",
-    "sectionKey": "ya-shi-xiang",
-    "label": "Ya Shi Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_any": [
-        "ya",
-        "duck"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鸭屎香",
-        "pinyin": "yā shǐ xiāng",
-        "gloss": "duck shit aroma"
-      },
-      {
-        "original": "银花香",
-        "pinyin": "yínhuā xiāng",
-        "gloss": "silver flower aroma"
-      }
-    ],
-    "rev": 2,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Ya Shi Xiang, duck shit aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck shit soil, and that duck shit lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
     "sourceIds": [],
     "reviewState": "approved"
   }

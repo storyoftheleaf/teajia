@@ -5,6 +5,471 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "longji-tea:liudong-story",
+    "pageId": "longji-tea",
+    "sectionKey": "liudong-story",
+    "label": "The neighbours did it too",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "longji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六垌",
+        "pinyin": "liùdòng",
+        "gloss": "Liudong"
+      },
+      {
+        "original": "永禁官差勒索茶笋竹木等项碑",
+        "pinyin": "yǒng jìn guānchāi lèsuǒ chá sǔn zhú mù děng xiàng bēi",
+        "gloss": "the stone that for ever forbids officers squeezing out tea, shoots, bamboo and wood"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe stone used to stand in front of an old temple in the village of Qianxiang.",
+    "sourceIds": [
+      "guilin-daily-tea-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe old temple it stood in front of was in the village of Qianxiang.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-F2D247ECA2C290C6EE5A5FBB"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe stone used to stand in front of an old temple in the village of Qianxiang.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-F2D247ECA2C290C6EE5A5FBB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "longji-tea:stone-story",
+    "pageId": "longji-tea",
+    "sectionKey": "stone-story",
+    "label": "The villagers who took it to the prefecture",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "longji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "潘天红",
+        "pinyin": "pān tiānhóng",
+        "gloss": "Pan Tianhong"
+      },
+      {
+        "original": "奉宪永禁勒碑",
+        "pinyin": "fèng xiàn yǒng jìn lè bēi",
+        "gloss": "the stone of the order that forbids it for ever"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "They say an official from the court once walked up the terraces in ordinary clothes, came across the tea and couldn’t get over it. He had some sent to the palace. That was the start of the trouble.\n\nOnce the emperor was drinking Longji tea, it was taken instead of tax, and nobody was allowed to sell any at market. So the better the tea was, the less good it did the people who grew it.\n\nIn 1792 a villager named Pan Tianhong and some others had had enough. They wrote to the prefecture at Liuzhou. That November an answer came back. They had won. Longji could sell its own tea.\n\nThey didn’t leave it at a piece of paper. They had the order cut into stone and stood it up in one of the Longji villages. Its title says the old way is forbidden for ever.",
+    "sourceIds": [
+      "guilin-daily-tea-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "They say an official from the court once walked up the terraces in ordinary clothes, came across the tea and couldn’t get over it. He had some sent to the palace. That was the start of the trouble.\n\nOnce the emperor was drinking Longji tea, it was taken instead of tax, and nobody was allowed to sell any at market. So the better the tea was, the less good it did the people who grew it.\n\nIn 1792 a villager named Pan Tianhong and some others had had enough. They wrote to the prefecture at Liuzhou. That November an answer came back. They had won. Longji could sell its own tea.\n\nThey didn’t leave it at a piece of paper. They had the order cut into stone and stood it up in one of the Longji villages. Its title says the old way is forbidden for ever.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-705C63071F03BB9E4A60DC40",
+          "EVIDENCE-8BF8A0EF376D056FD6245937"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "longjing:bushes",
+    "pageId": "longjing",
+    "sectionKey": "bushes",
+    "label": "Old seed bushes and Number 43",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qunti zhong",
+        "gloss": "the mixed seed grown population"
+      },
+      {
+        "original": "龙井43",
+        "pinyin": "Longjing sishisan",
+        "gloss": "Longjing Number 43"
+      }
+    ],
+    "rev": 1,
+    "scope": "West Lake cultivars",
+    "text": "Two kinds of bush stand behind most West Lake Longjing. Qunti is the old local population grown from seed, each plant a little different, budding late and unevenly. Longjing 43 is a single plant chosen out of that population by the national tea research institute and spread by cuttings. It buds earlier and gives an even picking, which suits a market that pays for early spring. Many drinkers find the fuller, more layered cup in the old seed bushes.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "West Lake cultivars",
+        "text": "Two kinds of bush stand behind most West Lake Longjing. Qunti is the old local population grown from seed, each plant a little different, budding late and unevenly. Longjing 43 is a single plant chosen out of that population by the national tea research institute and spread by cuttings. It buds earlier and gives an even picking, which suits a market that pays for early spring. Many drinkers find the fuller, more layered cup in the old seed bushes.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rests on five of six places; the genome citation proved none of this and went",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "longjing:chestnut-why",
+    "pageId": "longjing",
+    "sectionKey": "chestnut-why",
+    "label": "Where the chestnut smell comes from",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "板栗香",
+        "pinyin": "banli xiang",
+        "gloss": "chestnut aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "One processing trial of flat green tea, not a West Lake cultivar",
+    "text": "Much of what drinkers call chestnut in a flat green tea is made in the pan. A 2024 study followed one leaf through spreading, two pannings, a final panning and a last warming to lift the scent, on flat tea machinery. Flowery and fresh compounds such as linalool and geraniol were highest in the fresh and spread leaf. Others rose with the chestnut note, among them two pyrazines and furfural, compounds that heat commonly builds from sugars and amino acids. The trial used a pale leaved bush called Baiye 1, not one of the usual Longjing bushes, so it shows the method more than the plant.",
+    "sourceIds": [
+      "longjing-flat-aroma-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One processing trial of flat green tea, not a West Lake cultivar",
+        "text": "Much of what drinkers call chestnut in a flat green tea is made in the pan. A 2024 study followed one leaf through spreading, two pannings, a final panning and a last warming to lift the scent, on flat tea machinery. Flowery and fresh compounds such as linalool and geraniol were highest in the fresh and spread leaf. Others rose with the chestnut note, among them two pyrazines and furfural, compounds that heat commonly builds from sugars and amino acids. The trial used a pale leaved bush called Baiye 1, not one of the usual Longjing bushes, so it shows the method more than the plant.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened and matched",
+        "evidenceIds": [
+          "EVIDENCE-2A4A370E3A77BE23DE362036"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "longjing:common-impressions",
+    "pageId": "longjing",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "West Lake and Zhejiang Longjing",
+    "text": "People often notice a smell of toasted chestnut or fresh beans, a smooth, mellow and sweet cup with a brothy edge, a clear pale yellow green liquor, and whole shoots that open into small buds and leaves.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "West Lake and Zhejiang Longjing",
+        "text": "People often notice a smell of toasted chestnut or fresh beans, a smooth, mellow and sweet cup with a brothy edge, a clear pale yellow green liquor, and whole shoots that open into small buds and leaves.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "longjing:definition",
+    "pageId": "longjing",
+    "sectionKey": "definition",
+    "label": "What Longjing is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙井",
+        "pinyin": "long jing",
+        "gloss": "dragon well"
+      },
+      {
+        "original": "西湖龙井",
+        "pinyin": "Xihu Longjing",
+        "gloss": "West Lake Longjing"
+      }
+    ],
+    "rev": 1,
+    "scope": "The type and the reach of its name",
+    "text": "Longjing is a pan fired green tea pressed flat, from the hills round West Lake at Hangzhou in Zhejiang. The name means Dragon Well, after a spring and village there. The leaf gives it away: straight, smooth, flat blades, yellow green more than deep green. The word now covers more ground than the lake. Three parts of Zhejiang may use the name, West Lake, Qiantang and Yuezhou, with West Lake Longjing the narrower name, and flat tea in the same manner is made in other provinces too.",
+    "sourceIds": [
+      "wiki-longjing-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The type and the reach of its name",
+        "text": "Longjing is a pan fired green tea pressed flat, from the hills round West Lake at Hangzhou in Zhejiang. The name means Dragon Well, after a spring and village there. The leaf gives it away: straight, smooth, flat blades, yellow green more than deep green. The word now covers more ground than the lake. Three parts of Zhejiang may use the name, West Lake, Qiantang and Yuezhou, with West Lake Longjing the narrower name, and flat tea in the same manner is made in other provinces too.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three areas checked on the Chinese page",
+        "evidenceIds": [
+          "EVIDENCE-E250514E0F1BFC4541AE577B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "longjing:history",
+    "pageId": "longjing",
+    "sectionKey": "history",
+    "label": "Temple tea to tribute",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "十八棵御茶",
+        "pinyin": "shiba ke yu cha",
+        "gloss": "the eighteen imperial bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "History of the name; the 18 bushes as legend",
+    "text": "Tea grew by the Longjing spring and its temple by the Song dynasty, and by the Ming writers were praising the tea of Longjing above its Hangzhou neighbours. The Qing court raised it further. The story everyone tells is that the Qianlong emperor picked or tasted tea there and set apart 18 bushes before a temple for the throne. Eighteen bushes are still shown to visitors, though some tea people judge the present plants to be only about eighty to a hundred years old.",
+    "sourceIds": [
+      "global-tea-hut-2019-07-p49",
+      "wiki-longjing-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "History of the name; the 18 bushes as legend",
+        "text": "Tea grew by the Longjing spring and its temple by the Song dynasty, and by the Ming writers were praising the tea of Longjing above its Hangzhou neighbours. The Qing court raised it further. The story everyone tells is that the Qianlong emperor picked or tasted tea there and set apart 18 bushes before a temple for the throne. Eighteen bushes are still shown to visitors, though some tea people judge the present plants to be only about eighty to a hundred years old.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both sources opened; bush age now given as the source gives it",
+        "evidenceIds": [
+          "EVIDENCE-8CDF1D8D21471C46FAFCC2ED",
+          "EVIDENCE-1F50892872E61ECA97B41995"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "longjing:making",
+    "pageId": "longjing",
+    "sectionKey": "making",
+    "label": "One pan, no rolling",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青锅",
+        "pinyin": "qing guo",
+        "gloss": "the first, fixing pan"
+      },
+      {
+        "original": "辉锅",
+        "pinyin": "hui guo",
+        "gloss": "the finishing pan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Traditional and machine pan shaping",
+    "text": "Picked leaf is first spread to lose some water. Then it goes into a hot, smooth pan and is worked by hand or machine in two firings, with a rest between to let the moisture even out. The first, the green pan, fixes the leaf and starts the shape. The second, hui guo, presses it flat, smooths it and dries it. The hand work has names for its movements, shaking, pressing and rubbing among them. There is no separate rolling, which is why the leaf lies flat and whole.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Traditional and machine pan shaping",
+        "text": "Picked leaf is first spread to lose some water. Then it goes into a hot, smooth pan and is worked by hand or machine in two firings, with a rest between to let the moisture even out. The first, the green pan, fixes the leaf and starts the shape. The second, hui guo, presses it flat, smooths it and dries it. The hand work has names for its movements, shaking, pressing and rubbing among them. There is no separate rolling, which is why the leaf lies flat and whole.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Now cited to the page that describes the three stages",
+        "evidenceIds": [
+          "EVIDENCE-465F371A41B8622236064D54"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luan-guapian:bushes",
+    "pageId": "luan-guapian",
+    "sectionKey": "bushes",
+    "label": "The bushes behind it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "seed grown local population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Three kinds of bush compared in one study",
+    "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness.",
+    "sourceIds": [
+      "guapian-varieties-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Three kinds of bush compared in one study",
+        "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three varieties and their notes quoted from the abstract",
+        "evidenceIds": [
+          "EVIDENCE-FF506E29DAA0548E255DC328"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "luan-guapian:common-impressions",
     "pageId": "luan-guapian",
     "sectionKey": "common-impressions",
@@ -507,475 +972,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lushan-yunwu:bai-juyi",
-    "pageId": "lushan-yunwu",
-    "sectionKey": "bai-juyi",
-    "label": "A letter from the hut",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangxi"
-      ],
-      "name_any": [
-        "lushan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白居易",
-        "pinyin": "bái jūyì",
-        "gloss": "Bai Juyi"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
-    "sourceIds": [
-      "paper-bai-juyi-lushan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-4422BBD9694EF8993C243367"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lushan-yunwu:definition",
-    "pageId": "lushan-yunwu",
-    "sectionKey": "definition",
-    "label": "What Lushan cloud tea is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangxi"
-      ],
-      "name_any": [
-        "lushan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "庐山云雾",
-        "pinyin": "lúshān yúnwù",
-        "gloss": "Lushan cloud and mist"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
-    "sourceIds": [
-      "paper-lushan-clouds-2024",
-      "tea-society-lushan-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-0568D8D2B223911B2AEBA55C",
-          "EVIDENCE-B44D384B2F8D7E44294B1903",
-          "EVIDENCE-AA116FF7FA43052597F1A0F4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lushan-yunwu:monks",
-    "pageId": "lushan-yunwu",
-    "sectionKey": "monks",
-    "label": "The tea the monks climbed for",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangxi"
-      ],
-      "name_any": [
-        "lushan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "钻林茶",
-        "pinyin": "zuān lín chá",
-        "gloss": "through-the-forest tea"
-      },
-      {
-        "original": "慧远",
-        "pinyin": "huìyuǎn",
-        "gloss": "Huiyuan"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
-    "sourceIds": [
-      "peoples-daily-lushan-2023",
-      "tea-society-lushan-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-3F618277963D2E4C0B90479B",
-          "EVIDENCE-20DE894BC872B0118324A7DE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:land-and-river",
-    "pageId": "luxi",
-    "sectionKey": "land-and-river",
-    "label": "River, forest and tea ground",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Luxi village and its river valley",
-    "text": "This is low ground among wooded hills, the lowest lying in the county, where five streams join and the river spreads to its widest in Qimen. Old camphor and maple stand along the banks. More than nine tenths of the land around Luxi village is given to forestry, and tea is its second industry. So the tea gardens here are neighbours of woodland and water, not one unbroken sheet of bushes.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Luxi village and its river valley",
-        "text": "This is low ground among wooded hills, the lowest lying in the county, where five streams join and the river spreads to its widest in Qimen. Old camphor and maple stand along the banks. More than nine tenths of the land around Luxi village is given to forestry, and tea is its second industry. So the tea gardens here are neighbours of woodland and water, not one unbroken sheet of bushes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Landscape and land use opened in the 2017 village account; riverside silt claim removed",
-        "evidenceIds": [
-          "EVIDENCE-CF07BE4FA89AD3EA4ADDDF54"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:lost-and-revived",
-    "pageId": "luxi",
-    "sectionKey": "lost-and-revived",
-    "label": "The lost decades and the return",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "江南春",
-        "pinyin": "Jiang Nan Chun",
-        "gloss": "an An Cha works founded in 1992"
-      }
-    ],
-    "rev": 1,
-    "scope": "Revival of An Cha in Luxi",
-    "text": "War closed the southern trade, and An Cha making was lost in the 1930s and 1940s. In 1983 a basket of old Sun Yi Shun tea reached Anhui from Hong Kong with a request to make the tea again, and the Qimen tea company began trials in Luxi. Jiangnan Chun, set up in 1992, was Luxi's earliest modern An Cha works. The Sun Yi Shun name was registered again as a company in 1997.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2017-03-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Revival of An Cha in Luxi",
-        "text": "War closed the southern trade, and An Cha making was lost in the 1930s and 1940s. In 1983 a basket of old Sun Yi Shun tea reached Anhui from Hong Kong with a request to make the tea again, and the Qimen tea company began trials in Luxi. Jiangnan Chun, set up in 1992, was Luxi's earliest modern An Cha works. The Sun Yi Shun name was registered again as a company in 1997.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Dates 1983, 1992 and 1997 opened",
-        "evidenceIds": [
-          "EVIDENCE-37E1C72A38F5909D67443A42",
-          "EVIDENCE-3F7AE4C2ED5D68E6AE11E66E",
-          "EVIDENCE-2E28BE862D56D3C3B045C846",
-          "EVIDENCE-785EBDC7EFE021B1E58DCA93"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:river-history",
-    "pageId": "luxi",
-    "sectionKey": "river-history",
-    "label": "A port on the way south",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "孙义顺",
-        "pinyin": "Sun Yi Shun",
-        "gloss": "an old An Cha firm"
-      },
-      {
-        "original": "向阳春",
-        "pinyin": "Xiang Yang Chun",
-        "gloss": "an old An Cha firm"
-      }
-    ],
-    "rev": 1,
-    "scope": "Luxi as a river trading place, Ming and Qing onward",
-    "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Luxi as a river trading place, Ming and Qing onward",
-        "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Goods, firm names and decline opened in the 2017 village account",
-        "evidenceIds": [
-          "EVIDENCE-9BC0D99BB19B3240A9368A70",
-          "EVIDENCE-E4A48352A42A8D23E3CAC66C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:river-why",
-    "pageId": "luxi",
-    "sectionKey": "river-why",
-    "label": "Why a village tea was known far away",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Why the trade from Luxi faced south",
-    "text": "Luxi's tea makes sense once you follow the water. The river runs from here through Jingdezhen to Poyang Lake, and in its busy years around ten thousand boats and about a hundred docks worked the stretch between Luxi and Jingdezhen. The basket tea that left this way found its drinkers in southern China and Southeast Asia, where people honoured it with the name sacred tea and also added it to medicines. So much of the memory of the tea was kept far from the village. When the making lapsed, it was a tea master in Hong Kong who sent an old basket north, as a sign of how much drinkers there hoped to see it made once more.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why the trade from Luxi faced south",
-        "text": "Luxi's tea makes sense once you follow the water. The river runs from here through Jingdezhen to Poyang Lake, and in its busy years around ten thousand boats and about a hundred docks worked the stretch between Luxi and Jingdezhen. The basket tea that left this way found its drinkers in southern China and Southeast Asia, where people honoured it with the name sacred tea and also added it to medicines. So much of the memory of the tea was kept far from the village. When the making lapsed, it was a tea master in Hong Kong who sent an old basket north, as a sign of how much drinkers there hoped to see it made once more.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Boats, docks, southern drinkers and the basket opened; basket as pattern corrected to basket as request",
-        "evidenceIds": [
-          "EVIDENCE-F8B951AA6859A3B12C9A70B1",
-          "EVIDENCE-CE51BABF0021EE89D3F99085",
-          "EVIDENCE-FB0F83D02D4B6FB04ECE4F1C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:tea-and-bushes",
-    "pageId": "luxi",
-    "sectionKey": "tea-and-bushes",
-    "label": "One bush, several teas",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "槠叶种",
-        "pinyin": "zhu ye zhong",
-        "gloss": "the local Qimen tea bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tea made in Luxi",
-    "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-03-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea made in Luxi",
-        "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Bush, three teas and half year making opened in two articles",
-        "evidenceIds": [
-          "EVIDENCE-2A588CABC43CEEE21E07C90A",
-          "EVIDENCE-16D45652E71C2A00A53DFB2C",
-          "EVIDENCE-90A17C962803596571DC1A34"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luxi:where-it-is",
-    "pageId": "luxi",
-    "sectionKey": "where-it-is",
-    "label": "Where Luxi is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芦溪乡",
-        "pinyin": "Luxi xiang",
-        "gloss": "reed stream township"
-      },
-      {
-        "original": "安茶",
-        "pinyin": "an cha",
-        "gloss": "the basket tea of Qimen, also sold as Liu An"
-      }
-    ],
-    "rev": 1,
-    "scope": "Luxi township, Qimen County",
-    "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p35",
-      "yao-2022",
-      "zh-wikipedia-luxi-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Luxi township, Qimen County",
-        "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Villages, river and An Cha link each opened; direction taken from the 2022 study",
-        "evidenceIds": [
-          "EVIDENCE-3A803778A491862A1F50B74E",
-          "EVIDENCE-596E14410781C72E36BAC2CE",
-          "EVIDENCE-F31818931E26AB889301C1F8",
-          "EVIDENCE-4DC05E0740AFF22C687F1B23"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mae-salong-chiang-rai:history",
-    "pageId": "mae-salong-chiang-rai",
-    "sectionKey": "history",
-    "label": "The army that stayed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mae salong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Settlement of the Nationalist soldiers",
-    "text": "The village was built by soldiers. Nationalist Chinese troops who would not surrender in 1949 fought their way out of Yunnan into Burma, and in 1961 General Tuan Shi-wen led some 4,000 of them across to this mountain. Thailand let them stay in return for guarding the frontier against communist insurgency, and in time granted most of them citizenship. For years the opium trade paid for much of their life here.",
-    "sourceIds": [
-      "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Settlement of the Nationalist soldiers",
-        "text": "The village was built by soldiers. Nationalist Chinese troops who would not surrender in 1949 fought their way out of Yunnan into Burma, and in 1961 General Tuan Shi-wen led some 4,000 of them across to this mountain. Thailand let them stay in return for guarding the frontier against communist insurgency, and in time granted most of them citizenship. For years the opium trade paid for much of their life here.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1961, General Tuan and citizenship read in the village article",
-        "evidenceIds": [
-          "EVIDENCE-EB66F7B397E1E84DBA4F76B4"
-        ]
       }
     ],
     "pageVisibility": "public"

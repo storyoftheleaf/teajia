@@ -5,6 +5,436 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "menghai-tea-factory:state-era",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "state-era",
+    "label": "The Dayi name and private hands",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大益",
+        "pinyin": "da yi",
+        "gloss": "great benefit, the factory brand"
+      }
+    ],
+    "rev": 1,
+    "scope": "brand and ownership",
+    "text": "The factory's own brand, Dayi, sold abroad as Taetea, came into use at the end of the 1980s, while the state system was loosening. The factory became a company in 1996 and passed into private hands in 2004. So an older Menghai cake usually carries the state company's Zhong Cha mark, and a recent one carries the factory's own.",
+    "sourceIds": [
+      "menghai-factory-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "brand and ownership",
+        "text": "The factory's own brand, Dayi, sold abroad as Taetea, came into use at the end of the 1980s, while the state system was loosening. The factory became a company in 1996 and passed into private hands in 2004. So an older Menghai cake usually carries the state company's Zhong Cha mark, and a recent one carries the factory's own.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: dates opened in the encyclopedia entry; 1988 first use, 1996, 2004",
+        "evidenceIds": [
+          "EVIDENCE-6AFB95BFD6F96FE9174270DA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-mountain-circuit:editorial-boundary",
+    "pageId": "menghai-tea-mountain-circuit",
+    "sectionKey": "editorial-boundary",
+    "label": "An itinerary, not an origin",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Menghai Tea Mountain Circuit",
+    "text": "The Menghai tea-culture circuit is a travel itinerary through tea landscapes, villages, cultural sites, and businesses. It is useful evidence of how places are connected for visitors, but the route itself is not a tea area and does not belong in the geographic origin hierarchy.",
+    "sourceIds": [
+      "ctma-menghai-seven-mountains-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai Tea Mountain Circuit",
+        "text": "The Menghai tea-culture circuit is a travel itinerary through tea landscapes, villages, cultural sites, and businesses. It is useful evidence of how places are connected for visitors, but the route itself is not a tea area and does not belong in the geographic origin hierarchy.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-17B9BF842F4540ED9693D09D"
+        ]
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "menghai-tea-mountain-circuit:reading-the-circuit",
+    "pageId": "menghai-tea-mountain-circuit",
+    "sectionKey": "reading-the-circuit",
+    "label": "Reading the circuit",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Menghai Tea Mountain Circuit",
+    "text": "The published circuit begins at Nannuo and ends at Lao Man’e over roughly 78.5 kilometres, passing tea gardens and communities associated with Hani, Lahu, and Bulang peoples. Those route details support travel context; they do not prove that every tea sold under a stop name came from that place.",
+    "sourceIds": [
+      "ctma-menghai-seven-mountains-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai Tea Mountain Circuit",
+        "text": "The published circuit begins at Nannuo and ends at Lao Man’e over roughly 78.5 kilometres, passing tea gardens and communities associated with Hani, Lahu, and Bulang peoples. Those route details support travel context; they do not prove that every tea sold under a stop name came from that place.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-4FD67B451554ADAAE0FEBF68"
+        ]
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "menghai-tea-mountain-circuit:seven-mountain-route",
+    "pageId": "menghai-tea-mountain-circuit",
+    "sectionKey": "seven-mountain-route",
+    "label": "Seven mountain stops",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Menghai Tea Mountain Circuit",
+    "text": "One line links Nannuo, Pasha, Hekai, Bangpen, Xin Banzhang, Lao Banzhang, and Lao Man’e. The same itinerary also points toward historic factory remains, old cultivated trees, museums, estates, and temples, placing tea production beside the cultural landscape through which the route passes.",
+    "sourceIds": [
+      "ctma-menghai-seven-mountains-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai Tea Mountain Circuit",
+        "text": "One line links Nannuo, Pasha, Hekai, Bangpen, Xin Banzhang, Lao Banzhang, and Lao Man’e. The same itinerary also points toward historic factory remains, old cultivated trees, museums, estates, and temples, placing tea production beside the cultural landscape through which the route passes.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-17B9BF842F4540ED9693D09D"
+        ]
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:carrying-pole-story",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "carrying-pole-story",
+    "label": "Seeds inside a carrying pole",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "李三",
+        "pinyin": "lǐ sān",
+        "gloss": "Li San"
+      }
+    ],
+    "rev": 1,
+    "scope": "The local telling of how the seed came to Bingdao and went on to Fengqing.",
+    "text": "The leaf is long, thick and very large, and the tea is strong. The story says that it was smuggled in.\n\nA trader called Li San lived at Bingdao in the 1480s. He had been in the south, where he saw people growing tea, and as he crossed the famous tea mountains he picked up some seeds. At the river crossing on the way home the guards searched him and took them.\n\nThe Dai chief at Mengmeng heard about it. In 1485 he sent Li San back with four other men, Yan Xin, Yan Zhuang, San Pa and Ni Bo. This time they brought their loads home on bamboo carrying poles. They had knocked through the joints inside the bamboo, and the poles were full of seeds.\n\nThere were a little over 200. At Bingdao about 150 of them grew.\n\nThe seeds travelled again in 1761, and nobody had to hide them. A later chief's daughter married the chief at Fengqing, and her dowry included several hundred pounds of tea seed. The large leaf tea of Fengqing is said to come from it.",
+    "sourceIds": [
+      "sina-bingdao-origins",
+      "sohu-tea-notes-bingdao-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The local telling of how the seed came to Bingdao and went on to Fengqing.",
+        "text": "The leaf is long, thick and very large, and the tea is strong. The story says that it was smuggled in.\n\nA trader called Li San lived at Bingdao in the 1480s. He had been in the south, where he saw people growing tea, and as he crossed the famous tea mountains he picked up some seeds. At the river crossing on the way home the guards searched him and took them.\n\nThe Dai chief at Mengmeng heard about it. In 1485 he sent Li San back with four other men, Yan Xin, Yan Zhuang, San Pa and Ni Bo. This time they brought their loads home on bamboo carrying poles. They had knocked through the joints inside the bamboo, and the poles were full of seeds.\n\nThere were a little over 200. At Bingdao about 150 of them grew.\n\nThe seeds travelled again in 1761, and nobody had to hide them. A later chief's daughter married the chief at Fengqing, and her dowry included several hundred pounds of tea seed. The large leaf tea of Fengqing is said to come from it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-20A08FB8371FC6B036343C59",
+          "EVIDENCE-51B852E6B5E9C6B5E5AD1BCE",
+          "EVIDENCE-55156006D671C9BCB8C776E2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:definition",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "definition",
+    "label": "What Mengku large leaf is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "勐库大叶茶",
+        "pinyin": "meng ku da ye cha",
+        "gloss": "Mengku large-leaf tea"
+      },
+      {
+        "original": "双江勐库种",
+        "pinyin": "shuang jiang meng ku zhong",
+        "gloss": "Shuangjiang Mengku kind"
+      }
+    ],
+    "rev": 1,
+    "scope": "What it is and where it comes from.",
+    "text": "Mengku large leaf is the local large-leaf tea of Mengku town in Shuangjiang County, Lincang, also filed as the Shuangjiang Mengku kind. It is grown from seed and is not a clone, so its trees share a look without being identical. It is one of the Yunnan large-leaf teas on China's national list of cultivars.",
+    "sourceIds": [
+      "mengku-daye-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What it is and where it comes from.",
+        "text": "Mengku large leaf is the local large-leaf tea of Mengku town in Shuangjiang County, Lincang, also filed as the Shuangjiang Mengku kind. It is grown from seed and is not a clone, so its trees share a look without being identical. It is one of the Yunnan large-leaf teas on China's national list of cultivars.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; excerpt replaced with clean text.",
+        "evidenceIds": [
+          "EVIDENCE-519B3E7C3C210B42BB8B8812",
+          "EVIDENCE-0172A7998640B3B468A87FF6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:notice",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of raw pu'er from Mengku large leaf.",
+    "text": "People often notice thick, fat leaf and downy buds in raw pu'er from Mengku large leaf, a strong and full cup, and a clear bitterness that gives way to a long returning sweetness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of raw pu'er from Mengku large leaf.",
+        "text": "People often notice thick, fat leaf and downy buds in raw pu'er from Mengku large leaf, a strong and full cup, and a clear bitterness that gives way to a long returning sweetness.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Common impressions, agreed in the note; Bingdao note matches its live page.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:origin",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "origin",
+    "label": "The Bingdao gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The traditional account of the source gardens.",
+    "text": "The source is placed in Bingdao village, above Mengku town. The usual story is that the Dai chief of Mengmeng had tea seed planted there in the late fifteenth century, and that those gardens later supplied seed across Mengku. Where Bingdao's own first seed came from is argued.",
+    "sourceIds": [
+      "mengku-daye-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The traditional account of the source gardens.",
+        "text": "The source is placed in Bingdao village, above Mengku town. The usual story is that the Dai chief of Mengmeng had tea seed planted there in the late fifteenth century, and that those gardens later supplied seed across Mengku. Where Bingdao's own first seed came from is argued.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agrees with the live Bingdao page; the chief story is told as told.",
+        "evidenceIds": [
+          "EVIDENCE-2F5EBF0113A44FFA89B7FD47"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:plant",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "plant",
+    "label": "The plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit, leaf, spread and uses.",
+    "text": "It grows as a tall tree with a plain main trunk and sprouts early in the spring. The leaf is very large, long and oval, lying level or drooping. Growers took it up widely: it spread through the tea counties of south-western Yunnan and on to Sichuan, Guizhou, Guangdong, Guangxi, Hainan and Hunan. It is made into pu'er, red tea and green tea.",
+    "sourceIds": [
+      "mengku-daye-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Habit, leaf, spread and uses.",
+        "text": "It grows as a tall tree with a plain main trunk and sprouts early in the spring. The leaf is very large, long and oval, lying level or drooping. Growers took it up widely: it spread through the tea counties of south-western Yunnan and on to Sichuan, Guizhou, Guangdong, Guangxi, Hainan and Hunan. It is made into pu'er, red tea and green tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the Chinese entry; blistered blade line removed as uncited.",
+        "evidenceIds": [
+          "EVIDENCE-8CD0C4E3808D56790E6B165F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:relatives",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "relatives",
+    "label": "Names around it",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sister populations, village names and wild trees.",
+    "text": "Fengqing and Menghai large leaf are sister populations with their own national listings, from other parts of Yunnan. Within Mengku, a name such as Bingdao is a village and its gardens, not a second variety. Daxue Mountain above Mengku has wild tea trees, which are a different matter from the planted Mengku population. Mengku large leaf names the plant, so it does not say where the leaf grew.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sister populations, village names and wild trees.",
+        "text": "Fengqing and Menghai large leaf are sister populations with their own national listings, from other parts of Yunnan. Within Mengku, a name such as Bingdao is a village and its gardens, not a second variety. Daxue Mountain above Mengku has wild tea trees, which are a different matter from the planted Mengku population. Mengku large leaf names the plant, so it does not say where the leaf grew.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agrees with the Chinese entries and live Bingdao and Da Xue Shan pages.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:spread-why",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "spread-why",
+    "label": "A trail in the genome",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Population genomics of Lincang tea.",
+    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from Lincang. The Lincang tea sorted into three genetic groups, and most places showed heavy mixing between them. Two counties stood out: Shuangjiang, home of Mengku, and Zhenkang were almost unmixed. The authors also conclude that Mengku tea reached Linxiang, Gengma and Cangyuan by plantings that spread out from Shuangjiang. That fits the old story of seed going out from Mengku, though a genome cannot name the person who carried it.",
+    "sourceIds": [
+      "lincang-resequencing-frontiers-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Population genomics of Lincang tea.",
+        "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from Lincang. The Lincang tea sorted into three genetic groups, and most places showed heavy mixing between them. Two counties stood out: Shuangjiang, home of Mengku, and Zhenkang were almost unmixed. The authors also conclude that Mengku tea reached Linxiang, Gengma and Cangyuan by plantings that spread out from Shuangjiang. That fits the old story of seed going out from Mengku, though a genome cannot name the person who carried it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected the sample count; spread from Shuangjiang confirmed in the discussion.",
+        "evidenceIds": [
+          "EVIDENCE-FEDCD8A2FEC118CD0D3BFAD1",
+          "EVIDENCE-FD5C58E53C0975AAA5E53D01"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengku-township-lincang:land",
+    "pageId": "mengku-township-lincang",
+    "sectionKey": "land",
+    "label": "Warmth, rain and soil",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengku"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Township climate and soil.",
+    "text": "Mengku has a subtropical mountain monsoon climate, with a yearly average of 18 degrees Celsius and 1,700 to 1,900 millimetres of rain. The soils are mainly red laterite and yellow loam, with sandy grains that come from granite conglomerate and purple shale. A given garden can sit higher and cooler, or lower and warmer, than the average.",
+    "sourceIds": [
+      "ancient-tea-plantations-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Township climate and soil.",
+        "text": "Mengku has a subtropical mountain monsoon climate, with a yearly average of 18 degrees Celsius and 1,700 to 1,900 millimetres of rain. The soils are mainly red laterite and yellow loam, with sandy grains that come from granite conglomerate and purple shale. A given garden can sit higher and cooler, or lower and warmer, than the average.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every figure checked in the open paper.",
+        "evidenceIds": [
+          "EVIDENCE-52F8896814850402B051D5E3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mengku-township-lincang:large-leaf",
     "pageId": "mengku-township-lincang",
     "sectionKey": "large-leaf",
@@ -497,445 +927,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-013E0057DCD271E13D247A5D",
           "EVIDENCE-41CC2BB3B025295A6B1CAC30",
           "EVIDENCE-1009864EE9E881629FFEE55D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mi-lan-xiang:definition",
-    "pageId": "mi-lan-xiang",
-    "sectionKey": "definition",
-    "label": "Honey orchid, and which plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mi-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "蜜兰香",
-        "pinyin": "mi lan xiang",
-        "gloss": "honey orchid aroma"
-      },
-      {
-        "original": "岭头单丛",
-        "pinyin": "Lingtou dancong",
-        "gloss": "the Lingtou single bush"
-      },
-      {
-        "original": "白叶单丛",
-        "pinyin": "Baiye dancong",
-        "gloss": "white leaf single bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the scent name relates to the Lingtou plant",
-    "text": "Mi Lan Xiang, honey orchid aroma, names a scent among Dancong oolongs more than a single tree. A good deal of it is made from one plant, Lingtou Dancong, also called Baiye, white leaf. Lingtou shares its name with a village in Chaozhou, is a national variety in China, and is known for a honey scent of its own. Other bushes are made and sold as Mi Lan too, so the two names overlap without meaning the same thing.",
-    "sourceIds": [
-      "wang-lingtou-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the scent name relates to the Lingtou plant",
-        "text": "Mi Lan Xiang, honey orchid aroma, names a scent among Dancong oolongs more than a single tree. A good deal of it is made from one plant, Lingtou Dancong, also called Baiye, white leaf. Lingtou shares its name with a village in Chaozhou, is a national variety in China, and is known for a honey scent of its own. Other bushes are made and sold as Mi Lan too, so the two names overlap without meaning the same thing.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study names Lingtou, Baiye, national variety and honey flavour; three trade places tie it to Mi Lan",
-        "evidenceIds": [
-          "EVIDENCE-A6D620E2DBEDFC4D89F00149",
-          "EVIDENCE-BA06EFCC23216EEC27952DD0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mi-lan-xiang:honey-why",
-    "pageId": "mi-lan-xiang",
-    "sectionKey": "honey-why",
-    "label": "Where the honey comes from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Aroma compounds measured in Lingtou and Mi Lan oolong",
-    "text": "A 2022 study put a human nose at the end of the instrument and matched each smell in Lingtou oolong to a compound. Of 59 odour compounds, eight carried most of the character. The strongest were hotrienol, cis-citral and beta-damascenone, which the panel smelled as honey, and beta-ionone, which it smelled as flowers. A 2026 comparison of three Dancong plants points to a related set in Mi Lan: geranylacetone, beta-ionone and dihydroactinidiolide. These last are fragments of carotenoids, the family of leaf pigments that colours carrots, broken into small scented pieces as the leaf is worked. So the honey is a blend rather than one molecule, and nothing is added to make it.",
-    "sourceIds": [
-      "he-shaking-2026",
-      "wang-lingtou-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aroma compounds measured in Lingtou and Mi Lan oolong",
-        "text": "A 2022 study put a human nose at the end of the instrument and matched each smell in Lingtou oolong to a compound. Of 59 odour compounds, eight carried most of the character. The strongest were hotrienol, cis-citral and beta-damascenone, which the panel smelled as honey, and beta-ionone, which it smelled as flowers. A 2026 comparison of three Dancong plants points to a related set in Mi Lan: geranylacetone, beta-ionone and dihydroactinidiolide. These last are fragments of carotenoids, the family of leaf pigments that colours carrots, broken into small scented pieces as the leaf is worked. So the honey is a blend rather than one molecule, and nothing is added to make it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2022 paper opened; 2026 abstract opened on DOAJ and quote matched; strongest compounds corrected",
-        "evidenceIds": [
-          "EVIDENCE-5C2763952048E7B436C035D2",
-          "EVIDENCE-8801ED81745A27F82A884F6B",
-          "EVIDENCE-2315DFCE7E1EFD6BBF14AA0D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mi-lan-xiang:name",
-    "pageId": "mi-lan-xiang",
-    "sectionKey": "name",
-    "label": "Honey orchid or rice orchid",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mi-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "蜜兰",
-        "pinyin": "mi lan",
-        "gloss": "honey orchid"
-      },
-      {
-        "original": "米兰",
-        "pinyin": "mi lan",
-        "gloss": "Aglaia odorata, a sweet-scented shrub"
-      },
-      {
-        "original": "黄柏梓",
-        "pinyin": "Huang Bai Zi",
-        "gloss": "scholar of Phoenix Mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two written forms of the name",
-    "text": "The first word of the name is usually written with the character for honey. A Phoenix Mountain scholar, Huang Bai Zi, writes it with the character for rice instead. That makes mi lan the Chinese name of Aglaia odorata, a shrub with tiny yellow flowers and a strong sweet scent, and puts the tea among the many Dancong named for a flower. The two sound almost alike. Honey is the spelling in general use.",
-    "sourceIds": [
-      "global-tea-hut-2018-07-p4",
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two written forms of the name",
-        "text": "The first word of the name is usually written with the character for honey. A Phoenix Mountain scholar, Huang Bai Zi, writes it with the character for rice instead. That makes mi lan the Chinese name of Aglaia odorata, a shrub with tiny yellow flowers and a strong sweet scent, and puts the tea among the many Dancong named for a flower. The two sound almost alike. Honey is the spelling in general use.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both spellings read in full in the two cited articles",
-        "evidenceIds": [
-          "EVIDENCE-0A4C1B1C392B86586A403603",
-          "EVIDENCE-61E40C37238C661C375AEB5A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mi-lan-xiang:notice",
-    "pageId": "mi-lan-xiang",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the scent type, not of one lot",
-    "text": "Honey with orchid behind it, a note of baked sweet potato, a golden liquor, and a sweetness that comes back quickly and lingers.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of the scent type, not of one lot",
-        "text": "Honey with orchid behind it, a note of baked sweet potato, a golden liquor, and a sweetness that comes back quickly and lingers.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four of five places agree and the live Dancong page says the same",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mi-lan-xiang:plant",
-    "pageId": "mi-lan-xiang",
-    "sectionKey": "plant",
-    "label": "A vigorous bush with a weak spot",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mi-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "水仙",
-        "pinyin": "Shuixian",
-        "gloss": "narcissus, the parent population of Dancong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lingtou as a garden plant",
-    "text": "Lingtou is a working plant. It has strong roots and copes with a wide range of ground, which is why growers also use it underneath other Dancong as a rootstock. It is not tied to the high gardens either: one study gathered its leaf from villages at about 250, 560 and 810 metres. Its weak point is anthracnose, a fungal leaf disease. When researchers wanted a plant that takes the disease easily, to set beside a resistant Shuixian, Lingtou was the one they used.",
-    "sourceIds": [
-      "li-anthracnose-2026",
-      "ma-rootstock-2026",
-      "wang-lingtou-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lingtou as a garden plant",
-        "text": "Lingtou is a working plant. It has strong roots and copes with a wide range of ground, which is why growers also use it underneath other Dancong as a rootstock. It is not tied to the high gardens either: one study gathered its leaf from villages at about 250, 560 and 810 metres. Its weak point is anthracnose, a fungal leaf disease. When researchers wanted a plant that takes the disease easily, to set beside a resistant Shuixian, Lingtou was the one they used.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Each fact read in its own study; anthracnose abstract opened on DOAJ",
-        "evidenceIds": [
-          "EVIDENCE-38899AD3C8FA19FFC79D812E",
-          "EVIDENCE-92C0030DD8FDE60632D8F4F9",
-          "EVIDENCE-F1B9E57471CFBF702422B487"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mi-lan-xiang:pruning-why",
-    "pageId": "mi-lan-xiang",
-    "sectionKey": "pruning-why",
-    "label": "What leaving it unpruned does",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mi-lan-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One controlled comparison on Lingtou",
-    "text": "Dancong growers traditionally let the bushes grow without clipping. In recent years some gardens have begun to prune every year to make production more efficient. A 2021 study set the two side by side in one garden in Lingtou village, on bushes all 32 years old. The clipped ones were kept at 80 to 90 centimetres. The ones never pruned stood over 260. Leaf from the tall bushes had more free amino acids, the savoury and sweet side of tea, more of the flower and honey aroma compounds, and fewer of the catechins that bring bitterness. Twenty trained tasters, who did not know which was which, scored the oolong from the unpruned bushes higher for both aroma and taste.",
-    "sourceIds": [
-      "pruning-dancong-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One controlled comparison on Lingtou",
-        "text": "Dancong growers traditionally let the bushes grow without clipping. In recent years some gardens have begun to prune every year to make production more efficient. A 2021 study set the two side by side in one garden in Lingtou village, on bushes all 32 years old. The clipped ones were kept at 80 to 90 centimetres. The ones never pruned stood over 260. Leaf from the tall bushes had more free amino acids, the savoury and sweet side of tea, more of the flower and honey aroma compounds, and fewer of the catechins that bring bitterness. Twenty trained tasters, who did not know which was which, scored the oolong from the unpruned bushes higher for both aroma and taste.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Paper opened; claim that most gardens are clipped was wrong and is corrected",
-        "evidenceIds": [
-          "EVIDENCE-59FBE55606377D3064F73B45",
-          "EVIDENCE-B6477DB5B82352EAA3A06664",
-          "EVIDENCE-F0D6724F811353A076BCE7A6",
-          "EVIDENCE-5C383F0E5E1D48921BB9F6E6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mi-lan-xiang:sweet-potato-tree",
-    "pageId": "mi-lan-xiang",
-    "sectionKey": "sweet-potato-tree",
-    "label": "The sweet potato tree",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mi-lan-xiang"
-    },
-    "terms": [
-      {
-        "original": "香番薯",
-        "pinyin": "xiang fan shu",
-        "gloss": "fragrant sweet potato"
-      }
-    ],
-    "rev": 1,
-    "scope": "The name story of one old tree, told as a story",
-    "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The name story of one old tree, told as a story",
-        "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: the old name and its smell found again by the reader; renaming told as a story",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "miaoli-county:history",
-    "pageId": "miaoli-county",
-    "sectionKey": "history",
-    "label": "One tea district with Taipei",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "miaoli"
-      ]
-    },
-    "terms": [
-      {
-        "original": "膨風茶",
-        "pinyin": "peng feng cha",
-        "gloss": "bragger's tea, a name for Oriental Beauty"
-      }
-    ],
-    "rev": 1,
-    "scope": "Northern tea district history including Miaoli",
-    "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Northern tea district history including Miaoli",
-        "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page 51 read in full; all points in it",
-        "evidenceIds": [
-          "EVIDENCE-9CE0141EDD41F69B0F7045F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "miaoli-county:tea-townships",
-    "pageId": "miaoli-county",
-    "sectionKey": "tea-townships",
-    "label": "The white tip townships",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "miaoli"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白毫烏龍",
-        "pinyin": "bai hao wu long",
-        "gloss": "white tip oolong"
-      },
-      {
-        "original": "頭份",
-        "pinyin": "tou fen",
-        "gloss": "Toufen"
-      },
-      {
-        "original": "頭屋",
-        "pinyin": "tou wu",
-        "gloss": "Touwu"
-      },
-      {
-        "original": "老田寮",
-        "pinyin": "lao tian liao",
-        "gloss": "Laotianliao"
-      },
-      {
-        "original": "三灣",
-        "pinyin": "san wan",
-        "gloss": "Sanwan"
-      },
-      {
-        "original": "南庄",
-        "pinyin": "nan zhuang",
-        "gloss": "Nanzhuang"
-      },
-      {
-        "original": "獅潭",
-        "pinyin": "shi tan",
-        "gloss": "Shitan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oriental Beauty townships in Miaoli",
-    "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p17",
-      "wikipedia-zh-taiwan-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oriental Beauty townships in Miaoli",
-        "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page and Taiwan tea article opened; township list matches",
-        "evidenceIds": [
-          "EVIDENCE-2479484F9C0A89C94D46DF08",
-          "EVIDENCE-D81EB26EB629719CBAC10D30"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "miaoli-county:where-it-is",
-    "pageId": "miaoli-county",
-    "sectionKey": "where-it-is",
-    "label": "Hills between range and strait",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "miaoli"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Miaoli County geography",
-    "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
-    "sourceIds": [
-      "wikipedia-zh-miaoli"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Miaoli County geography",
-        "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Terrain quote opened on the county page",
-        "evidenceIds": [
-          "EVIDENCE-42D376AE6169C4E2C04F3298"
         ]
       }
     ],

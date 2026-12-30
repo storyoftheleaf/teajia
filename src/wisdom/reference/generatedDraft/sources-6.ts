@@ -5,6 +5,105 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "stavrianidi-2018",
+    "publisher": "Natural Product Research",
+    "publisherRoleLabel": "Original research",
+    "title": "Structure elucidation of sweet-tasting cycloartane-type saponins from ginseng oolong tea and Abrus precatorius L. leaves",
+    "author": "Stavrianidi et al.",
+    "publishedDate": "2018",
+    "url": "https://europepmc.org/article/MED/29251993"
+  },
+  {
+    "sourceId": "strobilanthes-black-tea-2022",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Effect of Strobilanthes tonkinensis Lindau Addition on Black Tea Flavor Quality and Volatile Metabolite Content",
+    "author": "",
+    "publishedDate": "2022-06-07",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222377/"
+  },
+  {
+    "sourceId": "super-barcodes-thea-2024",
+    "publisher": "Peer-reviewed article",
+    "publisherRoleLabel": "Original research",
+    "title": "Species delimitation of tea plants (Camellia sect. Thea) based on super-barcodes",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926627/"
+  },
+  {
+    "sourceId": "taiping-houkui-regions-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Discrepancy on the flavor compound affect the quality of Taiping Houkui tea from different production regions",
+    "author": "Huang Songyan and others",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225684/"
+  },
+  {
+    "sourceId": "tang-shaping-2025",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Influence of Different Shaping Techniques on the Aroma Quality and Volatile Metabolites of Green Tea",
+    "author": "Tang Junjie et al.",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898589/"
+  },
+  {
+    "sourceId": "tanyang-aroma-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Characterization of aroma profiles of Tanyang Congou black tea with flowery-fruity flavor",
+    "author": "Zhou D et al.",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163174/"
+  },
+  {
+    "sourceId": "tao-fu-trial-1954",
+    "publisher": "Tea Industry Guide, reprinted on Sohu",
+    "publisherRoleLabel": "Factory report of 1954",
+    "title": "How the Anhua tea factory tried to make Fu brick",
+    "author": "Tao Shunong",
+    "publishedDate": "1954-10",
+    "url": "https://www.sohu.com/a/1116100077_121124791"
+  },
+  {
+    "sourceId": "tea-catechin-oxidation-2022",
+    "publisher": "Molecules (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Enzymatic Oxidation of Tea Catechins and Its Mechanism (Abudureheman, Yu, Fang, Zhang)",
+    "author": "",
+    "publishedDate": "2022-01-29",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840101/"
+  },
+  {
+    "sourceId": "tea-chloroplast-2011",
+    "publisher": "Journal of the Science of Food and Agriculture",
+    "publisherRoleLabel": "Original research",
+    "title": "Molecular evidence for maternal inheritance of the chloroplast genome in tea",
+    "author": "Kaundun, S. S. and Matsumoto, S.",
+    "publishedDate": "2011",
+    "url": "https://europepmc.org/article/MED/21769876"
+  },
+  {
+    "sourceId": "tea-cold-hardiness-2021",
+    "publisher": "Annals of Botany",
+    "publisherRoleLabel": "Original research",
+    "title": "Dynamic modelling of cold-hardiness in tea buds by imitating past temperature memory",
+    "author": "Kimura, K. et al.",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7872117/"
+  },
+  {
+    "sourceId": "tea-domestication-frontiers-2018",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Domestication Origin and Breeding History of the Tea Plant in China and India Based on Nuclear Microsatellites and cpDNA Sequence Data",
+    "author": "Meegahakumbura et al.",
+    "publishedDate": "2018-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788969/"
+  },
+  {
     "sourceId": "tea-self-incompatibility-2016",
     "publisher": "Scientific Reports (PMC)",
     "publisherRoleLabel": "Original research",
@@ -804,104 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Dongfang_meiren"
-  },
-  {
-    "sourceId": "wikipedia-en-anji-bai-cha-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Anji bai cha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Anji_bai_cha"
-  },
-  {
-    "sourceId": "wikipedia-en-baihao-yinzhen-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Baihao Yinzhen",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Baihao_Yinzhen"
-  },
-  {
-    "sourceId": "wikipedia-en-baimudan-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Baimudan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Baimudan_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-history-of-tea-in-japan-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "History of tea in Japan",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/History_of_tea_in_Japan"
-  },
-  {
-    "sourceId": "wikipedia-en-huangjin-gui-2023",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangjin Gui",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://en.wikipedia.org/wiki/Huangjin_Gui"
-  },
-  {
-    "sourceId": "wikipedia-en-iruma-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Iruma, Saitama",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Iruma,_Saitama"
-  },
-  {
-    "sourceId": "wikipedia-en-jasmine-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jasmine tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jasmine_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-jian-ware-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jian ware",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jian_ware"
-  },
-  {
-    "sourceId": "wikipedia-en-kagoshima-prefecture-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kagoshima Prefecture",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Kagoshima_Prefecture"
-  },
-  {
-    "sourceId": "wikipedia-en-kamairicha-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kamairicha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Kamairicha"
-  },
-  {
-    "sourceId": "wikipedia-en-maojian",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Xinyang Maojian tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Xinyang_Maojian_tea"
   }
 ];

@@ -5,6 +5,115 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "bingdao",
+    "slug": "bingdao",
+    "kind": "tea_area",
+    "label": "Bingdao",
+    "visibility": "public",
+    "nativeName": "冰岛",
+    "parentId": "lincang",
+    "leaf": "sheng",
+    "sourceIds": [
+      "china-newsweek-bingdao-2021",
+      "jiemian-lincang-tea"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Bingdao is",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-is-line",
+        "label": "Bingdao in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "The tea Bingdao is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for-line",
+        "label": "Bingdao in the cup",
+        "sourceIds": []
+      },
+      {
+        "key": "old-trees",
+        "label": "The chief’s private garden",
+        "sourceIds": [
+          "china-newsweek-bingdao-2021",
+          "jiemian-lincang-tea"
+        ]
+      },
+      {
+        "key": "old-trees-line",
+        "label": "Old trees in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "village-move",
+        "label": "The village that was told to move",
+        "sourceIds": [
+          "china-newsweek-bingdao-2021"
+        ]
+      },
+      {
+        "key": "five-villages",
+        "label": "The five villages",
+        "sourceIds": []
+      },
+      {
+        "key": "five-villages-line",
+        "label": "Five villages in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "why-prized",
+        "label": "Why Bingdao costs so much",
+        "sourceIds": []
+      },
+      {
+        "key": "why-prized-line",
+        "label": "The price in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Bingdao on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "blue-seal-green-label",
+    "slug": "blue-seal-green-label",
+    "kind": "leaf_grade",
+    "label": "Blue Seal Green Label",
+    "visibility": "draft",
+    "nativeName": "蓝印绿标",
+    "parentId": "sheng",
+    "classOf": "sheng",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the name means",
+        "sourceIds": []
+      },
+      {
+        "key": "not-a-grade",
+        "label": "A name for a wrapper, not a grade",
+        "sourceIds": []
+      },
+      {
+        "key": "what-it-does-not-prove",
+        "label": "What the label does not prove",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "bulang-mountain",
     "slug": "bulang-mountain",
     "kind": "tea_area",
@@ -577,6 +686,37 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "chuanhong",
+    "slug": "chuanhong",
+    "kind": "tea_type",
+    "label": "Sichuan red (Chuan Hong)",
+    "visibility": "public",
+    "nativeName": "川红",
+    "parentId": "red",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "sohu-chuanhong-2023",
+      "sohu-chuanhong-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Sichuan red is",
+        "sourceIds": [
+          "sohu-chuanhong-2025"
+        ]
+      },
+      {
+        "key": "debt-story",
+        "label": "Tea to pay a debt",
+        "sourceIds": [
+          "sohu-chuanhong-2023",
+          "sohu-chuanhong-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "cui-yu",
     "slug": "cui-yu",
     "kind": "cultivar",
@@ -814,157 +954,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What the mother line says",
         "sourceIds": [
           "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "da-xue-shan",
-    "slug": "da-xue-shan",
-    "kind": "tea_area",
-    "label": "Da Xue Shan",
-    "visibility": "public",
-    "nativeName": "大雪山",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "jiemian-lincang-2017",
-      "thepaper-tea-mountains-2022"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "One name, several mountains",
-        "sourceIds": []
-      },
-      {
-        "key": "which-one",
-        "label": "The one the trade usually means",
-        "sourceIds": []
-      },
-      {
-        "key": "wild-trees",
-        "label": "Wild trees in the forest",
-        "sourceIds": []
-      },
-      {
-        "key": "dry-year-story",
-        "label": "The year the bamboo died",
-        "sourceIds": [
-          "jiemian-lincang-2017",
-          "thepaper-tea-mountains-2022"
-        ]
-      },
-      {
-        "key": "wild-and-old",
-        "label": "Wild tea is not the same as old garden tea",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Da Xue Shan on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "da-ye-zhong",
-    "slug": "da-ye-zhong",
-    "kind": "cultivar",
-    "label": "Yunnan large leaf (Da Ye Zhong)",
-    "visibility": "public",
-    "nativeName": "云南大叶种",
-    "growsIn": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "dayecha-zhwiki",
-      "global-tea-hut-2017-05-p3",
-      "global-tea-hut-2018-06-p19",
-      "tea-domestication-frontiers-2018",
-      "three-domestications-plos-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yunnan large leaf is",
-        "sourceIds": [
-          "dayecha-zhwiki"
-        ]
-      },
-      {
-        "key": "origin-why",
-        "label": "More than one birth",
-        "sourceIds": [
-          "tea-domestication-frontiers-2018",
-          "three-domestications-plos-2016"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "Pools and wild cousins",
-        "sourceIds": [
-          "assamica-ancient-trees-plant-diversity-2024"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The plant",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p3"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Look-alikes",
-        "sourceIds": [
-          "assamica-ancient-trees-plant-diversity-2024",
-          "global-tea-hut-2018-06-p19",
-          "three-domestications-plos-2016"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "da-yeh-oolong",
-    "slug": "da-yeh-oolong",
-    "kind": "cultivar",
-    "label": "Da Yeh Oolong",
-    "visibility": "public",
-    "nativeName": "大葉烏龍",
-    "growsIn": "taiwan",
-    "leaf": "oolong",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p7",
-      "hu-tea-germplasm-2014",
-      "lee-its2-2017"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Big leaf, small leaf family",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "breeding-history",
-        "label": "A mother of the station plants",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "names",
-        "label": "One name, several bushes",
-        "sourceIds": [
-          "global-tea-hut-2014-08-p7",
-          "lee-its2-2017"
         ]
       }
     ]

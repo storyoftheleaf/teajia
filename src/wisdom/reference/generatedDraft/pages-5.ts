@@ -5,6 +5,139 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "fo-shou",
+    "slug": "fo-shou",
+    "kind": "cultivar",
+    "label": "Fo Shou, Buddha's Hand",
+    "visibility": "public",
+    "nativeName": "佛手",
+    "growsIn": "fujian",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "doaj-foshou-fruit-2026",
+      "global-tea-hut-2015-01-p3",
+      "zheng-foshou-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The big leaf named for a citron",
+        "sourceIds": [
+          "zheng-foshou-2025"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The grafting monk",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "The bush",
+        "sourceIds": [
+          "zheng-foshou-2025"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Two homes, two shapes of tea",
+        "sourceIds": [
+          "global-tea-hut-2015-01-p3",
+          "zheng-foshou-2025"
+        ]
+      },
+      {
+        "key": "season-why",
+        "label": "Spring flowers, autumn flowers",
+        "sourceIds": [
+          "zheng-foshou-2025"
+        ]
+      },
+      {
+        "key": "lookalikes",
+        "label": "The fruit that is also called tea",
+        "sourceIds": [
+          "doaj-foshou-fruit-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "zheng-foshou-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fu-an-city-fujian",
+    "slug": "fu-an-city-fujian",
+    "kind": "tea_area",
+    "label": "Fu'an",
+    "visibility": "public",
+    "nativeName": "福安市",
+    "parentId": "fujian",
+    "leaf": "red",
+    "sourceIds": [
+      "tanyang-aroma-2025",
+      "wiki-fuan-zh",
+      "wiki-zhang-tianfu-zh"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "River valley between two ranges",
+        "sourceIds": [
+          "wiki-fuan-zh"
+        ]
+      },
+      {
+        "key": "tanyang-history",
+        "label": "Tanyang village and its red tea",
+        "sourceIds": [
+          "wiki-fuan-zh"
+        ]
+      },
+      {
+        "key": "tea-school-history",
+        "label": "The tea school of 1935",
+        "sourceIds": [
+          "wiki-zhang-tianfu-zh"
+        ]
+      },
+      {
+        "key": "flowery-red-why",
+        "label": "Where the flower smell comes from",
+        "sourceIds": [
+          "tanyang-aroma-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fu-an-da-bai",
+    "slug": "fu-an-da-bai",
+    "kind": "cultivar",
+    "label": "Fu’an Da Bai",
+    "visibility": "public",
+    "nativeName": "福安大白茶",
+    "growsIn": "fu-an-city-fujian",
+    "leaf": "white",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Few buds, and fat ones",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "Once called emperor tea",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "fu-brick",
     "slug": "fu-brick",
     "kind": "leaf_grade",
@@ -839,135 +972,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "on-an-cha",
         "label": "Gongjian on An Cha",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "greater-yiwu",
-    "slug": "greater-yiwu",
-    "kind": "tea_area",
-    "label": "Greater Yiwu",
-    "visibility": "public",
-    "nativeName": "易武",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2015-01-p09",
-      "global-tea-hut-2018-06-p43",
-      "sina-zhen-chun-ya",
-      "sina-zhen-chun-ya-lin",
-      "six-tea-mountains-enwiki",
-      "six-tea-mountains-names-enwiki",
-      "teadb-greater-yiwu",
-      "yiwu-tribute-tea-enwiki"
-    ],
-    "sections": [
-      {
-        "key": "scope",
-        "label": "A name at several scales",
-        "sourceIds": [
-          "teadb-greater-yiwu"
-        ]
-      },
-      {
-        "key": "common-character",
-        "label": "Shared reputation, varied tea",
-        "sourceIds": [
-          "teadb-greater-yiwu"
-        ]
-      },
-      {
-        "key": "return-story",
-        "label": "How Yiwu came back",
-        "sourceIds": [
-          "global-tea-hut-2015-01-p09",
-          "sina-zhen-chun-ya",
-          "sina-zhen-chun-ya-lin"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Trade history",
-        "sourceIds": [
-          "teadb-greater-yiwu"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "The six mountains and a legend",
-        "sourceIds": [
-          "six-tea-mountains-enwiki",
-          "six-tea-mountains-names-enwiki",
-          "yiwu-tribute-tea-enwiki"
-        ]
-      },
-      {
-        "key": "plaque-story",
-        "label": "Two families and one plaque",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43"
-        ]
-      },
-      {
-        "key": "where-it-is",
-        "label": "Where Yiwu is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Yiwu is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Yiwu on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "green",
-    "slug": "green",
-    "kind": "tea_family",
-    "label": "Green tea (lü cha)",
-    "visibility": "public",
-    "nativeName": "绿茶",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What green tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How green tea is made",
-        "sourceIds": []
-      },
-      {
-        "key": "styles",
-        "label": "The main styles",
-        "sourceIds": []
-      },
-      {
-        "key": "anhui",
-        "label": "Anhui green tea",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping green tea",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing green tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
         "sourceIds": []
       }
     ]

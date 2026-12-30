@@ -5,6 +5,108 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "jia-ji",
+    "slug": "jia-ji",
+    "kind": "leaf_grade",
+    "label": "Jia Ji",
+    "visibility": "public",
+    "nativeName": "甲级",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43",
+      "global-tea-hut-2018-12-p53"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the words mean",
+        "sourceIds": []
+      },
+      {
+        "key": "blue-seal",
+        "label": "Grade A and B on early cakes",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p43",
+          "global-tea-hut-2018-12-p53"
+        ]
+      },
+      {
+        "key": "tuo",
+        "label": "On the tuo from Xiaguan",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "jian-ou-city-fujian",
+    "slug": "jian-ou-city-fujian",
+    "kind": "tea_area",
+    "label": "Jian'ou",
+    "visibility": "public",
+    "nativeName": "建瓯市",
+    "parentId": "fujian",
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wiki-jianou-zh"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The old seat of northern Fujian",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53",
+          "wiki-jianou-zh"
+        ]
+      },
+      {
+        "key": "beiyuan-history",
+        "label": "North Park, the Song tribute gardens",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53"
+        ]
+      },
+      {
+        "key": "end-of-cakes-history",
+        "label": "The order that ended the cakes",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jiang-hua-xiang",
+    "slug": "jiang-hua-xiang",
+    "kind": "cultivar",
+    "label": "Jiang Hua Xiang",
+    "visibility": "public",
+    "nativeName": "姜花香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The ginger flower scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "Two plants behind one scent",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jiangcheng",
     "slug": "jiangcheng",
     "kind": "tea_area",
@@ -676,6 +778,45 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "jiu-qu-hong-mei",
+    "slug": "jiu-qu-hong-mei",
+    "kind": "tea_type",
+    "label": "Jiu Qu Hong Mei",
+    "visibility": "public",
+    "nativeName": "九曲红梅",
+    "parentId": "red",
+    "madeIn": [
+      "west-lake-hangzhou"
+    ],
+    "leaf": "red-dark",
+    "sourceIds": [
+      "sohu-jiuqu-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Longjing’s red twin",
+        "sourceIds": [
+          "sohu-jiuqu-2020"
+        ]
+      },
+      {
+        "key": "nine-bends-story",
+        "label": "A river they had left behind",
+        "sourceIds": [
+          "sohu-jiuqu-2020"
+        ]
+      },
+      {
+        "key": "chest-story",
+        "label": "Under the wedding bed",
+        "sourceIds": [
+          "sohu-jiuqu-2020"
+        ]
+      }
+    ]
+  },
+  {
     "id": "ju-duo-zai",
     "slug": "ju-duo-zai",
     "kind": "cultivar",
@@ -837,78 +978,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2016-05-p33",
           "japan-breeding-review-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kanayamidori",
-    "slug": "kanayamidori",
-    "kind": "cultivar",
-    "label": "Kanayamidori",
-    "visibility": "public",
-    "nativeName": "かなやみどり",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "tea-chloroplast-2011"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Kanayamidori is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "chloroplast-why",
-        "label": "A test of which parent gives what",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "tea-chloroplast-2011"
-        ]
-      },
-      {
-        "key": "offspring",
-        "label": "What it passed on",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kang-brick",
-    "slug": "kang-brick",
-    "kind": "leaf_grade",
-    "label": "Kang brick",
-    "visibility": "public",
-    "nativeName": "康砖",
-    "parentId": "sichuan-dark",
-    "classOf": "sichuan-dark",
-    "sourceIds": [
-      "cao-1998",
-      "kangzhuan-theabrownins-2022",
-      "wikipedia-zh-tibetan-tea-2026",
-      "xie-2018"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What a Kang brick is",
-        "sourceIds": [
-          "kangzhuan-theabrownins-2022",
-          "wikipedia-zh-tibetan-tea-2026",
-          "xie-2018"
-        ]
-      },
-      {
-        "key": "old-leaf-why",
-        "label": "What old leaf stores",
-        "sourceIds": [
-          "cao-1998"
         ]
       }
     ]

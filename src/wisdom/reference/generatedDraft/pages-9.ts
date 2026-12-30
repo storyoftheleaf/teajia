@@ -5,6 +5,78 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "kanayamidori",
+    "slug": "kanayamidori",
+    "kind": "cultivar",
+    "label": "Kanayamidori",
+    "visibility": "public",
+    "nativeName": "かなやみどり",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "tea-chloroplast-2011"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Kanayamidori is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "chloroplast-why",
+        "label": "A test of which parent gives what",
+        "sourceIds": [
+          "japan-ssr-parentage-2021",
+          "tea-chloroplast-2011"
+        ]
+      },
+      {
+        "key": "offspring",
+        "label": "What it passed on",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kang-brick",
+    "slug": "kang-brick",
+    "kind": "leaf_grade",
+    "label": "Kang brick",
+    "visibility": "public",
+    "nativeName": "康砖",
+    "parentId": "sichuan-dark",
+    "classOf": "sichuan-dark",
+    "sourceIds": [
+      "cao-1998",
+      "kangzhuan-theabrownins-2022",
+      "wikipedia-zh-tibetan-tea-2026",
+      "xie-2018"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What a Kang brick is",
+        "sourceIds": [
+          "kangzhuan-theabrownins-2022",
+          "wikipedia-zh-tibetan-tea-2026",
+          "xie-2018"
+        ]
+      },
+      {
+        "key": "old-leaf-why",
+        "label": "What old leaf stores",
+        "sourceIds": [
+          "cao-1998"
+        ]
+      }
+    ]
+  },
+  {
     "id": "keemun",
     "slug": "keemun",
     "kind": "tea_type",
@@ -879,98 +951,6 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2017-03-p35",
           "global-tea-hut-2017-03-p41"
         ]
-      }
-    ]
-  },
-  {
-    "id": "liu-bao",
-    "slug": "liu-bao",
-    "kind": "tea_type",
-    "label": "Liu Bao",
-    "visibility": "public",
-    "nativeName": "六堡茶",
-    "parentId": "dark",
-    "madeIn": [
-      "cangwu"
-    ],
-    "sourceIds": [
-      "global-tea-hut-2017-12-p29",
-      "liupao-piling-du-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Liu Bao is",
-        "sourceIds": []
-      },
-      {
-        "key": "nanyang-trade",
-        "label": "Who drank it, and why",
-        "sourceIds": []
-      },
-      {
-        "key": "nanyang-trade-history",
-        "label": "Tea for the tin mines",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p29"
-        ]
-      },
-      {
-        "key": "making-traditional",
-        "label": "The farmhouse way",
-        "sourceIds": []
-      },
-      {
-        "key": "making-factory",
-        "label": "The factory way",
-        "sourceIds": []
-      },
-      {
-        "key": "making-factory-why",
-        "label": "What piling does to the taste",
-        "sourceIds": [
-          "liupao-piling-du-2022"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How the trade fell and returned",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "age-settling",
-        "label": "Five to ten years",
-        "sourceIds": []
-      },
-      {
-        "key": "age-aged",
-        "label": "Ten years and more",
-        "sourceIds": []
-      },
-      {
-        "key": "old-stock",
-        "label": "Old stock",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Liu Bao",
-        "sourceIds": []
       }
     ]
   }

@@ -1270,6 +1270,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "bailin-gongfu",
+      "slug": "bailin-gongfu",
+      "kind": "tea_type",
+      "label": "Bailin Gongfu",
+      "nativeName": "白琳工夫",
+      "parentId": "red",
+      "madeIn": [
+        "fuding"
+      ],
+      "leaf": "red-dark",
+      "sourceIds": [
+        "sohu-bailin-2018"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Red tea with white down",
+          "text": "Fuding is one of the two homes of Silver Needle, the white tea, and Bailin is one of its tea towns. The same downy bush makes this red tea. The down doesn’t vanish, it turns orange and gold, so the leaf is thin, curled and full of light threads. The tea is a bright, clear red, fresh and soft. A hundred years ago it had a name for that, ju hong, tangerine red.",
+          "sourceIds": [
+            "sohu-bailin-2018"
+          ]
+        },
+        {
+          "key": "leaf-gone-red-story",
+          "label": "A bad batch",
+          "text": "Red tea in Bailin used to be made from small old bushes. It changed early in the twentieth century.\n\nThe story they tell is about Yuan Ziqing, a tea merchant in Bailin whose tea was struggling against Keemun. One day he met a man on the road with a load of picked leaf meant for white tea. It had been carried too far in the heat and had started to go red. Nobody wanted it. Yuan bought the lot, cheap, took it home and finished it as red tea.\n\nIt was better than what he had been making on purpose. So he used the white tea bush from then on, only the youngest leaf.\n\nThe man on the road may just be a good story. The bush is not. A family named Chen in the next town, Diantou, had begun making red tea from it, and the tea house He Mao Zhi, which people say was Yuan’s, made it famous.",
+          "sourceIds": [
+            "sohu-bailin-2018"
+          ]
+        },
+        {
+          "key": "white-tea-town",
+          "label": "When red was the famous one",
+          "text": "Today people come to Bailin for white tea, and most of them have never heard of the red. It used to be the other way round. In the late nineteenth century Fuding sent out twenty thousand chests of red tea. Later it went by sea to Yingkou in the north-east, and on through the border town of Manzhouli to the Soviet Union. At the end of the 1950s buyers abroad began to want less of it. In the early 1970s the district changed over to other tea, and the red was nearly forgotten.",
+          "sourceIds": [
+            "sohu-bailin-2018"
+          ]
+        }
+      ]
+    },
+    {
       "id": "bamboo-tube",
       "slug": "bamboo-tube",
       "kind": "leaf_grade",
@@ -2654,6 +2695,38 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The company belongs to COFCO, the state grain and food group. Zhong Cha is one of several tea brands it owns, beside Butterfly, Sea Dyke and Monkey King. The mark on a cake today is a company brand, and it no longer means one of the old Yunnan state factories.",
           "sourceIds": [
             "wikipedia-zh-chinatea-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chuanhong",
+      "slug": "chuanhong",
+      "kind": "tea_type",
+      "label": "Sichuan red (Chuan Hong)",
+      "nativeName": "川红",
+      "parentId": "red",
+      "leaf": "red-dark",
+      "sourceIds": [
+        "sohu-chuanhong-2023",
+        "sohu-chuanhong-2025"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Sichuan red is",
+          "text": "Chuan Hong is the gongfu red tea of Yibin, in the south of Sichuan, where the Yangtze begins to be called by that name. The mountains keep the cold out, and the bushes wake up about forty days before those in the west of the province. So the red tea is early too.\n\nThe leaf is thin and long with gold tips. What people love in it is a smell between orange peel and caramel.",
+          "sourceIds": [
+            "sohu-chuanhong-2025"
+          ]
+        },
+        {
+          "key": "debt-story",
+          "label": "Tea to pay a debt",
+          "text": "This one has no legend about an emperor. It was made to pay back a loan.\n\nIn 1950 China had borrowed from the Soviet Union to build itself up, and had little to pay with. The Soviets drank red tea. Sichuan made mostly green tea and dark tea for Tibet. So in March 1951 a station was opened in Junlian, in the hills south of Yibin, to teach farmers a tea most of them had never made. By the end of the same year the first of it was sent. The Soviets liked it, and it had a name.\n\nIt got very good. In 1978 one of its teas, an early picking called Zao Bai Jian, was priced at 12,000 dollars a tonne at the trade fair in Guangzhou, and the whole hall talked about it.\n\nThen the customer disappeared. The Soviet Union broke up in 1991. In 1996 the factory in Junlian stopped. It was sold in 2000, and the tea is being made again.",
+          "sourceIds": [
+            "sohu-chuanhong-2023",
+            "sohu-chuanhong-2025"
           ]
         }
       ]
@@ -7813,6 +7886,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "jiu-qu-hong-mei",
+      "slug": "jiu-qu-hong-mei",
+      "kind": "tea_type",
+      "label": "Jiu Qu Hong Mei",
+      "nativeName": "九曲红梅",
+      "parentId": "red",
+      "madeIn": [
+        "west-lake-hangzhou"
+      ],
+      "leaf": "red-dark",
+      "sourceIds": [
+        "sohu-jiuqu-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Longjing’s red twin",
+          "text": "Hangzhou means Longjing, flat, pale and green. This is what the same bushes give when the leaf is turned red. It is picked in the same gardens, a little later, around Grain Rain in April, and the leaf is so fine and curled that it hooks together when you lift it. The cup is a bright orange red, with a smell of plum and honey and sometimes a breath of pine smoke.\n\nHong mei is the red plum blossom that opens in the snow. Jiu qu is Nine Bends, and that is not a place in Hangzhou at all.",
+          "sourceIds": [
+            "sohu-jiuqu-2020"
+          ]
+        },
+        {
+          "key": "nine-bends-story",
+          "label": "A river they had left behind",
+          "text": "Nine Bends is the stream that winds through the Wuyi mountains in Fujian, far to the south-west, where red tea is said to have begun.\n\nIn the 1850s and 1860s the Taiping war emptied whole valleys around Hangzhou. In those years farmers came up from the south to take the empty land. Some of them were from around Wuyi. They settled on Dawu hill, by the river west of the city, planted grain and tea, and made the tea they knew how to make. They named it after the river at home.\n\nThere is a love story too. A tea farmer from Wuyi named Wu Sheng ended up on the hill with nothing, and married a girl there called Ruo Mei. He put his river and her name together and had a name for his tea.",
+          "sourceIds": [
+            "sohu-jiuqu-2020"
+          ]
+        },
+        {
+          "key": "chest-story",
+          "label": "Under the wedding bed",
+          "text": "In the 1920s and 1930s it was the smart tea to order. When a teahouse got in a good one, men came in suits and women in silk dresses to drink it. Wu Juenong, the great tea scholar of the time, wrote of Hangzhou’s red tea that its color, scent and taste were excellent and that it was a pity it cost so much.\n\nIn the villages where it was made it had another use. When a son or daughter married, some of it went into the bottom of the chest and some was spread under the bed. It was red, and red is luck.",
+          "sourceIds": [
+            "sohu-jiuqu-2020"
+          ]
+        }
+      ]
+    },
+    {
       "id": "ju-duo-zai",
       "slug": "ju-duo-zai",
       "kind": "cultivar",
@@ -11725,6 +11839,45 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "ninghong",
+      "slug": "ninghong",
+      "kind": "tea_type",
+      "label": "Ninghong",
+      "nativeName": "宁红",
+      "parentId": "red",
+      "leaf": "red-dark",
+      "sourceIds": [
+        "netease-ninghong-2026",
+        "xunyang-evening-xiushui-2013"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Ninghong is",
+          "text": "The old red tea of Jiangxi, from the mountains of Xiushui in the north-west of the province. The county used to be called Ningzhou, so this is Ning red. It was being made in the first half of the nineteenth century, before Keemun and long before Dian Hong.\n\nThe leaf is thin, tight and dark with a red shine. It is a gentle tea, sweet and round.",
+          "sourceIds": [
+            "netease-ninghong-2026"
+          ]
+        },
+        {
+          "key": "prince-story",
+          "label": "The firewood seller and the prince",
+          "text": "Luo Kunhua was born poor in 1845, in the hills of Xiushui. As a boy he worked for other people and sold firewood. At thirty he went to learn tea from a merchant from Guangdong, who was soon letting him help run the place. After forty he opened his own.\n\nIn 1891 he sent a hundred chests of his best down the river to Hankou, where the Russians bought their tea. The crown prince of Russia happened to be in town. He was twenty two, on a long tour of Asia, and three years later he would be Nicholas II, the last tsar.\n\nThey say he drank Luo’s tea and had a board made for him with gold letters. It said that this tea stood above all others in China and was worth more than any under heaven. After that the Russians paid a hundred taels of silver a chest. The usual price was fifty.\n\nThe prince really was in Hankou that April. The board is Xiushui’s own story. But people still call it the prince’s tea.",
+          "sourceIds": [
+            "xunyang-evening-xiushui-2013"
+          ]
+        },
+        {
+          "key": "chest-story",
+          "label": "Nobody opens a chest yet",
+          "text": "There was a saying in the tea ports: until the Ninghong is here, no chest is opened.\n\nIt goes back to Mo Xuemin, one of four brothers in the trade. He was small and thin and walked with a limp, and he was a great talker. In the 1930s they made a tea called dragon’s beard, long strands of leaf tied into a little bundle with colored thread. They put five of them, or twenty four, on top of the tea in every chest, so it was the first thing a buyer saw.\n\nIn Hong Kong the teas of the other provinces would be there for days already. The buyers waited, and the chests stayed closed, until his came in.",
+          "sourceIds": [
+            "xunyang-evening-xiushui-2013"
+          ]
+        }
+      ]
+    },
+    {
       "id": "nishio-city-aichi",
       "slug": "nishio-city-aichi",
       "kind": "tea_area",
@@ -15406,6 +15559,43 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "sun-moon-lake-red",
+      "slug": "sun-moon-lake-red",
+      "kind": "tea_type",
+      "label": "Sun Moon Lake red",
+      "nativeName": "日月潭紅茶",
+      "parentId": "red",
+      "madeIn": [
+        "yuchi"
+      ],
+      "leaf": "red-dark",
+      "sourceIds": [
+        "wikipedia-zh-arai"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Sun Moon Lake red is",
+          "text": "Taiwan’s own red tea, from the hills around the lake in Yuchi. It comes in two main kinds. One is from Assam bushes, strong and malty. The other is Ruby, a cross of Burmese tea and Taiwan’s wild mountain tea, and it smells of cinnamon and mint. The leaf is long, dark and twisted, left whole.",
+          "sourceIds": []
+        },
+        {
+          "key": "arai-story",
+          "label": "The man who stayed",
+          "text": "Arai Kokichiro came to Taiwan from Japan in 1926, at twenty two, to work at a tea station. Ten years later he moved his family to the hills above Sun Moon Lake. The government wanted red tea there, to sell against the British. He and his men cleared seventy one hectares by hand, planted it, and built a factory like the ones in Ceylon. In 1941 he was made head of the station.\n\nIn 1945 Japan lost the war, and the Japanese in Taiwan were sent home. Arai handed over everything, his research, his methods and his job, to Chen Weizhen, who took his place. Then he chose to stay, as a technician.\n\nTaiwan had already taken his wife and both his sons. In the summer of 1946 he caught malaria and died, at forty two. They cremated him at the station. His daughter Reiko, a teenager, set out for Japan with his ashes. The ship was wrecked. She was saved. The ashes went down.\n\nIn 1949 the people at the station put up a stone for him among the tea. In Japan nobody knew. Reiko hardly spoke of it. When her family were invited over after her death to see a statue unveiled, they found that for sixty years the tea workers had been going up the hill to bow to him as its guardian.",
+          "sourceIds": [
+            "wikipedia-zh-arai"
+          ]
+        },
+        {
+          "key": "earthquake-story",
+          "label": "The earthquake that brought it back",
+          "text": "By the 1980s hardly anyone made it. Wages had gone up, red tea from elsewhere was cheap, and growers pulled out the bushes and put in betel nut palms.\n\nOn 21 September 1999 the ground shook for about a hundred seconds. The centre was close to the lake, and Yuchi was one of the places hit hardest. What could the town live on now? There were still old Assam bushes on the hills. And that same year the station had brought out a new plant it had been working on for about fifty years, the one now called Ruby. Yuchi went back to red tea.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "tai-di-cha",
       "slug": "tai-di-cha",
       "kind": "leaf_grade",
@@ -15772,6 +15962,51 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "A parent of Unkai",
           "text": "Its child of note is Unkai, released in 1970, another Miyazaki cultivar bred for pan-fired tea. Unkai has Takachiho on one side and a hybrid with Assam blood on the other. The name of the town and the name of the plant are separate things: tea from Takachiho can come from any cultivar.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "tanyang-gongfu",
+      "slug": "tanyang-gongfu",
+      "kind": "tea_type",
+      "label": "Tanyang Gongfu",
+      "nativeName": "坦洋工夫",
+      "parentId": "red",
+      "madeIn": [
+        "fu-an-city-fujian"
+      ],
+      "leaf": "red-dark",
+      "sourceIds": [
+        "fujian-daily-tanyang-2023",
+        "netease-tanyang-legends-2024",
+        "ningde-tanyang-2022"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Tanyang Gongfu is",
+          "text": "A thin, tight, black leaf with a little gold in it, from the village of Tanyang in Fu’an, in the north-east of Fujian. The cup is clear and bright red. People look for one smell in it above all, dried longan, a sweet, dark fruit a little like a raisin.\n\nIt is one of the three famous gongfu reds of Fujian. The others are Bailin and Zhenghe. Gongfu in the name means work. Most of it is in the sorting at the end.",
+          "sourceIds": [
+            "fujian-daily-tanyang-2023"
+          ]
+        },
+        {
+          "key": "inn-story",
+          "label": "A sick man at an inn",
+          "text": "Tanyang used to make green tea. The village has a hill of osmanthus trees, and when they flowered in autumn the whole place smelled of them, the tea too. It sold well. Then it stopped selling.\n\nThey say that in 1851 a tea merchant from the village, a man named Hu, stopped at an inn on the road and found another merchant there, badly ill with dysentery. What Hu had with him was tea. He made it hot, with ginger and brown sugar, and got it into him. The man lived.\n\nHe was from the north of Fujian and had a way of his own to make red tea. He made Hu his sworn brother and taught it to him. Hu went home and tried it on Tanyang leaf, and everyone who tasted it praised it.\n\nThere is another version, a hundred years older. In that one young Hu is on his way to Guangdong when his boat turns over in the wind. Another boat picks him up, with a mother and daughter on it. The father works for an English trading house. He likes the boy, and has a tip for someone from a tea village: the foreigners will pay a fortune for red tea. He tells him how it is made, and Hu goes home and tries.",
+          "sourceIds": [
+            "fujian-daily-tanyang-2023",
+            "netease-tanyang-legends-2024"
+          ]
+        },
+        {
+          "key": "letter-story",
+          "label": "Tanyang, China",
+          "text": "At its height a letter from abroad needed no province and no county on it. Tanyang, China was enough, and it arrived. An old watchtower in the village has a giant envelope on its wall now, with a postmark, to remember it by.\n\nThe street was less than half a kilometre long and was packed with tea firms. An old song tells what it was like when the tea came in. People slept on tea sacks laid out on the road, the lamps burned all night, the opera company sang until morning, and new clothes were worn to threads from pushing through the crowd. Silver was measured out by the bushel.\n\nIt ended with the war against Japan, when there was no way to sell abroad. The trade came back in the 1950s, and at the end of the 1960s the district was changed over to green tea. In this century Tanyang has become a red tea village again.",
+          "sourceIds": [
+            "fujian-daily-tanyang-2023",
+            "ningde-tanyang-2022"
+          ]
         }
       ]
     },
@@ -18878,6 +19113,44 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "yihong",
+      "slug": "yihong",
+      "kind": "tea_type",
+      "label": "Yihong",
+      "nativeName": "宜红",
+      "parentId": "red",
+      "leaf": "red-dark",
+      "sourceIds": [
+        "shimen-taihehe-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Yihong is",
+          "text": "The red tea of the mountains where Hubei and Hunan meet, a poor, steep country west of Dongting Lake. The leaf is thin and dark with some gold, the cup is red and brisk. When it cools it often turns cloudy, and tea people take that as a good sign.\n\nYi is for Yishi, the small town in Hunan where the man who gave it the name had his tea house. It is for Yichang too, the river port in Hubei, because all these hills counted as Yichang tea country. Another town, Yuyangguan in Hubei, says it was making red tea long before him, with a merchant from Guangdong in 1824.",
+          "sourceIds": [
+            "shimen-taihehe-2020"
+          ]
+        },
+        {
+          "key": "lu-story",
+          "label": "Empty hands",
+          "text": "Lu Cilun came to these mountains in 1889 to dig copper. He was from Xiangshan in Guangdong, the same village as Sun Yat-sen. The mine failed. He was stuck in Yishi, a small place at the end of a goat path, and one day the owner of a shop gave him a cup of the local tea.\n\nHe went home for money and came back with a plan. The farmers made a plain tea for themselves. He wanted red, for England. They didn’t trust it. So he told them that if they lost anything by it, he would pay. He brought masters from Keemun to teach them.\n\nIt worked. By the third year he was buying across the border in five counties of Hubei as well. He called the house Taihehe. There was still no road, so he built one, hundreds of kilometres of stone slabs wide enough for a sedan chair and a horse to pass, and blew up the rocks in the river that wrecked the boats. A thousand mules carried his tea. He paid for a school, free ferries, rice in bad years and coffins for the poor.\n\nOnce the English buyers in Hankou tried to force his price down. He burned the whole shipment on the wharf.\n\nIn 1916 bandits came, three times. The last time there were five hundred of them. They burned the tea house and half the street and seized his whole family. Meanwhile India was selling more tea than China.\n\nIn 1917 he left the tea house in the care of his best pupil and got on a boat with his family. Several hundred people came down to the river. He never came back. When he died in Guangdong in 1929 the pupil sent a couplet for the funeral. He came with empty hands, it said, and he left with empty hands.",
+          "sourceIds": [
+            "shimen-taihehe-2020"
+          ]
+        },
+        {
+          "key": "song-of-the-sorters",
+          "label": "The town that sang",
+          "text": "The sorting room was the noisy part of Taihehe. Everyone was welcome, women, old people, children of six or seven. You picked stalks out of the tea, got a counter for each tray, and changed the counters for money the same evening. And they sang while they did it.\n\nLu thought the songs people sang in the fields were too rude. So he had new words written to the old tunes. He also brought fiddles and flutes from Guangdong, and an opera company, and rebuilt the stage by the temple. Some of those songs are still sung.",
+          "sourceIds": [
+            "shimen-taihehe-2020"
+          ]
+        }
+      ]
+    },
+    {
       "id": "yilan-county",
       "slug": "yilan-county",
       "kind": "tea_area",
@@ -19050,6 +19323,50 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "notice",
           "label": "What people often notice",
           "text": "In raw pu'er made from Yiwu large leaf, people often notice a soft, smooth liquor, mild bitterness for a Yunnan large leaf tea, and a gentle sweetness that lasts long after the cup.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "yixing-red",
+      "slug": "yixing-red",
+      "kind": "tea_type",
+      "label": "Yixing red",
+      "nativeName": "宜兴红茶",
+      "parentId": "red",
+      "leaf": "red-dark",
+      "sourceIds": [
+        "sohu-yixing-red-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Yixing red is",
+          "text": "Yixing is the town the teapots come from, and it is an old tea district as well. In the Tang dynasty its tea went to the emperor. That was green. According to the county’s own records it was still mainly green in 1937, and changed to red after 1945.\n\nIt is made from small leaf, thin and black, with a soft, plain, sweet taste. Most of it never leaves. Yixing people drink it.",
+          "sourceIds": [
+            "sohu-yixing-red-2020"
+          ]
+        },
+        {
+          "key": "potter-story",
+          "label": "What the potters drink",
+          "text": "Buyers come to Dingshan, where the pots are made, and sit down at a table with a dozen pots on it. A pot for this tea, a pot for that. But look at what the potter is drinking. It is always the same, Yixing red.\n\nAsk why, and it isn’t about the tea at all. It’s best for the pot, they say. Drink it for a month and the clay has a glow. And besides, it tastes good.\n\nThey say the first to drink it were the kiln workers. Scholars liked their tea green, light and a little bitter. The kiln workers knew the pots better than anyone, and they took to red.",
+          "sourceIds": [
+            "sohu-yixing-red-2020"
+          ]
+        },
+        {
+          "key": "woodcutter-story",
+          "label": "The monk and the woodcutter",
+          "text": "There is an old joke about who tea is for.\n\nA monk loved his tea, and gave a cup to a woodcutter who came by every day. What is so good about it, the woodcutter asked. Three things, said the monk. It helps you digest. It keeps you awake. And it takes away desire.\n\nThe woodcutter thought about it. I live on bean porridge, he said, and I’m hardly ever full. Why would I want to digest it faster? I work from light to dark, and sleep is the best thing I have. And my wife puts up with being poor because we share a bed. None of the three is any good to me. I’ll be going.",
+          "sourceIds": [
+            "sohu-yixing-red-2020"
+          ]
+        },
+        {
+          "key": "two-yihongs",
+          "label": "Not the other Yihong",
+          "text": "Both names can be shortened to yi hong. The other one is from Hubei and Hunan, some eight hundred kilometres to the west. If a packet says only yi hong, it is nearly always that one.",
           "sourceIds": []
         }
       ]
@@ -19626,6 +19943,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "In white tea from Zhenghe Da Bai people often notice a deeper coloured liquor and a smell that leans to herbs, wood and age more than to flowers and fruit.",
           "sourceIds": [
             "fujian-white-cultivars-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhenghe-gongfu",
+      "slug": "zhenghe-gongfu",
+      "kind": "tea_type",
+      "label": "Zhenghe Gongfu",
+      "nativeName": "政和工夫",
+      "parentId": "red",
+      "madeIn": [
+        "zhenghe"
+      ],
+      "leaf": "red-dark",
+      "sourceIds": [
+        "fujian-yanhuang-jinping-2018"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Zhenghe Gongfu is",
+          "text": "The thick, heavy one among Fujian’s three gongfu reds. The leaf comes from the Da Bai bush that also makes Zhenghe’s white tea, and it brews a deep red, sweet and full.\n\nIt began smaller. By the usual account it was 1874 when a merchant named Zhao came over from Jiangxi and made red tea from the little mountain bushes of one village, Suiyingchang. In the 1890s Ye Zhixiang, a tea merchant of the village, tried the new Da Bai bush, and called what he got Zhenghe Gongfu.",
+          "sourceIds": [
+            "fujian-yanhuang-jinping-2018"
+          ]
+        },
+        {
+          "key": "water-story",
+          "label": "A bowl of plain water",
+          "text": "Suiyingchang was a silver mine before it was a tea village. They dug there for more than three hundred and fifty years, from the Song into the Ming, and the hill is still hollow.\n\nOne day in those years a silver merchant stopped at the Fan family’s house and asked for tea. They brought him a bowl of hot water. He thought that was mean, until he saw that the family were drinking hot water too. They had never heard of tea.\n\nAnd it was growing behind the village. He had seen it on his way in. He took them to the rocks at the foot of the hill, showed them which leaves to pick, and made some back at the house.\n\nNot long after, he left without a word and never came back. The bushes stood in cracks in the rock where nobody would have planted them. So people began to wonder who he had been. They called the hill the Immortal’s Rock, and the tea after it.",
+          "sourceIds": [
+            "fujian-yanhuang-jinping-2018"
+          ]
+        },
+        {
+          "key": "notice-story",
+          "label": "A warning, in English",
+          "text": "When a tea is worth copying, people copy it. In 1926 a tea house in the village, Wan Xian Chun, put out a notice for its customers overseas. It told them there was false Zhenghe tea about and how to know the real one. It was in English.\n\nThis was a village deep in the mountains, more than an hour on winding roads from the county town even now. Somebody there has kept a copy.",
+          "sourceIds": [
+            "fujian-yanhuang-jinping-2018"
           ]
         }
       ]
@@ -20759,6 +21117,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://europepmc.org/article/MED/30319839"
     },
     {
+      "sourceId": "fujian-daily-tanyang-2023",
+      "publisher": "Tea Ceremony magazine, in Fujian Daily",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Tanyang Gongfu, a tea that takes work",
+      "author": "",
+      "publishedDate": "2023-01-17",
+      "url": "https://www.fjdaily.com/app/content/2023-01/17/content_1742415.html"
+    },
+    {
       "sourceId": "fujian-daily-zhangping-2021",
       "publisher": "Fujian Daily",
       "publisherRoleLabel": "History feature",
@@ -20775,6 +21142,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12896726/"
+    },
+    {
+      "sourceId": "fujian-yanhuang-jinping-2018",
+      "publisher": "Fujian Yanhuang magazine",
+      "publisherRoleLabel": "Travel essay",
+      "title": "Asking about tea in Jinping",
+      "author": "He Shaochuan",
+      "publishedDate": "2018-06-07",
+      "url": "https://fjsyhzh.com/zh/zjbm/352.html"
     },
     {
       "sourceId": "gao-2008-taliensis",
@@ -23135,6 +23511,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
     },
     {
+      "sourceId": "netease-ninghong-2026",
+      "publisher": "Shenzhou Chayun, on NetEase",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "The legends of Ninghong tea",
+      "author": "",
+      "publishedDate": "2026-05-08",
+      "url": "https://www.163.com/dy/article/KSD6N31J0518HKK2.html"
+    },
+    {
       "sourceId": "netease-old-rock-tea-2025",
       "publisher": "Shenzhou Chayun, on NetEase",
       "publisherRoleLabel": "Specialist editorial",
@@ -23153,6 +23538,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.163.com/dy/article/JBNBTC0K0518HKK2.html"
     },
     {
+      "sourceId": "netease-tanyang-legends-2024",
+      "publisher": "Shenzhou Chayun, on NetEase",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "What is Tanyang Gongfu?",
+      "author": "",
+      "publishedDate": "2024-06-20",
+      "url": "https://www.163.com/dy/article/J54PM0150518HKK2.html"
+    },
+    {
       "sourceId": "netease-xishan-letters-2025",
       "publisher": "Xunzhoufu, on NetEase",
       "publisherRoleLabel": "Local history feature",
@@ -23169,6 +23563,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2025-08-14",
       "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html"
+    },
+    {
+      "sourceId": "ningde-tanyang-2022",
+      "publisher": "Ningde Radio and Television, on Sohu",
+      "publisherRoleLabel": "Local history feature",
+      "title": "Tanyang and the weight of its history",
+      "author": "Lin Haoyun, Qiu Shutian",
+      "publishedDate": "2022-06-28",
+      "url": "https://www.sohu.com/a/561801060_121087783"
     },
     {
       "sourceId": "niu-three-black-teas-2022",
@@ -23666,6 +24069,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369818/"
     },
     {
+      "sourceId": "shimen-taihehe-2020",
+      "publisher": "Shimen county media, on Sohu",
+      "publisherRoleLabel": "Local history essay",
+      "title": "Nisha, where a hundred years of Yihong began",
+      "author": "Tang Mingzhe",
+      "publishedDate": "2020-03-15",
+      "url": "https://www.sohu.com/a/380302429_663311"
+    },
+    {
       "sourceId": "shoot-metabolism-2026",
       "publisher": "Food Research International",
       "publisherRoleLabel": "Original research",
@@ -23936,6 +24348,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.sohu.com/a/123407756_559413"
     },
     {
+      "sourceId": "sohu-bailin-2018",
+      "publisher": "Cross-Strait Tea Exchange Association, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Where Bailin Gongfu comes from",
+      "author": "",
+      "publishedDate": "2018-12-05",
+      "url": "https://www.sohu.com/a/279933785_99921346"
+    },
+    {
       "sourceId": "sohu-bamboo-tea-2016",
       "publisher": "Sohu",
       "publisherRoleLabel": "Tea writer",
@@ -23943,6 +24364,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2016-10-21",
       "url": "https://www.sohu.com/a/116795142_388929"
+    },
+    {
+      "sourceId": "sohu-chuanhong-2023",
+      "publisher": "Sichuan and Chongqing local news, on Sohu",
+      "publisherRoleLabel": "News feature",
+      "title": "The past and present of Sichuan red tea",
+      "author": "",
+      "publishedDate": "2023-12-09",
+      "url": "https://www.sohu.com/a/742704376_121106884"
+    },
+    {
+      "sourceId": "sohu-chuanhong-2025",
+      "publisher": "A writer’s column, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Sichuan red tea, the latecomer from Yibin",
+      "author": "",
+      "publishedDate": "2025-10-07",
+      "url": "https://m.sohu.com/a/941655069_121124707/"
     },
     {
       "sourceId": "sohu-chuncheng-factory-2024",
@@ -24069,6 +24508,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2019-01-05",
       "url": "https://m.sohu.com/a/286925641_99926724/"
+    },
+    {
+      "sourceId": "sohu-jiuqu-2020",
+      "publisher": "Hanlin Tea House, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Jiu Qu Hong Mei, the red tea of the Republic years",
+      "author": "",
+      "publishedDate": "2020-05-21",
+      "url": "https://www.sohu.com/a/396642099_99909821"
     },
     {
       "sourceId": "sohu-kunming-iron-cake-2024",
@@ -24240,6 +24688,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2016-09-02",
       "url": "https://m.sohu.com/n/467373626/"
+    },
+    {
+      "sourceId": "sohu-yixing-red-2020",
+      "publisher": "Purple Sand Knowledge, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Red tea in a purple sand pot, what the people of Dingshan like",
+      "author": "",
+      "publishedDate": "2020-02-13",
+      "url": "https://www.sohu.com/a/372738478_120257036"
     },
     {
       "sourceId": "song-zhong-legend",
@@ -25763,6 +26220,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-zh-arai",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Arai Kokichiro",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E6%96%B0%E4%BA%95%E8%80%95%E5%90%89%E9%83%8E"
+    },
+    {
       "sourceId": "wikipedia-zh-assam",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -26436,6 +26902,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Xu Xiake",
       "publishedDate": "1639",
       "url": "https://zh.wikisource.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E9%81%8A%E8%A8%98/%E6%BB%87%E9%81%8A%E6%97%A5%E8%A8%98%E5%85%AB"
+    },
+    {
+      "sourceId": "xunyang-evening-xiushui-2013",
+      "publisher": "Xunyang Evening News, on a Sina blog",
+      "publisherRoleLabel": "Local history feature",
+      "title": "The tea merchants of Xiushui",
+      "author": "Xie Xiaoming",
+      "publishedDate": "2013-02-20",
+      "url": "https://blog.sina.com.cn/s/blog_6095a88b0101bexi.html"
     },
     {
       "sourceId": "yabukita-snp-2019",

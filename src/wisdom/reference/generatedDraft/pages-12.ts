@@ -5,6 +5,108 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "miyazaki-prefecture",
+    "slug": "miyazaki-prefecture",
+    "kind": "tea_area",
+    "label": "Miyazaki",
+    "visibility": "public",
+    "nativeName": "宮崎県",
+    "parentId": "japan",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026",
+      "wikipedia-en-kamairicha-2026",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Miyazaki is",
+        "sourceIds": [
+          "wikipedia-en-kamairicha-2026",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "kamairicha",
+        "label": "Pan-fired tea",
+        "sourceIds": [
+          "wikipedia-en-kamairicha-2026",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "cultivars",
+        "label": "A southern cultivar",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mo-li-xiang-dancong",
+    "slug": "mo-li-xiang-dancong",
+    "kind": "cultivar",
+    "label": "Mo Li Xiang Dancong",
+    "visibility": "public",
+    "nativeName": "茉莉香单丛",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Jasmine without the flower",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "moc-chau-son-la",
+    "slug": "moc-chau-son-la",
+    "kind": "tea_area",
+    "label": "Moc Chau",
+    "visibility": "public",
+    "nativeName": "木州",
+    "parentId": "northern-vietnam-highlands",
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-moc-chau",
+      "wikipedia-son-la"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Moc Chau is",
+        "sourceIds": [
+          "wikipedia-moc-chau",
+          "wikipedia-son-la"
+        ]
+      },
+      {
+        "key": "plateau",
+        "label": "A cool plateau between two rivers",
+        "sourceIds": [
+          "wikipedia-moc-chau"
+        ]
+      },
+      {
+        "key": "tea-and-people",
+        "label": "Green hills and their people",
+        "sourceIds": [
+          "wikipedia-moc-chau"
+        ]
+      }
+    ]
+  },
+  {
     "id": "moonlight-white",
     "slug": "moonlight-white",
     "kind": "tea_type",
@@ -547,6 +649,43 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "ninghong",
+    "slug": "ninghong",
+    "kind": "tea_type",
+    "label": "Ninghong",
+    "visibility": "public",
+    "nativeName": "宁红",
+    "parentId": "red",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "netease-ninghong-2026",
+      "xunyang-evening-xiushui-2013"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ninghong is",
+        "sourceIds": [
+          "netease-ninghong-2026"
+        ]
+      },
+      {
+        "key": "prince-story",
+        "label": "The firewood seller and the prince",
+        "sourceIds": [
+          "xunyang-evening-xiushui-2013"
+        ]
+      },
+      {
+        "key": "chest-story",
+        "label": "Nobody opens a chest yet",
+        "sourceIds": [
+          "xunyang-evening-xiushui-2013"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nishio-city-aichi",
     "slug": "nishio-city-aichi",
     "kind": "tea_area",
@@ -825,127 +964,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "huang-stems-2024",
           "zhang-stems-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "oolong",
-    "slug": "oolong",
-    "kind": "tea_family",
-    "label": "Oolong (wulong)",
-    "visibility": "public",
-    "nativeName": "乌龙茶",
-    "sourceIds": [
-      "oolong-shaking-2016",
-      "oolong-yunnan-fujian-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How oolong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "making-why",
-        "label": "What shaking does",
-        "sourceIds": [
-          "oolong-shaking-2016"
-        ]
-      },
-      {
-        "key": "oxidation-and-roast",
-        "label": "Oxidation and roast",
-        "sourceIds": []
-      },
-      {
-        "key": "families",
-        "label": "The four families",
-        "sourceIds": []
-      },
-      {
-        "key": "families-why",
-        "label": "Same making, different leaf",
-        "sourceIds": [
-          "oolong-yunnan-fujian-2016"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How oolong began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged oolong",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "organic",
-    "slug": "organic",
-    "kind": "leaf_grade",
-    "label": "Organic",
-    "visibility": "public",
-    "nativeName": "有机",
-    "classOf": "any",
-    "leaf": "green",
-    "sourceIds": [
-      "dajianshan-organic-2025",
-      "global-tea-hut-2018-09-p17",
-      "global-tea-hut-2018-09-p61",
-      "li-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the word promises",
-        "sourceIds": [
-          "dajianshan-organic-2025"
-        ]
-      },
-      {
-        "key": "conversion",
-        "label": "The waiting years",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p17",
-          "global-tea-hut-2018-09-p61"
-        ]
-      },
-      {
-        "key": "testing-why",
-        "label": "What a test can and cannot show",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p17",
-          "li-2026"
-        ]
-      },
-      {
-        "key": "neighbour-words",
-        "label": "Ecological and old tree are other words",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p61"
         ]
       }
     ]

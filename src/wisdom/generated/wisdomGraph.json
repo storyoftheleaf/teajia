@@ -228,6 +228,17 @@
       "growsIn": "taiwan"
     },
     {
+      "id": "bailin-gongfu",
+      "label": "Bailin Gongfu",
+      "kind": "tea_type",
+      "cn": "白琳工夫",
+      "leaf": "red-dark",
+      "parent": "red",
+      "madeIn": [
+        "fuding"
+      ]
+    },
+    {
       "id": "bamboo-tube",
       "label": "Bamboo tube tea",
       "kind": "leaf_grade",
@@ -430,6 +441,14 @@
       "kind": "producer",
       "cn": "中国茶叶公司",
       "leaf": "sheng"
+    },
+    {
+      "id": "chuanhong",
+      "label": "Sichuan red (Chuan Hong)",
+      "kind": "tea_type",
+      "cn": "川红",
+      "leaf": "red-dark",
+      "parent": "red"
     },
     {
       "id": "cui-yu",
@@ -1220,6 +1239,17 @@
       "parent": "anhui"
     },
     {
+      "id": "jiu-qu-hong-mei",
+      "label": "Jiu Qu Hong Mei",
+      "kind": "tea_type",
+      "cn": "九曲红梅",
+      "leaf": "red-dark",
+      "parent": "red",
+      "madeIn": [
+        "west-lake-hangzhou"
+      ]
+    },
+    {
       "id": "ju-duo-zai",
       "label": "Ju Duo Zai",
       "kind": "cultivar",
@@ -1822,6 +1852,14 @@
       "parent": "japan"
     },
     {
+      "id": "ninghong",
+      "label": "Ninghong",
+      "kind": "tea_type",
+      "cn": "宁红",
+      "leaf": "red-dark",
+      "parent": "red"
+    },
+    {
       "id": "nishio-city-aichi",
       "label": "Nishio",
       "kind": "tea_area",
@@ -2384,6 +2422,17 @@
       "open": "own"
     },
     {
+      "id": "sun-moon-lake-red",
+      "label": "Sun Moon Lake red",
+      "kind": "tea_type",
+      "cn": "日月潭紅茶",
+      "leaf": "red-dark",
+      "parent": "red",
+      "madeIn": [
+        "yuchi"
+      ]
+    },
+    {
       "id": "tai-di-cha",
       "label": "Garden bushes",
       "kind": "leaf_grade",
@@ -2444,6 +2493,17 @@
       "cn": "高千穂",
       "leaf": "green",
       "growsIn": "miyazaki-prefecture"
+    },
+    {
+      "id": "tanyang-gongfu",
+      "label": "Tanyang Gongfu",
+      "kind": "tea_type",
+      "cn": "坦洋工夫",
+      "leaf": "red-dark",
+      "parent": "red",
+      "madeIn": [
+        "fu-an-city-fujian"
+      ]
     },
     {
       "id": "tay-con-linh",
@@ -2875,6 +2935,14 @@
       "kindOf": "anhua-dark"
     },
     {
+      "id": "yihong",
+      "label": "Yihong",
+      "kind": "tea_type",
+      "cn": "宜红",
+      "leaf": "red-dark",
+      "parent": "red"
+    },
+    {
       "id": "yilan-county",
       "label": "Yilan",
       "kind": "tea_area",
@@ -2908,6 +2976,14 @@
       "cn": "易武绿芽茶",
       "leaf": "sheng",
       "growsIn": "greater-yiwu"
+    },
+    {
+      "id": "yixing-red",
+      "label": "Yixing red",
+      "kind": "tea_type",
+      "cn": "宜兴红茶",
+      "leaf": "red-dark",
+      "parent": "red"
     },
     {
       "id": "yongde",
@@ -3003,6 +3079,17 @@
       "cn": "政和大白茶",
       "leaf": "white",
       "growsIn": "zhenghe"
+    },
+    {
+      "id": "zhenghe-gongfu",
+      "label": "Zhenghe Gongfu",
+      "kind": "tea_type",
+      "cn": "政和工夫",
+      "leaf": "red-dark",
+      "parent": "red",
+      "madeIn": [
+        "zhenghe"
+      ]
     },
     {
       "id": "zhengyan-area-wuyi",

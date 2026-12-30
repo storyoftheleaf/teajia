@@ -5,6 +5,157 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "da-xue-shan",
+    "slug": "da-xue-shan",
+    "kind": "tea_area",
+    "label": "Da Xue Shan",
+    "visibility": "public",
+    "nativeName": "大雪山",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "jiemian-lincang-2017",
+      "thepaper-tea-mountains-2022"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "One name, several mountains",
+        "sourceIds": []
+      },
+      {
+        "key": "which-one",
+        "label": "The one the trade usually means",
+        "sourceIds": []
+      },
+      {
+        "key": "wild-trees",
+        "label": "Wild trees in the forest",
+        "sourceIds": []
+      },
+      {
+        "key": "dry-year-story",
+        "label": "The year the bamboo died",
+        "sourceIds": [
+          "jiemian-lincang-2017",
+          "thepaper-tea-mountains-2022"
+        ]
+      },
+      {
+        "key": "wild-and-old",
+        "label": "Wild tea is not the same as old garden tea",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Da Xue Shan on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "da-ye-zhong",
+    "slug": "da-ye-zhong",
+    "kind": "cultivar",
+    "label": "Yunnan large leaf (Da Ye Zhong)",
+    "visibility": "public",
+    "nativeName": "云南大叶种",
+    "growsIn": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "dayecha-zhwiki",
+      "global-tea-hut-2017-05-p3",
+      "global-tea-hut-2018-06-p19",
+      "tea-domestication-frontiers-2018",
+      "three-domestications-plos-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yunnan large leaf is",
+        "sourceIds": [
+          "dayecha-zhwiki"
+        ]
+      },
+      {
+        "key": "origin-why",
+        "label": "More than one birth",
+        "sourceIds": [
+          "tea-domestication-frontiers-2018",
+          "three-domestications-plos-2016"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "Pools and wild cousins",
+        "sourceIds": [
+          "assamica-ancient-trees-plant-diversity-2024"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The plant",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p3"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Look-alikes",
+        "sourceIds": [
+          "assamica-ancient-trees-plant-diversity-2024",
+          "global-tea-hut-2018-06-p19",
+          "three-domestications-plos-2016"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "da-yeh-oolong",
+    "slug": "da-yeh-oolong",
+    "kind": "cultivar",
+    "label": "Da Yeh Oolong",
+    "visibility": "public",
+    "nativeName": "大葉烏龍",
+    "growsIn": "taiwan",
+    "leaf": "oolong",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p7",
+      "hu-tea-germplasm-2014",
+      "lee-its2-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Big leaf, small leaf family",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "breeding-history",
+        "label": "A mother of the station plants",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "names",
+        "label": "One name, several bushes",
+        "sourceIds": [
+          "global-tea-hut-2014-08-p7",
+          "lee-its2-2017"
+        ]
+      }
+    ]
+  },
+  {
     "id": "dali",
     "slug": "dali",
     "kind": "major_region",
@@ -804,139 +955,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "lincang-genomes-2022"
         ]
-      }
-    ]
-  },
-  {
-    "id": "fo-shou",
-    "slug": "fo-shou",
-    "kind": "cultivar",
-    "label": "Fo Shou, Buddha's Hand",
-    "visibility": "public",
-    "nativeName": "佛手",
-    "growsIn": "fujian",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "doaj-foshou-fruit-2026",
-      "global-tea-hut-2015-01-p3",
-      "zheng-foshou-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The big leaf named for a citron",
-        "sourceIds": [
-          "zheng-foshou-2025"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The grafting monk",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "The bush",
-        "sourceIds": [
-          "zheng-foshou-2025"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Two homes, two shapes of tea",
-        "sourceIds": [
-          "global-tea-hut-2015-01-p3",
-          "zheng-foshou-2025"
-        ]
-      },
-      {
-        "key": "season-why",
-        "label": "Spring flowers, autumn flowers",
-        "sourceIds": [
-          "zheng-foshou-2025"
-        ]
-      },
-      {
-        "key": "lookalikes",
-        "label": "The fruit that is also called tea",
-        "sourceIds": [
-          "doaj-foshou-fruit-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "zheng-foshou-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "fu-an-city-fujian",
-    "slug": "fu-an-city-fujian",
-    "kind": "tea_area",
-    "label": "Fu'an",
-    "visibility": "public",
-    "nativeName": "福安市",
-    "parentId": "fujian",
-    "leaf": "red",
-    "sourceIds": [
-      "tanyang-aroma-2025",
-      "wiki-fuan-zh",
-      "wiki-zhang-tianfu-zh"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "River valley between two ranges",
-        "sourceIds": [
-          "wiki-fuan-zh"
-        ]
-      },
-      {
-        "key": "tanyang-history",
-        "label": "Tanyang village and its red tea",
-        "sourceIds": [
-          "wiki-fuan-zh"
-        ]
-      },
-      {
-        "key": "tea-school-history",
-        "label": "The tea school of 1935",
-        "sourceIds": [
-          "wiki-zhang-tianfu-zh"
-        ]
-      },
-      {
-        "key": "flowery-red-why",
-        "label": "Where the flower smell comes from",
-        "sourceIds": [
-          "tanyang-aroma-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "fu-an-da-bai",
-    "slug": "fu-an-da-bai",
-    "kind": "cultivar",
-    "label": "Fu’an Da Bai",
-    "visibility": "public",
-    "nativeName": "福安大白茶",
-    "growsIn": "fu-an-city-fujian",
-    "leaf": "white",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Few buds, and fat ones",
-        "sourceIds": []
-      },
-      {
-        "key": "story",
-        "label": "Once called emperor tea",
-        "sourceIds": []
       }
     ]
   }

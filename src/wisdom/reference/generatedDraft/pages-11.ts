@@ -5,6 +5,129 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mao-xie",
+    "slug": "mao-xie",
+    "kind": "cultivar",
+    "label": "Mao Xie, Hairy Crab",
+    "visibility": "public",
+    "nativeName": "毛蟹",
+    "growsIn": "anxi",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "cao-trichomes-2020",
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2018-08-p4",
+      "hu-oolong-spectra-2022",
+      "wang-anxi-six-2026",
+      "wikipedia-zh-maoxie-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The hairy crab bush",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "wikipedia-zh-maoxie-2026"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "Down and teeth",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4",
+          "hu-oolong-spectra-2022"
+        ]
+      },
+      {
+        "key": "trichomes-why",
+        "label": "What is in the down",
+        "sourceIds": [
+          "cao-trichomes-2020"
+        ]
+      },
+      {
+        "key": "aroma",
+        "label": "What it smells of",
+        "sourceIds": [
+          "wang-anxi-six-2026"
+        ]
+      },
+      {
+        "key": "standing",
+        "label": "An everyday Anxi oolong",
+        "sourceIds": [
+          "hu-oolong-spectra-2022"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "matcha",
+    "slug": "matcha",
+    "kind": "tea_type",
+    "label": "Matcha",
+    "visibility": "public",
+    "nativeName": "抹茶",
+    "parentId": "green",
+    "madeIn": [
+      "uji",
+      "nishio-city-aichi"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p41",
+      "japan-green-tea-compounds-2026",
+      "wikipedia-matcha-en",
+      "wikipedia-tencha-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What matcha is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "From covered bush to stone mill",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A Song habit that stayed in Japan",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "wikipedia-matcha-en"
+        ]
+      },
+      {
+        "key": "colour-why",
+        "label": "Why one powder differs so much from another",
+        "sourceIds": [
+          "japan-green-tea-compounds-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "mei-zhan",
     "slug": "mei-zhan",
     "kind": "cultivar",
@@ -839,108 +962,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why low summer leaf turns red and honeyed",
         "sourceIds": [
           "global-tea-hut-2016-11-p03"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "miyazaki-prefecture",
-    "slug": "miyazaki-prefecture",
-    "kind": "tea_area",
-    "label": "Miyazaki",
-    "visibility": "public",
-    "nativeName": "宮崎県",
-    "parentId": "japan",
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026",
-      "wikipedia-en-kamairicha-2026",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Miyazaki is",
-        "sourceIds": [
-          "wikipedia-en-kamairicha-2026",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "kamairicha",
-        "label": "Pan-fired tea",
-        "sourceIds": [
-          "wikipedia-en-kamairicha-2026",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "cultivars",
-        "label": "A southern cultivar",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mo-li-xiang-dancong",
-    "slug": "mo-li-xiang-dancong",
-    "kind": "cultivar",
-    "label": "Mo Li Xiang Dancong",
-    "visibility": "public",
-    "nativeName": "茉莉香单丛",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Jasmine without the flower",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "moc-chau-son-la",
-    "slug": "moc-chau-son-la",
-    "kind": "tea_area",
-    "label": "Moc Chau",
-    "visibility": "public",
-    "nativeName": "木州",
-    "parentId": "northern-vietnam-highlands",
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-moc-chau",
-      "wikipedia-son-la"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Moc Chau is",
-        "sourceIds": [
-          "wikipedia-moc-chau",
-          "wikipedia-son-la"
-        ]
-      },
-      {
-        "key": "plateau",
-        "label": "A cool plateau between two rivers",
-        "sourceIds": [
-          "wikipedia-moc-chau"
-        ]
-      },
-      {
-        "key": "tea-and-people",
-        "label": "Green hills and their people",
-        "sourceIds": [
-          "wikipedia-moc-chau"
         ]
       }
     ]
