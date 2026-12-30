@@ -3,6 +3,197 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "huangshan:houkui",
+    "pageId": "huangshan",
+    "sectionKey": "houkui",
+    "label": "Houkui, from the Taiping side",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "猴坑",
+        "pinyin": "Houkeng",
+        "gloss": "monkey hollow"
+      },
+      {
+        "original": "柿大茶",
+        "pinyin": "shidacha",
+        "gloss": "persimmon large tea, a local landrace"
+      }
+    ],
+    "rev": 1,
+    "scope": "Taiping Houkui places within the Huangshan area",
+    "text": "North of the peaks, the old Taiping county makes a very different green. Taiping Houkui is long, straight and flat, two leaves folded round a bud, and comes from Shidacha, a large leaved local bush. Its core villages are Houkeng, the monkey hollow, with Hougang and Yanjiachun, and tea from the country around sells under the same name for much less. It has been a commercial tea since about 1900.",
+    "sourceIds": [
+      "taiping-houkui-regions-2024",
+      "wikipedia-taiping-houkui-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan:land",
+    "pageId": "huangshan",
+    "sectionKey": "land",
+    "label": "Cloud, pine and granite",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and landform of the range",
+    "text": "Peaks above 1,800 metres stand over a sea of clouds that covers much of the park on most days, and pines grow straight out of the rock. The same broken country runs down into the tea valleys, where the light is often soft and the nights are cool. That setting, more than any one village, is what people mean when they say a green tea tastes of Huangshan.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p17",
+      "wikipedia-huangshan-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan:maofeng",
+    "pageId": "huangshan",
+    "sectionKey": "maofeng",
+    "label": "Maofeng, the downy peak",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毛峰",
+        "pinyin": "maofeng",
+        "gloss": "fur peak"
+      },
+      {
+        "original": "谢正安",
+        "pinyin": "Xie Zhengan",
+        "gloss": "a Huizhou tea merchant"
+      }
+    ],
+    "rev": 1,
+    "scope": "Huangshan Maofeng and its history",
+    "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3",
+      "wikipedia-huangshan-maofeng-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan:seed-why",
+    "pageId": "huangshan",
+    "sectionKey": "seed-why",
+    "label": "Why no two old bushes match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic variety of Huangshan landraces",
+    "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan:village-making",
+    "pageId": "huangshan",
+    "sectionKey": "village-making",
+    "label": "How a village does it",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One village account of hand making",
+    "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan:where-it-is",
+    "pageId": "huangshan",
+    "sectionKey": "where-it-is",
+    "label": "A mountain and a city",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The mountain and the wider city named after it",
+    "text": "Huangshan, Yellow Mountain, is a granite range in southern Anhui, and also the name of the city that governs the country around it, Qimen and Taiping included. So Huangshan on a tea can mean the peaks or a wide district of hills. The mountain park is a World Heritage site. Much of the tea that carries the name grows in the lower hills and villages round it, though accounts of Maofeng still count parts of the scenic area itself.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3",
+      "wikipedia-huangshan-maofeng-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huoshan-huangya:cousin",
+    "pageId": "huoshan-huangya",
+    "sectionKey": "cousin",
+    "label": "Not the large leaf yellow",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "huangya",
+        "huoshan"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄大茶",
+        "pinyin": "huang da cha",
+        "gloss": "large yellow tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Huangya against Huangdacha",
+    "text": "The same county name sits on a very different tea, Huoshan Huangdacha, the large yellow made from older leaves and stems. A 2024 study set 12 yellow teas side by side, both Huoshan teas among them. The large yellow stood apart from all the others and had the lowest total polyphenols, while the bud teas and the small leaf teas could not be cleanly told from each other.",
+    "sourceIds": [
+      "zhai-twelve-yellow-teas-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "huoshan-huangya:definition",
     "pageId": "huoshan-huangya",
     "sectionKey": "definition",
@@ -743,224 +934,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Xiaguan Jia Ji tuocha",
     "text": "The name many drinkers meet it on is the Jia Ji tuo cha of the Xiaguan factory, a small bowl shaped cake of raw pu'er that has been made for decades. Here the grade has become part of a product's name, and it points to a recipe as much as to a sorting of leaf.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:beiyuan-history",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "beiyuan-history",
-    "label": "North Park, the Song tribute gardens",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北苑",
-        "pinyin": "Bei Yuan",
-        "gloss": "North Park"
-      },
-      {
-        "original": "凤凰山",
-        "pinyin": "Feng Huang Shan",
-        "gloss": "Phoenix Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
-    "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:end-of-cakes-history",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "end-of-cakes-history",
-    "label": "The order that ended the cakes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The 1391 decree.",
-    "text": "The end came from the Ming founder. In 1391 Zhu Yuanzhang ordered Jianning to stop making dragon rounds, whose kneading and pressing into silver moulds weighed heavily on the people, and to send whole buds instead. He named four kinds of bud tea and set aside five hundred tea households, freed from forced labour, to grow them. Whole leaf tea was already widely drunk by then, and the order put an end to the court's demand for pressed cakes.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:where-it-is",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "where-it-is",
-    "label": "The old seat of northern Fujian",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "建州",
-        "pinyin": "Jianzhou",
-        "gloss": "the Tang prefecture"
-      },
-      {
-        "original": "建宁",
-        "pinyin": "Jianning",
-        "gloss": "the later prefecture name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Position and old name.",
-    "text": "Jian'ou is a county level city of Nanping in northern Fujian, south east of the Wuyi range on the upper Min river. It was once Jianzhou, and the old name Jianning in court records points here too. It is the largest county level area in the province, with wide bamboo forest beside its tea and fruit.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53",
-      "wiki-jianou-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiang-hua-xiang:definition",
-    "pageId": "jiang-hua-xiang",
-    "sectionKey": "definition",
-    "label": "The ginger flower scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jiang-hua-xiang"
-    },
-    "terms": [
-      {
-        "original": "姜花香",
-        "pinyin": "jiang hua xiang",
-        "gloss": "ginger flower fragrance"
-      },
-      {
-        "original": "姜母香",
-        "pinyin": "jiang mu xiang",
-        "gloss": "ginger root fragrance"
-      },
-      {
-        "original": "通天香",
-        "pinyin": "tong tian xiang",
-        "gloss": "fragrance that reaches the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, meaning and the strain named for it",
-    "text": "Jiang Hua Xiang is the ginger flower scent of Phoenix Dancong, one of the ten the trade counts. The flower is the white ginger lily, not the kitchen root. Some lists call the same scent Jiang Mu Xiang, after mature ginger root, for the light warmth some people find in the liquor, while others keep the root and the flower apart as different bushes. Tong Tian Xiang, the scent that reaches the sky, is the strain most often named for it.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiang-hua-xiang:strains",
-    "pageId": "jiang-hua-xiang",
-    "sectionKey": "strains",
-    "label": "Two plants behind one scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jiang-hua-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two strains in one isotope study",
-    "text": "A 2025 study compared twelve Dancong plants and placed two of them under ginger flower: Xia Pu Jiang Xiang and Nan Jiang Xiang. They fell into one group with the orchid plant Zhi Lan Xiang, apart from the gardenia bushes. The measure was the balance of light and heavy atoms in the leaf, which is used to tell where and how a tea grew, so it shows likeness and not family.",
-    "sourceIds": [
-      "liu-isotope-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:beside-yiwu",
-    "pageId": "jiangcheng",
-    "sectionKey": "beside-yiwu",
-    "label": "Next door to Yiwu",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Trade with neighbouring Yiwu",
-    "text": "Jiangcheng borders the old tea mountains of Xishuangbanna on their north side, and some of its leaf crosses that line. One writer on Yiwu noted that terrace tea brought in from Jiangcheng was cheap enough to keep down the price of Yiwu's own. So the two places meet in the market as well as on the map, though the old reputation belongs to Yiwu and its mountains and not to the county next door.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:land",
-    "pageId": "jiangcheng",
-    "sectionKey": "land",
-    "label": "Warm, wet and mixed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "整董",
-        "pinyin": "Zhěngdǒng",
-        "gloss": "Zhengdong town"
-      }
-    ],
-    "rev": 1,
-    "scope": "County-wide climate and crops",
-    "text": "The county lies at the tail end of the Wuliang mountains, falling from about 2,200 metres to river valleys not much above 300. It is warm and wet, near 19 degrees Celsius on average, with around 2,000 mm of rain a year and no frost. Tea is one crop among many here, beside rubber, coffee, rice, corn and bananas. Zhengdong, one of its towns, is home to a herd of about 44 wild Asian elephants.",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:places-why",
-    "pageId": "jiangcheng",
-    "sectionKey": "places-why",
-    "label": "How much can a county explain?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One study of 26 mountains across Pu'er City; not a test of Jiangcheng",
-    "text": "Jiangcheng is a county, not a mountain, so what does a county's name tell you about a tea? A 2024 study asked something close to that. It took raw pu'er from 26 tea mountains across Pu'er City, all made with the same settings, and measured 225 aroma compounds. County turned out to matter more than latitude, longitude or height for the type of aroma a tea had. The authors suspect that is partly people: growers in one county tend their trees in similar ways. Yet all four factors together explained only about 37% of the differences in aroma. The rest has to come from somewhere closer to the leaf, such as the trees themselves and the garden they stand in.",
-    "sourceIds": [
-      "puer-mountain-aroma-2024"
-    ],
     "reviewState": "approved"
   }
 ];

@@ -5,6 +5,127 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "cha-wang-shu",
+    "slug": "cha-wang-shu",
+    "kind": "leaf_grade",
+    "label": "Tea King Tree",
+    "visibility": "public",
+    "nativeName": "茶王树",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition-line",
+        "label": "What it is, in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "definition",
+        "label": "What tea king tree means",
+        "sourceIds": []
+      },
+      {
+        "key": "definition-why",
+        "label": "How a tree gets the title, and loses it",
+        "sourceIds": []
+      },
+      {
+        "key": "harvest",
+        "label": "One tree, very little tea",
+        "sourceIds": []
+      },
+      {
+        "key": "harvest-why",
+        "label": "Why the finished weight is so small",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Tree or garden",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "charcoal-roast",
+    "slug": "charcoal-roast",
+    "kind": "leaf_grade",
+    "label": "Charcoal roast",
+    "visibility": "public",
+    "nativeName": "炭焙",
+    "classOf": "any",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p01",
+      "global-tea-hut-2013-11-p03",
+      "global-tea-hut-2015-01-p19",
+      "graphene-reheat-2025",
+      "qidan-kinetics-2025",
+      "tieguanyin-roast-2021",
+      "wuyi-roast-levels-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A second craft after making",
+        "sourceIds": [
+          "global-tea-hut-2015-01-p19"
+        ]
+      },
+      {
+        "key": "charcoal",
+        "label": "Embers under ash",
+        "sourceIds": [
+          "global-tea-hut-2012-06-p01",
+          "global-tea-hut-2013-11-p03"
+        ]
+      },
+      {
+        "key": "electric",
+        "label": "Charcoal and electric",
+        "sourceIds": [
+          "global-tea-hut-2012-06-p01",
+          "global-tea-hut-2015-01-p19",
+          "graphene-reheat-2025"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From the shop to the farm",
+        "sourceIds": [
+          "global-tea-hut-2013-11-p03",
+          "global-tea-hut-2015-01-p19"
+        ]
+      },
+      {
+        "key": "heat-why",
+        "label": "What a hotter fire trades away",
+        "sourceIds": [
+          "qidan-kinetics-2025",
+          "tieguanyin-roast-2021"
+        ]
+      },
+      {
+        "key": "theanine-why",
+        "label": "Where the theanine goes",
+        "sourceIds": [
+          "qidan-kinetics-2025",
+          "tieguanyin-roast-2021",
+          "wuyi-roast-levels-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2015-01-p19",
+          "qidan-kinetics-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "chiang-rai-province",
     "slug": "chiang-rai-province",
     "kind": "major_region",
@@ -814,142 +935,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "de-darjeeling-seasons-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "dark",
-    "slug": "dark",
-    "kind": "tea_family",
-    "label": "Dark tea (hei cha)",
-    "visibility": "public",
-    "nativeName": "黑茶",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What dark tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "why",
-        "label": "Why it was made",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How dark tea is made",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade grew",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Dark tea and age",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing dark tea",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed dark tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "dian-hong",
-    "slug": "dian-hong",
-    "kind": "tea_type",
-    "label": "Dian Hong (Yunnan red)",
-    "visibility": "public",
-    "nativeName": "滇红",
-    "parentId": "red",
-    "madeIn": [
-      "lincang"
-    ],
-    "sourceIds": [
-      "black-tea-assamica-processing-metabolomics-2024",
-      "global-tea-hut-2017-02-p3",
-      "global-tea-hut-2017-08-p21",
-      "paper-dian-hong-war-2020",
-      "zhwiki-dianhong"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Dian Hong is",
-        "sourceIds": []
-      },
-      {
-        "key": "large-leaf",
-        "label": "Why the large leaf matters",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "The tea that was meant to buy guns",
-        "sourceIds": [
-          "paper-dian-hong-war-2020"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "The first batch to London",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p21",
-          "zhwiki-dianhong"
-        ]
-      },
-      {
-        "key": "definition-tcm",
-        "label": "Yang to pu'er's yin",
-        "sourceIds": [
-          "global-tea-hut-2017-02-p3"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How Dian Hong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "making-why",
-        "label": "What the leaf does while it is made",
-        "sourceIds": [
-          "black-tea-assamica-processing-metabolomics-2024"
-        ]
-      },
-      {
-        "key": "old-tree-and-sun-dried",
-        "label": "Old-tree and sun-dried red",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping Dian Hong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Dian Hong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

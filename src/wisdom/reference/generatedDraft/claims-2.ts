@@ -5,6 +5,376 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "alishan:cultivars",
+    "pageId": "alishan",
+    "sectionKey": "cultivars",
+    "label": "The cultivars grown",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青心烏龍",
+        "pinyin": "qīngxīn wūlóng",
+        "gloss": "Qingxin oolong, a cultivar"
+      },
+      {
+        "original": "金萱",
+        "pinyin": "jīnxuān",
+        "gloss": "Jin Xuan, a cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two cultivars most often grown in Alishan; says nothing about any single garden",
+    "text": "Qingxin oolong is the main cultivar, and it is the one people most often mean by classic Alishan, with orchid-like or osmanthus-like fragrance and lasting sweetness. Jin Xuan, the milky cultivar also sold as TTES No. 12, is grown too, mostly on the lower and middle ground. Which cultivar a tea is, and how high it grew, changes the cup more than the name Alishan does.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two cultivars most often grown in Alishan; says nothing about any single garden",
+        "text": "Qingxin oolong is the main cultivar, and it is the one people most often mean by classic Alishan, with orchid-like or osmanthus-like fragrance and lasting sweetness. Jin Xuan, the milky cultivar also sold as TTES No. 12, is grown too, mostly on the lower and middle ground. Which cultivar a tea is, and how high it grew, changes the cup more than the name Alishan does.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "alishan:on-a-label",
+    "pageId": "alishan",
+    "sectionKey": "on-a-label",
+    "label": "Alishan on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "阿里山",
+        "pinyin": "Ālǐshān",
+        "gloss": "Ali Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the name Alishan is used on labels and what a fuller claim looks like",
+    "text": "Alishan on a label is a market name that covers a lot of ground, and it does not say which township, garden or height the tea came from. Tea from outside Taiwan, including high-altitude oolong from other countries, is sometimes sold as Alishan, so a bare name with no garden, height or cultivar is the weaker claim. Fenqihu is a related case: it is a tourist town with only a few tea gardens, and much tea sold under its name comes from nearby areas such as Shizhuo. A named village, a stated height and a cultivar make the fuller claim.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the name Alishan is used on labels and what a fuller claim looks like",
+        "text": "Alishan on a label is a market name that covers a lot of ground, and it does not say which township, garden or height the tea came from. Tea from outside Taiwan, including high-altitude oolong from other countries, is sometimes sold as Alishan, so a bare name with no garden, height or cultivar is the weaker claim. Fenqihu is a related case: it is a tourist town with only a few tea gardens, and much tea sold under its name comes from nearby areas such as Shizhuo. A named village, a stated height and a cultivar make the fuller claim.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "alishan:sub-areas",
+    "pageId": "alishan",
+    "sectionKey": "sub-areas",
+    "label": "Townships and sub-areas",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梅山",
+        "pinyin": "Méishān",
+        "gloss": "Meishan Township"
+      },
+      {
+        "original": "竹崎",
+        "pinyin": "Zhúqí",
+        "gloss": "Zhuqi Township"
+      },
+      {
+        "original": "阿里山鄉",
+        "pinyin": "Ālǐshān xiāng",
+        "gloss": "Alishan Township"
+      },
+      {
+        "original": "石棹",
+        "pinyin": "Shízhuō",
+        "gloss": "Shizhuo, a sub-area"
+      }
+    ],
+    "rev": 2,
+    "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
+    "text": "The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
+    "sourceIds": [
+      "wikipedia-zh-gaoshan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
+        "text": "The tea area is wider than Alishan Township. Tea grows in three townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
+        "text": "The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-28C35F2D9EC359ACDC8DD789"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "alishan:where-it-is",
+    "pageId": "alishan",
+    "sectionKey": "where-it-is",
+    "label": "Where Alishan is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "阿里山",
+        "pinyin": "Ālǐshān",
+        "gloss": "Ali Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where the Alishan tea area is and the range of heights quoted for its gardens; not a statement about any one garden",
+    "text": "Alishan is a mountain range and tea area in Chiayi County, in the southwest of central Taiwan. It is one of the three best known high mountain tea areas on the island, with Lishan and Shanlinxi. Its gardens sit on the western and southern slopes, mostly at about 1,000 to 1,600 metres, though places quote the range differently, from about 700 up to 1,800 metres. On a tea record, Alishan names the mountain area. The county is Chiayi, and some records file Alishan under Nantou, which is not where it is.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where the Alishan tea area is and the range of heights quoted for its gardens; not a statement about any one garden",
+        "text": "Alishan is a mountain range and tea area in Chiayi County, in the southwest of central Taiwan. It is one of the three best known high mountain tea areas on the island, with Lishan and Shanlinxi. Its gardens sit on the western and southern slopes, mostly at about 1,000 to 1,600 metres, though places quote the range differently, from about 700 up to 1,800 metres. On a tea record, Alishan names the mountain area. The county is Chiayi, and some records file Alishan under Nantou, which is not where it is.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "alishan:why-people-value-it",
+    "pageId": "alishan",
+    "sectionKey": "why-people-value-it",
+    "label": "Why people value Alishan tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "阿里山",
+        "pinyin": "Ālǐshān",
+        "gloss": "Ali Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the trade says about Alishan high mountain oolong as a style of place: climate, slow growth, light oxidation; general, not any one lot",
+    "text": "Alishan matters to a buyer for its air and its approachability. Cloud and fog cover the gardens for much of the day, the sun is filtered, and nights are cool, so the leaf grows slowly and comes out thick and soft with little bitterness. The trade explains the cup this way: sweet, smooth and light in astringency, with a floral aroma that lasts through many infusions. Most Alishan tea is lightly oxidised, ball-rolled oolong with little or no roast. It is often the first high mountain oolong people try, and the style most buyers picture when they say high mountain tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the trade says about Alishan high mountain oolong as a style of place: climate, slow growth, light oxidation; general, not any one lot",
+        "text": "Alishan matters to a buyer for its air and its approachability. Cloud and fog cover the gardens for much of the day, the sun is filtered, and nights are cool, so the leaf grows slowly and comes out thick and soft with little bitterness. The trade explains the cup this way: sweet, smooth and light in astringency, with a floral aroma that lasts through many infusions. Most Alishan tea is lightly oxidised, ball-rolled oolong with little or no roast. It is often the first high mountain oolong people try, and the style most buyers picture when they say high mountain tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anhua-dark:ageing",
+    "pageId": "anhua-dark",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing Anhua tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Anhua tea is kept for years and said to improve: the liquor turns redder and the taste sweeter and mellower, with a fuller scent. No agreed count of years marks it as aged. Keep it clean, dry and aired, away from mould and other smells.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anhua dark tea style kit",
+        "text": "Anhua tea is kept for years and said to improve: the liquor turns redder and the taste sweeter and mellower, with a fuller scent. No agreed count of years marks it as aged. Keep it clean, dry and aired, away from mould and other smells.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anhua-dark:brewing",
+    "pageId": "anhua-dark",
+    "sectionKey": "brewing",
+    "label": "Brewing Anhua tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Anhua dark tea style kit",
+    "text": "Anhua tea takes water at a full boil, ideally in a thick clay pot that keeps the heat in. Use about 5 to 6 grams to 100 ml, eased off the brick just before you brew. Rinse once or twice, quickly. Start with 10 to 30 seconds; a tight or old brick can take the longer end at first, and once the leaf loosens after the second steep, pour faster. Then add about 10 seconds each round. A good Fu brick or Qian Liang gives ten infusions or more.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anhua dark tea style kit",
+        "text": "In a small pot or gaiwan, use water at the boil and start with a steep of about 15 to 30 seconds, a little longer each round. Pressed and aged Anhua tea is also commonly simmered in a pot.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Anhua dark tea style kit",
+        "text": "Anhua tea takes water at a full boil, ideally in a thick clay pot that keeps the heat in. Use about 5 to 6 grams to 100 ml, eased off the brick just before you brew. Rinse once or twice, quickly. Start with 10 to 30 seconds; a tight or old brick can take the longer end at first, and once the leaf loosens after the second steep, pour faster. Then add about 10 seconds each round. A good Fu brick or Qian Liang gives ten infusions or more.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anhua-dark:common-impressions",
+    "pageId": "anhua-dark",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Pine smoke or pine resin above all, a sweet taste and aftertaste, and a mellow, thick, smooth cup; a liquor from yellow and orange to orange-red. Young tea is often smokier in the first infusions and a little bitter, sweetening as the infusions go on.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anhua dark tea style kit",
+        "text": "Pine smoke or pine resin above all, a sweet taste and aftertaste, and a mellow, thick, smooth cup; a liquor from yellow and orange to orange-red. Young tea is often smokier in the first infusions and a little bitter, sweetening as the infusions go on.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anhua-dark:definition",
+    "pageId": "anhua-dark",
+    "sectionKey": "definition",
+    "label": "What Anhua dark tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "安化黑茶",
+        "pinyin": "ānhuà hēichá",
+        "gloss": "Anhua dark tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Anhua dark tea comes from Anhua County, a mountain county on the Zi river in north-central Hunan, under the city of Yiyang. Its name is a protected origin product in China, so it is tied to a defined place of making. Anhua is widely named as the main home of dark tea in China, and as a starting point of the old tea routes to the north-west.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anhua dark tea style kit",
+        "text": "Anhua dark tea comes from Anhua County, a mountain county on the Zi river in north-central Hunan, under the city of Yiyang. Its name is a protected origin product in China, so it is tied to a defined place of making. Anhua is widely named as the main home of dark tea in China, and as a starting point of the old tea routes to the north-west.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anhua-dark:family",
     "pageId": "anhua-dark",
     "sectionKey": "family",
@@ -587,363 +957,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhui:places-inside",
-    "pageId": "anhui",
-    "sectionKey": "places-inside",
-    "label": "The places inside Anhui",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄山",
-        "pinyin": "Huángshān",
-        "gloss": "Yellow Mountain"
-      },
-      {
-        "original": "祁门",
-        "pinyin": "Qímén",
-        "gloss": "Qimen"
-      },
-      {
-        "original": "六安",
-        "pinyin": "Lù'ān",
-        "gloss": "Lu'an"
-      }
-    ],
-    "rev": 1,
-    "scope": "Four main tea areas of Anhui and the tea each gives",
-    "text": "Four areas hold most of the fame. Huangshan, in the south, gives Huangshan Maofeng, a green tea with fine down on slightly curled leaf. Taiping, now part of the Huangshan area, gives Taiping Houkui, a long, flat green tea. Qimen, in the south-west, gives Keemun. Lu'an, in the west, gives Lu'an Guapian, a green tea made from single leaves with no bud and no stem, which is why it looks like a melon seed. Each of these is a separate tea with its own method, and none is a grade of another.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Four main tea areas of Anhui and the tea each gives",
-        "text": "Four areas hold most of the fame. Huangshan, in the south, gives Huangshan Maofeng, a green tea with fine down on slightly curled leaf. Taiping, now part of the Huangshan area, gives Taiping Houkui, a long, flat green tea. Qimen, in the south-west, gives Keemun. Lu'an, in the west, gives Lu'an Guapian, a green tea made from single leaves with no bud and no stem, which is why it looks like a melon seed. Each of these is a separate tea with its own method, and none is a grade of another.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhui:where-it-is",
-    "pageId": "anhui",
-    "sectionKey": "where-it-is",
-    "label": "Where Anhui is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "安徽",
-        "pinyin": "Ānhuī",
-        "gloss": "Anhui"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Anhui lies and which parts grow tea",
-    "text": "Anhui is a province in eastern China, inland from the coast and crossed by the Yangtze. Tea is grown only in its south and west, in the hills and mountains: the Huangshan range and the country around it in the south, and the Dabie Mountains in the west. The flat north of the province grows none. Most Anhui tea sits in a few separate pockets, each with its own famous tea, so the name Anhui on a label says less than the name of the county or mountain does.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where Anhui lies and which parts grow tea",
-        "text": "Anhui is a province in eastern China, inland from the coast and crossed by the Yangtze. Tea is grown only in its south and west, in the hills and mountains: the Huangshan range and the country around it in the south, and the Dabie Mountains in the west. The flat north of the province grows none. Most Anhui tea sits in a few separate pockets, each with its own famous tea, so the name Anhui on a label says less than the name of the county or mountain does.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anji-bai-cha:albino-why",
-    "pageId": "anji-bai-cha",
-    "sectionKey": "albino-why",
-    "label": "Why the leaf turns white",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "anji-bai-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Mechanism of periodic albinism in Bai Ye No. 1",
-    "text": "In the cold the young leaf cannot finish building its chloroplasts, the green bodies that carry chlorophyll. A 2011 study looked inside the cells at the white stage. The etioplast, the pale forerunner, had stalled on its way to becoming a chloroplast, and the stacked membranes where most chlorophyll sits were damaged. Enzymes that break down protein grew more active, which the authors suggest may be why free amino acids pile up. Warmth lets the chloroplasts recover and the green returns, and a 2017 study found free amino acids, theanine among them, falling as it did.",
-    "sourceIds": [
-      "li-anji-metabolites-2015",
-      "li-white-leaf-proteome-2011",
-      "xu-anji-acetylome-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mechanism of periodic albinism in Bai Ye No. 1",
-        "text": "In the cold the young leaf cannot finish building its chloroplasts, the green bodies that carry chlorophyll. A 2011 study looked inside the cells at the white stage. The etioplast, the pale forerunner, had stalled on its way to becoming a chloroplast, and the stacked membranes where most chlorophyll sits were damaged. Enzymes that break down protein grew more active, which the authors suggest may be why free amino acids pile up. Warmth lets the chloroplasts recover and the green returns, and a 2017 study found free amino acids, theanine among them, falling as it did.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: All three studies opened; protein breakdown kept as the authors suggestion",
-        "evidenceIds": [
-          "EVIDENCE-8845CB7CA82465B9948DECB6",
-          "EVIDENCE-606D5FC498CA61BD61260D03",
-          "EVIDENCE-539368E681C9582F3F82769B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anji-bai-cha:definition",
-    "pageId": "anji-bai-cha",
-    "sectionKey": "definition",
-    "label": "A white leaf, a green tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "anji-bai-cha"
-    },
-    "terms": [
-      {
-        "original": "白叶一号",
-        "pinyin": "Bai Ye Yi Hao",
-        "gloss": "White Leaf No. 1"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity and the name",
-    "text": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family.",
-    "sourceIds": [
-      "anji-bai-cha-wikipedia-zh",
-      "xu-anji-acetylome-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Identity and the name",
-        "text": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study gives the cultivar name and green tea use; process quoted from encyclopedia",
-        "evidenceIds": [
-          "EVIDENCE-D8E66233E4ECEE0AAD988367",
-          "EVIDENCE-BCEFC7A6FBC40492F3424D30"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anji-bai-cha:notice",
-    "pageId": "anji-bai-cha",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "anji-bai-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sensory character and amino acids",
-    "text": "People often notice a pale green liquor and a brisk, savoury cup, the side of green tea that the white leaf's extra amino acids favour.",
-    "sourceIds": [
-      "li-anji-metabolites-2015"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sensory character and amino acids",
-        "text": "People often notice a pale green liquor and a brisk, savoury cup, the side of green tea that the white leaf's extra amino acids favour.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2015 study ties brisk taste to high amino acids",
-        "evidenceIds": [
-          "EVIDENCE-8398C4968D60CDC3174ABD0A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anji-bai-cha:origin-history",
-    "pageId": "anji-bai-cha",
-    "sectionKey": "origin-history",
-    "label": "One wild bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "anji-bai-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Discovery and mother tree",
-    "text": "The plant goes back to a single wild bush with white shoots, found by local farm workers in Daxi village, Tianhuangping, in the hills of Anji, and multiplied from there. Accounts put the find in the 1970s or in 1982. Visitors are still taken to a mother tree above the valley, which local people say is more than 1,000 years old. That age is a local claim and not a measurement.",
-    "sourceIds": [
-      "anji-bai-cha-wikipedia-zh",
-      "global-tea-hut-2019-07-p31",
-      "wikipedia-en-anji-bai-cha-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Discovery and mother tree",
-        "text": "The plant goes back to a single wild bush with white shoots, found by local farm workers in Daxi village, Tianhuangping, in the hills of Anji, and multiplied from there. Accounts put the find in the 1970s or in 1982. Visitors are still taken to a mother tree above the valley, which local people say is more than 1,000 years old. That age is a local claim and not a measurement.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three accounts opened; date dispute and age claim both stated plainly",
-        "evidenceIds": [
-          "EVIDENCE-B1513CF942F77B6C2AC1D170",
-          "EVIDENCE-1BC9C96F123CA8158D740DD8",
-          "EVIDENCE-6904B935DF3F657B126F61E6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anji-bai-cha:season",
-    "pageId": "anji-bai-cha",
-    "sectionKey": "season",
-    "label": "A short white spring",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "anji-bai-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Temperature and picking window",
-    "text": "The colour follows the weather. When the buds open in early spring below about 20 degrees Celsius, the leaves pale from light green to white. They stay that way for about two weeks, and once it is warmer than about 22 degrees they turn as green as any other tea. The pale leaf is what makers want, so the picking season is short, about a month in spring.",
-    "sourceIds": [
-      "anji-bai-cha-wikipedia-zh",
-      "li-white-leaf-proteome-2011"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Temperature and picking window",
-        "text": "The colour follows the weather. When the buds open in early spring below about 20 degrees Celsius, the leaves pale from light green to white. They stay that way for about two weeks, and once it is warmer than about 22 degrees they turn as green as any other tea. The pale leaf is what makers want, so the picking season is short, about a month in spring.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Temperatures and two weeks quoted from the 2011 study",
-        "evidenceIds": [
-          "EVIDENCE-5DBEE76DB445DFCC78309B57",
-          "EVIDENCE-8D759E6E1F8C512DDEDEAD77"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anji-county-zhejiang:gardens-and-birds-why",
-    "pageId": "anji-county-zhejiang",
-    "sectionKey": "gardens-and-birds-why",
-    "label": "What the land around a garden does",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anji"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Bird diversity in 30 Anji tea plantations.",
-    "text": "A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there. ",
-    "sourceIds": [
-      "anji-birds-2023"
-    ],
-    "reviewState": "pending",
-    "pendingText": "A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there.",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bird diversity in 30 Anji tea plantations.",
-        "text": "A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there. ",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened: 30 gardens, 37 species, landscape measures dominant",
-        "evidenceIds": [
-          "EVIDENCE-1E7F5181941EFC2F10957274",
-          "EVIDENCE-0FDE7AE160F104AB931F47F6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anji-county-zhejiang:mother-bush",
-    "pageId": "anji-county-zhejiang",
-    "sectionKey": "mother-bush",
-    "label": "The old bush above Daxi",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白茶祖",
-        "pinyin": "bai cha zu",
-        "gloss": "the white tea ancestor"
-      }
-    ],
-    "rev": 1,
-    "scope": "The mother plant of the county white leaf tea; age disputed.",
-    "text": "Anji Baicha, the pale leaved green tea that carries the county name, is traced to a single mother bush in the Daxi hills, about 800 metres up. Tea travellers make the climb to drink beneath it. Local people give it more than a thousand years, while a Chinese account gives it about 150, so its age is better left open. The Anji Baicha grown today descends from that one plant.",
-    "sourceIds": [
-      "global-tea-hut-2019-07-p31",
-      "wiki-anji-county-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The mother plant of the county white leaf tea; age disputed.",
-        "text": "Anji Baicha, the pale leaved green tea that carries the county name, is traced to a single mother bush in the Daxi hills, about 800 metres up. Tea travellers make the climb to drink beneath it. Local people give it more than a thousand years, while a Chinese account gives it about 150, so its age is better left open. The Anji Baicha grown today descends from that one plant.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height and 150 years in the county article, 1000 year claim and descent in the magazine",
-        "evidenceIds": [
-          "EVIDENCE-6904B935DF3F657B126F61E6",
-          "EVIDENCE-E006D03C6612019BF24726B6",
-          "EVIDENCE-A2594533686D8B6459BB6FEF"
-        ]
       }
     ],
     "pageVisibility": "public"

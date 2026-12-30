@@ -5,6 +5,268 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "da-ye-zhong:parentage-why",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "parentage-why",
+    "label": "Pools and wild cousins",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Gene pools and hybridisation in old Yunnan trees",
+    "text": "A 2024 study read 469 old trees from 26 Yunnan populations and sorted the cultivated ones into three gene pools, Puer, Lincang and Xishuangbanna, which matched where they stand. The authors suggest that tea was domesticated separately in each. The wall between tea and its wild relatives turned out to be leaky: about one in ten of the old trees was a hybrid with Camellia taliensis, a wild cousin. So an old Yunnan garden is a mixed population, where neighbouring trees can carry different ancestry, and that is part of why old garden leaf looks so uneven.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Gene pools and hybridisation in old Yunnan trees",
+        "text": "A 2024 study read 469 old trees from 26 Yunnan populations and sorted the cultivated ones into three gene pools, Puer, Lincang and Xishuangbanna, which matched where they stand. The authors suggest that tea was domesticated separately in each. The wall between tea and its wild relatives turned out to be leaky: about one in ten of the old trees was a hybrid with Camellia taliensis, a wild cousin. So an old Yunnan garden is a mixed population, where neighbouring trees can carry different ancestry, and that is part of why old garden leaf looks so uneven.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the abstract; agrees with the live Yunnan page.",
+        "evidenceIds": [
+          "EVIDENCE-ED7FDD1D8FEDAFBD3BC02D65"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-ye-zhong:plant",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "plant",
+    "label": "The plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit, leaf size and what it does and does not indicate",
+    "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Habit, leaf size and what it does and does not indicate",
+        "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf and trunk points checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-58E15C0EFC001E5F9A273EDC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-ye-zhong:relatives",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "relatives",
+    "label": "Look-alikes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
+    "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-06-p19",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
+        "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Citation corrected to the article that has the Yibang quote.",
+        "evidenceIds": [
+          "EVIDENCE-F6B6F316389D0846A032770C",
+          "EVIDENCE-570360239E9CE39818947181",
+          "EVIDENCE-A342B14A37B3376860ED1BB3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-yeh-oolong:breeding-history",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "breeding-history",
+    "label": "A mother of the station plants",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Da Yeh Oolong in Taiwan tea breeding",
+    "text": "Under Japanese rule it was one of four local bushes recommended to farmers, beside Qing Xin, Qing Xin Da Mao and Ying Zhi Hong Xin. From 1945 it served as a mother plant in crossing. With the Indian tea Jaipuri as father it gave station numbers 2 and 11, both listed for black tea among other kinds. It also stands further back in the family of Bai Lu, number 17, and Ying Xiang, number 20.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Da Yeh Oolong in Taiwan tea breeding",
+        "text": "Under Japanese rule it was one of four local bushes recommended to farmers, beside Qing Xin, Qing Xin Da Mao and Ying Zhi Hong Xin. From 1945 it served as a mother plant in crossing. With the Indian tea Jaipuri as father it gave station numbers 2 and 11, both listed for black tea among other kinds. It also stands further back in the family of Bai Lu, number 17, and Ying Xiang, number 20.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1, note and discussion opened",
+        "evidenceIds": [
+          "EVIDENCE-6BD854E7A05FDD0776A87ADB",
+          "EVIDENCE-AAC433447262BF35DA5BD0D3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-yeh-oolong:definition",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "definition",
+    "label": "Big leaf, small leaf family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [
+      {
+        "original": "大葉烏龍",
+        "pinyin": "da ye wu long",
+        "gloss": "big leaf oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The landrace Da Yeh Oolong in Taiwan",
+    "text": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The landrace Da Yeh Oolong in Taiwan",
+        "text": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1 and discussion opened",
+        "evidenceIds": [
+          "EVIDENCE-C577487DEF2084B39769AD25",
+          "EVIDENCE-B2DD21943F67AFFDE205AA9C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-yeh-oolong:names",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "names",
+    "label": "One name, several bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [
+      {
+        "original": "大葉",
+        "pinyin": "da ye",
+        "gloss": "big leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Plants sharing the big leaf name in Taiwan",
+    "text": "The words big leaf travel. The station collection holds two separate plants filed as Da Ye Oolong, and others named big leaf oolong after Ruisui, Wenshan and Linkou. The Wuyi bush grown in the north is also sometimes called Da Ye, though it is a different plant and only its leaf is larger than its neighbours'. A label that says only Da Ye has not said which.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p7",
+      "lee-its2-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Plants sharing the big leaf name in Taiwan",
+        "text": "The words big leaf travel. The station collection holds two separate plants filed as Da Ye Oolong, and others named big leaf oolong after Ruisui, Wenshan and Linkou. The Wuyi bush grown in the north is also sometimes called Da Ye, though it is a different plant and only its leaf is larger than its neighbours'. A label that says only Da Ye has not said which.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Lee 2017 Table 1 and Global Tea Hut p9 opened",
+        "evidenceIds": [
+          "EVIDENCE-6EF92B461FD6A2DF88CE406A",
+          "EVIDENCE-5274322C5D58EDCBC8759F40"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "dali:grown-in-dali",
+    "pageId": "dali",
+    "sectionKey": "grown-in-dali",
+    "label": "Tea grown in Dali",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理",
+        "pinyin": "Dàlǐ",
+        "gloss": "Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
+    "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
+        "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "dali:on-a-label",
     "pageId": "dali",
     "sectionKey": "on-a-label",
@@ -674,283 +936,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "Phoenix Dancong style kit",
         "text": "The leaf is withered in the sun and cooled indoors, then shaken and rested in rounds; this is the step that bruises the leaf edge and builds the scent. It is fixed fast at high heat in a hot pan or drum, rolled into strips, dried, and roasted again as it is refined, sometimes over more than one round. Charcoal is the traditional fire. The roast is a main difference between teas: a light roast keeps the floral scent bright, a heavier one gives a deeper, sweeter cup with caramel in it.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:mi-lan-xiang",
-    "pageId": "dancong",
-    "sectionKey": "mi-lan-xiang",
-    "label": "Mi Lan Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "mi",
-        "lan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蜜兰香",
-        "pinyin": "mìlán xiāng",
-        "gloss": "honey orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of the most widely made, often named as a good first Dancong. It is described as honey-sweet with an orchid scent, with a cooked sweet potato note, and a liquor from golden amber to orange-red, depending on the roast. The one name covers a range of teas.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of the most widely made, often named as a good first Dancong. It is described as honey-sweet with an orchid scent, with a cooked sweet potato note, and a liquor from golden amber to orange-red, depending on the roast. The one name covers a range of teas.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:mother-tree",
-    "pageId": "dancong",
-    "sectionKey": "mother-tree",
-    "label": "Mother tree",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "母树",
-        "pinyin": "mǔshù",
-        "gloss": "mother tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mu shu, mother tree",
-    "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mu shu, mother tree",
-        "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft; restates dancong:name and phoenix-mountain:old-trees (little leaf, younger offspring).",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:mother-tree-history",
-    "pageId": "dancong",
-    "sectionKey": "mother-tree-history",
-    "label": "The Song emperor's tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宋种",
-        "pinyin": "sòngzhǒng",
-        "gloss": "of the Song"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Song Zhong legend and the mountain's old trees",
-    "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
-    "sourceIds": [
-      "phoenix-mountain-wiki",
-      "song-zhong-legend"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Song Zhong legend and the mountain's old trees",
-        "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:30 ('Okay, let's ship these') on the five chip kinds, thread Create a tea writing schema. History chip; legend told as legend (Rishi Tea), old-tree count from Wikipedia, Phoenix Mountain (Chaozhou).",
-        "evidenceIds": [
-          "EVIDENCE-79D84092FA38865C2B2573A5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:name",
-    "pageId": "dancong",
-    "sectionKey": "name",
-    "label": "Single bush",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "单丛",
-        "pinyin": "dāncóng",
-        "gloss": "single bush"
-      },
-      {
-        "original": "单枞",
-        "pinyin": "dāncōng",
-        "gloss": "single bush, other spelling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:notice-aged",
-    "pageId": "dancong",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Dancong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What people often notice in aged Dancong",
-    "text": "A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood or dried fruit, and a deeper amber liquor.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What people often notice in aged Dancong",
-        "text": "A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood or dried fruit, and a deeper amber liquor.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:old-bushes",
-    "pageId": "dancong",
-    "sectionKey": "old-bushes",
-    "label": "Old bushes and Song tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老丛",
-        "pinyin": "lǎocóng",
-        "gloss": "old bush"
-      },
-      {
-        "original": "宋种",
-        "pinyin": "sòngzhǒng",
-        "gloss": "Song variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Old bushes, laocong, are prized for depth and a lasting sweetness, and give little leaf; no age is agreed for when a bush counts as old. Song variety, songzhong, is a market label for the oldest named lines, Huangzhi above all, not a proven age. A legend gives the old trees their name: the last Song emperor, fleeing as a boy, was given tea on the mountain by a phoenix.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Old bushes, laocong, are prized for depth and a lasting sweetness, and give little leaf; no age is agreed for when a bush counts as old. Song variety, songzhong, is a market label for the oldest named lines, Huangzhi above all, not a proven age. A legend gives the old trees their name: the last Song emperor, fleeing as a boy, was given tea on the mountain by a phoenix.",
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
         "evidenceIds": []

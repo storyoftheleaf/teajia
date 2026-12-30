@@ -5,6 +5,539 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "sencha:steaming-why",
+    "pageId": "sencha",
+    "sectionKey": "steaming-why",
+    "label": "How long the steam runs",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "深蒸し",
+        "pinyin": "fukamushi",
+        "gloss": "deep steamed"
+      },
+      {
+        "original": "浅蒸し",
+        "pinyin": "asamushi",
+        "gloss": "lightly steamed"
+      }
+    ],
+    "rev": 1,
+    "scope": "effect of steaming time",
+    "text": "Steaming time is the maker's largest lever. An ordinary steam lasts under a minute, a deep steam, called fukamushi, up to about two. Longer steam softens the leaf so that rolling breaks it more, and broken cell walls give up their contents faster: the liquor turns deeper green and cloudier, the body richer, and the dry tea finer and more crumbled. Shorter steam keeps the needles whole, the liquor clear and the aroma stronger. Makers choose by the leaf in front of them: leaf that grew in strong sun and runs coarse or bitter is often given the longer steam.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p29"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "effect of steaming time",
+        "text": "Steaming time is the maker's largest lever. An ordinary steam lasts under a minute, a deep steam, called fukamushi, up to about two. Longer steam softens the leaf so that rolling breaks it more, and broken cell walls give up their contents faster: the liquor turns deeper green and cloudier, the body richer, and the dry tea finer and more crumbled. Shorter steam keeps the needles whole, the liquor clear and the aroma stronger. Makers choose by the leaf in front of them: leaf that grew in strong sun and runs coarse or bitter is often given the longer steam.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles read in full",
+        "evidenceIds": [
+          "EVIDENCE-EE9A63A9E5CF894BCC849AAD",
+          "EVIDENCE-29EA1F2103C9E8E1C1EB3303"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shai-hong:ageing",
+    "pageId": "shai-hong",
+    "sectionKey": "ageing",
+    "label": "Keeping Shai Hong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "shai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Red tea from Yunnan sold as Shai Hong",
+    "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Red tea from Yunnan sold as Shai Hong",
+        "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
+        "approvedAt": "2026-11-30",
+        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shai-hong:definition",
+    "pageId": "shai-hong",
+    "sectionKey": "definition",
+    "label": "What Shai Hong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "shai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
+      }
+    ],
+    "rev": 1,
+    "scope": "Red tea from Yunnan sold as Shai Hong",
+    "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Red tea from Yunnan sold as Shai Hong",
+        "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
+        "approvedAt": "2026-11-30",
+        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shai-hong:making",
+    "pageId": "shai-hong",
+    "sectionKey": "making",
+    "label": "How Shai Hong is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "shai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Red tea from Yunnan sold as Shai Hong",
+    "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Red tea from Yunnan sold as Shai Hong",
+        "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
+        "approvedAt": "2026-11-30",
+        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shan-lin-xi-nantou:altitude-why",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "altitude-why",
+    "label": "What height does to the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shan lin xi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Altitude chemistry from trials outside Taiwan",
+    "text": "Two trials in China show what height changes in a tea leaf. In Fujian, a study of two cultivars grown at 86, 256 and 880 metres found flavonoids, catechins among them, falling as the gardens rose, while most amino acids climbed. The lowest garden's leaf had between two and 2.6 times as much of the compound catechin as the highest. A 2025 study of six oolong cultivars found more free amino acids in high grown leaf in five of them, while the separate catechins moved differently from one cultivar to the next. Catechins bring bitterness and amino acids a savoury sweetness, so height tends toward a softer tea, and the cultivar decides how far.",
+    "sourceIds": [
+      "plants-altitude-2025",
+      "wang-altitude-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Altitude chemistry from trials outside Taiwan",
+        "text": "Two trials in China show what height changes in a tea leaf. In Fujian, a study of two cultivars grown at 86, 256 and 880 metres found flavonoids, catechins among them, falling as the gardens rose, while most amino acids climbed. The lowest garden's leaf had between two and 2.6 times as much of the compound catechin as the highest. A 2025 study of six oolong cultivars found more free amino acids in high grown leaf in five of them, while the separate catechins moved differently from one cultivar to the next. Catechins bring bitterness and amino acids a savoury sweetness, so height tends toward a softer tea, and the cultivar decides how far.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes, the 2.63 and 2.02 ratios and the five of six result checked in both studies",
+        "evidenceIds": [
+          "EVIDENCE-6CB0901C0A8B26E115A05AF9",
+          "EVIDENCE-0B506B1746ED07B6E488FCE6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shan-lin-xi-nantou:definition",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "definition",
+    "label": "The fir forest stream",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shan lin xi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "杉林溪",
+        "pinyin": "Shan Lin Xi",
+        "gloss": "fir forest stream"
+      },
+      {
+        "original": "大鞍里",
+        "pinyin": "Da An Li",
+        "gloss": "Daan village of Zhushan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, location, park against tea area",
+    "text": "Shan Lin Xi reads as the stream of the fir forest. It is a high valley in Zhushan Township, at the far end of the mountain road that climbs past Xitou. The name is used both for a forest park at about 1,600 metres and for the wider tea area on the slopes around, so a tea labelled Shan Lin Xi need not come from inside the park. It is a place name and says nothing about cultivar or roast.",
+    "sourceIds": [
+      "wiki-slx-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, location, park against tea area",
+        "text": "Shan Lin Xi reads as the stream of the fir forest. It is a high valley in Zhushan Township, at the far end of the mountain road that climbs past Xitou. The name is used both for a forest park at about 1,600 metres and for the wider tea area on the slopes around, so a tea labelled Shan Lin Xi need not come from inside the park. It is a place name and says nothing about cultivar or roast.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location and height quoted from the refetched entry; tea area agreed on the live Nantou page",
+        "evidenceIds": [
+          "EVIDENCE-219337BDB2DD78F44F46F612",
+          "EVIDENCE-BCAB941435E46E17F38FE526"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shan-lin-xi-nantou:history",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "history",
+    "label": "Loggers first",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shan lin xi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How the valley opened",
+    "text": "Before it was a name on tea, Shan Lin Xi was worked for timber. The valley had a work shed of the northern logging section of the Alishan forest, and hikers crossing between Xitou and Alishan camped there. In 1973 a company leased state land, widened the forest track from Xitou into a two lane road, and opened the park in 1979. From the 1970s Taiwan's oolong gardens were also moving uphill.",
+    "sourceIds": [
+      "gth-mountain-pass-2019",
+      "wiki-slx-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the valley opened",
+        "text": "Before it was a name on tea, Shan Lin Xi was worked for timber. The valley had a work shed of the northern logging section of the Alishan forest, and hikers crossing between Xitou and Alishan camped there. In 1973 a company leased state land, widened the forest track from Xitou into a two lane road, and opened the park in 1979. From the 1970s Taiwan's oolong gardens were also moving uphill.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1973 and 1979 checked in the refetched entry",
+        "evidenceIds": [
+          "EVIDENCE-775887E8A185AD3EA61DA129",
+          "EVIDENCE-CA77A9A6CA6C47B2726BA27E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shan-lin-xi-nantou:land",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "land",
+    "label": "Afternoon fog",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shan lin xi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "高山茶",
+        "pinyin": "gao shan cha",
+        "gloss": "high mountain tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Landform and weather",
+    "text": "The valley is a small flat on the upper Jiazouliao stream, among cliffs of sandstone with waterfalls cut into the rock. The single road in runs deep into the mountains and often fogs over after midday. The gardens belong with Taiwan's high mountain tea, a name generally used for tea grown at 1,000 metres or above.",
+    "sourceIds": [
+      "wiki-slx-zh",
+      "wiki-taiwan-tea-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Landform and weather",
+        "text": "The valley is a small flat on the upper Jiazouliao stream, among cliffs of sandstone with waterfalls cut into the rock. The single road in runs deep into the mountains and often fogs over after midday. The gardens belong with Taiwan's high mountain tea, a name generally used for tea grown at 1,000 metres or above.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fog, sandstone and the 1,000 metre line quoted",
+        "evidenceIds": [
+          "EVIDENCE-D1B654EBD80FB678CF00A1F2",
+          "EVIDENCE-9477C29AAE53B2E722292B01"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shan-lin-xi-nantou:tea",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "tea",
+    "label": "Qingxin at height",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shan lin xi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青心乌龙",
+        "pinyin": "qing xin wu long",
+        "gloss": "green heart oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivar and making style usual here",
+    "text": "The bush most tied to high ground in Taiwan is Qing Xin, a delicate plant that falls sick easily in the lowlands. High gardens get less sun, and growers found that such leaf responds well to light oxidation. The making of Shan Lin Xi oolong came from its neighbour, the Dong Ding side of Nantou.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "gth-mountain-pass-2019",
+      "gth-tw-history-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cultivar and making style usual here",
+        "text": "The bush most tied to high ground in Taiwan is Qing Xin, a delicate plant that falls sick easily in the lowlands. High gardens get less sun, and growers found that such leaf responds well to light oxidation. The making of Shan Lin Xi oolong came from its neighbour, the Dong Ding side of Nantou.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened articles; the link to Dong Ding making quoted",
+        "evidenceIds": [
+          "EVIDENCE-27CD46CD567ECB0785F4E816",
+          "EVIDENCE-E42BFECFAAB8827468262289",
+          "EVIDENCE-EA87FEDB903882605037D6F7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shan-qie-ye:definition",
+    "pageId": "shan-qie-ye",
+    "sectionKey": "definition",
+    "label": "A leaf like wild eggplant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shan-qie-ye"
+    },
+    "terms": [
+      {
+        "original": "山茄叶",
+        "pinyin": "shan qie ye",
+        "gloss": "mountain eggplant leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and scent families",
+    "text": "Shan Qie Ye, mountain eggplant leaf, is a Dancong bush named for a leaf that looked to growers like that of a wild eggplant. A local scholar counts it among about twenty-five Phoenix strains named for their leaves, along with pomelo leaf, persimmon leaf and bamboo leaf. The name fixes the leaf and not the scent: different lists put it with cinnamon, with ginger flower, and in a class of its own.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and scent families",
+        "text": "Shan Qie Ye, mountain eggplant leaf, is a Dancong bush named for a leaf that looked to growers like that of a wild eggplant. A local scholar counts it among about twenty-five Phoenix strains named for their leaves, along with pomelo leaf, persimmon leaf and bamboo leaf. The name fixes the leaf and not the scent: different lists put it with cinnamon, with ginger flower, and in a class of its own.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Leaf naming read in the Phoenix Mountain article; the lists differ on scent and the page says so",
+        "evidenceIds": [
+          "EVIDENCE-C51A02282F2BE9C8F22F2EE5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:chen-1992-tasting-history",
+    "pageId": "shen-xiang",
+    "sectionKey": "chen-1992-tasting-history",
+    "label": "A taster’s 1992 shou example",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
+    "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
+        "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
+        "approvedAt": "2026-12-20",
+        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
+        "evidenceIds": [
+          "EVIDENCE-6D272391AFD21C2783F726CF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:definition",
+    "pageId": "shen-xiang",
+    "sectionKey": "definition",
+    "label": "What ginseng aroma means on a tea",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [
+      {
+        "original": "参香",
+        "pinyin": "shēn xiāng",
+        "gloss": "ginseng aroma"
+      }
+    ],
+    "rev": 2,
+    "scope": "What ginseng aroma means on a tea",
+    "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What ginseng aroma means on a tea",
+        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It names a scent, not an ingredient. No ginseng goes into the tea.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "What ginseng aroma means on a tea",
+        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:infusions",
+    "pageId": "shen-xiang",
+    "sectionKey": "infusions",
+    "label": "Across the steeps",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Across the steeps",
+    "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Across the steeps",
+        "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-3982A7F6EA8D76DED7E7FC31",
+          "EVIDENCE-5ADB3C41B178E79D7ABC13A3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "shen-xiang:taste",
     "pageId": "shen-xiang",
     "sectionKey": "taste",
@@ -411,548 +944,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-24",
         "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:common-impressions-mind",
-    "pageId": "sheng",
-    "sectionKey": "common-impressions-mind",
-    "label": "Three mouths",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Three mouths",
-    "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Three mouths",
-        "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-337B85578E607A076DBCB744"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:history",
-    "pageId": "sheng",
-    "sectionKey": "history",
-    "label": "How the trade grew",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:history-modern",
-    "pageId": "sheng",
-    "sectionKey": "history-modern",
-    "label": "Collectors and mountains",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:identity",
-    "pageId": "sheng",
-    "sectionKey": "identity",
-    "label": "What sheng means",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
-    "sourceIds": [
-      "teaguardian-raw-cooked-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-3BB473838666F92132E285E0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:making",
-    "pageId": "sheng",
-    "sectionKey": "making",
-    "label": "How raw pu’er is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "杀青",
-        "pinyin": "shā qīng",
-        "gloss": "kill-green"
-      },
-      {
-        "original": "晒青",
-        "pinyin": "shài qīng",
-        "gloss": "sun-drying"
-      },
-      {
-        "original": "毛茶",
-        "pinyin": "máo chá",
-        "gloss": "rough tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. It is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:notice-aged",
-    "pageId": "sheng",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged raw pu’er",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "樟香",
-        "pinyin": "zhāng xiāng",
-        "gloss": "camphor aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aged raw pu'er",
-    "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aged raw pu'er",
-        "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:pressing",
-    "pageId": "sheng",
-    "sectionKey": "pressing",
-    "label": "Pressing",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "沱茶",
-        "pinyin": "tuó chá",
-        "gloss": "tuo"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:processing",
-    "pageId": "sheng",
-    "sectionKey": "processing",
-    "label": "From maocha to finished tea",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
-    "sourceIds": [
-      "teaguardian-raw-cooked-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-6761D903E45891EFCB26F71D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:storage",
-    "pageId": "sheng",
-    "sectionKey": "storage",
-    "label": "Storage",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "干仓",
-        "pinyin": "gān cāng",
-        "gloss": "dry storage"
-      },
-      {
-        "original": "湿仓",
-        "pinyin": "shī cāng",
-        "gloss": "humid storage"
-      }
-    ],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own. At home, keep a cake wrapped in paper, away from smells and direct sun, at roughly 60 to 75 percent humidity.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shi-da-cha:aroma-why",
-    "pageId": "shi-da-cha",
-    "sectionKey": "aroma-why",
-    "label": "Where its flower comes from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made in one study; aroma compounds and gene activity.",
-    "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made in one study; aroma compounds and gene activity.",
-        "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Zhou 2023 abstract opened; catechin and amino acid finding added",
-        "evidenceIds": [
-          "EVIDENCE-6E8B7817A5B3E5EA613085F5",
-          "EVIDENCE-92159AA99DB4323E5C6BDA7D",
-          "EVIDENCE-CD263721A4EE4B74F4A00498"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shi-da-cha:definition",
-    "pageId": "shi-da-cha",
-    "sectionKey": "definition",
-    "label": "What Shi Da Cha is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [
-      {
-        "original": "柿大茶",
-        "pinyin": "shi da cha",
-        "gloss": "persimmon large tea"
-      },
-      {
-        "original": "太平猴魁",
-        "pinyin": "tai ping hou kui",
-        "gloss": "the green tea made from it"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nature of the plant and its main use.",
-    "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Nature of the plant and its main use.",
-        "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Zhou 2023 abstract opened; large leaf on two live pages",
-        "evidenceIds": [
-          "EVIDENCE-2414AE447BD4C42CB2F1D72A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shi-da-cha:strains",
-    "pageId": "shi-da-cha",
-    "sectionKey": "strains",
-    "label": "Named strains inside it",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Five selections compared in one study.",
-    "text": "Because it comes from seed, Shi Da Cha is many kinds of bush, and growers and researchers have drawn lines out of it. A 2023 study compared five: Gao Jia Zao, Huang Zhong, Guang Yang Zao and Shi Da Cha numbers 2 and 6. They are not all close relatives. In the family tree Gao Jia Zao and Huang Zhong sat near two outside varieties used for comparison, while the other three stood well apart.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Five selections compared in one study.",
-        "text": "Because it comes from seed, Shi Da Cha is many kinds of bush, and growers and researchers have drawn lines out of it. A 2023 study compared five: Gao Jia Zao, Huang Zhong, Guang Yang Zao and Shi Da Cha numbers 2 and 6. They are not all close relatives. In the family tree Gao Jia Zao and Huang Zhong sat near two outside varieties used for comparison, while the other three stood well apart.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Zhou 2023 abstract opened, strain names checked",
-        "evidenceIds": [
-          "EVIDENCE-CC1C10EAB8856FB760F57DA5",
-          "EVIDENCE-161136DFFF028C207F66982B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shifeng-mountain-hangzhou:dragon-king-history",
-    "pageId": "shifeng-mountain-hangzhou",
-    "sectionKey": "dragon-king-history",
-    "label": "A drought and a dragon",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shifeng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The naming legend.",
-    "text": "The story told under Lion Peak begins with drought. Villagers climbed to a well below the peak, believed to reach the underground sea where the dragons lived, and promised the dragon king that they would return each season if he sent rain. He sent a blue dragon to shake the sky with thunder, the rain came, and the tea took the name Dragon Well. It is a legend, and it is how the place likes to explain itself.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The naming legend.",
-        "text": "The story told under Lion Peak begins with drought. Villagers climbed to a well below the peak, believed to reach the underground sea where the dragons lived, and promised the dragon king that they would return each season if he sent rain. He sent a blue dragon to shake the sky with thunder, the rain came, and the tea took the name Dragon Well. It is a legend, and it is how the place likes to explain itself.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page opened; called a legend",
-        "evidenceIds": [
-          "EVIDENCE-4267A558794663B120A1153C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shifeng-mountain-hangzhou:flat-leaf-history",
-    "pageId": "shifeng-mountain-hangzhou",
-    "sectionKey": "flat-leaf-history",
-    "label": "Leaves in the emperor's clothing",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shifeng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "胡公庙",
-        "pinyin": "Hu Gong Miao",
-        "gloss": "temple of Lord Hu"
-      }
-    ],
-    "rev": 1,
-    "scope": "The legend of the flat shape and the eighteen bushes.",
-    "text": "The Qing emperor Qianlong is the other name tied to the hill, through the eighteen bushes at the Hugong temple below the peak. One legend says he was picking there when word came that his mother was ill. He pushed the leaves into his clothing and hurried to Beijing, where they arrived pressed flat, and the flat shape of pan fired Longjing is said to honour that handful. The bushes are still shown, though many local people doubt that they are the originals.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The legend of the flat shape and the eighteen bushes.",
-        "text": "The Qing emperor Qianlong is the other name tied to the hill, through the eighteen bushes at the Hugong temple below the peak. One legend says he was picking there when word came that his mother was ill. He pushed the leaves into his clothing and hurried to Beijing, where they arrived pressed flat, and the flat shape of pan fired Longjing is said to honour that handful. The bushes are still shown, though many local people doubt that they are the originals.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both opened; legend told once and local doubt kept",
-        "evidenceIds": [
-          "EVIDENCE-83C6695026C53C4FB9C3D755",
-          "EVIDENCE-7F8E096BEA925D5BF48B2ACA",
-          "EVIDENCE-2C5F3182BD5A3AF4DB51AD12"
-        ]
       }
     ],
     "pageVisibility": "public"

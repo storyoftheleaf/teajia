@@ -41,6 +41,81 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "aged-liu-bao",
+      "slug": "aged-liu-bao",
+      "kind": "leaf_grade",
+      "label": "Aged Liu Bao",
+      "nativeName": "陈年六堡",
+      "parentId": "liu-bao",
+      "classOf": "liu-bao",
+      "leaf": "dark",
+      "sourceIds": [
+        "global-tea-hut-2015-12-p25",
+        "global-tea-hut-2016-12-p29",
+        "global-tea-hut-2016-12-p45",
+        "jiemian-liubao-labels-2017",
+        "liupao-aging-2026",
+        "rmzxw-ipoh-liubao-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What aged Liu Bao is",
+          "text": "Aged Liu Bao is dark tea from Guangxi that has rested for about ten years or more. The leaf is black-brown and often still packed the way it travelled, pressed into a bamboo basket. The cup is deep red, smooth and sweet, with old wood and herbs in it, and at its best a scent the trade calls betel nut.",
+          "sourceIds": []
+        },
+        {
+          "key": "betel-nut",
+          "label": "What the betel nut scent is like",
+          "text": "Liao Jinliang comes from Ipoh, a Malaysian mining town where his family has drunk Liu Bao since his grandfather’s time. He once tried to describe the old tea that drinkers there count closest to betel nut. To him it smells like rain landing on hot sand, after a long day of fierce sun.",
+          "sourceIds": [
+            "rmzxw-ipoh-liubao-2021"
+          ]
+        },
+        {
+          "key": "ipoh-history",
+          "label": "The canteen vat",
+          "text": "In the tin mines of Ipoh, in Malaysia, the canteen cook boiled a great vat of Liu Bao each day and let it cool. Every man filled his flask before he went down. A miner from Sungai Lembing, on the other coast, said that an owner who gave no tea could find nobody to work for him.\n\nLiao’s grandfather brewed his at home, in a clay pot with a single hole the size of a teacup. Leaf and water went in through it, and the inside could never be washed. Liao never worked out how he got the used leaves out.\n\nFrom the late 1970s the tin stopped selling and the mines closed, one after another. The tea sat where it was. Some thirty years later people understood what that had done to it, and the hunt began: medicine shops and grocers first, then old collectors and the storerooms of restaurants. One man Liao met had dozens of baskets put away.",
+          "sourceIds": [
+            "global-tea-hut-2016-12-p29",
+            "rmzxw-ipoh-liubao-2021"
+          ]
+        },
+        {
+          "key": "shelters",
+          "label": "Rafts, then air raid shelters",
+          "text": "In the old days the ageing began on the journey. The tea left the hills on bamboo rafts, splashed by the river and warmed by the sun, and arrived a little changed.\n\nIn Wuzhou, where it is finished, the tea is usually rested for two or three years in old air raid shelters, where the air stays cool and damp.",
+          "sourceIds": [
+            "global-tea-hut-2016-12-p45"
+          ]
+        },
+        {
+          "key": "labels",
+          "label": "Reading an old box",
+          "text": "On Wuzhou’s old export codes, GX stands for Guangxi aged tea, which is what Hong Kong called Liu Bao. The last number is the grade: GX801 is first grade, GX802 second, GX803 third.\n\nOne tea in a black box is known as Liu Bao without earth. It was made for Japan, where the tea sold as a slimming tea, and the boxes were printed there. The character bao, fort, has the sign for earth at its foot. The Japanese printers left it off, and drinkers in China have called the tea by the missing piece ever since.",
+          "sourceIds": [
+            "jiemian-liubao-labels-2017"
+          ]
+        },
+        {
+          "key": "dating",
+          "label": "Why its age is so hard to prove",
+          "text": "Even experts struggle to date an old basket. When the tea came in, nobody thought its papers or dates were worth keeping. Some of it was packed in Hong Kong, or in Ipoh itself, by firms whose codes no one can read any more. After 1958, when Wuzhou made little tea, Hong Kong firms packed leaf from Yunnan and Sichuan under the Liu Bao name, and in the 1980s Malaysian shops did the same with leaf from Thailand and Myanmar.\n\nThe basket is one clue. The better it is made, the older it tends to be. But there is a saying: you can’t tell the year from the package, and you can’t tell new from old by the leaves.",
+          "sourceIds": [
+            "global-tea-hut-2015-12-p25"
+          ]
+        },
+        {
+          "key": "taste-why",
+          "label": "Three teas, up to twenty years old",
+          "text": "In 2026 researchers compared three Liu Baos from one Wuzhou company, all kept in the same kind of shelter for 8, 13 and 20 years. An electronic tongue, a set of sensors that reads taste, found the oldest the sweetest, and the least sour and bitter.\n\nNot everything rose or fell steadily, though. Catechins, which taste bitter, and amino acids, which taste savoury, were highest in the middle tea, at 13 years, and lower on both sides of it. Caffeine hardly changed. The liquor grew brighter with age, and less red, where earlier studies had found it turning redder. It is only three teas, as the authors point out themselves.",
+          "sourceIds": [
+            "liupao-aging-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "aged-oolong",
       "slug": "aged-oolong",
       "kind": "tea_type",
@@ -8181,6 +8256,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2017-12-p15",
         "global-tea-hut-2017-12-p29",
         "wiki-liubao-town-zh",
+        "xiangcun-zhu-xuelan-2026",
         "yao-liupao-2025"
       ],
       "sections": [
@@ -8191,6 +8267,22 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2017-12-p15",
             "wiki-liubao-town-zh"
+          ]
+        },
+        {
+          "key": "black-stone-story",
+          "label": "The two trees at Black Stone",
+          "text": "Heishi, which means Black Stone, is the most famous tea hill in Liubao. It stands in Tangping village. The people there tell how it got its tea.\n\nThe Jade Emperor, who rules heaven, sent the Queen Mother of the West down to see how people lived. She is one of China’s most ancient goddesses. She was tired and thirsty, and the spring at Heishi was so good that she decided to build the villagers a dam. Her fairies worked through the night, moving stones that glowed in every colour, and the sky grew so bright that a woman in the village thought it was morning. She got up and started beating out her dustpan. The fairies heard it, took it for dawn and fled, and the stones dropped beside the village.\n\nSo the village got a cliff and no dam. To make up for it the goddess had two tea seeds put into a crack in the rock, with a dog to guard them. Rain and sun turned the bright stone black, and the two trees grew. Some old people in Heishi say they are still up there, somewhere, and hard to find.",
+          "sourceIds": [
+            "global-tea-hut-2016-12-p17"
+          ]
+        },
+        {
+          "key": "shanping-history",
+          "label": "The girl who was not meant to learn",
+          "text": "Shanping is a Yao village high above the town. Zhu Xuelan was born there in 1971, into a family with its own way of making Liu Bao, and a rule about it. It was never taught to outsiders, and it went to sons, never to daughters.\n\nAt sixteen she learned it anyway, from her mother’s father. She picked before daylight and sat up nights beside the heaped leaf, feeling how warm it was.\n\nThen she broke the other half of the rule and taught anyone who asked, for nothing. If a family had nowhere to work, she brought the lesson to them. When people asked how she would earn a living once everyone knew how, she said that if only she got rich, that was no kind of rich. More than eighty tea makers have learned from her.",
+          "sourceIds": [
+            "xiangcun-zhu-xuelan-2026"
           ]
         },
         {
@@ -19362,6 +19454,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2015-12-p25",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "In Search of Liu Bao; Nostalgia in Malaysia",
+      "author": "",
+      "publishedDate": "2015-12",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2016-01-p11",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
@@ -19466,6 +19567,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "publisherRoleLabel": "Specialist editorial",
       "title": "Modern Liu Bao Tea",
       "author": "Wuzhou City Agricultural Bureau",
+      "publishedDate": "2016-12",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2016-12-p29",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "In Search of Liu Bao",
+      "author": "Su Yangchun",
       "publishedDate": "2016-12",
       "url": "https://globalteahut.org"
     },
@@ -20640,6 +20750,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.jiemian.com/article/1880121.html"
     },
     {
+      "sourceId": "jiemian-liubao-labels-2017",
+      "publisher": "Jiemian News",
+      "publisherRoleLabel": "Trade feature",
+      "title": "The famous Liu Bao teas and their codes",
+      "author": "",
+      "publishedDate": "2017-09-02",
+      "url": "https://www.jiemian.com/article/1594587.html"
+    },
+    {
       "sourceId": "jingdong-market-plants-2025",
       "publisher": "Journal of Ethnobiology and Ethnomedicine",
       "publisherRoleLabel": "Original research",
@@ -20980,6 +21099,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Liu Zhi-Wei and colleagues",
       "publishedDate": "2017",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
+    },
+    {
+      "sourceId": "liupao-aging-2026",
+      "publisher": "Foods",
+      "publisherRoleLabel": "Peer reviewed study",
+      "title": "Sensory and Metabolomic Analysis Reveal the Quality Evolution of Liupao Tea During Long-Term Aging",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://www.mdpi.com/2304-8158/15/11/1851"
     },
     {
       "sourceId": "liupao-piling-du-2022",
@@ -21673,6 +21801,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Ren Xirong and colleagues",
       "publishedDate": "2025",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12157788/"
+    },
+    {
+      "sourceId": "rmzxw-ipoh-liubao-2021",
+      "publisher": "People’s Political Consultative Daily",
+      "publisherRoleLabel": "First-hand account",
+      "title": "Liu Bao in Ipoh, by Liao Jinliang",
+      "author": "Liao Jinliang",
+      "publishedDate": "2021-08-20",
+      "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml"
     },
     {
       "sourceId": "roast-volatiles-2023",
@@ -23833,6 +23970,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Xiang et al.",
       "publishedDate": "2022",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261264"
+    },
+    {
+      "sourceId": "xiangcun-zhu-xuelan-2026",
+      "publisher": "China Rural Revitalization, carried by NetEase",
+      "publisherRoleLabel": "Profile",
+      "title": "Zhu Xuelan, the tea basket girl of Shanping",
+      "author": "",
+      "publishedDate": "2026-08-09",
+      "url": "https://c.m.163.com/news/a/L3SLQE0L0514BL38.html"
     },
     {
       "sourceId": "xiao-2021",

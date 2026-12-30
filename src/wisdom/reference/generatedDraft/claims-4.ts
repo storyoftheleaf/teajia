@@ -5,6 +5,333 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "assam:cambod-why",
+    "pageId": "assam",
+    "sectionKey": "cambod-why",
+    "label": "Why Cambod is a mixture",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "genetic make-up of Cambod type tea",
+    "text": "Planters long spoke of three teas: China, Assam and Cambod, the last with middle-sized leaves. A 2016 study read 23 DNA markers in 392 plants and found that Cambod does not form a group of its own. Its six Cambod samples, a small number, were mixtures of Chinese Assam and Indian Assam ancestry, mostly the Indian side, so the authors concluded that Cambod is a hybrid and not a natural kind. Work from 2017 agrees that the mothers were not all alike: chloroplast DNA, passed down through the seed parent, shows at least two separate maternal lines behind it. That paper describes it as a cross of China and Assam tea, so the parents are not fully agreed.",
+    "sourceIds": [
+      "three-domestications-plos-2016",
+      "wambulwa-africa-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "genetic make-up of Cambod type tea",
+        "text": "Planters long spoke of three teas: China, Assam and Cambod, the last with middle-sized leaves. A 2016 study read 23 DNA markers in 392 plants and found that Cambod does not form a group of its own. Its six Cambod samples, a small number, were mixtures of Chinese Assam and Indian Assam ancestry, mostly the Indian side, so the authors concluded that Cambod is a hybrid and not a natural kind. Work from 2017 agrees that the mothers were not all alike: chloroplast DNA, passed down through the seed parent, shows at least two separate maternal lines behind it. That paper describes it as a cross of China and Assam tea, so the parents are not fully agreed.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Six-sample limit and the disagreement over parents added",
+        "evidenceIds": [
+          "EVIDENCE-4072FE5102E68EAE41C1372B",
+          "EVIDENCE-FCF1C8E104AE36755EA1F49A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "assam:definition",
+    "pageId": "assam",
+    "sectionKey": "definition",
+    "label": "The big-leaf tea of Assam",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [
+      {
+        "original": "阿萨姆",
+        "pinyin": "Asamu",
+        "gloss": "Assam"
+      },
+      {
+        "original": "大叶种",
+        "pinyin": "dayezhong",
+        "gloss": "large-leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "identity, leaf and use",
+    "text": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
+    "sourceIds": [
+      "genomic-barcodes-thea-2025",
+      "hu-tea-germplasm-2014",
+      "wikipedia-assam"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "identity, leaf and use",
+        "text": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Leaf, flavanols and the 2025 proposal read in the sources",
+        "evidenceIds": [
+          "EVIDENCE-E0E6DB787610D5DD53ECD2A1",
+          "EVIDENCE-8554D6ED643B9917210B4C74",
+          "EVIDENCE-F8BAA1DA5206675E65E44A94"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "assam:history",
+    "pageId": "assam",
+    "sectionKey": "history",
+    "label": "How the British met it",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [
+      {
+        "original": "景颇族",
+        "pinyin": "Jingpo zu",
+        "gloss": "the Singpho or Jingpo people"
+      }
+    ],
+    "rev": 1,
+    "scope": "recognition and early British cultivation",
+    "text": "In 1823 the Scottish trader Robert Bruce was shown the plant by the Singpho people, who already made a drink from it. Samples sent on by his brother reached the botanist Nathaniel Wallich, who took them for a different camellia, and more than a decade passed before the bush was accepted as true tea. Assam leaf from the company's experimental garden was auctioned in London in January 1839. Chinese plants brought in alongside suited the hot climate less well, and the local kind won out.",
+    "sourceIds": [
+      "wikipedia-assam",
+      "wikipedia-zh-assam"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "recognition and early British cultivation",
+        "text": "In 1823 the Scottish trader Robert Bruce was shown the plant by the Singpho people, who already made a drink from it. Samples sent on by his brother reached the botanist Nathaniel Wallich, who took them for a different camellia, and more than a decade passed before the bush was accepted as true tea. Assam leaf from the company's experimental garden was auctioned in London in January 1839. Chinese plants brought in alongside suited the hot climate less well, and the local kind won out.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1823, Wallich and January 1839 read",
+        "evidenceIds": [
+          "EVIDENCE-F48A827E5A68163552577660",
+          "EVIDENCE-807289F7DC59F27BF696350A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "assam:mixing",
+    "pageId": "assam",
+    "sectionKey": "mixing",
+    "label": "China seed in Indian gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "hybridisation in India",
+    "text": "The British planted Chinese tea in India as well, and the two met. DNA work suggests the China type there came straight from China. In a later study, most of the hybrid plants sampled were second-generation or back-crosses, with few first crosses, and the authors read the variety of Indian Assam as partly the trace of early crossing between the newcomers, local tea and perhaps wild camellias.",
+    "sourceIds": [
+      "tea-domestication-frontiers-2018",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "hybridisation in India",
+        "text": "The British planted Chinese tea in India as well, and the two met. DNA work suggests the China type there came straight from China. In a later study, most of the hybrid plants sampled were second-generation or back-crosses, with few first crosses, and the authors read the variety of Indian Assam as partly the trace of early crossing between the newcomers, local tea and perhaps wild camellias.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Shares of hybrids and the authors reading matched",
+        "evidenceIds": [
+          "EVIDENCE-6A1D83BF503820677383C308",
+          "EVIDENCE-F82C5F333DE9376C28356721"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "assam:notice",
+    "pageId": "assam",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for leaves that are broad, dark and glossy on the bush, and for the word Assam or assamica on a label. Indian and Chinese Assam are separate lines, so the place of growing matters beside the name.",
+    "sourceIds": [
+      "three-domestications-plos-2016",
+      "wikipedia-assam"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "recognition",
+        "text": "Look for leaves that are broad, dark and glossy on the bush, and for the word Assam or assamica on a label. Indian and Chinese Assam are separate lines, so the place of growing matters beside the name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Shortened to one look and one caution",
+        "evidenceIds": [
+          "EVIDENCE-551314ECA3964C916CF0CD04",
+          "EVIDENCE-690762BAFD7D06C7ED1191F0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "assam:yuchi",
+    "pageId": "assam",
+    "sectionKey": "yuchi",
+    "label": "Assam at Sun Moon Lake",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [
+      {
+        "original": "台茶8号",
+        "pinyin": "Taicha ba hao",
+        "gloss": "TTES 8"
+      },
+      {
+        "original": "鱼池",
+        "pinyin": "Yuchi",
+        "gloss": "the township beside Sun Moon Lake"
+      }
+    ],
+    "rev": 1,
+    "scope": "Indian lines in Taiwanese breeding",
+    "text": "Taiwan's Assam story runs through named Indian seed lines. The tea station's germplasm lists Jaipuri, Manipuri and Kyang as introductions from India, and several early numbered cultivars are crosses of Taiwanese bushes with one of them. TTES 8 is a selection of the Jaipuri line itself, and its DNA distance from Jaipuri, 0.08, was as small as any between two Assam types in the collection. The wider arrival of Assam tea in Taiwan dates to Japanese rule.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "wikipedia-zh-assam"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Indian lines in Taiwanese breeding",
+        "text": "Taiwan's Assam story runs through named Indian seed lines. The tea station's germplasm lists Jaipuri, Manipuri and Kyang as introductions from India, and several early numbered cultivars are crosses of Taiwanese bushes with one of them. TTES 8 is a selection of the Jaipuri line itself, and its DNA distance from Jaipuri, 0.08, was as small as any between two Assam types in the collection. The wider arrival of Assam tea in Taiwan dates to Japanese rule.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Distances and introductions read; Chinese bushes removed from the crosses",
+        "evidenceIds": [
+          "EVIDENCE-8C0EFF09D62EC18CDCDF91FD",
+          "EVIDENCE-10FAC19FB4971DB5DB1DB12E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ba-xian:definition",
+    "pageId": "ba-xian",
+    "sectionKey": "definition",
+    "label": "An orchid strain",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "八仙",
+        "pinyin": "ba xian",
+        "gloss": "Eight Immortals"
+      },
+      {
+        "original": "芝兰香",
+        "pinyin": "zhi lan xiang",
+        "gloss": "orchid fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Ba Xian strain",
+    "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Ba Xian strain",
+        "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Strain and orchid group agree with the live Zhi Lan Xiang and Dancong pages",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ba-xian:name",
+    "pageId": "ba-xian",
+    "sectionKey": "name",
+    "label": "Eight crossing the sea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "八仙过海",
+        "pinyin": "ba xian guo hai",
+        "gloss": "Eight Immortals Crossing the Sea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the name",
+    "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Meaning of the name",
+        "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Long name read in GTH; unsupported reason for it removed",
+        "evidenceIds": [
+          "EVIDENCE-449B9D4E987088EE3D256B2C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "ba-xian:notice",
     "pageId": "ba-xian",
     "sectionKey": "notice",
@@ -615,340 +942,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-14E88D0353F1A5A0B149AE0E",
           "EVIDENCE-67ECE6DAC41A927D34B2D55A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-ji-guan:notice",
-    "pageId": "bai-ji-guan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-ji-guan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the style, never one lot",
-    "text": "People often notice a sweeter, gentler cup than the other famous bushes give, with a scent of lychee, a crisp and slightly dry feel, and sometimes a savoury note like mushroom.",
-    "sourceIds": [
-      "global-tea-hut-2015-06-p3",
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of the style, never one lot",
-        "text": "People often notice a sweeter, gentler cup than the other famous bushes give, with a scent of lychee, a crisp and slightly dry feel, and sometimes a savoury note like mushroom.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Global Tea Hut articles opened; sweetcorn note dropped",
-        "evidenceIds": [
-          "EVIDENCE-178874368FEFC10F9887B9E4",
-          "EVIDENCE-D07413605D26FFDEBE42011A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-ji-guan:origin",
-    "pageId": "bai-ji-guan",
-    "sectionKey": "origin",
-    "label": "Which cliff it came from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-ji-guan"
-    },
-    "terms": [
-      {
-        "original": "蝙蝠洞",
-        "pinyin": "Biānfú Dòng",
-        "gloss": "bat cave"
-      },
-      {
-        "original": "隐屏峰",
-        "pinyin": "Yǐnpíng Fēng",
-        "gloss": "Yinping Peak"
-      },
-      {
-        "original": "外鬼洞",
-        "pinyin": "Wàiguǐ Dòng",
-        "gloss": "outer ghost cave"
-      },
-      {
-        "original": "白蛇洞",
-        "pinyin": "Báishé Dòng",
-        "gloss": "white snake cave"
-      },
-      {
-        "original": "慧苑坑",
-        "pinyin": "Huìyuàn Kēng",
-        "gloss": "Huiyuan ravine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional origin of the cultivar",
-    "text": "Accounts of the first bush do not agree. Global Tea Hut places it at the Bat Cave on Yinping Peak. Chinese accounts also name the Outer Ghost Cave in the Huiyuan valley and the White Snake Cave, and no record settles it. Today the bush is found mostly in the inner mountains of Wuyi, and it has been planted more widely since the 1980s.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Traditional origin of the cultivar",
-        "text": "Accounts of the first bush do not agree. Global Tea Hut places it at the Bat Cave on Yinping Peak. Chinese accounts also name the Outer Ghost Cave in the Huiyuan valley and the White Snake Cave, and no record settles it. Today the bush is found mostly in the inner mountains of Wuyi, and it has been planted more widely since the 1980s.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened for Bat Cave and spread; the other two caves given only as names in other accounts",
-        "evidenceIds": [
-          "EVIDENCE-37C1F5673F77F108B7FF4162",
-          "EVIDENCE-937152EBB778370D28717924"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-ji-guan:parentage",
-    "pageId": "bai-ji-guan",
-    "sectionKey": "parentage",
-    "label": "Its family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-ji-guan"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "半天腰",
-        "pinyin": "bàntiān yāo",
-        "gloss": "Ban Tian Yao, halfway up the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the cultivar",
-    "text": "No parents are recorded. Bai Ji Guan was selected from Wuyi Cai Cha, the mixed seed-grown tea of the mountains, as were Tie Luo Han, Shui Jin Gui and Ban Tian Yao. In its chloroplast DNA, which follows the mother's line only, its nearest match among the oolongs compared in a 2022 study was Ban Tian Yao, another named Wuyi bush.",
-    "sourceIds": [
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic evidence on the cultivar",
-        "text": "No parents are recorded. Bai Ji Guan was selected from Wuyi Cai Cha, the mixed seed-grown tea of the mountains, as were Tie Luo Han, Shui Jin Gui and Ban Tian Yao. In its chloroplast DNA, which follows the mother's line only, its nearest match among the oolongs compared in a 2022 study was Ban Tian Yao, another named Wuyi bush.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two genetic studies opened; breeding claim dropped as it went beyond the source",
-        "evidenceIds": [
-          "EVIDENCE-05EF2A623CF38A3EA2CFADCE",
-          "EVIDENCE-339B12CE22770552E72EF2AC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-ji-guan:yellow-leaf-why",
-    "pageId": "bai-ji-guan",
-    "sectionKey": "yellow-leaf-why",
-    "label": "Why the leaves turn yellow",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-ji-guan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf colour of the cultivar",
-    "text": "The yellow is not ill health or autumn. It is how this bush reacts to light. In strong light its new leaves make little chlorophyll, and their chloroplasts, the small bodies that do photosynthesis, do not form properly. For a study published in 2016, researchers covered half of a leaf with foil. Within 3 to 6 days the covered half had turned green, its chlorophyll reading had risen about sixfold and its chloroplasts looked normal, while the uncovered half stayed yellow. They proposed that bright light holds back a small protein that steadies photosystem II, the first stage of light capture. The trait passes to the next generation: grown side by side, some of the bush's seedlings come up yellow and others green.",
-    "sourceIds": [
-      "chen-2022-baijiguan-halfsibs",
-      "wu-2016-baijiguan-light"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf colour of the cultivar",
-        "text": "The yellow is not ill health or autumn. It is how this bush reacts to light. In strong light its new leaves make little chlorophyll, and their chloroplasts, the small bodies that do photosynthesis, do not form properly. For a study published in 2016, researchers covered half of a leaf with foil. Within 3 to 6 days the covered half had turned green, its chlorophyll reading had risen about sixfold and its chloroplasts looked normal, while the uncovered half stayed yellow. They proposed that bright light holds back a small protein that steadies photosystem II, the first stage of light capture. The trait passes to the next generation: grown side by side, some of the bush's seedlings come up yellow and others green.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened; the method is corrected to half a leaf under foil, not a shaded bush",
-        "evidenceIds": [
-          "EVIDENCE-F8967491B91DEB3B29861244",
-          "EVIDENCE-6D480FD00DBD04BDB7B3664C",
-          "EVIDENCE-D78E39A414129D84DBEE7EDE",
-          "EVIDENCE-B522342E468BD857D1CA8958"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-mu-dan:ageing-why",
-    "pageId": "bai-mu-dan",
-    "sectionKey": "ageing-why",
-    "label": "What twelve years do to it",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "peony",
-        "baimudan",
-        "mudan",
-        "mu"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One storage series of Zhenghe White Peony from a single maker",
-    "text": "A 2026 study lined up Zhenghe White Peony of six ages, from new to 12 years old, all from one maker. The new tea was savoury, floral and fruity. Between four and eight years the flowers grew milder and herbal, aged scents began to show. The liquor kept deepening toward reddish brown. Behind this, the aldehydes that smell green and grassy dropped sharply, while compounds with woody and roasted notes built up. Catechins and total polyphenols fell overall, which fits a softer, less gripping cup. One flavonoid, astilbin, was about 129 times as abundant at 12 years as in the new tea. Age here is a trade of one set of qualities for another.",
-    "sourceIds": [
-      "zhenghe-peony-storage-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One storage series of Zhenghe White Peony from a single maker",
-        "text": "A 2026 study lined up Zhenghe White Peony of six ages, from new to 12 years old, all from one maker. The new tea was savoury, floral and fruity. Between four and eight years the flowers grew milder and herbal, aged scents began to show. The liquor kept deepening toward reddish brown. Behind this, the aldehydes that smell green and grassy dropped sharply, while compounds with woody and roasted notes built up. Catechins and total polyphenols fell overall, which fits a softer, less gripping cup. One flavonoid, astilbin, was about 129 times as abundant at 12 years as in the new tea. Age here is a trade of one set of qualities for another.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Full text opened; corrected the claim that new tea was sweetest, the paper scores some stored teas higher",
-        "evidenceIds": [
-          "EVIDENCE-79629DE662AAFC9C65F5A36E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-mu-dan:definition",
-    "pageId": "bai-mu-dan",
-    "sectionKey": "definition",
-    "label": "A bud with its leaves",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "peony",
-        "baimudan",
-        "mudan",
-        "mu"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白牡丹",
-        "pinyin": "bai mu dan",
-        "gloss": "white peony"
-      },
-      {
-        "original": "一芽二叶",
-        "pinyin": "yi ya er ye",
-        "gloss": "one bud, two leaves"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pick, name, bushes and place among white teas",
-    "text": "White Peony, bai mu dan, is white tea picked as a bud together with the one or two young leaves below it. Dried whole, the grey green leaves fold around a silvery bud, and that flower-like look is the usual reason given for the name; no peony goes into the tea. The classic bushes are Fuding Da Bai in the east of Fujian and Zhenghe Da Bai in the north, and each gives its own style. In the cup White Peony sits between Silver Needle and the leafier Shou Mei.",
-    "sourceIds": [
-      "wikipedia-en-baimudan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pick, name, bushes and place among white teas",
-        "text": "White Peony, bai mu dan, is white tea picked as a bud together with the one or two young leaves below it. Dried whole, the grey green leaves fold around a silvery bud, and that flower-like look is the usual reason given for the name; no peony goes into the tea. The classic bushes are Fuding Da Bai in the east of Fujian and Zhenghe Da Bai in the north, and each gives its own style. In the cup White Peony sits between Silver Needle and the leafier Shou Mei.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five places agree on the pick; entry opened for the bushes and place among whites",
-        "evidenceIds": [
-          "EVIDENCE-C05324D6B4BE14681D189C9B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-mu-dan:leaf-why",
-    "pageId": "bai-mu-dan",
-    "sectionKey": "leaf-why",
-    "label": "What the leaves add to the bud",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "peony",
-        "baimudan",
-        "mudan",
-        "mu"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福安大白",
-        "pinyin": "Fu'an da bai",
-        "gloss": "the large white bush of Fu'an"
-      }
-    ],
-    "rev": 1,
-    "scope": "Grade and cultivar effects in one study of twelve samples; last sentence is a reading of it",
-    "text": "Every leaf below the bud changes the mix. In a 2026 study the same four Fujian bushes were picked three ways: as single buds, as a bud with one or two leaves, which is the White Peony pick, and as a bud with three or four. As the pick grew older, amino acids and catechins fell while flavonol glycosides and gallic acid rose, so tasters met more grip and less sweetness, and the scent moved from floral toward herbal. The bush mattered as well. The two Fuding bushes leaned floral and fruity, while Zhenghe Da Bai and Fu'an Da Bai leaned herbal and aged. White Peony is the middle of that slope, with some of the bud's sweetness and some of the leaf's grip.",
-    "sourceIds": [
-      "fujian-white-cultivars-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Grade and cultivar effects in one study of twelve samples; last sentence is a reading of it",
-        "text": "Every leaf below the bud changes the mix. In a 2026 study the same four Fujian bushes were picked three ways: as single buds, as a bud with one or two leaves, which is the White Peony pick, and as a bud with three or four. As the pick grew older, amino acids and catechins fell while flavonol glycosides and gallic acid rose, so tasters met more grip and less sweetness, and the scent moved from floral toward herbal. The bush mattered as well. The two Fuding bushes leaned floral and fruity, while Zhenghe Da Bai and Fu'an Da Bai leaned herbal and aged. White Peony is the middle of that slope, with some of the bud's sweetness and some of the leaf's grip.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Full text opened: picking grades in 2.1, trends in abstract and 3.1",
-        "evidenceIds": [
-          "EVIDENCE-48C4A746FEFA9429010AA1FB"
         ]
       }
     ],

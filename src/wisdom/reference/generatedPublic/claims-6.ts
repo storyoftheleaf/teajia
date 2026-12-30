@@ -3,6 +3,179 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bulang-mountain:on-a-label",
+    "pageId": "bulang-mountain",
+    "sectionKey": "on-a-label",
+    "label": "Bulang Mountain on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗山",
+        "pinyin": "Bùlǎngshān",
+        "gloss": "Bulang Mountain"
+      },
+      {
+        "original": "老曼峨",
+        "pinyin": "Lǎo Màn’é",
+        "gloss": "Lao Man’e village"
+      }
+    ],
+    "rev": 1,
+    "scope": "bulang-mountain",
+    "text": "Bulang Mountain on a label is a broad market name. Leaf from smaller or less famous villages is often sold in bulk, blended, and offered as Bulang tea. A cake called Bulang Mountain rarely names the village, and some makers do not state where the leaf came from. It points to a mountain style more than to one place.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:people",
+    "pageId": "bulang-mountain",
+    "sectionKey": "people",
+    "label": "Who lives there",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "bulang-mountain",
+    "text": "The mountain takes its name from the Bulang people, who have grown and drunk tea here for a very long time. Lao Man’e is often described as one of their oldest villages, at about fourteen hundred years. Hani villages such as the Banzhang settlements sit in the same mountains.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:people-story",
+    "pageId": "bulang-mountain",
+    "sectionKey": "people-story",
+    "label": "What Pa'aileng left them",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "帕艾冷",
+        "pinyin": "pà àilěng",
+        "gloss": "Pa’aileng"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Bulang tea ancestor, told as their own tradition.",
+    "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:where-it-is",
+    "pageId": "bulang-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Bulang Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗山",
+        "pinyin": "Bùlǎngshān",
+        "gloss": "Bulang Mountain"
+      },
+      {
+        "original": "老曼峨",
+        "pinyin": "Lǎo Màn’é",
+        "gloss": "Lao Man’e village"
+      }
+    ],
+    "rev": 1,
+    "scope": "bulang-mountain",
+    "text": "Bulang Mountain lies in the south of Menghai County in Xishuangbanna, Yunnan, next to the border with Myanmar. It covers roughly one thousand square kilometres and is one of the larger tea areas in the county. It is a mountain area with many villages, not a single village. Banzhang, Lao Man’e and Manxinlong are among its named tea villages.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bullet-tuo:definition",
+    "pageId": "bullet-tuo",
+    "sectionKey": "definition",
+    "label": "Two small shapes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bullet-tuo"
+    },
+    "terms": [
+      {
+        "original": "子弹沱",
+        "pinyin": "zi dan tuo",
+        "gloss": "bullet tuo"
+      },
+      {
+        "original": "沱茶",
+        "pinyin": "tuo cha",
+        "gloss": "bowl shaped tea"
+      },
+      {
+        "original": "龙珠",
+        "pinyin": "long zhu",
+        "gloss": "dragon pearl"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of both shape names",
+    "text": "A tuo is tea pressed into a small bowl or nest, and the shape runs from 3 grams to several kilograms. Bullet tuo is a nickname for a very small, pointed one, after its outline, and it fixes no weight or recipe. Dragon pearls, long zhu, are balls of 5 to 10 grams, a single serving each. Pu'er, Yunnan red tea and scented green tea are all rolled this way, so the shape does not say what the tea is.",
+    "sourceIds": [
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bullet-tuo:history",
+    "pageId": "bullet-tuo",
+    "sectionKey": "history",
+    "label": "Why tea was made small",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bullet-tuo"
+    },
+    "terms": [
+      {
+        "original": "马帮",
+        "pinyin": "ma bang",
+        "gloss": "horse caravan"
+      }
+    ],
+    "rev": 1,
+    "scope": "History of the shapes",
+    "text": "Pressing let tea travel. Tuo were joined several in a row and wrapped in straw for the horse caravans, and one was easier to buy and sell than a brick, since it was a much smaller amount of tea. The old tuo were not tiny: 100 and 150 grams were the common weights. Pieces for a single sitting are a later convenience, and no first maker or date is known for the bullet shape or the pearl.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-zh-tuocha"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bullet-tuo:making",
     "pageId": "bullet-tuo",
     "sectionKey": "making",
@@ -784,172 +957,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-chiang-rai-province",
       "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chiayi-county:high-ground",
-    "pageId": "chiayi-county",
-    "sectionKey": "high-ground",
-    "label": "One of the two high tea counties",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiayi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "High mountain tea acreage in Chiayi and Nantou",
-    "text": "Together with Nantou, Chiayi has most of the newer gardens between about 1,000 and 1,400 metres that made high mountain tea a Taiwan style of its own. The county name says where a tea grew and leaves the height open: a Chiayi tea may come from any of its hill townships, low slope or high.",
-    "sourceIds": [
-      "wikipedia-zh-taiwan-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chiayi-county:meishan-history",
-    "pageId": "chiayi-county",
-    "sectionKey": "meishan-history",
-    "label": "Bamboo hills turned to tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiayi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梅山",
-        "pinyin": "mei shan",
-        "gloss": "Meishan, plum mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin of high mountain tea planting in Meishan",
-    "text": "In the 1960s and 1970s the hill farmers of Meishan, who had lived by longan and bamboo, fell on hard times as demand for bamboo dropped. Seeing what tea had done for Lugu, local government helped them plant it. Their gardens stood around 1,100 metres against Lugu's 700, and the oolong was an immediate success. Orchard and bamboo slopes turned to high mountain tea.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p17",
-      "wikipedia-zh-meishan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chiayi-county:where-it-is",
-    "pageId": "chiayi-county",
-    "sectionKey": "where-it-is",
-    "label": "From the coast to Yushan",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiayi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿里山",
-        "pinyin": "a li shan",
-        "gloss": "Alishan"
-      },
-      {
-        "original": "竹崎",
-        "pinyin": "zhu qi",
-        "gloss": "Zhuqi township"
-      },
-      {
-        "original": "番路",
-        "pinyin": "fan lu",
-        "gloss": "Fanlu township"
-      },
-      {
-        "original": "梅山",
-        "pinyin": "mei shan",
-        "gloss": "Meishan township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Chiayi County geography and tea townships",
-    "text": "Chiayi is in southwestern Taiwan and stretches from a flat western coast to high mountains in the east, where the land belongs to the Yushan group of the central ranges. The tea is in the eastern hills, in Meishan, Zhuqi, Fanlu and Alishan townships, and much of it travels under the mountain name Alishan rather than the county's.",
-    "sourceIds": [
-      "wikipedia-zh-chiayi"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chin-hsin:definition",
-    "pageId": "chin-hsin",
-    "sectionKey": "definition",
-    "label": "Number 22",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "chin-hsin"
-    },
-    "terms": [
-      {
-        "original": "沁玉",
-        "pinyin": "qin yu",
-        "gloss": "seeping jade"
-      }
-    ],
-    "rev": 1,
-    "scope": "TTES 22",
-    "text": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
-    "sourceIds": [
-      "hu-taiwan-ssr-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chin-hsin:not-qing-xin",
-    "pageId": "chin-hsin",
-    "sectionKey": "not-qing-xin",
-    "label": "Not Chin Hsin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "chin-hsin"
-    },
-    "terms": [
-      {
-        "original": "青心",
-        "pinyin": "qing xin",
-        "gloss": "green heart"
-      }
-    ],
-    "rev": 1,
-    "scope": "The spelling confusion between Chin Hsin and Qin Yu",
-    "text": "Chin Hsin, also written Chin Shin or Ching Shin, is an older spelling of Qing Xin, the green heart oolong bush that came from the mainland and fills much of Taiwan's high mountain gardens. Qin Yu only looks like it on the page. It is a modern hybrid with a number of its own, and a tea labelled Chin Hsin is the old bush.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p7"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chin-hsin:protected",
-    "pageId": "chin-hsin",
-    "sectionKey": "protected",
-    "label": "A protected variety",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "chin-hsin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Legal and DNA identification of TTES 22",
-    "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
-    "sourceIds": [
-      "hu-taiwan-ssr-2023"
     ],
     "reviewState": "approved"
   }

@@ -5,6 +5,279 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "da-hong-pao:blend",
+    "pageId": "da-hong-pao",
+    "sectionKey": "blend",
+    "label": "Why so much of it is a blend",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-hong-pao"
+    },
+    "terms": [
+      {
+        "original": "拼配",
+        "pinyin": "pīn pèi",
+        "gloss": "blending"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      },
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      }
+    ],
+    "rev": 1,
+    "scope": "Blended and single-strain tea",
+    "text": "Most tea sold as Da Hong Pao is a blend of several rock cultivars, often with Shui Xian and Rou Gui among them, put together so that one gives weight and another scent. Some houses use the name for their own blend and others for their top tea of the year. It has also covered mixed, sorted-out leaf roasted hard to hide the differences. The name alone therefore does not tell you whether a tea comes from one bush or from many.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Blended and single-strain tea",
+        "text": "Most tea sold as Da Hong Pao is a blend of several rock cultivars, often with Shui Xian and Rou Gui among them, put together so that one gives weight and another scent. Some houses use the name for their own blend and others for their top tea of the year. It has also covered mixed, sorted-out leaf roasted hard to hide the differences. The name alone therefore does not tell you whether a tea comes from one bush or from many.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut 2019 opened for the uses of the name; common blend partners agreed by 5 of 6 places",
+        "evidenceIds": [
+          "EVIDENCE-CEDD3496D61BC0EED414DE4B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-hong-pao:definition",
+    "pageId": "da-hong-pao",
+    "sectionKey": "definition",
+    "label": "One name, three meanings",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-hong-pao"
+    },
+    "terms": [
+      {
+        "original": "大红袍",
+        "pinyin": "dà hóng páo",
+        "gloss": "Da Hong Pao, big red robe"
+      },
+      {
+        "original": "九龙窠",
+        "pinyin": "Jiǔlóng Kē",
+        "gloss": "Jiulongke, nine dragons hollow"
+      },
+      {
+        "original": "母树",
+        "pinyin": "mǔ shù",
+        "gloss": "mother tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Senses of the name",
+    "text": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37",
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Senses of the name",
+        "text": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Global Tea Hut articles opened; six bushes and Jiulongke match the live pages",
+        "evidenceIds": [
+          "EVIDENCE-38C80112EF7EF2A3C009301C",
+          "EVIDENCE-593FE9647F5948C50C445FE1",
+          "EVIDENCE-F0BD2813971DE29078BEA6F6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-hong-pao:dna-why",
+    "pageId": "da-hong-pao",
+    "sectionKey": "dna-why",
+    "label": "Why DNA has not tidied this up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-hong-pao"
+    },
+    "terms": [
+      {
+        "original": "白鸡冠",
+        "pinyin": "bái jīguān",
+        "gloss": "Bai Ji Guan, white cockscomb"
+      },
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetic evidence on the name",
+    "text": "Tea crosses with its neighbours, so every seedling is different, and a named bush can only be copied by taking cuttings. A laboratory sample labelled Da Hong Pao is therefore only as sure as the bush it was cut from. A 2016 study that sorted 66 tea cultivars by DNA markers placed its Da Hong Pao beside Bai Ji Guan, the pale-leafed Wuyi bush. A 2022 study of chloroplast DNA, which follows the mother's line only, put it beside Rou Gui instead. The two methods read different parts of the plant's inheritance, so both can be right, and neither names its parents.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45",
+      "liu-2022-oolong-chloroplast",
+      "wang-ssr-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic evidence on the name",
+        "text": "Tea crosses with its neighbours, so every seedling is different, and a named bush can only be copied by taking cuttings. A laboratory sample labelled Da Hong Pao is therefore only as sure as the bush it was cut from. A 2016 study that sorted 66 tea cultivars by DNA markers placed its Da Hong Pao beside Bai Ji Guan, the pale-leafed Wuyi bush. A 2022 study of chloroplast DNA, which follows the mother's line only, put it beside Rou Gui instead. The two methods read different parts of the plant's inheritance, so both can be right, and neither names its parents.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened and quotes matched; muddled last sentence rewritten",
+        "evidenceIds": [
+          "EVIDENCE-2E08F36973D8A0A4C33CE086",
+          "EVIDENCE-339B12CE22770552E72EF2AC",
+          "EVIDENCE-62B2AC37D813CAC1CA2573ED"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-hong-pao:history",
+    "pageId": "da-hong-pao",
+    "sectionKey": "history",
+    "label": "From cliff to gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-hong-pao"
+    },
+    "terms": [
+      {
+        "original": "九龙窠",
+        "pinyin": "Jiǔlóng Kē",
+        "gloss": "Jiulongke, nine dragons hollow"
+      }
+    ],
+    "rev": 1,
+    "scope": "Propagation and protection",
+    "text": "The mother bushes grow on the cliff at Jiulongke, with the name carved in the rock beside them. Plants rooted from cuttings were released in 1982, and in 1988 professional tasters judged their tea a match for that of the mother bushes, which opened the way to wider planting. In 2006 the city of Wuyishan stopped the picking of the mother bushes and put them under protection.",
+    "sourceIds": [
+      "dahongpao-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Propagation and protection",
+        "text": "The mother bushes grow on the cliff at Jiulongke, with the name carved in the rock beside them. Plants rooted from cuttings were released in 1982, and in 1988 professional tasters judged their tea a match for that of the mother bushes, which opened the way to wider planting. In 2006 the city of Wuyishan stopped the picking of the mother bushes and put them under protection.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia opened for 1982, 1988 and 2006; the 1985 Fuan account cut, seen only in search",
+        "evidenceIds": [
+          "EVIDENCE-1272E92B895712B01FB220A6",
+          "EVIDENCE-7358E2BC008DD56E6EA8FE41"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-hong-pao:legend",
+    "pageId": "da-hong-pao",
+    "sectionKey": "legend",
+    "label": "The red robe",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-hong-pao"
+    },
+    "terms": [
+      {
+        "original": "大红袍",
+        "pinyin": "dà hóng páo",
+        "gloss": "Da Hong Pao, big red robe"
+      }
+    ],
+    "rev": 1,
+    "scope": "Legend and name",
+    "text": "The legends share a shape. Someone gravely ill is cured by tea from the cliff, and red robes are laid over the bushes in thanks. In one, a court scholar recovers first and an emperor after him. In another, a poor scholar falls ill on his way to the imperial examinations, is cured by a temple's tea, and later cures the empress with it. A plainer explanation is that the bushes' spring buds open purplish red.",
+    "sourceIds": [
+      "dahongpao-zhwiki",
+      "global-tea-hut-2015-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Legend and name",
+        "text": "The legends share a shape. Someone gravely ill is cured by tea from the cliff, and red robes are laid over the bushes in thanks. In one, a court scholar recovers first and an emperor after him. In another, a poor scholar falls ill on his way to the imperial examinations, is cured by a temple's tea, and later cures the empress with it. A plainer explanation is that the bushes' spring buds open purplish red.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both tellings and the bud explanation opened and matched",
+        "evidenceIds": [
+          "EVIDENCE-E541D08D60CD09286D59E6C7",
+          "EVIDENCE-9147BB9E4958E90A2905FD0C",
+          "EVIDENCE-B99176E2880D98FD60B0E238"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "da-hong-pao:notice",
+    "pageId": "da-hong-pao",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-hong-pao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "General impressions, not one lot",
+    "text": "People often notice a high, lasting scent of orchid or osmanthus, sometimes with a touch of orange peel, a full liquor, and a long sweet aftertaste felt high in the mouth.",
+    "sourceIds": [
+      "dahongpao-zhwiki",
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "General impressions, not one lot",
+        "text": "People often notice a high, lasting scent of orchid or osmanthus, sometimes with a touch of orange peel, a full liquor, and a long sweet aftertaste felt high in the mouth.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Orchid from the Chinese encyclopedia, osmanthus and citrus from Global Tea Hut, both opened",
+        "evidenceIds": [
+          "EVIDENCE-FBE640C08F6AE1B6BF99E2DA",
+          "EVIDENCE-9BF6064ABAB31FEE32E54E00",
+          "EVIDENCE-1031C85395FBF9CEB0D6CD41"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "da-hong-pao:strains",
     "pageId": "da-hong-pao",
     "sectionKey": "strains",
@@ -692,268 +965,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-61B1717DD954E96105422670",
           "EVIDENCE-750AF99CAE1C5E764DE2DF39"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:parentage-why",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "parentage-why",
-    "label": "Pools and wild cousins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Gene pools and hybridisation in old Yunnan trees",
-    "text": "A 2024 study read 469 old trees from 26 Yunnan populations and sorted the cultivated ones into three gene pools, Puer, Lincang and Xishuangbanna, which matched where they stand. The authors suggest that tea was domesticated separately in each. The wall between tea and its wild relatives turned out to be leaky: about one in ten of the old trees was a hybrid with Camellia taliensis, a wild cousin. So an old Yunnan garden is a mixed population, where neighbouring trees can carry different ancestry, and that is part of why old garden leaf looks so uneven.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gene pools and hybridisation in old Yunnan trees",
-        "text": "A 2024 study read 469 old trees from 26 Yunnan populations and sorted the cultivated ones into three gene pools, Puer, Lincang and Xishuangbanna, which matched where they stand. The authors suggest that tea was domesticated separately in each. The wall between tea and its wild relatives turned out to be leaky: about one in ten of the old trees was a hybrid with Camellia taliensis, a wild cousin. So an old Yunnan garden is a mixed population, where neighbouring trees can carry different ancestry, and that is part of why old garden leaf looks so uneven.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the abstract; agrees with the live Yunnan page.",
-        "evidenceIds": [
-          "EVIDENCE-ED7FDD1D8FEDAFBD3BC02D65"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:plant",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "plant",
-    "label": "The plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Habit, leaf size and what it does and does not indicate",
-    "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Habit, leaf size and what it does and does not indicate",
-        "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf and trunk points checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-58E15C0EFC001E5F9A273EDC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-ye-zhong:relatives",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "relatives",
-    "label": "Look-alikes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
-    "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-06-p19",
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
-        "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Citation corrected to the article that has the Yibang quote.",
-        "evidenceIds": [
-          "EVIDENCE-F6B6F316389D0846A032770C",
-          "EVIDENCE-570360239E9CE39818947181",
-          "EVIDENCE-A342B14A37B3376860ED1BB3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-yeh-oolong:breeding-history",
-    "pageId": "da-yeh-oolong",
-    "sectionKey": "breeding-history",
-    "label": "A mother of the station plants",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-yeh-oolong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Da Yeh Oolong in Taiwan tea breeding",
-    "text": "Under Japanese rule it was one of four local bushes recommended to farmers, beside Qing Xin, Qing Xin Da Mao and Ying Zhi Hong Xin. From 1945 it served as a mother plant in crossing. With the Indian tea Jaipuri as father it gave station numbers 2 and 11, both listed for black tea among other kinds. It also stands further back in the family of Bai Lu, number 17, and Ying Xiang, number 20.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Da Yeh Oolong in Taiwan tea breeding",
-        "text": "Under Japanese rule it was one of four local bushes recommended to farmers, beside Qing Xin, Qing Xin Da Mao and Ying Zhi Hong Xin. From 1945 it served as a mother plant in crossing. With the Indian tea Jaipuri as father it gave station numbers 2 and 11, both listed for black tea among other kinds. It also stands further back in the family of Bai Lu, number 17, and Ying Xiang, number 20.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1, note and discussion opened",
-        "evidenceIds": [
-          "EVIDENCE-6BD854E7A05FDD0776A87ADB",
-          "EVIDENCE-AAC433447262BF35DA5BD0D3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-yeh-oolong:definition",
-    "pageId": "da-yeh-oolong",
-    "sectionKey": "definition",
-    "label": "Big leaf, small leaf family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-yeh-oolong"
-    },
-    "terms": [
-      {
-        "original": "大葉烏龍",
-        "pinyin": "da ye wu long",
-        "gloss": "big leaf oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "The landrace Da Yeh Oolong in Taiwan",
-    "text": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The landrace Da Yeh Oolong in Taiwan",
-        "text": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1 and discussion opened",
-        "evidenceIds": [
-          "EVIDENCE-C577487DEF2084B39769AD25",
-          "EVIDENCE-B2DD21943F67AFFDE205AA9C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-yeh-oolong:names",
-    "pageId": "da-yeh-oolong",
-    "sectionKey": "names",
-    "label": "One name, several bushes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-yeh-oolong"
-    },
-    "terms": [
-      {
-        "original": "大葉",
-        "pinyin": "da ye",
-        "gloss": "big leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Plants sharing the big leaf name in Taiwan",
-    "text": "The words big leaf travel. The station collection holds two separate plants filed as Da Ye Oolong, and others named big leaf oolong after Ruisui, Wenshan and Linkou. The Wuyi bush grown in the north is also sometimes called Da Ye, though it is a different plant and only its leaf is larger than its neighbours'. A label that says only Da Ye has not said which.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p7",
-      "lee-its2-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Plants sharing the big leaf name in Taiwan",
-        "text": "The words big leaf travel. The station collection holds two separate plants filed as Da Ye Oolong, and others named big leaf oolong after Ruisui, Wenshan and Linkou. The Wuyi bush grown in the north is also sometimes called Da Ye, though it is a different plant and only its leaf is larger than its neighbours'. A label that says only Da Ye has not said which.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Lee 2017 Table 1 and Global Tea Hut p9 opened",
-        "evidenceIds": [
-          "EVIDENCE-6EF92B461FD6A2DF88CE406A",
-          "EVIDENCE-5274322C5D58EDCBC8759F40"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dali:grown-in-dali",
-    "pageId": "dali",
-    "sectionKey": "grown-in-dali",
-    "label": "Tea grown in Dali",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "dali"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大理",
-        "pinyin": "Dàlǐ",
-        "gloss": "Dali"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
-    "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
-        "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

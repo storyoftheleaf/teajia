@@ -5,6 +5,96 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "bai-wen",
+    "slug": "bai-wen",
+    "kind": "cultivar",
+    "label": "Bai Lu",
+    "visibility": "public",
+    "nativeName": "白鷺",
+    "growsIn": "taiwan",
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Bai Lu is",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "Two breeding lines",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "distance-why",
+        "label": "Why it stands apart from Qing Xin",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bamboo-tube",
+    "slug": "bamboo-tube",
+    "kind": "leaf_grade",
+    "label": "Bamboo tube tea",
+    "visibility": "public",
+    "nativeName": "竹筒茶",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "dixu-aroma-2025",
+      "global-tea-hut-2017-08-p21",
+      "global-tea-hut-2018-12-p19",
+      "wikipedia-puer"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea moulded by bamboo",
+        "sourceIds": [
+          "dixu-aroma-2025",
+          "global-tea-hut-2018-12-p19",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Fill, roast, tamp, fill",
+        "sourceIds": [
+          "dixu-aroma-2025"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "An old use of a handy vessel",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p21",
+          "global-tea-hut-2018-12-p19"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Why it smells of wood",
+        "sourceIds": [
+          "dixu-aroma-2025"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "ban-tian-yao",
     "slug": "ban-tian-yao",
     "kind": "cultivar",
@@ -859,127 +949,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-james-taylor-ceylon",
           "wikipedia-tea-sri-lanka"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cha-wang-shu",
-    "slug": "cha-wang-shu",
-    "kind": "leaf_grade",
-    "label": "Tea King Tree",
-    "visibility": "public",
-    "nativeName": "茶王树",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition-line",
-        "label": "What it is, in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "definition",
-        "label": "What tea king tree means",
-        "sourceIds": []
-      },
-      {
-        "key": "definition-why",
-        "label": "How a tree gets the title, and loses it",
-        "sourceIds": []
-      },
-      {
-        "key": "harvest",
-        "label": "One tree, very little tea",
-        "sourceIds": []
-      },
-      {
-        "key": "harvest-why",
-        "label": "Why the finished weight is so small",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Tree or garden",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "charcoal-roast",
-    "slug": "charcoal-roast",
-    "kind": "leaf_grade",
-    "label": "Charcoal roast",
-    "visibility": "public",
-    "nativeName": "炭焙",
-    "classOf": "any",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2012-06-p01",
-      "global-tea-hut-2013-11-p03",
-      "global-tea-hut-2015-01-p19",
-      "graphene-reheat-2025",
-      "qidan-kinetics-2025",
-      "tieguanyin-roast-2021",
-      "wuyi-roast-levels-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A second craft after making",
-        "sourceIds": [
-          "global-tea-hut-2015-01-p19"
-        ]
-      },
-      {
-        "key": "charcoal",
-        "label": "Embers under ash",
-        "sourceIds": [
-          "global-tea-hut-2012-06-p01",
-          "global-tea-hut-2013-11-p03"
-        ]
-      },
-      {
-        "key": "electric",
-        "label": "Charcoal and electric",
-        "sourceIds": [
-          "global-tea-hut-2012-06-p01",
-          "global-tea-hut-2015-01-p19",
-          "graphene-reheat-2025"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From the shop to the farm",
-        "sourceIds": [
-          "global-tea-hut-2013-11-p03",
-          "global-tea-hut-2015-01-p19"
-        ]
-      },
-      {
-        "key": "heat-why",
-        "label": "What a hotter fire trades away",
-        "sourceIds": [
-          "qidan-kinetics-2025",
-          "tieguanyin-roast-2021"
-        ]
-      },
-      {
-        "key": "theanine-why",
-        "label": "Where the theanine goes",
-        "sourceIds": [
-          "qidan-kinetics-2025",
-          "tieguanyin-roast-2021",
-          "wuyi-roast-levels-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2015-01-p19",
-          "qidan-kinetics-2025"
         ]
       }
     ]

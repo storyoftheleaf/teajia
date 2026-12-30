@@ -5,6 +5,211 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "liu-an",
+    "slug": "liu-an",
+    "kind": "tea_type",
+    "label": "Liu An",
+    "visibility": "public",
+    "nativeName": "六安篓茶",
+    "parentId": "dark",
+    "madeIn": [
+      "qimen"
+    ],
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3",
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-03-p41",
+      "wikipedia-ionone-2026",
+      "yao-2022",
+      "ye-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Liu An basket tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Liu An is made",
+        "sourceIds": []
+      },
+      {
+        "key": "basket",
+        "label": "The basket and its tickets",
+        "sourceIds": []
+      },
+      {
+        "key": "southern-trade",
+        "label": "The southern trade",
+        "sourceIds": []
+      },
+      {
+        "key": "old-stock",
+        "label": "Old baskets",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Liu An",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Liu An",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in Liu An kept for years",
+        "sourceIds": []
+      },
+      {
+        "key": "an-cha-grades",
+        "label": "The grades on an An Cha basket",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35"
+        ]
+      },
+      {
+        "key": "an-cha-wild",
+        "label": "What wild means on An Cha",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35"
+        ]
+      },
+      {
+        "key": "an-cha-dew",
+        "label": "The night in the dew",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p19",
+          "global-tea-hut-2017-03-p3"
+        ]
+      },
+      {
+        "key": "an-cha-sun-why",
+        "label": "Why the drying of the rough tea matters",
+        "sourceIds": [
+          "ye-2025"
+        ]
+      },
+      {
+        "key": "an-cha-why",
+        "label": "Why an old basket smells different",
+        "sourceIds": [
+          "wikipedia-ionone-2026",
+          "yao-2022"
+        ]
+      },
+      {
+        "key": "an-cha-history",
+        "label": "The old firms and their papers",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35",
+          "global-tea-hut-2017-03-p41"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "liu-bao",
+    "slug": "liu-bao",
+    "kind": "tea_type",
+    "label": "Liu Bao",
+    "visibility": "public",
+    "nativeName": "六堡茶",
+    "parentId": "dark",
+    "madeIn": [
+      "cangwu"
+    ],
+    "sourceIds": [
+      "global-tea-hut-2017-12-p29",
+      "liupao-piling-du-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Liu Bao is",
+        "sourceIds": []
+      },
+      {
+        "key": "nanyang-trade",
+        "label": "Who drank it, and why",
+        "sourceIds": []
+      },
+      {
+        "key": "nanyang-trade-history",
+        "label": "Tea for the tin mines",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p29"
+        ]
+      },
+      {
+        "key": "making-traditional",
+        "label": "The farmhouse way",
+        "sourceIds": []
+      },
+      {
+        "key": "making-factory",
+        "label": "The factory way",
+        "sourceIds": []
+      },
+      {
+        "key": "making-factory-why",
+        "label": "What piling does to the taste",
+        "sourceIds": [
+          "liupao-piling-du-2022"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How the trade fell and returned",
+        "sourceIds": []
+      },
+      {
+        "key": "age-young",
+        "label": "Young Liu Bao",
+        "sourceIds": []
+      },
+      {
+        "key": "age-settling",
+        "label": "Five to ten years",
+        "sourceIds": []
+      },
+      {
+        "key": "age-aged",
+        "label": "Ten years and more",
+        "sourceIds": []
+      },
+      {
+        "key": "old-stock",
+        "label": "Old stock",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Liu Bao",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Liu Bao",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "liubao-town",
     "slug": "liubao-town",
     "kind": "tea_area",
@@ -19,6 +224,7 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2017-12-p15",
       "global-tea-hut-2017-12-p29",
       "wiki-liubao-town-zh",
+      "xiangcun-zhu-xuelan-2026",
       "yao-liupao-2025"
     ],
     "sections": [
@@ -28,6 +234,20 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2017-12-p15",
           "wiki-liubao-town-zh"
+        ]
+      },
+      {
+        "key": "black-stone-story",
+        "label": "The two trees at Black Stone",
+        "sourceIds": [
+          "global-tea-hut-2016-12-p17"
+        ]
+      },
+      {
+        "key": "shanping-history",
+        "label": "The girl who was not meant to learn",
+        "sourceIds": [
+          "xiangcun-zhu-xuelan-2026"
         ]
       },
       {
@@ -699,265 +919,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What a tree left to grow does",
         "sourceIds": [
           "unpruned-tea-trees-yunnan-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mao-jian",
-    "slug": "mao-jian",
-    "kind": "leaf_grade",
-    "label": "Mao Jian, downy tips",
-    "visibility": "public",
-    "nativeName": "毛尖",
-    "classOf": "any",
-    "leaf": "green",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2018-12-p19",
-      "trichome-black-2024",
-      "trichome-white-2024",
-      "wikipedia-en-maojian",
-      "wikipedia-zh-maojian",
-      "wikipedia-zh-xinyang"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Down and point",
-        "sourceIds": [
-          "wikipedia-en-maojian",
-          "wikipedia-zh-maojian"
-        ]
-      },
-      {
-        "key": "greens",
-        "label": "Xinyang, Duyun and others",
-        "sourceIds": [
-          "duyun-grades-2026",
-          "wikipedia-zh-maojian",
-          "wikipedia-zh-xinyang"
-        ]
-      },
-      {
-        "key": "picking",
-        "label": "What actually gets picked",
-        "sourceIds": [
-          "duyun-grades-2026",
-          "wikipedia-zh-xinyang"
-        ]
-      },
-      {
-        "key": "as-a-grade",
-        "label": "As a rung on a grade ladder",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2017-03-p35",
-          "global-tea-hut-2018-12-p19"
-        ]
-      },
-      {
-        "key": "xinyang-history",
-        "label": "When Xinyang took the name",
-        "sourceIds": [
-          "wikipedia-zh-xinyang"
-        ]
-      },
-      {
-        "key": "down-why",
-        "label": "What the down holds",
-        "sourceIds": [
-          "trichome-black-2024",
-          "trichome-white-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mao-xie",
-    "slug": "mao-xie",
-    "kind": "cultivar",
-    "label": "Mao Xie, Hairy Crab",
-    "visibility": "public",
-    "nativeName": "毛蟹",
-    "growsIn": "anxi",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "cao-trichomes-2020",
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4",
-      "hu-oolong-spectra-2022",
-      "wang-anxi-six-2026",
-      "wikipedia-zh-maoxie-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The hairy crab bush",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "wikipedia-zh-maoxie-2026"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "Down and teeth",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4",
-          "hu-oolong-spectra-2022"
-        ]
-      },
-      {
-        "key": "trichomes-why",
-        "label": "What is in the down",
-        "sourceIds": [
-          "cao-trichomes-2020"
-        ]
-      },
-      {
-        "key": "aroma",
-        "label": "What it smells of",
-        "sourceIds": [
-          "wang-anxi-six-2026"
-        ]
-      },
-      {
-        "key": "standing",
-        "label": "An everyday Anxi oolong",
-        "sourceIds": [
-          "hu-oolong-spectra-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "matcha",
-    "slug": "matcha",
-    "kind": "tea_type",
-    "label": "Matcha",
-    "visibility": "public",
-    "nativeName": "抹茶",
-    "parentId": "green",
-    "madeIn": [
-      "uji",
-      "nishio-city-aichi"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "japan-green-tea-compounds-2026",
-      "wikipedia-matcha-en",
-      "wikipedia-tencha-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What matcha is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p41",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "From covered bush to stone mill",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p41",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A Song habit that stayed in Japan",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p41",
-          "wikipedia-matcha-en"
-        ]
-      },
-      {
-        "key": "colour-why",
-        "label": "Why one powder differs so much from another",
-        "sourceIds": [
-          "japan-green-tea-compounds-2026",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mei-zhan",
-    "slug": "mei-zhan",
-    "kind": "cultivar",
-    "label": "Mei Zhan",
-    "visibility": "public",
-    "nativeName": "梅占",
-    "growsIn": "anxi",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4",
-      "he-suitability-2022",
-      "lin-meizhan-2022",
-      "ou-meizhan-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "One bush, many teas",
-        "sourceIds": [
-          "he-suitability-2022"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A name read off a doorway",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "global-tea-hut-2018-08-p4"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "Upright, with long joints",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Where it shows up",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "lin-meizhan-2022"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "A scent that follows the bush",
-        "sourceIds": [
-          "he-suitability-2022",
-          "ou-meizhan-2025"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "ou-meizhan-2025"
         ]
       }
     ]

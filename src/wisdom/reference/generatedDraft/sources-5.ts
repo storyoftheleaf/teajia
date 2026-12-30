@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sohu-fuyuanchang-auction-2",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Auction report",
+    "title": "A century-old pu’er at 26.32 million Hong Kong dollars",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.sohu.com/a/1091661665_122520816"
+  },
+  {
+    "sourceId": "sohu-fuyuanchang-auction-2019",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Auction report",
+    "title": "The dearest king of pu’er",
+    "author": "",
+    "publishedDate": "2019",
+    "url": "https://www.sohu.com/a/317354412_816901"
+  },
+  {
+    "sourceId": "sohu-gedeng-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Gedeng tea mountain in three minutes",
+    "author": "",
+    "publishedDate": "2018-06-27",
+    "url": "https://www.sohu.com/a/238057485_250209"
+  },
+  {
+    "sourceId": "sohu-gedeng-kongming-2026",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Travel writer",
+    "title": "Gedeng, the Kongming legend and its tea",
+    "author": "",
+    "publishedDate": "2026-10-21",
+    "url": "https://www.sohu.com/a/1090789547_121123844"
+  },
+  {
+    "sourceId": "sohu-li-guzhuang-2022",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea producer",
+    "title": "1900, the year Li Ji Gu Zhuang began",
+    "author": "",
+    "publishedDate": "2022-08-03",
+    "url": "https://www.sohu.com/a/570444880_120671058"
+  },
+  {
     "sourceId": "sohu-xigui-tuancha-2017",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea merchant",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Darjeeling_tea"
-  },
-  {
-    "sourceId": "wikipedia-dark-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Dark tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Dark_tea"
-  },
-  {
-    "sourceId": "wikipedia-doi-mae-salong",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Doi Mae Salong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Doi_Mae_Salong"
-  },
-  {
-    "sourceId": "wikipedia-dongfang-meiren-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Dongfang meiren",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Dongfang_meiren"
-  },
-  {
-    "sourceId": "wikipedia-en-anji-bai-cha-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Anji bai cha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Anji_bai_cha"
-  },
-  {
-    "sourceId": "wikipedia-en-baihao-yinzhen-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Baihao Yinzhen",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Baihao_Yinzhen"
   }
 ];

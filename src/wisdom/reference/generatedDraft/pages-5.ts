@@ -5,6 +5,179 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "gedeng-and-mangzhi",
+    "slug": "gedeng-and-mangzhi",
+    "kind": "tea_area",
+    "label": "Gedeng and Mangzhi",
+    "visibility": "public",
+    "nativeName": "革登 莽枝",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "dao-zhengyan-zhwiki",
+      "global-tea-hut-2018-06-p37",
+      "global-tea-hut-2018-06-p43",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p31",
+      "global-tea-hut-2021-06-p9",
+      "jino-people-zhwiki",
+      "puer-mountain-aroma-2024",
+      "sohu-gedeng-2018",
+      "sohu-gedeng-kongming-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Two neighbours",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p9"
+        ]
+      },
+      {
+        "key": "gedeng-leaf",
+        "label": "Gedeng: the leaf",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p37",
+          "sohu-gedeng-2018",
+          "sohu-gedeng-kongming-2026"
+        ]
+      },
+      {
+        "key": "gedeng-story",
+        "label": "Gedeng: the mountain of the king tree",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "sohu-gedeng-2018"
+        ]
+      },
+      {
+        "key": "mangzhi-leaf",
+        "label": "Mangzhi: the leaf",
+        "sourceIds": []
+      },
+      {
+        "key": "mangzhi-story",
+        "label": "Mangzhi: where a killing changed who ruled the tea",
+        "sourceIds": [
+          "dao-zhengyan-zhwiki",
+          "global-tea-hut-2018-12-p19",
+          "jino-people-zhwiki"
+        ]
+      },
+      {
+        "key": "history-history",
+        "label": "The market at Niuguntang",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43",
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "the-tea",
+        "label": "The old gardens",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p37",
+          "global-tea-hut-2018-12-p19"
+        ]
+      },
+      {
+        "key": "mountain-taste-why",
+        "label": "Can you taste a mountain",
+        "sourceIds": [
+          "puer-mountain-aroma-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "genmaicha",
+    "slug": "genmaicha",
+    "kind": "tea_type",
+    "label": "Genmaicha",
+    "visibility": "public",
+    "nativeName": "玄米茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "brown-rice-tea-milling-2023",
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-genmaicha-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What genmaicha is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-genmaicha-en"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Rice that stretched the tea",
+        "sourceIds": [
+          "wikipedia-genmaicha-en"
+        ]
+      },
+      {
+        "key": "rice-why",
+        "label": "Where the toast smell comes from",
+        "sourceIds": [
+          "brown-rice-tea-milling-2023"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "ginseng-oolong",
+    "slug": "ginseng-oolong",
+    "kind": "tea_type",
+    "label": "Ginseng oolong",
+    "visibility": "public",
+    "nativeName": "人参乌龙",
+    "parentId": "oolong",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "sandasi-2016",
+      "stavrianidi-2018"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What ginseng oolong is",
+        "sourceIds": []
+      },
+      {
+        "key": "coating",
+        "label": "The coating",
+        "sourceIds": []
+      },
+      {
+        "key": "sweetness-why",
+        "label": "Why the sweetness lasts",
+        "sourceIds": [
+          "stavrianidi-2018"
+        ]
+      },
+      {
+        "key": "ginseng-name",
+        "label": "Which ginseng",
+        "sourceIds": [
+          "sandasi-2016"
+        ]
+      }
+    ]
+  },
+  {
     "id": "goko",
     "slug": "goko",
     "kind": "cultivar",
@@ -793,164 +966,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A needle from the sea",
         "sourceIds": [
           "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hekai",
-    "slug": "hekai",
-    "kind": "tea_area",
-    "label": "Hekai",
-    "visibility": "public",
-    "nativeName": "贺开",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39",
-      "global-tea-hut-2021-07-p41",
-      "global-tea-hut-2021-07-p45",
-      "zhang-puerh-raw-material-2022"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Hekai is",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "old-gardens",
-        "label": "A forest you can walk into",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "umbrella-trees",
-        "label": "Trees shaped by their pickers",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "people",
-        "label": "The Lahu and an older planting",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p39",
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "lahu-story",
-        "label": "The people who came out of a gourd",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p39"
-        ]
-      },
-      {
-        "key": "banpen",
-        "label": "Banpen, the corner that leans to Bulang",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p45"
-        ]
-      },
-      {
-        "key": "old-gardens-why",
-        "label": "What separates old garden leaf from terrace leaf",
-        "sourceIds": [
-          "zhang-puerh-raw-material-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hengfengyuan",
-    "slug": "hengfengyuan",
-    "kind": "reference_topic",
-    "label": "Hengfengyuan",
-    "visibility": "draft",
-    "nativeName": "恒丰源",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "who",
-        "label": "Who Hengfengyuan is",
-        "sourceIds": []
-      },
-      {
-        "key": "ripe-brand",
-        "label": "A name for ripe tea",
-        "sourceIds": []
-      },
-      {
-        "key": "golden-bull",
-        "label": "Golden Bull is a separate mark",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "high-mountain",
-    "slug": "high-mountain",
-    "kind": "leaf_grade",
-    "label": "High mountain (gao shan)",
-    "visibility": "public",
-    "nativeName": "高山",
-    "classOf": "any",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "chen-altitude-2014",
-      "global-tea-hut-2016-09-p17",
-      "global-tea-hut-2018-06-p25",
-      "ren-altitude-2025",
-      "wikipedia-zh-gaoshan",
-      "wu-altitude-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What high mountain means",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p25"
-        ]
-      },
-      {
-        "key": "taiwan-line",
-        "label": "Taiwan's thousand metres",
-        "sourceIds": [
-          "wikipedia-zh-gaoshan"
-        ]
-      },
-      {
-        "key": "elsewhere",
-        "label": "Where it promises less",
-        "sourceIds": [
-          "ren-altitude-2025"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How Taiwan went uphill",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p17",
-          "wikipedia-zh-gaoshan"
-        ]
-      },
-      {
-        "key": "altitude-why",
-        "label": "Cool air and a gentler leaf",
-        "sourceIds": [
-          "chen-altitude-2014",
-          "wu-altitude-2025"
-        ]
-      },
-      {
-        "key": "more-than-height",
-        "label": "What height does not settle",
-        "sourceIds": [
-          "ren-altitude-2025"
         ]
       }
     ]

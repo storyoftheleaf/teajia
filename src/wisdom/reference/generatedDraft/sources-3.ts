@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2021-06-p25",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Yi People",
+    "author": "Yan Jie",
+    "publishedDate": "2021-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-06-p31",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Yibang",
+    "author": "Luo Yingyin",
+    "publishedDate": "2021-06",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2021-06-p35",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -518,6 +536,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.jiemian.com/article/1880121.html"
   },
   {
+    "sourceId": "jiemian-liubao-labels-2017",
+    "publisher": "Jiemian News",
+    "publisherRoleLabel": "Trade feature",
+    "title": "The famous Liu Bao teas and their codes",
+    "author": "",
+    "publishedDate": "2017-09-02",
+    "url": "https://www.jiemian.com/article/1594587.html"
+  },
+  {
     "sourceId": "jingdong-market-plants-2025",
     "publisher": "Journal of Ethnobiology and Ethnomedicine",
     "publisherRoleLabel": "Original research",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6"
-  },
-  {
-    "sourceId": "liupao-aspergillus-cristatus-wang-2022",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Multiplex PCR Identification of Aspergillus cristatus and Aspergillus chevalieri in Liupao Tea Based on Orphan Genes",
-    "author": "",
-    "publishedDate": "2022-07",
-    "url": "https://www.mdpi.com/2304-8158/11/15/2217"
-  },
-  {
-    "sourceId": "liupao-golden-flower-wu-2023",
-    "publisher": "Shipin Kexue (Food Science)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Identification of “Golden Flower” Fungi and Quality Changes of Fermented Liupao Tea Inoculated with Them",
-    "author": "",
-    "publishedDate": "2023-11",
-    "url": "https://www.spkx.net.cn/fileup/1002-6630/PDF/2023-44-22-030.pdf"
-  },
-  {
-    "sourceId": "liupao-piling-du-2022",
-    "publisher": "Science and Technology of Food Industry",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Quality Component Analysis and Antioxidant Function of Theabrownins from Liupao Tea during Fermentation Process",
-    "author": "",
-    "publishedDate": "2022-03-15 (vol. 43, no. 6, pp. 50-55; doi 10.13386/j.issn1002-0306.2021070198)",
-    "url": "https://www.spgykj.com/cn/article/doi/10.13386/j.issn1002-0306.2021070198"
   }
 ];

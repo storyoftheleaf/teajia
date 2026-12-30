@@ -3,6 +3,185 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "benifuki:definition",
+    "pageId": "benifuki",
+    "sectionKey": "definition",
+    "label": "What Benifuki is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benifuki"
+    },
+    "terms": [
+      {
+        "original": "べにふうき",
+        "pinyin": "Benifuki",
+        "gloss": "cultivar name; beni means red"
+      },
+      {
+        "original": "べにほまれ",
+        "pinyin": "Benihomare",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Breeding, parents and uses",
+    "text": "Benifuki is a Japanese tea cultivar bred at Makurazaki in Kagoshima for black and partly oxidised tea, and released in 1993. Its mother, Benihomare, is of the large leaf Assam type; its father, a line called Makura Cd86, came from Darjeeling. So it sits apart from the small leaf plants behind most Japanese green tea. It is also picked and steamed as green tea, for the sake of one group of compounds.",
+    "sourceIds": [
+      "benifuki-catechins-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benifuki:family",
+    "pageId": "benifuki",
+    "sectionKey": "family",
+    "label": "Where it sits among Japanese plants",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benifuki"
+    },
+    "terms": [
+      {
+        "original": "べにかおり",
+        "pinyin": "Benikaori",
+        "gloss": "red fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetic grouping",
+    "text": "A 2024 genome study compared 26 tea varieties across their whole DNA. The Japanese green tea cultivars gathered into one tight group. Benifuki fell outside it, with Benikaori and Indo, plants that mix the small leaf and Assam kinds and suit black tea.",
+    "sourceIds": [
+      "seimei-genome-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benifuki:red-tea-history",
+    "pageId": "benifuki",
+    "sectionKey": "red-tea-history",
+    "label": "A red tea that began with a trip to India",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benifuki"
+    },
+    "terms": [
+      {
+        "original": "紅富貴",
+        "pinyin": "Benifuki",
+        "gloss": "red, wealth and honour"
+      },
+      {
+        "original": "多田元吉",
+        "pinyin": "Tada Motokichi",
+        "gloss": "the grower sent to India"
+      },
+      {
+        "original": "丸子",
+        "pinyin": "Mariko",
+        "gloss": "district of Shizuoka"
+      },
+      {
+        "original": "べにほまれ",
+        "pinyin": "Benihomare",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Beni is red. One way of writing the rest of the name uses the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea, black tea to most of the West, was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, just outside the city of Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benihikari:definition",
+    "pageId": "benihikari",
+    "sectionKey": "definition",
+    "label": "What Benihikari is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benihikari"
+    },
+    "terms": [
+      {
+        "original": "べにひかり",
+        "pinyin": "Benihikari",
+        "gloss": "red light"
+      },
+      {
+        "original": "紅茶",
+        "pinyin": "kocha",
+        "gloss": "red tea, the tea called black in English"
+      },
+      {
+        "original": "べにかおり",
+        "pinyin": "Benikaori",
+        "gloss": "red fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, breeding, parents and growth",
+    "text": "Benihikari, red light, is a Japanese black tea cultivar bred at Makurazaki in Kagoshima and registered in 1969. The word beni, red, at the front of a Japanese cultivar name marks a plant bred for kocha, red tea. It was crossed from Benikaori, a plant with Assam blood, and Cn1, a plant of the Chinese kind. It buds late, stands cold well and was bred for its aroma.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benihikari:history",
+    "pageId": "benihikari",
+    "sectionKey": "history",
+    "label": "A plant for Japanese black tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benihikari"
+    },
+    "terms": [
+      {
+        "original": "紅茶",
+        "pinyin": "kocha",
+        "gloss": "red tea, the tea called black in English"
+      }
+    ],
+    "rev": 1,
+    "scope": "Decline and revival of Japanese black tea",
+    "text": "Japan made a good deal of black tea until cheaper African and Indian tea took over the market in the 1960s. Benihikari was therefore registered just as the reason for breeding it was fading, and much of the black tea planting was given up. In recent years small growers have taken Japanese black tea up again, and Benihikari with it.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun-qunti:breeding",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "breeding",
+    "label": "A store for breeders",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bi-luo-chun-qunti"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Value of the population as germplasm.",
+    "text": "That spread is why breeders care about old seed gardens. A single bush with an early bud, a good shape or an unusual chemistry can be picked out and multiplied by cuttings, which is how Longjing 43 came out of the gardens of Hangzhou. The authors of the 2023 study call for these seed grown bushes to be collected, protected and studied. Once a mixed garden is replaced by one clone, the combinations in it are gone.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bi-luo-chun-qunti:definition",
     "pageId": "bi-luo-chun-qunti",
     "sectionKey": "definition",
@@ -784,179 +963,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had more polyphenols and less caffeine, and Laobanzhang ran the other way. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
     "sourceIds": [
       "bulang-sun-dried-puer-jzus-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:on-a-label",
-    "pageId": "bulang-mountain",
-    "sectionKey": "on-a-label",
-    "label": "Bulang Mountain on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗山",
-        "pinyin": "Bùlǎngshān",
-        "gloss": "Bulang Mountain"
-      },
-      {
-        "original": "老曼峨",
-        "pinyin": "Lǎo Màn’é",
-        "gloss": "Lao Man’e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang Mountain on a label is a broad market name. Leaf from smaller or less famous villages is often sold in bulk, blended, and offered as Bulang tea. A cake called Bulang Mountain rarely names the village, and some makers do not state where the leaf came from. It points to a mountain style more than to one place.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:people",
-    "pageId": "bulang-mountain",
-    "sectionKey": "people",
-    "label": "Who lives there",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "The mountain takes its name from the Bulang people, who have grown and drunk tea here for a very long time. Lao Man’e is often described as one of their oldest villages, at about fourteen hundred years. Hani villages such as the Banzhang settlements sit in the same mountains.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:people-story",
-    "pageId": "bulang-mountain",
-    "sectionKey": "people-story",
-    "label": "What Pa'aileng left them",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "帕艾冷",
-        "pinyin": "pà àilěng",
-        "gloss": "Pa’aileng"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Bulang tea ancestor, told as their own tradition.",
-    "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bulang-mountain:where-it-is",
-    "pageId": "bulang-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Where Bulang Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bulang mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗山",
-        "pinyin": "Bùlǎngshān",
-        "gloss": "Bulang Mountain"
-      },
-      {
-        "original": "老曼峨",
-        "pinyin": "Lǎo Màn’é",
-        "gloss": "Lao Man’e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "bulang-mountain",
-    "text": "Bulang Mountain lies in the south of Menghai County in Xishuangbanna, Yunnan, next to the border with Myanmar. It covers roughly one thousand square kilometres and is one of the larger tea areas in the county. It is a mountain area with many villages, not a single village. Banzhang, Lao Man’e and Manxinlong are among its named tea villages.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bullet-tuo:definition",
-    "pageId": "bullet-tuo",
-    "sectionKey": "definition",
-    "label": "Two small shapes",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bullet-tuo"
-    },
-    "terms": [
-      {
-        "original": "子弹沱",
-        "pinyin": "zi dan tuo",
-        "gloss": "bullet tuo"
-      },
-      {
-        "original": "沱茶",
-        "pinyin": "tuo cha",
-        "gloss": "bowl shaped tea"
-      },
-      {
-        "original": "龙珠",
-        "pinyin": "long zhu",
-        "gloss": "dragon pearl"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of both shape names",
-    "text": "A tuo is tea pressed into a small bowl or nest, and the shape runs from 3 grams to several kilograms. Bullet tuo is a nickname for a very small, pointed one, after its outline, and it fixes no weight or recipe. Dragon pearls, long zhu, are balls of 5 to 10 grams, a single serving each. Pu'er, Yunnan red tea and scented green tea are all rolled this way, so the shape does not say what the tea is.",
-    "sourceIds": [
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bullet-tuo:history",
-    "pageId": "bullet-tuo",
-    "sectionKey": "history",
-    "label": "Why tea was made small",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bullet-tuo"
-    },
-    "terms": [
-      {
-        "original": "马帮",
-        "pinyin": "ma bang",
-        "gloss": "horse caravan"
-      }
-    ],
-    "rev": 1,
-    "scope": "History of the shapes",
-    "text": "Pressing let tea travel. Tuo were joined several in a row and wrapped in straw for the horse caravans, and one was easier to buy and sell than a brick, since it was a much smaller amount of tea. The old tuo were not tiny: 100 and 150 grams were the common weights. Pieces for a single sitting are a later convenience, and no first maker or date is known for the bullet shape or the pearl.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "wikipedia-zh-tuocha"
     ],
     "reviewState": "approved"
   }

@@ -5,6 +5,181 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "huqiu-township-anxi",
+    "slug": "huqiu-township-anxi",
+    "kind": "tea_area",
+    "label": "Huqiu",
+    "visibility": "public",
+    "nativeName": "虎邱镇",
+    "parentId": "anxi",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "wang-anxi-six-2026",
+      "wiki-huqiu-town-zh",
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The town called Huqiu",
+        "sourceIds": [
+          "wiki-huqiu-town-zh"
+        ]
+      },
+      {
+        "key": "huang-jin-gui-history",
+        "label": "Where Huang Jin Gui began",
+        "sourceIds": [
+          "wikipedia-en-huangjin-gui-2023"
+        ]
+      },
+      {
+        "key": "one-garden-why",
+        "label": "One garden, six bushes",
+        "sourceIds": [
+          "wang-anxi-six-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "india",
+    "slug": "india",
+    "kind": "major_region",
+    "label": "India",
+    "visibility": "public",
+    "nativeName": "印度",
+    "leaf": "red",
+    "sourceIds": [
+      "three-domestications-plos-2016",
+      "wikipedia-history-tea-india",
+      "wikipedia-nilgiri-tea"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where India's tea grows",
+        "sourceIds": [
+          "wikipedia-history-tea-india"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "Three names, three landscapes",
+        "sourceIds": [
+          "wikipedia-history-tea-india",
+          "wikipedia-nilgiri-tea"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How an industry was built",
+        "sourceIds": [
+          "wikipedia-history-tea-india"
+        ]
+      },
+      {
+        "key": "two-teas-why",
+        "label": "Two teas domesticated apart",
+        "sourceIds": [
+          "three-domestications-plos-2016"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inzatsu-131",
+    "slug": "inzatsu-131",
+    "kind": "cultivar",
+    "label": "Inzatsu 131",
+    "visibility": "public",
+    "nativeName": "印雑131",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "japan-volatiles-2026",
+      "seimei-genome-2024",
+      "tea-ssr-map-2014"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Inzatsu 131 is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021",
+          "seimei-genome-2024"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "The grape note",
+        "sourceIds": [
+          "japan-volatiles-2026"
+        ]
+      },
+      {
+        "key": "mapping",
+        "label": "A parent of the first tea gene map",
+        "sourceIds": [
+          "tea-ssr-map-2014"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "japan",
+    "slug": "japan",
+    "kind": "major_region",
+    "label": "Japan",
+    "visibility": "public",
+    "nativeName": "日本",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p29",
+      "japan-breeding-review-2026",
+      "wikipedia-en-history-of-tea-in-japan-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en",
+      "yabukita-snp-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Japan's tea grows",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "What Japan is known for",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How tea came to Japan",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p29",
+          "wikipedia-en-history-of-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "plants-why",
+        "label": "Why Uji and Shizuoka differ in their old bushes",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "yabukita-snp-2019"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jasmine-tea",
     "slug": "jasmine-tea",
     "kind": "leaf_grade",
@@ -773,210 +948,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why the local bushes matter",
         "sourceIds": [
           "guapian-germplasm-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ju-duo-zai",
-    "slug": "ju-duo-zai",
-    "kind": "cultivar",
-    "label": "Ju Duo Zai",
-    "visibility": "public",
-    "nativeName": "锯朵仔",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Ju Duo Zai is",
-        "sourceIds": []
-      },
-      {
-        "key": "naming",
-        "label": "Named by the leaf",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "junshan-island-hunan",
-    "slug": "junshan-island-hunan",
-    "kind": "major_region",
-    "label": "Junshan Island",
-    "visibility": "public",
-    "nativeName": "君山岛",
-    "leaf": "yellow",
-    "sourceIds": [
-      "wiki-junshan-island-en"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "An island in Dongting Lake",
-        "sourceIds": [
-          "wiki-junshan-island-en"
-        ]
-      },
-      {
-        "key": "river-goddesses-history",
-        "label": "Named for two river goddesses",
-        "sourceIds": [
-          "wiki-junshan-island-en"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "junshan-yinzhen",
-    "slug": "junshan-yinzhen",
-    "kind": "tea_type",
-    "label": "Junshan Yinzhen",
-    "visibility": "public",
-    "nativeName": "君山银针",
-    "parentId": "yellow",
-    "leaf": "yellow",
-    "sourceIds": [
-      "pingyang-yellowing-2025",
-      "wiki-junshan-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Buds from one island",
-        "sourceIds": [
-          "wiki-junshan-zh"
-        ]
-      },
-      {
-        "key": "picking",
-        "label": "Nine reasons to leave a bud",
-        "sourceIds": [
-          "wiki-junshan-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Wrapped twice in paper",
-        "sourceIds": [
-          "wiki-junshan-zh"
-        ]
-      },
-      {
-        "key": "tribute-history",
-        "label": "Tribute tips and downy tea",
-        "sourceIds": [
-          "wiki-junshan-zh"
-        ]
-      },
-      {
-        "key": "yellow-why",
-        "label": "Where the green goes",
-        "sourceIds": [
-          "pingyang-yellowing-2025"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wiki-junshan-zh"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kagoshima-prefecture",
-    "slug": "kagoshima-prefecture",
-    "kind": "tea_area",
-    "label": "Kagoshima",
-    "visibility": "public",
-    "nativeName": "鹿児島県",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p13",
-      "japan-breeding-review-2026",
-      "wikipedia-en-kagoshima-prefecture-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Kagoshima is",
-        "sourceIds": [
-          "wikipedia-en-kagoshima-prefecture-2026",
-          "wikipedia-en-tea-in-japan-2026",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "early-spring",
-        "label": "An early spring",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p13",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "cultivars",
-        "label": "Bushes chosen for the south",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kanayamidori",
-    "slug": "kanayamidori",
-    "kind": "cultivar",
-    "label": "Kanayamidori",
-    "visibility": "public",
-    "nativeName": "かなやみどり",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "tea-chloroplast-2011"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Kanayamidori is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "chloroplast-why",
-        "label": "A test of which parent gives what",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "tea-chloroplast-2011"
-        ]
-      },
-      {
-        "key": "offspring",
-        "label": "What it passed on",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
         ]
       }
     ]

@@ -5,6 +5,142 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "dark",
+    "slug": "dark",
+    "kind": "tea_family",
+    "label": "Dark tea (hei cha)",
+    "visibility": "public",
+    "nativeName": "黑茶",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What dark tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "why",
+        "label": "Why it was made",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How dark tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How the trade grew",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Dark tea and age",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing dark tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing-pressed",
+        "label": "Breaking a pressed dark tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "dian-hong",
+    "slug": "dian-hong",
+    "kind": "tea_type",
+    "label": "Dian Hong (Yunnan red)",
+    "visibility": "public",
+    "nativeName": "滇红",
+    "parentId": "red",
+    "madeIn": [
+      "lincang"
+    ],
+    "sourceIds": [
+      "black-tea-assamica-processing-metabolomics-2024",
+      "global-tea-hut-2017-02-p3",
+      "global-tea-hut-2017-08-p21",
+      "paper-dian-hong-war-2020",
+      "zhwiki-dianhong"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Dian Hong is",
+        "sourceIds": []
+      },
+      {
+        "key": "large-leaf",
+        "label": "Why the large leaf matters",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "The tea that was meant to buy guns",
+        "sourceIds": [
+          "paper-dian-hong-war-2020"
+        ]
+      },
+      {
+        "key": "history-history",
+        "label": "The first batch to London",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p21",
+          "zhwiki-dianhong"
+        ]
+      },
+      {
+        "key": "definition-tcm",
+        "label": "Yang to pu'er's yin",
+        "sourceIds": [
+          "global-tea-hut-2017-02-p3"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How Dian Hong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "making-why",
+        "label": "What the leaf does while it is made",
+        "sourceIds": [
+          "black-tea-assamica-processing-metabolomics-2024"
+        ]
+      },
+      {
+        "key": "old-tree-and-sun-dried",
+        "label": "Old-tree and sun-dried red",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping Dian Hong",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Dian Hong",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "dong-ding",
     "slug": "dong-ding",
     "kind": "tea_type",
@@ -775,179 +911,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gedeng-and-mangzhi",
-    "slug": "gedeng-and-mangzhi",
-    "kind": "tea_area",
-    "label": "Gedeng and Mangzhi",
-    "visibility": "public",
-    "nativeName": "革登 莽枝",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "dao-zhengyan-zhwiki",
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2018-06-p43",
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p31",
-      "global-tea-hut-2021-06-p9",
-      "jino-people-zhwiki",
-      "puer-mountain-aroma-2024",
-      "sohu-gedeng-2018",
-      "sohu-gedeng-kongming-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Two neighbours",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p9"
-        ]
-      },
-      {
-        "key": "gedeng-leaf",
-        "label": "Gedeng: the leaf",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p37",
-          "sohu-gedeng-2018",
-          "sohu-gedeng-kongming-2026"
-        ]
-      },
-      {
-        "key": "gedeng-story",
-        "label": "Gedeng: the mountain of the king tree",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "sohu-gedeng-2018"
-        ]
-      },
-      {
-        "key": "mangzhi-leaf",
-        "label": "Mangzhi: the leaf",
-        "sourceIds": []
-      },
-      {
-        "key": "mangzhi-story",
-        "label": "Mangzhi: where a killing changed who ruled the tea",
-        "sourceIds": [
-          "dao-zhengyan-zhwiki",
-          "global-tea-hut-2018-12-p19",
-          "jino-people-zhwiki"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "The market at Niuguntang",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "the-tea",
-        "label": "The old gardens",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p37",
-          "global-tea-hut-2018-12-p19"
-        ]
-      },
-      {
-        "key": "mountain-taste-why",
-        "label": "Can you taste a mountain",
-        "sourceIds": [
-          "puer-mountain-aroma-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "genmaicha",
-    "slug": "genmaicha",
-    "kind": "tea_type",
-    "label": "Genmaicha",
-    "visibility": "public",
-    "nativeName": "玄米茶",
-    "parentId": "green",
-    "madeIn": [
-      "japan"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "brown-rice-tea-milling-2023",
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-genmaicha-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What genmaicha is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "wikipedia-genmaicha-en"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Rice that stretched the tea",
-        "sourceIds": [
-          "wikipedia-genmaicha-en"
-        ]
-      },
-      {
-        "key": "rice-why",
-        "label": "Where the toast smell comes from",
-        "sourceIds": [
-          "brown-rice-tea-milling-2023"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ginseng-oolong",
-    "slug": "ginseng-oolong",
-    "kind": "tea_type",
-    "label": "Ginseng oolong",
-    "visibility": "public",
-    "nativeName": "人参乌龙",
-    "parentId": "oolong",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "sandasi-2016",
-      "stavrianidi-2018"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What ginseng oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "coating",
-        "label": "The coating",
-        "sourceIds": []
-      },
-      {
-        "key": "sweetness-why",
-        "label": "Why the sweetness lasts",
-        "sourceIds": [
-          "stavrianidi-2018"
-        ]
-      },
-      {
-        "key": "ginseng-name",
-        "label": "Which ginseng",
-        "sourceIds": [
-          "sandasi-2016"
-        ]
       }
     ]
   }

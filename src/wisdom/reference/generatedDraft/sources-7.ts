@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-zh-tibetan-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tibetan tea (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%97%8F%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-tieguanyin-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tieguanyin",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E9%93%81%E8%A7%82%E9%9F%B3"
+  },
+  {
+    "sourceId": "wikipedia-zh-tuocha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tuocha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B2%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-uji-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Uji tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%AE%87%E6%B2%BB%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-wazuka-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Wazuka Town",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%92%8C%E6%9D%9F%E7%94%BA"
+  },
+  {
     "sourceId": "wikipedia-zh-wenshan",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -201,6 +246,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Xiang et al.",
     "publishedDate": "2022",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261264"
+  },
+  {
+    "sourceId": "xiangcun-zhu-xuelan-2026",
+    "publisher": "China Rural Revitalization, carried by NetEase",
+    "publisherRoleLabel": "Profile",
+    "title": "Zhu Xuelan, the tea basket girl of Shanping",
+    "author": "",
+    "publishedDate": "2026-08-09",
+    "url": "https://c.m.163.com/news/a/L3SLQE0L0514BL38.html"
   },
   {
     "sourceId": "xiao-2021",

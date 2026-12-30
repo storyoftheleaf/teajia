@@ -51,6 +51,15 @@
       "kindOf": "shou"
     },
     {
+      "id": "aged-liu-bao",
+      "label": "Aged Liu Bao",
+      "kind": "leaf_grade",
+      "cn": "陈年六堡",
+      "leaf": "dark",
+      "parent": "liu-bao",
+      "kindOf": "liu-bao"
+    },
+    {
       "id": "aged-oolong",
       "label": "Aged oolong",
       "kind": "tea_type",
