@@ -132,7 +132,6 @@ const PreviewWisdomHomePage: React.FC = () => {
     <WisdomHomeContent
       holdings={holdings}
       search={search}
-      previewDataset
       pageClassName={PREVIEW_PAGE}
       previewDiagnostic={isError && !catalogue
         ? 'The local cited preview is unavailable. The established Wisdom holdings remain ready to browse.'

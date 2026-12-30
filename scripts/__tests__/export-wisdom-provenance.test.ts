@@ -1,93 +1,52 @@
-import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, relative, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const projectRoot = resolve(import.meta.dirname, '../..');
-const exportScript = resolve(projectRoot, 'scripts/export-wisdom-dataset.mjs');
-const trackedOutDir = resolve(projectRoot, 'public/wisdom');
+const read = (path: string) => readFileSync(resolve(projectRoot, path), 'utf8');
 const temporaryRoots: string[] = [];
 
-function outputRoot(): string {
-  const root = mkdtempSync(join(tmpdir(), 'teajia-wisdom-export-test-'));
-  temporaryRoots.push(root);
-  return root;
-}
-
-function runExport(outDir: string) {
-  return spawnSync(process.execPath, [exportScript, '2026-08-09'], {
+function runExport() {
+  const outDir = mkdtempSync(join(tmpdir(), 'teajia-wisdom-export-test-'));
+  temporaryRoots.push(outDir);
+  const result = spawnSync(process.execPath, [resolve(projectRoot, 'scripts/export-wisdom-dataset.mjs'), '2026-08-09'], {
     cwd: projectRoot,
     env: { ...process.env, WISDOM_EXPORT_ROOT: outDir },
     encoding: 'utf8',
   });
-}
-
-function directoryDigest(root: string): string {
-  const hash = createHash('sha256');
-  const visit = (directory: string) => {
-    for (const name of readdirSync(directory).sort()) {
-      const path = join(directory, name);
-      if (statSync(path).isDirectory()) visit(path);
-      else {
-        hash.update(relative(root, path));
-        hash.update(readFileSync(path));
-      }
-    }
-  };
-  visit(root);
-  return hash.digest('hex');
+  expect(result.status, result.stderr).toBe(0);
+  return outDir;
 }
 
 afterEach(() => {
   for (const root of temporaryRoots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
-describe('public wisdom provenance export', () => {
-  it('publishes bibliographic metadata, field citations, and potential profiles in an isolated output root', () => {
-    const outDir = outputRoot();
-    const trackedBefore = directoryDigest(trackedOutDir);
-    const result = runExport(outDir);
-    expect(result.status).toBe(0);
-    expect(result.stdout).toContain(outDir);
-    expect(directoryDigest(trackedOutDir)).toBe(trackedBefore);
-
-    const dataset = JSON.parse(readFileSync(join(outDir, 'tea-wisdom.json'), 'utf8'));
-    expect(dataset.researchSources).toEqual(expect.arrayContaining([
-      expect.objectContaining({ id: 'yunnan-sourcing-yi-bang-2025', publisher: 'Yunnan Sourcing' }),
-    ]));
-    expect(dataset.citations).toEqual(expect.arrayContaining([
-      expect.objectContaining({ entryId: 'yi-bang-village-yunnan', fields: ['description'] }),
-    ]));
-    expect(dataset.potentialProfiles).toEqual([]);
+// Adrian, 2026-12-30: "I don't want this whole thing to be an open dataset,
+// it's just inviting people to rip off everything I've done."
+describe('the tea research is read on its pages, never handed out as data', () => {
+  it('serves nothing from public/wisdom but the site map', () => {
+    expect(readdirSync(resolve(projectRoot, 'public/wisdom'))).toEqual(['sitemap.xml']);
   });
 
-  it('never exports internal research or verification state', () => {
-    const outDir = outputRoot();
-    expect(runExport(outDir).status).toBe(0);
-    const bytes = readFileSync(join(outDir, 'tea-wisdom.json'), 'utf8');
-    expect(bytes).not.toContain('privateEvidenceRef');
-    expect(bytes).not.toContain('"trust"');
-    expect(bytes).not.toContain('verifiedByUserId');
-    expect(bytes).not.toContain('contentHash');
+  it('offers no data files and no free license to machines', () => {
+    expect(read('public/llms.txt')).not.toMatch(/CC BY|creative commons|open data|dataset|\/wisdom\/\S*\.(json|csv)/i);
+  });
+});
+
+describe('the Wisdom export', () => {
+  it('writes the site map and the records the connector reads, and nothing else', () => {
+    expect(readdirSync(runExport()).sort()).toEqual(['sitemap.xml', 'wisdomRecords.json']);
   });
 
-  it('exports the region description in CSV with an exact stable header', () => {
-    const outDir = outputRoot();
-    expect(runExport(outDir).status).toBe(0);
-    const csv = readFileSync(join(outDir, 'tea-wisdom-regions.csv'), 'utf8');
-    expect(csv.split('\n')[0]).toBe('id,name,country,province,altitude,climate,description');
-    expect(csv).toContain(
-      'yi-bang-village-yunnan,"Yi Bang Village, Yunnan",China,"Northern Yiwu, Mengla County, Xishuangbanna, Yunnan",,"Forested mountains in the warm, wet south of Yunnan.","One of the old Six Great Tea Mountains, in Xiangming township of Mengla County, known for its small leaf tea."',
-    );
+  it('matches the committed records', () => {
+    expect(readFileSync(join(runExport(), 'wisdomRecords.json'), 'utf8'), 'run node scripts/export-wisdom-dataset.mjs')
+      .toBe(read('worker/src/wisdomRecords.json'));
   });
 
-  it('writes identical output trees for a fixed export date', () => {
-    const outDir = outputRoot();
-    expect(runExport(outDir).status).toBe(0);
-    const first = directoryDigest(outDir);
-    expect(runExport(outDir).status).toBe(0);
-    expect(directoryDigest(outDir)).toBe(first);
+  it('never carries internal research or verification state', () => {
+    expect(read('worker/src/wisdomRecords.json')).not.toMatch(/privateEvidenceRef|"trust"|verifiedByUserId|contentHash/);
   });
 });

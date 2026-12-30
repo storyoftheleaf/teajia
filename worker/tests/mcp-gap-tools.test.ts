@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
-import { resetWisdomIndexForTests } from '../src/mcpTools/wisdomRecords';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 
 /*
@@ -13,7 +12,7 @@ import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 const SHOP = 'acc-gaps';
 const TOKEN = 'tjmcp_gap_tools_test';
 const databases: SqliteD1[] = [];
-afterEach(() => { while (databases.length) databases.pop()!.close(); vi.unstubAllGlobals(); resetWisdomIndexForTests(); });
+afterEach(() => { while (databases.length) databases.pop()!.close(); vi.unstubAllGlobals(); });
 
 class AsyncD1 {
   constructor(readonly inner: SqliteD1) {}
@@ -295,22 +294,21 @@ describe('places', () => {
 });
 
 describe('Tea Wisdom', () => {
-  it('searches the open dataset and says what a tea is missing', async () => {
-    const index = { holdings: [
-      { name: 'regions', record: 'https://teajia.com/wisdom/region/{id}.json', page: 'https://teajia.com/wisdom/region/{id}', ids: ['yiwu', 'menghai'] },
-      { name: 'cultivars', record: 'https://teajia.com/wisdom/cultivar/{id}.json', page: 'https://teajia.com/wisdom/cultivar/{id}', ids: ['da-hong-pao'] },
-    ] };
-    vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).endsWith('/wisdom/index.json')
-      ? Response.json(index)
-      : Response.json({ id: 'yiwu', name: 'Yiwu' })));
+  it('gives a whole record to the platform owner alone', async () => {
     const db = await makeDb();
-    const found = await call(db, 'search_wisdom', { query: 'Yiwu' });
-    expect(found.matches[0]).toMatchObject({ holding: 'regions', id: 'yiwu', page: 'https://www.teajia.com/wisdom/region/yiwu' });
-    expect(await call(db, 'get_wisdom_entry', { holding: 'regions', id: 'yiwu' })).toMatchObject({ record: { name: 'Yiwu' } });
+    expect(await call(db, 'get_wisdom_entry', { holding: 'namedTeas', id: 'courage' })).toMatchObject({ error: 'platform_owner_only' });
+  });
+
+  it('reads the Wisdom records and says what a tea is missing', async () => {
+    const db = await makeDb({ platformOwner: true });
+    const found = await call(db, 'search_wisdom', { query: 'Menghai' });
+    const region = found.matches.find((m: any) => m.holding === 'regions');
+    expect(region.page).toBe(`https://www.teajia.com/wisdom/region/${region.id}`);
+    expect(await call(db, 'get_wisdom_entry', { holding: 'regions', id: region.id })).toMatchObject({ page: region.page, record: { id: region.id } });
 
     db.sqlite.prepare(`INSERT INTO products (id, account_id, type, product_name, origin_country, origin_region, cultivar, status)
       VALUES ('raw', ?, 'Sheng', 'Yiwu 2019', 'China', 'Yiwu', 'Mengku Da Ye', 'Active')`).run(SHOP);
     const needs = await call(db, 'wisdom_records_for_tea', { product_id: 'raw' });
-    expect(needs.missing).toEqual(['regions: China', 'cultivars: Mengku Da Ye']);
+    expect(needs.missing).toEqual(['cultivars: Mengku Da Ye']);
   });
 });

@@ -34,7 +34,7 @@
        313 entry pages are listed in https://teajia.com/wisdom/sitemap.xml,
        which scripts/export-wisdom-dataset.mjs writes from the base itself.
        Both files are named on their own Sitemap line in robots.txt, so the
-       reference's own sitemap is discoverable without reading index.json.
+       reference's own sitemap is discoverable.
 
        Every loc here is on teajia.com, matching the canonical link in
        index.html and the host the reference's sitemap already used. It read

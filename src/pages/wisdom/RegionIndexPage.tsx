@@ -1,8 +1,8 @@
 /**
  * /wisdom/regions. The index of growing places.
  *
- * 182 places were already in the base, already carrying altitude and climate,
- * and already leaving in the public download. They had no page and were not in
+ * 182 places were already in the base, already carrying altitude and climate.
+ * They had no page and were not in
  * the nav, which meant the one holding a reader is most likely to arrive
  * knowing ("where does Wuyi tea come from") was the one holding the site did
  * not admit to having.

@@ -1,3 +1,7 @@
+## 2026-12-30: Tea Wisdom is read on the site, not handed out as data
+
+Adrian: "I don't want this whole thing to be an open dataset, it's just inviting people to rip off everything I've done." The download of every record, the per-entry data files, the spreadsheets and the CC BY 4.0 license are gone, with the words on Tea Wisdom and in `llms.txt` that offered them. The public connector finds pages and no longer returns records. The signed-in connector gives a whole record to the platform owner alone. Every page reads as before. Copies taken earlier keep the license they came with, and the GitHub repository is still public. Check: `scripts/__tests__/export-wisdom-provenance.test.ts`.
+
 ## 2026-12-27 · GoSend from Ubud and pickup in rupiah
 
 Buyers can request a GoSend fare for tea or arrange free pickup in Ubud. Sales confirms the full rupiah total before payment and holds stock for 24 hours. A transfer report waits for staff to check the bank. The private receipt distinguishes dispatch from collection. See the [real-order trial](LAUNCH_VALIDATION.md#bali-order-trial).

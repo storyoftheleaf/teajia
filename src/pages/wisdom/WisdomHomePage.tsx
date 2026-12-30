@@ -57,11 +57,7 @@ export const PUBLISHED_WISDOM_HOLDINGS: Holding[] = [
   },
 ];
 
-/**
- * The entries that have a page here. Exported so a test can hold it against
- * DATASET_PAGES, the count the download carries: the page and the download
- * must never say different things.
- */
+/** The entries that have a page here. A test holds it against the records the connector reads. */
 export const TOTAL_ENTRIES = PUBLISHED_WISDOM_HOLDINGS.reduce((sum, holding) => sum + holding.count, 0);
 
 const NO_STATES: readonly PublicWisdomNodeState[] = [];
@@ -94,9 +90,8 @@ export const WisdomHomeContent: React.FC<{
   search?: (query: string, limit: number, states?: readonly PublicWisdomNodeState[]) => HoldingHit[];
   visibility?: ReturnType<typeof usePublicWisdomVisibility>;
   previewDiagnostic?: string;
-  previewDataset?: boolean;
   pageClassName?: string;
-  /** Rows listed above the holdings that are not part of the static dataset's count, such as Tea Types. */
+  /** Rows listed above the holdings that are not part of the entry count, such as Tea Types. */
   leading?: Holding[];
   /** Rows listed after them, also outside the count: the stories, which are told rather than looked up. */
   trailing?: Holding[];
@@ -107,7 +102,6 @@ export const WisdomHomeContent: React.FC<{
   search = searchHoldings,
   visibility,
   previewDiagnostic,
-  previewDataset = false,
   pageClassName = PAGE,
 }) => {
   const [params, setParams] = useSearchParams();
@@ -203,15 +197,6 @@ export const WisdomHomeContent: React.FC<{
               <h2 className="wisdom-kick">The map</h2>
               <p>Every entry and its ties, drawn as one web. <Link to="/wisdom/map" className={`${QUIET_LINK} tap-target`}>Open the map</Link></p>
             </section>
-            <section>
-              <h2 className="wisdom-kick">The open dataset</h2>
-              <p>
-                {previewDataset
-                  ? 'The published Wisdom holdings are exported as a downloadable public good. Local cited preview entries are additional to the published open dataset and are not included in its static page count. One file, carrying every published holding: '
-                  : 'Everything above is free to download and use, with credit to Teajia (CC BY 4.0). '}
-                <a href="/wisdom/tea-wisdom.json" className={`${QUIET_LINK} tap-target`}>tea-wisdom.json</a>
-              </p>
-            </section>
             <section role="note">
               <h2 className="wisdom-kick">Corrections</h2>
               <p>If you notice any inaccuracies, please <a href={mailtoWisdom('The wisdom base')} className={`${QUIET_LINK} tap-target`}>report them</a>.</p>
@@ -227,7 +212,7 @@ export const WisdomHomeContent: React.FC<{
  * Tea Types (families, then the types they hold) opens the list, because it is
  * the top of the hierarchy a tea sits in. Its rows come from the live catalogue
  * (the written pages joined to the shop's teas), so it is counted apart from the
- * static dataset's total below.
+ * entry total below.
  */
 export function teaTypesHolding(catalogue: { families: unknown[]; types: unknown[] } | null): Holding {
   return {
