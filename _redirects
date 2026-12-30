@@ -1,1 +1,21 @@
+# The old Tea Wisdom data files lead to the pages. Cloudflare keeps handing out a removed file for up to a week; a redirect answers first.
+/wisdom/index.json /wisdom 301
+/wisdom/tea-wisdom.json /wisdom 301
+/wisdom/LICENSE.txt /wisdom 301
+/wisdom/README.md /wisdom 301
+/wisdom/tea-wisdom-cultivars.csv /wisdom/cultivars 301
+/wisdom/tea-wisdom-marks.csv /wisdom/marks 301
+/wisdom/tea-wisdom-named-teas.csv /wisdom/named 301
+/wisdom/tea-wisdom-producers.csv /wisdom/producers 301
+/wisdom/tea-wisdom-regions.csv /wisdom/regions 301
+/wisdom/tea-wisdom-styles.csv /wisdom/styles 301
+/wisdom/tea-wisdom-varieties.csv /wisdom 301
+/wisdom/tea-wisdom-vocabulary.csv /wisdom 301
+/wisdom/variety/:id.json /wisdom 301
+/wisdom/cultivar/:id.json /wisdom/cultivar/:id 301
+/wisdom/mark/:id.json /wisdom/mark/:id 301
+/wisdom/named/:id.json /wisdom/named/:id 301
+/wisdom/producer/:id.json /wisdom/producer/:id 301
+/wisdom/region/:id.json /wisdom/region/:id 301
+/wisdom/style/:id.json /wisdom/style/:id 301
 /* /index.html 200
