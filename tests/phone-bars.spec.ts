@@ -75,4 +75,14 @@ test('the invoice opens under the clock and its bar stands just above the naviga
     expect([plate.left, plate.right]).toEqual([nav.left, nav.right]);
     expect(nav.top - plate.bottom).toBeCloseTo(8, 0);
   }).toPass({ timeout: 10_000 });
+  // Teas on it: the tiles overlap by an edge, never across the mark in the middle, and Review stays whole.
+  for (const row of [0, 1, 2]) await page.getByTestId('tea-pick-row').nth(row).getByRole('button', { name: /add/i }).first().click();
+  for (const width of [320, IPHONE.width]) {
+    await page.setViewportSize({ width, height: IPHONE.height });
+    await expect.poll(() => page.getByTestId('invoice-plate').evaluate(plate => {
+      const [first, second] = [...plate.querySelectorAll('.tea-pick-photo')].map(tile => tile.getBoundingClientRect());
+      const review = plate.querySelector('[data-testid="invoice-review"]')!.getBoundingClientRect();
+      return { overlap: Math.round(first.right - second.left), fits: first.height < plate.clientHeight, whole: review.right <= plate.getBoundingClientRect().right - 8 };
+    }), { message: `the Review bar at ${width}px` }).toEqual({ overlap: 8, fits: true, whole: true });
+  }
 });
