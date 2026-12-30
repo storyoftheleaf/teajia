@@ -5,6 +5,163 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "menghai-county",
+    "slug": "menghai-county",
+    "kind": "tea_area",
+    "label": "Menghai County",
+    "visibility": "public",
+    "nativeName": "勐海县",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "menghai-factory-zhwiki",
+      "menghai-factory-zhwiki-wetpile",
+      "sina-menghai-factory-history",
+      "sohu-four-factories-2016",
+      "teadb-menghai-county",
+      "wodui-menghai-enwiki"
+    ],
+    "sections": [
+      {
+        "key": "why-people-value-it",
+        "label": "Why people value Menghai",
+        "sourceIds": []
+      },
+      {
+        "key": "scope",
+        "label": "Western Xishuangbanna",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "common-character",
+        "label": "A forceful reputation",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Why the name is so well known",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "ox-factory-story",
+        "label": "The factory that ran on an ox",
+        "sourceIds": [
+          "sina-menghai-factory-history",
+          "sohu-four-factories-2016"
+        ]
+      },
+      {
+        "key": "mengsong-naka",
+        "label": "Mengsong and Naka",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "ripe-origins",
+        "label": "Where ripe pu’er began",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-origins-history",
+        "label": "A factory before a name",
+        "sourceIds": [
+          "menghai-factory-zhwiki",
+          "menghai-factory-zhwiki-wetpile",
+          "wodui-menghai-enwiki"
+        ]
+      },
+      {
+        "key": "peoples",
+        "label": "Who tends the mountains",
+        "sourceIds": []
+      },
+      {
+        "key": "county-and-factory",
+        "label": "Menghai the place, Menghai Tea Factory the maker",
+        "sourceIds": []
+      },
+      {
+        "key": "old-gardens",
+        "label": "Old trees, left to grow",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "menghai-tea-factory",
+    "slug": "menghai-tea-factory",
+    "kind": "producer",
+    "label": "Menghai Tea Factory",
+    "visibility": "public",
+    "nativeName": "勐海茶厂",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2017-11-p19",
+      "global-tea-hut-2017-11-p23",
+      "global-tea-hut-2018-12-p43",
+      "jianshu-88-green",
+      "menghai-factory-zhwiki",
+      "netease-88-green-2024"
+    ],
+    "sections": [
+      {
+        "key": "maker-history",
+        "label": "From Fohai to Menghai",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2018-12-p43",
+          "menghai-factory-zhwiki"
+        ]
+      },
+      {
+        "key": "green-88-story",
+        "label": "The 88 Green, the cake that proved dry storage",
+        "sourceIds": [
+          "jianshu-88-green",
+          "netease-88-green-2024"
+        ]
+      },
+      {
+        "key": "ripe-pu-er",
+        "label": "Ripe pu'er at Menghai",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p23",
+          "menghai-factory-zhwiki"
+        ]
+      },
+      {
+        "key": "piling-why",
+        "label": "Why its pile behaved differently",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p19",
+          "global-tea-hut-2017-11-p23"
+        ]
+      },
+      {
+        "key": "state-era",
+        "label": "The Dayi name and private hands",
+        "sourceIds": [
+          "menghai-factory-zhwiki"
+        ]
+      },
+      {
+        "key": "reading-the-name",
+        "label": "Menghai the factory, Menghai the place",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29"
+        ]
+      }
+    ]
+  },
+  {
     "id": "menghai-tea-mountain-circuit",
     "slug": "menghai-tea-mountain-circuit",
     "kind": "reference_topic",
@@ -791,183 +948,6 @@ export const PART: readonly DraftReferencePage[] = [
           "assamica-ancient-trees-plant-diversity-2024",
           "global-tea-hut-2018-03-p04"
         ]
-      }
-    ]
-  },
-  {
-    "id": "nangang-district-taipei",
-    "slug": "nangang-district-taipei",
-    "kind": "tea_area",
-    "label": "Nangang",
-    "visibility": "public",
-    "nativeName": "南港",
-    "parentId": "taiwan",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Taipei's eastern hills",
-        "sourceIds": [
-          "wikipedia-zh-nangang"
-        ]
-      },
-      {
-        "key": "first-bushes",
-        "label": "Camphor camp to tea hills",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-nangang"
-        ]
-      },
-      {
-        "key": "coal-and-after",
-        "label": "Coal took the gardens",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-nangang"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nannuo-mountain",
-    "slug": "nannuo-mountain",
-    "kind": "tea_area",
-    "label": "Nannuo Mountain",
-    "visibility": "public",
-    "nativeName": "南糯山",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15",
-      "global-tea-hut-2018-03-p45",
-      "global-tea-hut-2021-07-p13",
-      "global-tea-hut-2021-07-p39",
-      "morimoto-nannuo-volatiles-2019"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Nannuo is",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "old-gardens",
-        "label": "Old gardens on the slopes",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "people",
-        "label": "The Hani of Nannuo",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p13"
-        ]
-      },
-      {
-        "key": "hani-story",
-        "label": "The cabin beside the house",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p13"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A seed garden and a factory",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p39"
-        ]
-      },
-      {
-        "key": "elevation-why",
-        "label": "What height does on Nannuo",
-        "sourceIds": [
-          "morimoto-nannuo-volatiles-2019"
-        ]
-      },
-      {
-        "key": "against-neighbours",
-        "label": "The sweetness others measure by",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p45"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nanqiao-ruigong-brick",
-    "slug": "nanqiao-ruigong-brick",
-    "kind": "named_tea",
-    "label": "Nanqiao Ruigong Brick",
-    "visibility": "public",
-    "nativeName": "南峤瑞贡金砖",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [
-      "ctma-nanqiao-company",
-      "dahonghua-ruigong-brick"
-    ],
-    "sections": [
-      {
-        "key": "malaysian-tea-fair",
-        "label": "A brick on the Malaysian tea market",
-        "sourceIds": [
-          "dahonghua-ruigong-brick"
-        ]
-      },
-      {
-        "key": "nanqiao-name",
-        "label": "Where the Nanqiao name comes from",
-        "sourceIds": [
-          "ctma-nanqiao-company"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nanshan-bai-mao",
-    "slug": "nanshan-bai-mao",
-    "kind": "tea_type",
-    "label": "Nanshan Bai Mao",
-    "visibility": "public",
-    "nativeName": "南山白毛茶",
-    "parentId": "green",
-    "madeIn": [
-      "guangxi"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-jianwen"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "White hair tea from the jasmine town",
-        "sourceIds": []
-      },
-      {
-        "key": "emperor-story",
-        "label": "The emperor who may have got away",
-        "sourceIds": [
-          "wikipedia-jianwen"
-        ]
-      },
-      {
-        "key": "medal",
-        "label": "The medal from a fair that wasn’t there",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

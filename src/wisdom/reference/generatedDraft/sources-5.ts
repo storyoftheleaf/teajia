@@ -5,6 +5,69 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "qilan-wuyi-hainan-2026",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Untargeted Metabolomics and GC-IMS Reveal Quality-Related Differences in Qilan Fresh Tea Leaves Grown in Wuyi and Baisha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13664276/"
+  },
+  {
+    "sourceId": "qin-2015",
+    "publisher": "PLOS ONE",
+    "publisherRoleLabel": "Original research",
+    "title": "Clarification of the identity of the tea green leafhopper",
+    "author": "Qin D",
+    "publishedDate": "2015",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4589377/"
+  },
+  {
+    "sourceId": "raw-puer-ageing-markers-2025",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Characteristic Changes and Potential Markers of Flavour in Raw Pu-Erh Tea with Different Ageing Cycles Analysed by HPLC, HS-SPME-GC-MS, and OAV",
+    "author": "",
+    "publishedDate": "2025-02-27",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898670/"
+  },
+  {
+    "sourceId": "raw-puer-storage-volatiles-2025",
+    "publisher": "Foods (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Characterization of Volatile Substances in Pu-erh Tea (Raw Tea) at Different Storage Times, by Yang Liu, Zhixia Wang and others",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898881/"
+  },
+  {
+    "sourceId": "red-star-jingmai-2021",
+    "publisher": "Red Star News",
+    "publisherRoleLabel": "News report",
+    "title": "Jingmai: people, tea and forest",
+    "author": "",
+    "publishedDate": "2021-10-15",
+    "url": "https://www.sohu.com/a/495183563_116237"
+  },
+  {
+    "sourceId": "ren-altitude-2025",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of Altitude on Tea Composition: Dual Regulation by Soil Physicochemical Properties and Microbial Communities",
+    "author": "Ren Xirong and colleagues",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12157788/"
+  },
+  {
+    "sourceId": "rmzxw-ipoh-liubao-2021",
+    "publisher": "People’s Political Consultative Daily",
+    "publisherRoleLabel": "First-hand account",
+    "title": "Liu Bao in Ipoh, by Liao Jinliang",
+    "author": "Liao Jinliang",
+    "publishedDate": "2021-08-20",
+    "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml"
+  },
+  {
     "sourceId": "roast-volatiles-2023",
     "publisher": "Current Research in Food Science",
     "publisherRoleLabel": "Original research",
@@ -30,6 +93,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Peng Y et al.",
     "publishedDate": "2023",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020150/"
+  },
+  {
+    "sourceId": "rougui-storage-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Untargeted metabolomics and targeted quantification revealing polyphenol remodeling and gallic acid enrichment during storage of Wuyi rock tea Rougui",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682192/"
   },
   {
     "sourceId": "sandasi-2016",
@@ -356,6 +428,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://m.sohu.com/n/472610334/"
   },
   {
+    "sourceId": "sohu-fu-brick-2017",
+    "publisher": "Xiangmuhai, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Fu brick, the whole story",
+    "author": "",
+    "publishedDate": "2017-08-25",
+    "url": "https://www.sohu.com/a/167424010_768508"
+  },
+  {
     "sourceId": "sohu-fuyuanchang-auction-2",
     "publisher": "Sohu",
     "publisherRoleLabel": "Auction report",
@@ -489,6 +570,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Lao Yang",
     "publishedDate": "2016-10-25",
     "url": "https://www.sohu.com/a/117167897_388929"
+  },
+  {
+    "sourceId": "sohu-old-tie-guan-yin-2023",
+    "publisher": "Shenzhou Chayun, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "What is old Tie Guan Yin?",
+    "author": "",
+    "publishedDate": "2023-12-18",
+    "url": "https://www.sohu.com/a/744919220_99926623"
   },
   {
     "sourceId": "sohu-pasha-2019",
@@ -662,6 +752,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163174/"
   },
   {
+    "sourceId": "tao-fu-trial-1954",
+    "publisher": "Tea Industry Guide, reprinted on Sohu",
+    "publisherRoleLabel": "Factory report of 1954",
+    "title": "How the Anhua tea factory tried to make Fu brick",
+    "author": "Tao Shunong",
+    "publishedDate": "1954-10",
+    "url": "https://www.sohu.com/a/1116100077_121124791"
+  },
+  {
     "sourceId": "tea-catechin-oxidation-2022",
     "publisher": "Molecules (MDPI)",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -804,104 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.teajia.com/shop/product/mahei-gushu-red"
-  },
-  {
-    "sourceId": "teajia-malaysian-returned",
-    "publisher": "Teajia",
-    "publisherRoleLabel": "Shop collection record",
-    "title": "Malaysian Returned Liu Bao",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
-  },
-  {
-    "sourceId": "thepaper-red-eight-zhong-2021",
-    "publisher": "The Paper",
-    "publisherRoleLabel": "Company history",
-    "title": "The story behind the red eight zhong mark",
-    "author": "",
-    "publishedDate": "2021-06-04",
-    "url": "https://m.thepaper.cn/newsDetail_forward_12989307"
-  },
-  {
-    "sourceId": "thepaper-tea-mountains-2022",
-    "publisher": "The Paper",
-    "publisherRoleLabel": "News report",
-    "title": "Looking for roots in the tea mountains",
-    "author": "",
-    "publishedDate": "2022-06-13",
-    "url": "https://m.thepaper.cn/newsDetail_forward_18549566"
-  },
-  {
-    "sourceId": "thepaper-zijuan-ctss-2021",
-    "publisher": "China Tea Science Society, on The Paper",
-    "publisherRoleLabel": "Tea science society",
-    "title": "Zi Juan, a tea plant found only in Yunnan",
-    "author": "",
-    "publishedDate": "2021-07-06",
-    "url": "https://www.thepaper.cn/newsDetail_forward_13473198"
-  },
-  {
-    "sourceId": "three-domestications-plos-2016",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Indications for Three Independent Domestication Events for the Tea Plant and New Insights into the Origin of Tea Germplasm in China and India",
-    "author": "Meegahakumbura et al.",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878758/"
-  },
-  {
-    "sourceId": "tieguanyin-roast-2021",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Sensory and chemical characteristics of Tieguanyin oolong tea after roasting",
-    "author": "Cao QQ and others",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8651997/"
-  },
-  {
-    "sourceId": "trichome-black-2024",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "An insight into trichomes-deficiency and trichomes-rich black teas by comparative metabolomics",
-    "author": "Long P and others",
-    "publishedDate": "2024",
-    "url": "https://europepmc.org/article/MED/38945627"
-  },
-  {
-    "sourceId": "trichome-white-2024",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "LC-MS and GC-MS based metabolomics analysis revealed the impact of tea trichomes on the chemical and flavor characteristics of white tea",
-    "author": "Liu X and others",
-    "publishedDate": "2024",
-    "url": "https://europepmc.org/article/MED/39059930"
-  },
-  {
-    "sourceId": "trichome-white-tea-2025",
-    "publisher": "Food Chemistry: X (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Volatile metabolomics highlights tea trichome's positive contribution to aroma and quality of white tea",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12397868/"
-  },
-  {
-    "sourceId": "triploid-leaf-2023",
-    "publisher": "PLOS ONE (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Study of Camellia sinensis diploid and triploid leaf development mechanism based on transcriptome and leaf characteristics",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937487/"
-  },
-  {
-    "sourceId": "two-ap-foods-review-2017",
-    "publisher": "Food Chemistry",
-    "publisherRoleLabel": "Peer-reviewed review",
-    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
-    "author": "",
-    "publishedDate": "2017",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
   }
 ];

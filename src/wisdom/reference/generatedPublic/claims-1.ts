@@ -408,6 +408,139 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "aged-tea:bomb-why",
+    "pageId": "aged-tea",
+    "sectionKey": "bomb-why",
+    "label": "The bombs in the leaf",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "aged-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "There is one clock nobody can wind back. In the 1950s and early 1960s hundreds of nuclear bombs were tested above ground. They almost doubled the amount of one rare kind of carbon in the air, carbon 14. Most testing in the open stopped in 1963, and the level has been falling ever since. A leaf is built out of the air of the year it grew in, so it carries that year’s level for good.\n\nIn 2016 scientists used this to check the age of old Chinese liquor. It worked for bottles from the last fifty years, though with one kind the answer was two or three years out. Tea is a leaf, so it ought to work on tea too. As far as we know, nobody has published a test.",
+    "sourceIds": [
+      "liquor-bomb-pulse-2016",
+      "wikipedia-bomb-pulse"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-tea:definition",
+    "pageId": "aged-tea",
+    "sectionKey": "definition",
+    "label": "What the word promises",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "aged-tea"
+    },
+    "terms": [
+      {
+        "original": "老茶",
+        "pinyin": "lǎo chá",
+        "gloss": "old tea"
+      },
+      {
+        "original": "陈茶",
+        "pinyin": "chén chá",
+        "gloss": "tea that has been kept"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Aged means a tea has been kept. It doesn’t say for how long, or where, or whether anyone looked after it. For old Tie Guan Yin the Chinese standard asks for five years. Some people who drink old oolong save the word for about thirty.\n\nOld tea costs more than new, so there is money in adding a few years. And you can’t see a year by looking at a leaf. Researchers who studied old Tie Guan Yin in 2026 wrote that there is no standard way to check the year on the label, and that wrong labels are common.",
+    "sourceIds": [
+      "chenxiang-tieguanyin-2026",
+      "global-tea-hut-2013-11-p5",
+      "sohu-old-tie-guan-yin-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-tea:laboratory-why",
+    "pageId": "aged-tea",
+    "sectionKey": "laboratory-why",
+    "label": "What a laboratory can see",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "aged-tea"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Two recent studies let a computer guess the year. In one, researchers shone infrared light on two hundred samples of pu’er from Wuliang Mountain, made in five different years, and when the computer was given samples it hadn’t met before it was right almost every time. In the other it sorted Tie Guan Yin labelled from 5 to 40 years old, and was right about 93 times in a hundred.\n\nBut the pu’er all came from one place and had all been kept cool, sealed and dry. The Tie Guan Yin all came from one supplier’s warehouse. A cake that spent ten years in Hong Kong and ten in Beijing is a much harder question, and nobody has shown that a machine can answer it.\n\nThe Tie Guan Yin study found something else. Between about ten years and twenty five, the mix of scents in the leaf stayed much the same, even though people tasting it found flowers and fruit slowly turning to wood and herbs. Ten and twenty look very alike from the inside.",
+    "sourceIds": [
+      "chenxiang-tieguanyin-2026",
+      "puer-vintage-nir-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-tea:notice",
+    "pageId": "aged-tea",
+    "sectionKey": "notice",
+    "label": "What you can notice yourself",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "aged-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice that a tea really kept for years is quiet: soft, dark and sweet, with wood, dried fruit or herbs, and wet leaves that still open and bend.\n\nLeaf that was baked hard to look old is black and shiny, smells burnt, and stays stiff in the pot. Leaf that was kept damp to hurry it smells of a cellar.",
+    "sourceIds": [
+      "sohu-old-tie-guan-yin-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-tea:paper-clues",
+    "pageId": "aged-tea",
+    "sectionKey": "paper-clues",
+    "label": "What the paper can tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "aged-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A wrapper can only tell you how old the wrapper is. But it can still catch a lie.\n\nLook for the standard number, a line of small print that starts with GB. It ends with the year the standard came out. The one for pu’er ends in 2008. If a cake says it was wrapped in 2004 and carries that number, the paper is newer than the story.\n\nLook at who made it, and whether they were in business yet. And ask where the tea has been all this time. Someone who really kept it can usually tell you.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "aged-tea:shop-story",
+    "pageId": "aged-tea",
+    "sectionKey": "shop-story",
+    "label": "The factory forgot to print the date",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "aged-tea"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Someone in China bought four stacks of pu’er cakes online for 2,880 yuan. The wrappers had everything on them, the name, the weight, the factory and its address. Only the date was missing, and by then one cake had been started.\n\nThe shop had an answer. The factory forgot to print it. This tea is from 2008. If you don’t like it, send it back, and keep the one you have started as a present.\n\nThe buyer wrote to the market office for the place named on the wrapper. The office went to look. There was no tea factory at that address, and no factory of that name in the area.\n\nSo it went to court. The shop said it had bought the cakes from a middleman and couldn’t have known. The judges said that with a tea like this the year is one of the main things being sold. In 2025 the shop had to give the money back, and ten times the price on top: 28,800 yuan.",
+    "sourceIds": [
+      "beijing-news-undated-cakes-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "aged-white-tea:clock-why",
     "pageId": "aged-white-tea",
     "sectionKey": "clock-why",
@@ -812,148 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "The two cultivars most often grown in Alishan; says nothing about any single garden",
     "text": "Qingxin oolong is the main cultivar, and it is the one people most often mean by classic Alishan, with orchid-like or osmanthus-like fragrance and lasting sweetness. Jin Xuan, the milky cultivar also sold as TTES No. 12, is grown too, mostly on the lower and middle ground. Which cultivar a tea is, and how high it grew, changes the cup more than the name Alishan does.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "alishan:on-a-label",
-    "pageId": "alishan",
-    "sectionKey": "on-a-label",
-    "label": "Alishan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿里山",
-        "pinyin": "Ālǐshān",
-        "gloss": "Ali Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the name Alishan is used on labels and what a fuller claim looks like",
-    "text": "Alishan on a label is a market name that covers a lot of ground, and it does not say which township, garden or height the tea came from. Tea from outside Taiwan, including high-altitude oolong from other countries, is sometimes sold as Alishan, so a bare name with no garden, height or cultivar is the weaker claim. Fenqihu is a related case: it is a tourist town with only a few tea gardens, and much tea sold under its name comes from nearby areas such as Shizhuo. A named village, a stated height and a cultivar make the fuller claim.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "alishan:sub-areas",
-    "pageId": "alishan",
-    "sectionKey": "sub-areas",
-    "label": "Townships and sub-areas",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梅山",
-        "pinyin": "Méishān",
-        "gloss": "Meishan Township"
-      },
-      {
-        "original": "竹崎",
-        "pinyin": "Zhúqí",
-        "gloss": "Zhuqi Township"
-      },
-      {
-        "original": "阿里山鄉",
-        "pinyin": "Ālǐshān xiāng",
-        "gloss": "Alishan Township"
-      },
-      {
-        "original": "石棹",
-        "pinyin": "Shízhuō",
-        "gloss": "Shizhuo, a sub-area"
-      }
-    ],
-    "rev": 2,
-    "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
-    "text": "The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
-    "sourceIds": [
-      "wikipedia-zh-gaoshan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "alishan:where-it-is",
-    "pageId": "alishan",
-    "sectionKey": "where-it-is",
-    "label": "Where Alishan is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿里山",
-        "pinyin": "Ālǐshān",
-        "gloss": "Ali Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where the Alishan tea area is and the range of heights quoted for its gardens; not a statement about any one garden",
-    "text": "Alishan is a mountain range and tea area in Chiayi County, in the southwest of central Taiwan. It is one of the three best known high mountain tea areas on the island, with Lishan and Shanlinxi. Its gardens sit on the western and southern slopes, mostly at about 1,000 to 1,600 metres, though places quote the range differently, from about 700 up to 1,800 metres. On a tea record, Alishan names the mountain area. The county is Chiayi, and some records file Alishan under Nantou, which is not where it is.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "alishan:why-people-value-it",
-    "pageId": "alishan",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Alishan tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿里山",
-        "pinyin": "Ālǐshān",
-        "gloss": "Ali Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the trade says about Alishan high mountain oolong as a style of place: climate, slow growth, light oxidation; general, not any one lot",
-    "text": "Alishan matters to a buyer for its air and its approachability. Cloud and fog cover the gardens for much of the day, the sun is filtered, and nights are cool, so the leaf grows slowly and comes out thick and soft with little bitterness. The trade explains the cup this way: sweet, smooth and light in astringency, with a floral aroma that lasts through many infusions. Most Alishan tea is lightly oxidised, ball-rolled oolong with little or no roast. It is often the first high mountain oolong people try, and the style most buyers picture when they say high mountain tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhua-dark:ageing",
-    "pageId": "anhua-dark",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Anhua tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "Anhua tea is kept for years and said to improve: the liquor turns redder and the taste sweeter and mellower, with a fuller scent. No agreed count of years marks it as aged. Keep it clean, dry and aired, away from mould and other smells.",
     "sourceIds": [],
     "reviewState": "approved"
   }

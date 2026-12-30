@@ -163,6 +163,71 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "aged-tea",
+    "slug": "aged-tea",
+    "kind": "leaf_grade",
+    "label": "Aged tea",
+    "visibility": "public",
+    "nativeName": "老茶",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "beijing-news-undated-cakes-2025",
+      "chenxiang-tieguanyin-2026",
+      "global-tea-hut-2013-11-p5",
+      "liquor-bomb-pulse-2016",
+      "puer-vintage-nir-2025",
+      "sohu-old-tie-guan-yin-2023",
+      "wikipedia-bomb-pulse"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the word promises",
+        "sourceIds": [
+          "chenxiang-tieguanyin-2026",
+          "global-tea-hut-2013-11-p5",
+          "sohu-old-tie-guan-yin-2023"
+        ]
+      },
+      {
+        "key": "shop-story",
+        "label": "The factory forgot to print the date",
+        "sourceIds": [
+          "beijing-news-undated-cakes-2025"
+        ]
+      },
+      {
+        "key": "paper-clues",
+        "label": "What the paper can tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "laboratory-why",
+        "label": "What a laboratory can see",
+        "sourceIds": [
+          "chenxiang-tieguanyin-2026",
+          "puer-vintage-nir-2025"
+        ]
+      },
+      {
+        "key": "bomb-why",
+        "label": "The bombs in the leaf",
+        "sourceIds": [
+          "liquor-bomb-pulse-2016",
+          "wikipedia-bomb-pulse"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What you can notice yourself",
+        "sourceIds": [
+          "sohu-old-tie-guan-yin-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "aged-white-tea",
     "slug": "aged-white-tea",
     "kind": "leaf_grade",
@@ -872,70 +937,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What to notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "bai-hao-yin-zhen",
-    "slug": "bai-hao-yin-zhen",
-    "kind": "tea_type",
-    "label": "Silver Needle",
-    "visibility": "public",
-    "nativeName": "白毫银针",
-    "parentId": "white",
-    "madeIn": [
-      "fuding",
-      "zhenghe"
-    ],
-    "leaf": "white",
-    "sourceIds": [
-      "fuding-white-infusions-2018",
-      "fujian-white-cultivars-2026",
-      "wikipedia-en-baihao-yinzhen-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A bud and nothing else",
-        "sourceIds": [
-          "wikipedia-en-baihao-yinzhen-2026"
-        ]
-      },
-      {
-        "key": "picking",
-        "label": "A short window",
-        "sourceIds": [
-          "wikipedia-en-baihao-yinzhen-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Older than its big buds",
-        "sourceIds": [
-          "wikipedia-en-baihao-yinzhen-2026"
-        ]
-      },
-      {
-        "key": "quiet-cup-why",
-        "label": "Why a rich bud gives a quiet cup",
-        "sourceIds": [
-          "fuding-white-infusions-2018",
-          "fujian-white-cultivars-2026"
-        ]
-      },
-      {
-        "key": "two-styles",
-        "label": "Fuding and Zhenghe needles",
-        "sourceIds": [
-          "wikipedia-en-baihao-yinzhen-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wikipedia-en-baihao-yinzhen-2026"
-        ]
       }
     ]
   }

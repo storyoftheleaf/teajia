@@ -5,6 +5,133 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "huang-guan-yin",
+    "slug": "huang-guan-yin",
+    "kind": "cultivar",
+    "label": "Huang Guan Yin",
+    "visibility": "public",
+    "nativeName": "黄观音",
+    "growsIn": "fujian",
+    "bredFrom": [
+      "tie-guan-yin",
+      "huang-jin-gui"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "wang-2021-huangdan-genome",
+      "yue-2023-wuyi-aroma",
+      "zheng-2019-heterosis"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A modern cross with an old family",
+        "sourceIds": [
+          "wang-2021-huangdan-genome"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "Mother and father",
+        "sourceIds": [
+          "wang-2021-huangdan-genome",
+          "zheng-2019-heterosis"
+        ]
+      },
+      {
+        "key": "heterosis-why",
+        "label": "When a child outsmells its parents",
+        "sourceIds": [
+          "zheng-2019-heterosis"
+        ]
+      },
+      {
+        "key": "aroma",
+        "label": "What it does as rock tea",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The bush",
+        "sourceIds": []
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "huang-jin-gui",
+    "slug": "huang-jin-gui",
+    "kind": "cultivar",
+    "label": "Huang Jin Gui (Huang Dan)",
+    "visibility": "public",
+    "nativeName": "黄金桂",
+    "growsIn": "anxi",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "hu-oolong-spectra-2022",
+      "kong-jinguanyin-2025",
+      "wang-2021-huangdan-genome",
+      "wang-anxi-six-2026",
+      "wang-snp-pedigree-2022",
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "One bush, two names",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4",
+          "wang-2021-huangdan-genome"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A bride's seedling, or a farmer's find",
+        "sourceIds": [
+          "wikipedia-en-huangjin-gui-2023"
+        ]
+      },
+      {
+        "key": "offspring",
+        "label": "Parent of newer oolong bushes",
+        "sourceIds": [
+          "kong-jinguanyin-2025",
+          "wang-2021-huangdan-genome",
+          "wang-snp-pedigree-2022"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Why it smells so strongly",
+        "sourceIds": [
+          "wang-2021-huangdan-genome",
+          "wang-anxi-six-2026"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Beside Tie Guan Yin",
+        "sourceIds": [
+          "hu-oolong-spectra-2022"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4"
+        ]
+      }
+    ]
+  },
+  {
     "id": "huang-pian",
     "slug": "huang-pian",
     "kind": "leaf_grade",
@@ -839,103 +966,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Its nearest match on paper",
         "sourceIds": [
           "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jin-jun-mei",
-    "slug": "jin-jun-mei",
-    "kind": "tea_type",
-    "label": "Jin Jun Mei",
-    "visibility": "public",
-    "nativeName": "金骏眉",
-    "parentId": "red",
-    "madeIn": [
-      "tongmu-village-wuyi"
-    ],
-    "leaf": "red",
-    "sourceIds": [
-      "niu-three-black-teas-2022",
-      "sanlian-tongmu-red-2014",
-      "wiki-jinjunmei-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Jin Jun Mei is",
-        "sourceIds": [
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "One yuan more for a kilo",
-        "sourceIds": [
-          "sanlian-tongmu-red-2014",
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "buds",
-        "label": "One bud at a time",
-        "sourceIds": [
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "name-ruling",
-        "label": "When a brand became a kind of tea",
-        "sourceIds": [
-          "wiki-jinjunmei-zh"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "What the buds smell of",
-        "sourceIds": [
-          "niu-three-black-teas-2022"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "jin-mu-dan",
-    "slug": "jin-mu-dan",
-    "kind": "cultivar",
-    "label": "Jin Mu Dan",
-    "visibility": "public",
-    "nativeName": "金牡丹",
-    "growsIn": "wuyi-mountains",
-    "bredFrom": [
-      "tie-guan-yin",
-      "huang-jin-gui"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A glossy leaf with a purple bud",
-        "sourceIds": []
-      },
-      {
-        "key": "story",
-        "label": "The flower that refused an empress",
-        "sourceIds": []
-      },
-      {
-        "key": "aroma",
-        "label": "Flowers and fruit over the roast",
-        "sourceIds": [
-          "yue-2023-wuyi-aroma"
         ]
       }
     ]

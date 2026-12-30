@@ -176,6 +176,76 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "aged-tea",
+      "slug": "aged-tea",
+      "kind": "leaf_grade",
+      "label": "Aged tea",
+      "nativeName": "老茶",
+      "classOf": "any",
+      "leaf": "dark",
+      "sourceIds": [
+        "beijing-news-undated-cakes-2025",
+        "chenxiang-tieguanyin-2026",
+        "global-tea-hut-2013-11-p5",
+        "liquor-bomb-pulse-2016",
+        "puer-vintage-nir-2025",
+        "sohu-old-tie-guan-yin-2023",
+        "wikipedia-bomb-pulse"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What the word promises",
+          "text": "Aged means a tea has been kept. It doesn’t say for how long, or where, or whether anyone looked after it. For old Tie Guan Yin the Chinese standard asks for five years. Some people who drink old oolong save the word for about thirty.\n\nOld tea costs more than new, so there is money in adding a few years. And you can’t see a year by looking at a leaf. Researchers who studied old Tie Guan Yin in 2026 wrote that there is no standard way to check the year on the label, and that wrong labels are common.",
+          "sourceIds": [
+            "chenxiang-tieguanyin-2026",
+            "global-tea-hut-2013-11-p5",
+            "sohu-old-tie-guan-yin-2023"
+          ]
+        },
+        {
+          "key": "shop-story",
+          "label": "The factory forgot to print the date",
+          "text": "Someone in China bought four stacks of pu’er cakes online for 2,880 yuan. The wrappers had everything on them, the name, the weight, the factory and its address. Only the date was missing, and by then one cake had been started.\n\nThe shop had an answer. The factory forgot to print it. This tea is from 2008. If you don’t like it, send it back, and keep the one you have started as a present.\n\nThe buyer wrote to the market office for the place named on the wrapper. The office went to look. There was no tea factory at that address, and no factory of that name in the area.\n\nSo it went to court. The shop said it had bought the cakes from a middleman and couldn’t have known. The judges said that with a tea like this the year is one of the main things being sold. In 2025 the shop had to give the money back, and ten times the price on top: 28,800 yuan.",
+          "sourceIds": [
+            "beijing-news-undated-cakes-2025"
+          ]
+        },
+        {
+          "key": "paper-clues",
+          "label": "What the paper can tell you",
+          "text": "A wrapper can only tell you how old the wrapper is. But it can still catch a lie.\n\nLook for the standard number, a line of small print that starts with GB. It ends with the year the standard came out. The one for pu’er ends in 2008. If a cake says it was wrapped in 2004 and carries that number, the paper is newer than the story.\n\nLook at who made it, and whether they were in business yet. And ask where the tea has been all this time. Someone who really kept it can usually tell you.",
+          "sourceIds": []
+        },
+        {
+          "key": "laboratory-why",
+          "label": "What a laboratory can see",
+          "text": "Two recent studies let a computer guess the year. In one, researchers shone infrared light on two hundred samples of pu’er from Wuliang Mountain, made in five different years, and when the computer was given samples it hadn’t met before it was right almost every time. In the other it sorted Tie Guan Yin labelled from 5 to 40 years old, and was right about 93 times in a hundred.\n\nBut the pu’er all came from one place and had all been kept cool, sealed and dry. The Tie Guan Yin all came from one supplier’s warehouse. A cake that spent ten years in Hong Kong and ten in Beijing is a much harder question, and nobody has shown that a machine can answer it.\n\nThe Tie Guan Yin study found something else. Between about ten years and twenty five, the mix of scents in the leaf stayed much the same, even though people tasting it found flowers and fruit slowly turning to wood and herbs. Ten and twenty look very alike from the inside.",
+          "sourceIds": [
+            "chenxiang-tieguanyin-2026",
+            "puer-vintage-nir-2025"
+          ]
+        },
+        {
+          "key": "bomb-why",
+          "label": "The bombs in the leaf",
+          "text": "There is one clock nobody can wind back. In the 1950s and early 1960s hundreds of nuclear bombs were tested above ground. They almost doubled the amount of one rare kind of carbon in the air, carbon 14. Most testing in the open stopped in 1963, and the level has been falling ever since. A leaf is built out of the air of the year it grew in, so it carries that year’s level for good.\n\nIn 2016 scientists used this to check the age of old Chinese liquor. It worked for bottles from the last fifty years, though with one kind the answer was two or three years out. Tea is a leaf, so it ought to work on tea too. As far as we know, nobody has published a test.",
+          "sourceIds": [
+            "liquor-bomb-pulse-2016",
+            "wikipedia-bomb-pulse"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What you can notice yourself",
+          "text": "People often notice that a tea really kept for years is quiet: soft, dark and sweet, with wood, dried fruit or herbs, and wet leaves that still open and bend.\n\nLeaf that was baked hard to look old is black and shiny, smells burnt, and stays stiff in the pot. Leaf that was kept damp to hurry it smells of a cellar.",
+          "sourceIds": [
+            "sohu-old-tie-guan-yin-2023"
+          ]
+        }
+      ]
+    },
+    {
       "id": "aged-white-tea",
       "slug": "aged-white-tea",
       "kind": "leaf_grade",
@@ -5885,10 +5955,13 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "classOf": "anhua-dark",
       "sourceIds": [
         "global-tea-hut-2019-04-p33",
+        "global-tea-hut-2019-04-p39",
         "global-tea-hut-2019-04-p4",
         "global-tea-hut-2019-04-p51",
+        "national-geographic-china-anhua-2015",
         "xia-aroma-2026",
-        "xia-taste-2026"
+        "xia-taste-2026",
+        "xinhua-palace-tea-2021"
       ],
       "sections": [
         {
@@ -5915,6 +5988,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2019-04-p33",
             "global-tea-hut-2019-04-p51"
+          ]
+        },
+        {
+          "key": "basket-name",
+          "label": "The name on the basket",
+          "text": "In 1980 a tea man from Taiwan, Lü Lizhen, was shown a tall log of tea in a shop in Hong Kong. There were only two like it in the world, the owner told him, this one and one in a museum in Tokyo.\n\nAbout ten years later he went to see a tea company in Changsha on business. More than ten of them were standing in the reception room. Over the next few years he tracked down several hundred and shipped them to Taiwan.\n\nSome had two characters brushed on the bamboo, and a date with no year. One of the names was Hua Tang. Was it an old tea firm, or a man? It took the collectors close to ten years to find out.\n\nIt was a man. Li Huatang was still alive, in a small cabin in Anhua. In October 2009 the tea teacher He Jian went to see him and carried some of the tea back with him. The room was packed, and people stood outside. For a few minutes the old man tried to speak and couldn’t.\n\nThen he explained. In 1953 the factory ran a contest to see who pressed the best log. Each log was marked with its maker’s name and the day, so the judges would know whose it was. He had been twenty six.\n\nHe Jian made the tea in a small white cup. Li Huatang was eighty two, and he drank it and said it twice, very quietly: this is the tea I made.",
+          "sourceIds": [
+            "global-tea-hut-2019-04-p39",
+            "national-geographic-china-anhua-2015"
+          ]
+        },
+        {
+          "key": "palace-tea",
+          "label": "The emperor’s tea with the wrong label",
+          "text": "In 1983 people sorting the belongings of the Jiaqing emperor in the Forbidden City found a stump of old dark tea, about as tall as a forearm and thick as a small tree. Jiaqing died in 1820. They took it for pu’er, and that is what the label said: tree shaped pu’er, two pieces, ten jin each.\n\nIt had grooves all the way round. Years later researchers saw what they were. They were the marks of bamboo hoops, pulled tight. It was a piece of a log from Anhua, and in 2010 it was named the oldest one left. It is older than either of the dates people give for the first thousand tael roll. In 2021 it went back to Anhua to be shown, about two hundred years after it left.",
+          "sourceIds": [
+            "xinhua-palace-tea-2021"
           ]
         },
         {
@@ -7377,6 +7467,66 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "jingmai-ancient-teagardens-jee-2023",
             "meng-forest-tea-arthropods-2021"
           ]
+        }
+      ]
+    },
+    {
+      "id": "jingyang-fu",
+      "slug": "jingyang-fu",
+      "kind": "tea_type",
+      "label": "Jingyang Fu tea",
+      "nativeName": "泾阳茯茶",
+      "parentId": "dark",
+      "leaf": "dark",
+      "sourceIds": [
+        "sohu-fu-brick-2017",
+        "tao-fu-trial-1954",
+        "xinhua-jingyang-fu-2023",
+        "xinhua-jingyang-history-2011"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A tea from a town with no tea",
+          "text": "Jingyang is in Shaanxi, on the dry plain north of the Qinling mountains. No tea grows there. There is a rhyme about it: north of the mountains nobody ever grew tea, only Jingyang turns out tea bricks.\n\nThe leaf came from Anhua in Hunan, far to the south. Boats and carts brought it to Jingyang, where it was sorted, pressed into bricks and sent on west by camel. A Qing official, Lu Kun, wrote that the people sorting tea there came to more than ten thousand.\n\nBreak a brick and it is speckled inside with yellow dots, like pollen. That is the golden flower, a mould people want. It makes the tea soft and mellow. The brick was made in the hottest weeks of summer, the fu days, and that is one story of its name.",
+          "sourceIds": [
+            "sohu-fu-brick-2017",
+            "xinhua-jingyang-fu-2023",
+            "xinhua-jingyang-history-2011"
+          ]
+        },
+        {
+          "key": "three-cannots",
+          "label": "Three things you couldn’t do without",
+          "text": "For a long time everyone said this tea could be made in one town only. Without Jingyang’s water, it can’t be made. Without Jingyang’s weather, it can’t be made. Without Jingyang’s people, it can’t be made.\n\nIt was what everyone had seen. Others tried, and the flowers didn’t come. The makers had no thermometer. They judged the heat, the damp and how tightly to pack the leaf by feel.",
+          "sourceIds": [
+            "xinhua-jingyang-fu-2023",
+            "xinhua-jingyang-history-2011"
+          ]
+        },
+        {
+          "key": "trial-story",
+          "label": "The men who grew the wrong mould",
+          "text": "Anhua had been sending its leaf north for centuries, and wanted to make the brick at home. It started trying in 1942. In 1953 the flowers came at last.\n\nThey didn’t come well. In March 1954 the Anhua factory ran a proper trial, and a man named Tao Shunong wrote down what happened. They let some bricks rest one day before warming them, some four and some seven. They warmed them for one day, three, five or seven. They numbered every layer. When it was over they broke open twenty six bricks.\n\nRest it one day, and there was white mould and hardly any flowers. Rest it seven, and there were plenty of flowers and green mould on top. Bricks with white mould smelled oddly of wild flowers and tasted of not much. Bricks with green mould smelled so foul nobody could drink them. The best of all were the ordinary bricks, the ones nobody had experimented on, and even they had some green mould.\n\nHe says it plainly: packing a brick is a skill, and it can’t be learned in a short time.",
+          "sourceIds": [
+            "sohu-fu-brick-2017",
+            "tao-fu-trial-1954"
+          ]
+        },
+        {
+          "key": "closing",
+          "label": "The town that lost its tea",
+          "text": "So Anhua could do it now, and it got better at it. Carrying leaf all the way to Shaanxi to press it, and then carrying it on, now looked like a waste. In 1958 the government closed the Fu tea factory in Shaanxi and gave all the work to Hunan.\n\nFor more than fifty years nobody in Jingyang made the tea the town was known for. Then people there began again, and in 2011 Shaanxi put the craft on its list of things worth keeping. Now there is a whole Fu tea quarter near the town, and the district makes about 3,600 tonnes a year. The leaf still has to come from somewhere else.",
+          "sourceIds": [
+            "xinhua-jingyang-fu-2023",
+            "xinhua-jingyang-history-2011"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice the smell of the golden flower, something like dried mushroom and old books, then a smooth, sweet cup, orange to red.",
+          "sourceIds": []
         }
       ]
     },
@@ -15773,7 +15923,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "anxi"
       ],
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "chenxiang-tieguanyin-2026",
+        "sohu-old-tie-guan-yin-2023"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -15816,6 +15969,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How Tieguanyin began",
           "text": "Two stories are told of how Tieguanyin began, both set in Xiping and both folk accounts, not records. In one, a farmer named Wei dreams of Guanyin, is led to a tea plant and grows it, in the Yongzheng reign of the 1720s and 1730s. In the other, a scholar named Wang finds a tea plant and presents its tea to the Qianlong emperor, who names it. Anxi sources date the making of oolong in Anxi to about 1725 to 1735.",
           "sourceIds": []
+        },
+        {
+          "key": "old-jar",
+          "label": "The jar in the corner",
+          "text": "Before Tie Guan Yin was green and flowery, it was roasted dark, and Anxi families kept some of it. They dried it slowly over a low fire and put it away in a clay jar. It was medicine for a cold or a bad stomach.\n\nThey tell a story about it. An old gentleman named Lin Fulong had a belly so swollen that he couldn’t eat, and no doctor could help. One night an immortal spoke to him in a dream. In the morning the family turned the old house upside down, and in a corner of a room they found some tea gone black with age. They boiled it, he drank it, and he was well.\n\nPeople now call it lao tie, old iron. A study in 2026 compared teas labelled from 5 years old to 40. The flowers and fruit go first, and wood and medicine come up in their place. By thirty or forty there is much less scent in the leaf altogether, and what is left is mostly the old part.\n\nLeaf roasted hard and fast to pass for old tastes burnt, and when it is wet it stays black and stiff.",
+          "sourceIds": [
+            "chenxiang-tieguanyin-2026",
+            "sohu-old-tie-guan-yin-2023"
+          ]
         },
         {
           "key": "ageing",
@@ -18040,7 +18202,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2018-10-p35",
-        "qidan-roast-aroma-2024"
+        "netease-old-rock-tea-2025",
+        "qidan-roast-aroma-2024",
+        "rougui-storage-2026"
       ],
       "sections": [
         {
@@ -18123,6 +18287,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert.",
           "sourceIds": [
             "global-tea-hut-2018-10-p35"
+          ]
+        },
+        {
+          "key": "last-years-tea",
+          "label": "Showing off last year’s tea",
+          "text": "In the 1600s an official named Zhou Lianggong was posted to Fujian and wrote a set of poems about its tea. One of them is about a fashion. The new tea is good, he says, but it is too new. The fire is still in it, so keep it away from your lips. Lay it by until it is deep red and it is worth three times the price, and house after house shows off last year’s tea.\n\nHe meant the roast. Rock tea comes off the charcoal tasting of it, and a few months in a jar lets the rest of the tea come through. That is still done. Keeping it ten or twenty years is another thing, and people in Wuyi don’t agree about it. Some prize it. Others say most rock tea is at its best in its first years and only the finest is worth putting away.\n\nSomething does change inside. A 2026 study compared Rou Gui made in ten different years. The oldest had more than two and a half times as much gallic acid, one of the leaf’s sharp plant acids, as the newest. They were ten different harvests, though, so not all of that has to be age.",
+          "sourceIds": [
+            "netease-old-rock-tea-2025",
+            "rougui-storage-2026"
           ]
         },
         {
@@ -19639,6 +19812,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13677303/"
     },
     {
+      "sourceId": "beijing-news-undated-cakes-2025",
+      "publisher": "The Beijing News",
+      "publisherRoleLabel": "Court report",
+      "title": "Pu’er cakes with no date: the court orders ten times the price",
+      "author": "Wu Mengzhen",
+      "publishedDate": "2025-05-12",
+      "url": "https://m.163.com/dy/article/JVCORVJV0512D3VJ.html"
+    },
+    {
       "sourceId": "benifuki-catechins-2019",
       "publisher": "Food Science and Nutrition",
       "publisherRoleLabel": "Original research",
@@ -19817,6 +19999,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Chung-Tse Chen, Chin-Ying Yang, Jason T. C. Tzen",
       "publishedDate": "2022",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9329367/"
+    },
+    {
+      "sourceId": "chenxiang-tieguanyin-2026",
+      "publisher": "npj Science of Food",
+      "publisherRoleLabel": "Original research",
+      "title": "Aroma differences and labeled vintage discrimination of commercial Chenxiang Tieguanyin from different production years",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://doi.org/10.1038/s41538-026-01025-w"
     },
     {
       "sourceId": "chestnut-tea-intercrop-2021",
@@ -21151,6 +21342,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2019-04-p39",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Qian Liang Tea in Taiwan",
+      "author": "He Jian",
+      "publishedDate": "2019-04",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2019-04-p4",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
@@ -22159,6 +22359,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9520660/"
     },
     {
+      "sourceId": "liquor-bomb-pulse-2016",
+      "publisher": "Scientific Reports",
+      "publisherRoleLabel": "Original research",
+      "title": "Authentication of Chinese vintage liquors using bomb-pulse 14C",
+      "author": "",
+      "publishedDate": "2016",
+      "url": "https://doi.org/10.1038/srep38381"
+    },
+    {
       "sourceId": "liu-2012-taliensis",
       "publisher": "BMC Evolutionary Biology",
       "publisherRoleLabel": "Original research",
@@ -22519,6 +22728,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.chinanews.com.cn/qxcz/2013/04-17/4738129.shtml"
     },
     {
+      "sourceId": "national-geographic-china-anhua-2015",
+      "publisher": "National Geographic China",
+      "publisherRoleLabel": "Reported feature",
+      "title": "Anhua, the taste of time",
+      "author": "Chen Ruoyun",
+      "publishedDate": "2015-09-25",
+      "url": "https://blog.sina.com.cn/s/blog_485b612b0102vpij.html"
+    },
+    {
       "sourceId": "netease-88-green-2024",
       "publisher": "NetEase",
       "publisherRoleLabel": "Tea writer",
@@ -22571,6 +22789,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021-09-24",
       "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
+    },
+    {
+      "sourceId": "netease-old-rock-tea-2025",
+      "publisher": "Shenzhou Chayun, on NetEase",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "What is aged rock tea, and what is good about it?",
+      "author": "",
+      "publishedDate": "2025-10-10",
+      "url": "https://www.163.com/dy/article/KBGE9G7C0518HKK2.html"
     },
     {
       "sourceId": "netease-storage-cities-2024",
@@ -22870,6 +23097,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754136/"
     },
     {
+      "sourceId": "puer-vintage-nir-2025",
+      "publisher": "Frontiers in Chemistry",
+      "publisherRoleLabel": "Original research",
+      "title": "Discriminating the adulteration of varieties and misrepresentation of vintages of Pu’er tea based on Fourier transform near infrared diffuse reflectance spectroscopy",
+      "author": "",
+      "publishedDate": "2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835838/"
+    },
+    {
       "sourceId": "puerh-aroma-regions-2025",
       "publisher": "PubMed Central",
       "publisherRoleLabel": "Original research",
@@ -23021,6 +23257,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Peng Y et al.",
       "publishedDate": "2023",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020150/"
+    },
+    {
+      "sourceId": "rougui-storage-2026",
+      "publisher": "Food Chemistry: X",
+      "publisherRoleLabel": "Original research",
+      "title": "Untargeted metabolomics and targeted quantification revealing polyphenol remodeling and gallic acid enrichment during storage of Wuyi rock tea Rougui",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682192/"
     },
     {
       "sourceId": "sandasi-2016",
@@ -23347,6 +23592,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://m.sohu.com/n/472610334/"
     },
     {
+      "sourceId": "sohu-fu-brick-2017",
+      "publisher": "Xiangmuhai, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Fu brick, the whole story",
+      "author": "",
+      "publishedDate": "2017-08-25",
+      "url": "https://www.sohu.com/a/167424010_768508"
+    },
+    {
       "sourceId": "sohu-fuyuanchang-auction-2",
       "publisher": "Sohu",
       "publisherRoleLabel": "Auction report",
@@ -23480,6 +23734,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Lao Yang",
       "publishedDate": "2016-10-25",
       "url": "https://www.sohu.com/a/117167897_388929"
+    },
+    {
+      "sourceId": "sohu-old-tie-guan-yin-2023",
+      "publisher": "Shenzhou Chayun, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "What is old Tie Guan Yin?",
+      "author": "",
+      "publishedDate": "2023-12-18",
+      "url": "https://www.sohu.com/a/744919220_99926623"
     },
     {
       "sourceId": "sohu-pasha-2019",
@@ -23642,6 +23905,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Zhou D et al.",
       "publishedDate": "2025",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163174/"
+    },
+    {
+      "sourceId": "tao-fu-trial-1954",
+      "publisher": "Tea Industry Guide, reprinted on Sohu",
+      "publisherRoleLabel": "Factory report of 1954",
+      "title": "How the Anhua tea factory tried to make Fu brick",
+      "author": "Tao Shunong",
+      "publishedDate": "1954-10",
+      "url": "https://www.sohu.com/a/1116100077_121124791"
     },
     {
       "sourceId": "tea-chloroplast-2011",
@@ -24362,6 +24634,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/B%E1%BA%A3o_L%E1%BB%99c"
+    },
+    {
+      "sourceId": "wikipedia-bomb-pulse",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Bomb pulse",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Bomb_pulse"
     },
     {
       "sourceId": "wikipedia-camphor-2026",
@@ -25624,6 +25905,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651642/"
     },
     {
+      "sourceId": "xinhua-jingyang-fu-2023",
+      "publisher": "Xinhua",
+      "publisherRoleLabel": "News report",
+      "title": "Jingyang Fu tea, a scent along the Silk Road",
+      "author": "",
+      "publishedDate": "2023-02-28",
+      "url": "https://www.news.cn/food/20230228/9f19e066999f4ee1a3f888670cb99489/c.html"
+    },
+    {
+      "sourceId": "xinhua-jingyang-history-2011",
+      "publisher": "Xinhua, carried on a Sina blog",
+      "publisherRoleLabel": "History feature",
+      "title": "Jingyang Fu brick, witness to the merchants of Shaanxi",
+      "author": "",
+      "publishedDate": "2011-08-03",
+      "url": "https://blog.sina.com.cn/s/blog_66257c350100wlo9.html"
+    },
+    {
       "sourceId": "xinhua-keemun-2023",
       "publisher": "Xinhua",
       "publisherRoleLabel": "News report",
@@ -25631,6 +25930,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2023-04-13",
       "url": "https://www.news.cn/politics/2023-04/13/c_1129519309.htm"
+    },
+    {
+      "sourceId": "xinhua-palace-tea-2021",
+      "publisher": "Xinhua",
+      "publisherRoleLabel": "News report",
+      "title": "The tree-shaped roll of tea the Jiaqing emperor laid by",
+      "author": "",
+      "publishedDate": "2021-11-02",
+      "url": "https://www.news.cn/politics/2021-11/02/c_1128022258.htm"
     },
     {
       "sourceId": "xinhua-yingde-red-2023",

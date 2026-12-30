@@ -5,6 +5,126 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "guafengzhai",
+    "slug": "guafengzhai",
+    "kind": "tea_area",
+    "label": "Guafengzhai",
+    "visibility": "public",
+    "nativeName": "刮风寨",
+    "parentId": "greater-yiwu",
+    "leaf": "sheng",
+    "sourceIds": [
+      "chestnut-tea-intercrop-2021",
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2018-06-p37",
+      "global-tea-hut-2021-06-p17",
+      "global-tea-hut-2021-06-p21"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A Yao village by the Laos border",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p17",
+          "global-tea-hut-2021-06-p21"
+        ]
+      },
+      {
+        "key": "tea-grounds",
+        "label": "One name, several forests",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p37",
+          "global-tea-hut-2021-06-p21"
+        ]
+      },
+      {
+        "key": "history-history",
+        "label": "A young name in tea",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p25",
+          "global-tea-hut-2021-06-p21"
+        ]
+      },
+      {
+        "key": "salt-walk-story",
+        "label": "Three days for a sack of salt",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p21"
+        ]
+      },
+      {
+        "key": "regrown-trees",
+        "label": "Trees that look like bushes",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p21"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "What Guafengzhai is known for",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p25",
+          "global-tea-hut-2018-06-p37",
+          "global-tea-hut-2021-06-p21"
+        ]
+      },
+      {
+        "key": "forest-neighbours-why",
+        "label": "What tree neighbours do to a tea leaf",
+        "sourceIds": [
+          "chestnut-tea-intercrop-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guangdong",
+    "slug": "guangdong",
+    "kind": "major_region",
+    "label": "Guangdong",
+    "visibility": "public",
+    "nativeName": "广东",
+    "leaf": "oolong-dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Guangdong is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Guangdong is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "phoenix-dancong",
+        "label": "Phoenix Mountain and dancong",
+        "sourceIds": []
+      },
+      {
+        "key": "yingde-black",
+        "label": "Yingde black tea",
+        "sourceIds": []
+      },
+      {
+        "key": "trade-hub",
+        "label": "A trading province",
+        "sourceIds": []
+      },
+      {
+        "key": "drinking-culture",
+        "label": "How Guangdong drinks tea",
+        "sourceIds": []
+      },
+      {
+        "key": "storage",
+        "label": "Hong Kong and Guangdong storage",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "guangxi",
     "slug": "guangxi",
     "kind": "major_region",
@@ -760,10 +880,13 @@ export const PART: readonly DraftReferencePage[] = [
     "classOf": "anhua-dark",
     "sourceIds": [
       "global-tea-hut-2019-04-p33",
+      "global-tea-hut-2019-04-p39",
       "global-tea-hut-2019-04-p4",
       "global-tea-hut-2019-04-p51",
+      "national-geographic-china-anhua-2015",
       "xia-aroma-2026",
-      "xia-taste-2026"
+      "xia-taste-2026",
+      "xinhua-palace-tea-2021"
     ],
     "sections": [
       {
@@ -787,6 +910,21 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2019-04-p33",
           "global-tea-hut-2019-04-p51"
+        ]
+      },
+      {
+        "key": "basket-name",
+        "label": "The name on the basket",
+        "sourceIds": [
+          "global-tea-hut-2019-04-p39",
+          "national-geographic-china-anhua-2015"
+        ]
+      },
+      {
+        "key": "palace-tea",
+        "label": "The emperor’s tea with the wrong label",
+        "sourceIds": [
+          "xinhua-palace-tea-2021"
         ]
       },
       {
@@ -841,133 +979,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Honey scented red tea",
         "sourceIds": [
           "wikipedia-zh-ruisui"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "huang-guan-yin",
-    "slug": "huang-guan-yin",
-    "kind": "cultivar",
-    "label": "Huang Guan Yin",
-    "visibility": "public",
-    "nativeName": "黄观音",
-    "growsIn": "fujian",
-    "bredFrom": [
-      "tie-guan-yin",
-      "huang-jin-gui"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "wang-2021-huangdan-genome",
-      "yue-2023-wuyi-aroma",
-      "zheng-2019-heterosis"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A modern cross with an old family",
-        "sourceIds": [
-          "wang-2021-huangdan-genome"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "Mother and father",
-        "sourceIds": [
-          "wang-2021-huangdan-genome",
-          "zheng-2019-heterosis"
-        ]
-      },
-      {
-        "key": "heterosis-why",
-        "label": "When a child outsmells its parents",
-        "sourceIds": [
-          "zheng-2019-heterosis"
-        ]
-      },
-      {
-        "key": "aroma",
-        "label": "What it does as rock tea",
-        "sourceIds": [
-          "yue-2023-wuyi-aroma"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The bush",
-        "sourceIds": []
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "huang-jin-gui",
-    "slug": "huang-jin-gui",
-    "kind": "cultivar",
-    "label": "Huang Jin Gui (Huang Dan)",
-    "visibility": "public",
-    "nativeName": "黄金桂",
-    "growsIn": "anxi",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "hu-oolong-spectra-2022",
-      "kong-jinguanyin-2025",
-      "wang-2021-huangdan-genome",
-      "wang-anxi-six-2026",
-      "wang-snp-pedigree-2022",
-      "wikipedia-en-huangjin-gui-2023"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "One bush, two names",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4",
-          "wang-2021-huangdan-genome"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A bride's seedling, or a farmer's find",
-        "sourceIds": [
-          "wikipedia-en-huangjin-gui-2023"
-        ]
-      },
-      {
-        "key": "offspring",
-        "label": "Parent of newer oolong bushes",
-        "sourceIds": [
-          "kong-jinguanyin-2025",
-          "wang-2021-huangdan-genome",
-          "wang-snp-pedigree-2022"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "Why it smells so strongly",
-        "sourceIds": [
-          "wang-2021-huangdan-genome",
-          "wang-anxi-six-2026"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Beside Tie Guan Yin",
-        "sourceIds": [
-          "hu-oolong-spectra-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4"
         ]
       }
     ]

@@ -5,6 +5,105 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "teajia-malaysian-returned",
+    "publisher": "Teajia",
+    "publisherRoleLabel": "Shop collection record",
+    "title": "Malaysian Returned Liu Bao",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
+  },
+  {
+    "sourceId": "thepaper-red-eight-zhong-2021",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "Company history",
+    "title": "The story behind the red eight zhong mark",
+    "author": "",
+    "publishedDate": "2021-06-04",
+    "url": "https://m.thepaper.cn/newsDetail_forward_12989307"
+  },
+  {
+    "sourceId": "thepaper-tea-mountains-2022",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "News report",
+    "title": "Looking for roots in the tea mountains",
+    "author": "",
+    "publishedDate": "2022-06-13",
+    "url": "https://m.thepaper.cn/newsDetail_forward_18549566"
+  },
+  {
+    "sourceId": "thepaper-zijuan-ctss-2021",
+    "publisher": "China Tea Science Society, on The Paper",
+    "publisherRoleLabel": "Tea science society",
+    "title": "Zi Juan, a tea plant found only in Yunnan",
+    "author": "",
+    "publishedDate": "2021-07-06",
+    "url": "https://www.thepaper.cn/newsDetail_forward_13473198"
+  },
+  {
+    "sourceId": "three-domestications-plos-2016",
+    "publisher": "PLOS ONE",
+    "publisherRoleLabel": "Original research",
+    "title": "Indications for Three Independent Domestication Events for the Tea Plant and New Insights into the Origin of Tea Germplasm in China and India",
+    "author": "Meegahakumbura et al.",
+    "publishedDate": "2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4878758/"
+  },
+  {
+    "sourceId": "tieguanyin-roast-2021",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Sensory and chemical characteristics of Tieguanyin oolong tea after roasting",
+    "author": "Cao QQ and others",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8651997/"
+  },
+  {
+    "sourceId": "trichome-black-2024",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "An insight into trichomes-deficiency and trichomes-rich black teas by comparative metabolomics",
+    "author": "Long P and others",
+    "publishedDate": "2024",
+    "url": "https://europepmc.org/article/MED/38945627"
+  },
+  {
+    "sourceId": "trichome-white-2024",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "LC-MS and GC-MS based metabolomics analysis revealed the impact of tea trichomes on the chemical and flavor characteristics of white tea",
+    "author": "Liu X and others",
+    "publishedDate": "2024",
+    "url": "https://europepmc.org/article/MED/39059930"
+  },
+  {
+    "sourceId": "trichome-white-tea-2025",
+    "publisher": "Food Chemistry: X (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Volatile metabolomics highlights tea trichome's positive contribution to aroma and quality of white tea",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12397868/"
+  },
+  {
+    "sourceId": "triploid-leaf-2023",
+    "publisher": "PLOS ONE (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Study of Camellia sinensis diploid and triploid leaf development mechanism based on transcriptome and leaf characteristics",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9937487/"
+  },
+  {
+    "sourceId": "two-ap-foods-review-2017",
+    "publisher": "Food Chemistry",
+    "publisherRoleLabel": "Peer-reviewed review",
+    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
+    "author": "",
+    "publishedDate": "2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
+  },
+  {
     "sourceId": "two-ap-foods-review-2017-2026",
     "publisher": "Food chemistry",
     "publisherRoleLabel": "Original research",
@@ -500,6 +599,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/B%E1%BA%A3o_L%E1%BB%99c"
   },
   {
+    "sourceId": "wikipedia-bomb-pulse",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Bomb pulse",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Bomb_pulse"
+  },
+  {
     "sourceId": "wikipedia-camphor-2026",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -795,113 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Gunpowder_tea"
-  },
-  {
-    "sourceId": "wikipedia-gyokuro",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Gyokuro",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Gyokuro"
-  },
-  {
-    "sourceId": "wikipedia-ha-giang-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Ha Giang province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/H%C3%A0_Giang_province"
-  },
-  {
-    "sourceId": "wikipedia-history-tea-india",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "History of tea in India",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/History_of_tea_in_India"
-  },
-  {
-    "sourceId": "wikipedia-hojicha-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Hōjicha",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026-12",
-    "url": "https://en.wikipedia.org/wiki/H%C5%8Djicha"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Huangshan"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-maofeng-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan Maofeng",
-    "author": "",
-    "publishedDate": "2026-12",
-    "url": "https://en.wikipedia.org/wiki/Huangshan_Maofeng"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-maofeng-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan Maofeng",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E5%B1%B1%E6%AF%9B%E5%B3%B0"
-  },
-  {
-    "sourceId": "wikipedia-huangshan-maofeng-zh-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan Maofeng",
-    "author": "",
-    "publishedDate": "2026-12",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1%E6%AF%9B%E5%B3%B0"
-  },
-  {
-    "sourceId": "wikipedia-huoshan-huangya-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huoshan Huangya tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Huoshan_Huangya_tea"
-  },
-  {
-    "sourceId": "wikipedia-ionone-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Ionone",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Ionone"
-  },
-  {
-    "sourceId": "wikipedia-james-taylor-ceylon",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "James Taylor (Ceylon)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/James_Taylor_(Ceylon)"
-  },
-  {
-    "sourceId": "wikipedia-jianwen",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jianwen Emperor",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jianwen_Emperor"
   }
 ];

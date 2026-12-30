@@ -767,7 +767,9 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "oolong-dark",
     "sourceIds": [
       "global-tea-hut-2018-10-p35",
-      "qidan-roast-aroma-2024"
+      "netease-old-rock-tea-2025",
+      "qidan-roast-aroma-2024",
+      "rougui-storage-2026"
     ],
     "sections": [
       {
@@ -837,6 +839,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "The poet who disliked Wuyi tea",
         "sourceIds": [
           "global-tea-hut-2018-10-p35"
+        ]
+      },
+      {
+        "key": "last-years-tea",
+        "label": "Showing off last year’s tea",
+        "sourceIds": [
+          "netease-old-rock-tea-2025",
+          "rougui-storage-2026"
         ]
       },
       {
@@ -963,24 +973,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "common-impressions",
         "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yellow-label",
-    "slug": "yellow-label",
-    "kind": "leaf_grade",
-    "label": "Yellow Label",
-    "visibility": "public",
-    "nativeName": "黄标",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yellow Label means",
         "sourceIds": []
       }
     ]

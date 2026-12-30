@@ -44,6 +44,7 @@ export function splitLead<T extends Pick<PublicReferenceStatement, 'id'>>(pageId
 
 export const PAGE_LEADS: Record<string, PageLead> = {
   '7572': { line: 'Two cakes in the same wrapper could be full of buds or full of big leaves.' },
+  'aged-tea': { lead: 'shop-story', line: 'The factory forgot to print it.' },
   'ailao-mountain': { line: 'She melts brown sugar and pine resin over the coals until they bubble.' },
   'anhua-dark': { facts: [['Home', 'Anhua County'], ['River', 'The Zi river'], ['Became an official tea', 'In 1595']] },
   'ba-xian': { line: 'Eight immortals, one sea, and a paper donkey.' },
@@ -51,6 +52,8 @@ export const PAGE_LEADS: Record<string, PageLead> = {
   'bai-ji-guan': { line: 'The legend of a white pheasant who fought an eagle for her chicks.' },
   'bai-mu-dan': { facts: [['Picked as', 'A bud together with the one or two young leaves below it'], ['Bushes', 'Fuding Da Bai']] },
   'bai-wen': { line: 'The name is the white egret of the paddy fields.' },
+  'hua-juan': { lead: 'basket-name', line: 'It took the collectors close to ten years to find out.' },
+  'jingyang-fu': { lead: 'trial-story', line: 'Without Jingyang’s water, it can’t be made.' },
   'tuo-cha': { line: 'The finest went on the face of the tuo, the middling inside it, and the coarsest at the bottom.' },
   yongde: { line: 'Three friends from Mengban had no work, so they went to Burma and got jobs growing hemp.' },
   jiangcheng: { line: 'They had a lion cut from stone and set it on the ridge above the town, to press down everyone else.' },

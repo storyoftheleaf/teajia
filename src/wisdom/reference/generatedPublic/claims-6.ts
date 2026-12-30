@@ -3,6 +3,178 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bi-luo-chun:common-impressions",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Dongting style",
+    "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:definition",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "definition",
+    "label": "What Bi Luo Chun is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碧螺春",
+        "pinyin": "bi luo chun",
+        "gloss": "green snail spring"
+      },
+      {
+        "original": "洞庭山",
+        "pinyin": "Dongting shan",
+        "gloss": "the Dongting hills of Lake Tai"
+      }
+    ],
+    "rev": 1,
+    "scope": "The type and its home",
+    "text": "Bi Luo Chun is a green tea of fine young shoots rolled into tight little spirals thick with white down. Its home is the Dongting hills, an eastern peninsula and a western island in Lake Tai at Suzhou, Jiangsu, not to be confused with the Dongting Lake of Hunan where Junshan yellow tea grows. The name reads as green snail spring: the colour, the curl and the season. It also serves as the name of a shape and method, so tea called Bi Luo Chun is made far from Suzhou.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:down-why",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "down-why",
+    "label": "What is in the white down",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毫香",
+        "pinyin": "hao xiang",
+        "gloss": "down aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Trichomes of one study sample, not Dongting tea",
+    "text": "The down is what the eye goes to first, and it is often credited with the scent of downy teas. A 2020 study froze fresh shoots, shook the hairs off and analysed them apart from the leaf. Most catechins, caffeine, amino acids and aroma compounds were far lower in the hairs: 26 of 34 aroma compounds, linalool among them, were more plentiful in the leaf, and theanine stood at about a sixth of the leaf's level. The down marks a young shoot, but the flavour lives mostly underneath it. The study did not test Dongting leaf.",
+    "sourceIds": [
+      "cao-trichomes-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:elsewhere",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "elsewhere",
+    "label": "The name in Yunnan, Taiwan and beyond",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青心柑仔",
+        "pinyin": "qingxin ganzai",
+        "gloss": "a Taiwanese green tea bush of Sanxia"
+      },
+      {
+        "original": "大叶种",
+        "pinyin": "da ye zhong",
+        "gloss": "large leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Uses of the name outside Dongting",
+    "text": "Outside Suzhou the name usually means the curled shape. Zhejiang and Sichuan make it from larger, less even leaves. Yunnan makes it from large leaved bushes, giving bigger, sturdier spirals and a stronger cup. In Taiwan it is the green tea of Sanxia in New Taipei, made chiefly from a local bush called Qingxin Ganzai, looser in curl and fresh in taste.",
+    "sourceIds": [
+      "wiki-biluochun-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:gardens",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "gardens",
+    "label": "Tea under fruit trees",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "果茶间作",
+        "pinyin": "guo cha jianzuo",
+        "gloss": "tea grown among fruit trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dongting garden practice; scent transfer unproven",
+    "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bi-luo-chun:making",
     "pageId": "bi-luo-chun",
     "sectionKey": "making",
@@ -784,162 +956,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-camphor-2026"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "camphor-aroma:definition",
-    "pageId": "camphor-aroma",
-    "sectionKey": "definition",
-    "label": "What camphor aroma means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "camphor-aroma"
-    },
-    "terms": [
-      {
-        "original": "樟香",
-        "pinyin": "zhang xiang",
-        "gloss": "camphor aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "The meaning of the tasting term.",
-    "text": "Camphor aroma, zhang xiang, is one of the named scents of old tea, set beside ginseng, jujube and plain old age when people describe pu'er. It is a cool, clear, woody smell with some of the lift of a camphor chest, and some drinkers feel it as a mint-like freshness in the mouth. The word is used for aged Liu Bao too. It describes a smell and names no ingredient: no camphor goes into the tea, and the word alone does not prove a tea's age or where it grew.",
-    "sourceIds": [
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "camphor-aroma:notice",
-    "pageId": "camphor-aroma",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "camphor-aroma"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions, not a promise for any lot.",
-    "text": "People often notice a cool, woody lift, a little like mint or an old wooden chest, above the earthier scents of age. Some young raw pu'er already carries a light hint.",
-    "sourceIds": [
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "camphor-aroma:teacher-story",
-    "pageId": "camphor-aroma",
-    "sectionKey": "teacher-story",
-    "label": "The teacher who said it was there",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "camphor-aroma"
-    },
-    "terms": [
-      {
-        "original": "邓时海",
-        "pinyin": "dèng shíhǎi",
-        "gloss": "Deng Shihai"
-      },
-      {
-        "original": "芳樟醇",
-        "pinyin": "fāngzhāngchún",
-        "gloss": "linalool"
-      }
-    ],
-    "rev": 1,
-    "scope": "Deng Shihai’s own account in an interview.",
-    "text": "Very old pu'er can lose almost all its taste. You swallow something close to warm water, and then a cool, woody scent stays in your mouth.\n\nDeng Shihai wrote that this was camphor, and he was told he was wrong. He was a teacher in Taiwan who also taught tai chi, and he had grown up in Malaysia, where old tea was what people drank. He liked to say that he was 66 and had been drinking pu'er for 67 years.\n\nHis book on pu'er came out in 1995. It said that pu'er gets better with age, and that some of it smells of camphor. Tea experts objected strongly to the camphor. He had no proof. He said he could smell it.\n\nYears later researchers found that some pu'er contains linalool. It smells of flowers, but its Chinese name has the word for the camphor tree in it, and Deng took it as his answer. He also said that science and art are two different things, and that he was talking about art.\n\nHe had a reason for insisting. New pu'er has many scents, he said, and one by one they all go. Camphor is the one that is still there at the end.",
-    "sourceIds": [
-      "sina-deng-shihai-interview"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "camphor-aroma:trees-and-leaf",
-    "pageId": "camphor-aroma",
-    "sectionKey": "trees-and-leaf",
-    "label": "Trees, leaf or time",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "camphor-aroma"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Competing explanations and what supports each.",
-    "text": "Three explanations are told. The favourite says that tea growing among the camphor laurels of Yunnan takes on their scent, and some drinkers read the note as proof of a wild old tree; that is a belief, not something shown. A second looks to the leaf: the makers of one ripe Lincang blend put its camphor down to the larger leaves from older trees. The third is time, and it has measurements behind it. In raw pu'er from one region, stored under the same conditions, the camphor-like aroma began to rise in the samples aged 8 to 14 years.",
-    "sourceIds": [
-      "global-tea-hut-2014-12-p3",
-      "wikipedia-puer",
-      "zhou-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cangwu:decline-and-return",
-    "pageId": "cangwu",
-    "sectionKey": "decline-and-return",
-    "label": "Decline and return",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "The broad shape of Cangwu's tea industry from the war years to its revival after 2000",
-    "text": "The river trade broke down in the war years, and demand from Southeast Asia fell again later. By the early 1990s very few tea gardens were still worked in the county, and some were cut down for other crops. Interest returned in the 2000s, helped by the wider rise of aged dark tea, and Liu Bao was registered as a protected origin in 2011. Today Cangwu is one part of a larger industry centred on Wuzhou, not the whole of it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cangwu:known-for",
-    "pageId": "cangwu",
-    "sectionKey": "known-for",
-    "label": "The home of Liu Bao",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      },
-      {
-        "original": "黑石",
-        "pinyin": "Hēishí",
-        "gloss": "Heishi village"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Cangwu is known for: Liu Bao, its birthplace and its best-named villages",
-    "text": "Cangwu is known for one tea, Liu Bao, and for being where it began. The town's own villages are the ones the trade names for prized leaf, and Heishi is the village most often mentioned beside Liubao itself. The county gazetteer of 1697 is the earliest record usually cited for the tea, and many accounts give the style a very long history, although that older date is not settled. What the style is, how it is made and how it ages are on the Liu Bao page, so this page does not repeat them.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

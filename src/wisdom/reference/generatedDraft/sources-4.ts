@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "li-white-leaf-proteome-2011",
+    "publisher": "Proteome Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Proteomic analysis of young leaves at three developmental stages in an albino tea cultivar",
+    "author": "Li Qin and others",
+    "publishedDate": "2011",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3162873/"
+  },
+  {
+    "sourceId": "lin-compression-2025",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Impact of compression methods on flavor profile of white tea: Integrated analysis of appearance, aroma, and taste",
+    "author": "Lin Hongzheng and colleagues",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12139221/"
+  },
+  {
+    "sourceId": "lin-elements-2026",
+    "publisher": "MDPI Horticulturae",
+    "publisherRoleLabel": "Original research",
+    "title": "Multi-Element Absorption, Enrichment and Translocation of Tea Trees in Different Rock Zones of Wuyishan and Their Effects on Tea Quality",
+    "author": "Lin Shaoxiong et al.",
+    "publishedDate": "2026-07",
+    "url": "https://www.mdpi.com/2311-7524/12/8/939"
+  },
+  {
     "sourceId": "lin-meizhan-2022",
     "publisher": "Science and Technology of Food Industry",
     "publisherRoleLabel": "Original research",
@@ -30,6 +57,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Yahui Lei et al.",
     "publishedDate": "2022",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9520660/"
+  },
+  {
+    "sourceId": "liquor-bomb-pulse-2016",
+    "publisher": "Scientific Reports",
+    "publisherRoleLabel": "Original research",
+    "title": "Authentication of Chinese vintage liquors using bomb-pulse 14C",
+    "author": "",
+    "publishedDate": "2016",
+    "url": "https://doi.org/10.1038/srep38381"
   },
   {
     "sourceId": "liu-2012-taliensis",
@@ -419,6 +455,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.chinanews.com.cn/qxcz/2013/04-17/4738129.shtml"
   },
   {
+    "sourceId": "national-geographic-china-anhua-2015",
+    "publisher": "National Geographic China",
+    "publisherRoleLabel": "Reported feature",
+    "title": "Anhua, the taste of time",
+    "author": "Chen Ruoyun",
+    "publishedDate": "2015-09-25",
+    "url": "https://blog.sina.com.cn/s/blog_485b612b0102vpij.html"
+  },
+  {
     "sourceId": "netease-88-green-2024",
     "publisher": "NetEase",
     "publisherRoleLabel": "Tea writer",
@@ -471,6 +516,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2021-09-24",
     "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
+  },
+  {
+    "sourceId": "netease-old-rock-tea-2025",
+    "publisher": "Shenzhou Chayun, on NetEase",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "What is aged rock tea, and what is good about it?",
+    "author": "",
+    "publishedDate": "2025-10-10",
+    "url": "https://www.163.com/dy/article/KBGE9G7C0518HKK2.html"
   },
   {
     "sourceId": "netease-storage-cities-2024",
@@ -770,6 +824,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754136/"
   },
   {
+    "sourceId": "puer-vintage-nir-2025",
+    "publisher": "Frontiers in Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Discriminating the adulteration of varieties and misrepresentation of vintages of Pu’er tea based on Fourier transform near infrared diffuse reflectance spectroscopy",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835838/"
+  },
+  {
     "sourceId": "puerh-aroma-regions-2025",
     "publisher": "PubMed Central",
     "publisherRoleLabel": "Original research",
@@ -840,68 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-05-22",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11172064/"
-  },
-  {
-    "sourceId": "qilan-wuyi-hainan-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Untargeted Metabolomics and GC-IMS Reveal Quality-Related Differences in Qilan Fresh Tea Leaves Grown in Wuyi and Baisha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13664276/"
-  },
-  {
-    "sourceId": "qin-2015",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Clarification of the identity of the tea green leafhopper",
-    "author": "Qin D",
-    "publishedDate": "2015",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4589377/"
-  },
-  {
-    "sourceId": "raw-puer-ageing-markers-2025",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Characteristic Changes and Potential Markers of Flavour in Raw Pu-Erh Tea with Different Ageing Cycles Analysed by HPLC, HS-SPME-GC-MS, and OAV",
-    "author": "",
-    "publishedDate": "2025-02-27",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898670/"
-  },
-  {
-    "sourceId": "raw-puer-storage-volatiles-2025",
-    "publisher": "Foods (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Characterization of Volatile Substances in Pu-erh Tea (Raw Tea) at Different Storage Times, by Yang Liu, Zhixia Wang and others",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898881/"
-  },
-  {
-    "sourceId": "red-star-jingmai-2021",
-    "publisher": "Red Star News",
-    "publisherRoleLabel": "News report",
-    "title": "Jingmai: people, tea and forest",
-    "author": "",
-    "publishedDate": "2021-10-15",
-    "url": "https://www.sohu.com/a/495183563_116237"
-  },
-  {
-    "sourceId": "ren-altitude-2025",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Effects of Altitude on Tea Composition: Dual Regulation by Soil Physicochemical Properties and Microbial Communities",
-    "author": "Ren Xirong and colleagues",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12157788/"
-  },
-  {
-    "sourceId": "rmzxw-ipoh-liubao-2021",
-    "publisher": "People’s Political Consultative Daily",
-    "publisherRoleLabel": "First-hand account",
-    "title": "Liu Bao in Ipoh, by Liao Jinliang",
-    "author": "Liao Jinliang",
-    "publishedDate": "2021-08-20",
-    "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml"
   }
 ];

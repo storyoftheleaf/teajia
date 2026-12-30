@@ -5,6 +5,114 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-gyokuro",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Gyokuro",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Gyokuro"
+  },
+  {
+    "sourceId": "wikipedia-ha-giang-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Ha Giang province",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/H%C3%A0_Giang_province"
+  },
+  {
+    "sourceId": "wikipedia-history-tea-india",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "History of tea in India",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/History_of_tea_in_India"
+  },
+  {
+    "sourceId": "wikipedia-hojicha-en",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Hōjicha",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026-12",
+    "url": "https://en.wikipedia.org/wiki/H%C5%8Djicha"
+  },
+  {
+    "sourceId": "wikipedia-huangshan-en",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Huangshan",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Huangshan"
+  },
+  {
+    "sourceId": "wikipedia-huangshan-maofeng-en",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Huangshan Maofeng",
+    "author": "",
+    "publishedDate": "2026-12",
+    "url": "https://en.wikipedia.org/wiki/Huangshan_Maofeng"
+  },
+  {
+    "sourceId": "wikipedia-huangshan-maofeng-zh",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Huangshan Maofeng",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E5%B1%B1%E6%AF%9B%E5%B3%B0"
+  },
+  {
+    "sourceId": "wikipedia-huangshan-maofeng-zh-zh",
+    "publisher": "Wikipedia (Chinese)",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Huangshan Maofeng",
+    "author": "",
+    "publishedDate": "2026-12",
+    "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1%E6%AF%9B%E5%B3%B0"
+  },
+  {
+    "sourceId": "wikipedia-huoshan-huangya-en",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Huoshan Huangya tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Huoshan_Huangya_tea"
+  },
+  {
+    "sourceId": "wikipedia-ionone-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Ionone",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Ionone"
+  },
+  {
+    "sourceId": "wikipedia-james-taylor-ceylon",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "James Taylor (Ceylon)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/James_Taylor_(Ceylon)"
+  },
+  {
+    "sourceId": "wikipedia-jianwen",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jianwen Emperor",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Jianwen_Emperor"
+  },
+  {
     "sourceId": "wikipedia-jin-xuan-en",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -795,113 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2021-03-25",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8696517/"
-  },
-  {
-    "sourceId": "wuyi-rock-zones-microbes-2025",
-    "publisher": "Frontiers in Microbiology",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Differences in abundance and functional intensity of characteristic microorganisms of tea plant rhizosphere soils contribute to the differentiation of tea quality in different rocky zones (Jia et al.)",
-    "author": "",
-    "publishedDate": "2025-11-14",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660103/"
-  },
-  {
-    "sourceId": "xia-aroma-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Aroma evolution of Anhua Qianliang tea across different storage years",
-    "author": "Xia M",
-    "publishedDate": "2026-07",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13330534/"
-  },
-  {
-    "sourceId": "xia-taste-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Non-volatile metabolic reprogramming and sensory evolution of Anhua Qianliang tea during long-term storage",
-    "author": "Xia M",
-    "publishedDate": "2026-07",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361243/"
-  },
-  {
-    "sourceId": "xiang-2022",
-    "publisher": "Frontiers in Microbiology",
-    "publisherRoleLabel": "Original research",
-    "title": "Microbial Succession and Interactions During the Manufacture of Fu Brick Tea",
-    "author": "Xiang et al.",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261264"
-  },
-  {
-    "sourceId": "xiangcun-zhu-xuelan-2026",
-    "publisher": "China Rural Revitalization, carried by NetEase",
-    "publisherRoleLabel": "Profile",
-    "title": "Zhu Xuelan, the tea basket girl of Shanping",
-    "author": "",
-    "publishedDate": "2026-08-09",
-    "url": "https://c.m.163.com/news/a/L3SLQE0L0514BL38.html"
-  },
-  {
-    "sourceId": "xiao-2021",
-    "publisher": "Frontiers in Nutrition",
-    "publisherRoleLabel": "Original research",
-    "title": "Flavor characteristics of Ganpu tea formed during the sun-drying processing",
-    "author": "Xiao S",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8044837/"
-  },
-  {
-    "sourceId": "xiao-2022",
-    "publisher": "Current Research in Food Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Discrimination and characterization of the volatile profiles of five Fu brick teas from different manufacturing regions",
-    "author": "Xiao et al.",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576573"
-  },
-  {
-    "sourceId": "xie-2018",
-    "publisher": "Molecules",
-    "publisherRoleLabel": "Original research",
-    "title": "Antioxidant and cytoprotective effects of Tibetan tea and its phenolic components",
-    "author": "Xie H",
-    "publishedDate": "2018-01",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6017439/"
-  },
-  {
-    "sourceId": "xihu-longjing-origin-metabolites-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Non-volatile metabolomic differentiation of geographical origin and quality grade in pre-Qingming Xihu Longjing green tea",
-    "author": "Wang Xing-Cai and others",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651642/"
-  },
-  {
-    "sourceId": "xinhua-keemun-2023",
-    "publisher": "Xinhua",
-    "publisherRoleLabel": "News report",
-    "title": "Keemun, the red tea known around the world",
-    "author": "",
-    "publishedDate": "2023-04-13",
-    "url": "https://www.news.cn/politics/2023-04/13/c_1129519309.htm"
-  },
-  {
-    "sourceId": "xinhua-yingde-red-2023",
-    "publisher": "Xinhua, carried by Phoenix News",
-    "publisherRoleLabel": "News report",
-    "title": "Yingde red tea",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://news.ifeng.com/c/8PyOnHInepD"
-  },
-  {
-    "sourceId": "xinhua-zhongcha-75-2024",
-    "publisher": "Xinhua",
-    "publisherRoleLabel": "News agency",
-    "title": "Seventy-five years of China Tea",
-    "author": "",
-    "publishedDate": "2024-11-23",
-    "url": "https://www.news.cn/food/20241122/442141267d1b47ec841360afdd9e3bf5/c.html"
   }
 ];

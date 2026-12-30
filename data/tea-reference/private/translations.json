@@ -34931,6 +34931,10 @@
             {
               "page_id": "aged-oolong",
               "section_key": "definition"
+            },
+            {
+              "page_id": "aged-tea",
+              "section_key": "definition"
             }
           ]
         },
@@ -51959,6 +51963,744 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "sohu-old-tie-guan-yin-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shenzhou Chayun, on Sohu",
+        "publisher_role_label": "Specialist editorial",
+        "title": "What is old Tie Guan Yin?",
+        "url": "https://www.sohu.com/a/744919220_99926623",
+        "published_date": "2023-12-18"
+      },
+      "original_title": "陈年铁观音是什么茶？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-61AD6452BD8DFDF7C200A7EB",
+          "locator": {
+            "heading": "The legend",
+            "section": "The legend",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "61ad6452bd8dfdf7c200a7eb12a0b590eb04c496f104c858ebe9d483c27ed63f",
+          "uses": [
+            {
+              "page_id": "tieguanyin",
+              "section_key": "old-jar"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-69FCA62DFFBD1ACCD3FFD5CF",
+          "locator": {
+            "heading": "Jars",
+            "section": "Jars",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "69fca62dffbd1accd3ffd5cf65754be95ac7860448b8452e0768c65b1e057545",
+          "uses": [
+            {
+              "page_id": "tieguanyin",
+              "section_key": "old-jar"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-59FF4244ACB504FDF35E9477",
+          "locator": {
+            "heading": "The standard",
+            "section": "The standard",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "59ff4244acb504fdf35e947773646ca6648a88ae873a62173fec839a9e9111e1",
+          "uses": [
+            {
+              "page_id": "aged-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-39975A906C52357734A16E49",
+          "locator": {
+            "heading": "Fakes",
+            "section": "Fakes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "39975a906c52357734a16e49fd52d9f7c9e0376461341352a846805591e40f8d",
+          "uses": [
+            {
+              "page_id": "aged-tea",
+              "section_key": "notice"
+            },
+            {
+              "page_id": "tieguanyin",
+              "section_key": "old-jar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-old-rock-tea-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shenzhou Chayun, on NetEase",
+        "publisher_role_label": "Specialist editorial",
+        "title": "What is aged rock tea, and what is good about it?",
+        "url": "https://www.163.com/dy/article/KBGE9G7C0518HKK2.html",
+        "published_date": "2025-10-10"
+      },
+      "original_title": "什么是陈年岩茶？好在哪里？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B208D24372D5778DCE0F19FC",
+          "locator": {
+            "heading": "The poem",
+            "section": "The poem",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b208d24372d5778dce0f19fce8bb290a970b07e2b11110ae3245d37bba5b7e28",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "last-years-tea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "tao-fu-trial-1954",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Tea Industry Guide, reprinted on Sohu",
+        "publisher_role_label": "Factory report of 1954",
+        "title": "How the Anhua tea factory tried to make Fu brick",
+        "url": "https://www.sohu.com/a/1116100077_121124791",
+        "author": "Tao Shunong",
+        "published_date": "1954-10"
+      },
+      "original_title": "安化茶厂试制茯砖的经过",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F7A2471F4D8241F79D428006",
+          "locator": {
+            "heading": "The two moulds",
+            "section": "The two moulds",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f7a2471f4d8241f79d4280060bdb2f33d0d3f3a3ce744ff535a7270669ff7ee3",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "trial-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6169D3E27504560C00992653",
+          "locator": {
+            "heading": "The smell",
+            "section": "The smell",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6169d3e27504560c0099265310d23dc15f547fd8e6429e5a2792d0c59ff86407",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "trial-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-fu-brick-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xiangmuhai, on Sohu",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Fu brick, the whole story",
+        "url": "https://www.sohu.com/a/167424010_768508",
+        "published_date": "2017-08-25"
+      },
+      "original_title": "最全茯砖茶知识汇总",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-960F58264780CFFEAEBAE980",
+          "locator": {
+            "heading": "1942 to 1953",
+            "section": "1942 to 1953",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "960f58264780cffeaebae980e96a4fb0b71f9118a659c725856e6aa449781641",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "trial-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2BAC4FBA6BFAF2DCDC8E1CFD",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2bac4fba6bfaf2dcdc8e1cfd6b119cf196f5ff49aa5bfe13ba9dafc4c7104adf",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xinhua-jingyang-fu-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xinhua",
+        "publisher_role_label": "News report",
+        "title": "Jingyang Fu tea, a scent along the Silk Road",
+        "url": "https://www.news.cn/food/20230228/9f19e066999f4ee1a3f888670cb99489/c.html",
+        "published_date": "2023-02-28"
+      },
+      "original_title": "乡味｜泾阳茯茶：依托丝路 千里留香",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0B352C080BFDA711DD299BED",
+          "locator": {
+            "heading": "Three cannots",
+            "section": "Three cannots",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0b352c080bfda711dd299bedef62b38caa47a98af3b6dbd2573d354e9d1f57ba",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "three-cannots"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A36082E504E631B32FAA734D",
+          "locator": {
+            "heading": "The rhyme",
+            "section": "The rhyme",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a36082e504e631b32faa734dd8107f395b66c7c6315208e156c0d7f0049da7d4",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-65E2DF5354F59CD62B8DD2E7",
+          "locator": {
+            "heading": "Now",
+            "section": "Now",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "65e2df5354f59cd62b8dd2e71d02199e043c1b13b5ad8c5ad0cd09799d625b95",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "closing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xinhua-jingyang-history-2011",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xinhua, carried on a Sina blog",
+        "publisher_role_label": "History feature",
+        "title": "Jingyang Fu brick, witness to the merchants of Shaanxi",
+        "url": "https://blog.sina.com.cn/s/blog_66257c350100wlo9.html",
+        "published_date": "2011-08-03"
+      },
+      "original_title": "泾阳茯砖茶---陕商勃兴的历史见证",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0B3CCECDC40B74EE4E3A987C",
+          "locator": {
+            "heading": "The sorters",
+            "section": "The sorters",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0b3ccecdc40b74ee4e3a987cae0d2681ff13192634e72556d2983dacabbcbd20",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8B2BD2880B4EA5F179CB7F20",
+          "locator": {
+            "heading": "By hand",
+            "section": "By hand",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8b2bd2880b4ea5f179cb7f20f48439a64dcde874ec52f5cb4fd140694f4a9a3e",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "three-cannots"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CF8CC9A81CEDE449F8FF08CC",
+          "locator": {
+            "heading": "1958",
+            "section": "1958",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cf8cc9a81cede449f8ff08cc0d88b2cae75bd88faf8576ad7807e1be15e3cdb2",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "closing"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C5E5A849AA596CADAAD58D88",
+          "locator": {
+            "heading": "Gone for half a century",
+            "section": "Gone for half a century",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c5e5a849aa596cadaad58d885f20230815566af6d06d0a0b2e5bdab8c4785953",
+          "uses": [
+            {
+              "page_id": "jingyang-fu",
+              "section_key": "closing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "national-geographic-china-anhua-2015",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "National Geographic China",
+        "publisher_role_label": "Reported feature",
+        "title": "Anhua, the taste of time",
+        "url": "https://blog.sina.com.cn/s/blog_485b612b0102vpij.html",
+        "author": "Chen Ruoyun",
+        "published_date": "2015-09-25"
+      },
+      "original_title": "安化：时间陈化的滋味",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-49734095B60F2686D495CFC2",
+          "locator": {
+            "heading": "The meeting room",
+            "section": "The meeting room",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "49734095b60f2686d495cfc229883cf26cebaf868db03a73896ce9c8b270df54",
+          "uses": [
+            {
+              "page_id": "hua-juan",
+              "section_key": "basket-name"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-76D5583064A9C4D45A0DDA0A",
+          "locator": {
+            "heading": "The brushed name",
+            "section": "The brushed name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "76d5583064a9c4d45a0dda0a90ff9842baebbcbafad1784572f85e18bfe45722",
+          "uses": [
+            {
+              "page_id": "hua-juan",
+              "section_key": "basket-name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "beijing-news-undated-cakes-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "The Beijing News",
+        "publisher_role_label": "Court report",
+        "title": "Pu’er cakes with no date: the court orders ten times the price",
+        "url": "https://m.163.com/dy/article/JVCORVJV0512D3VJ.html",
+        "author": "Wu Mengzhen",
+        "published_date": "2025-05-12"
+      },
+      "original_title": "网购普洱茶饼无生产日期，法院判决“退一赔十”",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-747FA71050096399C6C217D3",
+          "locator": {
+            "heading": "The answer",
+            "section": "The answer",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "747fa71050096399c6c217d326eb24a98418f8fd302d25259526371a9f1a3357",
+          "uses": [
+            {
+              "page_id": "aged-tea",
+              "section_key": "shop-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B4DC07D725B4D5EB99C096C2",
+          "locator": {
+            "heading": "No such factory",
+            "section": "No such factory",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b4dc07d725b4d5eb99c096c2ec632eb6dfefd34b3ecbe2037327a83cf6bd77ae",
+          "uses": [
+            {
+              "page_id": "aged-tea",
+              "section_key": "shop-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xinhua-palace-tea-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xinhua",
+        "publisher_role_label": "News report",
+        "title": "The tree-shaped roll of tea the Jiaqing emperor laid by",
+        "url": "https://www.news.cn/politics/2021-11/02/c_1128022258.htm",
+        "published_date": "2021-11-02"
+      },
+      "original_title": "嘉庆“囤”的树形花卷茶是个什么茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-62259801CA9E5CC72B9CB8AF",
+          "locator": {
+            "heading": "The label",
+            "section": "The label",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "62259801ca9e5cc72b9cb8afbdaa22e8589b0041b57b8a8ffd6afc90976dc0e5",
+          "uses": [
+            {
+              "page_id": "hua-juan",
+              "section_key": "palace-tea"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E3FEDE6E6BA3062907BC8AF9",
+          "locator": {
+            "heading": "Known for what it is",
+            "section": "Known for what it is",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e3fede6e6ba3062907bc8af96c2f46b7eece0efc2a2eb9f927be5566e4feecb5",
+          "uses": [
+            {
+              "page_id": "hua-juan",
+              "section_key": "palace-tea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2019-04-p39",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Qian Liang Tea in Taiwan",
+        "url": "https://globalteahut.org",
+        "author": "He Jian",
+        "published_date": "2019-04"
+      },
+      "original_title": "Qian Liang Tea in Taiwan",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-124CB2C42956EB416F9DA426",
+          "locator": {
+            "heading": "pages 41 to 42",
+            "section": "pages 41 to 42",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "124cb2c42956eb416f9da426a4653ff4b5b7a909bbef7e6084d994e6fd683c70",
+          "uses": [
+            {
+              "page_id": "hua-juan",
+              "section_key": "basket-name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "chenxiang-tieguanyin-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "npj Science of Food",
+        "publisher_role_label": "Original research",
+        "title": "Aroma differences and labeled vintage discrimination of commercial Chenxiang Tieguanyin from different production years",
+        "url": "https://doi.org/10.1038/s41538-026-01025-w",
+        "published_date": "2026"
+      },
+      "original_title": "Aroma differences and labeled vintage discrimination of commercial Chenxiang Tieguanyin from different production years",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-647B789D611FDAB678629C44",
+          "locator": {
+            "heading": "Introduction",
+            "section": "Introduction",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "647b789d611fdab678629c443b3b774fd52f4aa64f4624d0bdb353a1eed33f48",
+          "uses": [
+            {
+              "page_id": "aged-tea",
+              "section_key": "definition"
+            },
+            {
+              "page_id": "aged-tea",
+              "section_key": "laboratory-why"
+            },
+            {
+              "page_id": "tieguanyin",
+              "section_key": "old-jar"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3E9008009B7A3020FD4CA287",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3e9008009b7a3020fd4ca2874a4da4f34fd95d9fb3842a8e2310539c33213401",
+          "uses": [
+            {
+              "page_id": "aged-tea",
+              "section_key": "laboratory-why"
+            },
+            {
+              "page_id": "tieguanyin",
+              "section_key": "old-jar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "puer-vintage-nir-2025",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Frontiers in Chemistry",
+        "publisher_role_label": "Original research",
+        "title": "Discriminating the adulteration of varieties and misrepresentation of vintages of Pu’er tea based on Fourier transform near infrared diffuse reflectance spectroscopy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835838/",
+        "published_date": "2025"
+      },
+      "original_title": "Discriminating the adulteration of varieties and misrepresentation of vintages of Pu’er tea based on Fourier transform near infrared diffuse reflectance spectroscopy",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-85F54BA3201F99ED93414481",
+          "locator": {
+            "heading": "Vintage identification",
+            "section": "Vintage identification",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "85f54ba3201f99ed93414481e524511214990444dbbe64172fd677a75c97587f",
+          "uses": [
+            {
+              "page_id": "aged-tea",
+              "section_key": "laboratory-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "liquor-bomb-pulse-2016",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Scientific Reports",
+        "publisher_role_label": "Original research",
+        "title": "Authentication of Chinese vintage liquors using bomb-pulse 14C",
+        "url": "https://doi.org/10.1038/srep38381",
+        "published_date": "2016"
+      },
+      "original_title": "Authentication of Chinese vintage liquors using bomb-pulse 14C",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6CD765B438C07DA2AEF6C136",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6cd765b438c07da2aef6c136b1c0d36ab24191377aaf97c61c91bfb66424e88d",
+          "uses": [
+            {
+              "page_id": "aged-tea",
+              "section_key": "bomb-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-bomb-pulse",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Bomb pulse",
+        "url": "https://en.wikipedia.org/wiki/Bomb_pulse",
+        "published_date": "2026"
+      },
+      "original_title": "Bomb pulse",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-89860344282A0527C7831189",
+          "locator": {
+            "heading": "Opening",
+            "section": "Opening",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "89860344282a0527c7831189be4e8acc8144ca304ce6e7dc96ff5ab6cb86eea6",
+          "uses": [
+            {
+              "page_id": "aged-tea",
+              "section_key": "bomb-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "rougui-storage-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Chemistry: X",
+        "publisher_role_label": "Original research",
+        "title": "Untargeted metabolomics and targeted quantification revealing polyphenol remodeling and gallic acid enrichment during storage of Wuyi rock tea Rougui",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682192/",
+        "published_date": "2026"
+      },
+      "original_title": "Untargeted metabolomics and targeted quantification revealing polyphenol remodeling and gallic acid enrichment during storage of Wuyi rock tea Rougui",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-91872D767EB91B85A00F9D7B",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "91872d767eb91b85a00f9d7beb6bf21393f6931d2997572654471b0e6f8228bd",
+          "uses": [
+            {
+              "page_id": "yancha",
+              "section_key": "last-years-tea"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -62531,6 +63273,380 @@
       },
       "original": "国家机关工作人员不准接受礼物",
       "english": "People who work for the state may not accept presents.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-61AD6452BD8DFDF7C200A7EB",
+      "source_id": "sohu-old-tie-guan-yin-2023",
+      "locator": {
+        "heading": "The legend",
+        "section": "The legend",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "家里人翻遍祖屋，在屋角处找到一些色泽乌黑的老茶",
+      "english": "The family turned the old house upside down, and in a corner of a room they found some black old tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-69FCA62DFFBD1ACCD3FFD5CF",
+      "source_id": "sohu-old-tie-guan-yin-2023",
+      "locator": {
+        "heading": "Jars",
+        "section": "Jars",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "安溪民间的不少茶农每年都有存茶于陶罐的习俗",
+      "english": "Many tea farmers in Anxi put tea away in clay jars every year.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-59FF4244ACB504FDF35E9477",
+      "source_id": "sohu-old-tie-guan-yin-2023",
+      "locator": {
+        "heading": "The standard",
+        "section": "The standard",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "储存5年以上",
+      "english": "kept five years or more",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-39975A906C52357734A16E49",
+      "source_id": "sohu-old-tie-guan-yin-2023",
+      "locator": {
+        "heading": "Fakes",
+        "section": "Fakes",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有些高温长时间烘焙茶叶，它的外观呈现出黑，亮叶底僵硬无弹性",
+      "english": "Some leaf is baked long at high heat. It looks black and shiny, and the wet leaf is stiff, with no spring in it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B208D24372D5778DCE0F19FC",
+      "source_id": "netease-old-rock-tea-2025",
+      "locator": {
+        "heading": "The poem",
+        "section": "The poem",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "雨前虽好但嫌新，火气难除莫近唇，藏得深红三倍价，家家卖弄隔年陈",
+      "english": "Tea from before the rains is good, but too new. The fire is still in it, so keep it from your lips. Laid by until it is deep red it fetches three times the price, and house after house shows off last year’s tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F7A2471F4D8241F79D428006",
+      "source_id": "tao-fu-trial-1954",
+      "locator": {
+        "heading": "The two moulds",
+        "section": "The two moulds",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "白霉多则发花少",
+      "english": "Where there was much white mould there were few flowers.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-6169D3E27504560C00992653",
+      "source_id": "tao-fu-trial-1954",
+      "locator": {
+        "heading": "The smell",
+        "section": "The smell",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有绿霉的茶气味恶劣、不堪饮用",
+      "english": "The tea with green mould smelled foul and could not be drunk.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-960F58264780CFFEAEBAE980",
+      "source_id": "sohu-fu-brick-2017",
+      "locator": {
+        "heading": "1942 to 1953",
+        "section": "1942 to 1953",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "湖南从1942年就开始试制茯砖茶 ，但直到 1953年 ，才在安化试制成功",
+      "english": "Hunan began trying to make Fu brick in 1942, but it was 1953 before it worked, at Anhua.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2BAC4FBA6BFAF2DCDC8E1CFD",
+      "source_id": "sohu-fu-brick-2017",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "因为需在伏天筑制，故称“伏砖茶”",
+      "english": "It had to be made in the hottest days of summer, the fu days, so it was called fu brick.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0B352C080BFDA711DD299BED",
+      "source_id": "xinhua-jingyang-fu-2023",
+      "locator": {
+        "heading": "Three cannots",
+        "section": "Three cannots",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "离开泾阳水制不了、离开泾阳人制不了、离开泾阳气候制不了",
+      "english": "Away from Jingyang’s water it can’t be made, away from Jingyang’s people it can’t be made, away from Jingyang’s climate it can’t be made.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A36082E504E631B32FAA734D",
+      "source_id": "xinhua-jingyang-fu-2023",
+      "locator": {
+        "heading": "The rhyme",
+        "section": "The rhyme",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "自古岭北不植茶，唯有泾阳出砖茶",
+      "english": "North of the mountains nobody ever grew tea. Only Jingyang turns out tea bricks.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0B3CCECDC40B74EE4E3A987C",
+      "source_id": "xinhua-jingyang-history-2011",
+      "locator": {
+        "heading": "The sorters",
+        "section": "The sorters",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "检茶之人，亦有万余",
+      "english": "The people sorting tea come to more than ten thousand.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-8B2BD2880B4EA5F179CB7F20",
+      "source_id": "xinhua-jingyang-history-2011",
+      "locator": {
+        "heading": "By hand",
+        "section": "By hand",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "古时没有温度计和干湿仪，全凭匠工的经验和感知来把握",
+      "english": "In the old days there was no thermometer and no damp gauge. It all rested on what the workers knew and could feel.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-65E2DF5354F59CD62B8DD2E7",
+      "source_id": "xinhua-jingyang-fu-2023",
+      "locator": {
+        "heading": "Now",
+        "section": "Now",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "泾河新城茯茶年产量达3600吨",
+      "english": "Jinghe New City makes 3,600 tonnes of Fu tea a year.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-CF8CC9A81CEDE449F8FF08CC",
+      "source_id": "xinhua-jingyang-history-2011",
+      "locator": {
+        "heading": "1958",
+        "section": "1958",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "中央政府下令取消陕西咸阳人民茯茶厂，将茯砖加工的任务全部交由湖南省承担",
+      "english": "The central government ordered the People’s Fu Tea Factory at Xianyang in Shaanxi closed, and gave all the making of Fu brick to Hunan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C5E5A849AA596CADAAD58D88",
+      "source_id": "xinhua-jingyang-history-2011",
+      "locator": {
+        "heading": "Gone for half a century",
+        "section": "Gone for half a century",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在泾阳大地绝迹了半个多世纪后",
+      "english": "after it had been gone from Jingyang for more than half a century",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-49734095B60F2686D495CFC2",
+      "source_id": "national-geographic-china-anhua-2015",
+      "locator": {
+        "heading": "The meeting room",
+        "section": "The meeting room",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "赫然发现会客室里摆着十几支老千两茶",
+      "english": "He was startled to find more than ten old thousand tael logs standing in the reception room.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-76D5583064A9C4D45A0DDA0A",
+      "source_id": "national-geographic-china-anhua-2015",
+      "locator": {
+        "heading": "The brushed name",
+        "section": "The brushed name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "篾篓上用毛笔书写“华堂”二字",
+      "english": "the two characters Hua Tang written on the basket with a brush",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-747FA71050096399C6C217D3",
+      "source_id": "beijing-news-undated-cakes-2025",
+      "locator": {
+        "heading": "The answer",
+        "section": "The answer",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "厂家忘了印生产日期，这个茶就是2008年的",
+      "english": "The factory forgot to print the date. This tea is from 2008.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B4DC07D725B4D5EB99C096C2",
+      "source_id": "beijing-news-undated-cakes-2025",
+      "locator": {
+        "heading": "No such factory",
+        "section": "No such factory",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在产品包装标注的厂址并未发现相应茶厂",
+      "english": "No such tea factory was found at the address printed on the packet.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-62259801CA9E5CC72B9CB8AF",
+      "source_id": "xinhua-palace-tea-2021",
+      "locator": {
+        "heading": "The label",
+        "section": "The label",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶字25号树形普洱共两块每块重十斤",
+      "english": "Tea, number 25. Tree-shaped pu’er, two pieces, ten jin each.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E3FEDE6E6BA3062907BC8AF9",
+      "source_id": "xinhua-palace-tea-2021",
+      "locator": {
+        "heading": "Known for what it is",
+        "section": "Known for what it is",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2010年，这件文物被正式鉴定为现存最早的安化“千两茶”实物",
+      "english": "In 2010 it was formally identified as the oldest surviving piece of Anhua thousand tael tea.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

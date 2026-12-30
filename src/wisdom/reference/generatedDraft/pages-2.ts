@@ -5,6 +5,70 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "bai-hao-yin-zhen",
+    "slug": "bai-hao-yin-zhen",
+    "kind": "tea_type",
+    "label": "Silver Needle",
+    "visibility": "public",
+    "nativeName": "白毫银针",
+    "parentId": "white",
+    "madeIn": [
+      "fuding",
+      "zhenghe"
+    ],
+    "leaf": "white",
+    "sourceIds": [
+      "fuding-white-infusions-2018",
+      "fujian-white-cultivars-2026",
+      "wikipedia-en-baihao-yinzhen-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A bud and nothing else",
+        "sourceIds": [
+          "wikipedia-en-baihao-yinzhen-2026"
+        ]
+      },
+      {
+        "key": "picking",
+        "label": "A short window",
+        "sourceIds": [
+          "wikipedia-en-baihao-yinzhen-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Older than its big buds",
+        "sourceIds": [
+          "wikipedia-en-baihao-yinzhen-2026"
+        ]
+      },
+      {
+        "key": "quiet-cup-why",
+        "label": "Why a rich bud gives a quiet cup",
+        "sourceIds": [
+          "fuding-white-infusions-2018",
+          "fujian-white-cultivars-2026"
+        ]
+      },
+      {
+        "key": "two-styles",
+        "label": "Fuding and Zhenghe needles",
+        "sourceIds": [
+          "wikipedia-en-baihao-yinzhen-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wikipedia-en-baihao-yinzhen-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bai-ji-guan",
     "slug": "bai-ji-guan",
     "kind": "cultivar",
@@ -908,66 +972,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "what-it-does-not-prove",
         "label": "What the label does not prove",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "bulang-mountain",
-    "slug": "bulang-mountain",
-    "kind": "tea_area",
-    "label": "Bulang Mountain",
-    "visibility": "public",
-    "nativeName": "布朗山",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "bulang-sun-dried-puer-jzus-2019",
-      "global-tea-hut-2021-07-p23"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Bulang Mountain is",
-        "sourceIds": []
-      },
-      {
-        "key": "people",
-        "label": "Who lives there",
-        "sourceIds": []
-      },
-      {
-        "key": "people-story",
-        "label": "What Pa'aileng left them",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p23"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "The tea it is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for-why",
-        "label": "Bitterness differs from village to village",
-        "sourceIds": [
-          "bulang-sun-dried-puer-jzus-2019"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A newer famous mountain",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Bulang Mountain on a label",
-        "sourceIds": []
-      },
-      {
-        "key": "in-ripe-pu-er",
-        "label": "Bulang in ripe pu’er",
         "sourceIds": []
       }
     ]

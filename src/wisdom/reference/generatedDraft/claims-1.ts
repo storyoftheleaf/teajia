@@ -725,22 +725,23 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "aged-white-tea:clock-why",
-    "pageId": "aged-white-tea",
-    "sectionKey": "clock-why",
-    "label": "The clock inside the leaf",
+    "claimId": "aged-tea:bomb-why",
+    "pageId": "aged-tea",
+    "sectionKey": "bomb-why",
+    "label": "The bombs in the leaf",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "aged-white-tea"
+      "grade": "aged-tea"
     },
     "terms": [],
-    "rev": 2,
+    "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "Theanine is the part of tea that tastes savoury. As dry leaf lies in store, theanine slowly joins up with the catechins, the part that tastes bitter, and makes something new. The longer the tea lies there, the more of it builds up, close to a straight line.\n\nSo a laboratory can use it as a clock. In 2024 researchers measured it in white teas from Fuding, Zhenghe and Jinggu, and the fifteen year old teas had several times as much of it as the new ones.",
+    "text": "There is one clock nobody can wind back. In the 1950s and early 1960s hundreds of nuclear bombs were tested above ground. They almost doubled the amount of one rare kind of carbon in the air, carbon 14. Most testing in the open stopped in 1963, and the level has been falling ever since. A leaf is built out of the air of the year it grew in, so it carries that year’s level for good.\n\nIn 2016 scientists used this to check the age of old Chinese liquor. It worked for bottles from the last fifty years, though with one kind the answer was two or three years out. Tea is a leaf, so it ought to work on tea too. As far as we know, nobody has published a test.",
     "sourceIds": [
-      "white-tea-storage-years-2024"
+      "liquor-bomb-pulse-2016",
+      "wikipedia-bomb-pulse"
     ],
     "reviewState": "approved",
     "previousRevisions": [
@@ -748,52 +749,47 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "Theanine is the part of tea that tastes savoury. As dry leaf lies in store, theanine slowly joins up with the catechins, the part that tastes bitter, and makes something new. The longer the tea lies there, the more of it builds up, close to a straight line.\n\nSo a laboratory can use it as a clock. In 2024 researchers measured it in white teas from Fuding, Zhenghe and Jinggu, new ones and ones up to fifteen years old.",
+        "text": "There is one clock nobody can wind back. In the 1950s and early 1960s hundreds of nuclear bombs were tested above ground. They almost doubled the amount of one rare kind of carbon in the air, carbon 14. Most testing in the open stopped in 1963, and the level has been falling ever since. A leaf is built out of the air of the year it grew in, so it carries that year’s level for good.\n\nIn 2016 scientists used this to check the age of old Chinese liquor. It worked for bottles from the last fifty years, though with one kind the answer was two or three years out. Tea is a leaf, so it ought to work on tea too. As far as we know, nobody has published a test.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-5261016E95000BF8C6E97257",
-          "EVIDENCE-1FF4E3C7A27CA267B3E720FE"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Theanine is the part of tea that tastes savoury. As dry leaf lies in store, theanine slowly joins up with the catechins, the part that tastes bitter, and makes something new. The longer the tea lies there, the more of it builds up, close to a straight line.\n\nSo a laboratory can use it as a clock. In 2024 researchers measured it in white teas from Fuding, Zhenghe and Jinggu, and the fifteen year old teas had several times as much of it as the new ones.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-5261016E95000BF8C6E97257",
-          "EVIDENCE-1FF4E3C7A27CA267B3E720FE"
+          "EVIDENCE-6CD765B438C07DA2AEF6C136",
+          "EVIDENCE-89860344282A0527C7831189"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "aged-white-tea:definition",
-    "pageId": "aged-white-tea",
+    "claimId": "aged-tea:definition",
+    "pageId": "aged-tea",
     "sectionKey": "definition",
-    "label": "What aged white tea is",
+    "label": "What the word promises",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "aged-white-tea"
+      "grade": "aged-tea"
     },
     "terms": [
       {
-        "original": "老白茶",
-        "pinyin": "lǎo báichá",
-        "gloss": "old white tea"
+        "original": "老茶",
+        "pinyin": "lǎo chá",
+        "gloss": "old tea"
+      },
+      {
+        "original": "陈茶",
+        "pinyin": "chén chá",
+        "gloss": "tea that has been kept"
       }
     ],
     "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "Aged white tea, lao bai cha, is white tea that has been kept for years. Many drinkers start using the name at five or six. The silver down on the buds dulls to grey, and the leaves turn different colours at different speeds, so green, yellow, brown and black can all lie in one handful.\n\nThe cup goes from pale to amber and then red, and the taste from fresh and flowery to dates, honey and herbs. A lot of it is Shou Mei, the big, late, leafy pick.",
+    "text": "Aged means a tea has been kept. It doesn’t say for how long, or where, or whether anyone looked after it. For old Tie Guan Yin the Chinese standard asks for five years. Some people who drink old oolong save the word for about thirty.\n\nOld tea costs more than new, so there is money in adding a few years. And you can’t see a year by looking at a leaf. Researchers who studied old Tie Guan Yin in 2026 wrote that there is no standard way to check the year on the label, and that wrong labels are common.",
     "sourceIds": [
-      "sina-old-shoumei-2014"
+      "chenxiang-tieguanyin-2026",
+      "global-tea-hut-2013-11-p5",
+      "sohu-old-tie-guan-yin-2023"
     ],
     "reviewState": "approved",
     "previousRevisions": [
@@ -801,40 +797,36 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "Aged white tea, lao bai cha, is white tea that has been kept for years. Many drinkers start using the name at five or six. The silver down on the buds dulls to grey, and the leaves turn different colours at different speeds, so green, yellow, brown and black can all lie in one handful.\n\nThe cup goes from pale to amber and then red, and the taste from fresh and flowery to dates, honey and herbs. A lot of it is Shou Mei, the big, late, leafy pick.",
+        "text": "Aged means a tea has been kept. It doesn’t say for how long, or where, or whether anyone looked after it. For old Tie Guan Yin the Chinese standard asks for five years. Some people who drink old oolong save the word for about thirty.\n\nOld tea costs more than new, so there is money in adding a few years. And you can’t see a year by looking at a leaf. Researchers who studied old Tie Guan Yin in 2026 wrote that there is no standard way to check the year on the label, and that wrong labels are common.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-BA1BFD400FE11E8E8618D7F1",
-          "EVIDENCE-2A804E8DD7C9F8AA252A81EF"
+          "EVIDENCE-BAE8D962F3FC7850D63CFCB9",
+          "EVIDENCE-59FF4244ACB504FDF35E9477",
+          "EVIDENCE-647B789D611FDAB678629C44"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "aged-white-tea:fakes",
-    "pageId": "aged-white-tea",
-    "sectionKey": "fakes",
-    "label": "How new tea is made to look old",
+    "claimId": "aged-tea:laboratory-why",
+    "pageId": "aged-tea",
+    "sectionKey": "laboratory-why",
+    "label": "What a laboratory can see",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "aged-white-tea"
+      "grade": "aged-tea"
     },
-    "terms": [
-      {
-        "original": "做旧",
-        "pinyin": "zuò jiù",
-        "gloss": "made to look old"
-      }
-    ],
+    "terms": [],
     "rev": 2,
     "scope": "public Tea Wisdom page",
-    "text": "The quick way is to spray new leaf with water and heap it up warm, so it darkens fast. Shao Keping, a senior technician at a white tea research centre in Fujian, looks at the colour first. Real old white tea is a mix of colours. A cake that is brown all through, or black all through, has usually been hurried.\n\nThe wet leaf matters most. In real old tea the veins still show and the leaf is still springy. Hurried leaf falls apart between your fingers.",
+    "text": "Two recent studies let a computer guess the year. In one, researchers shone infrared light on two hundred samples of pu’er from Wuliang Mountain, made in five different years, and when the computer was given samples it hadn’t met before it was right almost every time. In the other it sorted Tie Guan Yin labelled from 5 to 40 years old, and was right about 93 times in a hundred.\n\nBut the pu’er all came from one place and had all been kept cool, sealed and dry. The Tie Guan Yin all came from one supplier’s warehouse. A cake that spent ten years in Hong Kong and ten in Beijing is a much harder question, and nobody has shown that a machine can answer it.\n\nThe Tie Guan Yin study found something else. Between about ten years and twenty five, the mix of scents in the leaf stayed much the same, even though people tasting it found flowers and fruit slowly turning to wood and herbs. Ten and twenty look very alike from the inside.",
     "sourceIds": [
-      "sina-old-shoumei-2014"
+      "chenxiang-tieguanyin-2026",
+      "puer-vintage-nir-2025"
     ],
     "reviewState": "approved",
     "previousRevisions": [
@@ -842,44 +834,80 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "The quick way is to spray new leaf with water and heap it up warm, so it darkens in days. Shao Keping, a master tea maker in Fujian, looks at the colour first. Real old white tea is a mix of colours. A cake that is brown all through, or black all through, has usually been hurried.\n\nThe wet leaf is the second test. In real old tea the veins still show and the leaf is still springy. Hurried leaf falls apart between your fingers.",
+        "text": "Two recent studies let a computer guess the year. In one, researchers shone infrared light on two hundred samples of pu’er from Wuliang Mountain, made in five different years, and when the computer was given samples it hadn’t met before it was right almost every time. In the other it sorted Tie Guan Yin labelled from 5 to 40 years old, and was right about 93 times in a hundred.\n\nBut the pu’er all came from one place and had all been kept cool, sealed and dry. The Tie Guan Yin all came from one supplier’s warehouse. A cake that spent ten years in Hong Kong and ten in Beijing is a much harder question, and nobody has shown that a machine can answer it.\n\nThe Tie Guan Yin study found something else. Between about ten years and twenty five, the mix of scents in the leaf held fairly steady, even though people tasting it found flowers and fruit slowly turning to wood and herbs. Ten and twenty look very alike from the inside.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-2A804E8DD7C9F8AA252A81EF",
-          "EVIDENCE-0AEDBFEE6F74710612B6D7D0"
+          "EVIDENCE-647B789D611FDAB678629C44",
+          "EVIDENCE-3E9008009B7A3020FD4CA287",
+          "EVIDENCE-85F54BA3201F99ED93414481"
         ]
       },
       {
         "rev": 2,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "The quick way is to spray new leaf with water and heap it up warm, so it darkens fast. Shao Keping, a senior technician at a white tea research centre in Fujian, looks at the colour first. Real old white tea is a mix of colours. A cake that is brown all through, or black all through, has usually been hurried.\n\nThe wet leaf matters most. In real old tea the veins still show and the leaf is still springy. Hurried leaf falls apart between your fingers.",
+        "text": "Two recent studies let a computer guess the year. In one, researchers shone infrared light on two hundred samples of pu’er from Wuliang Mountain, made in five different years, and when the computer was given samples it hadn’t met before it was right almost every time. In the other it sorted Tie Guan Yin labelled from 5 to 40 years old, and was right about 93 times in a hundred.\n\nBut the pu’er all came from one place and had all been kept cool, sealed and dry. The Tie Guan Yin all came from one supplier’s warehouse. A cake that spent ten years in Hong Kong and ten in Beijing is a much harder question, and nobody has shown that a machine can answer it.\n\nThe Tie Guan Yin study found something else. Between about ten years and twenty five, the mix of scents in the leaf stayed much the same, even though people tasting it found flowers and fruit slowly turning to wood and herbs. Ten and twenty look very alike from the inside.",
         "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-2A804E8DD7C9F8AA252A81EF",
-          "EVIDENCE-0AEDBFEE6F74710612B6D7D0"
+          "EVIDENCE-647B789D611FDAB678629C44",
+          "EVIDENCE-3E9008009B7A3020FD4CA287",
+          "EVIDENCE-85F54BA3201F99ED93414481"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "aged-white-tea:notice",
-    "pageId": "aged-white-tea",
+    "claimId": "aged-tea:notice",
+    "pageId": "aged-tea",
     "sectionKey": "notice",
-    "label": "What people often notice",
+    "label": "What you can notice yourself",
     "axis": "grade",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "aged-white-tea"
+      "grade": "aged-tea"
     },
     "terms": [],
     "rev": 1,
     "scope": "public Tea Wisdom page",
-    "text": "In aged white tea people often notice dried dates, honey, old wood and Chinese herbs, an amber to red cup, and a thick, soft, sweet taste. The flowers of the young tea are mostly gone.",
+    "text": "People often notice that a tea really kept for years is quiet: soft, dark and sweet, with wood, dried fruit or herbs, and wet leaves that still open and bend.\n\nLeaf that was baked hard to look old is black and shiny, smells burnt, and stays stiff in the pot. Leaf that was kept damp to hurry it smells of a cellar.",
+    "sourceIds": [
+      "sohu-old-tie-guan-yin-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People often notice that a tea really kept for years is quiet: soft, dark and sweet, with wood, dried fruit or herbs, and wet leaves that still open and bend.\n\nLeaf that was baked hard to look old is black and shiny, smells burnt, and stays stiff in the pot. Leaf that was kept damp to hurry it smells of a cellar.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-39975A906C52357734A16E49"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-tea:paper-clues",
+    "pageId": "aged-tea",
+    "sectionKey": "paper-clues",
+    "label": "What the paper can tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "aged-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A wrapper can only tell you how old the wrapper is. But it can still catch a lie.\n\nLook for the standard number, a line of small print that starts with GB. It ends with the year the standard came out. The one for pu’er ends in 2008. If a cake says it was wrapped in 2004 and carries that number, the paper is newer than the story.\n\nLook at who made it, and whether they were in business yet. And ask where the tea has been all this time. Someone who really kept it can usually tell you.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
@@ -887,7 +915,7 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "In aged white tea people often notice dried dates, honey, old wood and Chinese herbs, an amber to red cup, and a thick, soft, sweet taste. The flowers of the young tea are mostly gone.",
+        "text": "A wrapper can only tell you how old the wrapper is. But it can still catch a lie.\n\nLook for the standard number, a line of small print that starts with GB. It ends with the year the standard came out. The one for pu’er ends in 2008. If a cake says it was wrapped in 2004 and carries that number, the paper is newer than the story.\n\nLook at who made it, and whether they were in business yet. And ask where the tea has been all this time. Someone who really kept it can usually tell you.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": []
@@ -896,33 +924,22 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "aged-white-tea:road-pavilions",
-    "pageId": "aged-white-tea",
-    "sectionKey": "road-pavilions",
-    "label": "A vat for whoever was walking past",
+    "claimId": "aged-tea:shop-story",
+    "pageId": "aged-tea",
+    "sectionKey": "shop-story",
+    "label": "The factory forgot to print the date",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "aged-white-tea"
+      "grade": "aged-tea"
     },
-    "terms": [
-      {
-        "original": "白茶婆",
-        "pinyin": "báichá pó",
-        "gloss": "white tea granny"
-      },
-      {
-        "original": "奉茶亭",
-        "pinyin": "fèng chá tíng",
-        "gloss": "pavilion where tea is offered"
-      }
-    ],
+    "terms": [],
     "rev": 2,
     "scope": "public Tea Wisdom page",
-    "text": "The villagers around Fuding dried a rough, big-leaf tea for themselves and called it white tea granny. On the old road through the county there was a tea pavilion about every two and a half kilometres. Each day someone boiled water there, threw in some of the granny tea and filled a vat, and anyone walking by could drink. It could stand all day without going sour.",
+    "text": "Someone in China bought four stacks of pu’er cakes online for 2,880 yuan. The wrappers had everything on them, the name, the weight, the factory and its address. Only the date was missing, and by then one cake had been started.\n\nThe shop had an answer. The factory forgot to print it. This tea is from 2008. If you don’t like it, send it back, and keep the one you have started as a present.\n\nThe buyer wrote to the market office for the place named on the wrapper. The office went to look. There was no tea factory at that address, and no factory of that name in the area.\n\nSo it went to court. The shop said it had bought the cakes from a middleman and couldn’t have known. The judges said that with a tea like this the year is one of the main things being sold. In 2025 the shop had to give the money back, and ten times the price on top: 28,800 yuan.",
     "sourceIds": [
-      "sina-old-shoumei-2014"
+      "beijing-news-undated-cakes-2025"
     ],
     "reviewState": "approved",
     "previousRevisions": [
@@ -930,22 +947,24 @@ export const PART: readonly DraftClaim[] = [
         "rev": 1,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "The villagers around Fuding dried a rough, big-leaf tea for themselves and called it white tea granny. On the old road through the county there was a tea pavilion about every two and a half kilometres. Each day someone boiled water there, threw in a handful of granny and filled a vat, and anyone walking by could drink. It could stand all day without going sour.",
+        "text": "Someone in China bought four stacks of pu’er cakes online for 2,880 yuan. The wrappers had everything on them, the name, the weight, the factory and its address. Only the date was missing, and by then one cake had been started.\n\nThe shop had an answer. The factory forgot to print it. This tea is from 2008. If you don’t like it, send it back, and keep the one you have started as a present.\n\nThe buyer wrote to the market office for the place named on the wrapper. The office went to look. There was no tea factory at that address, and no factory of that name in the area.\n\nSo it went to court. The shop said it had bought the cakes from a middleman and couldn’t have known. The judges said that with a tea like this the year is one of the main things being sold. In 2025 the shop had to give the money back, and ten times the price on top: 28,800 yuan.\n\nIn another case, in Ningxia, the cake did have a date. It was earlier than the day the company that made it was founded. That shop had to pay ten times the price too.",
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-032318D1E76636AFDA8E1B62"
+          "EVIDENCE-747FA71050096399C6C217D3",
+          "EVIDENCE-B4DC07D725B4D5EB99C096C2"
         ]
       },
       {
         "rev": 2,
         "origin": "approved",
         "scope": "public Tea Wisdom page",
-        "text": "The villagers around Fuding dried a rough, big-leaf tea for themselves and called it white tea granny. On the old road through the county there was a tea pavilion about every two and a half kilometres. Each day someone boiled water there, threw in some of the granny tea and filled a vat, and anyone walking by could drink. It could stand all day without going sour.",
+        "text": "Someone in China bought four stacks of pu’er cakes online for 2,880 yuan. The wrappers had everything on them, the name, the weight, the factory and its address. Only the date was missing, and by then one cake had been started.\n\nThe shop had an answer. The factory forgot to print it. This tea is from 2008. If you don’t like it, send it back, and keep the one you have started as a present.\n\nThe buyer wrote to the market office for the place named on the wrapper. The office went to look. There was no tea factory at that address, and no factory of that name in the area.\n\nSo it went to court. The shop said it had bought the cakes from a middleman and couldn’t have known. The judges said that with a tea like this the year is one of the main things being sold. In 2025 the shop had to give the money back, and ten times the price on top: 28,800 yuan.",
         "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-032318D1E76636AFDA8E1B62"
+          "EVIDENCE-747FA71050096399C6C217D3",
+          "EVIDENCE-B4DC07D725B4D5EB99C096C2"
         ]
       }
     ],

@@ -5,6 +5,48 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "dali",
+    "slug": "dali",
+    "kind": "major_region",
+    "label": "Dali",
+    "visibility": "public",
+    "nativeName": "大理",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "xu-xiake-diary-dian-8"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Dali is",
+        "sourceIds": []
+      },
+      {
+        "key": "tuocha-trade",
+        "label": "The tuocha trade at Xiaguan",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Pressed in Dali, grown elsewhere",
+        "sourceIds": []
+      },
+      {
+        "key": "grown-in-dali",
+        "label": "Tea grown in Dali",
+        "sourceIds": []
+      },
+      {
+        "key": "flowering-tea-story",
+        "label": "The horse that neighed and the tree that flowered",
+        "sourceIds": [
+          "xu-xiake-diary-dian-8"
+        ]
+      }
+    ]
+  },
+  {
     "id": "dancong",
     "slug": "dancong",
     "kind": "tea_type",
@@ -887,84 +929,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Fuding on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "fuding-da-bai",
-    "slug": "fuding-da-bai",
-    "kind": "cultivar",
-    "label": "Fuding Da Bai",
-    "visibility": "public",
-    "nativeName": "福鼎大白茶",
-    "growsIn": "fuding",
-    "leaf": "white",
-    "sourceIds": [
-      "fddb-genome-2026",
-      "fddh-genome-2026",
-      "fuding-chloroplast-2023",
-      "fujian-white-cultivars-2026",
-      "tea-self-incompatibility-2016",
-      "trichome-white-tea-2025",
-      "wikipedia-fuding-dabai-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Fuding Da Bai is",
-        "sourceIds": [
-          "fuding-chloroplast-2023",
-          "wikipedia-fuding-dabai-2026"
-        ]
-      },
-      {
-        "key": "first-bush-history",
-        "label": "The first bush",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage",
-        "label": "Parents and children",
-        "sourceIds": [
-          "fddb-genome-2026",
-          "fuding-chloroplast-2023"
-        ]
-      },
-      {
-        "key": "genome-why",
-        "label": "Two copies that differ",
-        "sourceIds": [
-          "fddb-genome-2026",
-          "tea-self-incompatibility-2016"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "How it grows and where it went",
-        "sourceIds": [
-          "wikipedia-fuding-dabai-2026"
-        ]
-      },
-      {
-        "key": "da-hao",
-        "label": "Its neighbour, Fuding Da Hao",
-        "sourceIds": [
-          "fddh-genome-2026"
-        ]
-      },
-      {
-        "key": "down-why",
-        "label": "What the down carries",
-        "sourceIds": [
-          "trichome-white-tea-2025"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "fujian-white-cultivars-2026"
-        ]
       }
     ]
   }

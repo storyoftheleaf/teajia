@@ -226,6 +226,15 @@
     "nativeName": "金骏眉"
   },
   {
+    "id": "jingyang-fu",
+    "parent": "dark",
+    "word": "Jingyang Fu tea",
+    "names": [
+      "Jingyang Fu tea"
+    ],
+    "nativeName": "泾阳茯茶"
+  },
+  {
     "id": "junshan-yinzhen",
     "parent": "yellow",
     "word": "Junshan Yinzhen",

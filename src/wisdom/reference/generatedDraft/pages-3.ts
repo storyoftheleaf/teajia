@@ -5,6 +5,66 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "bulang-mountain",
+    "slug": "bulang-mountain",
+    "kind": "tea_area",
+    "label": "Bulang Mountain",
+    "visibility": "public",
+    "nativeName": "布朗山",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "bulang-sun-dried-puer-jzus-2019",
+      "global-tea-hut-2021-07-p23"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Bulang Mountain is",
+        "sourceIds": []
+      },
+      {
+        "key": "people",
+        "label": "Who lives there",
+        "sourceIds": []
+      },
+      {
+        "key": "people-story",
+        "label": "What Pa'aileng left them",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p23"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "The tea it is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for-why",
+        "label": "Bitterness differs from village to village",
+        "sourceIds": [
+          "bulang-sun-dried-puer-jzus-2019"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A newer famous mountain",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Bulang Mountain on a label",
+        "sourceIds": []
+      },
+      {
+        "key": "in-ripe-pu-er",
+        "label": "Bulang in ripe pu’er",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "bullet-tuo",
     "slug": "bullet-tuo",
     "kind": "leaf_grade",
@@ -905,48 +965,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2014-08-p7",
           "lee-its2-2017"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "dali",
-    "slug": "dali",
-    "kind": "major_region",
-    "label": "Dali",
-    "visibility": "public",
-    "nativeName": "大理",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "xu-xiake-diary-dian-8"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Dali is",
-        "sourceIds": []
-      },
-      {
-        "key": "tuocha-trade",
-        "label": "The tuocha trade at Xiaguan",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Pressed in Dali, grown elsewhere",
-        "sourceIds": []
-      },
-      {
-        "key": "grown-in-dali",
-        "label": "Tea grown in Dali",
-        "sourceIds": []
-      },
-      {
-        "key": "flowering-tea-story",
-        "label": "The horse that neighed and the tree that flowered",
-        "sourceIds": [
-          "xu-xiake-diary-dian-8"
         ]
       }
     ]

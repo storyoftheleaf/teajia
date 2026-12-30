@@ -5,6 +5,103 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "jin-jun-mei",
+    "slug": "jin-jun-mei",
+    "kind": "tea_type",
+    "label": "Jin Jun Mei",
+    "visibility": "public",
+    "nativeName": "金骏眉",
+    "parentId": "red",
+    "madeIn": [
+      "tongmu-village-wuyi"
+    ],
+    "leaf": "red",
+    "sourceIds": [
+      "niu-three-black-teas-2022",
+      "sanlian-tongmu-red-2014",
+      "wiki-jinjunmei-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Jin Jun Mei is",
+        "sourceIds": [
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "One yuan more for a kilo",
+        "sourceIds": [
+          "sanlian-tongmu-red-2014",
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "buds",
+        "label": "One bud at a time",
+        "sourceIds": [
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "name-ruling",
+        "label": "When a brand became a kind of tea",
+        "sourceIds": [
+          "wiki-jinjunmei-zh"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "What the buds smell of",
+        "sourceIds": [
+          "niu-three-black-teas-2022"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "jin-mu-dan",
+    "slug": "jin-mu-dan",
+    "kind": "cultivar",
+    "label": "Jin Mu Dan",
+    "visibility": "public",
+    "nativeName": "金牡丹",
+    "growsIn": "wuyi-mountains",
+    "bredFrom": [
+      "tie-guan-yin",
+      "huang-jin-gui"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A glossy leaf with a purple bud",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "The flower that refused an empress",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma",
+        "label": "Flowers and fruit over the roast",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jin-xuan",
     "slug": "jin-xuan",
     "kind": "cultivar",
@@ -248,6 +345,62 @@ export const PART: readonly DraftReferencePage[] = [
           "jingmai-ancient-teagardens-jee-2023",
           "meng-forest-tea-arthropods-2021"
         ]
+      }
+    ]
+  },
+  {
+    "id": "jingyang-fu",
+    "slug": "jingyang-fu",
+    "kind": "tea_type",
+    "label": "Jingyang Fu tea",
+    "visibility": "public",
+    "nativeName": "泾阳茯茶",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "sohu-fu-brick-2017",
+      "tao-fu-trial-1954",
+      "xinhua-jingyang-fu-2023",
+      "xinhua-jingyang-history-2011"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A tea from a town with no tea",
+        "sourceIds": [
+          "sohu-fu-brick-2017",
+          "xinhua-jingyang-fu-2023",
+          "xinhua-jingyang-history-2011"
+        ]
+      },
+      {
+        "key": "three-cannots",
+        "label": "Three things you couldn’t do without",
+        "sourceIds": [
+          "xinhua-jingyang-fu-2023",
+          "xinhua-jingyang-history-2011"
+        ]
+      },
+      {
+        "key": "trial-story",
+        "label": "The men who grew the wrong mould",
+        "sourceIds": [
+          "sohu-fu-brick-2017",
+          "tao-fu-trial-1954"
+        ]
+      },
+      {
+        "key": "closing",
+        "label": "The town that lost its tea",
+        "sourceIds": [
+          "xinhua-jingyang-fu-2023",
+          "xinhua-jingyang-history-2011"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
       }
     ]
   },
@@ -827,153 +980,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "kunlu-mountain",
-    "slug": "kunlu-mountain",
-    "kind": "tea_area",
-    "label": "Kunlu Mountain",
-    "visibility": "public",
-    "nativeName": "困鹿山",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "china-news-li-xingchang-2010"
-    ],
-    "sections": [
-      {
-        "key": "where",
-        "label": "Where Kunlu Mountain is",
-        "sourceIds": []
-      },
-      {
-        "key": "trees",
-        "label": "The trees",
-        "sourceIds": []
-      },
-      {
-        "key": "tribute-history",
-        "label": "Tribute tea",
-        "sourceIds": []
-      },
-      {
-        "key": "mother-story",
-        "label": "The mother who bought the emperor's tea garden",
-        "sourceIds": [
-          "china-news-li-xingchang-2010"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "kunming-tea-factory",
-    "slug": "kunming-tea-factory",
-    "kind": "producer",
-    "label": "Kunming Tea Factory",
-    "visibility": "public",
-    "nativeName": "昆明茶厂",
-    "leaf": "shou",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2017-11-p19",
-      "global-tea-hut-2017-11-p23",
-      "sohu-chuncheng-factory-2024",
-      "sohu-kunming-ripe-tea-2025",
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "sections": [
-      {
-        "key": "maker-history",
-        "label": "A city factory that is gone",
-        "sourceIds": [
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      },
-      {
-        "key": "ripe-pu-er",
-        "label": "Ripe pu'er at Kunming",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p19",
-          "global-tea-hut-2017-11-p23",
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      },
-      {
-        "key": "chen-peiren-story",
-        "label": "The man they left off the list",
-        "sourceIds": [
-          "sohu-chuncheng-factory-2024",
-          "sohu-kunming-ripe-tea-2025"
-        ]
-      },
-      {
-        "key": "who-first",
-        "label": "Who was first, and why people argue",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p19",
-          "global-tea-hut-2017-11-p23"
-        ]
-      },
-      {
-        "key": "piling-why",
-        "label": "Why copying Guangzhou was not enough",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p23",
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      },
-      {
-        "key": "reading-the-name",
-        "label": "Reading 7581",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lam-dong-province",
-    "slug": "lam-dong-province",
-    "kind": "major_region",
-    "label": "Lam Dong",
-    "visibility": "public",
-    "nativeName": "林同省",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "vietnam-wild-ancient-teas-molecules-2023",
-      "wikipedia-bao-loc",
-      "wikipedia-lam-dong"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Lam Dong is",
-        "sourceIds": [
-          "wikipedia-lam-dong"
-        ]
-      },
-      {
-        "key": "bao-loc",
-        "label": "Bao Loc and the name B'Lao",
-        "sourceIds": [
-          "wikipedia-bao-loc",
-          "wikipedia-lam-dong"
-        ]
-      },
-      {
-        "key": "green-and-oolong",
-        "label": "Green tea and Taiwanese oolong",
-        "sourceIds": [
-          "vietnam-wild-ancient-teas-molecules-2023"
-        ]
       }
     ]
   }

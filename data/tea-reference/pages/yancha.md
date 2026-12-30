@@ -11,7 +11,9 @@ leaf: oolong-dark
 visibility: public
 source_ids:
   - global-tea-hut-2018-10-p35
+  - netease-old-rock-tea-2025
   - qidan-roast-aroma-2024
+  - rougui-storage-2026
 ---
 
 ## What Wuyi rock tea is {#definition}
@@ -65,6 +67,14 @@ Northern Fujian made tribute tea for the court in the Song dynasty. Early in the
 ## The poet who disliked Wuyi tea {#history-history}
 
 In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert. [cite:global-tea-hut-2018-10-p35]
+
+## Showing off last year’s tea {#last-years-tea}
+
+In the 1600s an official named Zhou Lianggong was posted to Fujian and wrote a set of poems about its tea. One of them is about a fashion. The new tea is good, he says, but it is too new. The fire is still in it, so keep it away from your lips. Lay it by until it is deep red and it is worth three times the price, and house after house shows off last year’s tea. [cite:netease-old-rock-tea-2025]
+
+He meant the roast. Rock tea comes off the charcoal tasting of it, and a few months in a jar lets the rest of the tea come through. That is still done. Keeping it ten or twenty years is another thing, and people in Wuyi don’t agree about it. Some prize it. Others say most rock tea is at its best in its first years and only the finest is worth putting away.
+
+Something does change inside. A 2026 study compared Rou Gui made in ten different years. The oldest had more than two and a half times as much gallic acid, one of the leaf’s sharp plant acids, as the newest. They were ten different harvests, though, so not all of that has to be age. [cite:rougui-storage-2026]
 
 ## Keeping and ageing Wuyi rock tea {#ageing}
 
