@@ -152,10 +152,13 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
   const keep = (requestedTea?: string | null, preserve: readonly string[] = []) => run(requestedTea, preserve, false);
   // Back from joining with the marker: finish the keep, once.
   const finished = useRef<typeof scope | null>(null);
+  const opened = useRef<typeof scope | null>(null);
   const returning = signedIn && search.get(KEEP_PARAM) === '1';
   useEffect(() => {
     if (finished.current === scope || !returning || !userId) return;
     finished.current = scope;
+    // This is their own Keep. A second, silent one on opening would clear what it says when it fails.
+    opened.current = scope;
     const next = new URLSearchParams(search);
     const requestedTea = next.get(KEEP_TEA_PARAM);
     next.delete(KEEP_PARAM);
@@ -165,7 +168,6 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [returning, search, scope, userId]);
   // Opened signed in: keep it, once for this person and link.
-  const opened = useRef<typeof scope | null>(null);
   useEffect(() => {
     if (opened.current === scope || !hasInvoice || !signedIn || kept || yoursToSend || returning || !token || !userId) return;
     opened.current = scope;
