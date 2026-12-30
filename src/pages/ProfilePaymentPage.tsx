@@ -91,6 +91,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   const { keep: keepInvoice, returning, notKept, retryKeep } = useInvoiceKeep({
     slug, token: shareToken, signedIn: access?.viewer.signed_in === true,
     kept: access?.invoice?.kept === true, lines: access?.invoice?.lines ?? [], yoursToSend: access?.invoice?.yours_to_send === true,
+    hasInvoice: Boolean(access?.invoice),
   });
   const open = access?.access === 'open';
 
