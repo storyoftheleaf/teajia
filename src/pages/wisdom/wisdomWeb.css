@@ -316,9 +316,10 @@ article:has(+ .wisdom-next) { padding-bottom: 0; }
 .wisdom-next-photo { position: absolute; inset: 0; z-index: -1; mask-image: linear-gradient(transparent, black 26%, black 60%, transparent 98%); }
 .wisdom-next-photo img { width: 100%; block-size: 100%; object-fit: cover; object-position: 62% 40%; }
 .wisdom-next-photo img.is-stand-in { opacity: 0.62; filter: saturate(0.55) blur(2.5px); }
-.wisdom-next-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 28%, rgb(var(--tea-sunken-rgb) / 0.62) 58%, rgb(var(--tea-sunken-rgb) / 0.9)); }
+.wisdom-next-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 28%, rgb(var(--tea-sunken-rgb) / 0.7) 52%, rgb(var(--tea-sunken-rgb) / 0.9)); }
 :is(.wisdom-next-words, .wisdom-next-rest) { box-sizing: border-box; width: 100%; max-inline-size: calc(78rem + 2 * var(--next-x)); margin-inline: auto; padding-inline: var(--next-x); }
-.wisdom-next-words { padding-block: var(--space-8) var(--space-8); }
+.wisdom-next-words { padding-block: var(--space-8) var(--space-8); text-shadow: 0 0 8px rgb(var(--tea-bg-rgb) / 0.9); }
+.wisdom-next-words .wisdom-next-cap { color: var(--tea-gold-lt); }
 .wisdom-next h2 { margin: var(--space-2) 0 var(--space-1); font-family: var(--font-display); font-weight: 400; font-size: var(--fs-wisdom-name); line-height: 1.02; color: var(--tea-text); overflow-wrap: anywhere; }
 .wisdom-next-words i { font-size: var(--fs-ui-28); }
 .wisdom-next-words > p:not(.wisdom-next-cap) { max-inline-size: 23em; margin: var(--space-3) 0 var(--space-6); font-family: var(--font-body); font-size: var(--fs-ui-20); line-height: 1.5; color: var(--tea-text); }
