@@ -5,6 +5,388 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tay-con-linh:kept-over-the-fire",
+    "pageId": "tay-con-linh",
+    "sectionKey": "kept-over-the-fire",
+    "label": "The bamboo tube over the fire",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "tay con linh",
+        "hoang su phi"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Families in Hoang Su Phi used to make mostly yellow tea. Some of it they sold. The rest went into a length of bamboo that hung over the kitchen fire, and they took from it as they needed. In Tung San, up on the mountain, Dao and Co Lao families have a teapot made from old bamboo too.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Before there were buyers, families in Hoang Su Phi mostly made yellow tea for themselves. They filled a length of bamboo with it, hung it over the kitchen fire and took from it as they needed. In the village of Tung San, Dao and Co Lao families even brewed it in a pot made from old bamboo.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Families in Hoang Su Phi used to make mostly yellow tea. Some of it they sold. The rest went into a length of bamboo that hung over the kitchen fire, and they took from it as they needed. In Tung San, up on the mountain, Dao and Co Lao families have a teapot made from old bamboo too.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tay-con-linh:mac-tea-legend",
+    "pageId": "tay-con-linh",
+    "sectionKey": "mac-tea-legend",
+    "label": "The fisherman who followed a fish",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "tay con linh",
+        "hoang su phi"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "The buds here are covered in white down, and the tea is called shan tuyet, snow mountain. It has an older name in stories, Mac tea.\n\nMac Dang Dung was a fisherman’s son from the coast. The story goes that he chased one great fish day after day, always about to catch it, until he had no idea where he was. One morning he woke under mountains he had never seen. At a small stall by the river an old man gave him fresh tea, made from leaves carried down from the top of Tay Con Linh. He drank three bowls and his strength came back.\n\nThe fisherman’s son became a palace guard, and in 1527 he had two kings of the old line killed and took the throne. The Mac family say that when he lay dying he asked for two things beside him: his great long-handled blade, and a big cup of that tea.\n\nIn another telling he was a hunter lost in the forest, and there was no fish.",
+    "sourceIds": [
+      "wikipedia-mac-dang-dung-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The buds here are covered in white down, and the tea is called shan tuyet, snow mountain. It has an older name in stories, Mac tea.\n\nMac Dang Dung was a fisherman’s son from the coast. The story goes that he chased one great fish day after day, always about to catch it, until he had no idea where he was. One morning he woke under mountains he had never seen. At a small stall by the river an old man gave him fresh tea, made from leaves carried down from the top of Tay Con Linh. He drank three bowls and his strength came back.\n\nThe fisherman’s son became a palace guard, and in 1527 he killed the king and took the throne. The Mac family say that when he lay dying he asked for two things beside him: his long sword, and a big cup of that tea.\n\nIn another telling he was a hunter lost in the forest, and there was no fish.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-3F73C1B2D82356EB3E986ED9",
+          "EVIDENCE-AB6FBD9FD4B8BF04A63F81A3"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The buds here are covered in white down, and the tea is called shan tuyet, snow mountain. It has an older name in stories, Mac tea.\n\nMac Dang Dung was a fisherman’s son from the coast. The story goes that he chased one great fish day after day, always about to catch it, until he had no idea where he was. One morning he woke under mountains he had never seen. At a small stall by the river an old man gave him fresh tea, made from leaves carried down from the top of Tay Con Linh. He drank three bowls and his strength came back.\n\nThe fisherman’s son became a palace guard, and in 1527 he had two kings of the old line killed and took the throne. The Mac family say that when he lay dying he asked for two things beside him: his great long-handled blade, and a big cup of that tea.\n\nIn another telling he was a hunter lost in the forest, and there was no fish.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-3F73C1B2D82356EB3E986ED9",
+          "EVIDENCE-AB6FBD9FD4B8BF04A63F81A3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tay-con-linh:tree-001-story",
+    "pageId": "tay-con-linh",
+    "sectionKey": "tree-001-story",
+    "label": "Tree number 001",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "tay con linh",
+        "hoang su phi"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Hoang Sung Keng’s family are Dao, and they are the ninth generation on the same hillside at Nam Pien, in Hoang Su Phi. Beside their house stood a tea tree said to be more than 600 years old.\n\nIn spring a priest came and spoke to it. He knew the words by heart, and they took more than an hour. A chicken was offered at the roots, and afterwards everyone ate and drank together.\n\nIn 2019 the tree was named a heritage tree of Vietnam and given a stone plaque with the number 001. People came from far away to see it. Then its leaves wilted, and the branches died one after another. When the newspaper Thanh Nien went there in 2026, the plaque was in perfect condition and the tree was dead.\n\nNobody has settled why. Some blame the feet of all those visitors, and some the earth and cement laid over its roots.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Hoang Sung Keng’s family are Dao, and they are the ninth generation on the same hillside at Nam Pien, in Hoang Su Phi. Beside their house stood a tea tree said to be more than 600 years old.\n\nIn spring a priest came and spoke to it. He knew the words by heart, and they took more than an hour. Afterwards a boiled chicken was laid out at the roots, and the village ate and drank together.\n\nIn 2019 the tree was named a heritage tree of Vietnam and given a stone plaque with the number 001. Then its leaves wilted, and the branches died one after another. In 2026 the newspaper Thanh Nien went to see it. The plaque was in perfect condition. The tree was gone, and nobody could say why.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Hoang Sung Keng’s family are Dao, and they are the ninth generation on the same hillside at Nam Pien, in Hoang Su Phi. Beside their house stood a tea tree said to be more than 600 years old.\n\nIn spring a priest came and spoke to it. He knew the words by heart, and they took more than an hour. A chicken was offered at the roots, and afterwards everyone ate and drank together.\n\nIn 2019 the tree was named a heritage tree of Vietnam and given a stone plaque with the number 001. People came from far away to see it. Then its leaves wilted, and the branches died one after another. When the newspaper Thanh Nien went there in 2026, the plaque was in perfect condition and the tree was dead.\n\nNobody has settled why. Some blame the feet of all those visitors, and some the earth and cement laid over its roots.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tay-con-linh:where-it-is",
+    "pageId": "tay-con-linh",
+    "sectionKey": "where-it-is",
+    "label": "Where Tay Con Linh is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tay con linh",
+        "hoang su phi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Tay Con Linh is the highest mountain in the north-east of Vietnam, a little over 2,400 metres, close to the border with Yunnan. Hoang Su Phi lies on its western side and Vi Xuyen on its eastern. Both were in Ha Giang province, which became part of Tuyen Quang in 2025. For the La Chi, one of the peoples who live around it, the mountain is sacred.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Tay Con Linh is the highest mountain in the north-east of Vietnam, a little over 2,400 metres, close to the border with Yunnan. Hoang Su Phi lies on its western side and Vi Xuyen on its eastern. Both were in Ha Giang province, which became part of Tuyen Quang in 2025. For the La Chi, one of the peoples who live around it, the mountain is sacred.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tea-heads:common-impressions",
+    "pageId": "tea-heads",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou",
+      "process_in_name": [
+        "heads",
+        "head"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "tea-heads",
+    "text": "Because of the pectin, tea heads give many infusions and a thick, smooth, sweet cup with little bitterness. Sellers name date and woody notes. They are brewed with a rinse first, and they often do not open fully.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "tea-heads",
+        "text": "Because of the pectin, tea heads give many infusions and a thick, smooth, sweet cup with little bitterness. Sellers name date and woody notes. They are brewed with a rinse first, and they often do not open fully.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tea-heads:definition",
+    "pageId": "tea-heads",
+    "sectionKey": "definition",
+    "label": "What tea heads are",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Shou",
+      "process_in_name": [
+        "heads",
+        "head"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老茶头",
+        "pinyin": "lǎo chátóu",
+        "gloss": "old tea heads"
+      },
+      {
+        "original": "茶头",
+        "pinyin": "chátóu",
+        "gloss": "tea heads"
+      },
+      {
+        "original": "自然沱",
+        "pinyin": "zìrán tuó",
+        "gloss": "natural tuo, a trade name"
+      }
+    ],
+    "rev": 1,
+    "scope": "tea-heads",
+    "text": "Tea heads are dense clumps of leaf that stick together while ripe pu’er is wet piled. They are sorted out after piling and sold on their own, loose or pressed, apart from the numbered grades of loose ripe tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "tea-heads",
+        "text": "Tea heads are dense clumps of leaf that stick together while ripe pu’er is wet piled. They are sorted out after piling and sold on their own, loose or pressed, apart from the numbered grades of loose ripe tea.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tea-heads:formation",
+    "pageId": "tea-heads",
+    "sectionKey": "formation",
+    "label": "How they form",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Shou",
+      "process_in_name": [
+        "heads",
+        "head"
+      ]
+    },
+    "terms": [
+      {
+        "original": "果胶",
+        "pinyin": "guǒjiāo",
+        "gloss": "pectin"
+      }
+    ],
+    "rev": 1,
+    "scope": "tea-heads",
+    "text": "Pectin from the leaf, with heat and the weight of the pile, glues leaf into lumps, and microbes keep working inside them. After piling, workers pick the lumps out and try to loosen them. Lumps too tight to break without crushing the leaf are set aside as tea heads. They are about 0.8 to 1.5 percent of a batch.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "tea-heads",
+        "text": "Pectin from the leaf, with heat and the weight of the pile, glues leaf into lumps, and microbes keep working inside them. After piling, workers pick the lumps out and try to loosen them. Lumps too tight to break without crushing the leaf are set aside as tea heads. They are about 0.8 to 1.5 percent of a batch.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tea-heads:old",
+    "pageId": "tea-heads",
+    "sectionKey": "old",
+    "label": "Why \"old\"",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou",
+      "process_in_name": [
+        "heads",
+        "head"
+      ]
+    },
+    "terms": [
+      {
+        "original": "堆味",
+        "pinyin": "duī wèi",
+        "gloss": "pile taste"
+      }
+    ],
+    "rev": 1,
+    "scope": "tea-heads",
+    "text": "The word old does not mean old raw leaf. Fresh tea heads smell strongly of the pile, so they are usually left some years before drinking, until that smell fades, and then they are called old tea heads.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "tea-heads",
+        "text": "The word old does not mean old raw leaf. Fresh tea heads smell strongly of the pile, so they are usually left some years before drinking, until that smell fades, and then they are called old tea heads.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tea-heads:tea-monk-story",
+    "pageId": "tea-heads",
+    "sectionKey": "tea-monk-story",
+    "label": "Named after the monk who boiled the tea",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou",
+      "process_in_name": [
+        "heads",
+        "head"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶头",
+        "pinyin": "chátóu",
+        "gloss": "the monk who makes the tea"
+      },
+      {
+        "original": "粒粒香",
+        "pinyin": "lìlì xiāng",
+        "gloss": "fragrant in every grain"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Li Wenhua explained the name he gave.",
+    "text": "Tea heads don't open like other leaf. They stay in hard little lumps and give thick, sweet tea for a long time, and they are very good boiled.\n\nFor about thirty years nobody sold them as a tea of their own. They were the lumps left over from a ripe pile, and they were chopped up and mixed into cheap tea.\n\nAround 2005 a tea maker called Li Wenhua thought that was a waste. He had them cut, sieved and picked clean, steamed them longer than usual and pressed them into cakes. Then he needed a name. One idea was Li Li Xiang, which means fragrant in every grain.\n\nHe chose an older word. In the great temples of the past, the monk who made the tea for everyone was called the cha tou, the tea head, and he made it by boiling. Li added lao, old, out of respect, because he pictured an elderly monk who had been doing it for years. So the old in the name belongs to the monk. The tea can be quite young.",
+    "sourceIds": [
+      "jiemian-tea-heads-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How Li Wenhua explained the name he gave.",
+        "text": "Tea heads don't open like other leaf. They stay in hard little lumps and give thick, sweet tea for a long time, and they are very good boiled.\n\nFor about thirty years nobody sold them as a tea of their own. They were the lumps left over from a ripe pile, and they were chopped up and mixed into cheap tea.\n\nAround 2005 a tea maker called Li Wenhua thought that was a waste. He had them cut, sieved and picked clean, steamed them longer than usual and pressed them into cakes. Then he needed a name. One idea was Li Li Xiang, which means fragrant in every grain.\n\nHe chose an older word. In the great temples of the past, the monk who made the tea for everyone was called the cha tou, the tea head, and he made it by boiling. Li added lao, old, out of respect, because he pictured an elderly monk who had been doing it for years. So the old in the name belongs to the monk. The tea can be quite young.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-373E43A2A7E31C001F686DD8",
+          "EVIDENCE-73E7E1CFD2BC8C58CD32EEA1",
+          "EVIDENCE-CCB3758E40CA57554CD6F643"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tender-bud:common-impressions",
     "pageId": "tender-bud",
     "sectionKey": "common-impressions",
@@ -586,363 +968,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-CA819F634987DE17FAF9E5BB",
           "EVIDENCE-A8805820234DDC23BF931601"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-bing:making",
-    "pageId": "tie-bing",
-    "sectionKey": "making",
-    "label": "Metal in place of cloth",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tie-bing"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Pressing method compared with stone and cloth",
-    "text": "Most cakes are steamed, gathered into a cloth bag, twisted shut and pressed under a stone block, traditionally with someone standing on it. The knot of cloth leaves a hollow in the back. An iron cake skips the bag, so steamed leaf meets metal and there is no knot to leave its mark. The back comes out flat, and the edge stands squarer than the soft, rounded rim of a cake shaped in cloth.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pressing method compared with stone and cloth",
-        "text": "Most cakes are steamed, gathered into a cloth bag, twisted shut and pressed under a stone block, traditionally with someone standing on it. The knot of cloth leaves a hollow in the back. An iron cake skips the bag, so steamed leaf meets metal and there is no knot to leave its mark. The back comes out flat, and the edge stands squarer than the soft, rounded rim of a cake shaped in cloth.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-97E21FEB31C9C0804205F797",
-          "EVIDENCE-D93A29517DE970BAA05EE450"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-bing:notice",
-    "pageId": "tie-bing",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "tie-bing"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Physical and sensory notes, raw iron cakes",
-    "text": "People often notice a hard disc that resists the pick, a flat back with no hollow, leaf that opens slowly over several infusions, and a young raw cake that stays green, firm and bitter for longer than a loosely pressed one.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Physical and sensory notes, raw iron cakes",
-        "text": "People often notice a hard disc that resists the pick, a flat back with no hollow, leaf that opens slowly over several infusions, and a young raw cake that stays green, firm and bitter for longer than a loosely pressed one.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:clone-why",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "clone-why",
-    "label": "Why every bush is a cutting",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genome structure and clonal propagation",
-    "text": "A tea flower generally cannot set seed with its own pollen, so each seedling mixes two parents and comes out as a new plant. Tie Guan Yin is especially mixed inside: when its genome was read in 2021, the two copies it carries differed at 2.31% of positions. A seed from it would not be Tie Guan Yin, so growers copy the bush by cuttings. The authors date its selection to the reign of the Yongzheng emperor, 1723 to 1735. In about 300 years of copying, small mutations have piled up, enough to help researchers tell its two sets of chromosomes apart.",
-    "sourceIds": [
-      "zhang-tieguanyin-genome-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genome structure and clonal propagation",
-        "text": "A tea flower generally cannot set seed with its own pollen, so each seedling mixes two parents and comes out as a new plant. Tie Guan Yin is especially mixed inside: when its genome was read in 2021, the two copies it carries differed at 2.31% of positions. A seed from it would not be Tie Guan Yin, so growers copy the bush by cuttings. The authors date its selection to the reign of the Yongzheng emperor, 1723 to 1735. In about 300 years of copying, small mutations have piled up, enough to help researchers tell its two sets of chromosomes apart.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every figure checked in the 2021 genome paper",
-        "evidenceIds": [
-          "EVIDENCE-8DA9497B5D876813D2D37924",
-          "EVIDENCE-DEE4FB03FACF4DE0895D1664",
-          "EVIDENCE-C2D4F2EFEAF05E1B35EC2FDB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:definition",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "definition",
-    "label": "The bush behind the name",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "铁观音",
-        "pinyin": "tie guan yin",
-        "gloss": "iron Guanyin, the bodhisattva of mercy"
-      },
-      {
-        "original": "红心歪尾桃",
-        "pinyin": "hong xin wai wei tao",
-        "gloss": "red heart, crooked tail peach, a growers' nickname"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar, its home and its habit",
-    "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
-    "sourceIds": [
-      "guo-tieguanyin-benshan-2019",
-      "wikipedia-zh-tieguanyin-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The cultivar, its home and its habit",
-        "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: BMC Genomics 2019 gives habit and home; nickname quoted from encyclopedia; both opened",
-        "evidenceIds": [
-          "EVIDENCE-76EFFC1A9036BA0F8E608B01",
-          "EVIDENCE-B26EF303CBCCAAC8A53E388C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:lookalikes",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "lookalikes",
-    "label": "Its stand-ins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Substitution among Anxi cultivars",
-    "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
-    "sourceIds": [
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Substitution among Anxi cultivars",
-        "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Substitution and test result both opened in the 2022 study",
-        "evidenceIds": [
-          "EVIDENCE-06C767AC3A48ED3575ACA49D",
-          "EVIDENCE-41B8E32BD223D28BAF56396B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:notice",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "Guanyin yun",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Commonly noticed traits of the cultivar and its tea",
-    "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Commonly noticed traits of the cultivar and its tea",
-        "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fragrance and Guanyin rhyme quoted in the 2018 article; bush traits proven above",
-        "evidenceIds": [
-          "EVIDENCE-2BA93E5A8BDA9DDE63B2EC68"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:origin",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "origin",
-    "label": "Two first bushes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "魏说",
-        "pinyin": "Wei shuo",
-        "gloss": "the Wei account"
-      },
-      {
-        "original": "王说",
-        "pinyin": "Wang shuo",
-        "gloss": "the Wang account"
-      }
-    ],
-    "rev": 2,
-    "scope": "The two claimed mother bushes",
-    "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two claimed mother bushes",
-        "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both legends read in the 2018 article; the two original plants are described in the 2019 study",
-        "evidenceIds": [
-          "EVIDENCE-68C24A0341B44B34BEFC643B",
-          "EVIDENCE-1F3D8228976EFB41837F95E6"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "The two claimed mother bushes",
-        "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
-        "approvedAt": "2026-12-29",
-        "reason": "Wording corrected against the sources after a separate reader, 2026-12-29.",
-        "evidenceIds": [
-          "EVIDENCE-68C24A0341B44B34BEFC643B",
-          "EVIDENCE-1F3D8228976EFB41837F95E6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:parentage-why",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "parentage-why",
-    "label": "Known children, unknown parents",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Recorded and DNA supported offspring",
-    "text": "Nobody knows the parents of Tie Guan Yin, because it was found and not bred. Its children are easier to trace. A child takes half its DNA from each parent, so a true parent and child agree at every marker tested. A 2022 study compared 117 Chinese cultivars at 45 single letter markers and found Tie Guan Yin matching two others, Ben Shan and Xingren Cha, as their parent. It also confirmed a cross on record, with Tie Guan Yin as mother and Huang Dan as father, which gave the bred cultivar Jin Guan Yin. The same pair gave Jin Mu Dan.",
-    "sourceIds": [
-      "kong-jinguanyin-2025",
-      "wang-snp-pedigree-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Recorded and DNA supported offspring",
-        "text": "Nobody knows the parents of Tie Guan Yin, because it was found and not bred. Its children are easier to trace. A child takes half its DNA from each parent, so a true parent and child agree at every marker tested. A 2022 study compared 117 Chinese cultivars at 45 single letter markers and found Tie Guan Yin matching two others, Ben Shan and Xingren Cha, as their parent. It also confirmed a cross on record, with Tie Guan Yin as mother and Huang Dan as father, which gave the bred cultivar Jin Guan Yin. The same pair gave Jin Mu Dan.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: DNA study and breeding statement both opened; matches and cross checked",
-        "evidenceIds": [
-          "EVIDENCE-FF9CB77A47677C476DDC2181",
-          "EVIDENCE-4B235B22F0C034261BA6FB96",
-          "EVIDENCE-78A0B56C72955FA71FFFA8EE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:plant",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "plant",
-    "label": "Leaf and shoot",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits",
-    "text": "The leaf is thick and strong, and the purple flush on the young shoot comes from anthocyanin, the same kind of pigment that colours grapes. The two original bushes carry clearly more of it than Ben Shan, their close relative. The thickness matters when the tea is made. The leaf takes hard, repeated rolling in a cloth bag, where a more delicate leaf would be damaged, and this gives the oolong its tight balls.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Field traits",
-        "text": "The leaf is thick and strong, and the purple flush on the young shoot comes from anthocyanin, the same kind of pigment that colours grapes. The two original bushes carry clearly more of it than Ben Shan, their close relative. The thickness matters when the tea is made. The leaf takes hard, repeated rolling in a cloth bag, where a more delicate leaf would be damaged, and this gives the oolong its tight balls.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Pigment comparison opened; thick leaf and cloth rolling read in the 2018 article",
-        "evidenceIds": [
-          "EVIDENCE-0E66BA631CBBC9FABF2F3B05",
-          "EVIDENCE-8A8D56CA5333C7E76909EF5B",
-          "EVIDENCE-56658D68AF614790F5279142"
         ]
       }
     ],

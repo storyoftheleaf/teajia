@@ -462,12 +462,21 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "安化",
     "leaf": "dark",
-    "sourceIds": [],
+    "sourceIds": [
+      "peoples-daily-anhua-road-2021"
+    ],
     "sections": [
       {
         "key": "where-it-is",
         "label": "Where Anhua is",
         "sourceIds": []
+      },
+      {
+        "key": "bridge-story",
+        "label": "The bridge the tea paid for",
+        "sourceIds": [
+          "peoples-daily-anhua-road-2021"
+        ]
       },
       {
         "key": "why-people-value-it",
@@ -497,12 +506,25 @@ export const PART: readonly DraftReferencePage[] = [
     "madeIn": [
       "anhua"
     ],
-    "sourceIds": [],
+    "sourceIds": [
+      "netease-yang-kaizhi",
+      "peoples-daily-anhua-road-2021",
+      "thepaper-mao-letter-2019"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What Anhua dark tea is",
         "sourceIds": []
+      },
+      {
+        "key": "brother-in-law-story",
+        "label": "A letter from his brother-in-law",
+        "sourceIds": [
+          "netease-yang-kaizhi",
+          "peoples-daily-anhua-road-2021",
+          "thepaper-mao-letter-2019"
+        ]
       },
       {
         "key": "family",
@@ -730,12 +752,21 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "安溪",
     "parentId": "fujian",
     "leaf": "oolong-rolled",
-    "sourceIds": [],
+    "sourceIds": [
+      "sanlian-anxi-duck-2010"
+    ],
     "sections": [
       {
         "key": "where-it-is",
         "label": "Where Anxi is",
         "sourceIds": []
+      },
+      {
+        "key": "duck-story",
+        "label": "The man called Mother Duck",
+        "sourceIds": [
+          "sanlian-anxi-duck-2010"
+        ]
       },
       {
         "key": "why-tea",
@@ -920,43 +951,6 @@ export const PART: readonly DraftReferencePage[] = [
           "three-domestications-plos-2016",
           "wikipedia-assam"
         ]
-      }
-    ]
-  },
-  {
-    "id": "awa-bancha",
-    "slug": "awa-bancha",
-    "kind": "tea_type",
-    "label": "Awa bancha",
-    "visibility": "public",
-    "nativeName": "阿波晩茶",
-    "parentId": "dark",
-    "leaf": "dark",
-    "sourceIds": [
-      "awa-bancha-bacteria-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A tea made the way you make pickles",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "Every house its own",
-        "sourceIds": []
-      },
-      {
-        "key": "house-why",
-        "label": "The house is in the tea",
-        "sourceIds": [
-          "awa-bancha-bacteria-2021"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

@@ -3,6 +3,75 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "huang-zhi-xiang:strains",
+    "pageId": "huang-zhi-xiang",
+    "sectionKey": "strains",
+    "label": "The largest of the families",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-zhi-xiang"
+    },
+    "terms": [
+      {
+        "original": "宋种",
+        "pinyin": "song zhong",
+        "gloss": "Song variety"
+      },
+      {
+        "original": "大乌叶",
+        "pinyin": "da wu ye",
+        "gloss": "big dark leaf"
+      },
+      {
+        "original": "乌叶",
+        "pinyin": "wu ye",
+        "gloss": "dark leaf"
+      }
+    ],
+    "rev": 2,
+    "scope": "Which strains are placed in the group",
+    "text": "More named bushes belong here than to any other scent. Of twelve Dancong plants compared in a 2025 study, seven were of this family, among them Song Zhong, Da Wu Ye, Wu Ye, Dong Fang Hong and Ya Shi Xiang. So the famous duck shit tea is, by scent, a gardenia tea, and so are many of the old Song trees. Lao Xian Weng, Zong Suo Xie and Hai Di Lao Zhen are usually placed here as well.",
+    "sourceIds": [
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan-maofeng:aroma-why",
+    "pageId": "huangshan-maofeng",
+    "sectionKey": "aroma-why",
+    "label": "What rises with the grade",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "maofeng",
+        "feng"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "对映体",
+        "pinyin": "dui ying ti",
+        "gloss": "mirror image molecules"
+      }
+    ],
+    "rev": 1,
+    "scope": "Volatile compounds in the samples of one study",
+    "text": "Many aroma molecules come in two mirror image forms, and the two can smell different. A 2025 study compared Huangshan Maofeng with baked green teas from Zhejiang and found that each had its own balance of mirror forms in linalool and jasmine lactone, among others. Within Maofeng, four readings climbed with the grade: hexanal, which smells of cut grass; a leafy green ester; geraniol, which smells of rose; and the share of one mirror form of terpineol. So the grade of these samples showed in their chemistry and not only in the look of the leaf.",
+    "sourceIds": [
+      "hsmf-volatiles-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "huangshan-maofeng:common-impressions",
     "pageId": "huangshan-maofeng",
     "sectionKey": "common-impressions",
@@ -876,73 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Colonial founding of the industry and its labour",
     "text": "The Singpho people of the north east were drinking tea from local plants before the British took an interest. The first British tea garden followed at Chabua in Upper Assam in 1837, and commercial making began with the Assam Tea Company around 1840. Between 1848 and 1851 Robert Fortune carried plants and skilled workers out of China. Most of the plants died, and the workers' skill mattered more. The plantations relied heavily on indentured labour, much of it women, often recruited by coercion or trickery.",
-    "sourceIds": [
-      "wikipedia-history-tea-india"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:known-for",
-    "pageId": "india",
-    "sectionKey": "known-for",
-    "label": "Three names, three landscapes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Character of Assam, Darjeeling and Nilgiri",
-    "text": "Three place names carry most of India's reputation. Assam is warm, low river country planted with its own large-leaf tea, the base of many strong red teas. Darjeeling is steep, cool hill country that grows mostly bushes of Chinese descent. The Nilgiris have two monsoons a year and spells of fog, and their brisk, fragrant tea goes largely into blends. Much of what the country grows it drinks itself, more than 70 percent of it.",
-    "sourceIds": [
-      "wikipedia-history-tea-india",
-      "wikipedia-nilgiri-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:two-teas-why",
-    "pageId": "india",
-    "sectionKey": "two-teas-why",
-    "label": "Two teas domesticated apart",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA of sampled cultivated tea in China and India",
-    "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
-    "sourceIds": [
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:where-it-is",
-    "pageId": "india",
-    "sectionKey": "where-it-is",
-    "label": "Where India's tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "States and regions that grow tea",
-    "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
     "sourceIds": [
       "wikipedia-history-tea-india"
     ],

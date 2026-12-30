@@ -5,6 +5,37 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "benihikari",
+    "slug": "benihikari",
+    "kind": "cultivar",
+    "label": "Benihikari",
+    "visibility": "public",
+    "nativeName": "べにひかり",
+    "growsIn": "kagoshima-prefecture",
+    "leaf": "red",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Benihikari is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A plant for Japanese black tea",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bi-luo-chun",
     "slug": "bi-luo-chun",
     "kind": "tea_type",

@@ -5,6 +5,117 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "zhenghe-da-bai",
+    "slug": "zhenghe-da-bai",
+    "kind": "cultivar",
+    "label": "Zhenghe Da Bai",
+    "visibility": "public",
+    "nativeName": "政和大白茶",
+    "growsIn": "zhenghe",
+    "leaf": "white",
+    "sourceIds": [
+      "fddh-genome-2026",
+      "fujian-white-cultivars-2026",
+      "tea-shoot-angle-2021",
+      "triploid-leaf-2023",
+      "wikipedia-fuding-dabai-2026",
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhenghe Da Bai is",
+        "sourceIds": [
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "Where it came from",
+        "sourceIds": [
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "triploid-why",
+        "label": "Three sets of chromosomes",
+        "sourceIds": [
+          "triploid-leaf-2023"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "How it stands in the garden",
+        "sourceIds": [
+          "tea-shoot-angle-2021",
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Not to be confused with",
+        "sourceIds": [
+          "fddh-genome-2026",
+          "fujian-white-cultivars-2026",
+          "wikipedia-fuding-dabai-2026"
+        ]
+      },
+      {
+        "key": "white-tea-why",
+        "label": "Why its white tea runs darker",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhenghe-gongfu",
+    "slug": "zhenghe-gongfu",
+    "kind": "tea_type",
+    "label": "Zhenghe Gongfu",
+    "visibility": "public",
+    "nativeName": "政和工夫",
+    "parentId": "red",
+    "madeIn": [
+      "zhenghe"
+    ],
+    "leaf": "red-dark",
+    "sourceIds": [
+      "fujian-yanhuang-jinping-2018"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhenghe Gongfu is",
+        "sourceIds": [
+          "fujian-yanhuang-jinping-2018"
+        ]
+      },
+      {
+        "key": "water-story",
+        "label": "A bowl of plain water",
+        "sourceIds": [
+          "fujian-yanhuang-jinping-2018"
+        ]
+      },
+      {
+        "key": "notice-story",
+        "label": "A warning, in English",
+        "sourceIds": [
+          "fujian-yanhuang-jinping-2018"
+        ]
+      }
+    ]
+  },
+  {
     "id": "zhengyan-area-wuyi",
     "slug": "zhengyan-area-wuyi",
     "kind": "tea_area",

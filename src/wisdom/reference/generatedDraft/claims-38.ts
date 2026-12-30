@@ -5,6 +5,250 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jiu-qu-hong-mei:chest-story",
+    "pageId": "jiu-qu-hong-mei",
+    "sectionKey": "chest-story",
+    "label": "Under the wedding bed",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hangzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "jiu qu",
+        "jiuqu",
+        "hong mei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "吴觉农",
+        "pinyin": "wú juénóng",
+        "gloss": "Wu Juenong"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 1920s and 1930s it was the smart tea to order. When a teahouse got in a good one, men came in suits and women in silk dresses to drink it. Wu Juenong, the great tea scholar of the time, wrote of Hangzhou’s red tea that its color, scent and taste were excellent and that it was a pity it cost so much.\n\nIn the villages where it was made it had another use. When a son or daughter married, some of it went into the bottom of the chest and some was spread under the bed. It was red, and red is luck.",
+    "sourceIds": [
+      "sohu-jiuqu-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the 1920s and 1930s it was the smart tea to order. When a teahouse got in a good one, men came in suits and women in silk dresses to drink it. Wu Juenong, the great tea scholar of the time, wrote of Hangzhou’s red tea that its color, scent and taste were excellent and that it was a pity it cost so much.\n\nIn the villages where it was made it had another use. When a son or daughter married, some of it went into the bottom of the chest and some was spread under the bed. It was red, and red is luck.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-2E905C3BB896A5E208D1A11D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jiu-qu-hong-mei:definition",
+    "pageId": "jiu-qu-hong-mei",
+    "sectionKey": "definition",
+    "label": "Longjing’s red twin",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hangzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "jiu qu",
+        "jiuqu",
+        "hong mei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "九曲红梅",
+        "pinyin": "jiǔ qū hóng méi",
+        "gloss": "Nine Bends red plum"
+      },
+      {
+        "original": "龙井",
+        "pinyin": "lóngjǐng",
+        "gloss": "Longjing"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hangzhou means Longjing, flat, pale and green. This is what the same bushes give when the leaf is turned red. It is picked in the same gardens, a little later, around Grain Rain in April, and the leaf is so fine and curled that it hooks together when you lift it. The cup is a bright orange red, with a smell of plum and honey and sometimes a breath of pine smoke.\n\nHong mei is the red plum blossom that opens in the snow. Jiu qu is Nine Bends, and that is not a place in Hangzhou at all.",
+    "sourceIds": [
+      "sohu-jiuqu-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Hangzhou means Longjing, flat, pale and green. This is what the same bushes give when the leaf is turned red. It is picked in the same gardens, a little later, around Grain Rain in April, and the leaf is so fine and curled that it hooks together when you lift it. The cup is a bright orange red, with a smell of plum and honey and sometimes a breath of pine smoke.\n\nHong mei is the red plum blossom that opens in the snow. Jiu qu is Nine Bends, and that is not a place in Hangzhou at all.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-F5CA2DA9FB706C0F867A087D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jiu-qu-hong-mei:nine-bends-story",
+    "pageId": "jiu-qu-hong-mei",
+    "sectionKey": "nine-bends-story",
+    "label": "A river they had left behind",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hangzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "jiu qu",
+        "jiuqu",
+        "hong mei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大坞山",
+        "pinyin": "dàwù shān",
+        "gloss": "Dawu hill"
+      },
+      {
+        "original": "九曲溪",
+        "pinyin": "jiǔ qū xī",
+        "gloss": "Nine Bends stream"
+      },
+      {
+        "original": "太平天国",
+        "pinyin": "tàipíng tiānguó",
+        "gloss": "the Taiping"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Nine Bends is the stream that winds through the Wuyi mountains in Fujian, far to the south-west, where red tea is said to have begun.\n\nIn the 1850s and 1860s the Taiping war emptied whole valleys around Hangzhou. In those years farmers came up from the south to take the empty land. Some of them were from around Wuyi. They settled on Dawu hill, by the river west of the city, planted grain and tea, and made the tea they knew how to make. They named it after the river at home.\n\nThere is a love story too. A tea farmer from Wuyi named Wu Sheng ended up on the hill with nothing, and married a girl there called Ruo Mei. He put his river and her name together and had a name for his tea.",
+    "sourceIds": [
+      "sohu-jiuqu-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Nine Bends is the stream that winds through the Wuyi mountains in Fujian, far to the south-west, where red tea is said to have begun.\n\nIn the 1850s and 1860s the Taiping war emptied whole valleys around Hangzhou. In those years farmers came up from the south to take the empty land. Some of them were from around Wuyi. They settled on Dawu hill, by the river west of the city, planted grain and tea, and made the tea they knew how to make. They named it after the river at home.\n\nThere is a love story too. A tea farmer from Wuyi named Wu Sheng ended up on the hill with nothing, and married a girl there called Ruo Mei. He put his river and her name together and had a name for his tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4046C2FB9BDACCAB89E97B77"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ju-duo-zai:definition",
+    "pageId": "ju-duo-zai",
+    "sectionKey": "definition",
+    "label": "What Ju Duo Zai is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ju-duo-zai"
+    },
+    "terms": [
+      {
+        "original": "锯朵仔",
+        "pinyin": "ju duo zai",
+        "gloss": "little saw leaf"
+      },
+      {
+        "original": "杏仁香",
+        "pinyin": "xing ren xiang",
+        "gloss": "almond fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, leaf trait and scent family.",
+    "text": "Ju Duo Zai, roughly the little saw, is a Phoenix Mountain bush grown for Dancong. It is named for its leaf, whose edge is cut with teeth sharp enough to call a saw blade to mind. It belongs to the scent family of almond, and its tea is often written with both names, the bush first and the fragrance after: Ju Duo Zai Xing Ren Xiang.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, leaf trait and scent family.",
+        "text": "Ju Duo Zai, roughly the little saw, is a Phoenix Mountain bush grown for Dancong. It is named for its leaf, whose edge is cut with teeth sharp enough to call a saw blade to mind. It belongs to the scent family of almond, and its tea is often written with both names, the bush first and the fragrance after: Ju Duo Zai Xing Ren Xiang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three independent places and the live almond page agree",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ju-duo-zai:dna-why",
+    "pageId": "ju-duo-zai",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ju-duo-zai"
+    },
+    "terms": [
+      {
+        "original": "乌叶",
+        "pinyin": "wu ye",
+        "gloss": "black leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study.",
+    "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample in one chloroplast study.",
+        "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Liu 2022 opened; same finding as live almond page",
+        "evidenceIds": [
+          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
+          "EVIDENCE-0D43687924C613D68073A2F1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "ju-duo-zai:naming",
     "pageId": "ju-duo-zai",
     "sectionKey": "naming",
@@ -709,250 +953,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-5FA58B3E8591BBBED922FE17",
           "EVIDENCE-08459A58F58A4875D2A8DE89"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kamairicha:oura-story",
-    "pageId": "kamairicha",
-    "sectionKey": "oura-story",
-    "label": "The oil seller’s daughter",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan",
-        "kagoshima prefecture"
-      ],
-      "name_any": [
-        "kamairi",
-        "kamairicha",
-        "ureshino",
-        "pan fired",
-        "pan-fired"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大浦慶",
-        "pinyin": "ōura kei",
-        "gloss": "Oura Kei"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "One of the first people to sell Japanese tea to the English was a woman from Kyushu.\n\nOura Kei came from a rich family of oil merchants in Nagasaki. When she was fifteen a fire took nearly everything they had. Someone told her that the English and the Americans were mad about tea.\n\nIn those days a Japanese person who left the country could be punished for it. At twenty she hid on a merchant ship and got to Shanghai. She learned about tea there, slipped back into Japan and began to sell it to the English. Soon she was rich again. She gave a lot of it away to young men who wanted to bring down the shogun. One of them was later prime minister, twice.\n\nIn 1871 a man she knew asked her to sign for him in a tobacco deal. There was no tobacco. He got ten years in jail, and she had to pay the English buyer. It ruined her a second time.\n\nPeople didn’t forget her, though. When Ulysses S. Grant came through Nagasaki in 1879, after he had been president, there was a dinner on his ship. She was the only Japanese woman invited. Five years later the government gave her an award, with twenty yen. She died a week after it came.",
-    "sourceIds": [
-      "sohu-oura-kei-2018"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "One of the first people to sell Japanese tea to the English was a woman from Kyushu.\n\nOura Kei came from a rich family of oil merchants in Nagasaki. When she was fifteen a fire took nearly everything they had. Someone told her that the English and the Americans were mad about tea.\n\nIn those days a Japanese person who left the country could be punished for it. At twenty she hid on a merchant ship and got to Shanghai. She learned about tea there, slipped back into Japan and began to sell it to the English. Soon she was rich again. She gave a lot of it away to young men who wanted to bring down the shogun. One of them was later prime minister, twice.\n\nIn 1871 a man she knew asked her to sign for him in a tobacco deal. There was no tobacco. He got ten years in jail, and she had to pay the English buyer. It ruined her a second time.\n\nPeople didn’t forget her, though. When Ulysses S. Grant came through Nagasaki in 1879, after he had been president, there was a dinner on his ship. She was the only Japanese woman invited. Five years later the government gave her an award, with twenty yen. She died a week after it came.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-257A21C7E21375A317E23ABA",
-          "EVIDENCE-7A13A9BC1DE4BDF86F1F0BA4",
-          "EVIDENCE-DAE3A1547754521AE8166E95"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kanayamidori:chloroplast-why",
-    "pageId": "kanayamidori",
-    "sectionKey": "chloroplast-why",
-    "label": "A test of which parent gives what",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kanayamidori"
-    },
-    "terms": [
-      {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Maternal inheritance of chloroplast DNA",
-    "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "tea-chloroplast-2011"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Maternal inheritance of chloroplast DNA",
-        "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read: six cultivars, 61 progeny; seven maternities in the 2021 text",
-        "evidenceIds": [
-          "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
-          "EVIDENCE-D2FE9FA1421C19B6D2388C55"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kanayamidori:definition",
-    "pageId": "kanayamidori",
-    "sectionKey": "definition",
-    "label": "What Kanayamidori is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kanayamidori"
-    },
-    "terms": [
-      {
-        "original": "かなやみどり",
-        "pinyin": "Kanayamidori",
-        "gloss": "Kanaya green"
-      },
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "native, long established; tea grown from seed"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, breeding, parents and season",
-    "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, breeding, parents and season",
-        "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cross in the study table; 1970 and cold resistance in the 1971 journal abstract",
-        "evidenceIds": [
-          "EVIDENCE-931E2B0721D188E937BEA9E9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kanayamidori:offspring",
-    "pageId": "kanayamidori",
-    "sectionKey": "offspring",
-    "label": "What it passed on",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kanayamidori"
-    },
-    "terms": [
-      {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
-      },
-      {
-        "original": "はるみどり",
-        "pinyin": "Harumidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "くらさわ",
-        "pinyin": "Kurasawa",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Cultivars descended from Kanayamidori",
-    "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Cultivars descended from Kanayamidori",
-        "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both biparental results named in the study text; Koshun cross also in its breeding abstract",
-        "evidenceIds": [
-          "EVIDENCE-85FF15FD617825F2FA63240D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kang-brick:definition",
-    "pageId": "kang-brick",
-    "sectionKey": "definition",
-    "label": "What a Kang brick is",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "kang-brick"
-    },
-    "terms": [
-      {
-        "original": "康砖",
-        "pinyin": "kang zhuan",
-        "gloss": "Kang brick"
-      },
-      {
-        "original": "红苔",
-        "pinyin": "hong tai",
-        "gloss": "reddish stem, literally red moss"
-      }
-    ],
-    "rev": 1,
-    "scope": "The named brick within Sichuan border tea.",
-    "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
-    "sourceIds": [
-      "kangzhuan-theabrownins-2022",
-      "wikipedia-zh-tibetan-tea-2026",
-      "xie-2018"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The named brick within Sichuan border tea.",
-        "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three sources opened; leaf and stem balance agrees with the live Sichuan page and the standards table",
-        "evidenceIds": [
-          "EVIDENCE-BBF6B31F3A1D9FD22692228C",
-          "EVIDENCE-DE04DC045DF97EA931BACDD3",
-          "EVIDENCE-243683B0C2FF0D9A5FA53495"
         ]
       }
     ],

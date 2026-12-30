@@ -5,6 +5,65 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "duyun-maojian:definition",
+    "pageId": "duyun-maojian",
+    "sectionKey": "definition",
+    "label": "The fish hook",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "duyun",
+        "guizhou"
+      ],
+      "name_any": [
+        "duyun"
+      ]
+    },
+    "terms": [
+      {
+        "original": "都勻毛尖",
+        "pinyin": "dūyún máojiān",
+        "gloss": "Duyun Maojian"
+      },
+      {
+        "original": "魚鉤茶",
+        "pinyin": "yúgōu chá",
+        "gloss": "fish hook tea"
+      },
+      {
+        "original": "三綠三黃",
+        "pinyin": "sān lǜ sān huáng",
+        "gloss": "three greens, three yellows"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Before it was Duyun Maojian it was fish hook tea, because each leaf dries into a thin little hook. It’s green, with white down on it, and it comes from the mountains round Duyun in the south of Guizhou, some of them above 1,600 meters. Half a kilo takes about 66,000 buds.\n\nPeople there describe it by its yellows: a yellow in the green of the dry leaf, a yellow in the green of the cup, and a yellow in the green of the wet leaf. The taste is full and comes back sweet.",
+    "sourceIds": [
+      "paper-duyun-hetou-2020",
+      "paper-guizhou-teas-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Before it was Duyun Maojian it was fish hook tea, because each leaf dries into a thin little hook. It’s green, with white down on it, and it comes from the mountains round Duyun in the south of Guizhou, some of them above 1,600 meters. Half a kilo takes about 66,000 buds.\n\nPeople there describe it by its yellows: a yellow in the green of the dry leaf, a yellow in the green of the cup, and a yellow in the green of the wet leaf. The taste is full and comes back sweet.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-1E08E064AC439DD29EEB01C1",
+          "EVIDENCE-56C7D14E94563BE50E4679DD"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "duyun-maojian:letter-story",
     "pageId": "duyun-maojian",
     "sectionKey": "letter-story",
@@ -905,76 +964,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study introduction gives colour, taste and aroma; earlier citation did not support it",
         "evidenceIds": [
           "EVIDENCE-BA6540ADE57B1BCE3335C3A8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fo-shou:plant",
-    "pageId": "fo-shou",
-    "sectionKey": "plant",
-    "label": "The bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits",
-    "text": "The bush spreads wide, and its leaves can approach the size of a palm. They are thick, with a wavy surface, very unlike the small narrow leaves of most oolong bushes around it. Growers raise it from cuttings, which keeps each bush the same as its parent. The hand shaped leaf sets it apart at a glance, both in the garden and when the finished tea opens.",
-    "sourceIds": [
-      "zheng-foshou-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Field traits",
-        "text": "The bush spreads wide, and its leaves can approach the size of a palm. They are thick, with a wavy surface, very unlike the small narrow leaves of most oolong bushes around it. Growers raise it from cuttings, which keeps each bush the same as its parent. The hand shaped leaf sets it apart at a glance, both in the garden and when the finished tea opens.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf shape opened in the study; habit and cuttings agreed in three places",
-        "evidenceIds": [
-          "EVIDENCE-8AC0616CCF435AFC03A43836"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fo-shou:season-why",
-    "pageId": "fo-shou",
-    "sectionKey": "season-why",
-    "label": "Spring flowers, autumn flowers",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chemistry of 40 competition teas from Yongchun",
-    "text": "A 2025 study took 40 Yongchun Fo Shou teas from the county's spring and autumn championships of 2023 and measured what was in them. Season drove most of the compounds more than competition grade did, while grade mattered most for free amino acids, part of the savoury sweet side of a tea. The floral note itself changed hands. In spring teas it was marked by linalool. In autumn teas it was marked by alpha-ionone, which smells of violets and wood. So two honest teas from one garden can carry different flowers, and the reason is the time of picking.",
-    "sourceIds": [
-      "zheng-foshou-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chemistry of 40 competition teas from Yongchun",
-        "text": "A 2025 study took 40 Yongchun Fo Shou teas from the county's spring and autumn championships of 2023 and measured what was in them. Season drove most of the compounds more than competition grade did, while grade mattered most for free amino acids, part of the savoury sweet side of a tea. The floral note itself changed hands. In spring teas it was marked by linalool. In autumn teas it was marked by alpha-ionone, which smells of violets and wood. So two honest teas from one garden can carry different flowers, and the reason is the time of picking.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; sample count, season effect and both compounds match",
-        "evidenceIds": [
-          "EVIDENCE-26D030C3F1BA534A4088FFF5",
-          "EVIDENCE-90C82A2A46A98435596B62A3",
-          "EVIDENCE-ED6771BBF1B4CB8747B8822C"
         ]
       }
     ],

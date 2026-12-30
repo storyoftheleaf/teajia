@@ -5,6 +5,195 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jin-xuan:notice",
+    "pageId": "jin-xuan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-xuan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of light Jin Xuan oolong",
+    "text": "Light Jin Xuan oolong is noted for a creamy or milky scent, light flowers sometimes likened to osmanthus, a thick, smooth liquor, and a mild, sweet finish.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of light Jin Xuan oolong",
+        "text": "Light Jin Xuan oolong is noted for a creamy or milky scent, light flowers sometimes likened to osmanthus, a thick, smooth liquor, and a mild, sweet finish.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: General impressions agreed in three or more places in the note",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jin-xuan:parentage-why",
+    "pageId": "jin-xuan",
+    "sectionKey": "parentage-why",
+    "label": "A grandchild of Qing Xin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-xuan"
+    },
+    "terms": [
+      {
+        "original": "硬枝红心",
+        "pinyin": "ying zhi hong xin",
+        "gloss": "hard-stem red heart, the father"
+      },
+      {
+        "original": "黄柑",
+        "pinyin": "huang gan",
+        "gloss": "an old Taiwan strain, a grandparent"
+      },
+      {
+        "original": "台农8号",
+        "pinyin": "tai nong ba hao",
+        "gloss": "the mother line"
+      }
+    ],
+    "rev": 1,
+    "scope": "Breeding record and DNA grouping",
+    "text": "Jin Xuan's mother was a breeding line called Tai Nong 8, and its father the old strain Ying Zhi Hong Xin. Tai Nong 8 was itself a cross of Huang Gan with Qing Xin, so Jin Xuan is a grandchild of Taiwan's main oolong bush. DNA does not simply follow the family tree. In a 2014 comparison of Taiwan teas, Jin Xuan fell on the branch with Huang Gan, its other grandparent, and apart from Qing Xin. Each seedling receives its own mix from its parents, so a grandchild can sit closer to one side of the family than the other.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Breeding record and DNA grouping",
+        "text": "Jin Xuan's mother was a breeding line called Tai Nong 8, and its father the old strain Ying Zhi Hong Xin. Tai Nong 8 was itself a cross of Huang Gan with Qing Xin, so Jin Xuan is a grandchild of Taiwan's main oolong bush. DNA does not simply follow the family tree. In a 2014 comparison of Taiwan teas, Jin Xuan fell on the branch with Huang Gan, its other grandparent, and apart from Qing Xin. Each seedling receives its own mix from its parents, so a grandchild can sit closer to one side of the family than the other.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cross, grandparents and branches checked in the 2014 table and tree",
+        "evidenceIds": [
+          "EVIDENCE-74AC8EA817282BE694C22CAE",
+          "EVIDENCE-8B5502B6DA6E57CF7FB97269"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jin-xuan:plant",
+    "pageId": "jin-xuan",
+    "sectionKey": "plant",
+    "label": "The bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-xuan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit and where it grows",
+    "text": "Jin Xuan is vigorous and yields well, with rounder leaves than Qing Xin and a yellowish green cast across the field. It stands cold better than Cui Yu but not as well as Qing Xin, so it is mostly a tea of the lower and middle hills. It has also been planted outside Taiwan, where growing and production cost less.",
+    "sourceIds": [
+      "global-tea-hut-2015-03-p3",
+      "hu-taiwan-ssr-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Habit and where it grows",
+        "text": "Jin Xuan is vigorous and yields well, with rounder leaves than Qing Xin and a yellowish green cast across the field. It stands cold better than Cui Yu but not as well as Qing Xin, so it is mostly a tea of the lower and middle hills. It has also been planted outside Taiwan, where growing and production cost less.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cold tolerance and planting abroad quoted from opened sources",
+        "evidenceIds": [
+          "EVIDENCE-A7C731D70ADAB61A5D61253E",
+          "EVIDENCE-FC4613A74780A45F445B4486"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu-da-bai:definition",
+    "pageId": "jinggu-da-bai",
+    "sectionKey": "definition",
+    "label": "Night on one side, moon on the other",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jinggu-da-bai"
+    },
+    "terms": [
+      {
+        "original": "景谷大白茶",
+        "pinyin": "jǐnggǔ dà bái chá",
+        "gloss": "the big white of Jinggu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the name story, legends told as legends.",
+        "text": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu-da-bai:story",
+    "pageId": "jinggu-da-bai",
+    "sectionKey": "story",
+    "label": "One family’s trees",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jinggu-da-bai"
+    },
+    "terms": [
+      {
+        "original": "景谷大白茶",
+        "pinyin": "jǐnggǔ dà bái chá",
+        "gloss": "the big white of Jinggu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "The big white tea comes from Yangta, a village in the hills of Jinggu, and the village gives its trees to one family, the Chens.\n\nIn one telling, Chen Liujiu was on his way home from trading when he came to a grove of tea and picked some of its fruit to plant. In another it was 1840, and the seeds came from the tea country of Mengku, a few dozen of them, hidden in a hollow bamboo carrying pole. When they sprouted, one plant had yellow shoots, unlike the rest. It was moved to the garden beside the house, and the big white tea is said to come from it. Not everyone in the village counts that way. Some of the trees are said to be more than 500 years old.\n\nThey say the tea was rare and prized. It was made in the shape of an ear of grain and handed to the local chieftain, and he sent it on to the emperor under the name White Dragon’s Beard.\n\nMoonlight White is the name of the tea, not the tree. Some say it is for the leaf, dark above and pale below. The other story is that young women picked it and dried it by the light of the moon, with no sun ever touching it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the name story, legends told as legends.",
+        "text": "The big white tea comes from Yangta, a village in the hills of Jinggu, and the village gives its trees to one family, the Chens.\n\nIn one telling, Chen Liujiu was on his way home from trading when he came to a grove of tea and picked some of its fruit to plant. In another it was 1840, and the seeds came from the tea country of Mengku, a few dozen of them, hidden in a hollow bamboo carrying pole. When they sprouted, one plant had yellow shoots, unlike the rest. It was moved to the garden beside the house, and the big white tea is said to come from it. Not everyone in the village counts that way. Some of the trees are said to be more than 500 years old.\n\nThey say the tea was rare and prized. It was made in the shape of an ear of grain and handed to the local chieftain, and he sent it on to the emperor under the name White Dragon’s Beard.\n\nMoonlight White is the name of the tea, not the tree. Some say it is for the leaf, dark above and pale below. The other story is that young women picked it and dried it by the light of the moon, with no sun ever touching it.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jinggu:aroma-why",
     "pageId": "jinggu",
     "sectionKey": "aroma-why",
@@ -762,216 +951,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jingshan-tea:definition",
-    "pageId": "jingshan-tea",
-    "sectionKey": "definition",
-    "label": "A tea that sinks at once",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jingshan",
-        "yuhang",
-        "hangzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "jingshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "徑山茶",
-        "pinyin": "jìngshān chá",
-        "gloss": "Jingshan tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Jingshan is a mountain with an old temple on it, north west of Hangzhou. The leaf is thin and downy and bright green. In the cup it smells of young shoots and tastes fresh, and the wet leaves open out like little flowers.\n\nMost green tea floats for a while. This one goes straight to the bottom, even when the water is poured first and the tea dropped in after.",
-    "sourceIds": [
-      "sohu-jingshan-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Jingshan is a mountain with an old temple on it, north west of Hangzhou. The leaf is thin and downy and bright green. In the cup it smells of young shoots and tastes fresh, and the wet leaves open out like little flowers.\n\nMost green tea floats for a while. This one goes straight to the bottom, even when the water is poured first and the tea dropped in after.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-E936053EE8B7A588A5B22EFB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jingshan-tea:path-story",
-    "pageId": "jingshan-tea",
-    "sectionKey": "path-story",
-    "label": "Stop when you meet a path",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jingshan",
-        "yuhang",
-        "hangzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "jingshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "法欽",
-        "pinyin": "fǎqīn",
-        "gloss": "Faqin"
-      },
-      {
-        "original": "遇徑而止",
-        "pinyin": "yù jìng ér zhǐ",
-        "gloss": "when you meet a path, stop"
-      },
-      {
-        "original": "南浦紹明",
-        "pinyin": "nánpǔ shàomíng",
-        "gloss": "Nanpo Jomyo"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "A monk called Faqin had been told: go down with the stream, and when you meet a path, stop. He came to a mountain called Jingshan. Jing means path. He stopped.\n\nThat was more than twelve hundred years ago. He planted a few tea bushes by the temple to have something to offer the Buddha. After a year or more they’d spread all over the valley.\n\nIt became one of the great temples of China, and in the 1200s Japanese monks came to study there. The names of twenty-six are known. They sat, they learned, and they drank tea the way the monks did, whisked, with incense and a drum and every step in its order. When they went home they did it there too. One of them, Nanpo Jomyo, took back a whole tea stand with its bowls and tools, and seven Chinese books about tea.",
-    "sourceIds": [
-      "sohu-jingshan-2022",
-      "sohu-jingshan-ye-guang-bei-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "A monk called Faqin had been told: go down with the stream, and when you meet a path, stop. He came to a mountain called Jingshan. Jing means path. He stopped.\n\nThat was more than twelve hundred years ago. He planted a few tea bushes by the temple to have something to offer the Buddha. After a year or more they’d spread all over the valley.\n\nIt became one of the great temples of China, and in the 1200s Japanese monks came to study there. The names of twenty-six are known. They sat, they learned, and they drank tea the way the monks did, whisked, with incense and a drum and every step in its order. When they went home they did it there too. One of them, Nanpo Jomyo, took back a whole tea stand with its bowls and tools, and seven Chinese books about tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-C8764EDF21F68FC4FFC9E03E",
-          "EVIDENCE-482D17C1D284814CE1039201",
-          "EVIDENCE-4D763DE50CB6008320303F6A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jingshan-tea:whisk-story",
-    "pageId": "jingshan-tea",
-    "sectionKey": "whisk-story",
-    "label": "More than ten years on one whisk",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jingshan",
-        "yuhang",
-        "hangzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "jingshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶筅",
-        "pinyin": "chá xiǎn",
-        "gloss": "tea whisk"
-      },
-      {
-        "original": "陳金信",
-        "pinyin": "chén jīnxìn",
-        "gloss": "Chen Jinxin"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "One day a buyer from Japan came to Jingshan, a tea mountain near Hangzhou, with a little bamboo whisk, the kind you beat powdered tea with. He showed it to an old bamboo weaver called Chen. Could Chen make one?\n\nChen had been working bamboo for decades and could see nothing hard about it. Of course, he said.\n\nIt took him six years. He gave it to the buyer, and the buyer shook his head.\n\nHis son, Chen Jinxin, worked on it with him. In all it took the two of them more than ten years to make a whisk that was right. Each of its bamboo hairs is thin enough for the light to come through. Tea people all over the world now want one of Chen Jinxin’s.\n\nThe odd thing is that the whisk had come from China in the first place. Eight hundred years ago whisked tea was what people drank on Jingshan. Then China went over to loose leaf, and it was Japan that kept the whisk.",
-    "sourceIds": [
-      "peoples-daily-jingshan-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "One day a buyer from Japan came to Jingshan, a tea mountain near Hangzhou, with a little bamboo whisk, the kind you beat powdered tea with. He showed it to an old bamboo weaver called Chen. Could Chen make one?\n\nChen had been working bamboo for decades and could see nothing hard about it. Of course, he said.\n\nIt took him six years. He gave it to the buyer, and the buyer shook his head.\n\nHis son, Chen Jinxin, worked on it with him. In all it took the two of them more than ten years to make a whisk that was right. Each of its bamboo hairs is thin enough for the light to come through. Tea people all over the world now want one of Chen Jinxin’s.\n\nThe odd thing is that the whisk had come from China in the first place. Eight hundred years ago whisked tea was what people drank on Jingshan. Then China went over to loose leaf, and it was Japan that kept the whisk.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-0ABD24C4B53AB63D0D9CA9DC",
-          "EVIDENCE-99ADAAD341BA5B5572C976ED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jingyang-fu:closing",
-    "pageId": "jingyang-fu",
-    "sectionKey": "closing",
-    "label": "The town that lost its tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "shaanxi"
-      ],
-      "name_any": [
-        "jingyang",
-        "fu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "So Anhua could do it now, and it got better at it. Carrying leaf all the way to Shaanxi to press it, and then carrying it on, now looked like a waste. In 1958 the government closed the Fu tea factory in Shaanxi and gave all the work to Hunan.\n\nFor more than fifty years nobody in Jingyang made the tea the town was known for. Then people there began again, and in 2011 Shaanxi put the craft on its list of things worth keeping. Now there is a whole Fu tea quarter near the town, and the district makes about 3,600 tonnes a year. The leaf still has to come from somewhere else.",
-    "sourceIds": [
-      "xinhua-jingyang-fu-2023",
-      "xinhua-jingyang-history-2011"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "So Anhua could do it now, and it got better at it. Carrying leaf all the way to Shaanxi to press it, and then carrying it on, now looked like a waste. In 1958 the government closed the Fu tea factory in Shaanxi and gave all the work to Hunan.\n\nFor more than fifty years nobody in Jingyang made the tea the town was known for. Then people there began again, and in 2011 Shaanxi put the craft on its list of things worth keeping. Now there is a whole Fu tea quarter near the town, and the district makes about 3,600 tonnes a year. The leaf still has to come from somewhere else.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-65E2DF5354F59CD62B8DD2E7",
-          "EVIDENCE-CF8CC9A81CEDE449F8FF08CC",
-          "EVIDENCE-C5E5A849AA596CADAAD58D88"
-        ]
       }
     ],
     "pageVisibility": "public"

@@ -5,6 +5,168 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "guiping-xishan:common-impressions",
+    "pageId": "guiping-xishan",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guiping-xishan:definition",
+    "pageId": "guiping-xishan",
+    "sectionKey": "definition",
+    "label": "A tea grown among boulders",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "西山",
+        "pinyin": "xīshān",
+        "gloss": "West Hill"
+      },
+      {
+        "original": "桂平",
+        "pinyin": "guìpíng",
+        "gloss": "Guiping"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
+    "sourceIds": [
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-432F91CAC94141E8E74EFA4B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guiping-xishan:nuns-story",
+    "pageId": "guiping-xishan",
+    "sectionKey": "nuns-story",
+    "label": "The nuns who borrowed hoes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "宽能",
+        "pinyin": "kuānnéng",
+        "gloss": "Kuanneng"
+      },
+      {
+        "original": "昌慧",
+        "pinyin": "chānghuì",
+        "gloss": "Changhui"
+      },
+      {
+        "original": "洗石庵",
+        "pinyin": "xǐshí ān",
+        "gloss": "Stone Washing Convent"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
+    "sourceIds": [
+      "netease-xishan-letters-2025",
+      "netease-xishan-nuns-2025",
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety three. The convent is still known for its tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E410B903C304FE65B014687C",
+          "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
+          "EVIDENCE-487F3112215303DB52C6A9EC",
+          "EVIDENCE-4C0700F533871F69D7164493"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E410B903C304FE65B014687C",
+          "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
+          "EVIDENCE-487F3112215303DB52C6A9EC",
+          "EVIDENCE-4C0700F533871F69D7164493"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "gunpowder:definition",
     "pageId": "gunpowder",
     "sectionKey": "definition",
@@ -796,156 +958,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:shade-why",
-    "pageId": "gyokuro",
-    "sectionKey": "shade-why",
-    "label": "What the dark does",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [
-      {
-        "original": "覆い香",
-        "pinyin": "ooika",
-        "gloss": "covering aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "shading chemistry, measured values from one review",
-    "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "shading chemistry, measured values from one review",
-        "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tables 3 and 5 read: 31 against 20.4 theanine, 53 against 67.5 EGCG, 35 against 31 caffeine",
-        "evidenceIds": [
-          "EVIDENCE-83F1532731FE7E1843E1415E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ha-gu-lao:definition",
-    "pageId": "ha-gu-lao",
-    "sectionKey": "definition",
-    "label": "The toad",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ha-gu-lao"
-    },
-    "terms": [
-      {
-        "original": "蛤古捞",
-        "pinyin": "ha gu lao",
-        "gloss": "toad, in local speech"
-      }
-    ],
-    "rev": 3,
-    "scope": "Name and what is not agreed",
-    "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and what is not agreed",
-        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the toad; the reasons and scents differ and the page says so",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Name and what is not agreed",
-        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: a summary of Huang Bai Zi's book gives the second name",
-        "evidenceIds": []
-      },
-      {
-        "rev": 3,
-        "origin": "approved",
-        "scope": "Name and what is not agreed",
-        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian's correction, 2026-12-29: the name is duck shit, not duck dung. Only that word changed.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hadong-tea:belly-story",
-    "pageId": "hadong-tea",
-    "sectionKey": "belly-story",
-    "label": "“It wets my belly”",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea",
-        "south korea",
-        "hadong"
-      ],
-      "name_any": [
-        "hadong",
-        "hwagae",
-        "jirisan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "眞鑑",
-        "pinyin": "jingam",
-        "gloss": "Jingam"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Above the tea valley of Hadong, in the south of Korea, there is a temple called Ssanggyesa. A monk named Jingam lived there in the 800s, and people came to him with presents. Some brought tea from China.\n\nIn those days you ground tea to powder before you boiled it. Jingam put it in a stone pot whole and boiled it like that.\n\n“I don’t know what it tastes like,” he said. “It wets my belly.”\n\nThey carved that on his memorial stone.",
-    "sourceIds": [
-      "liu-mingshan-korea-tea-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Above the tea valley of Hadong, in the south of Korea, there is a temple called Ssanggyesa. A monk named Jingam lived there in the 800s, and people came to him with presents. Some brought tea from China.\n\nIn those days you ground tea to powder before you boiled it. Jingam put it in a stone pot whole and boiled it like that.\n\n“I don’t know what it tastes like,” he said. “It wets my belly.”\n\nThey carved that on his memorial stone.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-86AF72008FF4094458CD1BF7"
-        ]
       }
     ],
     "pageVisibility": "public"

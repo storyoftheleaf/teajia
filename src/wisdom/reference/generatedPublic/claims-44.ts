@@ -3,6 +3,71 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "sencha:definition",
+    "pageId": "sencha",
+    "sectionKey": "definition",
+    "label": "What sencha is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "煎茶",
+        "pinyin": "sencha",
+        "gloss": "simmered or infused tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "name, process family, share of production, difference from matcha and gyokuro",
+    "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-sencha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sencha:history",
+    "pageId": "sencha",
+    "sectionKey": "history",
+    "label": "A way of rolling from 1738",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "永谷宗円",
+        "pinyin": "Nagatani Soen",
+        "gloss": "Uji tea maker credited with the method"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin of the rolling method and mechanisation",
+    "text": "Before the 18th century most of the tea made in Japan was tencha, the leaf that is ground for matcha. In 1738 Nagatani Soen, of Ujitawara near Uji, introduced the method of rolling steamed leaf that sencha still follows, so that whole leaf gave its flavour to hot water. Infused tea was then in fashion among people drawn to Chinese letters and arts. Hand rolling split into many schools, and rolling machines, the first of them in 1896, slowly took over the work.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "sencha:making",
     "pageId": "sencha",
     "sectionKey": "making",
@@ -885,77 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
     "sourceIds": [
       "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shi-da-cha:strains",
-    "pageId": "shi-da-cha",
-    "sectionKey": "strains",
-    "label": "Named strains inside it",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Five selections compared in one study.",
-    "text": "Because it comes from seed, Shi Da Cha is many kinds of bush, and growers and researchers have drawn lines out of it. A 2023 study compared five: Gao Jia Zao, Huang Zhong, Guang Yang Zao and Shi Da Cha numbers 2 and 6. They are not all close relatives. In the family tree Gao Jia Zao and Huang Zhong sat near two outside varieties used for comparison, while the other three stood well apart.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shifeng-mountain-hangzhou:dragon-king-history",
-    "pageId": "shifeng-mountain-hangzhou",
-    "sectionKey": "dragon-king-history",
-    "label": "A drought and a dragon",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shifeng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The naming legend.",
-    "text": "The story told under Lion Peak begins with drought. Villagers climbed to a well below the peak, believed to reach the underground sea where the dragons lived, and promised the dragon king that they would return each season if he sent rain. He sent a blue dragon to shake the sky with thunder, the rain came, and the tea took the name Dragon Well. It is a legend, and it is how the place likes to explain itself.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shifeng-mountain-hangzhou:flat-leaf-history",
-    "pageId": "shifeng-mountain-hangzhou",
-    "sectionKey": "flat-leaf-history",
-    "label": "Leaves in the emperor's clothing",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shifeng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "胡公庙",
-        "pinyin": "Hu Gong Miao",
-        "gloss": "temple of Lord Hu"
-      }
-    ],
-    "rev": 1,
-    "scope": "The legend of the flat shape and the eighteen bushes.",
-    "text": "The Qing emperor Qianlong is the other name tied to the hill, through the eighteen bushes at the Hugong temple below the peak. One legend says he was picking there when word came that his mother was ill. He pushed the leaves into his clothing and hurried to Beijing, where they arrived pressed flat, and the flat shape of pan fired Longjing is said to honour that handful. The bushes are still shown, though many local people doubt that they are the originals.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "wikipedia-longjing-en"
     ],
     "reviewState": "approved"
   }

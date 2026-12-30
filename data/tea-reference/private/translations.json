@@ -61835,6 +61835,332 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "wikisource-qingbai-leichao-105",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Classified Anthology of Qing Anecdotes, on Chinese Wikisource",
+        "publisher_role_label": "Collected anecdotes",
+        "title": "A rich man who loved gongfu tea",
+        "url": "https://zh.wikisource.org/zh-hant/%E6%B8%85%E7%A8%97%E9%A1%9E%E9%88%94/105",
+        "published_date": "1916"
+      },
+      "original_title": "A rich man who loved gongfu tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CD98EFE0DD71F406C4A9E36C",
+          "locator": {
+            "heading": "The new pot",
+            "section": "The new pot",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cd98efe0dd71f406c4a9e36c7b5ee24709fa746752153f18a01ef470b762f143",
+          "uses": [
+            {
+              "page_id": "guangdong",
+              "section_key": "beggar-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-04BD62C39355894F662714CA",
+          "locator": {
+            "heading": "Half",
+            "section": "Half",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "04bd62c39355894f662714cac444b847aa748a4260c9f1dcccae5dd7d74eb890",
+          "uses": [
+            {
+              "page_id": "guangdong",
+              "section_key": "beggar-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sanlian-anxi-duck-2010",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sanlian Life Week, on Sina",
+        "publisher_role_label": "Magazine report",
+        "title": "The secret of Anxi Tieguanyin, part one",
+        "url": "https://blog.sina.com.cn/s/blog_61409fb70100i4uh.html",
+        "published_date": "2010-05-07"
+      },
+      "original_title": "安溪铁观音的“音韵”密码（一）",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5EE4D0447D81907431C14C82",
+          "locator": {
+            "heading": "Caught",
+            "section": "Caught",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5ee4d0447d81907431c14c8262ef5ab51bd2c9991bc9c32124a98e6d3a79d98d",
+          "uses": [
+            {
+              "page_id": "anxi",
+              "section_key": "duck-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0EBBDEF4619CEE718CE20D80",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0ebbdef4619cee718ce20d800ffb587a576f4d8c395cdceb9aba23f6bf96121d",
+          "uses": [
+            {
+              "page_id": "anxi",
+              "section_key": "duck-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-dong-ding",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Dong Ding oolong",
+        "url": "https://zh.wikipedia.org/wiki/%E5%87%8D%E9%A0%82%E7%83%8F%E9%BE%8D%E8%8C%B6",
+        "published_date": "2026"
+      },
+      "original_title": "Dong Ding oolong",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-AA815E101000063ED70EED47",
+          "locator": {
+            "heading": "The potatoes",
+            "section": "The potatoes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "aa815e101000063ed70eed47e1733f18d60858ffdf2788062df6138b4fc85437",
+          "uses": [
+            {
+              "page_id": "lugu",
+              "section_key": "contest-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-59E7F7B02D6832D600039C5C",
+          "locator": {
+            "heading": "The price",
+            "section": "The price",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "59e7f7b02d6832d600039c5c261593378850f44b7af7af1aeb2244e5c864f186",
+          "uses": [
+            {
+              "page_id": "lugu",
+              "section_key": "contest-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "chinanews-last-mother-tree-2007",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China News Service",
+        "publisher_role_label": "News report",
+        "title": "The last tea of the Da Hong Pao mother trees goes to the National Museum",
+        "url": "https://www.chinanews.com.cn/cul/news/2007/10-12/1046894.shtml",
+        "published_date": "2007-10-12"
+      },
+      "original_title": "绝版大红袍母树茶叶典藏中国国家博物馆",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B54C76409116ED20492565BF",
+          "locator": {
+            "heading": "The last picking",
+            "section": "The last picking",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b54c76409116ed20492565bf5e778adb343554fdba6f919b7d8703420f4e4a9f",
+          "uses": [
+            {
+              "page_id": "mother-tree",
+              "section_key": "museum-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5E97AE50FD92170002742254",
+          "locator": {
+            "heading": "The first modern tea",
+            "section": "The first modern tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5e97ae50fd921700027422549f7d5b340061f982be242bd08288e643746c9f52",
+          "uses": [
+            {
+              "page_id": "mother-tree",
+              "section_key": "museum-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "peoples-daily-anhua-road-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People’s Daily Overseas Edition",
+        "publisher_role_label": "News report",
+        "title": "Looking for the tea horse road in the Xuefeng mountains",
+        "url": "https://paper.people.com.cn/hwbwap/html/2021-12/20/content_25894531.htm",
+        "published_date": "2021-12-20"
+      },
+      "original_title": "雪峰山里探茶马古道",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-041C0B44E6D3DFDC984BAC3C",
+          "locator": {
+            "heading": "The drownings",
+            "section": "The drownings",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "041c0b44e6d3dfdc984bac3c4beb1d6ec1fb9ed15d66aa2b1cc4b39c671e7f65",
+          "uses": [
+            {
+              "page_id": "anhua",
+              "section_key": "bridge-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EC79500BEB59CAA9514385C0",
+          "locator": {
+            "heading": "The keeper",
+            "section": "The keeper",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ec79500beb59caa9514385c075369a948b8c7e51a9d9cb1ac17c796c850113ee",
+          "uses": [
+            {
+              "page_id": "anhua",
+              "section_key": "bridge-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4C5E027DB388D6688DA8EE4C",
+          "locator": {
+            "heading": "The store",
+            "section": "The store",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4c5e027db388d6688da8ee4ccbf90b4f004e8a3903e246bdfe5133dfc2434e2d",
+          "uses": [
+            {
+              "page_id": "anhua-dark",
+              "section_key": "brother-in-law-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "thepaper-mao-letter-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Jiangxi Daily, on The Paper",
+        "publisher_role_label": "Letter, with notes",
+        "title": "Don’t have any big hopes: a letter of 9 October 1949",
+        "url": "https://www.thepaper.cn/newsDetail_forward_4662837",
+        "published_date": "2019-10-12"
+      },
+      "original_title": "不要有任何奢望，一切按正常规矩办理",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C93303682BE8889E1226498E",
+          "locator": {
+            "heading": "The letter",
+            "section": "The letter",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c93303682be8889e1226498ef0cf34c054f0fbe44e0a1983cd2cd64d0fa054ef",
+          "uses": [
+            {
+              "page_id": "anhua-dark",
+              "section_key": "brother-in-law-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-yang-kaizhi",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "NetEase",
+        "publisher_role_label": "History article",
+        "title": "Yang Kaizhi and his sister’s children",
+        "url": "https://www.163.com/dy/article/L60QUR7F0556KBA0.html",
+        "published_date": "2026-09-06"
+      },
+      "original_title": "1931年杨开智舍命保护毛岸英，建国后想谋工作，毛主席却说：不要奢望",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F2961168096BE146C6C0B3BB",
+          "locator": {
+            "heading": "Yang Kaihui",
+            "section": "Yang Kaihui",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f2961168096be146c6c0b3bb04d1d8079a398435a2dfeca6c23d6b359196c817",
+          "uses": [
+            {
+              "page_id": "anhua-dark",
+              "section_key": "brother-in-law-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -78136,6 +78462,227 @@
       },
       "original": "福建省外贸茶叶公司把“仿白白茶”改为“轻揉捻白茶”，最后更名为新工艺白茶",
       "english": "The export company changed “imitation white tea” to “lightly rolled white tea”, and in the end to new craft white tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-CD98EFE0DD71F406C4A9E36C",
+      "source_id": "wikisource-qingbai-leichao-105",
+      "locator": {
+        "heading": "The new pot",
+        "section": "The new pot",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶固佳矣，惜未極醇厚，蓋壺太新故也",
+      "english": "The tea is good, but it isn’t quite full and round, because the pot is too new.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-04BD62C39355894F662714CA",
+      "source_id": "wikisource-qingbai-leichao-105",
+      "locator": {
+        "heading": "Half",
+        "section": "Half",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "此壺實值三千金，今當售半與君",
+      "english": "This pot is worth three thousand. I’ll sell you half of it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5EE4D0447D81907431C14C82",
+      "source_id": "sanlian-anxi-duck-2010",
+      "locator": {
+        "heading": "Caught",
+        "section": "Caught",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在漳州被抓到两次，还被罚劳动3天",
+      "english": "In Zhangzhou he was caught twice, and made to do three days of labour.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0EBBDEF4619CEE718CE20D80",
+      "source_id": "sanlian-anxi-duck-2010",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "潦草的“鸭母”二字会不会是“陈双”呢",
+      "english": "Could that scrawled “mother duck” be “Chen Shuang”?",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-AA815E101000063ED70EED47",
+      "source_id": "wikipedia-zh-dong-ding",
+      "locator": {
+        "heading": "The potatoes",
+        "section": "The potatoes",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶農須在茶樹中間種番薯才能勉強過活",
+      "english": "The farmers had to plant sweet potatoes between the tea bushes to get by.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-59E7F7B02D6832D600039C5C",
+      "source_id": "wikipedia-zh-dong-ding",
+      "locator": {
+        "heading": "The price",
+        "section": "The price",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "冠軍茶竟喊價五千元一斤",
+      "english": "The winning tea was priced at five thousand dollars a jin.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B54C76409116ED20492565BF",
+      "source_id": "chinanews-last-mother-tree-2007",
+      "locator": {
+        "heading": "The last picking",
+        "section": "The last picking",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "二00五年五月三日采自大红袍母树",
+      "english": "Picked from the Da Hong Pao mother trees on 3 May 2005.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5E97AE50FD92170002742254",
+      "source_id": "chinanews-last-mother-tree-2007",
+      "locator": {
+        "heading": "The first modern tea",
+        "section": "The first modern tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "武夷山大红袍母树茶叶由此成为它收藏的首份现代茶叶",
+      "english": "So the tea of the Wuyi mother trees became the first modern tea in its collection.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-041C0B44E6D3DFDC984BAC3C",
+      "source_id": "peoples-daily-anhua-road-2021",
+      "locator": {
+        "heading": "The drownings",
+        "section": "The drownings",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在暴风雨中仍命船家渡河，不乏船倾人亡",
+      "english": "In a storm they still ordered the boatmen across, and boats overturned and people died.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-EC79500BEB59CAA9514385C0",
+      "source_id": "peoples-daily-anhua-road-2021",
+      "locator": {
+        "heading": "The keeper",
+        "section": "The keeper",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "从爷爷辈起，就在这儿当守桥人。除了守桥，主要是给过路的行人烧茶",
+      "english": "They have been bridge keepers here since his grandfather’s time. Besides keeping the bridge, the work was mostly boiling tea for people passing by.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4C5E027DB388D6688DA8EE4C",
+      "source_id": "peoples-daily-anhua-road-2021",
+      "locator": {
+        "heading": "The store",
+        "section": "The store",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "时任中国茶叶公司安化支公司副经理的杨开智，为保证茶叶储存，将“百年木仓”原双屋脊背靠式结构改造成如今有防火山墙的单屋脊整体结构",
+      "english": "Yang Kaizhi, then deputy manager of the Anhua branch of the China Tea Company, turned the “hundred year wooden store” from two roofs back to back into one, with fire walls, to keep the tea well.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F2961168096BE146C6C0B3BB",
+      "source_id": "netease-yang-kaizhi",
+      "locator": {
+        "heading": "Yang Kaihui",
+        "section": "Yang Kaihui",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1930年11月14日，杨开慧在长沙浏阳门外识字岭遇害，年仅29岁",
+      "english": "On 14 November 1930 Yang Kaihui was killed at Shiziling, outside the Liuyang Gate in Changsha. She was only 29.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C93303682BE8889E1226498E",
+      "source_id": "thepaper-mao-letter-2019",
+      "locator": {
+        "heading": "The letter",
+        "section": "The letter",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "不要有任何奢望，不要来京",
+      "english": "Don’t have any big hopes, and don’t come to Beijing.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

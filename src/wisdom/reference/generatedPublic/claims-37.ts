@@ -3,6 +3,107 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "nanshan-bai-mao:definition",
+    "pageId": "nanshan-bai-mao",
+    "sectionKey": "definition",
+    "label": "White hair tea from the jasmine town",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "nanshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "南山白毛茶",
+        "pinyin": "nánshān bái máo chá",
+        "gloss": "South Hill white hair tea"
+      },
+      {
+        "original": "横州",
+        "pinyin": "héngzhōu",
+        "gloss": "Hengzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hengzhou, in the south of Guangxi, is where China grows most of its jasmine. It has an older tea of its own, and this is it. The leaf is small and curled, with white down on the back, and people find lotus in its scent.\n\nIt grows on Nanshan, South Hill, around a temple.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nanshan-bai-mao:emperor-story",
+    "pageId": "nanshan-bai-mao",
+    "sectionKey": "emperor-story",
+    "label": "The emperor who may have got away",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "nanshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "建文",
+        "pinyin": "jiànwén",
+        "gloss": "the emperor Jianwen"
+      },
+      {
+        "original": "应天寺",
+        "pinyin": "yìngtiān sì",
+        "gloss": "Yingtian Temple"
+      },
+      {
+        "original": "圣种",
+        "pinyin": "shèng zhǒng",
+        "gloss": "sacred seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1402 the Ming emperor Jianwen lost his throne to his uncle. The uncle’s army came into Nanjing and the palace burned down. Three bodies were found, and people were told they were the emperor, his wife and their son. But the rumours began at once, and for centuries there were stories that he had slipped out, dressed as a monk, and was living quietly somewhere far away.\n\nHengzhou says it was here. The story goes that he lived fifteen years in the temple on Nanshan and planted seven tea bushes he had carried with him. The temple is named Yingtian, answering heaven, and the tea is still called the sacred seed.\n\nEarly this century there were six or seven old trees beside the temple, with trunks as thick as a bowl. Nobody seems to have tested how old they were. In 2003 the county’s farm office sawed the trunks down, hoping that new shoots would give it young plants to grow.",
+    "sourceIds": [
+      "wikipedia-jianwen"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nanshan-bai-mao:medal",
+    "pageId": "nanshan-bai-mao",
+    "sectionKey": "medal",
+    "label": "The medal from a fair that wasn’t there",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "nanshan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Almost every account of this tea says it won a silver medal in Panama in 1822. No trace turns up of a fair in Panama that year, and the canal was nearly a century away. The fair everyone knows is San Francisco’s in 1915, to celebrate the new canal, and the tea is said to have won there too. It looks as if one story has been told twice.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "nantou:altitude-bands",
     "pageId": "nantou",
     "sectionKey": "altitude-bands",
@@ -841,115 +942,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "public Tea Wisdom page",
     "text": "In a Dong house in Sanjiang you can’t have just one bowl. One is an insult. Three is the least a guest can drink.\n\nThe hostess fills the bowls and passes them round, and as soon as yours is empty it is filled again. To say you have had enough, you lay your chopstick across the top. Leave it anywhere else and another bowl is coming.\n\nIt really is one chopstick. In the old days a guest was given just one, to say that everyone at the fire was of one heart.\n\nAt New Year there are four bowls, and they have names. The first is empty, just the broth with its puffed rice. The second is round, with little rice balls in it. The third is square, with pieces of rice cake. The fourth is sweet.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "oil-tea:other-oil-tea",
-    "pageId": "oil-tea",
-    "sectionKey": "other-oil-tea",
-    "label": "The other oil tea",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "oil-tea"
-    },
-    "terms": [
-      {
-        "original": "油茶",
-        "pinyin": "yóuchá",
-        "gloss": "oil tea, and also the oil camellia"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The same two characters also name a tree. It is a camellia, a cousin of the tea bush, grown for its big oily seeds. Sanjiang has more than 41,000 hectares of it, far more than it has tea. So a bottle marked oil tea is cooking oil, and it is often what the leaves for the bowl are fried in.",
-    "sourceIds": [
-      "economic-daily-sanjiang-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "oku-yutaka:definition",
-    "pageId": "oku-yutaka",
-    "sectionKey": "definition",
-    "label": "What Oku Yutaka is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "oku-yutaka"
-    },
-    "terms": [
-      {
-        "original": "おくゆたか",
-        "pinyin": "Oku Yutaka",
-        "gloss": "cultivar name; oku marks a late plant"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      },
-      {
-        "original": "ゆたかみどり",
-        "pinyin": "Yutakamidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, season, station, year, share",
-    "text": "Oku Yutaka is a Japanese green tea cultivar that comes into bud later than Yabukita, so it is picked some days after the main spring crop. Oku, at the front of a cultivar name, marks a late plant, and yutaka is taken from its parent Yutakamidori. It was bred at the Kanaya tea research station in Shizuoka and registered in 1983. It is a small planting, under 1% of the tea ground in Japan.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "oku-yutaka:parentage",
-    "pageId": "oku-yutaka",
-    "sectionKey": "parentage",
-    "label": "An early mother, a late child",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "oku-yutaka"
-    },
-    "terms": [
-      {
-        "original": "ゆたかみどり",
-        "pinyin": "Yutakamidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "The recorded cross",
-    "text": "Its mother is Yutakamidori, the early cultivar widely grown in Kagoshima, and its father a breeding line known by the number F1NN8. So one of Japan's early budding plants is the mother of a late one. Through Yutakamidori it is a grandchild of Asatsuyu, the cultivar known for a sweet, savoury cup close to gyokuro.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "oku-yutaka:uses",
-    "pageId": "oku-yutaka",
-    "sectionKey": "uses",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "oku-yutaka"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made from it",
-    "text": "Oku Yutaka goes mostly into sencha, and also into matcha. People speak of a sweet aroma and a deep, rich taste. Because it is ready after Yabukita, it lets a grower carry the good spring picking on for longer.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33"
-    ],
     "reviewState": "approved"
   }
 ];

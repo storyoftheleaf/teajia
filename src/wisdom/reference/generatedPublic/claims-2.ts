@@ -312,6 +312,37 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "anhua-dark:brother-in-law-story",
+    "pageId": "anhua-dark",
+    "sectionKey": "brother-in-law-story",
+    "label": "A letter from his brother-in-law",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "杨开智",
+        "pinyin": "yáng kāizhì",
+        "gloss": "Yang Kaizhi"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Anhua dark tea gets better in storage, so it needs a good place to lie. One of the old wooden stores is still in use at a factory in Anhua. The man who rebuilt it in 1950 was Yang Kaizhi, and there is a story to how he came to be there.\n\nHis sister, Yang Kaihui, was the wife of Mao Zedong. In 1930 Mao’s enemies arrested her and killed her. She was twenty-nine. In 1949 Mao took power, and Yang wrote to him. Could he have a post in Beijing, or a better one at home?\n\nMao’s answer is dated 9 October, and it’s short. Stay in Hunan and wait for work that suits what you can do. Don’t have any big hopes, and don’t come to Beijing. Take whatever job the province gives you, and don’t make things hard for the government.\n\nBy the next year he was in Anhua, second in charge of the state tea company there, turning two old roofs into one so that the tea would stay dry.",
+    "sourceIds": [
+      "netease-yang-kaizhi",
+      "peoples-daily-anhua-road-2021",
+      "thepaper-mao-letter-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "anhua-dark:common-impressions",
     "pageId": "anhua-dark",
     "sectionKey": "common-impressions",
@@ -536,6 +567,34 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Anhua dark tea style kit",
     "text": "A roll is packed into its basket and pressed tight by treading and twisting with long bars, then left to dry slowly in sun and night air for weeks rather than in a dryer. Rolls are usually kept whole to age, and reach drinkers later as slices, discs or small cut pieces, since a whole roll is far too big to buy or brew.",
     "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua:bridge-story",
+    "pageId": "anhua",
+    "sectionKey": "bridge-story",
+    "label": "The bridge the tea paid for",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "永锡桥",
+        "pinyin": "yǒngxī qiáo",
+        "gloss": "Yongxi Bridge"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The tea of Anhua left the mountains on horses, and the horse men were always in a hurry. At Xitan they had to cross a river. It rains a lot there. When the water was high they made the boatmen take them over anyway, and sometimes the boat turned over and people died.\n\nIn 1878 the tea merchants asked people for money, and nine townships gave. They built a bridge of wood more than eighty metres long, with a roof over it, and not one nail in it. The names of the people who paid are cut into stones beside it.\n\nThe horses are long gone, but the bridge is still in use, and in 2021 it still had its keeper. His name is Tao Yongguang, and his family have done it since his grandfather’s time. Mostly the work was boiling tea for anyone who came by. The little house where they gave it out is his shop now.",
+    "sourceIds": [
+      "peoples-daily-anhua-road-2021"
+    ],
     "reviewState": "approved"
   },
   {
@@ -887,69 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "peoples-daily-anji-2013",
       "xinhua-huangdu-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anji-bai-cha:definition",
-    "pageId": "anji-bai-cha",
-    "sectionKey": "definition",
-    "label": "A white leaf, a green tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "anji-bai-cha"
-    },
-    "terms": [
-      {
-        "original": "白叶一号",
-        "pinyin": "Bai Ye Yi Hao",
-        "gloss": "White Leaf No. 1"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity and the name",
-    "text": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family.",
-    "sourceIds": [
-      "anji-bai-cha-wikipedia-zh",
-      "xu-anji-acetylome-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anji-bai-cha:family-story",
-    "pageId": "anji-bai-cha",
-    "sectionKey": "family-story",
-    "label": "Divide the family, not the tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "anji-bai-cha"
-    },
-    "terms": [
-      {
-        "original": "桂",
-        "pinyin": "guì",
-        "gloss": "Gui, osmanthus"
-      },
-      {
-        "original": "分家不分茶",
-        "pinyin": "fēn jiā bù fēn chá",
-        "gloss": "divide the family, not the tea"
-      },
-      {
-        "original": "石女茶",
-        "pinyin": "shí nǚ chá",
-        "gloss": "stone maiden tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "There’s one old white tea bush in the hills of Anji, and a family who lived beside it. Their story goes like this.\n\nIn the 1700s or a little before, their people were called Zhao and lived in Huizhou, over the mountains. One of them was an official and fell from favor, and everybody was to be punished for it. One man was away from home that day, so he lived. He ran. On the road some officers stopped him and asked his name. He didn’t dare say Zhao. There was an osmanthus tree beside the road, in flower. The word for osmanthus is gui. My name is Gui, he said.\n\nHe hid in the hills above Daxi. In spring he saw that two of the wild tea bushes behind his house had come up white as jade, a big one and a small one. He married up there and had children, and the family has been called Gui for more than ten generations.\n\nThey had one rule: we can divide the family, but we don’t divide the tea. There was never much of it, so it was for guests. They tried to grow more. The bush flowered but hardly ever set seed, and when it did, the seedlings came up green. So people called it shi nü cha, stone maiden tea, after the old word for a woman who can’t have children.\n\nThen somebody dug up the small one to plant it somewhere else, and it died. That left one.",
-    "sourceIds": [
-      "sohu-anji-white-story-2018"
     ],
     "reviewState": "approved"
   }

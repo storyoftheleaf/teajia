@@ -3,6 +3,115 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "osmanthus-scented:history",
+    "pageId": "osmanthus-scented",
+    "sectionKey": "history",
+    "label": "A Ming recipe",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "osmanthus-scented"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "flower scenting in Ming manuals",
+    "text": "A sixteenth century tea manual already explains it. Osmanthus blossoms were stripped of stems and sepals and laid in a ceramic jar in turns with tea, three parts tea to one of flower. The jar was sealed with paper and bamboo leaves and heated in a pot of water, and the tea was then cooled and roasted dry. Before that the picture is less clear. The Song perfumed some fine teas with camphor, musk and other aromatics, but may not have had flower tea as such.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p21",
+      "wikipedia-zh-huacha"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "osmanthus-scented:living-flower-why",
+    "pageId": "osmanthus-scented",
+    "sectionKey": "living-flower-why",
+    "label": "The flower is still working",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "osmanthus-scented"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Osmanthus red tea scented at different leaf moisture levels",
+    "text": "A picked blossom is not a sachet of fixed perfume. It is alive for a while, and it goes on giving off scent as long as its cells stay sound. A 2026 study asked what the tea does to it. Very dry tea, at 5 to 10 percent moisture, pulled water from the flowers, so their cells shrank and their pores closed. Very wet tea, at 45 percent, burst cells and clogged the leaf's own pores. At 25 percent the flowers stayed sound longer and kept giving off scent, and the finished tea smelled stronger and kept its scent longer, with more beta ionone, one of the main molecules in osmanthus. Good scenting is a balance between two plants, and not only a matter of the leaf soaking up whatever is near.",
+    "sourceIds": [
+      "osmanthus-moisture-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "osmanthus-scented:making",
+    "pageId": "osmanthus-scented",
+    "sectionKey": "making",
+    "label": "Scenting, yin zhi",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "osmanthus-scented"
+    },
+    "terms": [
+      {
+        "original": "窨制",
+        "pinyin": "yin zhi",
+        "gloss": "scenting tea with flowers"
+      }
+    ],
+    "rev": 1,
+    "scope": "The scenting process, with one 2026 study of osmanthus red tea",
+    "text": "The Chinese word for scenting is yin zhi. The base may be green, red, white or oolong tea. In one recent account of osmanthus red tea, the tea was dried again, mixed with blossom, aired partway through and left to go on scenting, then dried and the flowers taken out. The round can be repeated. That 2026 study scored its tea highest with two rounds, about five parts tea to one of flowers, and roughly 17 hours of contact.",
+    "sourceIds": [
+      "osmanthus-black-2026",
+      "wikipedia-zh-huacha"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "osmanthus-scented:natural-why",
+    "pageId": "osmanthus-scented",
+    "sectionKey": "natural-why",
+    "label": "Osmanthus smell without osmanthus",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "osmanthus-scented"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "beta ionone in osmanthus and in tea; natural aroma against scenting",
+    "text": "A tea can smell of osmanthus without having met the flower. Part of the reason is a shared molecule. Beta ionone forms when an enzyme splits beta carotene, an orange plant pigment, and it is a main part of the scent of sweet osmanthus. The same compound plays an essential part in the aroma of green and black teas, because a nose catches it at very low levels. A tea described as osmanthus like may therefore owe the note to its own leaf, while an osmanthus tea has rested with blossom. The words on a label do not always make clear which is meant.",
+    "sourceIds": [
+      "beta-ionone-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "osmanthus-scented:notice",
+    "pageId": "osmanthus-scented",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "osmanthus-scented"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general impressions of osmanthus scented tea",
+    "text": "People often notice floral and fruity notes on top of the tea, with a sweetness that leans towards honey. In scented red tea, bitterness can soften as the rounds are repeated. A few tiny yellow flowers are sometimes left among the leaves.",
+    "sourceIds": [
+      "osmanthus-black-2026",
+      "osmanthus-longjing-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "pasha:against-neighbours",
     "pageId": "pasha",
     "sectionKey": "against-neighbours",
@@ -840,107 +949,6 @@ export const PART: readonly PublicClaim[] = [
       "gth-north-2016",
       "hsieh-lowp-2014",
       "li-water-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:water-why",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water-why",
-    "label": "Less phosphorus, same harvest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One fertiliser trial in the Feitsui watershed",
-    "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
-    "sourceIds": [
-      "hsieh-lowp-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:where-it-is",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "where-it-is",
-    "label": "Where Pinglin is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北势溪",
-        "pinyin": "Bei Shi Xi",
-        "gloss": "north stream"
-      },
-      {
-        "original": "文山",
-        "pinyin": "Wen Shan",
-        "gloss": "old district name covering Pinglin and neighbours"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and the Wenshan name",
-    "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
-    "sourceIds": [
-      "gth-north-2016",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pingyang-huang-tang:definition",
-    "pageId": "pingyang-huang-tang",
-    "sectionKey": "definition",
-    "label": "Yellow three times",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "pingyang",
-        "wenzhou"
-      ],
-      "name_any": [
-        "huang tang",
-        "pingyang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "平陽黃湯",
-        "pinyin": "píngyáng huáng tāng",
-        "gloss": "Pingyang yellow soup"
-      },
-      {
-        "original": "九烘九悶",
-        "pinyin": "jiǔ hōng jiǔ mèn",
-        "gloss": "nine warmings, nine closings"
-      },
-      {
-        "original": "悶黃",
-        "pinyin": "mèn huáng",
-        "gloss": "closing the leaf up warm until it yellows"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The name means Pingyang yellow soup, and soup is just the old word for the liquor. The leaf is small, a bud with one or two leaves, thin and tight. The dry leaf is yellow, the cup is the color of apricots and the wet leaf is a soft yellow too. It smells of young sweet corn.\n\nYellow tea is green tea that has been shut up warm and damp until it turns. Most makers do that once or a few times. Here one maker does it nine times, warming the leaf over the fire and then closing it up again, nine rounds in all.",
-    "sourceIds": [
-      "netease-pingyang-2022",
-      "sohu-pingyang-visit-2023"
     ],
     "reviewState": "approved"
   }

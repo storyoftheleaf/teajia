@@ -3,6 +3,129 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "tangerine-peel:definition",
+    "pageId": "tangerine-peel",
+    "sectionKey": "definition",
+    "label": "The fruit is what they throw away",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tangerine-peel"
+    },
+    "terms": [
+      {
+        "original": "陳皮",
+        "pinyin": "chén pí",
+        "gloss": "old peel"
+      },
+      {
+        "original": "新會",
+        "pinyin": "xīnhuì",
+        "gloss": "Xinhui"
+      },
+      {
+        "original": "茶枝柑",
+        "pinyin": "cházhī gān",
+        "gloss": "the chazhi mandarin"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Chen pi means old peel. The kind that tea people talk about comes from Xinhui in Guangdong, from one local mandarin, the chazhi. The peel is opened in three petals, dried in the sun and put away. At three years it may be called chen pi, and people keep it for ten or twenty. A young one smells sharp, like lemon and sweet orange. That goes, and an old, deeper smell comes up, sometimes with a cool edge like mint.\n\nTea people often drink it with ripe pu’er, broken up and mixed in with the leaf. When a small green mandarin is stuffed with the tea whole, that’s xiao qing gan.",
+    "sourceIds": [
+      "netease-old-peel-2024",
+      "paper-pan-huajin-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tangerine-peel:emperor-story",
+    "pageId": "tangerine-peel",
+    "sectionKey": "emperor-story",
+    "label": "Peel from the emperor’s day",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tangerine-peel"
+    },
+    "terms": [
+      {
+        "original": "陳李濟",
+        "pinyin": "chén lǐ jì",
+        "gloss": "Chen Li Ji, an old medicine firm in Guangzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A man who writes about the peel trade was sent a picture of some peel said to be from 1753, the time of the Qianlong emperor. The owner wanted to know if it was real. For a joke, he passed it on to somebody who was always asking him for old peel. Back came the answer: how much? I’ll pay well.\n\nLeft to itself, he says, a fruit skin doesn’t last a hundred years. And there can’t be much from the 1990s either, because for years after the trees died there was hardly any fruit. What was kept is in small lots in people’s houses.\n\nThe old medicine firm Chen Li Ji does have a peel said to be a hundred years old. That one was treated with honey and smoke. The story is that it was stored upstairs, over a room where pots of honey were kept boiling day and night. The steam came up through the slatted floor for years and years, and soaked in.",
+    "sourceIds": [
+      "netease-old-peel-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tangerine-peel:house-story",
+    "pageId": "tangerine-peel",
+    "sectionKey": "house-story",
+    "label": "The house full of peel",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tangerine-peel"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Old Liu has grown mandarins near Xinhui for decades. When he couldn’t sell the peel he kept it. It piled up for ten years in a three-story house in town, about ten tons of it.\n\nIn 2021 everybody suddenly wanted peel. Liu sold what he had, and most of that year’s fruit as well. It was the first big money he had ever made. He and another grower put it into a new orchard, three times as big as the old one.\n\nIn 2024 the new trees bore, and it was a wonderful harvest. It was a wonderful harvest for everyone else too, and the price fell through the floor.\n\nWell, he said, if it doesn’t sell I’ll just keep it, like before.",
+    "sourceIds": [
+      "netease-peel-boom-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tanyang-gongfu:definition",
+    "pageId": "tanyang-gongfu",
+    "sectionKey": "definition",
+    "label": "What Tanyang Gongfu is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "fu-an",
+        "fuan"
+      ],
+      "name_any": [
+        "tanyang",
+        "tan yang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "坦洋工夫",
+        "pinyin": "tǎnyáng gōngfu",
+        "gloss": "Tanyang Gongfu"
+      },
+      {
+        "original": "桂圆",
+        "pinyin": "guìyuán",
+        "gloss": "dried longan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A thin, tight, black leaf with a little gold in it, from the village of Tanyang in Fu’an, in the north-east of Fujian. The cup is clear and bright red. People look for one smell in it above all, dried longan, a sweet, dark fruit a little like a raisin.\n\nIt is one of the three famous gongfu reds of Fujian. The others are Bailin and Zhenghe. Gongfu in the name means work. Most of it is in the sorting at the end.",
+    "sourceIds": [
+      "fujian-daily-tanyang-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tanyang-gongfu:inn-story",
     "pageId": "tanyang-gongfu",
     "sectionKey": "inn-story",
@@ -823,132 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
     "sourceIds": [
       "global-tea-hut-2018-08-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:origin",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "origin",
-    "label": "Two first bushes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "魏说",
-        "pinyin": "Wei shuo",
-        "gloss": "the Wei account"
-      },
-      {
-        "original": "王说",
-        "pinyin": "Wang shuo",
-        "gloss": "the Wang account"
-      }
-    ],
-    "rev": 2,
-    "scope": "The two claimed mother bushes",
-    "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:parentage-why",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "parentage-why",
-    "label": "Known children, unknown parents",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Recorded and DNA supported offspring",
-    "text": "Nobody knows the parents of Tie Guan Yin, because it was found and not bred. Its children are easier to trace. A child takes half its DNA from each parent, so a true parent and child agree at every marker tested. A 2022 study compared 117 Chinese cultivars at 45 single letter markers and found Tie Guan Yin matching two others, Ben Shan and Xingren Cha, as their parent. It also confirmed a cross on record, with Tie Guan Yin as mother and Huang Dan as father, which gave the bred cultivar Jin Guan Yin. The same pair gave Jin Mu Dan.",
-    "sourceIds": [
-      "kong-jinguanyin-2025",
-      "wang-snp-pedigree-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:plant",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "plant",
-    "label": "Leaf and shoot",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits",
-    "text": "The leaf is thick and strong, and the purple flush on the young shoot comes from anthocyanin, the same kind of pigment that colours grapes. The two original bushes carry clearly more of it than Ben Shan, their close relative. The thickness matters when the tea is made. The leaf takes hard, repeated rolling in a cloth bag, where a more delicate leaf would be damaged, and this gives the oolong its tight balls.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:taiwan",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "taiwan",
-    "label": "The bush and the name in Taiwan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "张迺妙",
-        "pinyin": "Zhang Naimiao",
-        "gloss": "the tea master credited with bringing the bush to Muzha"
-      },
-      {
-        "original": "硬枝红心",
-        "pinyin": "ying zhi hong xin",
-        "gloss": "hard stem red heart, a separate cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Muzha arrival and the Taiwanese use of the name",
-    "text": "The bush crossed to Muzha, in the hills of Taipei, during the years of Japanese rule, and the tea master Zhang Naimiao is credited with bringing it. In Taiwan the word Tieguanyin also came to mean a way of making oolong, rolled into balls in cloth, so the leaf may be from another bush. In Shimen, on the north coast, it has been made since the 1960s from a different cultivar, Ying Zhi Hong Xin, hard stem red heart.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-tieguanyin-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-luo-han:aroma",
-    "pageId": "tie-luo-han",
-    "sectionKey": "aroma",
-    "label": "Roast ahead of perfume",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "For a 2023 study one tea master made rock tea from 16 cultivars. Tie Luo Han, grouped there with the older Wuyi varieties, came out low in floral, fruity and sweet smell and high in roasted smell, and its aroma compounds added up to less than those of most of the newer bushes. One set of teas cannot speak for every garden or roast, but it fits a bush that is valued for body more than for perfume.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
     ],
     "reviewState": "approved"
   }

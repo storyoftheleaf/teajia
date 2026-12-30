@@ -3,6 +3,69 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "anji-bai-cha:definition",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "definition",
+    "label": "A white leaf, a green tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [
+      {
+        "original": "白叶一号",
+        "pinyin": "Bai Ye Yi Hao",
+        "gloss": "White Leaf No. 1"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and the name",
+    "text": "Bai Ye No. 1, white leaf number one, is a tea cultivar from Anji in Zhejiang whose spring shoots come out pale and later turn green. Its tea is sold as Anji Bai Cha, Anji white tea, yet it is made as a green tea: spread, fixed with heat and dried. The white in the name is the living leaf and has nothing to do with the white tea family.",
+    "sourceIds": [
+      "anji-bai-cha-wikipedia-zh",
+      "xu-anji-acetylome-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anji-bai-cha:family-story",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "family-story",
+    "label": "Divide the family, not the tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [
+      {
+        "original": "桂",
+        "pinyin": "guì",
+        "gloss": "Gui, osmanthus"
+      },
+      {
+        "original": "分家不分茶",
+        "pinyin": "fēn jiā bù fēn chá",
+        "gloss": "divide the family, not the tea"
+      },
+      {
+        "original": "石女茶",
+        "pinyin": "shí nǚ chá",
+        "gloss": "stone maiden tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "There’s one old white tea bush in the hills of Anji, and a family who lived beside it. Their story goes like this.\n\nIn the 1700s or a little before, their people were called Zhao and lived in Huizhou, over the mountains. One of them was an official and fell from favor, and everybody was to be punished for it. One man was away from home that day, so he lived. He ran. On the road some officers stopped him and asked his name. He didn’t dare say Zhao. There was an osmanthus tree beside the road, in flower. The word for osmanthus is gui. My name is Gui, he said.\n\nHe hid in the hills above Daxi. In spring he saw that two of the wild tea bushes behind his house had come up white as jade, a big one and a small one. He married up there and had children, and the family has been called Gui for more than ten generations.\n\nThey had one rule: we can divide the family, but we don’t divide the tea. There was never much of it, so it was for guests. They tried to grow more. The bush flowered but hardly ever set seed, and when it did, the seedlings came up green. So people called it shi nü cha, stone maiden tea, after the old word for a woman who can’t have children.\n\nThen somebody dug up the small one to plant it somewhere else, and it died. That left one.",
+    "sourceIds": [
+      "sohu-anji-white-story-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "anji-bai-cha:notice",
     "pageId": "anji-bai-cha",
     "sectionKey": "notice",
@@ -173,6 +236,39 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wiki-anji-county-en",
       "wiki-anji-county-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anxi:duck-story",
+    "pageId": "anxi",
+    "sectionKey": "duck-story",
+    "label": "The man called Mother Duck",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鸭母算",
+        "pinyin": "yāmǔ suàn",
+        "gloss": "Mother Duck Suan"
+      },
+      {
+        "original": "陈双算",
+        "pinyin": "chén shuāngsuàn",
+        "gloss": "Chen Shuangsuan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 1970s farmers in Anxi, the home of Tieguanyin, weren’t allowed to sell their own tea. All of it had to go to the state tea station, for a fixed price. Anyone who took tea to the city to sell was breaking the law.\n\nChen Shuangsuan did it anyway. He bought a few pounds from his neighbours on the quiet, wrapped it in cloth and tied it to his back. Wherever he walked, the smell went with him. He was caught twice and made to do three days’ work. But in the city that tea sold for ten times as much.\n\nThen the land was shared out, and he got some of his own. He took cuttings from an old bush behind the village. He asked the old farmers how to make tea, and he kept trying. The first was bitter. It took him about six years to get good.\n\nOne day a tea merchant from Guangdong came to the hills looking for a man called Mother Duck Suan. Nobody had heard of him. The merchant showed them a signature. It was Chen’s, and his handwriting was so bad that two of the characters looked like the ones for mother duck. He’s been called that ever since.\n\nHis was the first farming family in Anxi to sell a million yuan’s worth of tea.",
+    "sourceIds": [
+      "sanlian-anxi-duck-2010"
     ],
     "reviewState": "approved"
   },
@@ -854,85 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "awa-bancha-bacteria-2021"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ba-xian:definition",
-    "pageId": "ba-xian",
-    "sectionKey": "definition",
-    "label": "An orchid strain",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "八仙",
-        "pinyin": "ba xian",
-        "gloss": "Eight Immortals"
-      },
-      {
-        "original": "芝兰香",
-        "pinyin": "zhi lan xiang",
-        "gloss": "orchid fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Ba Xian strain",
-    "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ba-xian:name",
-    "pageId": "ba-xian",
-    "sectionKey": "name",
-    "label": "Eight crossing the sea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "八仙过海",
-        "pinyin": "ba xian guo hai",
-        "gloss": "Eight Immortals Crossing the Sea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name",
-    "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ba-xian:notice",
-    "pageId": "ba-xian",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "山韵",
-        "pinyin": "shan yun",
-        "gloss": "mountain rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ba Xian Dancong in general",
-    "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

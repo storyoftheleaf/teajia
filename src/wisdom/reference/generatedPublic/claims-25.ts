@@ -3,6 +3,74 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jinzhai-county-lu-an:where-it-is",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "where-it-is",
+    "label": "The Dabie mountains corner of Anhui",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大别山",
+        "pinyin": "Dabie Shan",
+        "gloss": "the Dabie mountains"
+      },
+      {
+        "original": "天堂寨",
+        "pinyin": "Tiantangzhai",
+        "gloss": "the main peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position and terrain.",
+    "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
+    "sourceIds": [
+      "wiki-jinzhai-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jiu-qu-hong-mei:chest-story",
+    "pageId": "jiu-qu-hong-mei",
+    "sectionKey": "chest-story",
+    "label": "Under the wedding bed",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hangzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "jiu qu",
+        "jiuqu",
+        "hong mei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "吴觉农",
+        "pinyin": "wú juénóng",
+        "gloss": "Wu Juenong"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 1920s and 1930s it was the smart tea to order. When a teahouse got in a good one, men came in suits and women in silk dresses to drink it. Wu Juenong, the great tea scholar of the time, wrote of Hangzhou’s red tea that its color, scent and taste were excellent and that it was a pity it cost so much.\n\nIn the villages where it was made it had another use. When a son or daughter married, some of it went into the bottom of the chest and some was spread under the bed. It was red, and red is luck.",
+    "sourceIds": [
+      "sohu-jiuqu-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jiu-qu-hong-mei:definition",
     "pageId": "jiu-qu-hong-mei",
     "sectionKey": "definition",
@@ -893,55 +961,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Keemun is the red tea of Qimen county in southern Anhui, in its classic form a gongfu red tea: whole young leaf rolled into thin, tight, dark strips and then sorted with great patience. Gongfu here means skill and labour, not the small pot way of making tea, and the older English trade word congou comes from it. The English spelling Keemun is an old rendering of Qimen. The same craft is practised in neighbouring counties, and newer shapes now sit beside the classic one.",
     "sourceIds": [
       "wiki-keemun-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:history",
-    "pageId": "keemun",
-    "sectionKey": "history",
-    "label": "The two men behind Keemun",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "池州",
-        "pinyin": "Chizhou",
-        "gloss": "a neighbouring city of southern Anhui"
-      },
-      {
-        "original": "胡元龙",
-        "pinyin": "hú yuánlóng",
-        "gloss": "Hu Yuanlong"
-      },
-      {
-        "original": "余干臣",
-        "pinyin": "yú gānchén",
-        "gloss": "Yu Ganchen"
-      }
-    ],
-    "rev": 2,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good.\n\nOthers name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen. Chizhou claims the tea too. People still argue over which of them was first, and some say it was neither man alone.\n\nWhat followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p37",
-      "netease-keemun-origins",
-      "wiki-qihong-zh",
-      "xinhua-keemun-2023"
     ],
     "reviewState": "approved"
   }

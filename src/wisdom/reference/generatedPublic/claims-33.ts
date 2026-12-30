@@ -3,6 +3,85 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "meitan-cuiya:definition",
+    "pageId": "meitan-cuiya",
+    "sectionKey": "definition",
+    "label": "Like a sunflower seed",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "meitan",
+        "guizhou",
+        "zunyi"
+      ],
+      "name_any": [
+        "meitan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "湄潭翠芽",
+        "pinyin": "méitán cuìyá",
+        "gloss": "Meitan Cuiya"
+      },
+      {
+        "original": "翠芽",
+        "pinyin": "cuì yá",
+        "gloss": "kingfisher green buds"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Each leaf is flat, smooth and full, the size and shape of a sunflower seed. It’s bright green. In hot water it smells of chestnuts and flowers. Cui ya means kingfisher green buds, and Meitan is a county in the north of Guizhou.\n\nIf it makes you think of Longjing, that’s no accident.",
+    "sourceIds": [
+      "paper-guizhou-teas-2019",
+      "sohu-meitan-chen-yingsong-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "meitan-cuiya:university-story",
+    "pageId": "meitan-cuiya",
+    "sectionKey": "university-story",
+    "label": "The university that moved in",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "meitan",
+        "guizhou",
+        "zunyi"
+      ],
+      "name_any": [
+        "meitan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "浙江大學",
+        "pinyin": "zhèjiāng dàxué",
+        "gloss": "Zhejiang University"
+      },
+      {
+        "original": "中央實驗茶場",
+        "pinyin": "zhōngyāng shíyàn cháchǎng",
+        "gloss": "the national experimental tea station"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1937 the war came to Hangzhou, and Zhejiang University had to leave. It packed up and went west, from town to town, for more than two years. The head of Meitan county, Yan Puquan, came from that side of the country himself, and wrote to say they would be welcome.\n\nIn 1939 the government set up a national tea station there too, the first in China. So a small county in the mountains found itself with the country’s tea scientists and a university full of people from Hangzhou.\n\nHangzhou is where Longjing comes from. The tea experts among them showed the makers in Meitan how it’s pressed flat in the pan. The war ended and the university went home. The flat tea stayed.",
+    "sourceIds": [
+      "sohu-meitan-chen-yingsong-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "meitan-cuiya:wooden-story",
     "pageId": "meitan-cuiya",
     "sectionKey": "wooden-story",
@@ -864,97 +943,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2017-11-p19",
       "global-tea-hut-2017-11-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "menghai-tea-factory:reading-the-name",
-    "pageId": "menghai-tea-factory",
-    "sectionKey": "reading-the-name",
-    "label": "Menghai the factory, Menghai the place",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "dayi",
-        "taetea"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "label reading",
-    "text": "Menghai is both a county and this factory. A tea from Menghai County may come from any of a great many makers. A tea from the factory carries its brand or one of its recipe numbers, and the leaf is usually a blend. A four digit number ending in 2 is the factory's code, but other makers have copied the old recipes, number and all, so the digits alone do not prove who pressed the cake.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "menghai-tea-factory:ripe-pu-er",
-    "pageId": "menghai-tea-factory",
-    "sectionKey": "ripe-pu-er",
-    "label": "Ripe pu'er at Menghai",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "dayi",
-        "taetea"
-      ]
-    },
-    "terms": [
-      {
-        "original": "渥堆",
-        "pinyin": "wo dui",
-        "gloss": "wet piling"
-      }
-    ],
-    "rev": 1,
-    "scope": "ripe tea at Menghai to 1975",
-    "text": "Menghai was working on ripe tea before anyone went to Guangdong. The Chinese encyclopedia dates its tests from 1964. A former plant manager spoke of trials from 1969, meant for Tibet and given up when the tea did not come right. The method that lasted was wet piling, which Yunnan's state factories learned in Guangdong, by the usual account in 1973. Menghai used it to improve the process it already had and did not copy it whole. By 1975 its standard recipes were set, 7572 among them.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p23",
-      "menghai-factory-zhwiki"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "menghai-tea-factory:state-era",
-    "pageId": "menghai-tea-factory",
-    "sectionKey": "state-era",
-    "label": "The Dayi name and private hands",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "dayi",
-        "taetea"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大益",
-        "pinyin": "da yi",
-        "gloss": "great benefit, the factory brand"
-      }
-    ],
-    "rev": 1,
-    "scope": "brand and ownership",
-    "text": "The factory's own brand, Dayi, sold abroad as Taetea, came into use at the end of the 1980s, while the state system was loosening. The factory became a company in 1996 and passed into private hands in 2004. So an older Menghai cake usually carries the state company's Zhong Cha mark, and a recent one carries the factory's own.",
-    "sourceIds": [
-      "menghai-factory-zhwiki"
     ],
     "reviewState": "approved"
   }

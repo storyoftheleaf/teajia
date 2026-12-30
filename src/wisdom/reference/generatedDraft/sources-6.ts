@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-japanese-tea-places",
+    "publisher": "Sina",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Yame tea, and the other tea places of Japan",
+    "author": "",
+    "publishedDate": "2009-09-18",
+    "url": "https://blog.sina.com.cn/s/blog_4b222c0f0100f6b7.html"
+  },
+  {
+    "sourceId": "sina-jeonnam-tea-2013",
+    "publisher": "South Jeolla travel notes, on Sina",
+    "publisherRoleLabel": "Travel essay",
+    "title": "Understanding Korea through tea",
+    "author": "",
+    "publishedDate": "2013-01-09",
+    "url": "https://blog.sina.com.cn/s/blog_7f09352f0101cvq8.html"
+  },
+  {
+    "sourceId": "sina-jiangcheng-houses-2014",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Local history",
+    "title": "Looking for the old tea houses of Jiangcheng",
+    "author": "",
+    "publishedDate": "2014-09-23",
+    "url": "https://blog.sina.com.cn/s/blog_65bee3750102v2fl.html"
+  },
+  {
+    "sourceId": "sina-jino-mountain",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Travel writer",
+    "title": "In a village on Jinuo Mountain",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
+  },
+  {
     "sourceId": "sina-lao-cha-po-2018",
     "publisher": "Huang Lihua, on Sina",
     "publisherRoleLabel": "Tea writer’s blog",
@@ -867,41 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Chen Xueli",
     "publishedDate": "2020-07-02",
     "url": "https://www.sohu.com/a/405277700_100071536"
-  },
-  {
-    "sourceId": "sohu-zhu-ye-qing-2018",
-    "publisher": "Shenzhou Chayun, on Sohu",
-    "publisherRoleLabel": "Tea seller’s history",
-    "title": "How Zhu Ye Qing got its name",
-    "author": "",
-    "publishedDate": "2018-04-16",
-    "url": "https://www.sohu.com/a/228380558_99926623"
-  },
-  {
-    "sourceId": "sohu-zhulan-huizhou-2023",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea guide",
-    "title": "Tea in China: zhulan",
-    "author": "",
-    "publishedDate": "2023-03-31",
-    "url": "https://www.sohu.com/a/661500200_121124406"
-  },
-  {
-    "sourceId": "song-zhong-legend",
-    "publisher": "Rishi Tea",
-    "publisherRoleLabel": "Tea merchant",
-    "title": "Phoenix Dancong Song Zhong",
-    "author": "",
-    "publishedDate": "2024",
-    "url": "https://www.rishi-tea.com/products/phoenix-dancong-song-zhong"
-  },
-  {
-    "sourceId": "souchong-smoking-stages-2024",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Different smoking processes with the special fuel rods: Impart a smoky aroma to Souchong black tea (Tian, Feng, Wang et al.)",
-    "author": "",
-    "publishedDate": "2024-12-29",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754824/"
   }
 ];

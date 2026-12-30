@@ -726,7 +726,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "广东",
     "leaf": "oolong-dark",
-    "sourceIds": [],
+    "sourceIds": [
+      "wikisource-qingbai-leichao-105"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -737,6 +739,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "known-for",
         "label": "What Guangdong is known for",
         "sourceIds": []
+      },
+      {
+        "key": "beggar-story",
+        "label": "Half a teapot",
+        "sourceIds": [
+          "wikisource-qingbai-leichao-105"
+        ]
       },
       {
         "key": "phoenix-dancong",
@@ -938,44 +947,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gunpowder",
-    "slug": "gunpowder",
-    "kind": "tea_type",
-    "label": "Gunpowder",
-    "visibility": "public",
-    "nativeName": "珠茶",
-    "parentId": "green",
-    "madeIn": [
-      "zhejiang"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-gunpowder-tea",
-      "wikipedia-maghrebi-mint-tea"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What gunpowder tea is",
-        "sourceIds": [
-          "wikipedia-gunpowder-tea"
-        ]
-      },
-      {
-        "key": "dyed-green",
-        "label": "The men with blue hands",
-        "sourceIds": []
-      },
-      {
-        "key": "morocco",
-        "label": "How it came to Morocco",
-        "sourceIds": [
-          "wikipedia-maghrebi-mint-tea"
-        ]
       }
     ]
   }

@@ -3,6 +3,85 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "ba-xian:definition",
+    "pageId": "ba-xian",
+    "sectionKey": "definition",
+    "label": "An orchid strain",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "八仙",
+        "pinyin": "ba xian",
+        "gloss": "Eight Immortals"
+      },
+      {
+        "original": "芝兰香",
+        "pinyin": "zhi lan xiang",
+        "gloss": "orchid fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Ba Xian strain",
+    "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ba-xian:name",
+    "pageId": "ba-xian",
+    "sectionKey": "name",
+    "label": "Eight crossing the sea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "八仙过海",
+        "pinyin": "ba xian guo hai",
+        "gloss": "Eight Immortals Crossing the Sea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the name",
+    "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ba-xian:notice",
+    "pageId": "ba-xian",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "山韵",
+        "pinyin": "shan yun",
+        "gloss": "mountain rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ba Xian Dancong in general",
+    "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ba-xian:parentage-why",
     "pageId": "ba-xian",
     "sectionKey": "parentage-why",
@@ -878,86 +957,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Pinghe is pomelo country, with hundreds of thousands of tonnes of the flowers alone every spring. In 2015 a farmer named Zhu Caifa rented a hillside at 930 metres and planted it with them. It was too cold. The fruit was poor and so was the money. So a few years ago he changed to tea, and the next spring it brought him more than 200,000 yuan. The county wants the rest of the high ground to go the same way.\n\nThe two have met again, in the flowers. A pomelo tree makes far too many blossoms, and a large part of them have to be picked off so that the fruit can grow. Now some of them go to the tea makers, who lay them in with the finished Qi Lan and let the tea take up the scent, as jasmine tea is made.",
     "sourceIds": [
       "fujian-daily-qilan-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-ya-qi-lan:well-story",
-    "pageId": "bai-ya-qi-lan",
-    "sectionKey": "well-story",
-    "label": "The bush by the well, and the one by the stream",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "pinghe",
-        "fujian"
-      ],
-      "name_any": [
-        "bai ya",
-        "baiya",
-        "white bud"
-      ]
-    },
-    "terms": [
-      {
-        "original": "彭溪",
-        "pinyin": "péngxī",
-        "gloss": "Pengxi"
-      },
-      {
-        "original": "何锦能",
-        "pinyin": "hé jǐnnéng",
-        "gloss": "He Jinneng"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "They say that in the Qianlong years, some two hundred and fifty years ago, a strange tea bush grew beside an old well in the village of Pengxi. The tips had white down on them, and in the cup it smelled of orchids.\n\nWhat happened next is on record. It was the autumn of 1981. He Jinneng, an old tea grower in the same village, was looking through the bushes on the bank of the stream and stopped at one. It was nearly two metres high and three across, far stronger than the rest, with white down on its buds. New plants were raised from it, and experts gave them the name.\n\nForestry experts have since put the mother trees at more than two hundred and fifty years, which would make them as old as the story. Two of them are still standing in a tea farm there.",
-    "sourceIds": [
-      "fujian-daily-qilan-2025",
-      "fujian-yanhuang-qilan-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bailin-gongfu:definition",
-    "pageId": "bailin-gongfu",
-    "sectionKey": "definition",
-    "label": "Red tea with white down",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian",
-        "fuding"
-      ],
-      "name_any": [
-        "bailin",
-        "bai lin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白琳工夫",
-        "pinyin": "báilín gōngfu",
-        "gloss": "Bailin Gongfu"
-      },
-      {
-        "original": "橘红",
-        "pinyin": "jú hóng",
-        "gloss": "tangerine red"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Fuding is one of the two homes of Silver Needle, the white tea, and Bailin is one of its tea towns. The same downy bush makes this red tea. The down doesn’t vanish, it turns orange and gold, so the leaf is thin, curled and full of light threads. The tea is a bright, clear red, fresh and soft. A hundred years ago it had a name for that, ju hong, tangerine red.",
-    "sourceIds": [
-      "sohu-bailin-2018"
     ],
     "reviewState": "approved"
   }

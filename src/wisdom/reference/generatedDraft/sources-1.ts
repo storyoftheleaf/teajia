@@ -446,6 +446,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.chinanews.com.cn/cul/2014/11-28/6824443.shtml"
   },
   {
+    "sourceId": "chinanews-last-mother-tree-2007",
+    "publisher": "China News Service",
+    "publisherRoleLabel": "News report",
+    "title": "The last tea of the Da Hong Pao mother trees goes to the National Museum",
+    "author": "",
+    "publishedDate": "2007-10-12",
+    "url": "https://www.chinanews.com.cn/cul/news/2007/10-12/1046894.shtml"
+  },
+  {
     "sourceId": "chinanews-li-mingshan-2023",
     "publisher": "China News Service",
     "publisherRoleLabel": "News report",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Xiao Zhenping, Ye Shuxia",
     "publishedDate": "2025-04-24",
     "url": "https://www.fjdaily.com/app/content/2025-04/24/content_3248989.html"
-  },
-  {
-    "sourceId": "fujian-daily-tanyang-2023",
-    "publisher": "Tea Ceremony magazine, in Fujian Daily",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tanyang Gongfu, a tea that takes work",
-    "author": "",
-    "publishedDate": "2023-01-17",
-    "url": "https://www.fjdaily.com/app/content/2023-01/17/content_1742415.html"
   }
 ];

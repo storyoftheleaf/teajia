@@ -5,6 +5,107 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "small-yellow-mark",
+    "slug": "small-yellow-mark",
+    "kind": "leaf_grade",
+    "label": "Small Yellow Mark",
+    "visibility": "public",
+    "nativeName": "小黄印",
+    "classOf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2014-09-p49",
+      "global-tea-hut-2018-12-p53",
+      "sina-small-yellow-mark-2013"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the name means",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2018-12-p53"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Between two eras",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2014-09-p49"
+        ]
+      },
+      {
+        "key": "faded-ink-story",
+        "label": "It used to be green",
+        "sourceIds": [
+          "sina-small-yellow-mark-2013"
+        ]
+      },
+      {
+        "key": "small-and-large",
+        "label": "Small, large and the recipe numbers",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29"
+        ]
+      },
+      {
+        "key": "dating-why",
+        "label": "Why a wrapper cannot date a cake",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "global-tea-hut-2014-09-p29"
+        ]
+      },
+      {
+        "key": "raw-or-ripe",
+        "label": "Raw by name",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sofu",
+    "slug": "sofu",
+    "kind": "cultivar",
+    "label": "Sofu",
+    "visibility": "public",
+    "nativeName": "そうふう",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "japan-volatiles-2026",
+      "seimei-genome-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Sofu is",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage-why",
+        "label": "An Assam grandparent",
+        "sourceIds": [
+          "japan-ssr-parentage-2021",
+          "japan-volatiles-2026",
+          "seimei-genome-2024"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "A grape note in a green tea",
+        "sourceIds": [
+          "japan-volatiles-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "song-zhong",
     "slug": "song-zhong",
     "kind": "cultivar",
@@ -859,62 +960,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "yu-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "tie-bing",
-    "slug": "tie-bing",
-    "kind": "leaf_grade",
-    "label": "Iron cake",
-    "visibility": "public",
-    "nativeName": "铁饼",
-    "classOf": "puer",
-    "leaf": "sheng",
-    "sourceIds": [
-      "aw-puerh-storage-2026",
-      "global-tea-hut-2014-09-p15",
-      "ma-storage-2026",
-      "sohu-kunming-iron-cake-2024",
-      "wikipedia-puer"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What an iron cake is",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Metal in place of cloth",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "closed-factory-story",
-        "label": "The factory that closed and kept working",
-        "sourceIds": [
-          "sohu-kunming-iron-cake-2024"
-        ]
-      },
-      {
-        "key": "ageing-why",
-        "label": "Why a dense disc keeps its youth",
-        "sourceIds": [
-          "aw-puerh-storage-2026",
-          "global-tea-hut-2014-09-p15",
-          "ma-storage-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

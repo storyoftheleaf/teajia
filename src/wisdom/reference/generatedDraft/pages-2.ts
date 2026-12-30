@@ -5,6 +5,43 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "awa-bancha",
+    "slug": "awa-bancha",
+    "kind": "tea_type",
+    "label": "Awa bancha",
+    "visibility": "public",
+    "nativeName": "阿波晩茶",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "awa-bancha-bacteria-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A tea made the way you make pickles",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "Every house its own",
+        "sourceIds": []
+      },
+      {
+        "key": "house-why",
+        "label": "The house is in the tea",
+        "sourceIds": [
+          "awa-bancha-bacteria-2021"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "ba-xian",
     "slug": "ba-xian",
     "kind": "cultivar",
@@ -918,37 +955,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Where it sits among Japanese plants",
         "sourceIds": [
           "seimei-genome-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "benihikari",
-    "slug": "benihikari",
-    "kind": "cultivar",
-    "label": "Benihikari",
-    "visibility": "public",
-    "nativeName": "べにひかり",
-    "growsIn": "kagoshima-prefecture",
-    "leaf": "red",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Benihikari is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A plant for Japanese black tea",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33"
         ]
       }
     ]

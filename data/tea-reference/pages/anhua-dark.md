@@ -9,11 +9,24 @@ made_in:
   - anhua
 visibility: public
 source_ids:
+  - netease-yang-kaizhi
+  - peoples-daily-anhua-road-2021
+  - thepaper-mao-letter-2019
 ---
 
 ## What Anhua dark tea is {#definition}
 
 Anhua dark tea comes from Anhua County, a mountain county on the Zi river in north-central Hunan, under the city of Yiyang. Its name is a protected origin product in China, so it is tied to a defined place of making. Anhua is widely named as the main home of dark tea in China, and as a starting point of the old tea routes to the north-west.
+
+## A letter from his brother-in-law {#brother-in-law-story}
+
+Anhua dark tea gets better in storage, so it needs a good place to lie. One of the old wooden stores is still in use at a factory in Anhua. The man who rebuilt it in 1950 was Yang Kaizhi, and there is a story to how he came to be there. [cite:peoples-daily-anhua-road-2021]
+
+His sister, Yang Kaihui, was the wife of Mao Zedong. In 1930 Mao’s enemies arrested her and killed her. She was twenty-nine. [cite:netease-yang-kaizhi] In 1949 Mao took power, and Yang wrote to him. Could he have a post in Beijing, or a better one at home?
+
+Mao’s answer is dated 9 October, and it’s short. Stay in Hunan and wait for work that suits what you can do. Don’t have any big hopes, and don’t come to Beijing. Take whatever job the province gives you, and don’t make things hard for the government. [cite:thepaper-mao-letter-2019]
+
+By the next year he was in Anhua, second in charge of the state tea company there, turning two old roofs into one so that the tea would stay dry. [cite:peoples-daily-anhua-road-2021]
 
 ## The family of Anhua teas {#family}
 

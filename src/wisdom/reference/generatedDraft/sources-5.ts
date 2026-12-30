@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "netease-pingyang-2022",
+    "publisher": "Mingbian, on NetEase",
+    "publisherRoleLabel": "News feature",
+    "title": "Pingyang Huang Tang: an old craft made new",
+    "author": "",
+    "publishedDate": "2022-05-30",
+    "url": "https://m.163.com/dy/article/H8KPO64N05149VHU.html"
+  },
+  {
     "sourceId": "netease-small-yellow-2023",
     "publisher": "A tea writer on NetEase",
     "publisherRoleLabel": "Tea guide",
@@ -57,6 +66,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025-08-14",
     "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html"
+  },
+  {
+    "sourceId": "netease-yang-kaizhi",
+    "publisher": "NetEase",
+    "publisherRoleLabel": "History article",
+    "title": "Yang Kaizhi and his sister’s children",
+    "author": "",
+    "publishedDate": "2026-09-06",
+    "url": "https://www.163.com/dy/article/L60QUR7F0556KBA0.html"
   },
   {
     "sourceId": "netease-yi-kyubo-2024",
@@ -291,6 +309,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Si Xiong",
     "publishedDate": "2019-06-22",
     "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm"
+  },
+  {
+    "sourceId": "peoples-daily-anhua-road-2021",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "News report",
+    "title": "Looking for the tea horse road in the Xuefeng mountains",
+    "author": "",
+    "publishedDate": "2021-12-20",
+    "url": "https://paper.people.com.cn/hwbwap/html/2021-12/20/content_25894531.htm"
   },
   {
     "sourceId": "peoples-daily-anji-2013",
@@ -698,6 +725,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273312"
   },
   {
+    "sourceId": "sanlian-anxi-duck-2010",
+    "publisher": "Sanlian Life Week, on Sina",
+    "publisherRoleLabel": "Magazine report",
+    "title": "The secret of Anxi Tieguanyin, part one",
+    "author": "",
+    "publishedDate": "2010-05-07",
+    "url": "https://blog.sina.com.cn/s/blog_61409fb70100i4uh.html"
+  },
+  {
     "sourceId": "sanlian-tongmu-red-2014",
     "publisher": "Sanlian Life Week, carried by CPPCC Daily",
     "publisherRoleLabel": "Magazine report",
@@ -867,41 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017-12-21",
     "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html"
-  },
-  {
-    "sourceId": "sina-japanese-tea-places",
-    "publisher": "Sina",
-    "publisherRoleLabel": "Tea guide",
-    "title": "Yame tea, and the other tea places of Japan",
-    "author": "",
-    "publishedDate": "2009-09-18",
-    "url": "https://blog.sina.com.cn/s/blog_4b222c0f0100f6b7.html"
-  },
-  {
-    "sourceId": "sina-jeonnam-tea-2013",
-    "publisher": "South Jeolla travel notes, on Sina",
-    "publisherRoleLabel": "Travel essay",
-    "title": "Understanding Korea through tea",
-    "author": "",
-    "publishedDate": "2013-01-09",
-    "url": "https://blog.sina.com.cn/s/blog_7f09352f0101cvq8.html"
-  },
-  {
-    "sourceId": "sina-jiangcheng-houses-2014",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Local history",
-    "title": "Looking for the old tea houses of Jiangcheng",
-    "author": "",
-    "publishedDate": "2014-09-23",
-    "url": "https://blog.sina.com.cn/s/blog_65bee3750102v2fl.html"
-  },
-  {
-    "sourceId": "sina-jino-mountain",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Travel writer",
-    "title": "In a village on Jinuo Mountain",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
   }
 ];

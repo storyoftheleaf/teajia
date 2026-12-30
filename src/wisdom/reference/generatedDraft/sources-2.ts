@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "fujian-daily-tanyang-2023",
+    "publisher": "Tea Ceremony magazine, in Fujian Daily",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tanyang Gongfu, a tea that takes work",
+    "author": "",
+    "publishedDate": "2023-01-17",
+    "url": "https://www.fjdaily.com/app/content/2023-01/17/content_1742415.html"
+  },
+  {
     "sourceId": "fujian-daily-zhangping-2021",
     "publisher": "Fujian Daily",
     "publisherRoleLabel": "History feature",
@@ -893,15 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Gongfu Teapot: Martial Arts & Gongfu Tea, by Shen Su, Global Tea Hut, October 2018",
     "author": "",
     "publishedDate": "2018-10",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2018-12-p19",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "A Brief History of Puerh Tea",
-    "author": "Yang Kai",
-    "publishedDate": "2018-12",
     "url": "https://globalteahut.org"
   }
 ];

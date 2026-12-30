@@ -5,6 +5,114 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "magnolia-scented",
+    "slug": "magnolia-scented",
+    "kind": "leaf_grade",
+    "label": "Magnolia scented tea",
+    "visibility": "public",
+    "nativeName": "白蘭花茶",
+    "classOf": "any",
+    "leaf": "green",
+    "sourceIds": [
+      "paper-shen-jialu-flowers-2021",
+      "sohu-tea-terms-2023",
+      "sohu-tiger-hill-growers-2019"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The white flower on a button",
+        "sourceIds": [
+          "sohu-tea-terms-2023",
+          "sohu-tiger-hill-growers-2019"
+        ]
+      },
+      {
+        "key": "minister-story",
+        "label": "The flower growers of Tiger Hill",
+        "sourceIds": [
+          "paper-shen-jialu-flowers-2021",
+          "sohu-tiger-hill-growers-2019"
+        ]
+      },
+      {
+        "key": "zhulan-lost-story",
+        "label": "The year the pearl orchids didn’t come",
+        "sourceIds": [
+          "paper-shen-jialu-flowers-2021"
+        ]
+      },
+      {
+        "key": "sell-story",
+        "label": "Sell flowers now, be beautiful next time",
+        "sourceIds": [
+          "sohu-tiger-hill-growers-2019"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mahei",
+    "slug": "mahei",
+    "kind": "tea_area",
+    "label": "Mahei",
+    "visibility": "public",
+    "nativeName": "麻黑",
+    "parentId": "greater-yiwu",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "ma-zhefeng-mahei-road",
+      "mengla-mahei-spring",
+      "sohu-yiwu-villages-2016"
+    ],
+    "sections": [
+      {
+        "key": "leaf",
+        "label": "Yiwu at its clearest",
+        "sourceIds": [
+          "sohu-yiwu-villages-2016"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "The village that came from Shiping",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43"
+        ]
+      },
+      {
+        "key": "village-road-and-harvest",
+        "label": "The road through Mahei",
+        "sourceIds": [
+          "ma-zhefeng-mahei-road",
+          "mengla-mahei-spring"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mahei-gushu-red",
+    "slug": "mahei-gushu-red",
+    "kind": "named_tea",
+    "label": "Mahei Gushu Red",
+    "visibility": "public",
+    "nativeName": "麻黑古树红茶",
+    "classOf": "red",
+    "sourceIds": [
+      "teajia-mahei-red"
+    ],
+    "sections": [
+      {
+        "key": "tea-name",
+        "label": "Reading the tea’s name",
+        "sourceIds": [
+          "teajia-mahei-red"
+        ]
+      }
+    ]
+  },
+  {
     "id": "malaysian-returned-liu-bao",
     "slug": "malaysian-returned-liu-bao",
     "kind": "named_tea",
@@ -863,70 +971,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "ctma-menghai-seven-mountains-2025"
         ]
-      }
-    ]
-  },
-  {
-    "id": "mengku-da-ye-zhong",
-    "slug": "mengku-da-ye-zhong",
-    "kind": "cultivar",
-    "label": "Mengku large leaf",
-    "visibility": "public",
-    "nativeName": "勐库大叶种",
-    "growsIn": "mengku-township-lincang",
-    "leaf": "sheng",
-    "sourceIds": [
-      "lincang-resequencing-frontiers-2022",
-      "mengku-daye-zhwiki",
-      "sina-bingdao-origins",
-      "sohu-tea-notes-bingdao-2023"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Mengku large leaf is",
-        "sourceIds": [
-          "mengku-daye-zhwiki"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The plant",
-        "sourceIds": [
-          "mengku-daye-zhwiki"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "The Bingdao gardens",
-        "sourceIds": [
-          "mengku-daye-zhwiki"
-        ]
-      },
-      {
-        "key": "carrying-pole-story",
-        "label": "Seeds inside a carrying pole",
-        "sourceIds": [
-          "sina-bingdao-origins",
-          "sohu-tea-notes-bingdao-2023"
-        ]
-      },
-      {
-        "key": "spread-why",
-        "label": "A trail in the genome",
-        "sourceIds": [
-          "lincang-resequencing-frontiers-2022"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Names around it",
-        "sourceIds": []
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

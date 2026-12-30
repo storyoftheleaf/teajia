@@ -5,6 +5,63 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "jiangcheng",
+    "slug": "jiangcheng",
+    "kind": "tea_area",
+    "label": "Jiangcheng",
+    "visibility": "public",
+    "nativeName": "江城",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "cao-jiangcheng-plants-2020",
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2018-06-p37",
+      "puer-mountain-aroma-2024",
+      "sina-jiangcheng-houses-2014",
+      "zhwiki-jiangcheng-county-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Jiangcheng is",
+        "sourceIds": [
+          "cao-jiangcheng-plants-2020",
+          "zhwiki-jiangcheng-county-2026"
+        ]
+      },
+      {
+        "key": "stone-lion-story",
+        "label": "The stone lion on the hill",
+        "sourceIds": [
+          "sina-jiangcheng-houses-2014"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Warm, wet and mixed",
+        "sourceIds": [
+          "cao-jiangcheng-plants-2020"
+        ]
+      },
+      {
+        "key": "beside-yiwu",
+        "label": "Next door to Yiwu",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p25",
+          "global-tea-hut-2018-06-p37"
+        ]
+      },
+      {
+        "key": "places-why",
+        "label": "How much can a county explain?",
+        "sourceIds": [
+          "puer-mountain-aroma-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jianyang",
     "slug": "jianyang",
     "kind": "tea_area",
@@ -896,79 +953,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "paper-longding-2024",
           "sohu-longding-craft-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kamairicha",
-    "slug": "kamairicha",
-    "kind": "tea_type",
-    "label": "Kamairicha",
-    "visibility": "public",
-    "nativeName": "釜炒り茶",
-    "parentId": "green",
-    "madeIn": [
-      "japan"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "sina-japanese-tea-places",
-      "sohu-oura-kei-2018",
-      "wikipedia-tamaryokucha"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Japanese green tea from a hot pan",
-        "sourceIds": [
-          "sina-japanese-tea-places",
-          "wikipedia-tamaryokucha"
-        ]
-      },
-      {
-        "key": "oura-story",
-        "label": "The oil seller’s daughter",
-        "sourceIds": [
-          "sohu-oura-kei-2018"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kanayamidori",
-    "slug": "kanayamidori",
-    "kind": "cultivar",
-    "label": "Kanayamidori",
-    "visibility": "public",
-    "nativeName": "かなやみどり",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "tea-chloroplast-2011"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Kanayamidori is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "chloroplast-why",
-        "label": "A test of which parent gives what",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "tea-chloroplast-2011"
-        ]
-      },
-      {
-        "key": "offspring",
-        "label": "What it passed on",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
         ]
       }
     ]

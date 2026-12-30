@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sohu-zhu-ye-qing-2018",
+    "publisher": "Shenzhou Chayun, on Sohu",
+    "publisherRoleLabel": "Tea seller’s history",
+    "title": "How Zhu Ye Qing got its name",
+    "author": "",
+    "publishedDate": "2018-04-16",
+    "url": "https://www.sohu.com/a/228380558_99926623"
+  },
+  {
+    "sourceId": "sohu-zhulan-huizhou-2023",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Tea in China: zhulan",
+    "author": "",
+    "publishedDate": "2023-03-31",
+    "url": "https://www.sohu.com/a/661500200_121124406"
+  },
+  {
+    "sourceId": "song-zhong-legend",
+    "publisher": "Rishi Tea",
+    "publisherRoleLabel": "Tea merchant",
+    "title": "Phoenix Dancong Song Zhong",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://www.rishi-tea.com/products/phoenix-dancong-song-zhong"
+  },
+  {
+    "sourceId": "souchong-smoking-stages-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Different smoking processes with the special fuel rods: Impart a smoky aroma to Souchong black tea (Tian, Feng, Wang et al.)",
+    "author": "",
+    "publishedDate": "2024-12-29",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754824/"
+  },
+  {
     "sourceId": "stavrianidi-2018",
     "publisher": "Natural Product Research",
     "publisherRoleLabel": "Original research",
@@ -282,6 +318,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-08-04",
     "url": "https://m.thepaper.cn/newsDetail_forward_28305084"
+  },
+  {
+    "sourceId": "thepaper-mao-letter-2019",
+    "publisher": "Jiangxi Daily, on The Paper",
+    "publisherRoleLabel": "Letter, with notes",
+    "title": "Don’t have any big hopes: a letter of 9 October 1949",
+    "author": "",
+    "publishedDate": "2019-10-12",
+    "url": "https://www.thepaper.cn/newsDetail_forward_4662837"
   },
   {
     "sourceId": "thepaper-red-eight-zhong-2021",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wikipedia contributors",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Assam_tea"
-  },
-  {
-    "sourceId": "wikipedia-bai-jiguan",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Bai Jiguan tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Bai_Jiguan_tea"
-  },
-  {
-    "sourceId": "wikipedia-bancha",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Bancha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Bancha"
-  },
-  {
-    "sourceId": "wikipedia-bao-loc",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Bảo Lộc",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/B%E1%BA%A3o_L%E1%BB%99c"
-  },
-  {
-    "sourceId": "wikipedia-bomb-pulse",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Bomb pulse",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Bomb_pulse"
-  },
-  {
-    "sourceId": "wikipedia-camphor-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Camphor",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Camphor"
   }
 ];
