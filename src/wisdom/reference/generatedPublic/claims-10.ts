@@ -3,6 +3,40 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "enshi-yulu:definition",
+    "pageId": "enshi-yulu",
+    "sectionKey": "definition",
+    "label": "What Enshi Yulu is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_includes": [
+        "enshi",
+        "yulu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "恩施玉露",
+        "pinyin": "ēnshī yùlù",
+        "gloss": "Enshi jade dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
+    "sourceIds": [
+      "ihchina-enshi-yulu",
+      "tea-society-enshi-yulu-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "enshi-yulu:history",
     "pageId": "enshi-yulu",
     "sectionKey": "history",
@@ -905,42 +939,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "The leaf and the name story, legends told as legends.",
     "text": "The county’s own record passes on a finder and a year. It is said that in 1880 Lin Shengsong, from the village of Wangjiayang, came on a tea plant at Wupuling, at the foot of Taimu Mountain, and moved it home. It gave more tea than the others and better, and it spread from garden to garden.\n\nPeople called it da hao bai mao cha, the big-size white-hair tea. In that name hao means size. Today the name is written with another character that sounds almost the same and means fine down. Perhaps that is how the big one became the downy one. Both are true.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding:inside-fuding",
-    "pageId": "fuding",
-    "sectionKey": "inside-fuding",
-    "label": "Taimu, Bailin and the other districts",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fuding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎",
-        "pinyin": "fúdǐng",
-        "gloss": "Fuding, county-level city in north-east Fujian"
-      },
-      {
-        "original": "太姥山",
-        "pinyin": "tàimǔ shān",
-        "gloss": "Taimu Mountain"
-      },
-      {
-        "original": "白琳",
-        "pinyin": "báilín",
-        "gloss": "Bailin, a growing district in Fuding"
-      }
-    ],
-    "rev": 1,
-    "scope": "Named districts within Fuding; no agreed difference between them is claimed",
-    "text": "Taimu Mountain and Bailin are the two places inside Fuding that the trade names most. Taimu is tied to the first famous bud tea and to the mother tree of the Fuding bush. Bailin is tied to an early bud tea of its own, known as white down tea. Diantou, Panxi and Guanyang are also named as main growing districts. Sellers say tea from higher and cooler ground is lighter and cleaner, and that each district differs in scent, body and sweetness, but too few places agree on how to tell them apart to treat any of that as settled. The year and the maker change the cup as much as the district does.",
     "sourceIds": [],
     "reviewState": "approved"
   }

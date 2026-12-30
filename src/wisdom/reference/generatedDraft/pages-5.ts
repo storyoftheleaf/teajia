@@ -211,6 +211,9 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "yunnan",
     "leaf": "sheng",
     "sourceIds": [
+      "global-tea-hut-2015-01-p09",
+      "sina-zhen-chun-ya",
+      "sina-zhen-chun-ya-lin",
       "six-tea-mountains-enwiki",
       "six-tea-mountains-names-enwiki",
       "teadb-greater-yiwu",
@@ -229,6 +232,15 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Shared reputation, varied tea",
         "sourceIds": [
           "teadb-greater-yiwu"
+        ]
+      },
+      {
+        "key": "return-story",
+        "label": "How Yiwu came back",
+        "sourceIds": [
+          "global-tea-hut-2015-01-p09",
+          "sina-zhen-chun-ya",
+          "sina-zhen-chun-ya-lin"
         ]
       },
       {
@@ -599,13 +611,23 @@ export const PART: readonly DraftReferencePage[] = [
     "classOf": "any",
     "leaf": "sheng",
     "sourceIds": [
-      "ancient-tea-plantations-2022"
+      "ancient-tea-plantations-2022",
+      "ma-zhefeng-tea-kings-2017",
+      "sohu-fengqing-tree-2016"
     ],
     "sections": [
       {
         "key": "definition",
         "label": "What Gushu means",
         "sourceIds": []
+      },
+      {
+        "key": "tree-kings-story",
+        "label": "How old are the ancient trees, really?",
+        "sourceIds": [
+          "ma-zhefeng-tea-kings-2017",
+          "sohu-fengqing-tree-2016"
+        ]
       },
       {
         "key": "age-and-plantation",
@@ -769,6 +791,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2021-07-p39",
           "global-tea-hut-2021-07-p41"
+        ]
+      },
+      {
+        "key": "lahu-story",
+        "label": "The people who came out of a gourd",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p39"
         ]
       },
       {

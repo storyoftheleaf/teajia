@@ -3,6 +3,116 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "greater-yiwu:known-for",
+    "pageId": "greater-yiwu",
+    "sectionKey": "known-for",
+    "label": "What Yiwu is known for",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "易武",
+        "pinyin": "Yìwǔ",
+        "gloss": "Yiwu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The regional tendency of Yiwu raw pu'er (soft, sweet, floral and honeyed, little bitterness); not a promise for any single tea.",
+    "text": "Yiwu is known for raw pu’er that drinks soft and sweet rather than forceful. The trade describes a smooth, thick liquor with little bitterness, a floral and honeyed fragrance, and a sweet aftertaste that lasts through many infusions. People like it because it is easy to drink young and is said to hold up well with age. It is the usual contrast to the heavier teas of Menghai and Bulang. This is a regional tendency. The area is large, and the tea from one village can taste quite different from another.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:on-a-label",
+    "pageId": "greater-yiwu",
+    "sectionKey": "on-a-label",
+    "label": "Yiwu on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "易武",
+        "pinyin": "Yìwǔ",
+        "gloss": "Yiwu"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the word Yiwu means on a label and how to read it; applies to any tea whose origin says Yiwu.",
+    "text": "Yiwu on a label is a market name, and it is not proof of where the leaf grew. The word is used for the town, for the mountain and for a wider area, and sellers also use it for tea made with Yiwu leaf or in a Yiwu style. Some cakes sold under the name blend in leaf from elsewhere. The clearest labels name the village or plot as well as Yiwu, and a seller who can tie a tea to a village, a harvest and a maker is giving you something you can check.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:return-story",
+    "pageId": "greater-yiwu",
+    "sectionKey": "return-story",
+    "label": "How Yiwu came back",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yiwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "真淳雅",
+        "pinyin": "zhēn chún yǎ",
+        "gloss": "Zhen Chun Ya"
+      },
+      {
+        "original": "张毅",
+        "pinyin": "zhāng yì",
+        "gloss": "Zhang Yi"
+      },
+      {
+        "original": "张官寿",
+        "pinyin": "zhāng guānshòu",
+        "gloss": "Zhang Guanshou"
+      }
+    ],
+    "rev": 1,
+    "scope": "The return of tea making to Yiwu in 1994 to 1996; the accounts differ on some dates.",
+    "text": "Yiwu's old-tree tea is soft where Menghai's is strong. The old private houses pressed it by hand under stone, wrapped seven cakes in bamboo sheath, and used no paper around each cake.\n\nIn the 1980s Lü Lizhen sold oolong from Taiwan to Hong Kong. He had tried only ripe pu'er and didn't think much of it. Then a friend poured him an old cake. \"My friend said it was Song Pin Hao. But at the time, that didn't mean anything to me.\"\n\nIn 1994 he and about twenty other tea people from Taiwan left a conference in Kunming and went to find where those cakes had come from. They reached Yiwu and found that tea making had all but ended. But they met Zhang Yi, the township head, who had spent ten years studying the old way. He showed them the tea houses, the tools and the old gardens.\n\nThey tried to make tea that year and refused all the leaf. Farmers had picked everything together, big, small and old. In 1995 they got one bud and three leaves. By 1996 there was enough to press, under stone, by hand. Guiding them was Zhang Guanshou, said to be the last man alive who had worked at Song Pin Hao before the war. The cakes were called Zhen Chun Ya.\n\nLü hardly sold any of it. He was putting it away for people who would want aged Yiwu one day. He knew what waiting could do. He once sold a friend some aged tea for 200,000, and twenty years later bought the same tea back for 30 million.",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p09",
+      "sina-zhen-chun-ya",
+      "sina-zhen-chun-ya-lin"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "greater-yiwu:scope",
+    "pageId": "greater-yiwu",
+    "sectionKey": "scope",
+    "label": "A name at several scales",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Greater Yiwu",
+    "text": "Yiwu can mean a township, a market center, or a much broader tea area in eastern Xishuangbanna. In trade, the name often reaches beyond the town itself, so a Yiwu label should be read as a regional claim whose scale still needs context.",
+    "sourceIds": [
+      "teadb-greater-yiwu"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "greater-yiwu:where-it-is",
     "pageId": "greater-yiwu",
     "sectionKey": "where-it-is",
@@ -820,121 +930,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Guangxi as a province-level region and its two best known teas",
     "text": "Guangxi is a province-level region in the south of China, officially the Guangxi Zhuang Autonomous Region, and it borders Guangdong on its eastern side. Its tea is not one thing. Two very different teas carry its name: Liu Bao, an aged dark tea from the east, and jasmine tea from Hengzhou.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangxi:wuzhou-and-cangwu",
-    "pageId": "guangxi",
-    "sectionKey": "wuzhou-and-cangwu",
-    "label": "How Wuzhou and Cangwu sit inside it",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      },
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu"
-      },
-      {
-        "original": "六堡",
-        "pinyin": "Liùbǎo",
-        "gloss": "Liubao"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Wuzhou city, Cangwu county and Liubao town nest inside Guangxi, as place names on Liu Bao",
-    "text": "Wuzhou is the city in eastern Guangxi that anchors the Liu Bao trade, and Cangwu is a county under it. Liubao town, which gave the tea its name, lies in Cangwu. When a label says Wuzhou it names the wider tea area and the city's factories, and when it says Cangwu or Liubao it points to the original home of the tea. Making has since spread to other counties around Wuzhou, so the three names are nested rather than interchangeable.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gui-hua-xiang:definition",
-    "pageId": "gui-hua-xiang",
-    "sectionKey": "definition",
-    "label": "What Gui Hua Xiang is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "gui-hua-xiang"
-    },
-    "terms": [
-      {
-        "original": "桂花香",
-        "pinyin": "gui hua xiang",
-        "gloss": "osmanthus fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, scent family, two uses of the name.",
-    "text": "Gui Hua Xiang, osmanthus fragrance, is a Phoenix Mountain Dancong named for the small gold blossom that scents autumn in southern China. It is one of the ten fragrances by which Dancong is usually sorted. The words work in two ways, as the name of bushes grown for that scent and as a description of what a finished tea recalls. No flower goes near the leaf, which sets it apart from oolong scented with real osmanthus.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gui-hua-xiang:dna-why",
-    "pageId": "gui-hua-xiang",
-    "sectionKey": "dna-why",
-    "label": "Its nearest match in the chloroplast",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "gui-hua-xiang"
-    },
-    "terms": [
-      {
-        "original": "南姜香",
-        "pinyin": "nan jiang xiang",
-        "gloss": "galangal fragrance, a Phoenix bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study.",
-    "text": "A 2022 study read the chloroplast genomes of 30 Phoenix Dancong kinds. This small loop of DNA sits in the green parts of the cell and comes down from the seed parent only, so it follows a mother line much as a surname follows one side of a family. The bush sampled as Gui Hua Xiang paired most closely with one called Nan Jiang Xiang. That hints at a shared maternal ancestor. The pollen parent stays unseen.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gui-hua-xiang:plant",
-    "pageId": "gui-hua-xiang",
-    "sectionKey": "plant",
-    "label": "One name, more than one bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "gui-hua-xiang"
-    },
-    "terms": [
-      {
-        "original": "凤凰水仙",
-        "pinyin": "feng huang shui xian",
-        "gloss": "Phoenix narcissus, the parent population"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin in Phoenix Shuixian and variation inside a fragrance type.",
-    "text": "Dancong strains were picked out by generations of growers from Phoenix Shuixian, a mixed stock of bushes with many leaf shapes. A scent family gathers trees by what the cup recalls, so bushes under one heading can differ in leaf, in how early they are ready and in how strongly they smell. An osmanthus label tells you the direction of the aroma and leaves open which tree gave the leaf.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
     "reviewState": "approved"
   }
 ];

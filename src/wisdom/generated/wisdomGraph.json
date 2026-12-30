@@ -17,6 +17,14 @@
       "name": "Japan"
     },
     {
+      "id": "laos",
+      "name": "Laos"
+    },
+    {
+      "id": "myanmar",
+      "name": "Myanmar"
+    },
+    {
       "id": "sri-lanka",
       "name": "Sri Lanka"
     },
@@ -1598,6 +1606,14 @@
       "parent": "taiwan"
     },
     {
+      "id": "myanmar",
+      "label": "Myanmar",
+      "kind": "major_region",
+      "cn": "မြန်မာ",
+      "leaf": "green",
+      "country": "myanmar"
+    },
+    {
       "id": "naka",
       "label": "Naka",
       "kind": "tea_area",
@@ -1751,6 +1767,14 @@
       "cn": "凤凰水仙",
       "leaf": "oolong-dark",
       "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "phongsali",
+      "label": "Phongsali",
+      "kind": "major_region",
+      "cn": "ຜົ້ງສາລີ",
+      "leaf": "sheng",
+      "country": "laos"
     },
     {
       "id": "pinghe-county-fujian",

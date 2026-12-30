@@ -95,6 +95,7 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "sheng",
     "sourceIds": [
       "enwiki-ailao-mountains-2026",
+      "global-tea-hut-2016-07-p23",
       "global-tea-hut-2018-09-p81",
       "global-tea-hut-2018-12-p19",
       "jingdong-market-plants-2025",
@@ -132,6 +133,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2018-09-p81",
           "jingdong-market-plants-2025"
+        ]
+      },
+      {
+        "key": "kucong-story",
+        "label": "Auntie Ai's tea for important guests",
+        "sourceIds": [
+          "global-tea-hut-2016-07-p23"
         ]
       },
       {

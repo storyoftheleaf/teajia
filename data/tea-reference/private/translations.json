@@ -4337,6 +4337,57 @@
               "section_key": "people-thought"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-02BEAA6F70D4B71BB0C93FB7",
+          "locator": {
+            "heading": "The Bulang People",
+            "section": "The Bulang People",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "02beaa6f70d4b71bb0c93fb767a5682071a0d719d781062eddc1a555b04ca03d",
+          "uses": [
+            {
+              "page_id": "bulang-mountain",
+              "section_key": "people-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E9171D23BBF520B851278363",
+          "locator": {
+            "heading": "The Bulang People",
+            "section": "The Bulang People",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e9171d23bbf520b8512783638b068c39f2c832dcf14a8d1e9bbc993798e4e1a9",
+          "uses": [
+            {
+              "page_id": "bulang-mountain",
+              "section_key": "people-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-78F51A17B64380B266D5B150",
+          "locator": {
+            "heading": "The Bulang People",
+            "section": "The Bulang People",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "78f51a17b64380b266d5b150e2da4672621eb970093ef60094fd3ae178413db0",
+          "uses": [
+            {
+              "page_id": "bulang-mountain",
+              "section_key": "people-story"
+            }
+          ]
         }
       ]
     },
@@ -4831,6 +4882,108 @@
             {
               "page_id": "wet-stored",
               "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D91CF9580A2FE0997D60D460",
+          "locator": {
+            "heading": "Tea Houses & Restaurants",
+            "section": "Tea Houses & Restaurants",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d91cf9580a2fe0997d60d46077b63e77ddec1d35dcf3dc50afc7379a895a5c34",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "hong-kong-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C09FF43686F04037C6BBBB9B",
+          "locator": {
+            "heading": "Aged Sheng Puerh",
+            "section": "Aged Sheng Puerh",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c09ff43686f04037c6bbbb9b6052203479ea52c9ee59b5c3def0028875c33267",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "hong-kong-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-80FA1960B69B73E59C6B373C",
+          "locator": {
+            "heading": "Aged Sheng Puerh",
+            "section": "Aged Sheng Puerh",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "80fa1960b69b73e59c6b373ccee9fe2d1d6ee6e1e7813c721f9dd5cc8a4af191",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "hong-kong-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A8D192C07A5760186263FC9C",
+          "locator": {
+            "heading": "Puerh Culture in Hong Kong",
+            "section": "Puerh Culture in Hong Kong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a8d192c07a5760186263fc9c062634f834b43478df2a41fea45ab5106d276d62",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "hong-kong-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-804E5E315395CC68383FD9D7",
+          "locator": {
+            "heading": "Puerh Culture in Hong Kong",
+            "section": "Puerh Culture in Hong Kong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "804e5e315395cc68383fd9d70a6f8e7e0fe7dfb743116e70a9d06c5aba86404f",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "hong-kong-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-84A15431A314F7F2A0A8DB8E",
+          "locator": {
+            "heading": "Hong Kong Loose-Leaf Shou",
+            "section": "Hong Kong Loose-Leaf Shou",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "84a15431a314f7f2a0a8db8e9cf1af0d70048361bc4c4035b79d1ee8d26a28cb",
+          "uses": [
+            {
+              "page_id": "northern-vietnam-highlands",
+              "section_key": "beside-yunnan"
             }
           ]
         }
@@ -11277,6 +11430,40 @@
               "section_key": "mangzhi-story"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F0A0F23DFCD743FE9944C20A",
+          "locator": {
+            "heading": "Prosperity in Puerh",
+            "section": "Prosperity in Puerh",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f0a0f23dfcd743fe9944c20af0938c364bd2a27add6074f5c4f6224ec6c6169c",
+          "uses": [
+            {
+              "page_id": "qi-zi-bing",
+              "section_key": "auction-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-736A590985B0EF902F6AFB8F",
+          "locator": {
+            "heading": "Export",
+            "section": "Export",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "736a590985b0ef902f6afb8f9502b96b5b03e0ff32e0c4dddb5f69ad86d72d58",
+          "uses": [
+            {
+              "page_id": "phongsali",
+              "section_key": "caravan-history"
+            }
+          ]
         }
       ]
     },
@@ -12465,6 +12652,40 @@
               "section_key": "story"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C43CD113FBFF892D5C97C6CF",
+          "locator": {
+            "heading": "The Yao Village of Dingjia Zhai",
+            "section": "The Yao Village of Dingjia Zhai",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c43cd113fbff892d5c97c6cfc1921961d77b0586650a026cfe31f4225aef4b6b",
+          "uses": [
+            {
+              "page_id": "wangong-and-bohetang",
+              "section_key": "yao-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D15D854ECA129B35AA4F080B",
+          "locator": {
+            "heading": "The Yao Village of Dingjia Zhai",
+            "section": "The Yao Village of Dingjia Zhai",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d15d854eca129b35aa4f080ba02ebd588a996c1520ecfda064452ef388423dd6",
+          "uses": [
+            {
+              "page_id": "wangong-and-bohetang",
+              "section_key": "yao-story"
+            }
+          ]
         }
       ]
     },
@@ -12798,6 +13019,57 @@
             {
               "page_id": "nannuo-mountain",
               "section_key": "history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D3B63D2483F03274AB10FE99",
+          "locator": {
+            "heading": "An Unfettered Life",
+            "section": "An Unfettered Life",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d3b63d2483f03274ab10fe990bcd0ae746f704f5b81d7c9a93db91d1cceae28f",
+          "uses": [
+            {
+              "page_id": "hekai",
+              "section_key": "lahu-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D620AD9AAB518C5DA1640ACC",
+          "locator": {
+            "heading": "An Unfettered Life",
+            "section": "An Unfettered Life",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d620ad9aab518c5da1640acc472b752a15ce846a8ddb30c339f94fd3cb23e03c",
+          "uses": [
+            {
+              "page_id": "hekai",
+              "section_key": "lahu-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A4EE04AB2EDFB20D8F80EB0C",
+          "locator": {
+            "heading": "An Unfettered Life",
+            "section": "An Unfettered Life",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a4ee04ab2edfb20d8f80eb0c98098df2f94f3a583ec4924e28cd41a6f4acc42e",
+          "uses": [
+            {
+              "page_id": "hekai",
+              "section_key": "lahu-story"
             }
           ]
         }
@@ -19532,6 +19804,40 @@
             {
               "page_id": "nannuo-mountain",
               "section_key": "people"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-032CAC2C6A4A8E688CACAE4C",
+          "locator": {
+            "heading": "The Fabric of Life",
+            "section": "The Fabric of Life",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "032cac2c6a4a8e688cacae4c6f328d0cb931d85cd3e55a682dfd28ea9448f6b3",
+          "uses": [
+            {
+              "page_id": "nannuo-mountain",
+              "section_key": "hani-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DC58FE55610F719F72AB01AC",
+          "locator": {
+            "heading": "The Fabric of Life",
+            "section": "The Fabric of Life",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dc58fe55610f719f72ab01ac1ec181a74462bafeeee4f60ba972bb75d8a70f7c",
+          "uses": [
+            {
+              "page_id": "nannuo-mountain",
+              "section_key": "hani-story"
             }
           ]
         }
@@ -45075,6 +45381,1209 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "global-tea-hut-2015-01-p09",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Master Lü Li Zhen",
+        "url": "https://globalteahut.org",
+        "published_date": "2015-01",
+        "author": "Wu De"
+      },
+      "original_title": "Master Lü Li Zhen",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-30FECA79393917BFA03FF5CE",
+          "locator": {
+            "heading": "Puerh Tea",
+            "section": "Puerh Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "30feca79393917bfa03ff5ce1d8b7b78ce108dc7e316a7453e95063db48c12cd",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "return-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-831A8490B359A8BACEFE64F0",
+          "locator": {
+            "heading": "Puerh Tea",
+            "section": "Puerh Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "831a8490b359a8bacefe64f07a26e5035736a9fa7a8736312b2461df812f75c3",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "return-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7EAC18E467F9A22972482121",
+          "locator": {
+            "heading": "Puerh Tea",
+            "section": "Puerh Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7eac18e467f9a22972482121b0be20f7388a3e2ddd03fd19956625c7abd212e4",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "return-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-92BD275FF497A2656AE9CA13",
+          "locator": {
+            "heading": "Puerh Tea",
+            "section": "Puerh Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "92bd275ff497a2656ae9ca1327acd9fad6361e2a9521f66f4a8d3250b2dd77e9",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "return-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2015-10-p03",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Tea of the Month: Cloud-hidden Shou Puerh, Ban Payase, Phongsali, Laos",
+        "url": "https://globalteahut.org",
+        "published_date": "2015-10"
+      },
+      "original_title": "Tea of the Month: Cloud-hidden Shou Puerh, Ban Payase, Phongsali, Laos",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3DD64022AAEE34BCFC5BB943",
+          "locator": {
+            "heading": "Ban Payase, Phongsali, Laos",
+            "section": "Ban Payase, Phongsali, Laos",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3dd64022aaee34bcfc5bb943f3844285ad14df00482ed9adf7c55e667fe9b2f5",
+          "uses": [
+            {
+              "page_id": "qi-zi-bing",
+              "section_key": "auction-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A738745BDEE657D7061B769B",
+          "locator": {
+            "heading": "Ban Payase, Phongsali, Laos",
+            "section": "Ban Payase, Phongsali, Laos",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a738745bdee657d7061b769b18a334f955d8bb869c65c185b391645763b85368",
+          "uses": [
+            {
+              "page_id": "phongsali",
+              "section_key": "border-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B52256F1884278AF834D5B5B",
+          "locator": {
+            "heading": "Ban Payase, Phongsali, Laos",
+            "section": "Ban Payase, Phongsali, Laos",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b52256f1884278af834d5b5b92c83881afcc1c5c9a809b0d5cfa954ae7aee0bd",
+          "uses": [
+            {
+              "page_id": "phongsali",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-514BCB106BE60A0122474BFD",
+          "locator": {
+            "heading": "Ban Payase, Phongsali, Laos",
+            "section": "Ban Payase, Phongsali, Laos",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "514bcb106be60a0122474bfdb9dcc954270226249c5ccf52f9e185703f941682",
+          "uses": [
+            {
+              "page_id": "phongsali",
+              "section_key": "where-it-is"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2012-11-p02",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Tea of the Month: 2012 Spring Puerh, Phongsali, Laos",
+        "url": "https://globalteahut.org",
+        "published_date": "2012-11"
+      },
+      "original_title": "Tea of the Month: 2012 Spring Puerh, Phongsali, Laos",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6F50AC198529F88B5AC39081",
+          "locator": {
+            "heading": "Border tea",
+            "section": "Border tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6f50ac198529f88b5ac39081401d5df31b67280e2c6c92ba05a6adcfde1c559a",
+          "uses": [
+            {
+              "page_id": "phongsali",
+              "section_key": "border-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BF305E02155ED2C16913E11B",
+          "locator": {
+            "heading": "Ban Payase",
+            "section": "Ban Payase",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bf305e02155ed2c16913e11b2fa1dad3b7825bdd60a6f5cfa37e1562b92c9189",
+          "uses": [
+            {
+              "page_id": "phongsali",
+              "section_key": "border-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6968EF924A02917BEE9CAD61",
+          "locator": {
+            "heading": "Ban Payase",
+            "section": "Ban Payase",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6968ef924a02917bee9cad6112f4fe672e9a2672123ef3ec7949d56024266e50",
+          "uses": [
+            {
+              "page_id": "phongsali",
+              "section_key": "border-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "global-tea-hut-2016-07-p23",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Global Tea Hut",
+        "publisher_role_label": "Specialist editorial",
+        "title": "A Hani Tea Ceremony",
+        "url": "https://globalteahut.org",
+        "published_date": "2016-07"
+      },
+      "original_title": "A Hani Tea Ceremony",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3A08FCE6F52A4531E67F03B6",
+          "locator": {
+            "heading": "Hani Tea Ceremony",
+            "section": "Hani Tea Ceremony",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3a08fce6f52a4531e67f03b6356c8915c005ee47baaa3df42456479858ec66f3",
+          "uses": [
+            {
+              "page_id": "ailao-mountain",
+              "section_key": "kucong-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FC0C843DCF81F7E8DDBA01A4",
+          "locator": {
+            "heading": "Hani Tea Ceremony",
+            "section": "Hani Tea Ceremony",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fc0c843dcf81f7e8ddba01a437b35b8eea12c7a93405c3b0b1f79e3ecc82ae76",
+          "uses": [
+            {
+              "page_id": "ailao-mountain",
+              "section_key": "kucong-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-88-green-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "NetEase",
+        "publisher_role_label": "Tea writer",
+        "title": "The legend of the 88 Green cake",
+        "url": "https://www.163.com/dy/article/IQ8T350N055074ZM.html",
+        "published_date": "2024-02-06"
+      },
+      "original_title": "武歌侃普洱——八八青饼的品牌传奇",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8B19AD94E253B0D073B051AD",
+          "locator": {
+            "heading": "Where the 88 Green came from",
+            "section": "Where the 88 Green came from",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8b19ad94e253b0d073b051ad1451aa8b41d11ab8963b821bf5d527f83bf3aa13",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "green-88-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FF740CF81F958038FCC76FE0",
+          "locator": {
+            "heading": "Where the 88 Green came from",
+            "section": "Where the 88 Green came from",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ff740cf81f958038fcc76fe03b2d9ccb331a1124588465bf60eac42af80e89a1",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "green-88-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-20039AC598D94A6749700336",
+          "locator": {
+            "heading": "Where the 88 Green came from",
+            "section": "Where the 88 Green came from",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "20039ac598d94a6749700336041c95e517684db6c736c13ef832844f0d2afdcd",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "green-88-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F080D71C90891AC91385FD88",
+          "locator": {
+            "heading": "Dry storage",
+            "section": "Dry storage",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f080d71c90891ac91385fd88a8d98586c0962acfa20e19261be35ca872ccb08c",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "green-88-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DEECA5840D81ED3C79347F5C",
+          "locator": {
+            "heading": "Prices",
+            "section": "Prices",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "deeca5840d81ed3c79347f5c7a7b9ff6acd01116516803ec3c52d7a22ac38ab4",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "green-88-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-78AE6175D81772E39AA38740",
+          "locator": {
+            "heading": "Prices",
+            "section": "Prices",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "78ae6175d81772e39aa387402f91fc56df445f35ad772c644a2b2e10b203199c",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "green-88-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "jianshu-88-green",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Jianshu",
+        "publisher_role_label": "Tea writer",
+        "title": "The 88 Green among pu’er teas",
+        "url": "https://www.jianshu.com/p/039920f9df2f"
+      },
+      "original_title": "普洱中的88青",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-22C5AB0BB6D5B46C9581A7C7",
+          "locator": {
+            "heading": "Storage",
+            "section": "Storage",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "22c5ab0bb6d5b46c9581a7c748ee463aa2fb8f261bed9d413b0aa32a2dfb50f3",
+          "uses": [
+            {
+              "page_id": "menghai-tea-factory",
+              "section_key": "green-88-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-zhen-chun-ya",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Tea collector",
+        "title": "The 1996 Zhen Chun Ya cakes",
+        "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
+      },
+      "original_title": "96真淳雅号",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-94A473C5CB2783FB87EDA054",
+          "locator": {
+            "heading": "The journey of 1994",
+            "section": "The journey of 1994",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "94a473c5cb2783fb87eda05430b0a62d4754873d34ba6a0a97b581e9aa44d867",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "return-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FFC9358A635E323D43DF3329",
+          "locator": {
+            "heading": "How the cakes were made",
+            "section": "How the cakes were made",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ffc9358a635e323d43df3329903b691b6cdf906a3561f3a579bf0cf5e521ecde",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "return-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BB92AF971DF72BA82B195B00",
+          "locator": {
+            "heading": "How the cakes were made",
+            "section": "How the cakes were made",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bb92af971df72ba82b195b00d8e7658d6e6f3968bdf088a5b895e3d470bc9d71",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "return-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0EA39F4EB560257B03FAF648",
+          "locator": {
+            "heading": "How the cakes were made",
+            "section": "How the cakes were made",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0ea39f4eb560257b03faf6485f930b9e6c90f83811fed27574c84bd628c6a6cb",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "return-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-zhen-chun-ya-lin",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Tea collector",
+        "title": "Zhen Chun Ya, with an interview with Lin Zongqi",
+        "url": "https://blog.sina.com.cn/s/blog_70a43ce2010180rm.html"
+      },
+      "original_title": "个人收藏---丙子年与丙寅年真淳雅易武正山古树青饼",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A69FB659B810CEE09A808ACF",
+          "locator": {
+            "heading": "The interview with Lin Zongqi",
+            "section": "The interview with Lin Zongqi",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a69fb659b810cee09a808acfe1f2012591854e7472d9e177c2e89379707c9d59",
+          "uses": [
+            {
+              "page_id": "greater-yiwu",
+              "section_key": "return-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ma-zhefeng-tea-kings-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina",
+        "publisher_role_label": "Tea writer",
+        "title": "What the death of the tea king trees tells us",
+        "url": "https://k.sina.cn/article_2123370462_7e900fde0010032eq.html",
+        "author": "Ma Zhefeng",
+        "published_date": "2017-08-26"
+      },
+      "original_title": "伤逝：茶树王衰亡启示录",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4138DEBDBC2EB4F75442511D",
+          "locator": {
+            "heading": "Nannuo",
+            "section": "Nannuo",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4138debdbc2eb4f75442511d2d4e86d9e9ee3afdbf42f8de369637882643e48a",
+          "uses": [
+            {
+              "page_id": "gushu",
+              "section_key": "tree-kings-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C3A3D534372AA949F7CC37D6",
+          "locator": {
+            "heading": "Nannuo",
+            "section": "Nannuo",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c3a3d534372aa949f7cc37d6ece5f784097061f346fe858fa2104e76a8ed37e2",
+          "uses": [
+            {
+              "page_id": "gushu",
+              "section_key": "tree-kings-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5EEBFEEA01B657C0CAEC5016",
+          "locator": {
+            "heading": "Bada",
+            "section": "Bada",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5eebfeea01b657c0caec5016c358f95b27d4e1b6cfce7b70478f78c2bee8c29f",
+          "uses": [
+            {
+              "page_id": "gushu",
+              "section_key": "tree-kings-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C90683D374B3C351A25CA0BA",
+          "locator": {
+            "heading": "Luoshuidong",
+            "section": "Luoshuidong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c90683d374b3c351a25ca0ba01c0c3c178e54666360523bec88824a69612c44f",
+          "uses": [
+            {
+              "page_id": "gushu",
+              "section_key": "tree-kings-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FB0DF634B5F4B4AE16DB09F4",
+          "locator": {
+            "heading": "Luoshuidong",
+            "section": "Luoshuidong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fb0df634b5f4b4ae16db09f4417df9f129123a5dd142010e66016c83d2e4c2e8",
+          "uses": [
+            {
+              "page_id": "gushu",
+              "section_key": "tree-kings-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-fengqing-tree-2016",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "News report",
+        "title": "The 3,200 year old tea king",
+        "url": "https://m.sohu.com/n/469374250/",
+        "published_date": "2016-09-29"
+      },
+      "original_title": "3200年茶树王获2项世界之最 一斤茶叶卖40万",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D3AC4734B0A066A23B52E552",
+          "locator": {
+            "heading": "The age of the tree",
+            "section": "The age of the tree",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d3ac4734b0a066a23b52e55288b500edb76b2b14fe1c122a74a4d13576462d88",
+          "uses": [
+            {
+              "page_id": "gushu",
+              "section_key": "tree-kings-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8BECCAE01FFE39DF0FF387F1",
+          "locator": {
+            "heading": "The price of its tea",
+            "section": "The price of its tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8beccae01ffe39df0ff387f14e8f6c7aa493ea6d74136303d363bfa891051fa0",
+          "uses": [
+            {
+              "page_id": "gushu",
+              "section_key": "tree-kings-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "china-securities-puer-2007",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China Securities Journal, on China News",
+        "publisher_role_label": "News report",
+        "title": "The pu’er price crash",
+        "url": "https://www.chinanews.com.cn/cj/xfsh/news/2007/11-15/1077932.shtml",
+        "published_date": "2007-11-15"
+      },
+      "original_title": "普洱茶行情暴跌",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-CF5E1DFBEB5C0E3FDAA73A2D",
+          "locator": {
+            "heading": "The two falls",
+            "section": "The two falls",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cf5e1dfbeb5c0e3fdaa73a2dce2f6b42ae67cf75846e5b77f4914b2e3cc13b93",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "crash-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3C07C31BB20EDBDDB26953B9",
+          "locator": {
+            "heading": "The two falls",
+            "section": "The two falls",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3c07c31bb20edbddb26953b9698bce89ba2d7c36a78eede65861276aa67b01de",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "crash-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-578E187E564C3F22E124A646",
+          "locator": {
+            "heading": "The fall since May",
+            "section": "The fall since May",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "578e187e564c3f22e124a646fb3ab3f9cafb33fb51d9b1efa95b60e4639b3bf6",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "crash-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CE091A4E6C0DDED2566DE419",
+          "locator": {
+            "heading": "Ma Bo",
+            "section": "Ma Bo",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ce091a4e6c0dded2566de419561c4b7342ac470790c06a2626e6451575eff80c",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "crash-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "china-news-puer-2010",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China News Service",
+        "publisher_role_label": "News report",
+        "title": "Pu’er three years after the crash",
+        "url": "https://www.chinanews.com.cn/cj/news/2010/04-02/2204657.shtml",
+        "published_date": "2010-04-02"
+      },
+      "original_title": "普洱茶市场调查",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4EED16843DEA5B406D388C05",
+          "locator": {
+            "heading": "Tea nobody drank",
+            "section": "Tea nobody drank",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4eed16843dea5b406d388c05feff4ec4d7462d5db0023b803932dfd5f1fce966",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "crash-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E774ACD225907283D2328110",
+          "locator": {
+            "heading": "In the villages",
+            "section": "In the villages",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e774acd225907283d23281101459459ab8dbe549b0a39d28408a9918fb65d3f7",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "crash-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B357CB45888C4DCCA455D479",
+          "locator": {
+            "heading": "In the villages",
+            "section": "In the villages",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b357cb45888c4dcca455d479c6ae2eabfdb7a54592500cbf1116bcc76a89ace6",
+          "uses": [
+            {
+              "page_id": "puer",
+              "section_key": "crash-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-fuyuanchang-auction-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Auction report",
+        "title": "The dearest king of pu’er",
+        "url": "https://www.sohu.com/a/317354412_816901",
+        "published_date": "2019"
+      },
+      "original_title": "春拍战报 | 最贵“普洱茶王”诞生！每片茶叶价值376万港元",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4D932BF40C685166CAEC1FB0",
+          "locator": {
+            "heading": "The sale",
+            "section": "The sale",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4d932bf40c685166caec1fb0523b6789fe7f8c2227ad569cc3eb60f9b9da56dd",
+          "uses": [
+            {
+              "page_id": "qi-zi-bing",
+              "section_key": "auction-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-006FA1C0AEE1C4FF1AC9299B",
+          "locator": {
+            "heading": "The tea",
+            "section": "The tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "006fa1c0aee1c4ff1ac9299bf194048bcc85c477828d97db30371c530b770534",
+          "uses": [
+            {
+              "page_id": "qi-zi-bing",
+              "section_key": "auction-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4DCDF1205CD50DF419A8BC15",
+          "locator": {
+            "heading": "The tea",
+            "section": "The tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4dcdf1205cd50df419a8bc154ed7a197b776a8af68e1fa9e5a7af35a1ce7b335",
+          "uses": [
+            {
+              "page_id": "qi-zi-bing",
+              "section_key": "auction-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-fuyuanchang-auction-2",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Auction report",
+        "title": "A century-old pu’er at 26.32 million Hong Kong dollars",
+        "url": "https://www.sohu.com/a/1091661665_122520816"
+      },
+      "original_title": "2632萬港元的百年普洱茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-90D919F25FA05ED08721F0C2",
+          "locator": {
+            "heading": "The sale",
+            "section": "The sale",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "90d919f25fa05ed08721f0c2abc395d061410e820d5804aaa007674683af382f",
+          "uses": [
+            {
+              "page_id": "qi-zi-bing",
+              "section_key": "auction-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-palace-puer",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Tea writer",
+        "title": "The palace’s pu’er, with Wang Yufeng’s account",
+        "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
+      },
+      "original_title": "可以喝的古董——故宫的国宝“万寿龙团”金瓜贡茶及相关资料",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A8B4E4E1024285CC939A89C3",
+          "locator": {
+            "heading": "Wang Yufeng’s account",
+            "section": "Wang Yufeng’s account",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a8b4e4e1024285cc939a89c3fb2740c32e360c77b28b931da4b415b9873ac55c",
+          "uses": [
+            {
+              "page_id": "tribute-tea",
+              "section_key": "palace-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-776E0BC98844A2E4B65EE878",
+          "locator": {
+            "heading": "Wang Yufeng’s account",
+            "section": "Wang Yufeng’s account",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "776e0bc98844a2e4b65ee8787858e187292bfe843709fdc4bb7c15ad120a7c23",
+          "uses": [
+            {
+              "page_id": "tribute-tea",
+              "section_key": "palace-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A03AE41DAB2300CCD4D5D470",
+          "locator": {
+            "heading": "What it tasted like",
+            "section": "What it tasted like",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a03ae41dab2300ccd4d5d4708267c337934cdd22b8d37d8bda68664913b5b186",
+          "uses": [
+            {
+              "page_id": "tribute-tea",
+              "section_key": "palace-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F56A5AFCD7E977A2C8BE859F",
+          "locator": {
+            "heading": "The return to Pu’er",
+            "section": "The return to Pu’er",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f56a5afcd7e977a2c8be859fb9a7b9401846b59737b55c90f1d6dd650e325c14",
+          "uses": [
+            {
+              "page_id": "tribute-tea",
+              "section_key": "palace-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wang-xin-panchen-2016",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Tea writer",
+        "title": "From Dali to Lhasa in the name of the Panchen tuo",
+        "url": "https://blog.sina.com.cn/s/blog_731019dd0102wfmo.html",
+        "author": "Wang Xin",
+        "published_date": "2016-07-12"
+      },
+      "original_title": "以班禅沱的名义朝圣",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-057C13052853C99ECEE75D5F",
+          "locator": {
+            "heading": "How it began",
+            "section": "How it began",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "057c13052853c99ecee75d5f4f7e022d7e9f243dd4517a59673fc6d2a9c28a6f",
+          "uses": [
+            {
+              "page_id": "mushroom-tuo",
+              "section_key": "panchen-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F5B1F71C5879B866191CF3C4",
+          "locator": {
+            "heading": "How it came back",
+            "section": "How it came back",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f5b1f71c5879b866191cf3c4185af8e7079d8a530e5e7e48ffd359d2b61877e7",
+          "uses": [
+            {
+              "page_id": "mushroom-tuo",
+              "section_key": "panchen-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DCE302BE817F775A14CD023B",
+          "locator": {
+            "heading": "How it came back",
+            "section": "How it came back",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dce302be817f775a14cd023b0995eb09e1ea4d651c941e4070cc175fd1159e45",
+          "uses": [
+            {
+              "page_id": "mushroom-tuo",
+              "section_key": "panchen-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "myanmar-tea-shops-2024",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Societies",
+        "publisher_role_label": "Research paper",
+        "title": "Tea shops in Myanmar",
+        "url": "https://www.mdpi.com/2075-4698/14/8/154",
+        "published_date": "2024"
+      },
+      "original_title": "Tea Shops in Myanmar: Micro-Institutional Functions for Rural Migrants and Women",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-92EDD0483F22EACB0089D960",
+          "locator": {
+            "heading": "The origins of tea in Myanmar",
+            "section": "The origins of tea in Myanmar",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "92edd0483f22eacb0089d960343d27c72daaa50d5d7e8b5e93a0a0d4984f61ae",
+          "uses": [
+            {
+              "page_id": "myanmar",
+              "section_key": "lahpet-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F9F3DA692BA31AB4EEA7BE3C",
+          "locator": {
+            "heading": "The origins of tea in Myanmar",
+            "section": "The origins of tea in Myanmar",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f9f3da692ba31ab4eea7be3ce01d2712c1657e0b3b149f633b63400946715083",
+          "uses": [
+            {
+              "page_id": "myanmar",
+              "section_key": "lahpet-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-lahpet-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Lahpet",
+        "url": "https://en.wikipedia.org/wiki/Lahpet",
+        "published_date": "2026"
+      },
+      "original_title": "Lahpet",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5CCE8665FF12FAE56AC02FD6",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5cce8665ff12fae56ac02fd699d9f15890ac771bab6da1bba8d7ce3e597fe67b",
+          "uses": [
+            {
+              "page_id": "myanmar",
+              "section_key": "lahpet-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DA5F3D5222A91600C42163ED",
+          "locator": {
+            "heading": "History",
+            "section": "History",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "da5f3d5222a91600c42163ed8496b0d71d877779d41d576a2a1d7d585b39b73a",
+          "uses": [
+            {
+              "page_id": "myanmar",
+              "section_key": "lahpet-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8D94AAF9AB8D08D5C69EC0EC",
+          "locator": {
+            "heading": "Processing",
+            "section": "Processing",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8d94aaf9ab8d08d5c69ec0ecb8f97f0a0d089a62f3782f8fb8a4dde65b3a9af9",
+          "uses": [
+            {
+              "page_id": "myanmar",
+              "section_key": "lahpet-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -51945,6 +53454,635 @@
       "translator": "Teajia research",
       "version": "1",
       "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-8B19AD94E253B0D073B051AD",
+      "source_id": "netease-88-green-2024",
+      "locator": {
+        "heading": "Where the 88 Green came from",
+        "section": "Where the 88 Green came from",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "从1989年到1991年，原勐海茶厂生产的7542统称为88青饼。",
+      "english": "The 7542 cakes made by the old Menghai factory from 1989 to 1991 are together called the 88 Green cake.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-FF740CF81F958038FCC76FE0",
+      "source_id": "netease-88-green-2024",
+      "locator": {
+        "heading": "Where the 88 Green came from",
+        "section": "Where the 88 Green came from",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这批茶的茶号是7542云南七子饼茶，总计350件，当时是84饼一件，总金额为31.5万港币",
+      "english": "The tea was recipe 7542, Yunnan seven sons cake, 350 cases of 84 cakes each, for 315,000 Hong Kong dollars in all.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-20039AC598D94A6749700336",
+      "source_id": "netease-88-green-2024",
+      "locator": {
+        "heading": "Where the 88 Green came from",
+        "section": "Where the 88 Green came from",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "陈国义又是在1988年创办的香港茶艺乐园，做生意也想图个“发发”的好彩头",
+      "english": "Chen Guoyi had opened his Hong Kong tea shop in 1988, and in business he also wanted the good luck of “fa fa”, getting rich.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-F080D71C90891AC91385FD88",
+      "source_id": "netease-88-green-2024",
+      "locator": {
+        "heading": "Dry storage",
+        "section": "Dry storage",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "由于香港地价昂贵，仓储成本太高，就继续把这批茶暂时存放在云南",
+      "english": "Because land in Hong Kong was dear and storage cost too much, the tea was left for the time being in Yunnan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-DEECA5840D81ED3C79347F5C",
+      "source_id": "netease-88-green-2024",
+      "locator": {
+        "heading": "Prices",
+        "section": "Prices",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2003年上半年，88青饼价格是250元/饼",
+      "english": "In the first half of 2003 the 88 Green was 250 yuan a cake.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-78AE6175D81772E39AA38740",
+      "source_id": "netease-88-green-2024",
+      "locator": {
+        "heading": "Prices",
+        "section": "Prices",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2007年更是升至12000元/饼",
+      "english": "In 2007 it rose to 12,000 yuan a cake.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-22C5AB0BB6D5B46C9581A7C7",
+      "source_id": "jianshu-88-green",
+      "locator": {
+        "heading": "Storage",
+        "section": "Storage",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "而他去租用了一间公仓，用以存放这些茶叶。",
+      "english": "So he went and rented a public warehouse to keep the tea in.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-94A473C5CB2783FB87EDA054",
+      "source_id": "sina-zhen-chun-ya",
+      "locator": {
+        "heading": "The journey of 1994",
+        "section": "The journey of 1994",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "时任台湾茶联会会长的吕礼臻、曾至贤、陈怀远等20余位台湾茶人改变了行程",
+      "english": "Lü Lizhen, then head of a Taiwan tea association, with Zeng Zhixian, Chen Huaiyuan and more than twenty Taiwan tea people in all, changed their route.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-FFC9358A635E323D43DF3329",
+      "source_id": "sina-zhen-chun-ya",
+      "locator": {
+        "heading": "How the cakes were made",
+        "section": "How the cakes were made",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当年有幸觅得战前〝宋聘号〞唯一尚生存在世的老师父〝张官寿〞先生加入指导",
+      "english": "They were lucky to find Zhang Guanshou, the only master of the pre-war Song Pin Hao still living, to guide them.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-BB92AF971DF72BA82B195B00",
+      "source_id": "sina-zhen-chun-ya",
+      "locator": {
+        "heading": "How the cakes were made",
+        "section": "How the cakes were made",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "从九四年开始采原料试制，但由于当年茶农未有按采茶标准：大小老茶混在一起，故此，当时原茶菁全被拒收并未有压制成饼。",
+      "english": "Trials with leaf began in 1994, but the farmers had not picked to standard, with large, small and old leaf all mixed, so all the leaf was refused and no cakes were pressed.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-0EA39F4EB560257B03FAF648",
+      "source_id": "sina-zhen-chun-ya",
+      "locator": {
+        "heading": "How the cakes were made",
+        "section": "How the cakes were made",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "制作过程严谨，以全手工柔制，每片并用石模人工压成",
+      "english": "The making was strict, all rolled by hand, and every cake was pressed by a person under a stone mould.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-A69FB659B810CEE09A808ACF",
+      "source_id": "sina-zhen-chun-ya-lin",
+      "locator": {
+        "heading": "The interview with Lin Zongqi",
+        "section": "The interview with Lin Zongqi",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "找出曾经参予制作此茶的台湾制茶高手林宗祈先生",
+      "english": "He sought out Lin Zongqi, the skilled Taiwan tea maker who took part in making this tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-4138DEBDBC2EB4F75442511D",
+      "source_id": "ma-zhefeng-tea-kings-2017",
+      "locator": {
+        "heading": "Nannuo",
+        "section": "Nannuo",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1983年西双版纳州成立30周年之际，当地政府部门拨款整修了823级台阶，并在茶树王旁边建盖了一座六角亭等设施。",
+      "english": "In 1983, for the prefecture’s thirtieth anniversary, the local government paid to repair 823 steps and built a six-sided pavilion beside the tea king.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-C3A3D534372AA949F7CC37D6",
+      "source_id": "ma-zhefeng-tea-kings-2017",
+      "locator": {
+        "heading": "Nannuo",
+        "section": "Nannuo",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1989年南糯山茶树王被发现生命垂危，经历了一系列抢救之后，到1994年悄然仙逝。",
+      "english": "In 1989 the tea king of Nannuo was found to be dying, and after many attempts to save it, it quietly passed away in 1994.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-5EEBFEEA01B657C0CAEC5016",
+      "source_id": "ma-zhefeng-tea-kings-2017",
+      "locator": {
+        "heading": "Bada",
+        "section": "Bada",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "发现的时候树高32.12米，20世纪90年代因大风、雷击拦腰截断，还有14.7米高。2012年9月28日，由于根部中空断裂倒伏衰亡。",
+      "english": "When found it was 32.12 metres tall; in the 1990s wind and lightning broke it in half, leaving 14.7 metres. On 28 September 2012, hollow at the root, it snapped, fell and died.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-C90683D374B3C351A25CA0BA",
+      "source_id": "ma-zhefeng-tea-kings-2017",
+      "locator": {
+        "heading": "Luoshuidong",
+        "section": "Luoshuidong",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶树王由于树龄较长，树干内部腐朽，造成野蜂在里面做窝",
+      "english": "The tea king was old and rotten inside the trunk, and wild bees had nested in it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-FB0DF634B5F4B4AE16DB09F4",
+      "source_id": "ma-zhefeng-tea-kings-2017",
+      "locator": {
+        "heading": "Luoshuidong",
+        "section": "Luoshuidong",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有认为800年，更多人的则倾向于附近勒石所记的千年",
+      "english": "Some thought it 800 years old, and more people leaned to the thousand years carved on a stone nearby.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-D3AC4734B0A066A23B52E552",
+      "source_id": "sohu-fengqing-tree-2016",
+      "locator": {
+        "heading": "The age of the tree",
+        "section": "The age of the tree",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "20世纪80年代初，北京市农展馆馆长王广志先生，采用同位素方法，推断香竹箐古茶树树龄超过3200年。",
+      "english": "In the early 1980s Wang Guangzhi, head of an agricultural exhibition hall in Beijing, used an isotope method and inferred that the old tea tree of Xiangzhuqing was more than 3,200 years old.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-8BECCAE01FFE39DF0FF387F1",
+      "source_id": "sohu-fengqing-tree-2016",
+      "locator": {
+        "heading": "The price of its tea",
+        "section": "The price of its tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2007年的普洱茶文博会上，一饼用锦绣茶王树叶制作的499克的茶品，以40万元的天价被拍出",
+      "english": "At a pu’er tea fair in 2007 a 499 gram cake made from the tree’s leaves was auctioned for 400,000 yuan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-CF5E1DFBEB5C0E3FDAA73A2D",
+      "source_id": "china-securities-puer-2007",
+      "locator": {
+        "heading": "The two falls",
+        "section": "The two falls",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2007年4月8日，云南思茅市改名为普洱市。就在4月20日，在广州，大益7542从最高价2.3万元/件一天跌到1.7万-1.8万元/件",
+      "english": "On 8 April 2007 the city of Simao in Yunnan was renamed Pu’er. On 20 April, in Guangzhou, Dayi 7542 fell in one day from a high of 23,000 yuan a case to 17,000 or 18,000.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-3C07C31BB20EDBDDB26953B9",
+      "source_id": "china-securities-puer-2007",
+      "locator": {
+        "heading": "The two falls",
+        "section": "The two falls",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "大益7542在2007年5月20日由1.6万元/件跳水到1.1万元/件",
+      "english": "On 20 May 2007 Dayi 7542 dived from 16,000 yuan a case to 11,000.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-578E187E564C3F22E124A646",
+      "source_id": "china-securities-puer-2007",
+      "locator": {
+        "heading": "The fall since May",
+        "section": "The fall since May",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "从2万元一件(30公斤)降到目前8000多元",
+      "english": "From 20,000 yuan a case of 30 kilos it has come down to a little over 8,000 now.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-CE091A4E6C0DDED2566DE419",
+      "source_id": "china-securities-puer-2007",
+      "locator": {
+        "heading": "Ma Bo",
+        "section": "Ma Bo",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "我很清楚是有庄家在操盘，崩盘是迟早的，但没想到来得这么快。原打算在年底把普洱茶存货全部出手的。",
+      "english": "I knew very well that someone was working the market and that a crash would come sooner or later, but I did not expect it so soon. I had planned to sell all my pu’er stock by the end of the year.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-4EED16843DEA5B406D388C05",
+      "source_id": "china-news-puer-2010",
+      "locator": {
+        "heading": "Tea nobody drank",
+        "section": "Tea nobody drank",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "他有一个朋友并不做茶生意,当年也买了10吨茶叶,到现在仍堆放在家里",
+      "english": "He has a friend who is not in the tea business and who also bought ten tonnes that year. It is still piled up in his house.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-E774ACD225907283D2328110",
+      "source_id": "china-news-puer-2010",
+      "locator": {
+        "heading": "In the villages",
+        "section": "In the villages",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "也就是说只能卖40元,还不够付工钱的",
+      "english": "So it only sells for 40 yuan, not even enough to pay the wages.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-B357CB45888C4DCCA455D479",
+      "source_id": "china-news-puer-2010",
+      "locator": {
+        "heading": "In the villages",
+        "section": "In the villages",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这两年价格太低了!有些茶农都在砍茶树了",
+      "english": "The price has been too low these two years. Some farmers are cutting down their tea trees.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-4D932BF40C685166CAEC1FB0",
+      "source_id": "sohu-fuyuanchang-auction-2019",
+      "locator": {
+        "heading": "The sale",
+        "section": "The sale",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "一筒终以2632万港元成交，一筒七片茶叶，每片价值港币376万港元",
+      "english": "The bundle finally sold for 26.32 million Hong Kong dollars; with seven cakes in the bundle, each is worth 3.76 million.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-006FA1C0AEE1C4FF1AC9299B",
+      "source_id": "sohu-fuyuanchang-auction-2019",
+      "locator": {
+        "heading": "The tea",
+        "section": "The tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "以泡一壶茶需要7.5 克茶叶为例，即一壶1920 年 紫票 福元昌号，价值已达港币8.8283万港元之高",
+      "english": "Taking 7.5 grams for a pot, one pot of the 1920 Fuyuanchang is worth as much as 88,283 Hong Kong dollars.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-4DCDF1205CD50DF419A8BC15",
+      "source_id": "sohu-fuyuanchang-auction-2019",
+      "locator": {
+        "heading": "The tea",
+        "section": "The tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶叶选用了优质的易武山茶菁，条索宽扁，茶叶厚大，呈土栗色",
+      "english": "The leaf is fine Yiwu material, wide and flat, thick and large, an earthy chestnut colour.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-90D919F25FA05ED08721F0C2",
+      "source_id": "sohu-fuyuanchang-auction-2",
+      "locator": {
+        "heading": "The sale",
+        "section": "The sale",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2019年5月27日，東京中央香港春季拍賣會相關專場舉行拍賣，該藏品最終以2632萬港元成交。",
+      "english": "On 27 May 2019 it was auctioned at a spring sale in Hong Kong and sold in the end for 26.32 million Hong Kong dollars.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-A8B4E4E1024285CC939A89C3",
+      "source_id": "sina-palace-puer",
+      "locator": {
+        "heading": "Wang Yufeng’s account",
+        "section": "Wang Yufeng’s account",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1963年故宫处理清宫贡茶2吨多。1963年10月23日，一次偶然机会，我在北京茶厂见到这些陈年贡茶实物，普洱团茶大者如西瓜（略扁），小的如网球、乒乓球状，茶色褐黑，不霉不坏，保存完好。茶团表面有拧紧布纹的印痕",
+      "english": "In 1963 the palace disposed of more than two tonnes of Qing tribute tea. On 23 October 1963, by chance, I saw some of this old tribute tea at the Beijing tea factory. The large balls of pu’er were like watermelons, a little flattened, and the small ones like tennis or table tennis balls. They were brown-black, with no mould or spoiling, well kept. The surface showed the print of tightly twisted cloth.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-776E0BC98844A2E4B65EE878",
+      "source_id": "sina-palace-puer",
+      "locator": {
+        "heading": "Wang Yufeng’s account",
+        "section": "Wang Yufeng’s account",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "60年代初，茶叶减产，内销市场供应不足，这批故宫普洱团茶，打碎筛细，拼入散茶卖掉了。",
+      "english": "In the early 1960s less tea was made and the home market ran short, so these palace balls of pu’er were smashed, sieved, mixed into loose tea and sold.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-A03AE41DAB2300CCD4D5D470",
+      "source_id": "sina-palace-puer",
+      "locator": {
+        "heading": "What it tasted like",
+        "section": "What it tasted like",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "汤有色，但茶叶陈化、淡薄",
+      "english": "The liquor has colour, but the tea has aged and is thin.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-F56A5AFCD7E977A2C8BE859F",
+      "source_id": "sina-palace-puer",
+      "locator": {
+        "heading": "The return to Pu’er",
+        "section": "The return to Pu’er",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "组织方为团茶、茶饼、茶膏三件国宝买下了1999万的巨额保险",
+      "english": "The organisers insured three national treasures, the ball, the cake and the tea paste, for 19.99 million yuan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-057C13052853C99ECEE75D5F",
+      "source_id": "wang-xin-panchen-2016",
+      "locator": {
+        "heading": "How it began",
+        "section": "How it began",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "20世纪20年代，一种形状乍看就像牛心形状的紧压茶从勐海传到了下关",
+      "english": "In the 1920s a pressed tea that at first glance looked like an ox heart came from Menghai to Xiaguan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-F5B1F71C5879B866191CF3C4",
+      "source_id": "wang-xin-panchen-2016",
+      "locator": {
+        "heading": "How it came back",
+        "section": "How it came back",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "“牛心形”宝焰牌紧茶停产了近20年。直到1986年，一位德高望重的宗教领袖来到了下关茶厂",
+      "english": "The heart-shaped Baoyan jincha was not made for almost twenty years, until in 1986 a revered religious leader came to the Xiaguan tea factory.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-DCE302BE817F775A14CD023B",
+      "source_id": "wang-xin-panchen-2016",
+      "locator": {
+        "heading": "How it came back",
+        "section": "How it came back",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2006年，十一世班禅额尔德尼·确吉杰布 再临下关茶厂，并亲笔题写“世代茶缘、藏汉合欢”",
+      "english": "In 2006 the eleventh Panchen came to the Xiaguan factory and wrote in his own hand: tea ties for generations, Tibetans and Han in shared joy.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
     }
   ]
 }

@@ -8,6 +8,7 @@ parent: none
 leaf: sheng
 visibility: public
 source_ids:
+  - global-tea-hut-2017-11-p49
   - wikipedia-ha-giang-2026
   - wikipedia-lao-cai-2026
 ---
@@ -20,9 +21,13 @@ The northern Vietnam highlands are the mountain provinces along and near the bor
 
 Shan Tuyet means snow mountain, a name that comes from the fine white down on the buds. It names a family of large-leaf Shan tea trees and not one single cultivar. Many of the trees are old, with some said to be several hundred years, though ages are mostly local estimates and not measured. Mông and Dao communities look after many of the groves, and a number of old stands have been listed as Vietnam heritage trees. People value the tea for these old, lightly managed trees on forested slopes, in the same way they value old-tree leaf in Yunnan.
 
+## The trees at Suoi Giang {#suoi-giang-story}
+
+The best known old trees are at Suoi Giang, looked after by Hmong families who hold a ceremony for them every year. A Soviet tea scientist, Djemukhadze, came in 1960. The village's visitors' book is said to record that he had been to 120 tea-growing countries and had seen no trees like these.
+
 ## Why it is set beside Yunnan {#beside-yunnan}
 
-The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea crossed the border, and how much of it is traded across it today, is not established here. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.
+The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. [cite:global-tea-hut-2017-11-p49] The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.
 
 ## Ripe tea from the highlands {#ripe-tea}
 

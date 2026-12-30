@@ -244,10 +244,54 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "bulang-mountain:people-story",
+    "pageId": "bulang-mountain",
+    "sectionKey": "people-story",
+    "label": "What Pa'aileng left them",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "帕艾冷",
+        "pinyin": "pà àilěng",
+        "gloss": "Pa’aileng"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Bulang tea ancestor, told as their own tradition.",
+    "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Bulang tea ancestor, told as their own tradition.",
+        "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": [
+          "EVIDENCE-02BEAA6F70D4B71BB0C93FB7",
+          "EVIDENCE-E9171D23BBF520B851278363",
+          "EVIDENCE-78F51A17B64380B266D5B150"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bulang-mountain:people-thought",
     "pageId": "bulang-mountain",
     "sectionKey": "people-thought",
-    "label": "Pa'aileng's gift",
+    "label": "",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
@@ -260,10 +304,8 @@ export const PART: readonly DraftClaim[] = [
     "rev": 1,
     "scope": "Pa'aileng's gift",
     "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p23"
-    ],
-    "reviewState": "approved",
+    "sourceIds": [],
+    "reviewState": "withdrawn",
     "previousRevisions": [
       {
         "rev": 1,
@@ -277,7 +319,10 @@ export const PART: readonly DraftClaim[] = [
         ]
       }
     ],
-    "pageVisibility": "public"
+    "withdrawn": {
+      "at": "2026-12-30",
+      "reason": "Told in full by the story Adrian approved on 2026-12-30."
+    }
   },
   {
     "claimId": "bulang-mountain:where-it-is",
@@ -930,44 +975,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ceylon:highland-and-low",
-    "pageId": "ceylon",
-    "sectionKey": "highland-and-low",
-    "label": "High country and low country",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "ceylon"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Highland against lowland growing",
-    "text": "Height is how the island's tea is usually read. In the central highlands, cool air, humidity and rain suit the more sought-after teas, and Nuwara Eliya, a town at about 1,870 metres, gives its name to a well known one of them. Low districts such as Galle, Matara and Ratnapura are warm and very wet, the bushes there put on more growth, and their tea is notably astringent and widely drunk in the Middle East.",
-    "sourceIds": [
-      "wikipedia-nuwara-eliya",
-      "wikipedia-tea-sri-lanka"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Highland against lowland growing",
-        "text": "Height is how the island's tea is usually read. In the central highlands, cool air, humidity and rain suit the more sought-after teas, and Nuwara Eliya, a town at about 1,870 metres, gives its name to a well known one of them. Low districts such as Galle, Matara and Ratnapura are warm and very wet, the bushes there put on more growth, and their tea is notably astringent and widely drunk in the Middle East.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened",
-        "evidenceIds": [
-          "EVIDENCE-208987C96344109FE9947027",
-          "EVIDENCE-E413F70CC5E855CA68695507"
-        ]
       }
     ],
     "pageVisibility": "public"

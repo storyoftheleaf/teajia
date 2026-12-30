@@ -633,8 +633,8 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
-        "key": "people-thought",
-        "label": "Pa'aileng's gift",
+        "key": "people-story",
+        "label": "What Pa'aileng left them",
         "sourceIds": [
           "global-tea-hut-2021-07-p23"
         ]

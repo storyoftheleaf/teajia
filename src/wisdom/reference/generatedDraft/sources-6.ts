@@ -5,6 +5,159 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-en-kagoshima-prefecture-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Kagoshima Prefecture",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Kagoshima_Prefecture"
+  },
+  {
+    "sourceId": "wikipedia-en-kamairicha-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Kamairicha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Kamairicha"
+  },
+  {
+    "sourceId": "wikipedia-en-maojian",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Xinyang Maojian tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Xinyang_Maojian_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-nishio-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Nishio",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Nishio"
+  },
+  {
+    "sourceId": "wikipedia-en-puer-city-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er City",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Pu'er_City"
+  },
+  {
+    "sourceId": "wikipedia-en-sayama-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Sayama tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Sayama_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-shoumei-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Shoumei tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Shoumei_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-tea-in-japan-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tea in Japan",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Tea_in_Japan"
+  },
+  {
+    "sourceId": "wikipedia-en-uji-tea-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Uji tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Uji_tea"
+  },
+  {
+    "sourceId": "wikipedia-en-wazuka-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Wazuka",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Wazuka"
+  },
+  {
+    "sourceId": "wikipedia-en-yame-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Yame, Fukuoka",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Yame"
+  },
+  {
+    "sourceId": "wikipedia-en-zhejiang-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Zhejiang",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Zhejiang"
+  },
+  {
+    "sourceId": "wikipedia-fuding-dabai-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Fuding Dabaicha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E9%BC%8E%E5%A4%A7%E7%99%BD%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-genmaicha-en",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Genmaicha",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026-12",
+    "url": "https://en.wikipedia.org/wiki/Genmaicha"
+  },
+  {
+    "sourceId": "wikipedia-gunpowder-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Gunpowder tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Gunpowder_tea"
+  },
+  {
+    "sourceId": "wikipedia-gyokuro",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Gyokuro",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Gyokuro"
+  },
+  {
+    "sourceId": "wikipedia-ha-giang-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Ha Giang province",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/H%C3%A0_Giang_province"
+  },
+  {
     "sourceId": "wikipedia-history-tea-india",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -129,6 +282,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/La_Cumbre,_Valle_del_Cauca"
+  },
+  {
+    "sourceId": "wikipedia-lahpet-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Lahpet",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Lahpet"
   },
   {
     "sourceId": "wikipedia-lam-dong",
@@ -741,167 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E5%8D%B0%E7%BA%A7%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-zh-yongde-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yongde County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B8%E5%BE%B7%E5%8E%BF"
-  },
-  {
-    "sourceId": "wikipedia-zh-zhejiang-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhejiang Province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B5%99%E6%B1%9F%E7%9C%81"
-  },
-  {
-    "sourceId": "wikipedia-zh-zhenghe-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhenghe County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%94%BF%E5%92%8C%E5%8E%BF"
-  },
-  {
-    "sourceId": "wikipedia-zh-zhuangyuanhong",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhuangyuan Hong (disambiguation)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%8A%B6%E5%85%83%E7%BA%A2"
-  },
-  {
-    "sourceId": "wikipedia-zh-zhudong",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhudong Township",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%AB%B9%E6%9D%B1%E9%8E%AE"
-  },
-  {
-    "sourceId": "wikipedia-zhenghe-dabai-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhenghe white tea (Zhenghe Dabaicha)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-cn/%E6%94%BF%E5%92%8C%E7%99%BD%E8%8C%B6"
-  },
-  {
-    "sourceId": "wodui-menghai-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (ripe pu'er)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
-  },
-  {
-    "sourceId": "wu-2016-baijiguan-light",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "De novo Sequencing of the Leaf Transcriptome Reveals Complex Light-Responsive Regulatory Networks in Camellia sinensis cv. Baijiguan",
-    "author": "Quanjin Wu et al.",
-    "publishedDate": "2016-03",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801010/"
-  },
-  {
-    "sourceId": "wu-altitude-2025",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Identification and quality evaluation of Fuyun 6 and Zhongcha 108 tea fresh leaves at different altitudes",
-    "author": "Wu Liangji and colleagues",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12648093/"
-  },
-  {
-    "sourceId": "wu-rougui-2024",
-    "publisher": "Journal of Tea Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Study on the Glycosidically Bound Volatiles and Aroma Constituents in the Processing of Wuyi Rougui",
-    "author": "Wu Zongjie et al.",
-    "publishedDate": "2024-02",
-    "url": "https://doaj.org/article/e834277c667d4e439e9df7b8e64ffcd5"
-  },
-  {
-    "sourceId": "wu-tea-garden-orchids-2024",
-    "publisher": "Global Ecology and Conservation",
-    "publisherRoleLabel": "Original research",
-    "title": "Ancient tea gardens play important role on in situ conservation of epiphytic orchids in southwest Yunnan, China",
-    "author": "Shi-Mao Wu and colleagues",
-    "publishedDate": "2024-01",
-    "url": "https://doaj.org/article/15045bcf06104c0394181c04c47974b6"
-  },
-  {
-    "sourceId": "wuyi-roast-levels-2021",
-    "publisher": "RSC Advances",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Chemical characterization of Wuyi rock tea with different roasting degrees and their discrimination based on volatile profiles (Liu, Liu, Li, Yang, Wang, Kim, Wu, He, Li, Tu)",
-    "author": "",
-    "publishedDate": "2021-03-25",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8696517/"
-  },
-  {
-    "sourceId": "wuyi-rock-zones-microbes-2025",
-    "publisher": "Frontiers in Microbiology",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Differences in abundance and functional intensity of characteristic microorganisms of tea plant rhizosphere soils contribute to the differentiation of tea quality in different rocky zones (Jia et al.)",
-    "author": "",
-    "publishedDate": "2025-11-14",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660103/"
-  },
-  {
-    "sourceId": "xia-aroma-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Aroma evolution of Anhua Qianliang tea across different storage years",
-    "author": "Xia M",
-    "publishedDate": "2026-07",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13330534/"
-  },
-  {
-    "sourceId": "xia-taste-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Non-volatile metabolic reprogramming and sensory evolution of Anhua Qianliang tea during long-term storage",
-    "author": "Xia M",
-    "publishedDate": "2026-07",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361243/"
-  },
-  {
-    "sourceId": "xiang-2022",
-    "publisher": "Frontiers in Microbiology",
-    "publisherRoleLabel": "Original research",
-    "title": "Microbial Succession and Interactions During the Manufacture of Fu Brick Tea",
-    "author": "Xiang et al.",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261264"
-  },
-  {
-    "sourceId": "xiao-2021",
-    "publisher": "Frontiers in Nutrition",
-    "publisherRoleLabel": "Original research",
-    "title": "Flavor characteristics of Ganpu tea formed during the sun-drying processing",
-    "author": "Xiao S",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8044837/"
-  },
-  {
-    "sourceId": "xiao-2022",
-    "publisher": "Current Research in Food Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Discrimination and characterization of the volatile profiles of five Fu brick teas from different manufacturing regions",
-    "author": "Xiao et al.",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576573"
   }
 ];

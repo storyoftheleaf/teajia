@@ -14500,7 +14500,7 @@
     },
     {
       "claim_id": "northern-vietnam-highlands:beside-yunnan",
-      "basis": "trade_knowledge",
+      "basis": "sourced",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
@@ -14511,7 +14511,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -14521,6 +14521,17 @@
           "approved_at": "2026-11-27",
           "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
           "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Why the trade compares the highlands with Yunnan; the history and size of cross-border trade is not covered",
+          "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Carries the Hong Kong line of the story Adrian approved on 2026-12-30, which the old sentence contradicted.",
+          "evidence_ids": [
+            "EVIDENCE-84A15431A314F7F2A0A8DB8E"
+          ]
         }
       ],
       "withdrawn": null
@@ -17982,7 +17993,7 @@
       },
       "attribution": null,
       "terms": [],
-      "status": "approved",
+      "status": "withdrawn",
       "current_rev": 1,
       "revisions": [
         {
@@ -17997,7 +18008,10 @@
           ]
         }
       ],
-      "withdrawn": null
+      "withdrawn": {
+        "at": "2026-12-30",
+        "reason": "Told in full by the story Adrian approved on 2026-12-30."
+      }
     },
     {
       "claim_id": "sheng:common-impressions-mind",
@@ -59500,6 +59514,672 @@
             "EVIDENCE-625906A4FE1E6FB638F65957",
             "EVIDENCE-F27E242C161462AE3AF22B4C",
             "EVIDENCE-66AF31F99A215A0BBD1EDF51"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "puer:hong-kong-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嘆茶",
+          "pinyin": "taan3 caa4",
+          "gloss": "to sigh over tea, going out for tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Hong Kong tea houses, raw cakes and storage, told by Chen Ganbang.",
+          "text": "Raw pu'er is pressed hard, and young it is bitter and rough. Decades later the same cake can pour dark red, smooth and sweet. For a long time nobody planned that. It happened to the cakes nobody wanted.\n\nUntil the 1970s, Hong Kong's tea houses were mostly for men talking business. Each had his own gaiwan of Shui Xian, Tie Guan Yin or Shou Mei. Then the factories filled up, women went out to work, and families had money for dim sum at the weekend. Children couldn't manage gaiwans and might break them, so restaurants changed to big pots. Shui Xian left sitting in a big pot turned bitter. Pu'er didn't mind the wait, and it was cheap.\n\nWhat the shops wanted was ripe pu'er. Raw cakes were called troublesome tea. They were hard as stone and unpleasant to drink. To get rid of them, wholesalers slipped a few bundles into orders for ripe tea and acted as if they hadn't noticed. Shopkeepers sent them back.\n\nSo the raw cakes piled up. Some went into damp underground stores to hurry them along. Many were broken up and mixed into cheap restaurant tea, including the Yellow Marks that collectors now hunt for. Some restaurant tea came out so musty that people added chrysanthemum to cover it, and that became a drink of its own.\n\nThen the old tea houses began to close. When their storerooms were cleared, the forgotten cakes came out, and by then collectors from Taiwan were looking for them. The tea a shopkeeper couldn't give away had turned into treasure.\n\nPeople in Hong Kong still have their own word for going out to tea. They don't say drink. They say tancha, to sigh over tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-D91CF9580A2FE0997D60D460",
+            "EVIDENCE-C09FF43686F04037C6BBBB9B",
+            "EVIDENCE-80FA1960B69B73E59C6B373C",
+            "EVIDENCE-A8D192C07A5760186263FC9C",
+            "EVIDENCE-804E5E315395CC68383FD9D7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "puer:crash-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [
+        {
+          "original": "思茅",
+          "pinyin": "sīmáo",
+          "gloss": "Simao, renamed Pu’er in 2007"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The 2007 price crash, from two Chinese news reports.",
+          "text": "The tea everyone was trading was a plain young raw cake, Dayi 7542, sold by the 30-kilo case. Much of it was bought to store and sell on, not to drink.\n\nOn 8 April 2007 the city of Simao changed its name to Pu'er. The tea had never been worth more. In Guangzhou a case of 7542 had reached about 23,000 yuan.\n\nTwelve days later it dropped to around 17,000, in one day. On 20 May it fell from 16,000 to 11,000, also in one day. By November a case was a little over 8,000.\n\nMa Bo had sold tea on Beijing's tea street for fourteen years. He told a reporter he had known all along that someone was working the price and that it would end. \"I just didn't expect it so soon.\" He had planned to sell everything by the end of the year. He lost several hundred thousand yuan.\n\nA Lincang tea maker had a friend who wasn't in the trade at all and had bought ten tonnes. Three years later it was still piled up in his house.\n\nIn the villages it was worse. By 2008 and 2009 a day's picking earned about 40 yuan, less than it cost to hire the picker. Some farmers left for work in the cities. Some cut their tea trees down.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-CF5E1DFBEB5C0E3FDAA73A2D",
+            "EVIDENCE-3C07C31BB20EDBDDB26953B9",
+            "EVIDENCE-578E187E564C3F22E124A646",
+            "EVIDENCE-CE091A4E6C0DDED2566DE419",
+            "EVIDENCE-4EED16843DEA5B406D388C05",
+            "EVIDENCE-E774ACD225907283D2328110",
+            "EVIDENCE-B357CB45888C4DCCA455D479"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "menghai-tea-factory:green-88-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "name_any": [
+          "dayi",
+          "taetea"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "88青饼",
+          "pinyin": "bābā qīng bǐng",
+          "gloss": "88 Green cake"
+        },
+        {
+          "original": "陈国义",
+          "pinyin": "chén guóyì",
+          "gloss": "Chen Guoyi"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The 88 Green cake; two accounts differ on why it stayed in Yunnan.",
+          "text": "The 88 Green is a raw cake of recipe 7542 from the Menghai factory, with stout leaf in the middle and young buds on the face. After thirty years it pours a clear, deep red, thick and sweet, with a scent of plum.\n\nThe 88 is not the year it was made. The cakes were pressed between about 1989 and 1991. Hong Kong wanted ripe tea, so these sat in the factory's store.\n\nIn the early 1990s a salesman named Chen Qiang took samples to Chen Guoyi, who had opened a small tea shop in Hong Kong in 1988. Chen Guoyi liked how the sweetness came back after each sip, and bought the lot: 350 cases for 315,000 Hong Kong dollars. Shared across every cake on the contract, that is about eleven dollars each.\n\nHe named it 88 because in Cantonese eight sounds like getting rich, and 1988 was the year his shop opened.\n\nIt never went into one of Hong Kong's damp stores. One account says it stayed in Yunnan because space in Hong Kong cost too much, another that he had to rent storage for it. Either way it aged dry, slowly and clean, and it became the cake people point to when they argue for dry storage.\n\nIn early 2003 a cake cost 250 yuan. By 2007 it was 12,000.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-8B19AD94E253B0D073B051AD",
+            "EVIDENCE-FF740CF81F958038FCC76FE0",
+            "EVIDENCE-20039AC598D94A6749700336",
+            "EVIDENCE-F080D71C90891AC91385FD88",
+            "EVIDENCE-DEECA5840D81ED3C79347F5C",
+            "EVIDENCE-78AE6175D81772E39AA38740",
+            "EVIDENCE-22C5AB0BB6D5B46C9581A7C7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "greater-yiwu:return-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yiwu"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "真淳雅",
+          "pinyin": "zhēn chún yǎ",
+          "gloss": "Zhen Chun Ya"
+        },
+        {
+          "original": "张毅",
+          "pinyin": "zhāng yì",
+          "gloss": "Zhang Yi"
+        },
+        {
+          "original": "张官寿",
+          "pinyin": "zhāng guānshòu",
+          "gloss": "Zhang Guanshou"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The return of tea making to Yiwu in 1994 to 1996; the accounts differ on some dates.",
+          "text": "Yiwu's old-tree tea is soft where Menghai's is strong. The old private houses pressed it by hand under stone, wrapped seven cakes in bamboo sheath, and used no paper around each cake.\n\nIn the 1980s Lü Lizhen sold oolong from Taiwan to Hong Kong. He had tried only ripe pu'er and didn't think much of it. Then a friend poured him an old cake. \"My friend said it was Song Pin Hao. But at the time, that didn't mean anything to me.\"\n\nIn 1994 he and about twenty other tea people from Taiwan left a conference in Kunming and went to find where those cakes had come from. They reached Yiwu and found that tea making had all but ended. But they met Zhang Yi, the township head, who had spent ten years studying the old way. He showed them the tea houses, the tools and the old gardens.\n\nThey tried to make tea that year and refused all the leaf. Farmers had picked everything together, big, small and old. In 1995 they got one bud and three leaves. By 1996 there was enough to press, under stone, by hand. Guiding them was Zhang Guanshou, said to be the last man alive who had worked at Song Pin Hao before the war. The cakes were called Zhen Chun Ya.\n\nLü hardly sold any of it. He was putting it away for people who would want aged Yiwu one day. He knew what waiting could do. He once sold a friend some aged tea for 200,000, and twenty years later bought the same tea back for 30 million.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-30FECA79393917BFA03FF5CE",
+            "EVIDENCE-831A8490B359A8BACEFE64F0",
+            "EVIDENCE-7EAC18E467F9A22972482121",
+            "EVIDENCE-92BD275FF497A2656AE9CA13",
+            "EVIDENCE-94A473C5CB2783FB87EDA054",
+            "EVIDENCE-FFC9358A635E323D43DF3329",
+            "EVIDENCE-BB92AF971DF72BA82B195B00",
+            "EVIDENCE-0EA39F4EB560257B03FAF648",
+            "EVIDENCE-A69FB659B810CEE09A808ACF"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gushu:tree-kings-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "gushu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶树王",
+          "pinyin": "cháshù wáng",
+          "gloss": "king of tea trees"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The tea king trees; Yu Fulian's figures and the Hani hunter seen through search only.",
+          "text": "The sure way to age a tea tree is to count its rings, and that means cutting it down. The oldest ones are often hollow anyway, so the middle rings are gone. Almost every famous age is somebody's estimate.\n\nIn the early 1950s a Hani hunter led scientists to a big tea tree on Nannuo mountain. It was declared 800 years old and crowned the King of Tea Trees. In 1983 the government repaired 823 stone steps up to it and built a pavilion beside it. A road came next, and the visitors with it. By 1989 the king was dying. In 1994 it was dead, its trunk hollow. In 2002 another big tree on Nannuo was given the title.\n\nIt kept happening. The wild king of Bada, said to be 1,700 years old, stood 32 metres tall until a storm in the 1990s snapped it in half. It fell in September 2012, hollow at the root. The king of Luoshuidong in Yiwu died in August 2017, with wild bees nesting in the hollow. Some said it was 800 years old. A stone nearby said a thousand. The year before it died, villagers were already showing visitors which tree would be next.\n\nThe biggest claim belongs to a tree in Fengqing, almost six metres around. It is said to be 3,200 years old, older than Confucius by seven centuries. That number is said to come from an isotope test in the 1980s. We looked for the measurements behind it and found none. In 2007 one cake from its leaves sold for 400,000 yuan.\n\nYu Fulian, who wrote the standard book on China's old tea trees, says a trunk a metre thick may be only 200 to 250 years old, and that no tea tree in Yunnan has been shown to reach a thousand.\n\nA 200-year-old tree was planted when emperors still drank Yiwu's tea. It doesn't need the extra zero.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-4138DEBDBC2EB4F75442511D",
+            "EVIDENCE-C3A3D534372AA949F7CC37D6",
+            "EVIDENCE-5EEBFEEA01B657C0CAEC5016",
+            "EVIDENCE-C90683D374B3C351A25CA0BA",
+            "EVIDENCE-FB0DF634B5F4B4AE16DB09F4",
+            "EVIDENCE-D3AC4734B0A066A23B52E552",
+            "EVIDENCE-8BECCAE01FFE39DF0FF387F1"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "qi-zi-bing:auction-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "qi-zi-bing"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "福元昌",
+          "pinyin": "fúyuánchāng",
+          "gloss": "Fuyuanchang"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The 2019 auction of a Fuyuanchang bundle, and fakes old and new.",
+          "text": "Seven cakes, wrapped together in bamboo around 1920 and never separated. The leaf is wide, thick and chestnut brown. It came from Fuyuanchang, a tea house in Yiwu run by a man named Yu Fusheng.\n\nOn 27 May 2019 the bundle went up for auction in Hong Kong. It sold for 26.32 million Hong Kong dollars. That is 3.76 million a cake. If you brewed it with 7.5 grams to the pot, each pot would cost about 88,000.\n\nPrices like that bring fakes, and pu'er is easy to fake because so much of it is a name on paper. In the 2010s Lao Banzhang picked perhaps seven tonnes of spring tea a year. In Guangzhou's market, more than three thousand tonnes had its name on the label.\n\nIt isn't new either. A Chinese book from 1765 already warned that tea from Sichuan was being passed off as pu'er. It gave a way to tell: the fakes were not pressed as tight, and not as green.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-F0A0F23DFCD743FE9944C20A",
+            "EVIDENCE-3DD64022AAEE34BCFC5BB943",
+            "EVIDENCE-4D932BF40C685166CAEC1FB0",
+            "EVIDENCE-006FA1C0AEE1C4FF1AC9299B",
+            "EVIDENCE-4DCDF1205CD50DF419A8BC15",
+            "EVIDENCE-90D919F25FA05ED08721F0C2"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tribute-tea:palace-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "tribute-tea"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "王郁风",
+          "pinyin": "wáng yùfēng",
+          "gloss": "Wang Yufeng"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Wang Yufeng's account, read as quoted; the original article was not seen.",
+          "text": "The palace's pu'er was wrapped in cloth and twisted into balls. The big ones were the size of a watermelon. The small ones were like tennis balls or ping-pong balls. After a century they were brown-black, with no mould, and you could still see the weave of the cloth on them.\n\nWhen the last emperor was gone, there were still tonnes of tribute tea in the Forbidden City. In 1963 the palace cleared out more than two tonnes of it.\n\nOn 23 October that year a tea man named Wang Yufeng happened to be at the Beijing tea factory and saw it there. He put one of the big balls on a scale. It weighed two and three quarter kilos.\n\nTea was short in the early 1960s, and the shops needed something to sell. So the emperor's pu'er was smashed, sieved, mixed into ordinary loose tea and sold. Somewhere in Beijing, people drank it without ever knowing.\n\nA few balls were kept. Experts brewed a little of one, and said the liquor had colour but the tea was old and thin. When one travelled back to Pu'er in 2007, it and two other pieces of palace tea were insured for 19.99 million yuan.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-A8B4E4E1024285CC939A89C3",
+            "EVIDENCE-776E0BC98844A2E4B65EE878",
+            "EVIDENCE-A03AE41DAB2300CCD4D5D470",
+            "EVIDENCE-F56A5AFCD7E977A2C8BE859F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mushroom-tuo:panchen-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "mushroom-tuo"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "宝焰",
+          "pinyin": "bǎoyàn",
+          "gloss": "precious flame"
+        },
+        {
+          "original": "班禅紧茶",
+          "pinyin": "bānchán jǐnchá",
+          "gloss": "Panchen jincha"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The heart-shaped tea of Xiaguan and the visits of 1986 and 2006.",
+          "text": "This is tea pressed into the shape of a heart, with a stem to hold. It was made for Tibet, where it is boiled hard and churned with butter and salt.\n\nThe shape came from Menghai to the town of Xiaguan in the 1920s, and its brand was Baoyan, the precious flame. Then it stopped. For almost twenty years no hearts were pressed.\n\nIn 1986 the tenth Panchen Lama came to Xiaguan and visited the factory. After his visit the hearts were made again. Tea people still call them Panchen tea.\n\nTwenty years later the eleventh Panchen Lama came to the same factory and wrote a line for them: tea ties for generations, Tibetans and Han in shared joy.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-057C13052853C99ECEE75D5F",
+            "EVIDENCE-F5B1F71C5879B866191CF3C4",
+            "EVIDENCE-DCE302BE817F775A14CD023B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "bulang-mountain:people-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "bulang mountain"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "帕艾冷",
+          "pinyin": "pà àilěng",
+          "gloss": "Pa’aileng"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Bulang tea ancestor, told as their own tradition.",
+          "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-02BEAA6F70D4B71BB0C93FB7",
+            "EVIDENCE-E9171D23BBF520B851278363",
+            "EVIDENCE-78F51A17B64380B266D5B150"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "nannuo-mountain:hani-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "nannuo"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "哈尼族",
+          "pinyin": "hānízú",
+          "gloss": "Hani people"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Hani courtship and the tea that goes with it.",
+          "text": "Beside many Hani houses stands a small cabin. The family builds it so a young couple can be together before they marry. When he asks for her hand he brings tea, and she brings tea in her dowry, because tea grows stronger the longer it brews. After the wedding, husband and wife have separate bedrooms, and in some houses separate stairs.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-032CAC2C6A4A8E688CACAE4C",
+            "EVIDENCE-DC58FE55610F719F72AB01AC"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "hekai:lahu-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "hekai"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "厄莎",
+          "pinyin": "èshā",
+          "gloss": "Esha"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Lahu tradition, told as theirs.",
+          "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-D3B63D2483F03274AB10FE99",
+            "EVIDENCE-D620AD9AAB518C5DA1640ACC",
+            "EVIDENCE-A4EE04AB2EDFB20D8F80EB0C"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "wangong-and-bohetang:yao-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "wangong"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "李志明",
+          "pinyin": "lǐ zhìmíng",
+          "gloss": "Li Zhiming"
+        },
+        {
+          "original": "瑶族",
+          "pinyin": "yáozú",
+          "gloss": "Yao people"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Yao of Dingjia, and Li Zhiming's own memory.",
+          "text": "The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.\n\nLi Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-C43CD113FBFF892D5C97C6CF",
+            "EVIDENCE-D15D854ECA129B35AA4F080B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ailao-mountain:kucong-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "ailao"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "苦聪",
+          "pinyin": "kǔcōng",
+          "gloss": "Kucong people"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "A Kucong tea, as seen being made in 2016.",
+          "text": "Auntie Ai is Kucong, one of the peoples of the Ailao mountains. She makes tea the way it was once made for important guests. She roasts raw pu'er leaves in a dry clay jar, and holds it out so everyone can smell them. She pops rice that has been dyed yellow with flowers. She melts brown sugar and pine resin over the coals until they bubble. Then it all goes into the jar with water and boils. Everyone gets one small cup, and she apologises that it is so little.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-3A08FCE6F52A4531E67F03B6",
+            "EVIDENCE-FC0C843DCF81F7E8DDBA01A4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "northern-vietnam-highlands:suoi-giang-story",
+      "basis": "trade_knowledge",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "northern vietnam highlands"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Suoi Giang, seen only through search summaries of Vietnamese news.",
+          "text": "The best known old trees are at Suoi Giang, looked after by Hmong families who hold a ceremony for them every year. A Soviet tea scientist, Djemukhadze, came in 1960. The village's visitors' book is said to record that he had been to 120 tea-growing countries and had seen no trees like these.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "phongsali:border-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "phongsali"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Phongsali and the farmer Insay, as told in 2012 and 2015.",
+          "text": "The large-leaf trees don't stop at the Chinese line. The old name for leaf from the other side was border tea, and it was meant as an insult.\n\nPhongsali is the far north of Laos, pushed up between Yunnan and Vietnam. It was once part of Xishuangbanna. When the French drew their border, the trees ended up in another country.\n\nIn the village of Ban Payasi, at 1,500 metres, a farmer named Insay had tea trees said to be 300 to 400 years old. Reaching him took about three days, much of it by river. Some Russian tea lovers found him and helped carry his tea to the world. Because buyers looked down on border tea, the big money that changed Yunnan's villages stayed away for years.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-A738745BDEE657D7061B769B",
+            "EVIDENCE-6F50AC198529F88B5AC39081",
+            "EVIDENCE-BF305E02155ED2C16913E11B",
+            "EVIDENCE-6968EF924A02917BEE9CAD61"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "phongsali:where-it-is",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "phongsali"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Where the province is, its capital and weather.",
+          "text": "Phongsali is the northernmost province of Laos, with Yunnan on one side and Vietnam on the other. Its capital, also called Phongsali, sits on the slopes of a mountain named Phu Fa, 1,625 metres high. Winters are cold and foggy, summers warm and rainy.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-B52256F1884278AF834D5B5B",
+            "EVIDENCE-514BCB106BE60A0122474BFD"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "phongsali:caravan-history",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "phongsali"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The old caravan road from Yiwu through Phongsali.",
+          "text": "One of the old roads out of Yiwu came through here. Horse caravans carried pu'er to Phongsali, then on to Hanoi, where a train took it to the sea at Haiphong.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-736A590985B0EF902F6AFB8F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "myanmar:lahpet-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "myanmar"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Lahpet and the king's tea seeds, told as legend.",
+          "text": "In Myanmar tea is a food as much as a drink. Young leaves are steamed, pressed and left to ferment, then eaten with oil, garlic, chilli and fried nuts. This is lahpet.\n\nThey say a king gave tea seeds to a poor Ta'ang farmer high on a mountain. The farmer took them with one hand. One hand is lat-ta-phet, and that is how the leaf got its name. Which king depends on who is telling it. Many say Alaungsithu of Pagan, nine hundred years ago.\n\nThe Ta'ang are still thought of as the first to grow it. A saying goes that if you want good tea, climb the Palaung's hill slowly. Palaung is the name other people give them.\n\nLahpet used to make peace. Kingdoms at war exchanged it and ate it when they settled. In court, after the judge had spoken, lahpet was served. If you ate it, you accepted the verdict.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+          "evidence_ids": [
+            "EVIDENCE-92EDD0483F22EACB0089D960",
+            "EVIDENCE-F9F3DA692BA31AB4EEA7BE3C",
+            "EVIDENCE-5CCE8665FF12FAE56AC02FD6",
+            "EVIDENCE-DA5F3D5222A91600C42163ED",
+            "EVIDENCE-8D94AAF9AB8D08D5C69EC0EC"
           ]
         }
       ],

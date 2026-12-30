@@ -5,6 +5,150 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "super-barcodes-thea-2024",
+    "publisher": "Peer-reviewed article",
+    "publisherRoleLabel": "Original research",
+    "title": "Species delimitation of tea plants (Camellia sect. Thea) based on super-barcodes",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926627/"
+  },
+  {
+    "sourceId": "taiping-houkui-regions-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Discrepancy on the flavor compound affect the quality of Taiping Houkui tea from different production regions",
+    "author": "Huang Songyan and others",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225684/"
+  },
+  {
+    "sourceId": "tang-shaping-2025",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Influence of Different Shaping Techniques on the Aroma Quality and Volatile Metabolites of Green Tea",
+    "author": "Tang Junjie et al.",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898589/"
+  },
+  {
+    "sourceId": "tanyang-aroma-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Characterization of aroma profiles of Tanyang Congou black tea with flowery-fruity flavor",
+    "author": "Zhou D et al.",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163174/"
+  },
+  {
+    "sourceId": "tea-catechin-oxidation-2022",
+    "publisher": "Molecules (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Enzymatic Oxidation of Tea Catechins and Its Mechanism (Abudureheman, Yu, Fang, Zhang)",
+    "author": "",
+    "publishedDate": "2022-01-29",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840101/"
+  },
+  {
+    "sourceId": "tea-chloroplast-2011",
+    "publisher": "Journal of the Science of Food and Agriculture",
+    "publisherRoleLabel": "Original research",
+    "title": "Molecular evidence for maternal inheritance of the chloroplast genome in tea",
+    "author": "Kaundun, S. S. and Matsumoto, S.",
+    "publishedDate": "2011",
+    "url": "https://europepmc.org/article/MED/21769876"
+  },
+  {
+    "sourceId": "tea-cold-hardiness-2021",
+    "publisher": "Annals of Botany",
+    "publisherRoleLabel": "Original research",
+    "title": "Dynamic modelling of cold-hardiness in tea buds by imitating past temperature memory",
+    "author": "Kimura, K. et al.",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7872117/"
+  },
+  {
+    "sourceId": "tea-domestication-frontiers-2018",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Domestication Origin and Breeding History of the Tea Plant in China and India Based on Nuclear Microsatellites and cpDNA Sequence Data",
+    "author": "Meegahakumbura et al.",
+    "publishedDate": "2018-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788969/"
+  },
+  {
+    "sourceId": "tea-self-incompatibility-2016",
+    "publisher": "Scientific Reports (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Transcriptome analysis reveals self-incompatibility in the tea plant might be under gametophytic control",
+    "author": "",
+    "publishedDate": "2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869358/"
+  },
+  {
+    "sourceId": "tea-shading-2022",
+    "publisher": "International Journal of Molecular Sciences",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Effect of Shading on the Morphological, Physiological, and Biochemical Characteristics as Well as the Transcriptome of Matcha Green Tea",
+    "author": "",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9696345/"
+  },
+  {
+    "sourceId": "tea-shoot-angle-2021",
+    "publisher": "BMC Plant Biology (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "CsLAZY1 mediates shoot gravitropism and branch angle in tea plants",
+    "author": "",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8164267/"
+  },
+  {
+    "sourceId": "tea-society-enshi-yulu-2020",
+    "publisher": "China Tea Science Society",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Enshi Yulu and Japanese gyokuro",
+    "author": "",
+    "publishedDate": "2020",
+    "url": "https://m.thepaper.cn/newsDetail_forward_8130184"
+  },
+  {
+    "sourceId": "tea-society-lushan-2021",
+    "publisher": "China Tea Science Society",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Lushan Yunwu, a famous tea of history",
+    "author": "Huang Jigang",
+    "publishedDate": "2021",
+    "url": "https://m.thepaper.cn/newsDetail_forward_15143545"
+  },
+  {
+    "sourceId": "tea-ssr-map-2014",
+    "publisher": "PLOS ONE",
+    "publisherRoleLabel": "Original research",
+    "title": "Construction of a SSR-based genetic map and identification of QTLs for catechins content in tea plant",
+    "author": "Ma, J.-Q. et al.",
+    "publishedDate": "2014",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3968092/"
+  },
+  {
+    "sourceId": "teadb-greater-yiwu",
+    "publisher": "TeaDB",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Pu'erh Regions: Eastern Xishuangbanna, Mengla County, Yiwu and Youle",
+    "author": "James",
+    "publishedDate": "2014-09-13",
+    "url": "https://teadb.org/mengla-county-yiwu/"
+  },
+  {
+    "sourceId": "teadb-lincang",
+    "publisher": "TeaDB",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Pu'erh Regions: Lincang",
+    "author": "James",
+    "publishedDate": "2015-02-07",
+    "url": "https://teadb.org/lincang/"
+  },
+  {
     "sourceId": "teadb-menghai-county",
     "publisher": "TeaDB",
     "publisherRoleLabel": "Specialist editorial",
@@ -255,6 +399,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Yanjun Wang et al.",
     "publishedDate": "2026",
     "url": "https://doaj.org/article/6f48a0be5bcd4afaa35389f10b0ec2cf"
+  },
+  {
+    "sourceId": "wang-xin-panchen-2016",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "From Dali to Lhasa in the name of the Panchen tuo",
+    "author": "Wang Xin",
+    "publishedDate": "2016-07-12",
+    "url": "https://blog.sina.com.cn/s/blog_731019dd0102wfmo.html"
   },
   {
     "sourceId": "wang-xishuangbanna-metabolomics-2026",
@@ -750,158 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Jian_ware"
-  },
-  {
-    "sourceId": "wikipedia-en-kagoshima-prefecture-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kagoshima Prefecture",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Kagoshima_Prefecture"
-  },
-  {
-    "sourceId": "wikipedia-en-kamairicha-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kamairicha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Kamairicha"
-  },
-  {
-    "sourceId": "wikipedia-en-maojian",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Xinyang Maojian tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Xinyang_Maojian_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-nishio-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Nishio",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Nishio"
-  },
-  {
-    "sourceId": "wikipedia-en-puer-city-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er City",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Pu'er_City"
-  },
-  {
-    "sourceId": "wikipedia-en-sayama-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Sayama tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Sayama_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-shoumei-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Shoumei tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Shoumei_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-tea-in-japan-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Tea in Japan",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Tea_in_Japan"
-  },
-  {
-    "sourceId": "wikipedia-en-uji-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Uji tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Uji_tea"
-  },
-  {
-    "sourceId": "wikipedia-en-wazuka-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Wazuka",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Wazuka"
-  },
-  {
-    "sourceId": "wikipedia-en-yame-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yame, Fukuoka",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Yame"
-  },
-  {
-    "sourceId": "wikipedia-en-zhejiang-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhejiang",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Zhejiang"
-  },
-  {
-    "sourceId": "wikipedia-fuding-dabai-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Fuding Dabaicha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E9%BC%8E%E5%A4%A7%E7%99%BD%E8%8C%B6"
-  },
-  {
-    "sourceId": "wikipedia-genmaicha-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Genmaicha",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026-12",
-    "url": "https://en.wikipedia.org/wiki/Genmaicha"
-  },
-  {
-    "sourceId": "wikipedia-gunpowder-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Gunpowder tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Gunpowder_tea"
-  },
-  {
-    "sourceId": "wikipedia-gyokuro",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Gyokuro",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Gyokuro"
-  },
-  {
-    "sourceId": "wikipedia-ha-giang-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Ha Giang province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/H%C3%A0_Giang_province"
   }
 ];

@@ -5,6 +5,251 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "wangong-and-bohetang",
+    "slug": "wangong-and-bohetang",
+    "kind": "tea_area",
+    "label": "Wangong and Bohetang",
+    "visibility": "public",
+    "nativeName": "弯弓与薄荷塘",
+    "parentId": "greater-yiwu",
+    "leaf": "sheng",
+    "sourceIds": [
+      "forest-terrace-tea-sandu-2026",
+      "global-tea-hut-2018-06-p37",
+      "global-tea-hut-2021-06-p17"
+    ],
+    "sections": [
+      {
+        "key": "where-they-are",
+        "label": "Two forest grounds of old Mansa",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p17"
+        ]
+      },
+      {
+        "key": "leaf",
+        "label": "Mansa: tea from deep forest",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p17"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "The mountain that lost its name to Yiwu",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p17"
+        ]
+      },
+      {
+        "key": "found-again-history",
+        "label": "Who picks it now",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p17"
+        ]
+      },
+      {
+        "key": "yao-story",
+        "label": "The soybeans and the watermelon",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p17"
+        ]
+      },
+      {
+        "key": "forest-and-cup",
+        "label": "Slow trees, small harvests",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p37"
+        ]
+      },
+      {
+        "key": "forest-and-cup-why",
+        "label": "What forest changes in the leaf",
+        "sourceIds": [
+          "forest-terrace-tea-sandu-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wazuka-town-kyoto",
+    "slug": "wazuka-town-kyoto",
+    "kind": "tea_area",
+    "label": "Wazuka",
+    "visibility": "public",
+    "nativeName": "和束町",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "wikipedia-en-uji-tea-2026",
+      "wikipedia-en-wazuka-2026",
+      "wikipedia-zh-wazuka-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Wazuka is",
+        "sourceIds": [
+          "wikipedia-en-wazuka-2026",
+          "wikipedia-zh-wazuka-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Temple tea on the mountain",
+        "sourceIds": [
+          "wikipedia-en-uji-tea-2026",
+          "wikipedia-en-wazuka-2026"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "What Wazuka grows",
+        "sourceIds": [
+          "wikipedia-en-wazuka-2026",
+          "wikipedia-zh-wazuka-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wenshan-baozhong",
+    "slug": "wenshan-baozhong",
+    "kind": "tea_type",
+    "label": "Wenshan Baozhong",
+    "visibility": "public",
+    "nativeName": "文山包种",
+    "parentId": "oolong",
+    "madeIn": [
+      "pinglin-district-new-taipei"
+    ],
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "hung-taiwan-native-teas-2026",
+      "jasmine-lactone-2018",
+      "oolong-wounding-2021",
+      "wikipedia-zh-baozhong",
+      "wikipedia-zh-wenshan"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The twisted oolong of the north",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-wenshan"
+        ]
+      },
+      {
+        "key": "name",
+        "label": "A tea named for its parcel",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-baozhong"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From flower scent to leaf scent",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-baozhong"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Less sun, gentler hands",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-wenshan"
+        ]
+      },
+      {
+        "key": "floral-why",
+        "label": "Where the flowers come from",
+        "sourceIds": [
+          "hung-taiwan-native-teas-2026",
+          "jasmine-lactone-2018",
+          "oolong-wounding-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What to notice",
+        "sourceIds": [
+          "wikipedia-zh-wenshan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "west-lake-hangzhou",
+    "slug": "west-lake-hangzhou",
+    "kind": "tea_area",
+    "label": "West Lake",
+    "visibility": "public",
+    "nativeName": "西湖",
+    "parentId": "zhejiang",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2015-04-p9",
+      "longjing-isotopes-2026",
+      "wiki-xihu-longjing-zh",
+      "wikipedia-longjing-en",
+      "xihu-longjing-origin-metabolites-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Hills beside a city lake",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh"
+        ]
+      },
+      {
+        "key": "the-villages",
+        "label": "Lion, Dragon, Cloud, Tiger",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh",
+          "wikipedia-longjing-en",
+          "xihu-longjing-origin-metabolites-2026"
+        ]
+      },
+      {
+        "key": "the-name-rule",
+        "label": "Who may use the name",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh",
+          "wikipedia-longjing-en"
+        ]
+      },
+      {
+        "key": "bushes",
+        "label": "Old mixed bushes and Number 43",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh"
+        ]
+      },
+      {
+        "key": "emperor-and-spring-history",
+        "label": "An emperor, eighteen bushes and a spring",
+        "sourceIds": [
+          "global-tea-hut-2015-04-p9",
+          "wiki-xihu-longjing-zh",
+          "wikipedia-longjing-en"
+        ]
+      },
+      {
+        "key": "origin-why",
+        "label": "Can the leaf prove where it grew?",
+        "sourceIds": [
+          "longjing-isotopes-2026",
+          "xihu-longjing-origin-metabolites-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "wet-stored",
     "slug": "wet-stored",
     "kind": "leaf_grade",
@@ -722,223 +967,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What to notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "xigui",
-    "slug": "xigui",
-    "kind": "tea_area",
-    "label": "Xigui",
-    "visibility": "public",
-    "nativeName": "昔归",
-    "parentId": "lincang",
-    "leaf": "sheng",
-    "sourceIds": [
-      "lincang-genomes-2022",
-      "puerh-aroma-regions-2025"
-    ],
-    "sections": [
-      {
-        "key": "where",
-        "label": "Where Xigui is",
-        "sourceIds": [
-          "puerh-aroma-regions-2025"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Low by the river",
-        "sourceIds": []
-      },
-      {
-        "key": "vine-pruning",
-        "label": "Vine pruning",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "An old name on the river",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "Orchid aroma",
-        "sourceIds": [
-          "puerh-aroma-regions-2025"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "Why a floral note might show",
-        "sourceIds": [
-          "puerh-aroma-regions-2025"
-        ]
-      },
-      {
-        "key": "origins-why",
-        "label": "What the genomes suggest",
-        "sourceIds": [
-          "lincang-genomes-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "xing-ren-xiang",
-    "slug": "xing-ren-xiang",
-    "kind": "cultivar",
-    "label": "Xing Ren Xiang (almond aroma Dancong)",
-    "visibility": "public",
-    "nativeName": "杏仁香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "dancong-aroma-2020",
-      "global-tea-hut-2018-07-p4",
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The almond scent",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The saw toothed bush",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage-why",
-        "label": "Its place among the Dancong",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "Looking for the almond molecule",
-        "sourceIds": [
-          "dancong-aroma-2020"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Names that sit close",
-        "sourceIds": [
-          "global-tea-hut-2018-07-p4",
-          "global-tea-hut-2018-08-p23"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "xinghai-tea-factory",
-    "slug": "xinghai-tea-factory",
-    "kind": "reference_topic",
-    "label": "Xinghai Tea Factory",
-    "visibility": "draft",
-    "nativeName": "兴海茶厂",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "maker-history",
-        "label": "A Menghai maker with a thin record",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "xinyang-maojian",
-    "slug": "xinyang-maojian",
-    "kind": "tea_type",
-    "label": "Xinyang Maojian",
-    "visibility": "public",
-    "nativeName": "信阳毛尖",
-    "parentId": "green",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "wikipedia-zh-xinyang",
-      "xinyang-compare-2026",
-      "xinyang-population-2023",
-      "xinyang-shaping-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Xinyang Maojian is",
-        "sourceIds": [
-          "wikipedia-zh-xinyang"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Tea north of the Yangtze",
-        "sourceIds": [
-          "xinyang-population-2023"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Two pans and two bakes",
-        "sourceIds": [
-          "wikipedia-zh-xinyang"
-        ]
-      },
-      {
-        "key": "shaping-why",
-        "label": "Why the shaping pan matters",
-        "sourceIds": [
-          "xinyang-shaping-2026"
-        ]
-      },
-      {
-        "key": "bushes",
-        "label": "A mixed family of bushes",
-        "sourceIds": [
-          "xinyang-population-2023"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wikipedia-zh-xinyang",
-          "xinyang-compare-2026",
-          "xinyang-shaping-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "xiong-di-zai",
-    "slug": "xiong-di-zai",
-    "kind": "cultivar",
-    "label": "Xiong Di Zai",
-    "visibility": "public",
-    "nativeName": "兄弟仔",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Two trees picked as one",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
       }
     ]
   }

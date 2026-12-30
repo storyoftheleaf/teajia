@@ -5,6 +5,60 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2021-06-p41",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Jino Mountains",
+    "author": "Luo Yingyin",
+    "publishedDate": "2021-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-06-p9",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Introduction",
+    "author": "Wu De and Luo Yingyin",
+    "publishedDate": "2021-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-07-p13",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Hani People",
+    "author": "Yan Jie",
+    "publishedDate": "2021-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-07-p17",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Lao Banzhang",
+    "author": "Luo Yingyin",
+    "publishedDate": "2021-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-07-p23",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "The Bulang People, by Yan Jie, Global Tea Hut, July 2021",
+    "author": "",
+    "publishedDate": "2021-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-07-p27",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "Lao Man'e, by Luo Yingyin, Global Tea Hut, July 2021",
+    "author": "",
+    "publishedDate": "2021-07",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2021-07-p39",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -428,6 +482,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.mdpi.com/2223-7747/13/1/100"
   },
   {
+    "sourceId": "jianshu-88-green",
+    "publisher": "Jianshu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The 88 Green among pu’er teas",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.jianshu.com/p/039920f9df2f"
+  },
+  {
     "sourceId": "jiemian-lincang-tea",
     "publisher": "Jiemian",
     "publisherRoleLabel": "Tea writer",
@@ -840,68 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11083364/"
-  },
-  {
-    "sourceId": "longjing-isotopes-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Seasonal and spatial variation of stable isotopes in Longjing tea",
-    "author": "Xia Wei and others",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13853340/"
-  },
-  {
-    "sourceId": "longjing-peptides-2025",
-    "publisher": "Europe PMC abstract",
-    "publisherRoleLabel": "Original research",
-    "title": "Insights into potential flavor-active peptides and taste-related compounds in Longjing teas: a comparative study of Longjing 43 and Qunti cultivars",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://europepmc.org/article/MED/39798359"
-  },
-  {
-    "sourceId": "luo-2025",
-    "publisher": "Food Chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Effects of sun drying combined with baking on the flavor quality of Chongqing Tuocha raw tea",
-    "author": "Luo Hongyu",
-    "publishedDate": "2025-12",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/41285060/"
-  },
-  {
-    "sourceId": "lushan-altitude-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Altitude and picking period affect the quality of Lushan Yunwu tea",
-    "author": "Chen Gui-Zhen and others",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807841/"
-  },
-  {
-    "sourceId": "ma-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Effects of the flowering process on the metabolite profiles and bioactivities of Shaanxi Fu brick tea",
-    "author": "Ma W",
-    "publishedDate": "2026-04",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12993218/"
-  },
-  {
-    "sourceId": "ma-rootstock-2026",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Rootstock genotype drives a metabolic trade-off between phenylpropanoids and terpenoids in Camellia sinensis",
-    "author": "Cheng Ma et al.",
-    "publishedDate": "2026-04",
-    "url": "https://www.frontiersin.org/articles/10.3389/fpls.2026.1781298/full"
-  },
-  {
-    "sourceId": "ma-storage-2026",
-    "publisher": "Food Chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Dual regulation of raw Pu-erh tea aging by storage time and water activity: evidence from a three-year controlled storage study",
-    "author": "Ma B and others",
-    "publishedDate": "2026-11",
-    "url": "https://europepmc.org/article/MED/43033715"
   }
 ];

@@ -270,6 +270,34 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "ailao-mountain:kucong-story",
+    "pageId": "ailao-mountain",
+    "sectionKey": "kucong-story",
+    "label": "Auntie Ai's tea for important guests",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "ailao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "苦聪",
+        "pinyin": "kǔcōng",
+        "gloss": "Kucong people"
+      }
+    ],
+    "rev": 1,
+    "scope": "A Kucong tea, as seen being made in 2016.",
+    "text": "Auntie Ai is Kucong, one of the peoples of the Ailao mountains. She makes tea the way it was once made for important guests. She roasts raw pu'er leaves in a dry clay jar, and holds it out so everyone can smell them. She pops rice that has been dyed yellow with flowers. She melts brown sugar and pine resin over the coals until they bubble. Then it all goes into the jar with water and boils. Everyone gets one small cup, and she apologises that it is so little.",
+    "sourceIds": [
+      "global-tea-hut-2016-07-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ailao-mountain:people",
     "pageId": "ailao-mountain",
     "sectionKey": "people",

@@ -30,6 +30,10 @@ Many of Hekai's old trees are only about as tall as a person, with branches spre
 
 The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. [cite:global-tea-hut-2021-07-p39] Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean. [cite:global-tea-hut-2021-07-p41]
 
+## The people who came out of a gourd {#lahu-story}
+
+The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were. [cite:global-tea-hut-2021-07-p39]
+
 ## Banpen, the corner that leans to Bulang {#banpen}
 
 Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area. [cite:global-tea-hut-2021-07-p45]

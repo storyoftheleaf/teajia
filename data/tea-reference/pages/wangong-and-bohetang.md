@@ -35,6 +35,12 @@ They carried the leaf home on their backs, wrapped in banana leaves. In 2005 it 
 
 Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian. [cite:global-tea-hut-2021-06-p17]
 
+## The soybeans and the watermelon {#yao-story}
+
+The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.
+
+Li Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says. [cite:global-tea-hut-2021-06-p17]
+
 ## Slow trees, small harvests {#forest-and-cup}
 
 The trees are too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. [cite:global-tea-hut-2018-06-p37]
