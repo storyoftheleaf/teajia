@@ -3,6 +3,170 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "lao-man-e:salt-story",
+    "pageId": "lao-man-e",
+    "sectionKey": "salt-story",
+    "label": "Fifty kilos of tea for one of salt",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "lao mane"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tea, salt and the brand signs, told in 2021.",
+    "text": "Lao Man'e's bitter tea is so strong that the village calls its other tea sweet, and visitors find that one bitter too. Keep the bitter kind for three to five years and it turns thick and rich, with a long finish.\n\nIn the first half of the last century the Bulang here didn't weave their own cloth. They got it from the Dai in the valley, along with salt and iron tools, and they paid in tea. A whole load of tea, about fifty kilos, bought one kilo of salt.\n\nThen it turned around. Dai people now climb the mountain to work as tea pickers.\n\nWhen the price of Lao Banzhang's tea shot up, the tea brands came to Lao Man'e too. Their signs filled the village and the forest around it, each one bigger than the last. Then one spring the signs were gone. The villagers had decided together to stop being somebody else's supplier and sell under a name of their own.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p27"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-man-e:temple-and-trees",
+    "pageId": "lao-man-e",
+    "sectionKey": "temple-and-trees",
+    "label": "Temple and tea trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lao mane"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗",
+        "pinyin": "Bulang",
+        "gloss": "the people of the village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Religion and tea ritual in the village.",
+    "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p27",
+      "yan-laomane-consecration-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-man-e:where-it-is",
+    "pageId": "lao-man-e",
+    "sectionKey": "where-it-is",
+    "label": "Where Lao Man'e is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lao mane"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老曼峨",
+        "pinyin": "Lao Man'e",
+        "gloss": "old Man'e village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location, administration and garden area.",
+    "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p17",
+      "global-tea-hut-2021-07-p27"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-xian-weng:definition",
+    "pageId": "lao-xian-weng",
+    "sectionKey": "definition",
+    "label": "The old immortal",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "lao-xian-weng"
+    },
+    "terms": [
+      {
+        "original": "老仙翁",
+        "pinyin": "lao xian weng",
+        "gloss": "old immortal"
+      }
+    ],
+    "rev": 2,
+    "scope": "Name, scent family and the mother tree",
+    "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-xian-weng:dna-why",
+    "pageId": "lao-xian-weng",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "lao-xian-weng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "laoshan-green:definition",
+    "pageId": "laoshan-green",
+    "sectionKey": "definition",
+    "label": "It tastes of peas",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "laoshan",
+        "qingdao",
+        "shandong"
+      ],
+      "name_any": [
+        "laoshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "嶗山",
+        "pinyin": "láoshān",
+        "gloss": "Laoshan"
+      },
+      {
+        "original": "豌豆香",
+        "pinyin": "wāndòu xiāng",
+        "gloss": "the smell of peas"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Laoshan is a mountain on the sea at Qingdao in Shandong, a long way north for tea. It’s cold, so the leaf grows slowly and comes thick. Dried, it’s short, dark green and not very tidy. The cup smells of fresh peas, and by the third pour it smells of them more.",
+    "sourceIds": [
+      "paper-laoshan-spring-2020",
+      "sohu-laoshan-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "laoshan-green:mother-story",
     "pageId": "laoshan-green",
     "sectionKey": "mother-story",
@@ -784,180 +948,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Lincang lies north of Pu’er Prefecture and against Myanmar to the west. Its tea geography includes Mengku, Yongde, Fengqing, Bangdong, Bingdao, and Xigui, with repeated place names such as Daxueshan making precise labels especially important.",
     "sourceIds": [
       "teadb-lincang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ling-tou-dancong:definition",
-    "pageId": "ling-tou-dancong",
-    "sectionKey": "definition",
-    "label": "The pale leaf from Raoping",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ling-tou-dancong"
-    },
-    "terms": [
-      {
-        "original": "岭头单丛",
-        "pinyin": "ling tou dan cong",
-        "gloss": "the single bush of Ling Tou village"
-      },
-      {
-        "original": "白叶",
-        "pinyin": "bai ye",
-        "gloss": "white leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity, origin and use",
-    "text": "Ling Tou Dancong is also called Bai Ye, white leaf, because its leaf is a paler, yellower green than that of the dark leafed bushes. It was picked out of Phoenix Shuixian at Ling Tou village in Raoping, the county beside Phoenix Mountain, and is now a national variety. Much of what is sold as Mi Lan Xiang, honey orchid, is made from it, and its own scent is honey.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ling-tou-dancong:story",
-    "pageId": "ling-tou-dancong",
-    "sectionKey": "story",
-    "label": "Picked out at Ling Tou",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ling-tou-dancong"
-    },
-    "terms": [
-      {
-        "original": "岭头",
-        "pinyin": "ling tou",
-        "gloss": "the village of Ling Tou"
-      }
-    ],
-    "rev": 1,
-    "scope": "The selection story; accounts differ on the finder",
-    "text": "The bush was picked out at Ling Tou around 1961, by most accounts, because it budded early and its young leaf was so yellow a green. Accounts differ on who first found it. It is recorded as a provincial variety in 1988 and a national one in 2002.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lingyun-bai-hao:common-impressions",
-    "pageId": "lingyun-bai-hao",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "lingyun"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice a full, thick cup, chestnut and flowers, fine down floating in it, and a sweet aftertaste.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lingyun-bai-hao:definition",
-    "pageId": "lingyun-bai-hao",
-    "sectionKey": "definition",
-    "label": "The tree with furry leaves",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "lingyun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凌云白毫",
-        "pinyin": "língyún báiháo",
-        "gloss": "Lingyun white down"
-      },
-      {
-        "original": "白毛茶",
-        "pinyin": "bái máo chá",
-        "gloss": "white hair tea, its older name"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Bai hao means white down, and this leaf has so much of it that the dry tea looks frosted. The buds are fat, and the cup is strong and fragrant and stays that way for many pours.\n\nIt comes from the misty mountains of Lingyun, in the north west of Guangxi, near Yunnan and Guizhou. A book of local products from 1937 says the trees were wild. The big ones stood six or seven metres high. Their young leaves were like silver needles, the old ones long and pointed. Some old trees still stand in those hills.",
-    "sourceIds": [
-      "sohu-lingyun-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lingyun-bai-hao:down-why",
-    "pageId": "lingyun-bai-hao",
-    "sectionKey": "down-why",
-    "label": "What is in the down",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "lingyun"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The down on a tea bud is a coat of tiny hairs. In 2020 researchers in Fujian froze fresh shoots, shook the hairs off and tested them alone. The catechins, the caffeine and most of the scents were far lower in the hairs than in the leaf. They didn’t test the Lingyun tree. But it means the down does more for how a tea looks than for how it tastes. It tells you that the bush is a hairy kind and that the leaf was picked young.",
-    "sourceIds": [
-      "cao-tea-hairs-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lingyun-bai-hao:six-teas",
-    "pageId": "lingyun-bai-hao",
-    "sectionKey": "six-teas",
-    "label": "One leaf, six teas",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "lingyun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "一茶千化",
-        "pinyin": "yī chá qiān huà",
-        "gloss": "one tea, a thousand changes"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.",
-    "sourceIds": [
-      "sohu-lingyun-2022"
     ],
     "reviewState": "approved"
   }

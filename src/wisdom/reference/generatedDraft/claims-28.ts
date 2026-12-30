@@ -5,6 +5,109 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "hei-brick:peng-story",
+    "pageId": "hei-brick",
+    "sectionKey": "peng-story",
+    "label": "The man who proved them wrong",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua",
+        "hunan"
+      ],
+      "name_any": [
+        "hei brick",
+        "hei zhuan",
+        "black brick",
+        "hua zhuan",
+        "hua brick"
+      ]
+    },
+    "terms": [
+      {
+        "original": "彭先澤",
+        "pinyin": "péng xiānzé",
+        "gloss": "Peng Xianze"
+      },
+      {
+        "original": "白沙溪",
+        "pinyin": "báishāxī",
+        "gloss": "Baishaxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "For hundreds of years Anhua’s dark tea left home loose. It was trodden into baskets of eighty kilos, put on boats, taken across Dongting Lake and up the Han River, and carried to Jingyang in Shaanxi. There it was pressed into bricks for the people of the north west. Everybody knew you couldn’t press a brick in Anhua. The water was wrong. It would go moldy.\n\nThen Japan invaded, and the road was cut. In Anhua the tea piled up, and within a few years more than twenty thousand of the long rolls were stuck there. In the north west, where people drank it every day, there was none.\n\nPeng Xianze was from Anhua. He had studied farming for eight years, in Japan as it happened, and had written a book about rice. He was given the job of setting up a brick works for the province. A brick is small and hard and far easier to carry than a great soft bale. People told him what everybody knew. Others had tried it, and they had all failed.\n\nHe wrote back in the newspaper, taking their reasons apart one at a time. He rented the rooms of two tea firms at Jiangnan, had a screw press copied at a machine shop in Xiangtan, and pressed the bricks himself, again and again. In December 1939 he had two hundred good ones.\n\nIn July 1941 a hundred thousand bricks reached Lanzhou. By 1943 the order from Russia alone was for six million. In 1950 the factory moved to Baishaxi, and he was its first director there.",
+    "sourceIds": [
+      "sohu-peng-xianze"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "For hundreds of years Anhua’s dark tea left home loose. It was trodden into baskets of eighty kilos, put on boats, taken across Dongting Lake and up the Han River, and carried to Jingyang in Shaanxi. There it was pressed into bricks for the people of the north west. Everybody knew you couldn’t press a brick in Anhua. The water was wrong. It would go moldy.\n\nThen Japan invaded, and the road was cut. In Anhua the tea piled up, and within a few years more than twenty thousand of the long rolls were stuck there. In the north west, where people drank it every day, there was none.\n\nPeng Xianze was from Anhua. He had studied farming for eight years, in Japan as it happened, and had written a book about rice. He was given the job of setting up a brick works for the province. A brick is small and hard and far easier to carry than a great soft bale. People told him what everybody knew. Others had tried it, and they had all failed.\n\nHe wrote back in the newspaper, taking their reasons apart one at a time. He rented the rooms of two tea firms at Jiangnan, had a screw press copied at a machine shop in Xiangtan, and pressed the bricks himself, again and again. In December 1939 he had two hundred good ones.\n\nIn July 1941 a hundred thousand bricks reached Lanzhou. By 1943 the order from Russia alone was for six million. In 1950 the factory moved to Baishaxi, and he was its first director there.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-25A8E46793BA4DF758E45AB7",
+          "EVIDENCE-659D32670ADAC30BDED8A812",
+          "EVIDENCE-9CE8F808AF679F5AA75CB56B",
+          "EVIDENCE-1CC5FC887B8F9D9D396C6FC4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:banpen",
+    "pageId": "hekai",
+    "sectionKey": "banpen",
+    "label": "Banpen, the corner that leans to Bulang",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "班盆",
+        "pinyin": "Banpen",
+        "gloss": "also written Bangpen"
+      }
+    ],
+    "rev": 1,
+    "scope": "Banpen village and its tea.",
+    "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Banpen village and its tea.",
+        "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-36A7C7822CB765643519F69D",
+          "EVIDENCE-FF817731E65A5F005CA15844",
+          "EVIDENCE-2A81E83B2502FA32CB1F4D12"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "hekai:lahu-story",
     "pageId": "hekai",
     "sectionKey": "lahu-story",
@@ -873,78 +976,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-BB2E4CC5DE5B8C1466B4825A",
           "EVIDENCE-2ABFB75919058BE92279844D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:diol-why",
-    "pageId": "honey-fragrance",
-    "sectionKey": "diol-why",
-    "label": "From a bite to a honeyed molecule",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "diendiol I and hotrienol in bug bitten tea",
-    "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-    "sourceIds": [
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "diendiol I and hotrienol in bug bitten tea",
-        "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-B5586DE930494E8DB7BF0484"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:farming",
-    "pageId": "honey-fragrance",
-    "sectionKey": "farming",
-    "label": "A pest that growers keep",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "growing for leafhopper teas",
-    "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p61",
-      "qin-2015",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "growing for leafhopper teas",
-        "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-D1B8CA780BE1036AE2231289",
-          "EVIDENCE-482458085F8BD7A3F964D50F",
-          "EVIDENCE-C150261236A3A6A01B834A47"
         ]
       }
     ],

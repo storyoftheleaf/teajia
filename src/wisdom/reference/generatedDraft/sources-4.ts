@@ -599,6 +599,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://doaj.org/article/56341c04ca48462bbfe85933376dfcaa"
   },
   {
+    "sourceId": "miang-mae-kampong-2021",
+    "publisher": "Sustainability",
+    "publisherRoleLabel": "Original research",
+    "title": "Local wisdom of miang in Mae Kampong, northern Thailand",
+    "author": "",
+    "publishedDate": "2021",
+    "url": "https://www.mdpi.com/2071-1050/13/13/7381"
+  },
+  {
     "sourceId": "mindu-overseas-tea-2026",
     "publisher": "Mindu Online",
     "publisherRoleLabel": "Local history essay",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-06-20",
     "url": "https://www.163.com/dy/article/J54PM0150518HKK2.html"
-  },
-  {
-    "sourceId": "netease-xishan-letters-2025",
-    "publisher": "Xunzhoufu, on NetEase",
-    "publisherRoleLabel": "Local history feature",
-    "title": "Guiping Xishan: the tea sent to Beijing and the letters that came back",
-    "author": "",
-    "publishedDate": "2025-02-14",
-    "url": "https://www.163.com/dy/article/JOD0VDNU0543HBSA.html"
   }
 ];

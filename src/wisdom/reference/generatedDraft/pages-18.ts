@@ -672,6 +672,32 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "thai-nguyen-tea",
+    "slug": "thai-nguyen-tea",
+    "kind": "tea_type",
+    "label": "Thai Nguyen tea",
+    "visibility": "public",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-vietnamese-tea"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Vietnam’s bitter, then sweet green tea",
+        "sourceIds": [
+          "wikipedia-vietnamese-tea"
+        ]
+      },
+      {
+        "key": "sergeant-story",
+        "label": "Sergeant Five and the two cranes",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "three-cranes",
     "slug": "three-cranes",
     "kind": "leaf_grade",

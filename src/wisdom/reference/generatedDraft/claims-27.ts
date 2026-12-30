@@ -758,6 +758,92 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "hanoi-lotus-tea:definition",
+    "pageId": "hanoi-lotus-tea",
+    "sectionKey": "definition",
+    "label": "Green tea that smells of West Lake lotus",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "vietnam",
+        "hanoi"
+      ],
+      "name_any": [
+        "lotus tea",
+        "tra sen",
+        "west lake",
+        "lotus scented"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "This is Vietnamese green tea that has been given the smell of lotus flowers from West Lake, in Hanoi. The part that matters most is the small white tips on the threads inside the flower. People call them lotus rice.\n\nThe tips are spread between layers of dry tea, left there for a day or more, sifted out and replaced with fresh ones. That’s done five to eight times and can take weeks. A kilo of the best tea needs about a thousand flowers.\n\nThere’s a quick way too. You put a little tea inside a whole flower, close it, and leave it for a day or two.",
+    "sourceIds": [
+      "wikipedia-lotus-tea-vietnam"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "This is Vietnamese green tea that has been given the smell of lotus flowers from West Lake, in Hanoi. The part that matters most is the small white tips on the threads inside the flower. People call them lotus rice.\n\nThe tips are spread between layers of dry tea, left there for a day or more, sifted out and replaced with fresh ones. That’s done five to eight times and can take weeks. A kilo of the best tea needs about a thousand flowers.\n\nThere’s a quick way too. You put a little tea inside a whole flower, close it, and leave it for a day or two.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E00DC34078B42B911064576B",
+          "EVIDENCE-B39F83AF9804D1846C3D2AAA",
+          "EVIDENCE-DCB293721BFAFF8E67F4C8A1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hanoi-lotus-tea:dew-story",
+    "pageId": "hanoi-lotus-tea",
+    "sectionKey": "dew-story",
+    "label": "The girl who sold the flowers",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "vietnam",
+        "hanoi"
+      ],
+      "name_any": [
+        "lotus tea",
+        "tra sen",
+        "west lake",
+        "lotus scented"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hanoi’s lotus tea is green tea that takes its smell from lotus flowers. People like to say that Tu Duc, who was emperor of Vietnam in the 1800s, sent boats out on the city’s West Lake at dawn to collect the dew from the lotus leaves. He wanted it for his tea. No palace record has been found that says so.\n\nOne of the people who make it is Nguyen Thi Dan. She was nine when she began to carry lotus flowers into the old town and sell them. The rich families there bought them to scent their own tea at home. She taught herself to do it too.\n\nIn her family they pick the flowers before the sun is up, because that’s when the smell is strongest. Then they pull off the petals and take out the white tips by hand.\n\nAt a hundred and one she was still at it, together with her family.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Hanoi’s lotus tea is green tea that takes its smell from lotus flowers. People like to say that Tu Duc, who was emperor of Vietnam in the 1800s, sent boats out on the city’s West Lake at dawn to collect the dew from the lotus leaves. He wanted it for his tea. No palace record has been found that says so.\n\nOne of the people who make it is Nguyen Thi Dan. She was nine when she began to carry lotus flowers into the old town and sell them. The rich families there bought them to scent their own tea at home. She taught herself to do it too.\n\nIn her family they pick the flowers before the sun is up, because that’s when the smell is strongest. Then they pull off the petals and take out the white tips by hand.\n\nAt a hundred and one she was still at it, together with her family.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "hei-brick:definition",
     "pageId": "hei-brick",
     "sectionKey": "definition",
@@ -861,109 +947,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-B7073967F5604A628952794D",
           "EVIDENCE-6767B49724C8872953887886"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hei-brick:peng-story",
-    "pageId": "hei-brick",
-    "sectionKey": "peng-story",
-    "label": "The man who proved them wrong",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua",
-        "hunan"
-      ],
-      "name_any": [
-        "hei brick",
-        "hei zhuan",
-        "black brick",
-        "hua zhuan",
-        "hua brick"
-      ]
-    },
-    "terms": [
-      {
-        "original": "彭先澤",
-        "pinyin": "péng xiānzé",
-        "gloss": "Peng Xianze"
-      },
-      {
-        "original": "白沙溪",
-        "pinyin": "báishāxī",
-        "gloss": "Baishaxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "For hundreds of years Anhua’s dark tea left home loose. It was trodden into baskets of eighty kilos, put on boats, taken across Dongting Lake and up the Han River, and carried to Jingyang in Shaanxi. There it was pressed into bricks for the people of the north west. Everybody knew you couldn’t press a brick in Anhua. The water was wrong. It would go moldy.\n\nThen Japan invaded, and the road was cut. In Anhua the tea piled up, and within a few years more than twenty thousand of the long rolls were stuck there. In the north west, where people drank it every day, there was none.\n\nPeng Xianze was from Anhua. He had studied farming for eight years, in Japan as it happened, and had written a book about rice. He was given the job of setting up a brick works for the province. A brick is small and hard and far easier to carry than a great soft bale. People told him what everybody knew. Others had tried it, and they had all failed.\n\nHe wrote back in the newspaper, taking their reasons apart one at a time. He rented the rooms of two tea firms at Jiangnan, had a screw press copied at a machine shop in Xiangtan, and pressed the bricks himself, again and again. In December 1939 he had two hundred good ones.\n\nIn July 1941 a hundred thousand bricks reached Lanzhou. By 1943 the order from Russia alone was for six million. In 1950 the factory moved to Baishaxi, and he was its first director there.",
-    "sourceIds": [
-      "sohu-peng-xianze"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "For hundreds of years Anhua’s dark tea left home loose. It was trodden into baskets of eighty kilos, put on boats, taken across Dongting Lake and up the Han River, and carried to Jingyang in Shaanxi. There it was pressed into bricks for the people of the north west. Everybody knew you couldn’t press a brick in Anhua. The water was wrong. It would go moldy.\n\nThen Japan invaded, and the road was cut. In Anhua the tea piled up, and within a few years more than twenty thousand of the long rolls were stuck there. In the north west, where people drank it every day, there was none.\n\nPeng Xianze was from Anhua. He had studied farming for eight years, in Japan as it happened, and had written a book about rice. He was given the job of setting up a brick works for the province. A brick is small and hard and far easier to carry than a great soft bale. People told him what everybody knew. Others had tried it, and they had all failed.\n\nHe wrote back in the newspaper, taking their reasons apart one at a time. He rented the rooms of two tea firms at Jiangnan, had a screw press copied at a machine shop in Xiangtan, and pressed the bricks himself, again and again. In December 1939 he had two hundred good ones.\n\nIn July 1941 a hundred thousand bricks reached Lanzhou. By 1943 the order from Russia alone was for six million. In 1950 the factory moved to Baishaxi, and he was its first director there.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-25A8E46793BA4DF758E45AB7",
-          "EVIDENCE-659D32670ADAC30BDED8A812",
-          "EVIDENCE-9CE8F808AF679F5AA75CB56B",
-          "EVIDENCE-1CC5FC887B8F9D9D396C6FC4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:banpen",
-    "pageId": "hekai",
-    "sectionKey": "banpen",
-    "label": "Banpen, the corner that leans to Bulang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "班盆",
-        "pinyin": "Banpen",
-        "gloss": "also written Bangpen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Banpen village and its tea.",
-    "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Banpen village and its tea.",
-        "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-36A7C7822CB765643519F69D",
-          "EVIDENCE-FF817731E65A5F005CA15844",
-          "EVIDENCE-2A81E83B2502FA32CB1F4D12"
         ]
       }
     ],

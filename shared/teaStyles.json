@@ -290,6 +290,14 @@
     "nativeName": "河東茶"
   },
   {
+    "id": "hanoi-lotus-tea",
+    "parent": "green",
+    "word": "Hanoi lotus tea",
+    "names": [
+      "Hanoi lotus tea"
+    ]
+  },
+  {
     "id": "hei-brick",
     "parent": "dark",
     "word": "Hei brick",
@@ -465,6 +473,16 @@
     "nativeName": "拉希詹茶"
   },
   {
+    "id": "lahpet",
+    "parent": "dark",
+    "word": "Lahpet",
+    "names": [
+      "Lahpet",
+      "lahpet"
+    ],
+    "nativeName": "လက်ဖက်"
+  },
+  {
     "id": "laoshan-green",
     "parent": "green",
     "word": "Laoshan green",
@@ -604,6 +622,16 @@
       "Mi brick"
     ],
     "nativeName": "米磚"
+  },
+  {
+    "id": "miang",
+    "parent": "dark",
+    "word": "Miang",
+    "names": [
+      "Miang",
+      "miang"
+    ],
+    "nativeName": "เมี่ยง"
   },
   {
     "id": "mogan-huangya",
@@ -859,6 +887,14 @@
       "Tea heads"
     ],
     "nativeName": "老茶头"
+  },
+  {
+    "id": "thai-nguyen-tea",
+    "parent": "green",
+    "word": "Thai Nguyen tea",
+    "names": [
+      "Thai Nguyen tea"
+    ]
   },
   {
     "id": "tieguanyin",

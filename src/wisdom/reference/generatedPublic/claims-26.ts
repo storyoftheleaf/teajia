@@ -3,6 +3,83 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "komakage:name-history",
+    "pageId": "komakage",
+    "sectionKey": "name-history",
+    "label": "Tea seeds in a horse’s hoofprints",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "明恵",
+        "pinyin": "Myoe",
+        "gloss": "the monk"
+      },
+      {
+        "original": "駒の蹄影",
+        "pinyin": "Koma no Ashikage",
+        "gloss": "the marks of the horse’s feet"
+      },
+      {
+        "original": "栂尾",
+        "pinyin": "Toganoo",
+        "gloss": "hills northwest of Kyoto"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "korean-coin-tea:definition",
+    "pageId": "korean-coin-tea",
+    "sectionKey": "definition",
+    "label": "Tea you can string like coins",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "korea",
+        "south korea"
+      ],
+      "name_any": [
+        "doncha",
+        "cheongtaejeon",
+        "tteokcha",
+        "coin tea",
+        "ddokcha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "靑苔錢",
+        "pinyin": "cheongtaejeon",
+        "gloss": "green moss coin"
+      },
+      {
+        "original": "錢茶",
+        "pinyin": "jeoncha",
+        "gloss": "money tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The leaf is steamed, pounded soft and shaped into little cakes, some of them no bigger than a coin. Each has a hole through the middle, so that they can be threaded on a cord to dry. They look like the old Korean coins, which had a hole as well.\n\nOne name for it is doncha, money tea. Another is cheongtaejeon, green moss coin. It goes on changing as it ages.\n\nSmall pressed cakes went out of fashion in China in the 1300s. Korea went on making them until the 1800s.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27",
+      "wikipedia-korean-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "korean-coin-tea:wages-story",
     "pageId": "korean-coin-tea",
     "sectionKey": "wages-story",
@@ -612,6 +689,97 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "lahpet:definition",
+    "pageId": "lahpet",
+    "sectionKey": "definition",
+    "label": "The tea Myanmar eats",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "myanmar",
+        "burma"
+      ],
+      "name_any": [
+        "lahpet",
+        "laphet",
+        "lephet",
+        "lahpet thoke"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lahpet is pickled tea. The youngest leaves are steamed for about five minutes, packed into bamboo vats or clay pots and pressed down in a pit under heavy weights. After three or four months they’re soft and golden green.\n\nYou eat it with fried garlic, roasted nuts, sesame, dried shrimp and chilli. In a dish made for guests, each has its own little compartment, and the tea is in the middle. Mixed with tomato, cabbage and lime, it’s the tea leaf salad you find in Burmese restaurants.",
+    "sourceIds": [
+      "wikipedia-lahpet-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lahpet:trembling-water-story",
+    "pageId": "lahpet",
+    "sectionKey": "trembling-water-story",
+    "label": "The kingdom that lived on tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "myanmar",
+        "burma"
+      ],
+      "name_any": [
+        "lahpet",
+        "laphet",
+        "lephet",
+        "lahpet thoke"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Namhsan is a town in the tea hills in the north of Myanmar. The name means trembling water. The town was built on a marsh, and when it rains hard it floods.\n\nMost of the people around here are Palaung. They call themselves Ta’ang. From 1753 they had a small kingdom of their own up here, called Tawngpeng, and it lived on tea.\n\nIt wasn’t a safe place to be king. Before the British came, two of its rulers were executed, one after the other, and another was murdered.\n\nIn December 2023 a Ta’ang army fought Myanmar’s soldiers for two weeks and took the town.",
+    "sourceIds": [
+      "wikipedia-namhsan",
+      "wikipedia-tawngpeng"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lahpet:yes-story",
+    "pageId": "lahpet",
+    "sectionKey": "yes-story",
+    "label": "If you eat some, you’re coming",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "myanmar",
+        "burma"
+      ],
+      "name_any": [
+        "lahpet",
+        "laphet",
+        "lephet",
+        "lahpet thoke"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In Myanmar someone may come to your door with a lacquer box of pickled tea. It’s an invitation. A boy in the family is going to become a novice monk, and there’ll be a ceremony. If you eat some of the tea, you’ve said yes.\n\nThere used to be alcohol at ceremonies like that. Around 1600 a movement of monks and ordinary people, who wanted a stricter Buddhism, put a stop to it. They ate pickled tea instead. As more people wanted it, tea gardens spread through the northern Shan hills.\n\nIt keeps you awake, too. Students eat it before their exams. People take it along to plays that last all night, and to a house where someone has died, when they sit up beside the coffin.\n\nAnd it’s given to the spirits of the forest, the river and the fields.",
+    "sourceIds": [
+      "wikipedia-lahpet-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "lam-dong-province:bao-loc",
     "pageId": "lam-dong-province",
     "sectionKey": "bao-loc",
@@ -781,170 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
     "sourceIds": [
       "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:salt-story",
-    "pageId": "lao-man-e",
-    "sectionKey": "salt-story",
-    "label": "Fifty kilos of tea for one of salt",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea, salt and the brand signs, told in 2021.",
-    "text": "Lao Man'e's bitter tea is so strong that the village calls its other tea sweet, and visitors find that one bitter too. Keep the bitter kind for three to five years and it turns thick and rich, with a long finish.\n\nIn the first half of the last century the Bulang here didn't weave their own cloth. They got it from the Dai in the valley, along with salt and iron tools, and they paid in tea. A whole load of tea, about fifty kilos, bought one kilo of salt.\n\nThen it turned around. Dai people now climb the mountain to work as tea pickers.\n\nWhen the price of Lao Banzhang's tea shot up, the tea brands came to Lao Man'e too. Their signs filled the village and the forest around it, each one bigger than the last. Then one spring the signs were gone. The villagers had decided together to stop being somebody else's supplier and sell under a name of their own.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:temple-and-trees",
-    "pageId": "lao-man-e",
-    "sectionKey": "temple-and-trees",
-    "label": "Temple and tea trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗",
-        "pinyin": "Bulang",
-        "gloss": "the people of the village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Religion and tea ritual in the village.",
-    "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27",
-      "yan-laomane-consecration-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:where-it-is",
-    "pageId": "lao-man-e",
-    "sectionKey": "where-it-is",
-    "label": "Where Lao Man'e is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老曼峨",
-        "pinyin": "Lao Man'e",
-        "gloss": "old Man'e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, administration and garden area.",
-    "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-xian-weng:definition",
-    "pageId": "lao-xian-weng",
-    "sectionKey": "definition",
-    "label": "The old immortal",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "lao-xian-weng"
-    },
-    "terms": [
-      {
-        "original": "老仙翁",
-        "pinyin": "lao xian weng",
-        "gloss": "old immortal"
-      }
-    ],
-    "rev": 2,
-    "scope": "Name, scent family and the mother tree",
-    "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-xian-weng:dna-why",
-    "pageId": "lao-xian-weng",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "lao-xian-weng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "laoshan-green:definition",
-    "pageId": "laoshan-green",
-    "sectionKey": "definition",
-    "label": "It tastes of peas",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "laoshan",
-        "qingdao",
-        "shandong"
-      ],
-      "name_any": [
-        "laoshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "嶗山",
-        "pinyin": "láoshān",
-        "gloss": "Laoshan"
-      },
-      {
-        "original": "豌豆香",
-        "pinyin": "wāndòu xiāng",
-        "gloss": "the smell of peas"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Laoshan is a mountain on the sea at Qingdao in Shandong, a long way north for tea. It’s cold, so the leaf grows slowly and comes thick. Dried, it’s short, dark green and not very tidy. The cup smells of fresh peas, and by the third pour it smells of them more.",
-    "sourceIds": [
-      "paper-laoshan-spring-2020",
-      "sohu-laoshan-2021"
     ],
     "reviewState": "approved"
   }

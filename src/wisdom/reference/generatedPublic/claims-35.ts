@@ -3,6 +3,173 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "mogan-huangya:definition",
+    "pageId": "mogan-huangya",
+    "sectionKey": "definition",
+    "label": "Two teas with one name",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "mogan",
+        "deqing",
+        "huzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "mogan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "莫干黃芽",
+        "pinyin": "mògān huángyá",
+        "gloss": "Mogan yellow bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Mogan Mountain is in the north of Zhejiang and covered in bamboo. Its tea is small and curled, with a pale yellow cup and a mild, sweet taste. As a yellow tea it smells like soft, sticky corn.\n\nBut look at what you are buying, because two teas are sold under this name. One is yellow, closed up warm until it turns. The other is green. In the 1990s people who didn’t know yellow tea took it for old green tea that had been lying about, so many growers left out the yellowing and kept the name. The green one gives a clear green cup, the yellow one a yellow cup and a yellow leaf.",
+    "sourceIds": [
+      "tea-museum-mogan-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mogan-huangya:seller-story",
+    "pageId": "mogan-huangya",
+    "sectionKey": "seller-story",
+    "label": "Who was the seller?",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "mogan",
+        "deqing",
+        "huzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "mogan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "莊晚芳",
+        "pinyin": "zhuāng wǎnfāng",
+        "gloss": "Zhuang Wanfang"
+      },
+      {
+        "original": "張堂恒",
+        "pinyin": "zhāng tánghéng",
+        "gloss": "Zhang Tangheng"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1956 the tea professor Zhuang Wanfang came up the mountain for a rest. In the street he found somebody selling a tea that smelled wonderful, as good as any famous tea he knew. He wrote a poem about it. Where is the old tea of Tashan now, it asks at the end, and where did the seller come from? I still don’t know.\n\nTwenty-two years later he came back with another professor, Zhang Tangheng. This time they noticed that the leaf and the cup were a little yellow. That is a yellow tea, they thought. The next spring, in 1979, they helped the growers work out how to make it again.",
+    "sourceIds": [
+      "netease-mogan-2024",
+      "tea-museum-mogan-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mogan-huangya:swords-story",
+    "pageId": "mogan-huangya",
+    "sectionKey": "swords-story",
+    "label": "The mountain of two swords",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "mogan",
+        "deqing",
+        "huzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "mogan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "干將",
+        "pinyin": "gān jiāng",
+        "gloss": "Gan Jiang"
+      },
+      {
+        "original": "莫邪",
+        "pinyin": "mò yé",
+        "gloss": "Mo Ye"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The mountain is named after a husband and wife. Gan Jiang was a swordsmith and Mo Ye was his wife, and the king of Wu ordered a sword from them. They built the fire, and the iron wouldn’t melt.\n\nMo Ye asked what could be done. When this happened to the old master Ou Yezi, said Gan Jiang, he gave a woman to the god of the furnace, and then the iron ran. In the gentler telling, Mo Ye cut off her hair and her nails and threw them in. In the other one she jumped. The iron ran, and it made two swords. They were called Gan Jiang and Mo Ye.\n\nIn some tellings he gave the king one and hid the other, and the king had him killed for it.\n\nThe mountain’s name, Mogan, is Mo Ye and Gan Jiang put together.\n\nPeople on the mountain say this is where they built the fire.",
+    "sourceIds": [
+      "wikipedia-en-gan-jiang",
+      "wikipedia-zh-gan-jiang"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moonlight-white:common-impressions",
+    "pageId": "moonlight-white",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "moonlight"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice honey, apricot or other ripe fruit, flowers and a little hay, in a soft, full cup with very little bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moonlight-white:darker-cup",
+    "pageId": "moonlight-white",
+    "sectionKey": "darker-cup",
+    "label": "Why some of it pours almost red",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "moonlight"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "How long the leaf is left to wither decides the colour of the cup. A batch left longer comes out darker and redder, somewhere between a white tea and a red one.",
+    "sourceIds": [
+      "global-tea-hut-2016-04-p03"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "moonlight-white:definition",
     "pageId": "moonlight-white",
     "sectionKey": "definition",
@@ -775,185 +942,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Naka is a Lahu village on the Mengsong mountains in the north of Menghai County, about five kilometres from Da Manlü, the village that administers it. Its name is a Lahu word written in Chinese by sound, which is why it also appears as Laka. The old tea grows at about 1740 metres, on well drained yellow sandy soil.",
     "sourceIds": [
       "global-tea-hut-2018-03-p04"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nangang-district-taipei:coal-and-after",
-    "pageId": "nangang-district-taipei",
-    "sectionKey": "coal-and-after",
-    "label": "Coal took the gardens",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nangang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "包種",
-        "pinyin": "bao zhong",
-        "gloss": "the wrapped kind, a lightly oxidised striped oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Decline and survival of Nangang tea",
-    "text": "Nangang's tea did not last as a large trade. Late in Japanese rule it faded as coal mining and brickmaking boomed, with the mines in Dakeng and Jiuzhuang, the very ground the bushes had started on. Later industry and the city took more. What stayed is small: striped Baozhong, still skilfully made here when most districts went over to balled leaf, and a tea demonstration house in Jiuzhuang.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nangang-district-taipei:first-bushes",
-    "pageId": "nangang-district-taipei",
-    "sectionKey": "first-bushes",
-    "label": "Camphor camp to tea hills",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nangang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "王水錦",
-        "pinyin": "wang shui jin",
-        "gloss": "Wang Shuijin"
-      },
-      {
-        "original": "魏靜時",
-        "pinyin": "wei jing shi",
-        "gloss": "Wei Jingshi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival of tea planting in Nangang",
-    "text": "In 1885 two men from Anxi, Wang Shuijin and Wei Jingshi, came to a camphor camp at Dakeng. They judged the warmth, rain and soil right for tea and planted it, and Nangang is counted as the birthplace of Taiwan's Baozhong. Some thirty five years on, the same two men worked out how to bring a flower scent from the leaf alone.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nangang-district-taipei:where-it-is",
-    "pageId": "nangang-district-taipei",
-    "sectionKey": "where-it-is",
-    "label": "Taipei's eastern hills",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nangang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大坑",
-        "pinyin": "da keng",
-        "gloss": "Dakeng, the great ravine"
-      },
-      {
-        "original": "舊莊",
-        "pinyin": "jiu zhuang",
-        "gloss": "Jiuzhuang"
-      },
-      {
-        "original": "文山",
-        "pinyin": "wen shan",
-        "gloss": "Wenshan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nangang District geography",
-    "text": "Nangang is a district at the eastern edge of the Taipei basin. Its northern half is a small plain along the Keelung River where most people live, and its southern half is hills of a few hundred metres, which run on into Shenkeng and Shiding. The tea belonged to those hills, around Dakeng and what is now Jiuzhuang, inside the wider Wenshan Baozhong country.",
-    "sourceIds": [
-      "wikipedia-zh-nangang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nannuo-mountain:against-neighbours",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "against-neighbours",
-    "label": "The sweetness others measure by",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大曼吕",
-        "pinyin": "Da Manlü",
-        "gloss": "a village on Mengsong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Reputation of Nannuo against its neighbours.",
-    "text": "On neighbouring mountains Nannuo serves as a measure of sweetness. In Da Manlü, across on the Mengsong side, a local phrase places the village's tea close to Naka in fragrance and chasing Nannuo in sweetness. Against the force of Bulang, Nannuo is commonly described as softer, sweeter and more floral, though still with some real astringency.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nannuo-mountain:elevation-why",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "elevation-why",
-    "label": "What height does on Nannuo",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two Nannuo villages at two heights, June 2014.",
-    "text": "Nannuo lets you watch height at work on one mountain. A 2019 study took June leaf, made by farmers as pu'er, from two Nannuo villages at 1162 and 1651 metres, a difference of about 3 degrees. The higher tea showed 317 aroma compounds to the lower tea's 280. It had far more of the linalool oxides, molecules that smell sweet and floral, while the lower tea leaned earthy and harsher. Cooler air is the likely reason, since the leaf was made the same way in both places. That is two teas from one June, so it shows what height can do and not what every Nannuo tea does.",
-    "sourceIds": [
-      "morimoto-nannuo-volatiles-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nannuo-mountain:hani-story",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "hani-story",
-    "label": "The cabin beside the house",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "哈尼族",
-        "pinyin": "hānízú",
-        "gloss": "Hani people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hani courtship and the tea that goes with it.",
-    "text": "Beside many Hani houses stands a small cabin. The family builds it so a young couple can be together before they marry. When he asks for her hand he brings tea, and she brings tea in her dowry, because tea grows stronger the longer it brews. After the wedding, husband and wife have separate bedrooms, and in some houses separate stairs.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p13"
     ],
     "reviewState": "approved"
   }

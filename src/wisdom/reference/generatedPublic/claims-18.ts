@@ -422,6 +422,64 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "hanoi-lotus-tea:definition",
+    "pageId": "hanoi-lotus-tea",
+    "sectionKey": "definition",
+    "label": "Green tea that smells of West Lake lotus",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "vietnam",
+        "hanoi"
+      ],
+      "name_any": [
+        "lotus tea",
+        "tra sen",
+        "west lake",
+        "lotus scented"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "This is Vietnamese green tea that has been given the smell of lotus flowers from West Lake, in Hanoi. The part that matters most is the small white tips on the threads inside the flower. People call them lotus rice.\n\nThe tips are spread between layers of dry tea, left there for a day or more, sifted out and replaced with fresh ones. That’s done five to eight times and can take weeks. A kilo of the best tea needs about a thousand flowers.\n\nThere’s a quick way too. You put a little tea inside a whole flower, close it, and leave it for a day or two.",
+    "sourceIds": [
+      "wikipedia-lotus-tea-vietnam"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hanoi-lotus-tea:dew-story",
+    "pageId": "hanoi-lotus-tea",
+    "sectionKey": "dew-story",
+    "label": "The girl who sold the flowers",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "vietnam",
+        "hanoi"
+      ],
+      "name_any": [
+        "lotus tea",
+        "tra sen",
+        "west lake",
+        "lotus scented"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hanoi’s lotus tea is green tea that takes its smell from lotus flowers. People like to say that Tu Duc, who was emperor of Vietnam in the 1800s, sent boats out on the city’s West Lake at dawn to collect the dew from the lotus leaves. He wanted it for his tea. No palace record has been found that says so.\n\nOne of the people who make it is Nguyen Thi Dan. She was nine when she began to carry lotus flowers into the old town and sell them. The rich families there bought them to scent their own tea at home. She taught herself to do it too.\n\nIn her family they pick the flowers before the sun is up, because that’s when the smell is strongest. Then they pull off the petals and take out the white tips by hand.\n\nAt a hundred and one she was still at it, together with her family.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "hei-brick:definition",
     "pageId": "hei-brick",
     "sectionKey": "definition",
@@ -876,90 +934,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "It is often said that mountain leaf is richer in theanine, the sweet and savoury amino acid. It is not always so. In the Phoenix Mountains study, theanine was lowest in the highest of three gardens, and the authors point to soil as well as height. Soil, cultivar, picking season and making all change along with altitude, so the metres alone cannot tell you how a tea will drink.",
     "sourceIds": [
       "ren-altitude-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "high-mountain:taiwan-line",
-    "pageId": "high-mountain",
-    "sectionKey": "taiwan-line",
-    "label": "Taiwan's thousand metres",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "平地茶",
-        "pinyin": "ping di cha",
-        "gloss": "flatland tea"
-      },
-      {
-        "original": "阿里山",
-        "pinyin": "Alishan",
-        "gloss": "a tea area in Chiayi"
-      },
-      {
-        "original": "杉林溪",
-        "pinyin": "Shanlinxi",
-        "gloss": "a tea area in Nantou"
-      },
-      {
-        "original": "梨山",
-        "pinyin": "Lishan",
-        "gloss": "a tea area in Taichung"
-      }
-    ],
-    "rev": 1,
-    "scope": "Taiwan usage of the term",
-    "text": "In Taiwan, high mountain tea means tea from gardens at 1,000 metres and higher. It is not the tea of one place but a class set against flatland tea, and most of it is oolong. Alishan, Shanlinxi and Lishan are the areas usually named first. The line is one of height only, so it says nothing about how the garden was tended, the season or the roast.",
-    "sourceIds": [
-      "wikipedia-zh-gaoshan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hojicha:definition",
-    "pageId": "hojicha",
-    "sectionKey": "definition",
-    "label": "What hojicha is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "焙じ茶",
-        "pinyin": "hojicha",
-        "gloss": "roasted tea"
-      },
-      {
-        "original": "番茶",
-        "pinyin": "bancha",
-        "gloss": "later-picked, coarser tea"
-      },
-      {
-        "original": "茎茶",
-        "pinyin": "kukicha",
-        "gloss": "stem tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition and base leaf",
-    "text": "Hojicha is finished Japanese green tea roasted brown over strong heat. The base is most often bancha, the coarser leaf of later pickings, but sencha and the stems sold as kukicha are roasted too, so the raw material varies a great deal from one hojicha to another. The roast moves it far from its starting point: the green, grassy side gives way to toast, nut and caramel, and the liquor turns reddish brown.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-hojicha-en"
     ],
     "reviewState": "approved"
   }

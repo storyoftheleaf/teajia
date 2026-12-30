@@ -47516,6 +47516,91 @@
               "section_key": "lahpet-story"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EE425293F1383F0862BB4FCA",
+          "locator": {
+            "heading": "Processing",
+            "section": "Processing",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ee425293f1383f0862bb4fca8f0b86f4b92343ddc53fd5a46e4b12be018f1b21",
+          "uses": [
+            {
+              "page_id": "lahpet",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-62E1B29EA3EFFF9F7CE0309B",
+          "locator": {
+            "heading": "Fermentation",
+            "section": "Fermentation",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "62e1b29ea3efff9f7ce0309b7b9b6d778e2cf65800e1b7fea43392c8d724f74d",
+          "uses": [
+            {
+              "page_id": "lahpet",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-31073D7FFB36B65B049F848D",
+          "locator": {
+            "heading": "The invitation",
+            "section": "The invitation",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "31073d7ffb36b65b049f848dbb559e97010b9d1c30cfb48cf36c48015ba81afb",
+          "uses": [
+            {
+              "page_id": "lahpet",
+              "section_key": "yes-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DEB2CCD5EE85FCDE43674CCC",
+          "locator": {
+            "heading": "No more alcohol",
+            "section": "No more alcohol",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "deb2ccd5ee85fcde43674cccf507fd4d9aa1c7d8713293b98744eec8ba3d9d23",
+          "uses": [
+            {
+              "page_id": "lahpet",
+              "section_key": "yes-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-49D79B8524B5D3CFC0B1A8F7",
+          "locator": {
+            "heading": "Awake",
+            "section": "Awake",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "49d79b8524b5d3cfc0b1a8f7d1cbdf8a0301cfab4ec13266e0f2a35ecb3e02ee",
+          "uses": [
+            {
+              "page_id": "lahpet",
+              "section_key": "yes-story"
+            }
+          ]
         }
       ]
     },
@@ -60532,6 +60617,319 @@
             {
               "page_id": "hadong-tea",
               "section_key": "left-alone-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "miang-mae-kampong-2021",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sustainability",
+        "publisher_role_label": "Original research",
+        "title": "Local wisdom of miang in Mae Kampong, northern Thailand",
+        "url": "https://www.mdpi.com/2071-1050/13/13/7381",
+        "published_date": "2021"
+      },
+      "original_title": "Local wisdom of miang in Mae Kampong, northern Thailand",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E2C07088C193D959D488F77B",
+          "locator": {
+            "heading": "Steaming",
+            "section": "Steaming",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e2c07088c193d959d488f77bad1f5acf38203b851211324f3516238285bb4df4",
+          "uses": [
+            {
+              "page_id": "miang",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7A0DA146609C2DCF025DDB34",
+          "locator": {
+            "heading": "Sour",
+            "section": "Sour",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7a0da146609c2dcf025ddb341081021dee3671931da025bd33bb758fa40d56e2",
+          "uses": [
+            {
+              "page_id": "miang",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EE119C345864C11109C943F1",
+          "locator": {
+            "heading": "The first families",
+            "section": "The first families",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ee119c345864c11109c943f1b3efeaf75de32ccd193ca494126133798fec369f",
+          "uses": [
+            {
+              "page_id": "miang",
+              "section_key": "backup-plan-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C121B35962902BFADC630AA8",
+          "locator": {
+            "heading": "Every day",
+            "section": "Every day",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c121b35962902bfadc630aa803a0294d1b19c1c1b598f331dfc307d81117403e",
+          "uses": [
+            {
+              "page_id": "miang",
+              "section_key": "backup-plan-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3F2E531267864281A7E3D9FC",
+          "locator": {
+            "heading": "Ms. A",
+            "section": "Ms. A",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3f2e531267864281a7e3d9fc740cfa2f24d92084fb9fb18a2cd0ae5fd5c6c21d",
+          "uses": [
+            {
+              "page_id": "miang",
+              "section_key": "backup-plan-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9DF53BF0881AFDFAC4603E1A",
+          "locator": {
+            "heading": "Ms. F",
+            "section": "Ms. F",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9df53bf0881afdfac4603e1ada6b3079460dcd7ca20d7908d109dd8296cd5a32",
+          "uses": [
+            {
+              "page_id": "miang",
+              "section_key": "backup-plan-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-10E6448766443085183E3878",
+          "locator": {
+            "heading": "Mr. C",
+            "section": "Mr. C",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "10e6448766443085183e38782571f5388460caab90980fabdc377151196d0f2d",
+          "uses": [
+            {
+              "page_id": "miang",
+              "section_key": "backup-plan-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-lotus-tea-vietnam",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Vietnamese lotus tea",
+        "url": "https://en.wikipedia.org/wiki/Vietnamese_lotus_tea",
+        "published_date": "2026"
+      },
+      "original_title": "Vietnamese lotus tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E00DC34078B42B911064576B",
+          "locator": {
+            "heading": "Flowers",
+            "section": "Flowers",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e00dc34078b42b911064576bf855f88ad634b97279093b842c1fe23a12b38c17",
+          "uses": [
+            {
+              "page_id": "hanoi-lotus-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B39F83AF9804D1846C3D2AAA",
+          "locator": {
+            "heading": "Rounds",
+            "section": "Rounds",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b39f83af9804d1846c3d2aaaa49dff647747b2ca5c7db246cd319aea63270dc2",
+          "uses": [
+            {
+              "page_id": "hanoi-lotus-tea",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DCB293721BFAFF8E67F4C8A1",
+          "locator": {
+            "heading": "The quick way",
+            "section": "The quick way",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dcb293721bfaff8e67f4c8a1adca03c461ccdc1a08eec1a5e8306ffb5f3fd58c",
+          "uses": [
+            {
+              "page_id": "hanoi-lotus-tea",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-vietnamese-tea",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Vietnamese tea",
+        "url": "https://en.wikipedia.org/wiki/Vietnamese_tea",
+        "published_date": "2026"
+      },
+      "original_title": "Vietnamese tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D537708299BAA7BC39A74713",
+          "locator": {
+            "heading": "Taste",
+            "section": "Taste",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d537708299baa7bc39a7471358dbd0632429567126306408fcc339c40468b4ab",
+          "uses": [
+            {
+              "page_id": "thai-nguyen-tea",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-namhsan",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Namhsan",
+        "url": "https://en.wikipedia.org/wiki/Namhsan",
+        "published_date": "2026"
+      },
+      "original_title": "Namhsan",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-ED3CE24AE804F0EE737EB0C0",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ed3ce24ae804f0ee737eb0c07b2dad67a953a0a14706addb8437861e0a781f70",
+          "uses": [
+            {
+              "page_id": "lahpet",
+              "section_key": "trembling-water-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E8F2BA095BB2FEE433E4E581",
+          "locator": {
+            "heading": "2023",
+            "section": "2023",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e8f2ba095bb2fee433e4e5819a5172cc8a49aac803e38f2067e40181e3511f69",
+          "uses": [
+            {
+              "page_id": "lahpet",
+              "section_key": "trembling-water-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-tawngpeng",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Tawngpeng State",
+        "url": "https://en.wikipedia.org/wiki/Tawngpeng_State",
+        "published_date": "2026"
+      },
+      "original_title": "Tawngpeng State",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-429526FD4D8EC0CFD1C2D704",
+          "locator": {
+            "heading": "The rulers",
+            "section": "The rulers",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "429526fd4d8ec0cfd1c2d704d0e1742a3c026ac845b37ae3fcf0f947d85843fe",
+          "uses": [
+            {
+              "page_id": "lahpet",
+              "section_key": "trembling-water-story"
             }
           ]
         }

@@ -3,6 +3,157 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "mae-salong-chiang-rai:tea",
+    "pageId": "mae-salong-chiang-rai",
+    "sectionKey": "tea",
+    "label": "Tea from Taiwan in place of opium",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mae salong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Introduction of Taiwanese tea and the present trade",
+    "text": "Tea came as part of the answer to opium. Under Kriangsak Chamanan, a general who became prime minister, a project from 1973 brought tea plants from Taiwan, and crop substitution later spread tea, coffee and fruit where poppies had grown. Today the village is known above all for oolong made in the Taiwanese manner from hill-grown leaf, and tea shops line its streets.",
+    "sourceIds": [
+      "wikipedia-doi-mae-salong",
+      "wikipedia-santikhiri"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mae-salong-chiang-rai:where-it-is",
+    "pageId": "mae-salong-chiang-rai",
+    "sectionKey": "where-it-is",
+    "label": "A Chinese village on a Thai ridge",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mae salong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "美斯乐",
+        "pinyin": "Meisile",
+        "gloss": "Chinese name of Mae Salong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location, names, height and people",
+    "text": "Mae Salong is a village on Doi Mae Salong, a mountain of the Daen Lao range in Mae Fa Luang district of Chiang Rai, near Myanmar. Its official Thai name, Santikhiri, means hill of peace. Tea gardens cover slopes at about 1,200 to 1,400 metres, and many villagers are of Yunnanese Chinese descent.",
+    "sourceIds": [
+      "wikipedia-santikhiri"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "magnolia-scented:definition",
+    "pageId": "magnolia-scented",
+    "sectionKey": "definition",
+    "label": "The white flower on a button",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "magnolia-scented"
+    },
+    "terms": [
+      {
+        "original": "白蘭花",
+        "pinyin": "bái lán huā",
+        "gloss": "white champaca, Magnolia alba"
+      },
+      {
+        "original": "玉蘭花茶",
+        "pinyin": "yùlán huāchá",
+        "gloss": "yulan flower tea, the other name"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Bai lan is a white magnolia with a strong sweet smell. In Suzhou women wore it on a button of their blouse. Tea scented with it is often sold as yulan tea, which is the name of another magnolia. The leaf is mostly green tea of the middle and cheaper sort. China makes a lot of it, and only jasmine tea is made in bigger amounts. The smell is thick and heavy.",
+    "sourceIds": [
+      "sohu-tea-terms-2023",
+      "sohu-tiger-hill-growers-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "magnolia-scented:minister-story",
+    "pageId": "magnolia-scented",
+    "sectionKey": "minister-story",
+    "label": "The flower growers of Tiger Hill",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "magnolia-scented"
+    },
+    "terms": [
+      {
+        "original": "朱勔",
+        "pinyin": "zhū miǎn",
+        "gloss": "Zhu Mian"
+      },
+      {
+        "original": "花石綱",
+        "pinyin": "huā shí gāng",
+        "gloss": "the convoys of flowers and stones"
+      },
+      {
+        "original": "虎丘",
+        "pinyin": "hǔqiū",
+        "gloss": "Tiger Hill"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Magnolia tea takes its smell from bai lan, a white flower that used to be grown for tea at Tiger Hill in Suzhou. Around 1910 the writer Xu Ke was walking there and got talking to one of the flower growers. His name was Zhu, and he said his family came down from a great official of the Song dynasty.\n\nXu Ke didn’t believe a word of it. But when he got home he looked it up in an old book about the hill, and there it was.\n\nThe official was Zhu Mian. The emperor he served was mad about gardens, and Zhu Mian collected rare plants and strange rocks for him and shipped them north. The story goes that he was put to death for ruining the country, and that his children’s children were shut out, and weren’t allowed to make a living the way other people did.\n\nThey had to live on something. So they grew flowers. Eight hundred years later there was a Zhu at Tiger Hill still doing it. By then the hill’s flowers were going into tea.",
+    "sourceIds": [
+      "paper-shen-jialu-flowers-2021",
+      "sohu-tiger-hill-growers-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "magnolia-scented:sell-story",
+    "pageId": "magnolia-scented",
+    "sectionKey": "sell-story",
+    "label": "Sell flowers now, be beautiful next time",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "magnolia-scented"
+    },
+    "terms": [
+      {
+        "original": "今生賣花，來世漂亮",
+        "pinyin": "jīnshēng mài huā, láishì piàoliang",
+        "gloss": "sell flowers in this life, be beautiful in the next"
+      },
+      {
+        "original": "茶花村",
+        "pinyin": "cháhuā cūn",
+        "gloss": "Tea Flower village"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The growers were up before the sun to pick the bai lan. When it got hot they went on to the jasmine, and they didn’t stop until it was too dark to see. All of it had to be with the buyers while it was still fresh. If there was any left over, the girls took it into the city and sold it in the lanes for pocket money. The growers had a saying: sell flowers in this life and you’ll be beautiful in the next.\n\nIn winter every bush went indoors, into long glass houses. In spring they were all carried out again.\n\nIn the 1980s the city needed the land and the tea works stopped buying. Now a few old women still sell bai lan by the gates of the gardens, threaded on fine wire, in the lid of a lunch box. The flowers mostly come from Guangdong, Fujian and Yunnan. There’s a village called Tea Flower, after the flowers it grew for tea. It hasn’t got any now.",
+    "sourceIds": [
+      "sohu-tiger-hill-growers-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "magnolia-scented:zhulan-lost-story",
     "pageId": "magnolia-scented",
     "sectionKey": "zhulan-lost-story",
@@ -798,135 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
     "sourceIds": [
       "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:trichomes-why",
-    "pageId": "mao-xie",
-    "sectionKey": "trichomes-why",
-    "label": "What is in the down",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea leaf hairs, measured on a different cultivar",
-    "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
-    "sourceIds": [
-      "cao-trichomes-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "matcha:colour-why",
-    "pageId": "matcha",
-    "sectionKey": "colour-why",
-    "label": "Why one powder differs so much from another",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "matcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "覆い香",
-        "pinyin": "ooika",
-        "gloss": "covering aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "theanine range and covering aroma",
-    "text": "Because the whole leaf is drunk, everything in it reaches the bowl, and the growing shows plainly. Shade and an early picking keep theanine, the savoury amino acid, in the leaf and keep catechins down. A 2026 review compared matcha sold in Japan: the three samples richest in theanine averaged about 41 mg per gram and the three poorest about 8.5, and the poorer ones had more of the main catechin. The authors point to later harvests and short shading. The smell that recalls seaweed comes largely from dimethyl sulfide, released from a substance in shaded leaf when it is heated.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "matcha:definition",
-    "pageId": "matcha",
-    "sectionKey": "definition",
-    "label": "What matcha is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "matcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "抹茶",
-        "pinyin": "matcha",
-        "gloss": "ground tea"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "tea for grinding"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition, tencha standard, regions",
-    "text": "Matcha is shaded green tea ground to a fine powder, so the leaf itself is drunk. The powder is made from one thing, tencha: leaf grown under cover, steamed and dried without rolling, then stripped of stem and vein. The Japanese trade's labelling standard draws that line, and calls other ground tea powdered tea. Uji near Kyoto and Nishio in Aichi are the old names for it, and Kagoshima and Shizuoka now grow much of the leaf.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "matcha:history",
-    "pageId": "matcha",
-    "sectionKey": "history",
-    "label": "A Song habit that stayed in Japan",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "matcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "栄西",
-        "pinyin": "Eisai",
-        "gloss": "monk credited with bringing tea to Japan"
-      },
-      {
-        "original": "茶の湯",
-        "pinyin": "chanoyu",
-        "gloss": "the Japanese tea ceremony"
-      }
-    ],
-    "rev": 1,
-    "scope": "transmission from China and start of shading",
-    "text": "Whisked powdered tea was a fashion of Song China. The monk Eisai is credited with bringing tea seed and the practice to Japan around 1191. China later turned to loose leaf, while Japan kept the powder and built the tea ceremony around it. The bright green tea of today needed one more thing, shade. It was long dated to the late 16th century in Uji, but analysis of soil from an old Uji garden now puts it in the first half of the 15th century at the latest.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "wikipedia-matcha-en"
     ],
     "reviewState": "approved"
   }

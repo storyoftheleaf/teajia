@@ -5,6 +5,46 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nanshan-bai-mao",
+    "slug": "nanshan-bai-mao",
+    "kind": "tea_type",
+    "label": "Nanshan Bai Mao",
+    "visibility": "public",
+    "nativeName": "南山白毛茶",
+    "parentId": "green",
+    "madeIn": [
+      "guangxi"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-jianwen"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "White hair tea from the jasmine town",
+        "sourceIds": []
+      },
+      {
+        "key": "emperor-story",
+        "label": "The emperor who may have got away",
+        "sourceIds": [
+          "wikipedia-jianwen"
+        ]
+      },
+      {
+        "key": "medal",
+        "label": "The medal from a fair that wasn’t there",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "nantou",
     "slug": "nantou",
     "kind": "major_region",
@@ -255,6 +295,11 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "suoi-giang-story",
         "label": "The trees at Suoi Giang",
+        "sourceIds": []
+      },
+      {
+        "key": "ta-xua-story",
+        "label": "The old trees they used for firewood",
         "sourceIds": []
       },
       {
@@ -905,79 +950,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2022-06-p23"
         ]
-      }
-    ]
-  },
-  {
-    "id": "phongsali",
-    "slug": "phongsali",
-    "kind": "major_region",
-    "label": "Phongsali",
-    "visibility": "public",
-    "nativeName": "ຜົ້ງສາລີ",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2012-11-p02",
-      "global-tea-hut-2015-10-p03",
-      "global-tea-hut-2018-12-p19"
-    ],
-    "sections": [
-      {
-        "key": "border-story",
-        "label": "The trees that ended up in another country",
-        "sourceIds": [
-          "global-tea-hut-2012-11-p02",
-          "global-tea-hut-2015-10-p03"
-        ]
-      },
-      {
-        "key": "where-it-is",
-        "label": "Where Phongsali is",
-        "sourceIds": [
-          "global-tea-hut-2015-10-p03"
-        ]
-      },
-      {
-        "key": "caravan-history",
-        "label": "On the road out of Yiwu",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "phou-san",
-    "slug": "phou-san",
-    "kind": "major_region",
-    "label": "Phou San",
-    "visibility": "public",
-    "leaf": "sheng",
-    "sourceIds": [
-      "wikipedia-xiangkhouang-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Phou San is",
-        "sourceIds": []
-      },
-      {
-        "key": "emperor-legend",
-        "label": "Three stories about an emperor",
-        "sourceIds": []
-      },
-      {
-        "key": "war-history",
-        "label": "What the old trees stood through",
-        "sourceIds": [
-          "wikipedia-xiangkhouang-2026"
-        ]
-      },
-      {
-        "key": "whole-trees",
-        "label": "When buyers wanted the whole tree",
-        "sourceIds": []
       }
     ]
   }

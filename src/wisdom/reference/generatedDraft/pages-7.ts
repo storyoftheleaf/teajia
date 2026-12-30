@@ -196,6 +196,32 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "hanoi-lotus-tea",
+    "slug": "hanoi-lotus-tea",
+    "kind": "tea_type",
+    "label": "Hanoi lotus tea",
+    "visibility": "public",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-lotus-tea-vietnam"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Green tea that smells of West Lake lotus",
+        "sourceIds": [
+          "wikipedia-lotus-tea-vietnam"
+        ]
+      },
+      {
+        "key": "dew-story",
+        "label": "The girl who sold the flowers",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "hei-brick",
     "slug": "hei-brick",
     "kind": "tea_type",

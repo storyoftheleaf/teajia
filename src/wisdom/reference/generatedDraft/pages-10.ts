@@ -396,6 +396,45 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "lahpet",
+    "slug": "lahpet",
+    "kind": "tea_type",
+    "label": "Lahpet",
+    "visibility": "public",
+    "nativeName": "လက်ဖက်",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "wikipedia-lahpet-2026",
+      "wikipedia-namhsan",
+      "wikipedia-tawngpeng"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The tea Myanmar eats",
+        "sourceIds": [
+          "wikipedia-lahpet-2026"
+        ]
+      },
+      {
+        "key": "yes-story",
+        "label": "If you eat some, you’re coming",
+        "sourceIds": [
+          "wikipedia-lahpet-2026"
+        ]
+      },
+      {
+        "key": "trembling-water-story",
+        "label": "The kingdom that lived on tea",
+        "sourceIds": [
+          "wikipedia-namhsan",
+          "wikipedia-tawngpeng"
+        ]
+      }
+    ]
+  },
+  {
     "id": "lam-dong-province",
     "slug": "lam-dong-province",
     "kind": "major_region",
