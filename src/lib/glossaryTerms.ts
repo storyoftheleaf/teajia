@@ -26,9 +26,11 @@ export interface TermIndex {
   regex: RegExp | null;
   /** lowercased, space/hyphen-normalised spelling → term id */
   byForm: Map<string, string>;
+  /** How a matched spelling is looked up in `byForm`; left out, case and hyphens are ignored. */
+  key?: (form: string) => string;
 }
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['\u2019]");
+export const escapeTerm = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['\u2019]/g, "['\u2019]");
 const normForm = (s: string) => s.toLowerCase().replace(/\u2019/g, "'").replace(/[\s-]+/g, ' ').trim();
 
 export function buildTermIndex(terms: GlossaryTerm[]): TermIndex {
@@ -42,7 +44,7 @@ export function buildTermIndex(terms: GlossaryTerm[]): TermIndex {
   }
   if (byForm.size === 0) return { regex: null, byForm };
   const forms = [...byForm.keys()].sort((a, b) => b.length - a.length);
-  const alt = forms.map((f) => f.split(' ').map(escape).join('[\\s\\u00a0-]+')).join('|');
+  const alt = forms.map((f) => f.split(' ').map(escapeTerm).join('[\\s\\u00a0-]+')).join('|');
   const regex = new RegExp(`(?<![\\p{L}\\p{N}])(${alt})(?:e?s)?(?![\\p{L}\\p{N}])`, 'giu');
   return { regex, byForm };
 }
@@ -58,7 +60,7 @@ export function splitTerms(text: string, index: TermIndex, seen: Set<string>): T
   let last = 0;
   index.regex.lastIndex = 0;
   for (const m of text.matchAll(index.regex)) {
-    const termId = index.byForm.get(normForm(m[1]));
+    const termId = index.byForm.get((index.key ?? normForm)(m[1]));
     if (!termId || seen.has(termId)) continue;
     seen.add(termId);
     const start = m.index ?? 0;

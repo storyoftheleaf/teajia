@@ -706,7 +706,8 @@ describe('wayfinding', () => {
     for (const [path, sectionLabel, canonicalSection] of pages) {
       const html = await routeHtml(path);
       expect(html, path).toContain(sectionLabel);
-      expect(html, path).toContain(canonicalSection);
+      // A name in the sentence is a link to its own page.
+      expect(html.replace(/<\/?a\b[^>]*>/g, ''), path).toContain(canonicalSection);
       expect(html, path).not.toContain('Source:');
       if (path === '/wisdom/region/menghai-county') {
         expect(html).toContain('id="mengsong-naka"');

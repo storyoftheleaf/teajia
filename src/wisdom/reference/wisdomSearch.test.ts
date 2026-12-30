@@ -2,7 +2,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { loadBushStories, loadWisdomIndex } from './wisdomSearchData';
 import { searchWisdom, stem, type WisdomIndex } from './wisdomSearch';
 import { searchHoldings } from '../../pages/wisdom/wisdomShared';
-import { SAY_IT, hiddenFrom } from '../../pages/wisdom/WisdomSearch';
+import { SAY_IT } from '../../pages/wisdom/WisdomSearch';
+import { hiddenFrom } from '../../pages/wisdom/publicIndexVisibility';
 import { COVER_STORY, MORE_STORIES } from '../../pages/wisdom/wisdomCover';
 
 let index: WisdomIndex;
