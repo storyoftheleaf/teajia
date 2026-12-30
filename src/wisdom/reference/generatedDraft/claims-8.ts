@@ -5,6 +5,256 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "ban-komaen:leaf-story",
+    "pageId": "ban-komaen",
+    "sectionKey": "leaf-story",
+    "label": "Trees that may be older than the village",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi women go up barefoot, or on bamboo ladders leaned into the branches, and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has measured them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nHistorians think the Phunoi came to Phongsali from the west only at the end of the 1700s. If the trees really are 400 years old, they were here first, and the people who pick them today found them waiting.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has measured them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ban-komaen:phunoi-history",
+    "pageId": "ban-komaen",
+    "sectionKey": "phunoi-history",
+    "label": "The people who kept the border",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The kings of the lowlands wanted someone to watch the mountain passes, and the Phunoi took the work. Some scholars think that is what made them one people: guarding the same border, more than sharing the same forebears.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ban-komaen:tea-cigar",
+    "pageId": "ban-komaen",
+    "sectionKey": "tea-cigar",
+    "label": "Tea in the shape of a cigar",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Ban Komaen’s best known tea looks like something to smoke. The dried leaf is pushed tightly into a hollow stick of bamboo, and it comes out as a thin, dark, hard roll. Visitors call it a tea cigar.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ban-komaen:where-it-is",
+    "pageId": "ban-komaen",
+    "sectionKey": "where-it-is",
+    "label": "Where Ban Komaen is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "komaen"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ban-tian-yao:definition",
+    "pageId": "ban-tian-yao",
+    "sectionKey": "definition",
+    "label": "What Ban Tian Yao is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ban-tian-yao"
+    },
+    "terms": [
+      {
+        "original": "半天腰",
+        "pinyin": "ban tian yao",
+        "gloss": "halfway to the sky"
+      },
+      {
+        "original": "三花峰",
+        "pinyin": "san hua feng",
+        "gloss": "Three Flower Peak"
+      },
+      {
+        "original": "名丛",
+        "pinyin": "ming cong",
+        "gloss": "named bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, kind of plant and original site.",
+    "text": "Ban Tian Yao is one of the named bushes of the Wuyi Mountains, grown for rock oolong. The name means halfway up the sky and describes its home, partway up Sanhua Peak. You will also see it written with other characters that sound alike, and one of them turns the waist of the sky into a sky sprite. A legend has a bird dropping the first seed on the cliff.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p29"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, kind of plant and original site.",
+        "text": "Ban Tian Yao is one of the named bushes of the Wuyi Mountains, grown for rock oolong. The name means halfway up the sky and describes its home, partway up Sanhua Peak. You will also see it written with other characters that sound alike, and one of them turns the waist of the sky into a sky sprite. A legend has a bird dropping the first seed on the cliff.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p30 opened; spellings and legend in 3 places",
+        "evidenceIds": [
+          "EVIDENCE-E9EE0F2944E7A49A1EEE8D27"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ban-tian-yao:leaf-why",
+    "pageId": "ban-tian-yao",
+    "sectionKey": "leaf-why",
+    "label": "A catechin that stands out",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ban-tian-yao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fresh second leaf in one 2018 study; no claim about finished tea.",
+    "text": "Among fourteen Wuyi cultivars grown in the same area under the same care, Ban Tian Yao stood apart in one measure. A 2018 study found it richest in a methylated catechin called EGCG3″Me, at 12.05 mg per gram of leaf. Three others, Tie Luo Han, Bai Ji Guan and Jin Feng Huang, had 6 to 7 mg, and Bei Dou and Que She had next to none. A methylated catechin is the familiar green tea compound EGCG with one small carbon group added. Since the ground and the farming were shared, the authors put differences like this down mostly to the plant itself. They measured fresh leaf, before any making or roasting.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh second leaf in one 2018 study; no claim about finished tea.",
+        "text": "Among fourteen Wuyi cultivars grown in the same area under the same care, Ban Tian Yao stood apart in one measure. A 2018 study found it richest in a methylated catechin called EGCG3″Me, at 12.05 mg per gram of leaf. Three others, Tie Luo Han, Bai Ji Guan and Jin Feng Huang, had 6 to 7 mg, and Bei Dou and Que She had next to none. A methylated catechin is the familiar green tea compound EGCG with one small carbon group added. Since the ground and the farming were shared, the authors put differences like this down mostly to the plant itself. They measured fresh leaf, before any making or roasting.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chen 2018 text and Table 2 opened, all figures checked",
+        "evidenceIds": [
+          "EVIDENCE-0861A432ED0A551A8D7424F6",
+          "EVIDENCE-3926B2C53DDF76FE3BF24F5C",
+          "EVIDENCE-B4234306F041885C837C7B62"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "ban-tian-yao:origin",
     "pageId": "ban-tian-yao",
     "sectionKey": "origin",
@@ -76,6 +326,190 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-339B12CE22770552E72EF2AC",
           "EVIDENCE-19DCD2C96D996C3EA3B8F0E3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bangwai:between-wild-and-garden",
+    "pageId": "bangwai",
+    "sectionKey": "between-wild-and-garden",
+    "label": "Neither wild nor tame",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bangwai",
+        "bangwei"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Bangwai: Neither wild nor tame",
+    "text": "What excited people was that the tree didn’t fit. Its flowers, fruit and seeds look like those of a wild tea tree. Its buds and young shoots look like garden tea, and it is good to drink. In October 1992 experts met to discuss it and called it a tree on the way from one to the other.\n\nThey put its age at about 1,000 years. Sellers now often say 1,700. It is still picked. On 28 March 2019 the whole tree gave 29.4 kilos of fresh leaf.",
+    "sourceIds": [
+      "sina-bangwai-picking-2019",
+      "sina-old-tea-kings-2013",
+      "sohu-bangwai-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bangwai: Neither wild nor tame",
+        "text": "What excited people was that the tree didn’t fit. Its flowers, fruit and seeds look like those of a wild tea tree. Its buds and young shoots look like garden tea, and it is good to drink. In October 1992 experts met to discuss it and called it a tree on the way from one to the other.\n\nThey put its age at about 1,000 years. Sellers now often say 1,700. It is still picked. On 28 March 2019 the whole tree gave 29.4 kilos of fresh leaf.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": [
+          "EVIDENCE-3F4142897AF14DD7EA63ECEA",
+          "EVIDENCE-EA3EC86C69303F33BC074724",
+          "EVIDENCE-BBB517AAADB98867511B65C6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bangwai:chop-down-story",
+    "pageId": "bangwai",
+    "sectionKey": "chop-down-story",
+    "label": "The tree she was going to chop down",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bangwai",
+        "bangwei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "何仕华",
+        "pinyin": "hé shìhuá",
+        "gloss": "He Shihua"
+      },
+      {
+        "original": "赵云花",
+        "pinyin": "zhào yúnhuā",
+        "gloss": "Zhao Yunhua"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bangwai: The tree she was going to chop down",
+    "text": "Bangwai tea comes on strong. The scent is high and it lasts, the back of the tongue gets a little bitterness, and then the sweetness takes over.\n\nIn 1991 a tea man called He Shihua was at a trade meeting in Kunming when someone from the Lancang tea factory told him about a tree. It was so big, the man said, that you could land a helicopter on it.\n\nAs soon as he got home he went to look. The tree stood in the Wei family’s garden, nearly twelve metres tall. He measured it, picked up fallen flowers and seed pods, and asked the woman of the house, Zhao Yunhua, how old it was. She said it had been exactly this big when she was a little girl.\n\nIt was also in the way. It gave the family a little over five kilos of tea a year and spoiled everything they planted under it. “When spring tea is over we’re going to chop it down,” she told him. “We can’t get anything to eat.”\n\nHe Shihua was horrified. He told her what she had, and then went to the village head, the village’s Party leader and the township office, one after another, and begged them to make protecting it a village rule. That December the trade bureau in Simao bought the tree for 5,000 yuan.\n\nSix years later it was on a postage stamp. China printed more than thirty million of them.",
+    "sourceIds": [
+      "sina-tea-stamps-2022",
+      "sohu-bangwai-2016",
+      "sohu-tea-king-trees-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bangwai: The tree she was going to chop down",
+        "text": "Bangwai tea comes on strong. The scent is high and it lasts, the back of the tongue gets a little bitterness, and then the sweetness takes over.\n\nIn 1991 a tea man called He Shihua was at a trade meeting in Kunming when someone from the Lancang tea factory told him about a tree. It was so big, the man said, that you could land a helicopter on it.\n\nAs soon as he got home he went to look. The tree stood in the Wei family’s garden, nearly twelve metres tall. He measured it, picked up fallen flowers and seed pods, and asked the woman of the house, Zhao Yunhua, how old it was. She said it had been exactly this big when she was a little girl.\n\nIt was also in the way. It gave the family a little over five kilos of tea a year and spoiled everything they planted under it. “When spring tea is over we’re going to chop it down,” she told him. “We can’t get anything to eat.”\n\nHe Shihua was horrified. He told her what she had, and then went to the village head, the village’s Party leader and the township office, one after another, and begged them to make protecting it a village rule. That December the trade bureau in Simao bought the tree for 5,000 yuan.\n\nSix years later it was on a postage stamp. China printed more than thirty million of them.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": [
+          "EVIDENCE-C108E1E10DB6746AB905B26E",
+          "EVIDENCE-C72247463751ABCDDD628434",
+          "EVIDENCE-3333014D430517E959B7DF2E",
+          "EVIDENCE-B8D67C7732AABC54FB33F2B7",
+          "EVIDENCE-2B37606981AC55DBD36F8DBF",
+          "EVIDENCE-9A602C2A4BB4EC346135550A",
+          "EVIDENCE-B84B2AD58D352B2C5C4CE671"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bangwai:where-it-is",
+    "pageId": "bangwai",
+    "sectionKey": "where-it-is",
+    "label": "Where Bangwai is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bangwai",
+        "bangwei"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Bangwai: Where Bangwai is",
+    "text": "Bangwai is a village in Fudong township, in the north of Lancang county, on the slopes above the Lancang river. Three counties meet here: Lancang, Shuangjiang and Jinggu. The people are mostly Han and Lahu. Tea grows between 1,900 and 2,300 metres, and the old trees stand around the hamlets, some in groves and some alone. The village counts about 110 hectares of old garden.",
+    "sourceIds": [
+      "sohu-bangwai-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bangwai: Where Bangwai is",
+        "text": "Bangwai is a village in Fudong township, in the north of Lancang county, on the slopes above the Lancang river. Three counties meet here: Lancang, Shuangjiang and Jinggu. The people are mostly Han and Lahu. Tea grows between 1,900 and 2,300 metres, and the old trees stand around the hamlets, some in groves and some alone. The village counts about 110 hectares of old garden.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": [
+          "EVIDENCE-4395E55FA5D516C156EECDF1",
+          "EVIDENCE-CBDC19B114031795D5FCED6D",
+          "EVIDENCE-21D6ADB67A3747444241BF7B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bangwai:who-had-it",
+    "pageId": "bangwai",
+    "sectionKey": "who-had-it",
+    "label": "Who had it before",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bangwai",
+        "bangwei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "王九娣",
+        "pinyin": "wáng jiǔdì",
+        "gloss": "Wang Jiudi"
+      },
+      {
+        "original": "铁巴巴",
+        "pinyin": "tiě bābā",
+        "gloss": "Tie Baba"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bangwai: Who had it before",
+    "text": "Wang Jiudi was 92 when she was asked about the tree. She remembered that it first belonged to a Lahu man called Tie Baba, who sold it to the Wei family. She had worked for the Weis when she was young, and she said the tea from it was very good.",
+    "sourceIds": [
+      "sohu-tea-king-trees-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bangwai: Who had it before",
+        "text": "Wang Jiudi was 92 when she was asked about the tree. She remembered that it first belonged to a Lahu man called Tie Baba, who sold it to the Wei family. She had worked for the Weis when she was young, and she said the tea from it was very good.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": [
+          "EVIDENCE-CA508EE65331E364BC88B850"
         ]
       }
     ],
@@ -528,411 +962,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-F9DD21CBE619A67AA8682CBA",
           "EVIDENCE-4DBBE0D42C1B4A1CC0085530"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "basket-tea:making",
-    "pageId": "basket-tea",
-    "sectionKey": "making",
-    "label": "Steam, fill, press, rest",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Packing methods of Liu Bao and Liu An",
-    "text": "The leaf is steamed until soft, then tipped into the basket in layers, each pressed down before the next. For large Liu Bao baskets the aim is a firm outer wall and a slightly looser heart. The filled basket stands in a cool, airy place for about a week before it goes into storage. Liu An is pressed into small baskets lined with bamboo leaf, dried over hot coals, and tied together in blocks.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-12-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Packing methods of Liu Bao and Liu An",
-        "text": "The leaf is steamed until soft, then tipped into the basket in layers, each pressed down before the next. For large Liu Bao baskets the aim is a firm outer wall and a slightly looser heart. The filled basket stands in a cool, airy place for about a week before it goes into storage. Liu An is pressed into small baskets lined with bamboo leaf, dried over hot coals, and tied together in blocks.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-241EE9980F87FFB5D4BA6E43",
-          "EVIDENCE-9D09B14389A3319726DA3AFF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "basket-tea:notice",
-    "pageId": "basket-tea",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sensory and physical notes",
-    "text": "People often notice the scent of bamboo and lining leaf, leaf pressed in clumps that follow the weave, paper tickets tucked inside, and a mellow, woody character in old baskets that depends heavily on where they were stored.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sensory and physical notes",
-        "text": "People often notice the scent of bamboo and lining leaf, leaf pressed in clumps that follow the weave, paper tickets tucked inside, and a mellow, woody character in old baskets that depends heavily on where they were stored.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "basket-tea:sizes",
-    "pageId": "basket-tea",
-    "sectionKey": "sizes",
-    "label": "From sixty kilograms to a few hundred grams",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Basket sizes and the difference from cased cakes",
-    "text": "Sizes run very wide. Old Liu Bao baskets could take 40 or 50 kilograms, and some reach 60; one kilogram baskets came later because the big ones were awkward to move. Liu An has always been small, traditionally about 500 grams and now often 250, tied in pairs and rows. Pu'er cakes are not basket tea in this sense, though a full case of them was often bound in a loose bamboo basket with a label.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-12-p41",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Basket sizes and the difference from cased cakes",
-        "text": "Sizes run very wide. Old Liu Bao baskets could take 40 or 50 kilograms, and some reach 60; one kilogram baskets came later because the big ones were awkward to move. Liu An has always been small, traditionally about 500 grams and now often 250, tied in pairs and rows. Pu'er cakes are not basket tea in this sense, though a full case of them was often bound in a loose bamboo basket with a label.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-4914C66AA6FEA2D79B1CFF40",
-          "EVIDENCE-F6AB4666403DF4530220CB32",
-          "EVIDENCE-7AE65D6775C328D44BF10E14"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "batabata-cha:birudani-story",
-    "pageId": "batabata-cha",
-    "sectionKey": "birudani-story",
-    "label": "Come over, the tea is on",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "batabata"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蛭谷",
-        "pinyin": "birudani",
-        "gloss": "Birudani"
-      },
-      {
-        "original": "蓮如",
-        "pinyin": "rennyo",
-        "gloss": "Rennyo"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In Birudani, a hamlet of Asahi, you don’t whisk this tea alone. When there was a wedding, a birth or a day to remember someone who had died, the family put the pot on and called the neighbours in. Everyone brought their own bowl and whisk, and there were pickles and simmered vegetables to go with it.\n\nPeople say the monk Rennyo, who travelled here to preach in the 1400s, gathered villagers over the tea they were already drinking.\n\nFor a time nobody in the area made the leaf, and it had to come from outside. In 1989 people from the town learned to make it again. Many who live in Birudani now are old and on their own, and the tea still gets them round one table.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In Birudani, a hamlet of Asahi, you don’t whisk this tea alone. When there was a wedding, a birth or a day to remember someone who had died, the family put the pot on and called the neighbours in. Everyone brought their own bowl and whisk, and there were pickles and simmered vegetables to go with it.\n\nPeople say the monk Rennyo, who travelled here to preach in the 1400s, gathered villagers over the tea they were already drinking.\n\nFor a time nobody in the area made the leaf, and it had to come from outside. In 1989 people from the town learned to make it again. Many who live in Birudani now are old and on their own, and the tea still gets them round one table.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "batabata-cha:common-impressions",
-    "pageId": "batabata-cha",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "batabata"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice a soft foam, earth and wood, a little sweetness and almost no bitterness.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "People often notice a soft foam, earth and wood, a little sweetness and almost no bitterness.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "batabata-cha:definition",
-    "pageId": "batabata-cha",
-    "sectionKey": "definition",
-    "label": "The tea named after a busy hand",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "batabata"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "バタバタ茶",
-        "pinyin": "batabata cha",
-        "gloss": "batabata tea"
-      },
-      {
-        "original": "五郎八茶碗",
-        "pinyin": "gorohachi chawan",
-        "gloss": "the small bowl it is whisked in"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Batabata is what Japanese says of someone rushing about. Here it is most likely the busy to and fro of two bamboo whisks, tied side by side, in a small bowl.\n\nThe tea is a dark one from Asahi, in Toyama, on the Sea of Japan. The leaf is picked in high summer, steamed and heaped up warm for about a month, then dried in the sun. It is boiled in a big pot, ladled into the bowl and whisked until it foams. Some people add a pinch of salt. The cup is brown, soft and earthy.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Batabata is what Japanese says of someone rushing about. Here it is most likely the busy to and fro of two bamboo whisks, tied side by side, in a small bowl.\n\nThe tea is a dark one from Asahi, in Toyama, on the Sea of Japan. The leaf is picked in high summer, steamed and heaped up warm for about a month, then dried in the sun. It is boiled in a big pot, ladled into the bowl and whisked until it foams. Some people add a pinch of salt. The cup is brown, soft and earthy.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bei-dou:definition",
-    "pageId": "bei-dou",
-    "sectionKey": "definition",
-    "label": "What Bei Dou is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bei-dou"
-    },
-    "terms": [
-      {
-        "original": "北斗一號",
-        "pinyin": "bei dou yi hao",
-        "gloss": "Northern Dipper Number 1"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and link to Da Hong Pao.",
-    "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p37",
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and link to Da Hong Pao.",
-        "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both Global Tea Hut articles opened; agrees with live Da Hong Pao page",
-        "evidenceIds": [
-          "EVIDENCE-EB03AB69FE671920DDAE5BE4",
-          "EVIDENCE-EF4F56F76EED33B1126ADCC8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bei-dou:leaf-why",
-    "pageId": "bei-dou",
-    "sectionKey": "leaf-why",
-    "label": "A lean leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bei-dou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fresh leaf in one study; nothing about finished tea.",
-    "text": "A 2018 study took fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. In thirteen of them theanine, the amino acid tied to sweetness and savour, was the leading amino acid. Bei Dou was the exception, with more glutamate, 1.2 mg per gram, than theanine, 0.8 mg. Its free amino acids came to 3.11 mg per gram in all, the lowest of the fourteen, while its EGCG, at about 116 mg, was the second highest. Da Hong Pao, measured beside it as a separate cultivar, had about three times the theanine. This is raw leaf, and withering, shaking and roasting change it a great deal.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fresh leaf in one study; nothing about finished tea.",
-        "text": "A 2018 study took fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. In thirteen of them theanine, the amino acid tied to sweetness and savour, was the leading amino acid. Bei Dou was the exception, with more glutamate, 1.2 mg per gram, than theanine, 0.8 mg. Its free amino acids came to 3.11 mg per gram in all, the lowest of the fourteen, while its EGCG, at about 116 mg, was the second highest. Da Hong Pao, measured beside it as a separate cultivar, had about three times the theanine. This is raw leaf, and withering, shaking and roasting change it a great deal.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chen 2018 text and Table 2 opened, figures checked against table",
-        "evidenceIds": [
-          "EVIDENCE-C166E8F542248CAFBD979C3F",
-          "EVIDENCE-DD1174AE7871D1B061E1C603"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bei-dou:origin",
-    "pageId": "bei-dou",
-    "sectionKey": "origin",
-    "label": "Who planted it, and when",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bei-dou"
-    },
-    "terms": [
-      {
-        "original": "姚月明",
-        "pinyin": "yao yue ming",
-        "gloss": "Wuyi tea researcher"
-      }
-    ],
-    "rev": 1,
-    "scope": "Disagreement over date, person and identity.",
-    "text": "The accounts do not agree on the date or the hand. One has a farmer planting the cuttings in the 1970s. Others credit the Wuyi tea researcher Yao Yueming and place his work anywhere from the 1950s to the 1980s. The larger question is open too: some treat the bush as Da Hong Pao under another name, and others as a variety of its own that only shares the history.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Disagreement over date, person and identity.",
-        "text": "The accounts do not agree on the date or the hand. One has a farmer planting the cuttings in the 1970s. Others credit the Wuyi tea researcher Yao Yueming and place his work anywhere from the 1950s to the 1980s. The larger question is open too: some treat the bush as Da Hong Pao under another name, and others as a variety of its own that only shares the history.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Told as a disagreement; farmer account opened, Yao account in 3 search places",
-        "evidenceIds": [
-          "EVIDENCE-EE72A3038B5B5DC644D28ECC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "beigang-maojian:definition",
-    "pageId": "beigang-maojian",
-    "sectionKey": "definition",
-    "label": "The leaf that is patted till it sweats",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "yueyang",
-        "beigang",
-        "hunan"
-      ],
-      "name_any": [
-        "beigang",
-        "bei gang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北港",
-        "pinyin": "běigǎng",
-        "gloss": "north harbor"
-      },
-      {
-        "original": "拍汗",
-        "pinyin": "pāi hàn",
-        "gloss": "patting till it sweats"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Beigang is flat land beside the lakes at Yueyang in Hunan. The tea is picked five or six days after Qingming, as a bud with one to three leaves, and comes out curled and full with white down on it. The cup is a clear gold, and the taste is thick and mellow.\n\nThe yellowing has a name of its own here. After the pan and the rolling, the leaf is pai han, patted till it sweats.",
-    "sourceIds": [
-      "sohu-hunan-small-yellow-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Beigang is flat land beside the lakes at Yueyang in Hunan. The tea is picked five or six days after Qingming, as a bud with one to three leaves, and comes out curled and full with white down on it. The cup is a clear gold, and the taste is thick and mellow.\n\nThe yellowing has a name of its own here. After the pan and the rolling, the leaf is pai han, patted till it sweats.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-56B853E34D8C45F1B72DC958"
         ]
       }
     ],

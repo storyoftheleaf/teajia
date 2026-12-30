@@ -3,6 +3,539 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "longji-tea:liudong-story",
+    "pageId": "longji-tea",
+    "sectionKey": "liudong-story",
+    "label": "The neighbours did it too",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "longji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六垌",
+        "pinyin": "liùdòng",
+        "gloss": "Liudong"
+      },
+      {
+        "original": "永禁官差勒索茶笋竹木等项碑",
+        "pinyin": "yǒng jìn guānchāi lèsuǒ chá sǔn zhú mù děng xiàng bēi",
+        "gloss": "the stone that for ever forbids officers squeezing out tea, shoots, bamboo and wood"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe stone used to stand in front of an old temple in the village of Qianxiang.",
+    "sourceIds": [
+      "guilin-daily-tea-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longji-tea:stone-story",
+    "pageId": "longji-tea",
+    "sectionKey": "stone-story",
+    "label": "The villagers who took it to the prefecture",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "longji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "潘天红",
+        "pinyin": "pān tiānhóng",
+        "gloss": "Pan Tianhong"
+      },
+      {
+        "original": "奉宪永禁勒碑",
+        "pinyin": "fèng xiàn yǒng jìn lè bēi",
+        "gloss": "the stone of the order that forbids it for ever"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "They say an official from the court once walked up the terraces in ordinary clothes, came across the tea and couldn’t get over it. He had some sent to the palace. That was the start of the trouble.\n\nOnce the emperor was drinking Longji tea, it was taken instead of tax, and nobody was allowed to sell any at market. So the better the tea was, the less good it did the people who grew it.\n\nIn 1792 a villager named Pan Tianhong and some others had had enough. They wrote to the prefecture at Liuzhou. That November an answer came back. They had won. Longji could sell its own tea.\n\nThey didn’t leave it at a piece of paper. They had the order cut into stone and stood it up in one of the Longji villages. Its title says the old way is forbidden for ever.",
+    "sourceIds": [
+      "guilin-daily-tea-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longjing:bushes",
+    "pageId": "longjing",
+    "sectionKey": "bushes",
+    "label": "Old seed bushes and Number 43",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qunti zhong",
+        "gloss": "the mixed seed grown population"
+      },
+      {
+        "original": "龙井43",
+        "pinyin": "Longjing sishisan",
+        "gloss": "Longjing Number 43"
+      }
+    ],
+    "rev": 1,
+    "scope": "West Lake cultivars",
+    "text": "Two kinds of bush stand behind most West Lake Longjing. Qunti is the old local population grown from seed, each plant a little different, budding late and unevenly. Longjing 43 is a single plant chosen out of that population by the national tea research institute and spread by cuttings. It buds earlier and gives an even picking, which suits a market that pays for early spring. Many drinkers find the fuller, more layered cup in the old seed bushes.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longjing:chestnut-why",
+    "pageId": "longjing",
+    "sectionKey": "chestnut-why",
+    "label": "Where the chestnut smell comes from",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "板栗香",
+        "pinyin": "banli xiang",
+        "gloss": "chestnut aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "One processing trial of flat green tea, not a West Lake cultivar",
+    "text": "Much of what drinkers call chestnut in a flat green tea is made in the pan. A 2024 study followed one leaf through spreading, two pannings, a final panning and a last warming to lift the scent, on flat tea machinery. Flowery and fresh compounds such as linalool and geraniol were highest in the fresh and spread leaf. Others rose with the chestnut note, among them two pyrazines and furfural, compounds that heat commonly builds from sugars and amino acids. The trial used a pale leaved bush called Baiye 1, not one of the usual Longjing bushes, so it shows the method more than the plant.",
+    "sourceIds": [
+      "longjing-flat-aroma-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longjing:common-impressions",
+    "pageId": "longjing",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "West Lake and Zhejiang Longjing",
+    "text": "People often notice a smell of toasted chestnut or fresh beans, a smooth, mellow and sweet cup with a brothy edge, a clear pale yellow green liquor, and whole shoots that open into small buds and leaves.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longjing:definition",
+    "pageId": "longjing",
+    "sectionKey": "definition",
+    "label": "What Longjing is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙井",
+        "pinyin": "long jing",
+        "gloss": "dragon well"
+      },
+      {
+        "original": "西湖龙井",
+        "pinyin": "Xihu Longjing",
+        "gloss": "West Lake Longjing"
+      }
+    ],
+    "rev": 1,
+    "scope": "The type and the reach of its name",
+    "text": "Longjing is a pan fired green tea pressed flat, from the hills round West Lake at Hangzhou in Zhejiang. The name means Dragon Well, after a spring and village there. The leaf gives it away: straight, smooth, flat blades, yellow green more than deep green. The word now covers more ground than the lake. Three parts of Zhejiang may use the name, West Lake, Qiantang and Yuezhou, with West Lake Longjing the narrower name, and flat tea in the same manner is made in other provinces too.",
+    "sourceIds": [
+      "wiki-longjing-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longjing:history",
+    "pageId": "longjing",
+    "sectionKey": "history",
+    "label": "Temple tea to tribute",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "十八棵御茶",
+        "pinyin": "shiba ke yu cha",
+        "gloss": "the eighteen imperial bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "History of the name; the 18 bushes as legend",
+    "text": "Tea grew by the Longjing spring and its temple by the Song dynasty, and by the Ming writers were praising the tea of Longjing above its Hangzhou neighbours. The Qing court raised it further. The story everyone tells is that the Qianlong emperor picked or tasted tea there and set apart 18 bushes before a temple for the throne. Eighteen bushes are still shown to visitors, though some tea people judge the present plants to be only about eighty to a hundred years old.",
+    "sourceIds": [
+      "global-tea-hut-2019-07-p49",
+      "wiki-longjing-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longjing:making",
+    "pageId": "longjing",
+    "sectionKey": "making",
+    "label": "One pan, no rolling",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青锅",
+        "pinyin": "qing guo",
+        "gloss": "the first, fixing pan"
+      },
+      {
+        "original": "辉锅",
+        "pinyin": "hui guo",
+        "gloss": "the finishing pan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Traditional and machine pan shaping",
+    "text": "Picked leaf is first spread to lose some water. Then it goes into a hot, smooth pan and is worked by hand or machine in two firings, with a rest between to let the moisture even out. The first, the green pan, fixes the leaf and starts the shape. The second, hui guo, presses it flat, smooths it and dries it. The hand work has names for its movements, shaking, pressing and rubbing among them. There is no separate rolling, which is why the leaf lies flat and whole.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luan-guapian:bushes",
+    "pageId": "luan-guapian",
+    "sectionKey": "bushes",
+    "label": "The bushes behind it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "seed grown local population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Three kinds of bush compared in one study",
+    "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness.",
+    "sourceIds": [
+      "guapian-varieties-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luan-guapian:common-impressions",
+    "pageId": "luan-guapian",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas of this type, no one lot",
+    "text": "People often notice a roasted, nutty smell, sometimes of ripe chestnut, a mellow taste with more body than a bud green, and single leaves that open whole.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-grain-rain-2024",
+      "guapian-roasting-2026",
+      "guapian-varieties-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luan-guapian:definition",
+    "pageId": "luan-guapian",
+    "sectionKey": "definition",
+    "label": "A green tea with no bud",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "瓜片",
+        "pinyin": "gua pian",
+        "gloss": "melon seed slice"
+      }
+    ],
+    "rev": 1,
+    "scope": "The tea as a type",
+    "text": "Lu'an Guapian is a green tea from the hills of Lu'an in western Anhui, around Jinzhai, Huoshan and Yu'an. Gua pian is short for melon seed pieces, after the shape of the leaf. The finished tea is single leaves, with neither bud nor stem, each a flat, smooth piece with slightly raised edges. It is a green tea, and quite separate from Liu An, the dark basket tea of Qimen.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luan-guapian:history",
+    "pageId": "luan-guapian",
+    "sectionKey": "history",
+    "label": "A name about a century old",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "瓜子片",
+        "pinyin": "gua zi pian",
+        "gloss": "seed pieces, the early name"
+      }
+    ],
+    "rev": 1,
+    "scope": "History of the name and its origin stories",
+    "text": "Tea from Lu'an was already tribute in the early Ming, though a book of that time complains that local makers fired it badly, so it lacked fragrance and tasted bitter. The name Guapian is much younger, from the end of the Qing and the start of the Republic. One story credits a tea firm that called its leaf sunflower seed pieces for the shape, another a household related to Yuan Shikai, a third a young woman of a local tea family. All three may be wrong.",
+    "sourceIds": [
+      "wikipedia-luan-guapian-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luan-guapian:making",
+    "pageId": "luan-guapian",
+    "sectionKey": "making",
+    "label": "Three fires, the last one fierce",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "拉老火",
+        "pinyin": "la lao huo",
+        "gloss": "the final strong fire"
+      }
+    ],
+    "rev": 1,
+    "scope": "The traditional method as followed for one study batch",
+    "text": "The leaf is first fixed in a hot pan, then moved to bamboo baskets and dried three times. In one batch followed for a study, a first fire made the rough tea and a gentle charcoal fire followed a day later. After 3 to 5 days of rest came the high fire, at about 300 degrees Celsius. Two workers lifted the basket on and off the charcoal, 120 to 180 times in about an hour and a half.",
+    "sourceIds": [
+      "guapian-roasting-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luan-guapian:picking",
+    "pageId": "luan-guapian",
+    "sectionKey": "picking",
+    "label": "Waiting for Grain Rain",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "谷雨",
+        "pinyin": "gu yu",
+        "gloss": "Grain Rain, the solar term from about 20 April"
+      }
+    ],
+    "rev": 1,
+    "scope": "Harvest time and picking standard",
+    "text": "Where many greens race to be picked before Qingming in early April, Guapian waits. Its main harvest falls around Grain Rain, late in April, when the leaves have had time to open. The makers' stated preference is for strength over delicacy, and the cup is fuller than that of a bud tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-grain-rain-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luan-guapian:roast-why",
+    "pageId": "luan-guapian",
+    "sectionKey": "roast-why",
+    "label": "What the fire changes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白霜",
+        "pinyin": "bai shuang",
+        "gloss": "white frost on the dry leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "One study batch followed through the three fires",
+    "text": "The repeated fire does more than dry. A 2026 study sampled the tea after each round. Four of the main catechins, EGCG among them, fell steadily, bitterness and astringency eased, and the nutty note grew. Aroma compounds rose too, among them benzaldehyde, which smells of bitter almond, and phenylacetaldehyde, which smells of honey. Model experiments showed that both can form when the amino acid phenylalanine breaks down in the heat or browns together with glucose. A frost-like layer on the leaf grew with every fire.",
+    "sourceIds": [
+      "guapian-roasting-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "lugu:contest-story",
     "pageId": "lugu",
     "sectionKey": "contest-story",
@@ -431,541 +964,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2017-03-p19",
       "global-tea-hut-2017-03-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "luxi:where-it-is",
-    "pageId": "luxi",
-    "sectionKey": "where-it-is",
-    "label": "Where Luxi is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芦溪乡",
-        "pinyin": "Luxi xiang",
-        "gloss": "reed stream township"
-      },
-      {
-        "original": "安茶",
-        "pinyin": "an cha",
-        "gloss": "the basket tea of Qimen, also sold as Liu An"
-      }
-    ],
-    "rev": 1,
-    "scope": "Luxi township, Qimen County",
-    "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p35",
-      "yao-2022",
-      "zh-wikipedia-luxi-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lychee-red:definition",
-    "pageId": "lychee-red",
-    "sectionKey": "definition",
-    "label": "Dried with the shells",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "guangdong",
-        "yingde",
-        "china"
-      ],
-      "name_any": [
-        "lychee",
-        "lizhi",
-        "li zhi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "荔枝紅茶",
-        "pinyin": "lìzhī hóngchá",
-        "gloss": "lychee red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Lychee red is red tea that has been dried with lychee shells. The fruit is taken out for something else. The shells, still wet with juice, go in with the leaf over a low fire, and when it’s dry somebody picks them all out again. What stays is a thick, sweet lychee smell and no sugar.\n\nIt’s a lot of work. Lately some makers just add lychee flavoring instead, which is quicker.",
-    "sourceIds": [
-      "sina-lychee-tea-siyi-2015"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lychee-red:empress-story",
-    "pageId": "lychee-red",
-    "sectionKey": "empress-story",
-    "label": "The empress who never drank it",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "guangdong",
-        "yingde",
-        "china"
-      ],
-      "name_any": [
-        "lychee",
-        "lizhi",
-        "li zhi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "楊貴妃",
-        "pinyin": "yáng guìfēi",
-        "gloss": "Yang Guifei"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Yang Guifei was the great love of a Tang emperor, and she loved lychees. A lychee turns color in one day and loses its taste in three, so riders galloped them to the capital for her.\n\nLychee red is red tea dried with lychee shells, and sellers like to say that it began with her. In one story the fruit came north by boat along the Grand Canal with the tribute tea on board. Somebody dried them together, and she loved it. In another, broken tea and lychee shells got hot together in the hold, the boatmen drank it, and that was the first lychee tea.\n\nA collector of old tea took both of them apart. Her lychees most likely came from Sichuan, on horseback, and no canal goes there. Red tea wasn’t made for another nine hundred years or so.\n\nThe earliest sign of it that he gives is a newspaper of 1929, with a Hong Kong tea shop selling lychee red. Merchants in the south seem to have made it for foreigners, who like fruit in their tea. The empress came later, to help it sell.",
-    "sourceIds": [
-      "sina-lychee-tea-siyi-2015"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lychee-red:garden-story",
-    "pageId": "lychee-red",
-    "sectionKey": "garden-story",
-    "label": "Two hundred and twenty lychees",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "guangdong",
-        "yingde",
-        "china"
-      ],
-      "name_any": [
-        "lychee",
-        "lizhi",
-        "li zhi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "乾隆",
-        "pinyin": "qiánlóng",
-        "gloss": "the Qianlong emperor"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "A thousand years after her, an emperor in Beijing still couldn’t get a fresh lychee. So they sent him the trees.\n\nIn Fujian, when the lychees flowered, whole trees were dug up, put in tubs and loaded on boats. It took about forty days to get to Beijing, and by then the fruit was ripe, if there was any.\n\nThe palace kept count. In the summer of 1760 fifty-eight trees arrived. They had two hundred and twenty lychees on them between them, and some of those never ripened. Some were set in front of the Buddha. The emperor’s mother got two or three. Most of his consorts and the princes got one each.\n\nOne of those went to a lady who had been in the palace for only four months. She wasn’t of a rank to expect it. He must have liked her very much.",
-    "sourceIds": [
-      "sina-lychee-tea-siyi-2015"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mae-salong-chiang-rai:history",
-    "pageId": "mae-salong-chiang-rai",
-    "sectionKey": "history",
-    "label": "The army that stayed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mae salong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Settlement of the Nationalist soldiers",
-    "text": "The village was built by soldiers. Nationalist Chinese troops who would not surrender in 1949 fought their way out of Yunnan into Burma, and in 1961 General Tuan Shi-wen led some 4,000 of them across to this mountain. Thailand let them stay in return for guarding the frontier against communist insurgency, and in time granted most of them citizenship. For years the opium trade paid for much of their life here.",
-    "sourceIds": [
-      "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mae-salong-chiang-rai:tea",
-    "pageId": "mae-salong-chiang-rai",
-    "sectionKey": "tea",
-    "label": "Tea from Taiwan in place of opium",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mae salong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Introduction of Taiwanese tea and the present trade",
-    "text": "Tea came as part of the answer to opium. Under Kriangsak Chamanan, a general who became prime minister, a project from 1973 brought tea plants from Taiwan, and crop substitution later spread tea, coffee and fruit where poppies had grown. Today the village is known above all for oolong made in the Taiwanese manner from hill-grown leaf, and tea shops line its streets.",
-    "sourceIds": [
-      "wikipedia-doi-mae-salong",
-      "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mae-salong-chiang-rai:where-it-is",
-    "pageId": "mae-salong-chiang-rai",
-    "sectionKey": "where-it-is",
-    "label": "A Chinese village on a Thai ridge",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mae salong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "美斯乐",
-        "pinyin": "Meisile",
-        "gloss": "Chinese name of Mae Salong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, names, height and people",
-    "text": "Mae Salong is a village on Doi Mae Salong, a mountain of the Daen Lao range in Mae Fa Luang district of Chiang Rai, near Myanmar. Its official Thai name, Santikhiri, means hill of peace. Tea gardens cover slopes at about 1,200 to 1,400 metres, and many villagers are of Yunnanese Chinese descent.",
-    "sourceIds": [
-      "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "magnolia-scented:definition",
-    "pageId": "magnolia-scented",
-    "sectionKey": "definition",
-    "label": "The white flower on a button",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "magnolia-scented"
-    },
-    "terms": [
-      {
-        "original": "白蘭花",
-        "pinyin": "bái lán huā",
-        "gloss": "white champaca, Magnolia alba"
-      },
-      {
-        "original": "玉蘭花茶",
-        "pinyin": "yùlán huāchá",
-        "gloss": "yulan flower tea, the other name"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Bai lan is a white magnolia with a strong sweet smell. In Suzhou women wore it on a button of their blouse. Tea scented with it is often sold as yulan tea, which is the name of another magnolia. The leaf is mostly green tea of the middle and cheaper sort. China makes a lot of it, and only jasmine tea is made in bigger amounts. The smell is thick and heavy.",
-    "sourceIds": [
-      "sohu-tea-terms-2023",
-      "sohu-tiger-hill-growers-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "magnolia-scented:minister-story",
-    "pageId": "magnolia-scented",
-    "sectionKey": "minister-story",
-    "label": "The flower growers of Tiger Hill",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "magnolia-scented"
-    },
-    "terms": [
-      {
-        "original": "朱勔",
-        "pinyin": "zhū miǎn",
-        "gloss": "Zhu Mian"
-      },
-      {
-        "original": "花石綱",
-        "pinyin": "huā shí gāng",
-        "gloss": "the convoys of flowers and stones"
-      },
-      {
-        "original": "虎丘",
-        "pinyin": "hǔqiū",
-        "gloss": "Tiger Hill"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Magnolia tea takes its smell from bai lan, a white flower that used to be grown for tea at Tiger Hill in Suzhou. Around 1910 the writer Xu Ke was walking there and got talking to one of the flower growers. His name was Zhu, and he said his family came down from a great official of the Song dynasty.\n\nXu Ke didn’t believe a word of it. But when he got home he looked it up in an old book about the hill, and there it was.\n\nThe official was Zhu Mian. The emperor he served was mad about gardens, and Zhu Mian collected rare plants and strange rocks for him and shipped them north. The story goes that he was put to death for ruining the country, and that his children’s children were shut out, and weren’t allowed to make a living the way other people did.\n\nThey had to live on something. So they grew flowers. Eight hundred years later there was a Zhu at Tiger Hill still doing it. By then the hill’s flowers were going into tea.",
-    "sourceIds": [
-      "paper-shen-jialu-flowers-2021",
-      "sohu-tiger-hill-growers-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "magnolia-scented:sell-story",
-    "pageId": "magnolia-scented",
-    "sectionKey": "sell-story",
-    "label": "Sell flowers now, be beautiful next time",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "magnolia-scented"
-    },
-    "terms": [
-      {
-        "original": "今生賣花，來世漂亮",
-        "pinyin": "jīnshēng mài huā, láishì piàoliang",
-        "gloss": "sell flowers in this life, be beautiful in the next"
-      },
-      {
-        "original": "茶花村",
-        "pinyin": "cháhuā cūn",
-        "gloss": "Tea Flower village"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The growers were up before the sun to pick the bai lan. When it got hot they went on to the jasmine, and they didn’t stop until it was too dark to see. All of it had to be with the buyers while it was still fresh. If there was any left over, the girls took it into the city and sold it in the lanes for pocket money. The growers had a saying: sell flowers in this life and you’ll be beautiful in the next.\n\nIn winter every bush went indoors, into long glass houses. In spring they were all carried out again.\n\nIn the 1980s the city needed the land and the tea works stopped buying. Now a few old women still sell bai lan by the gates of the gardens, threaded on fine wire, in the lid of a lunch box. The flowers mostly come from Guangdong, Fujian and Yunnan. There’s a village called Tea Flower, after the flowers it grew for tea. It hasn’t got any now.",
-    "sourceIds": [
-      "sohu-tiger-hill-growers-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "magnolia-scented:zhulan-lost-story",
-    "pageId": "magnolia-scented",
-    "sectionKey": "zhulan-lost-story",
-    "label": "The year the pearl orchids didn’t come",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "magnolia-scented"
-    },
-    "terms": [
-      {
-        "original": "范煙橋",
-        "pinyin": "fàn yānqiáo",
-        "gloss": "Fan Yanqiao"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the autumn of 1947 a Suzhou writer, Fan Yanqiao, went to see the growers. There were some four thousand families of them within a few miles of the hill, and most of the flowers went to the tea shops: jasmine, bitter orange blossom and zhulan.\n\nZhulan was the hard one. An old bush doesn’t flower well, so you needed new ones, and those came from Fujian. In the last few years so little had been getting through that they had almost stopped coming.\n\nSo the growers tried bai lan. It had only ever been something for women to wear. It worked, and it took zhulan’s place.",
-    "sourceIds": [
-      "paper-shen-jialu-flowers-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mahei-gushu-red:tea-name",
-    "pageId": "mahei-gushu-red",
-    "sectionKey": "tea-name",
-    "label": "Reading the tea’s name",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "mahei-gushu-red"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The recorded name and its meaning. It supplies no tree measurement.",
-    "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
-    "sourceIds": [
-      "teajia-mahei-red"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mahei:leaf",
-    "pageId": "mahei",
-    "sectionKey": "leaf",
-    "label": "Yiwu at its clearest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mahei"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Mahei leaf is broad, thick and dark green, and it dries to tight, black, glossy strips. The village stands inside the forest, with old tea trees among the other trees. One Chinese guide holds it up as the clearest example of Yiwu in the cup: a lifted scent and a soft liquor.",
-    "sourceIds": [
-      "sohu-yiwu-villages-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mahei:story",
-    "pageId": "mahei",
-    "sectionKey": "story",
-    "label": "The village that came from Shiping",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "mahei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "石屏",
-        "pinyin": "shípíng",
-        "gloss": "Shiping"
-      },
-      {
-        "original": "何金成",
-        "pinyin": "hé jīnchéng",
-        "gloss": "He Jincheng"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Much of Xishuangbanna is home to the Dai, the Hani, the Bulang and other peoples. Mahei is Han, and its families came for the tea.\n\nThey came from Shiping, a county to the northeast. Until about 1789 the Shiping people came and went with no settled home, in hills an old inscription remembers for their malarial mists. A man named He Jincheng stayed. He settled on a hillside at Songshulin, Pine Forest, and opened a tea shop, Cheng Xing Chang. His two sons went on to a place called Shimenkan, Stone Gate, and planted a great deal of tea. Some time before 1967 the family moved once more, to Mahei. The writer Zhou Chonglin counts seven generations of the He family.\n\nWhen Zhou wrote in 2018, the village had sixty-three households, and nearly every one traced itself to Shiping. They still talk the Shiping way.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mahei:village-road-and-harvest",
-    "pageId": "mahei",
-    "sectionKey": "village-road-and-harvest",
-    "label": "The road through Mahei",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mahei",
-        "yiwu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The documented Mahei road and one grower’s 2024 field account.",
-    "text": "A section of the old Tea Horse Road passes through Mahei. Ma Zhefeng photographed it while tracing the route through Yiwu. In April 2024, local reporters met Mahei farmer Ding Wanchun picking spring tea with his crew. He said his family needed more than twenty pickers a day.",
-    "sourceIds": [
-      "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "malaysian-returned-liu-bao:returned",
-    "pageId": "malaysian-returned-liu-bao",
-    "sectionKey": "returned",
-    "label": "Why the tea is called “returned”",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "malaysian-returned-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Meaning of the trade name.",
-    "text": "Huiliu means “returned.” On a Malaysian Returned Liu Bao label, Malaysia names a stop in the life of the tea. Liu Bao made in Guangxi travelled overseas, and older tea later found buyers back in China.",
-    "sourceIds": [
-      "cns-malaysia-liubao-trade",
-      "teajia-malaysian-returned"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "malaysian-returned-liu-bao:river-trade",
-    "pageId": "malaysian-returned-liu-bao",
-    "sectionKey": "river-trade",
-    "label": "The river route to Malaya",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "malaysian-returned-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The commercial route in the 1951 trade account.",
-    "text": "A trade account published in 1951 follows Liu Bao downstream. At Libu the tea changed to a larger wooden boat for Fengkai, then to a powered vessel for Guangzhou. The account names Ipoh and Kuala Lumpur among its final markets.",
-    "sourceIds": [
-      "guangxi-archives-liubao"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "malaysian-returned-liu-bao:tea-came-back",
-    "pageId": "malaysian-returned-liu-bao",
-    "sectionKey": "tea-came-back",
-    "label": "How older tea found its way back",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "malaysian-returned-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lin Hengyi’s account of Malaysian trade and a proposal reported in 2024.",
-    "text": "On a visit to Wuzhou in 2024, Malaysian trade representative Lin Hengyi saw a 1973 import order linking a Malaysian firm and a Wuzhou tea company. His family still kept tea from the 1970s. During the visit, merchants asked him about bringing older Liu Bao back to the Chinese market.",
-    "sourceIds": [
-      "cns-malaysia-liubao-trade"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mansong:burned-garden-story",
-    "pageId": "mansong",
-    "sectionKey": "burned-garden-story",
-    "label": "The village that burned its own tea",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "王子山",
-        "pinyin": "wángzǐ shān",
-        "gloss": "Prince Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The village’s own telling; no Qing record of the burning is cited.",
-    "text": "Mansong tea is so sweet that people compare it to water with honey in it. That sweetness is the reason there is hardly any left.\n\nThe emperor's share was a hundred loads a year, all of it from a few hills around one village. Officials of every rank wanted some too, and by the end of the Qing they were asking for two hundred loads more. The gardens couldn't give it. The other tea mountains also had to buy Mansong leaf, because the palace wouldn't take theirs.\n\nSo the farmers cut down their tea trees and set fire to them. They reported a natural disaster. Some families ran away and never came back.\n\nThat is how the village tells it. About a hundred old trees were left, deep in the forest where nobody had bothered to look. In the spring of 2009 all the old trees on Wangzi Shan together gave about fifteen kilos. Nobody looks after them, so any villager who finds one can pick it, and people don't tell even their own relatives where they are.\n\nSince 2006 the village has been planting again, with cuttings taken from the old trees.",
-    "sourceIds": [
-      "sina-mansong-tears-2017",
-      "sina-mansong-village-2018"
     ],
     "reviewState": "approved"
   }

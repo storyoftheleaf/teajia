@@ -258,6 +258,14 @@
       ]
     },
     {
+      "id": "baiying-mountain",
+      "label": "Baiying Mountain",
+      "kind": "tea_area",
+      "cn": "白莺山",
+      "leaf": "sheng",
+      "parent": "lincang"
+    },
+    {
       "id": "bamboo-tube",
       "label": "Bamboo tube tea",
       "kind": "leaf_grade",
@@ -279,6 +287,14 @@
       "cn": "半天腰",
       "leaf": "oolong-dark",
       "growsIn": "wuyi-mountains"
+    },
+    {
+      "id": "bangwai",
+      "label": "Bangwai",
+      "kind": "tea_area",
+      "cn": "邦崴",
+      "leaf": "sheng",
+      "parent": "pu-er-city-yunnan"
     },
     {
       "id": "banzhang",
@@ -610,6 +626,14 @@
       "parent": "guangxi"
     },
     {
+      "id": "dehong",
+      "label": "Dehong",
+      "kind": "major_region",
+      "cn": "德宏",
+      "leaf": "sheng",
+      "parent": "yunnan"
+    },
+    {
       "id": "dian-hong",
       "label": "Dian Hong (Yunnan red)",
       "kind": "tea_type",
@@ -637,6 +661,14 @@
       "cn": "东方红",
       "leaf": "oolong-dark",
       "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "dongguo",
+      "label": "Dongguo",
+      "kind": "tea_area",
+      "cn": "懂过",
+      "leaf": "sheng",
+      "parent": "mengku-township-lincang"
     },
     {
       "id": "dongting-mountains-suzhou",
@@ -1651,6 +1683,14 @@
       "cn": "梨山",
       "leaf": "oolong-rolled",
       "parent": "taiwan"
+    },
+    {
+      "id": "lianghe",
+      "label": "Lianghe",
+      "kind": "tea_area",
+      "cn": "梁河",
+      "leaf": "green",
+      "parent": "dehong"
     },
     {
       "id": "lincang",
@@ -3226,6 +3266,14 @@
       "cn": "小叶种",
       "leaf": "sheng",
       "growsIn": "yunnan"
+    },
+    {
+      "id": "xiaohusai",
+      "label": "Xiaohusai",
+      "kind": "tea_area",
+      "cn": "小户赛",
+      "leaf": "sheng",
+      "parent": "mengku-township-lincang"
     },
     {
       "id": "xigui",

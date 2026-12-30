@@ -1,0 +1,12 @@
+{
+  "id": "dongguo",
+  "name": "Dongguo",
+  "country": "China",
+  "province": "Yunnan",
+  "altitude": "About 1,750 metres",
+  "climate": null,
+  "description": "A village in the hills west of Mengku whose tea is bitter first and sweet after.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

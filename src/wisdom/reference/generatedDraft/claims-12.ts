@@ -5,6 +5,441 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "butter-tea:bottle-story",
+    "pageId": "butter-tea",
+    "sectionKey": "bottle-story",
+    "label": "The bottle at school",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "tibet"
+      ],
+      "name_any": [
+        "butter tea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "米瑪頓珠",
+        "pinyin": "mǐmǎ dùnzhū",
+        "gloss": "Mima Dunzhu"
+      },
+      {
+        "original": "董莫",
+        "pinyin": "dǒngmò",
+        "gloss": "the tea churn"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Mima Dunzhu was the second of seven children, born in the 1960s, and lives in a village near Shigatse in Tibet. His mother got up early every day to churn the tea. There often wasn’t enough butter for it. She would float a thin skin of butter on plain tea instead.\n\nWhen he went away to school she packed him barley flour for twenty-one days. If they were lucky there was a little bottle of rapeseed oil as well. At school he put a few drops of the oil into plain tea, added some flour and shook and shook the bottle. Then he pretended it was butter tea.\n\nHe laughed when he told this to the reporter.\n\nThe family has kept four generations of churns: the wooden one that did nearly four generations, the first electric one, one that was a present from the government, and the one they use now, which has a button. The old wooden one has the best place in the living room.",
+    "sourceIds": [
+      "china-news-four-churns-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Mima Dunzhu was the second of seven children, born in the 1960s, and lives in a village near Shigatse in Tibet. His mother got up early every day to churn the tea. There often wasn’t enough butter for it. She would float a thin skin of butter on plain tea instead.\n\nWhen he went away to school she packed him barley flour for twenty-one days. If they were lucky there was a little bottle of rapeseed oil as well. At school he put a few drops of the oil into plain tea, added some flour and shook and shook the bottle. Then he pretended it was butter tea.\n\nHe laughed when he told this to the reporter.\n\nThe family has kept four generations of churns: the wooden one that did nearly four generations, the first electric one, one that was a present from the government, and the one they use now, which has a button. The old wooden one has the best place in the living room.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-74A49EF8578E7634E4DFDA6E",
+          "EVIDENCE-2AAE297AD0821C1F65C825FF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "butter-tea:definition",
+    "pageId": "butter-tea",
+    "sectionKey": "definition",
+    "label": "Tea, butter and salt",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tibet"
+      ],
+      "name_any": [
+        "butter tea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "酥油茶",
+        "pinyin": "sūyóu chá",
+        "gloss": "butter tea"
+      },
+      {
+        "original": "糌粑",
+        "pinyin": "zānbā",
+        "gloss": "tsampa, roasted barley flour"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The tea is usually a pressed brick, often a dark one of old leaf and stalk like Kang brick. It is boiled for a long time until the water is nearly black. That goes into a tall wooden churn with a lump of yak butter and some salt, and somebody drives a stick up and down in it until tea and butter are one thing.\n\nIt’s thick, hot and salty, closer to soup than to anything you would call tea. Many Tibetans stir roasted barley flour into it and eat it. Tea was drunk in Tibet from the seventh century, but butter tea only became common in about the thirteenth.",
+    "sourceIds": [
+      "sohu-butter-tea-legend-2022",
+      "wikipedia-en-butter-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The tea is usually a pressed brick, often a dark one of old leaf and stalk like Kang brick. It is boiled for a long time until the water is nearly black. That goes into a tall wooden churn with a lump of yak butter and some salt, and somebody drives a stick up and down in it until tea and butter are one thing.\n\nIt’s thick, hot and salty, closer to soup than to anything you would call tea. Many Tibetans stir roasted barley flour into it and eat it. Tea was drunk in Tibet from the seventh century, but butter tea only became common in about the thirteenth.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-B560225B9EA1618EDA72825C",
+          "EVIDENCE-1877D2370F782E4FC4874081"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "butter-tea:guest-bowl",
+    "pageId": "butter-tea",
+    "sectionKey": "guest-bowl",
+    "label": "Never the last drop",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "tibet"
+      ],
+      "name_any": [
+        "butter tea"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "If someone pours it for you, don’t drink straight away. Talk for a while. When they come back with the pot, pick up the bowl, dip your ring finger in and flick a few drops away, three times, for the gods, the water spirits and the spirits of the land. Blow the butter to one side. Then drink, but only about half.\n\nThey’ll fill it up again. They’ll go on filling it all day, and three bowls is the lucky number. If you have had enough, leave it full. When you get up to go, drink a good part of it, but never all. An empty bowl is bad manners.",
+    "sourceIds": [
+      "sohu-butter-tea-legend-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "If someone pours it for you, don’t drink straight away. Talk for a while. When they come back with the pot, pick up the bowl, dip your ring finger in and flick a few drops away, three times, for the gods, the water spirits and the spirits of the land. Blow the butter to one side. Then drink, but only about half.\n\nThey’ll fill it up again. They’ll go on filling it all day, and three bowls is the lucky number. If you have had enough, leave it full. When you get up to go, drink a good part of it, but never all. An empty bowl is bad manners.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-542BB3C8B26CE657E50F39C0",
+          "EVIDENCE-21C07B1862B918904720C1A4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "butter-tea:lovers-story",
+    "pageId": "butter-tea",
+    "sectionKey": "lovers-story",
+    "label": "How the tea met the salt",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "tibet"
+      ],
+      "name_any": [
+        "butter tea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "美梅錯",
+        "pinyin": "měiméicuò",
+        "gloss": "Meimeicuo, as the Chinese telling spells her name"
+      },
+      {
+        "original": "文頓巴",
+        "pinyin": "wéndùnbā",
+        "gloss": "Wendunba"
+      },
+      {
+        "original": "羌塘",
+        "pinyin": "qiāngtáng",
+        "gloss": "the Changtang, the high plain of salt lakes"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "This is an old Tibetan legend. Two tribes had fought, and they hated each other. The chief of one was a woman, and she had a daughter, Meimeicuo. The chief of the other had a son, Wendunba. They fell in love.\n\nHer mother sent a man with a poisoned arrow, and he shot Wendunba. On the day they burned his body she came, and walked into the fire.\n\nNow their ashes lay together. The mother had them parted and buried on opposite banks of a great river. Before long a red flower came up on one side and a yellow one on the other, and leaned towards each other in the wind. She had them broken off. The next year there were two trees, with a bird in each, singing across the water. She had the birds shot and the trees cut down.\n\nThen the two of them talked it over. Let’s go away, they said, and be tea and salt, and meet again.\n\nHe went north to the salt lakes and became the salt. She went to China and became the tea. And every morning, in every house in Tibet, somebody puts the tea in the churn and then the salt, and there is nothing her mother can do about it.",
+    "sourceIds": [
+      "sohu-butter-tea-legend-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "This is an old Tibetan legend. Two tribes had fought, and they hated each other. The chief of one was a woman, and she had a daughter, Meimeicuo. The chief of the other had a son, Wendunba. They fell in love.\n\nHer mother sent a man with a poisoned arrow, and he shot Wendunba. On the day they burned his body she came, and walked into the fire.\n\nNow their ashes lay together. The mother had them parted and buried on opposite banks of a great river. Before long a red flower came up on one side and a yellow one on the other, and leaned towards each other in the wind. She had them broken off. The next year there were two trees, with a bird in each, singing across the water. She had the birds shot and the trees cut down.\n\nThen the two of them talked it over. Let’s go away, they said, and be tea and salt, and meet again.\n\nHe went north to the salt lakes and became the salt. She went to China and became the tea. And every morning, in every house in Tibet, somebody puts the tea in the churn and then the salt, and there is nothing her mother can do about it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-87099538A3E4D52D0654B390"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "camphor-aroma:aroma-why",
+    "pageId": "camphor-aroma",
+    "sectionKey": "aroma-why",
+    "label": "Why it can grow with age",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two aroma studies of aged raw pu'er.",
+    "text": "In raw pu'er the taste settles before the smell does. A 2026 study compared teas aged from 1 to 22 years and found that differences in the taste compounds narrowed after about 14 years while the aroma went on rearranging itself. In the older samples a group of resinous, camphor-like compounds counted for more: camphene, cedrol and borneol. A 2025 study of raw pu'er from Wenshan, aged 1 to 10 years, points to other molecules. Naphthalene, described as camphor and tar, was among the key aromas at every age, and one form of linalool oxide, woody and floral with a camphor edge, appeared only from the fifth year and peaked at the eighth. So the camphor in an old tea is likely several molecules read by the nose as one, and their balance differs from tea to tea.",
+    "sourceIds": [
+      "raw-puer-ageing-markers-2025",
+      "zhou-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two aroma studies of aged raw pu'er.",
+        "text": "In raw pu'er the taste settles before the smell does. A 2026 study compared teas aged from 1 to 22 years and found that differences in the taste compounds narrowed after about 14 years while the aroma went on rearranging itself. In the older samples a group of resinous, camphor-like compounds counted for more: camphene, cedrol and borneol. A 2025 study of raw pu'er from Wenshan, aged 1 to 10 years, points to other molecules. Naphthalene, described as camphor and tar, was among the key aromas at every age, and one form of linalool oxide, woody and floral with a camphor edge, appeared only from the fifth year and peaked at the eighth. So the camphor in an old tea is likely several molecules read by the nose as one, and their balance differs from tea to tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both open studies read; ages, compounds and descriptors match the text",
+        "evidenceIds": [
+          "EVIDENCE-A39DD5180B30DCF41BC68C6A",
+          "EVIDENCE-D2590387F8078D39BCBB546E",
+          "EVIDENCE-F91D5CC62626938893882894",
+          "EVIDENCE-3C53FA9B7E9FA92720065CE7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "camphor-aroma:camphor-substance",
+    "pageId": "camphor-aroma",
+    "sectionKey": "camphor-substance",
+    "label": "The smell it borrows",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The substance the term is named after.",
+    "text": "Camphor is a waxy, strongly scented solid taken from the wood of the camphor laurel, an evergreen of East Asia. For centuries the wood was cut into chips and heated, and the vapour was caught as it cooled. It belongs to the terpenoids, and it turns up in rosemary leaves as well. When a tea is said to smell of camphor, the comparison is with that wood, whichever molecules in the cup produce the effect.",
+    "sourceIds": [
+      "wikipedia-camphor-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The substance the term is named after.",
+        "text": "Camphor is a waxy, strongly scented solid taken from the wood of the camphor laurel, an evergreen of East Asia. For centuries the wood was cut into chips and heated, and the vapour was caught as it cooled. It belongs to the terpenoids, and it turns up in rosemary leaves as well. When a tea is said to smell of camphor, the comparison is with that wood, whichever molecules in the cup produce the effect.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia entry opened; each fact is in it",
+        "evidenceIds": [
+          "EVIDENCE-26C78F7E7AA86D792CB56253",
+          "EVIDENCE-F8C539E1BDB72A22E5779DC6",
+          "EVIDENCE-088AEB69587BB2613586940B",
+          "EVIDENCE-72F47EE902266D81608A6D88"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "camphor-aroma:definition",
+    "pageId": "camphor-aroma",
+    "sectionKey": "definition",
+    "label": "What camphor aroma means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [
+      {
+        "original": "樟香",
+        "pinyin": "zhang xiang",
+        "gloss": "camphor aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "The meaning of the tasting term.",
+    "text": "Camphor aroma, zhang xiang, is one of the named scents of old tea, set beside ginseng, jujube and plain old age when people describe pu'er. It is a cool, clear, woody smell with some of the lift of a camphor chest, and some drinkers feel it as a mint-like freshness in the mouth. The word is used for aged Liu Bao too. It describes a smell and names no ingredient: no camphor goes into the tea, and the word alone does not prove a tea's age or where it grew.",
+    "sourceIds": [
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The meaning of the tasting term.",
+        "text": "Camphor aroma, zhang xiang, is one of the named scents of old tea, set beside ginseng, jujube and plain old age when people describe pu'er. It is a cool, clear, woody smell with some of the lift of a camphor chest, and some drinkers feel it as a mint-like freshness in the mouth. The word is used for aged Liu Bao too. It describes a smell and names no ingredient: no camphor goes into the tea, and the word alone does not prove a tea's age or where it grew.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia list of pu'er aromas opened; Global Tea Hut and live Liu Bao page use the word the same way",
+        "evidenceIds": [
+          "EVIDENCE-24D87C80C0D160B4115CC6DE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "camphor-aroma:notice",
+    "pageId": "camphor-aroma",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "People often notice a cool, woody lift, a little like mint or an old wooden chest, above the earthier scents of age. Some young raw pu'er already carries a light hint.",
+    "sourceIds": [
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions, not a promise for any lot.",
+        "text": "People often notice a cool, woody lift, a little like mint or an old wooden chest, above the earthier scents of age. Some young raw pu'er already carries a light hint.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Mint and young-tea hint are in the opened entry; unsupported lid and empty cup claim removed",
+        "evidenceIds": [
+          "EVIDENCE-62FE8F826375C111D357D521",
+          "EVIDENCE-E933FEA047E194EF91DE89F5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "camphor-aroma:teacher-story",
+    "pageId": "camphor-aroma",
+    "sectionKey": "teacher-story",
+    "label": "The teacher who said it was there",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [
+      {
+        "original": "邓时海",
+        "pinyin": "dèng shíhǎi",
+        "gloss": "Deng Shihai"
+      },
+      {
+        "original": "芳樟醇",
+        "pinyin": "fāngzhāngchún",
+        "gloss": "linalool"
+      }
+    ],
+    "rev": 1,
+    "scope": "Deng Shihai’s own account in an interview.",
+    "text": "Very old pu'er can lose almost all its taste. You swallow something close to warm water, and then a cool, woody scent stays in your mouth.\n\nDeng Shihai wrote that this was camphor, and he was told he was wrong. He was a teacher in Taiwan who also taught tai chi, and he had grown up in Malaysia, where old tea was what people drank. He liked to say that he was 66 and had been drinking pu'er for 67 years.\n\nHis book on pu'er came out in 1995. It said that pu'er gets better with age, and that some of it smells of camphor. Tea experts objected strongly to the camphor. He had no proof. He said he could smell it.\n\nYears later researchers found that some pu'er contains linalool. It smells of flowers, but its Chinese name has the word for the camphor tree in it, and Deng took it as his answer. He also said that science and art are two different things, and that he was talking about art.\n\nHe had a reason for insisting. New pu'er has many scents, he said, and one by one they all go. Camphor is the one that is still there at the end.",
+    "sourceIds": [
+      "sina-deng-shihai-interview"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Deng Shihai’s own account in an interview.",
+        "text": "Very old pu'er can lose almost all its taste. You swallow something close to warm water, and then a cool, woody scent stays in your mouth.\n\nDeng Shihai wrote that this was camphor, and he was told he was wrong. He was a teacher in Taiwan who also taught tai chi, and he had grown up in Malaysia, where old tea was what people drank. He liked to say that he was 66 and had been drinking pu'er for 67 years.\n\nHis book on pu'er came out in 1995. It said that pu'er gets better with age, and that some of it smells of camphor. Tea experts objected strongly to the camphor. He had no proof. He said he could smell it.\n\nYears later researchers found that some pu'er contains linalool. It smells of flowers, but its Chinese name has the word for the camphor tree in it, and Deng took it as his answer. He also said that science and art are two different things, and that he was talking about art.\n\nHe had a reason for insisting. New pu'er has many scents, he said, and one by one they all go. Camphor is the one that is still there at the end.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-3624B18AC4617B489851E82B",
+          "EVIDENCE-EADA9216D2540FEFB848AC12",
+          "EVIDENCE-108760E2765F31DFC14A170B",
+          "EVIDENCE-0353E013F20527231BF4C373"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "camphor-aroma:trees-and-leaf",
+    "pageId": "camphor-aroma",
+    "sectionKey": "trees-and-leaf",
+    "label": "Trees, leaf or time",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "camphor-aroma"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Competing explanations and what supports each.",
+    "text": "Three explanations are told. The favourite says that tea growing among the camphor laurels of Yunnan takes on their scent, and some drinkers read the note as proof of a wild old tree; that is a belief, not something shown. A second looks to the leaf: the makers of one ripe Lincang blend put its camphor down to the larger leaves from older trees. The third is time, and it has measurements behind it. In raw pu'er from one region, stored under the same conditions, the camphor-like aroma began to rise in the samples aged 8 to 14 years.",
+    "sourceIds": [
+      "global-tea-hut-2014-12-p3",
+      "wikipedia-puer",
+      "zhou-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Competing explanations and what supports each.",
+        "text": "Three explanations are told. The favourite says that tea growing among the camphor laurels of Yunnan takes on their scent, and some drinkers read the note as proof of a wild old tree; that is a belief, not something shown. A second looks to the leaf: the makers of one ripe Lincang blend put its camphor down to the larger leaves from older trees. The third is time, and it has measurements behind it. In raw pu'er from one region, stored under the same conditions, the camphor-like aroma began to rise in the samples aged 8 to 14 years.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three sources opened; the tree story is told as a belief",
+        "evidenceIds": [
+          "EVIDENCE-58C5D6F017D9E1498663C482",
+          "EVIDENCE-BBA3E3F464F2C0F73372A05F",
+          "EVIDENCE-D0E97264C705885125E907A8",
+          "EVIDENCE-C7A3B8E39A05E844BC8CBFA3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "cangwu:decline-and-return",
     "pageId": "cangwu",
     "sectionKey": "decline-and-return",
@@ -519,432 +954,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-23",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The line says only what agreed point 1 gives, the one old tree a village or tea mountain holds above its others, in one whole sentence under 25 words.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cha-wang-shu:definition-why",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "definition-why",
-    "label": "How a tree gets the title, and loses it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the title is given and can pass on (Nannuo), and why famous trees are protected",
-    "text": "No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, said to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the title is given and can pass on (Nannuo), and why famous trees are protected",
-        "text": "No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, said to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: No shared standard, told or estimated ages that differ widely, the Nannuo tree of about 800 years that died in the 1990s with Banpo taking the name, and fenced, sparingly picked trees are all in the research (points 2 and 7 and the disagreements).",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cha-wang-shu:harvest",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "harvest",
-    "label": "One tree, very little tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "How little one king tree yields and how its picking right is sold",
-    "text": "A single tree gives little: even a large one makes a small lot beside a garden. So the leaf of a famous tree is often made on its own, and the right to pick it is auctioned or contracted for far more than other leaf. That is why tea from the tree itself is rare and costly by nature.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How little one king tree yields and how its picking right is sold",
-        "text": "A single tree gives little: even a large one makes a small lot beside a garden. So the leaf of a famous tree is often made on its own, and the right to pick it is auctioned or contracted for far more than other leaf. That is why tea from the tree itself is rare and costly by nature.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: A small harvest from one tree, leaf made on its own and picking rights sold by auction or contract are agreed (points 4 and 6), with no single-tree figure claimed.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cha-wang-shu:harvest-why",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "harvest-why",
-    "label": "Why the finished weight is so small",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh to dry weight and reported single-tree harvests",
-    "text": "Fresh tea leaf is mostly water. It takes roughly four to five kilos of fresh leaf to make one kilo of finished tea, so a harvest that sounds large at the foot of the tree shrinks fast. Reported harvests differ widely from tree to tree, so there is no single figure for what a king tree gives. Knowing the tree’s harvest, and how much tea is offered under its name, tells you more than the title does.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fresh to dry weight and reported single-tree harvests",
-        "text": "Fresh tea leaf is mostly water. It takes roughly four to five kilos of fresh leaf to make one kilo of finished tea, so a harvest that sounds large at the foot of the tree shrinks fast. Reported harvests differ widely from tree to tree, so there is no single figure for what a king tree gives. Knowing the tree’s harvest, and how much tea is offered under its name, tells you more than the title does.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Four to five kilos of fresh leaf to one of finished tea is agreed (point 5) and common trade knowledge, and the text rightly gives no single harvest figure since reports differ.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cha-wang-shu:on-a-label",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "on-a-label",
-    "label": "Tree or garden",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "A label may mean the single tree or the garden named for it",
-    "text": "On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own do not settle it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A label may mean the single tree or the garden named for it",
-        "text": "On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own do not settle it.",
-        "approvedAt": "2026-12-23",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed point 8 supports Guafengzhai's Cha Wang Shu being a forest garden and tea under the name coming from its trees, and the section claims nothing more about any lot.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "charcoal-roast:charcoal",
-    "pageId": "charcoal-roast",
-    "sectionKey": "charcoal",
-    "label": "Embers under ash",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "traditional charcoal roasting in Taiwan",
-    "text": "In a traditional charcoal roast the tea sits in a bamboo tray or basket over a pit where embers glow beneath a thin layer of ash. The roaster keeps adjusting the fire, and may watch a batch for eight or ten hours. Taiwan is known for a smokeless charcoal made from longan wood, which has grown costly. The ash is there for a reason: it covers the open fire and leaves a slow, gentle heat.",
-    "sourceIds": [
-      "global-tea-hut-2012-06-p01",
-      "global-tea-hut-2013-11-p03"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "traditional charcoal roasting in Taiwan",
-        "text": "In a traditional charcoal roast the tea sits in a bamboo tray or basket over a pit where embers glow beneath a thin layer of ash. The roaster keeps adjusting the fire, and may watch a batch for eight or ten hours. Taiwan is known for a smokeless charcoal made from longan wood, which has grown costly. The ash is there for a reason: it covers the open fire and leaves a slow, gentle heat.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-001C2EAC83CE613B51296F8B",
-          "EVIDENCE-F1900DD4646EAF396FEC8242"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "charcoal-roast:definition",
-    "pageId": "charcoal-roast",
-    "sectionKey": "definition",
-    "label": "A second craft after making",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [
-      {
-        "original": "焙火",
-        "pinyin": "bei huo",
-        "gloss": "roasting tea"
-      },
-      {
-        "original": "炭焙",
-        "pinyin": "tan bei",
-        "gloss": "charcoal roasting"
-      }
-    ],
-    "rev": 1,
-    "scope": "roasting of finished oolong",
-    "text": "Roasting here means the slow heat given to a finished oolong, bei huo, after the leaf has been made and dried into rough tea. It is a craft of its own, and in Taiwan it often sat with the tea merchant more than the farmer. It can change a tea so much that the lot judged highest before roasting may lose that place afterwards. The heat may come from charcoal, tan bei, or from electricity.",
-    "sourceIds": [
-      "global-tea-hut-2015-01-p19"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "roasting of finished oolong",
-        "text": "Roasting here means the slow heat given to a finished oolong, bei huo, after the leaf has been made and dried into rough tea. It is a craft of its own, and in Taiwan it often sat with the tea merchant more than the farmer. It can change a tea so much that the lot judged highest before roasting may lose that place afterwards. The heat may come from charcoal, tan bei, or from electricity.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-D406F874433135A32053FC55"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "charcoal-roast:electric",
-    "pageId": "charcoal-roast",
-    "sectionKey": "electric",
-    "label": "Charcoal and electric",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the two heat sources",
-    "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
-    "sourceIds": [
-      "global-tea-hut-2012-06-p01",
-      "global-tea-hut-2015-01-p19",
-      "graphene-reheat-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the two heat sources",
-        "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-E8EA4520FA1B8EF823D179BB",
-          "EVIDENCE-04B280ED09FCCA3AE118FB79",
-          "EVIDENCE-80D62352F9DAAEFEE3BC2687"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "charcoal-roast:heat-why",
-    "pageId": "charcoal-roast",
-    "sectionKey": "heat-why",
-    "label": "What a hotter fire trades away",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [
-      {
-        "original": "铁观音",
-        "pinyin": "Tieguanyin",
-        "gloss": "oolong cultivar and tea"
-      },
-      {
-        "original": "奇丹",
-        "pinyin": "Qidan",
-        "gloss": "Wuyi tea bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "volatile changes with roasting temperature and time in two studies",
-    "text": "A 2021 study roasted Tieguanyin at 105 °C for up to five hours, then gave one batch an extra hour at 130 °C. The long, low roast left the main flower compounds unchanged. The short, hot one cut beta ionone, nerolidol and others sharply, and brought up pyrazines, pyrroles and furans, the family that smells roasted. So a hotter fire is not just a faster one. A 2025 study of the Wuyi tea Qidan found that its pyrazines built up at a steady pace set by both the heat and the time. A roaster choosing a gentle fire over many hours or a fierce one over few is choosing between two different sets of aromas.",
-    "sourceIds": [
-      "qidan-kinetics-2025",
-      "tieguanyin-roast-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "volatile changes with roasting temperature and time in two studies",
-        "text": "A 2021 study roasted Tieguanyin at 105 °C for up to five hours, then gave one batch an extra hour at 130 °C. The long, low roast left the main flower compounds unchanged. The short, hot one cut beta ionone, nerolidol and others sharply, and brought up pyrazines, pyrroles and furans, the family that smells roasted. So a hotter fire is not just a faster one. A 2025 study of the Wuyi tea Qidan found that its pyrazines built up at a steady pace set by both the heat and the time. A roaster choosing a gentle fire over many hours or a fierce one over few is choosing between two different sets of aromas.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-30A76BE37879E45EC8366D8B",
-          "EVIDENCE-D4586211C5F8B3B8A8CE017F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "charcoal-roast:history",
-    "pageId": "charcoal-roast",
-    "sectionKey": "history",
-    "label": "From the shop to the farm",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [
-      {
-        "original": "冻顶",
-        "pinyin": "Dong Ding",
-        "gloss": "Frozen Summit"
-      }
-    ],
-    "rev": 1,
-    "scope": "roasting practice in Taiwan",
-    "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
-    "sourceIds": [
-      "global-tea-hut-2013-11-p03",
-      "global-tea-hut-2015-01-p19"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "roasting practice in Taiwan",
-        "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-CC6FDE87B6A894B49610FA8E",
-          "EVIDENCE-388026C06C91B7247A0899AA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "charcoal-roast:notice",
-    "pageId": "charcoal-roast",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of roasted oolong",
-    "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
-    "sourceIds": [
-      "global-tea-hut-2015-01-p19",
-      "qidan-kinetics-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general impressions of roasted oolong",
-        "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-507B8F61300AACD99D31AEAB",
-          "EVIDENCE-143D47DBDFE208927BAAD796"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "charcoal-roast:theanine-why",
-    "pageId": "charcoal-roast",
-    "sectionKey": "theanine-why",
-    "label": "Where the theanine goes",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "theanine loss on roasting",
-    "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
-    "sourceIds": [
-      "qidan-kinetics-2025",
-      "tieguanyin-roast-2021",
-      "wuyi-roast-levels-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "theanine loss on roasting",
-        "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-3D6E09E64C1772B3C2C71F43",
-          "EVIDENCE-25AA1C861A012FCF965E6064",
-          "EVIDENCE-B0F0E91912C35E26A53506B7"
-        ]
       }
     ],
     "pageVisibility": "public"

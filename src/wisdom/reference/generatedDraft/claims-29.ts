@@ -5,6 +5,784 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "gyokuro:history",
+    "pageId": "gyokuro",
+    "sectionKey": "history",
+    "label": "From frost cover to a named tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "gyokuro"
+      ]
+    },
+    "terms": [
+      {
+        "original": "山本嘉兵衛",
+        "pinyin": "Yamamoto Kahei",
+        "gloss": "tea merchant of Edo, sixth head of his house"
+      },
+      {
+        "original": "覆下栽培",
+        "pinyin": "oishita saibai",
+        "gloss": "growing under a roof"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin of shading and of the gyokuro name",
+    "text": "Covering tea came first, and gyokuro much later. Uji growers were already shading bushes by the 15th century, at first against frost, and the leaf went to powdered tea. The usual account dates gyokuro to 1835, when Yamamoto Kahei, a tea merchant of Edo, took up covered leaf made in the manner of sencha and found a ready market for it. The story is the house's own, and the name began as its product name.",
+    "sourceIds": [
+      "wikipedia-gyokuro",
+      "wikipedia-matcha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "origin of shading and of the gyokuro name",
+        "text": "Covering tea came first, and gyokuro much later. Uji growers were already shading bushes by the 15th century, at first against frost, and the leaf went to powdered tea. The usual account dates gyokuro to 1835, when Yamamoto Kahei, a tea merchant of Edo, took up covered leaf made in the manner of sencha and found a ready market for it. The story is the house's own, and the name began as its product name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Date and house origin opened; bead story and Meiji line cut as unopened",
+        "evidenceIds": [
+          "EVIDENCE-9E3E790708779DC49A4FF3C6",
+          "EVIDENCE-89C406F95A259FCBD6A51D79"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gyokuro:notice",
+    "pageId": "gyokuro",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "gyokuro"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general character of the type",
+    "text": "People often notice a deep savoury sweetness with little bitterness, a smell that recalls seaweed or green laver, very dark glossy needles and a small, dense, pale liquor.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general character of the type",
+        "text": "People often notice a deep savoury sweetness with little bitterness, a smell that recalls seaweed or green laver, very dark glossy needles and a small, dense, pale liquor.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gyokuro:shade-why",
+    "pageId": "gyokuro",
+    "sectionKey": "shade-why",
+    "label": "What the dark does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "gyokuro"
+      ]
+    },
+    "terms": [
+      {
+        "original": "覆い香",
+        "pinyin": "ooika",
+        "gloss": "covering aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "shading chemistry, measured values from one review",
+    "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
+    "sourceIds": [
+      "japan-green-tea-compounds-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "shading chemistry, measured values from one review",
+        "text": "The amino acid theanine comes up from the roots into the young shoot. In full sun the leaf soon breaks it down, and part of it goes on to build catechins, the astringent compounds. Under cover that traffic slows: theanine stays, catechins run lower, and the leaf adds chlorophyll, which is why it looks so dark. A 2026 review from the University of Shizuoka gives measured values for the dry leaf, with gyokuro at about 31 mg of theanine per gram against about 20 in the earliest spring sencha, and less of the main catechin. Caffeine is just as high as in sencha, so the softness of the cup does not mean a mild tea in that respect.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tables 3 and 5 read: 31 against 20.4 theanine, 53 against 67.5 EGCG, 35 against 31 caffeine",
+        "evidenceIds": [
+          "EVIDENCE-83F1532731FE7E1843E1415E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ha-gu-lao:definition",
+    "pageId": "ha-gu-lao",
+    "sectionKey": "definition",
+    "label": "The toad",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ha-gu-lao"
+    },
+    "terms": [
+      {
+        "original": "蛤古捞",
+        "pinyin": "ha gu lao",
+        "gloss": "toad, in local speech"
+      }
+    ],
+    "rev": 3,
+    "scope": "Name and what is not agreed",
+    "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and what is not agreed",
+        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the toad; the reasons and scents differ and the page says so",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Name and what is not agreed",
+        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck dung. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: a summary of Huang Bai Zi's book gives the second name",
+        "evidenceIds": []
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "Name and what is not agreed",
+        "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian's correction, 2026-12-29: the name is duck shit, not duck dung. Only that word changed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hadong-tea:belly-story",
+    "pageId": "hadong-tea",
+    "sectionKey": "belly-story",
+    "label": "“It wets my belly”",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "眞鑑",
+        "pinyin": "jingam",
+        "gloss": "Jingam"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Above the tea valley of Hadong, in the south of Korea, there is a temple called Ssanggyesa. A monk named Jingam lived there in the 800s, and people came to him with presents. Some brought tea from China.\n\nIn those days you ground tea to powder before you boiled it. Jingam put it in a stone pot whole and boiled it like that.\n\n“I don’t know what it tastes like,” he said. “It wets my belly.”\n\nThey carved that on his memorial stone.",
+    "sourceIds": [
+      "liu-mingshan-korea-tea-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Above the tea valley of Hadong, in the south of Korea, there is a temple called Ssanggyesa. A monk named Jingam lived there in the 800s, and people came to him with presents. Some brought tea from China.\n\nIn those days you ground tea to powder before you boiled it. Jingam put it in a stone pot whole and boiled it like that.\n\n“I don’t know what it tastes like,” he said. “It wets my belly.”\n\nThey carved that on his memorial stone.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-86AF72008FF4094458CD1BF7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hadong-tea:definition",
+    "pageId": "hadong-tea",
+    "sectionKey": "definition",
+    "label": "Korea’s half-wild tea valley",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "河東",
+        "pinyin": "hadong",
+        "gloss": "Hadong"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hadong is in the south of Korea, at the foot of a mountain called Jirisan. Tea came here from Tang China. In one side valley, Hwagae, the bushes don’t stand in rows. They grow among other trees and out of cracks in the rock, wherever there’s room.\n\nThe best known tea from here is green, fired by hand in an iron cauldron.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27",
+      "liu-mingshan-korea-tea-2021",
+      "peoples-daily-tea-landscapes-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Hadong is in the south of Korea, at the foot of a mountain called Jirisan. Tea came here from Tang China. In one side valley, Hwagae, the bushes don’t stand in rows. They grow among other trees and out of cracks in the rock, wherever there’s room.\n\nThe best known tea from here is green, fired by hand in an iron cauldron.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-30FF824E9D9C21B568F749E3",
+          "EVIDENCE-E7B3329A692AC403E8CA5C16",
+          "EVIDENCE-F4688E62FD218201741096DA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hadong-tea:infant-story",
+    "pageId": "hadong-tea",
+    "sectionKey": "infant-story",
+    "label": "Tea like a baby’s milk",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "孺茶",
+        "pinyin": "yucha",
+        "gloss": "infant’s tea"
+      },
+      {
+        "original": "李奎報",
+        "pinyin": "yi gyubo",
+        "gloss": "Yi Gyubo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Later the kings of Korea had their own tea garden in the valley. It was miles across. The tea was soft and thick, like the milk a baby drinks, and so they called it infant’s tea.\n\nYi Gyubo, one of the great poets of the time, once saw some fresh spring tea and thought about the people who had picked it. They had pushed their way through vines, with wild animals about. And the first picking always went to the king.\n\nBurn the hills, he wrote, burn the fields, and stop the tax on tea.",
+    "sourceIds": [
+      "netease-yi-kyubo-2024",
+      "sina-jeonnam-tea-2013"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Later the kings of Korea had their own tea garden in the valley. It was miles across. The tea was soft and thick, like the milk a baby drinks, and so they called it infant’s tea.\n\nYi Gyubo, one of the great poets of the time, once saw some fresh spring tea and thought about the people who had picked it. They had pushed their way through vines, with wild animals about. And the first picking always went to the king.\n\nBurn the hills, he wrote, burn the fields, and stop the tax on tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-8D06B9E32AF451E900558CF8",
+          "EVIDENCE-884ACA6DB55CCF8CDC3AA7EE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hadong-tea:left-alone-story",
+    "pageId": "hadong-tea",
+    "sectionKey": "left-alone-story",
+    "label": "Left alone for three hundred years",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "From the late 1600s Korea’s rulers had little time for Buddhism. The temples emptied, and the tea gardens had belonged to the temples. The bushes were left to themselves.\n\nMonks came back in the 1960s and began to make tea again. By then the bushes had been growing as they liked for a very long time. Nobody had pulled them out to plant neat rows for machines, so the old way of growing was still there. In 2017 the United Nations put it on its list of the world’s important farming heritage.\n\nOne tree in Hadong is said to be more than eight hundred years old, the oldest tea tree in Korea. People call it the thousand year tea.",
+    "sourceIds": [
+      "hadong-chloroplast-2024",
+      "peoples-daily-tea-landscapes-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "From the late 1600s Korea’s rulers had little time for Buddhism. The temples emptied, and the tea gardens had belonged to the temples. The bushes were left to themselves.\n\nMonks came back in the 1960s and began to make tea again. By then the bushes had been growing as they liked for a very long time. Nobody had pulled them out to plant neat rows for machines, so the old way of growing was still there. In 2017 the United Nations put it on its list of the world’s important farming heritage.\n\nOne tree in Hadong is said to be more than eight hundred years old, the oldest tea tree in Korea. People call it the thousand year tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-AD831ACB081E7487CF3EA29C",
+          "EVIDENCE-C998FBDA95F3E2ECB04DD357"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hai-di-lao-zhen:definition",
+    "pageId": "hai-di-lao-zhen",
+    "sectionKey": "definition",
+    "label": "A needle from the sea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "hai-di-lao-zhen"
+    },
+    "terms": [
+      {
+        "original": "海底捞针",
+        "pinyin": "hai di lao zhen",
+        "gloss": "to fish a needle from the bottom of the sea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name story and scent family",
+    "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name story and scent family",
+        "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; the name read in the Phoenix Mountain article",
+        "evidenceIds": [
+          "EVIDENCE-FB241E2B910BB28657B02639"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hanoi-lotus-tea:definition",
+    "pageId": "hanoi-lotus-tea",
+    "sectionKey": "definition",
+    "label": "Green tea that smells of West Lake lotus",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "vietnam",
+        "hanoi"
+      ],
+      "name_any": [
+        "lotus tea",
+        "tra sen",
+        "west lake",
+        "lotus scented"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "This is Vietnamese green tea that has been given the smell of lotus flowers from West Lake, in Hanoi. The part that matters most is the small white tips on the threads inside the flower. People call them lotus rice.\n\nThe tips are spread between layers of dry tea, left there for a day or more, sifted out and replaced with fresh ones. That’s done five to eight times and can take weeks. A kilo of the best tea needs about a thousand flowers.\n\nThere’s a quick way too. You put a little tea inside a whole flower, close it, and leave it for a day or two.",
+    "sourceIds": [
+      "wikipedia-lotus-tea-vietnam"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "This is Vietnamese green tea that has been given the smell of lotus flowers from West Lake, in Hanoi. The part that matters most is the small white tips on the threads inside the flower. People call them lotus rice.\n\nThe tips are spread between layers of dry tea, left there for a day or more, sifted out and replaced with fresh ones. That’s done five to eight times and can take weeks. A kilo of the best tea needs about a thousand flowers.\n\nThere’s a quick way too. You put a little tea inside a whole flower, close it, and leave it for a day or two.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E00DC34078B42B911064576B",
+          "EVIDENCE-B39F83AF9804D1846C3D2AAA",
+          "EVIDENCE-DCB293721BFAFF8E67F4C8A1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hanoi-lotus-tea:dew-story",
+    "pageId": "hanoi-lotus-tea",
+    "sectionKey": "dew-story",
+    "label": "The girl who sold the flowers",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "vietnam",
+        "hanoi"
+      ],
+      "name_any": [
+        "lotus tea",
+        "tra sen",
+        "west lake",
+        "lotus scented"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hanoi’s lotus tea is green tea that takes its smell from lotus flowers. People like to say that Tu Duc, who was emperor of Vietnam in the 1800s, sent boats out on the city’s West Lake at dawn to collect the dew from the lotus leaves. He wanted it for his tea. No palace record has been found that says so.\n\nOne of the people who make it is Nguyen Thi Dan. She was nine when she began to carry lotus flowers into the old town and sell them. The rich families there bought them to scent their own tea at home. She taught herself to do it too.\n\nIn her family they pick the flowers before the sun is up, because that’s when the smell is strongest. Then they pull off the petals and take out the white tips by hand.\n\nAt a hundred and one she was still at it, together with her family.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Hanoi’s lotus tea is green tea that takes its smell from lotus flowers. People like to say that Tu Duc, who was emperor of Vietnam in the 1800s, sent boats out on the city’s West Lake at dawn to collect the dew from the lotus leaves. He wanted it for his tea. No palace record has been found that says so.\n\nOne of the people who make it is Nguyen Thi Dan. She was nine when she began to carry lotus flowers into the old town and sell them. The rich families there bought them to scent their own tea at home. She taught herself to do it too.\n\nIn her family they pick the flowers before the sun is up, because that’s when the smell is strongest. Then they pull off the petals and take out the white tips by hand.\n\nAt a hundred and one she was still at it, together with her family.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hei-brick:definition",
+    "pageId": "hei-brick",
+    "sectionKey": "definition",
+    "label": "The plain black brick of Anhua",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua",
+        "hunan"
+      ],
+      "name_any": [
+        "hei brick",
+        "hei zhuan",
+        "black brick",
+        "hua zhuan",
+        "hua brick"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黑磚",
+        "pinyin": "hēi zhuān",
+        "gloss": "black brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hei zhuan means black brick. It is a two kilo slab of Anhua dark tea, 35 centimetres long, flat, smooth and glossy black, and pressed much tighter than a Fu brick. There are no golden flowers in it and there aren’t meant to be. The cup is a yellowish red, strong and smooth.",
+    "sourceIds": [
+      "sohu-three-bricks-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Hei zhuan means black brick. It is a two kilo slab of Anhua dark tea, 35 centimetres long, flat, smooth and glossy black, and pressed much tighter than a Fu brick. There are no golden flowers in it and there aren’t meant to be. The cup is a yellowish red, strong and smooth.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-036220B3293EB811822AD718"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hei-brick:hua-brick",
+    "pageId": "hei-brick",
+    "sectionKey": "hua-brick",
+    "label": "Hua brick, the roll made flat",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua",
+        "hunan"
+      ],
+      "name_any": [
+        "hei brick",
+        "hei zhuan",
+        "black brick",
+        "hua zhuan",
+        "hua brick"
+      ]
+    },
+    "terms": [
+      {
+        "original": "花磚",
+        "pinyin": "huā zhuān",
+        "gloss": "patterned brick"
+      },
+      {
+        "original": "花卷",
+        "pinyin": "huā juǎn",
+        "gloss": "the Anhua roll"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The other brick of Anhua has slanting lines pressed round its edge. It is called hua zhuan, and it used to be a log. In 1958 the factory was told to turn out more with less labor. So they put the leaf of the thousand tael roll in a machine and pressed it flat. The name fits twice. The roll was called hua juan, and hua also means a pattern. It was decades before anyone made the rolls regularly again.",
+    "sourceIds": [
+      "sohu-baishaxi-qianliang-2021",
+      "sohu-three-bricks-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The other brick of Anhua has slanting lines pressed round its edge. It is called hua zhuan, and it used to be a log. In 1958 the factory was told to turn out more with less labor. So they put the leaf of the thousand tael roll in a machine and pressed it flat. The name fits twice. The roll was called hua juan, and hua also means a pattern. It was decades before anyone made the rolls regularly again.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-B7073967F5604A628952794D",
+          "EVIDENCE-6767B49724C8872953887886"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hei-brick:peng-story",
+    "pageId": "hei-brick",
+    "sectionKey": "peng-story",
+    "label": "The man who proved them wrong",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua",
+        "hunan"
+      ],
+      "name_any": [
+        "hei brick",
+        "hei zhuan",
+        "black brick",
+        "hua zhuan",
+        "hua brick"
+      ]
+    },
+    "terms": [
+      {
+        "original": "彭先澤",
+        "pinyin": "péng xiānzé",
+        "gloss": "Peng Xianze"
+      },
+      {
+        "original": "白沙溪",
+        "pinyin": "báishāxī",
+        "gloss": "Baishaxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "For hundreds of years Anhua’s dark tea left home loose. It was trodden into baskets of eighty kilos, put on boats, taken across Dongting Lake and up the Han River, and carried to Jingyang in Shaanxi. There it was pressed into bricks for the people of the north west. Everybody knew you couldn’t press a brick in Anhua. The water was wrong. It would go moldy.\n\nThen Japan invaded, and the road was cut. In Anhua the tea piled up, and within a few years more than twenty thousand of the long rolls were stuck there. In the north west, where people drank it every day, there was none.\n\nPeng Xianze was from Anhua. He had studied farming for eight years, in Japan as it happened, and had written a book about rice. He was given the job of setting up a brick works for the province. A brick is small and hard and far easier to carry than a great soft bale. People told him what everybody knew. Others had tried it, and they had all failed.\n\nHe wrote back in the newspaper, taking their reasons apart one at a time. He rented the rooms of two tea firms at Jiangnan, had a screw press copied at a machine shop in Xiangtan, and pressed the bricks himself, again and again. In December 1939 he had two hundred good ones.\n\nIn July 1941 a hundred thousand bricks reached Lanzhou. By 1943 the order from Russia alone was for six million. In 1950 the factory moved to Baishaxi, and he was its first director there.",
+    "sourceIds": [
+      "sohu-peng-xianze"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "For hundreds of years Anhua’s dark tea left home loose. It was trodden into baskets of eighty kilos, put on boats, taken across Dongting Lake and up the Han River, and carried to Jingyang in Shaanxi. There it was pressed into bricks for the people of the north west. Everybody knew you couldn’t press a brick in Anhua. The water was wrong. It would go moldy.\n\nThen Japan invaded, and the road was cut. In Anhua the tea piled up, and within a few years more than twenty thousand of the long rolls were stuck there. In the north west, where people drank it every day, there was none.\n\nPeng Xianze was from Anhua. He had studied farming for eight years, in Japan as it happened, and had written a book about rice. He was given the job of setting up a brick works for the province. A brick is small and hard and far easier to carry than a great soft bale. People told him what everybody knew. Others had tried it, and they had all failed.\n\nHe wrote back in the newspaper, taking their reasons apart one at a time. He rented the rooms of two tea firms at Jiangnan, had a screw press copied at a machine shop in Xiangtan, and pressed the bricks himself, again and again. In December 1939 he had two hundred good ones.\n\nIn July 1941 a hundred thousand bricks reached Lanzhou. By 1943 the order from Russia alone was for six million. In 1950 the factory moved to Baishaxi, and he was its first director there.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-25A8E46793BA4DF758E45AB7",
+          "EVIDENCE-659D32670ADAC30BDED8A812",
+          "EVIDENCE-9CE8F808AF679F5AA75CB56B",
+          "EVIDENCE-1CC5FC887B8F9D9D396C6FC4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:banpen",
+    "pageId": "hekai",
+    "sectionKey": "banpen",
+    "label": "Banpen, the corner that leans to Bulang",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "班盆",
+        "pinyin": "Banpen",
+        "gloss": "also written Bangpen"
+      }
+    ],
+    "rev": 1,
+    "scope": "Banpen village and its tea.",
+    "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Banpen village and its tea.",
+        "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-36A7C7822CB765643519F69D",
+          "EVIDENCE-FF817731E65A5F005CA15844",
+          "EVIDENCE-2A81E83B2502FA32CB1F4D12"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hekai:lahu-story",
+    "pageId": "hekai",
+    "sectionKey": "lahu-story",
+    "label": "The people who came out of a gourd",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "hekai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "厄莎",
+        "pinyin": "èshā",
+        "gloss": "Esha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lahu tradition, told as theirs.",
+    "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p39"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lahu tradition, told as theirs.",
+        "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": [
+          "EVIDENCE-D3B63D2483F03274AB10FE99",
+          "EVIDENCE-D620AD9AAB518C5DA1640ACC",
+          "EVIDENCE-A4EE04AB2EDFB20D8F80EB0C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "hekai:old-gardens",
     "pageId": "hekai",
     "sectionKey": "old-gardens",
@@ -168,813 +946,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut, which gives the picking as the likely cause.",
         "evidenceIds": [
           "EVIDENCE-7A244E736BB93994C21395D2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:where-it-is",
-    "pageId": "hekai",
-    "sectionKey": "where-it-is",
-    "label": "Where Hekai is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贺开",
-        "pinyin": "Hekai",
-        "gloss": "said to mean the source of water"
-      },
-      {
-        "original": "勐混",
-        "pinyin": "Menghun",
-        "gloss": "the town below the mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and administration of Hekai.",
-    "text": "Hekai is a tea mountain southeast of Menghun town, with Pasha to the east and Bulang to the south, on the same range as Lao Banzhang. The road from Menghun toward the Banzhang villages reaches it first. Its name is said to mean the source of water. There is no village called Hekai: the name belongs to a village committee that gathers nine villages, six of them Lahu, two Dai and one Hani.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location and administration of Hekai.",
-        "text": "Hekai is a tea mountain southeast of Menghun town, with Pasha to the east and Bulang to the south, on the same range as Lao Banzhang. The road from Menghun toward the Banzhang villages reaches it first. Its name is said to mean the source of water. There is no village called Hekai: the name belongs to a village committee that gathers nine villages, six of them Lahu, two Dai and one Hani.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All of it checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-744B158254C884B30FAE42C9",
-          "EVIDENCE-A5FC15688301CAB9E22AE284"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hengfengyuan:golden-bull",
-    "pageId": "hengfengyuan",
-    "sectionKey": "golden-bull",
-    "label": "Golden Bull is a separate mark",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "name_any": [
-        "hengfengyuan",
-        "heng feng yuan"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金牛",
-        "pinyin": "jīnniú",
-        "gloss": "golden bull"
-      }
-    ],
-    "rev": 1,
-    "scope": "One line only: no place read links Golden Bull to Hengfengyuan; the link is the tea's title.",
-    "text": "Golden Bull is covered on its own page. None of the places read for this page name Golden Bull together with Hengfengyuan, so the link between them rests on the title of the tea alone.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One line only: no place read links Golden Bull to Hengfengyuan; the link is the tea's title.",
-        "text": "Golden Bull is covered on its own page. None of the places read for this page name Golden Bull together with Hengfengyuan, so the link between them rests on the title of the tea alone.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "hengfengyuan:ripe-brand",
-    "pageId": "hengfengyuan",
-    "sectionKey": "ripe-brand",
-    "label": "A name for ripe tea",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "name_any": [
-        "hengfengyuan",
-        "heng feng yuan"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "熟茶",
-        "pinyin": "shúchá",
-        "gloss": "ripe tea (shou)"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hengfengyuan as Changtai's ripe pu'er brand. Does not cover the maker or leaf source of any one tea.",
-    "text": "Within Changtai, Hengfengyuan is the brand for fermented, or ripe, pu’er. The trade knows it for ripe cakes, tuo cha and loose ripe tea, and sellers who handle it describe the style as thick and mellow. A tea sold under the Hengfengyuan name is therefore normally a shou tea, which is how this one is sold.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Hengfengyuan as Changtai's ripe pu'er brand. Does not cover the maker or leaf source of any one tea.",
-        "text": "Within Changtai, Hengfengyuan is the brand for fermented, or ripe, pu’er. The trade knows it for ripe cakes, tuo cha and loose ripe tea, and sellers who handle it describe the style as thick and mellow. A tea sold under the Hengfengyuan name is therefore normally a shou tea, which is how this one is sold.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "hengfengyuan:who",
-    "pageId": "hengfengyuan",
-    "sectionKey": "who",
-    "label": "Who Hengfengyuan is",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "name_any": [
-        "hengfengyuan",
-        "heng feng yuan"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "恒丰源",
-        "pinyin": "héngfēngyuán",
-        "gloss": "Hengfengyuan, a brand name"
-      },
-      {
-        "original": "昌泰",
-        "pinyin": "chāngtài",
-        "gloss": "Changtai, the company that owns the brand"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Hengfengyuan brand name as used on Yunnan pu'er, and its place inside Changtai. Says nothing about any single tea.",
-    "text": "Hengfengyuan is a pu’er brand name belonging to Changtai, a private Yunnan tea company based in Xishuangbanna. It is one of several brands Changtai sells under, alongside others such as Yichang Hao, which is the group’s better known Yiwu line. Little is published about Hengfengyuan beyond its place inside Changtai, so this page says only that.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Hengfengyuan brand name as used on Yunnan pu'er, and its place inside Changtai. Says nothing about any single tea.",
-        "text": "Hengfengyuan is a pu’er brand name belonging to Changtai, a private Yunnan tea company based in Xishuangbanna. It is one of several brands Changtai sells under, alongside others such as Yichang Hao, which is the group’s better known Yiwu line. Little is published about Hengfengyuan beyond its place inside Changtai, so this page says only that.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "high-mountain:altitude-why",
-    "pageId": "high-mountain",
-    "sectionKey": "altitude-why",
-    "label": "Cool air and a gentler leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "青心乌龙",
-        "pinyin": "qing xin wu long",
-        "gloss": "green heart oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Catechins and altitude in two studies",
-    "text": "A 2014 study by Chen and colleagues took one cultivar, Qingxin oolong, from farms between 170 and 1,600 metres in one mountain area of central Taiwan. The higher the farm, the fewer catechins in the infusion, and the smaller the share that carried a gallate group, the kind that grips the mouth most. The enzyme that attaches that group works fastest at 30 °C, and the authors think it slows in mountain cool. A 2025 study of two mainland cultivars, picked between 442 and 945 metres, also saw catechins fall with height, but which cultivar it was made more difference than the altitude.",
-    "sourceIds": [
-      "chen-altitude-2014",
-      "wu-altitude-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Catechins and altitude in two studies",
-        "text": "A 2014 study by Chen and colleagues took one cultivar, Qingxin oolong, from farms between 170 and 1,600 metres in one mountain area of central Taiwan. The higher the farm, the fewer catechins in the infusion, and the smaller the share that carried a gallate group, the kind that grips the mouth most. The enzyme that attaches that group works fastest at 30 °C, and the authors think it slows in mountain cool. A 2025 study of two mainland cultivars, picked between 442 and 945 metres, also saw catechins fall with height, but which cultivar it was made more difference than the altitude.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened; heights, 30 C and cultivar effect match",
-        "evidenceIds": [
-          "EVIDENCE-C2D1DC819AC2BDE3143F4F02",
-          "EVIDENCE-54CCD98B08DC84BE8A941C49",
-          "EVIDENCE-41AAD4B7F80A121B07BFE8A0",
-          "EVIDENCE-3682C998D64ECB77FC05D118"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "high-mountain:definition",
-    "pageId": "high-mountain",
-    "sectionKey": "definition",
-    "label": "What high mountain means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "高山",
-        "pinyin": "gao shan",
-        "gloss": "high mountain"
-      },
-      {
-        "original": "高山茶",
-        "pinyin": "gao shan cha",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning and limits of the word",
-    "text": "Gao shan means high mountain. On tea it says something about where the leaf grew, not about the cultivar or how it was made, and its meaning depends on where it is used. Taiwan has an agreed line in common use. Elsewhere it is a description with no fixed height. Gaoshan is also the name of a village in the Yiwu hills of Yunnan, where the word on a pu'er may mean the village.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning and limits of the word",
-        "text": "Gao shan means high mountain. On tea it says something about where the leaf grew, not about the cultivar or how it was made, and its meaning depends on where it is used. Taiwan has an agreed line in common use. Elsewhere it is a description with no fixed height. Gaoshan is also the name of a village in the Yiwu hills of Yunnan, where the word on a pu'er may mean the village.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Village name opened; usage agreed",
-        "evidenceIds": [
-          "EVIDENCE-DB6B77AE86431CA175DEF8B4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "high-mountain:elsewhere",
-    "pageId": "high-mountain",
-    "sectionKey": "elsewhere",
-    "label": "Where it promises less",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "高山出好茶",
-        "pinyin": "gao shan chu hao cha",
-        "gloss": "high mountains give good tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Use of the term outside Taiwan",
-    "text": "In mainland China the phrase is praise more than measure, tied to the old saying that high mountains give good tea. A study in the Phoenix Mountains of Guangdong called its top garden, at 623 metres, the high altitude site, a height Taiwan would not count at all. Read the words together with the place and, where they are given, the metres.",
-    "sourceIds": [
-      "ren-altitude-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Use of the term outside Taiwan",
-        "text": "In mainland China the phrase is praise more than measure, tied to the old saying that high mountains give good tea. A study in the Phoenix Mountains of Guangdong called its top garden, at 623 metres, the high altitude site, a height Taiwan would not count at all. Read the words together with the place and, where they are given, the metres.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 623 m opened; saying agreed in three places",
-        "evidenceIds": [
-          "EVIDENCE-629AD7FF0582E8EA10C997E7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "high-mountain:history",
-    "pageId": "high-mountain",
-    "sectionKey": "history",
-    "label": "How Taiwan went uphill",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "梅山",
-        "pinyin": "Meishan",
-        "gloss": "a township in Chiayi"
-      },
-      {
-        "original": "龙眼",
-        "pinyin": "Longyan",
-        "gloss": "a village in Meishan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin of Taiwan high mountain tea",
-    "text": "Taiwan's high gardens date from the 1970s. In Meishan, Chiayi, farmers who had lived by longan and bamboo planted tea after the success of nearby Lugu. Lugu's gardens lie around 700 metres and these stood at about 1,100, and growers then kept climbing. The Longyan village area of Meishan is called the source of the style. Others tell of early planting on Lishan, so the very first garden is not settled.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p17",
-      "wikipedia-zh-gaoshan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin of Taiwan high mountain tea",
-        "text": "Taiwan's high gardens date from the 1970s. In Meishan, Chiayi, farmers who had lived by longan and bamboo planted tea after the success of nearby Lugu. Lugu's gardens lie around 700 metres and these stood at about 1,100, and growers then kept climbing. The Longyan village area of Meishan is called the source of the style. Others tell of early planting on Lishan, so the very first garden is not settled.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1970s, Meishan, 1,100 and 700 m opened; Lishan account noted",
-        "evidenceIds": [
-          "EVIDENCE-1DE0ABF40C272682C9CDB2E1",
-          "EVIDENCE-55DE5F68241F1049C4123D04"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "high-mountain:more-than-height",
-    "pageId": "high-mountain",
-    "sectionKey": "more-than-height",
-    "label": "What height does not settle",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Limits of altitude as a sign",
-    "text": "It is often said that mountain leaf is richer in theanine, the sweet and savoury amino acid. It is not always so. In the Phoenix Mountains study, theanine was lowest in the highest of three gardens, and the authors point to soil as well as height. Soil, cultivar, picking season and making all change along with altitude, so the metres alone cannot tell you how a tea will drink.",
-    "sourceIds": [
-      "ren-altitude-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Limits of altitude as a sign",
-        "text": "It is often said that mountain leaf is richer in theanine, the sweet and savoury amino acid. It is not always so. In the Phoenix Mountains study, theanine was lowest in the highest of three gardens, and the authors point to soil as well as height. Soil, cultivar, picking season and making all change along with altitude, so the metres alone cannot tell you how a tea will drink.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Theanine result opened; quote corrected to the source",
-        "evidenceIds": [
-          "EVIDENCE-ECDC762A70DDF780BA35FD53"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "high-mountain:taiwan-line",
-    "pageId": "high-mountain",
-    "sectionKey": "taiwan-line",
-    "label": "Taiwan's thousand metres",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "平地茶",
-        "pinyin": "ping di cha",
-        "gloss": "flatland tea"
-      },
-      {
-        "original": "阿里山",
-        "pinyin": "Alishan",
-        "gloss": "a tea area in Chiayi"
-      },
-      {
-        "original": "杉林溪",
-        "pinyin": "Shanlinxi",
-        "gloss": "a tea area in Nantou"
-      },
-      {
-        "original": "梨山",
-        "pinyin": "Lishan",
-        "gloss": "a tea area in Taichung"
-      }
-    ],
-    "rev": 1,
-    "scope": "Taiwan usage of the term",
-    "text": "In Taiwan, high mountain tea means tea from gardens at 1,000 metres and higher. It is not the tea of one place but a class set against flatland tea, and most of it is oolong. Alishan, Shanlinxi and Lishan are the areas usually named first. The line is one of height only, so it says nothing about how the garden was tended, the season or the roast.",
-    "sourceIds": [
-      "wikipedia-zh-gaoshan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Taiwan usage of the term",
-        "text": "In Taiwan, high mountain tea means tea from gardens at 1,000 metres and higher. It is not the tea of one place but a class set against flatland tea, and most of it is oolong. Alishan, Shanlinxi and Lishan are the areas usually named first. The line is one of height only, so it says nothing about how the garden was tended, the season or the roast.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Threshold, contrast and three areas opened; matches the live Taiwan pages",
-        "evidenceIds": [
-          "EVIDENCE-D3C5C9604F6DF0A79B2E9025",
-          "EVIDENCE-02BD4BC1A5CC0659F1C3CD69"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hojicha:definition",
-    "pageId": "hojicha",
-    "sectionKey": "definition",
-    "label": "What hojicha is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "焙じ茶",
-        "pinyin": "hojicha",
-        "gloss": "roasted tea"
-      },
-      {
-        "original": "番茶",
-        "pinyin": "bancha",
-        "gloss": "later-picked, coarser tea"
-      },
-      {
-        "original": "茎茶",
-        "pinyin": "kukicha",
-        "gloss": "stem tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition and base leaf",
-    "text": "Hojicha is finished Japanese green tea roasted brown over strong heat. The base is most often bancha, the coarser leaf of later pickings, but sencha and the stems sold as kukicha are roasted too, so the raw material varies a great deal from one hojicha to another. The roast moves it far from its starting point: the green, grassy side gives way to toast, nut and caramel, and the liquor turns reddish brown.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-hojicha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "definition and base leaf",
-        "text": "Hojicha is finished Japanese green tea roasted brown over strong heat. The base is most often bancha, the coarser leaf of later pickings, but sencha and the stems sold as kukicha are roasted too, so the raw material varies a great deal from one hojicha to another. The roast moves it far from its starting point: the green, grassy side gives way to toast, nut and caramel, and the liquor turns reddish brown.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-4C59F606D1661371D34B5687",
-          "EVIDENCE-AEF6D3807F32EB1CBA43F036"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hojicha:history",
-    "pageId": "hojicha",
-    "sectionKey": "history",
-    "label": "A Kyoto answer to leftover leaf",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "origin story, told as an account",
-    "text": "The usual account places the beginning in Kyoto around 1920, when a merchant roasted bancha that would not sell and found he had something new. That makes it a young tea by Japanese standards, two centuries younger than sencha.",
-    "sourceIds": [
-      "wikipedia-hojicha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "origin story, told as an account",
-        "text": "The usual account places the beginning in Kyoto around 1920, when a merchant roasted bancha that would not sell and found he had something new. That makes it a young tea by Japanese standards, two centuries younger than sencha.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-BBD3E0274939FB879C0FDDA5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hojicha:notice",
-    "pageId": "hojicha",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general character of the type",
-    "text": "People often notice brown leaf and stem, a smell of toast, roasted nuts and caramel, a light reddish brown liquor, and very little bitterness or astringency.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general character of the type",
-        "text": "People often notice brown leaf and stem, a smell of toast, roasted nuts and caramel, a light reddish brown liquor, and very little bitterness or astringency.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 5 places",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hojicha:roast-why",
-    "pageId": "hojicha",
-    "sectionKey": "roast-why",
-    "label": "What the roast builds",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "roast chemistry from one study",
-    "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
-    "sourceIds": [
-      "zhu-roasted-green-tea-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "roast chemistry from one study",
-        "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read; matches",
-        "evidenceIds": [
-          "EVIDENCE-7F483299993E09DBE40D88EB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:definition",
-    "pageId": "honey-fragrance",
-    "sectionKey": "definition",
-    "label": "A scent asked of the leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [
-      {
-        "original": "蜜香",
-        "pinyin": "mi xiang",
-        "gloss": "honey fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "honey aroma as a named quality, with its bug bitten form",
-    "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
-    "sourceIds": [
-      "cicada-black-2026",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "honey aroma as a named quality, with its bug bitten form",
-        "text": "Mi xiang, honey fragrance, is a word for tea that smells of honey with nothing added. In one well known family of teas it has a particular cause: a small green leafhopper has fed on the young shoots before picking, and the leaf is then made so that its answer to the bite comes through. Oriental Beauty is the model, and red teas are made from bitten leaf too. The word describes a smell, so on its own it does not prove the insect was there.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-BB2E4CC5DE5B8C1466B4825A",
-          "EVIDENCE-2ABFB75919058BE92279844D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:diol-why",
-    "pageId": "honey-fragrance",
-    "sectionKey": "diol-why",
-    "label": "From a bite to a honeyed molecule",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "diendiol I and hotrienol in bug bitten tea",
-    "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-    "sourceIds": [
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "diendiol I and hotrienol in bug bitten tea",
-        "text": "When a leafhopper feeds, the shoot answers by building new compounds. A 2020 study put different numbers of the insect on young plants of Qing Xin Da Mao, a cultivar favoured for Oriental Beauty. One compound, diendiol I, climbed in a straight line with the number of insects. It has been described as something this leafhopper alone brings about in tea. It matters because it is a precursor: during processing it gives rise to hotrienol, a compound important to the flavour of Oriental Beauty. So the garden does not hand over a finished scent. It stocks the leaf with raw material, and the making has to release it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-B5586DE930494E8DB7BF0484"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:farming",
-    "pageId": "honey-fragrance",
-    "sectionKey": "farming",
-    "label": "A pest that growers keep",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "growing for leafhopper teas",
-    "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p61",
-      "qin-2015",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "growing for leafhopper teas",
-        "text": "The tea green leafhopper is a serious pest in East Asian tea, able to cost 15 to 50 percent of a year's crop. Honey tea turns the loss to use: some growers welcome a measure of feeding for what it does to the leaf. In the lowland gardens of Mingjian in Taiwan, one organic grower finds bites on almost every leaf and credits them for the fruity, honey fragrance of his tea, while the other life in his garden keeps the insects in check.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-D1B8CA780BE1036AE2231289",
-          "EVIDENCE-482458085F8BD7A3F964D50F",
-          "EVIDENCE-C150261236A3A6A01B834A47"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:how-much",
-    "pageId": "honey-fragrance",
-    "sectionKey": "how-much",
-    "label": "More bites are not more honey",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "degree of leafhopper damage and quality",
-    "text": "The bite has a useful range. When Tieguanyin leaf was made in the Beauty style at different degrees of damage, the lightly bitten batch was judged superior, with a richer and longer lasting scent than the heavily bitten one, though both smelled of honey. With two other oolong cultivars, medium damage suited one and light damage the other. In the living leaf, compounds that smell green and musty also climb as insects multiply, some faster than the ones a maker wants.",
-    "sourceIds": [
-      "kong-jinguanyin-2025",
-      "li-beauty-2023",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "degree of leafhopper damage and quality",
-        "text": "The bite has a useful range. When Tieguanyin leaf was made in the Beauty style at different degrees of damage, the lightly bitten batch was judged superior, with a richer and longer lasting scent than the heavily bitten one, though both smelled of honey. With two other oolong cultivars, medium damage suited one and light damage the other. In the living leaf, compounds that smell green and musty also climb as insects multiply, some faster than the ones a maker wants.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-F44C693E2C0DE29D554B8DF8",
-          "EVIDENCE-9CA2D95B04B4CE231616A5E3",
-          "EVIDENCE-811256CB65239BE2D7657424"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "honey-fragrance:notice",
-    "pageId": "honey-fragrance",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "honey-fragrance"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of honey fragrance teas",
-    "text": "People often notice a smell of honey, sometimes with rose beside it in red teas, and a sweet, brisk, mellow cup where the same leaf unbitten tasted stronger and slightly bitter.",
-    "sourceIds": [
-      "cicada-black-2026",
-      "li-beauty-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general impressions of honey fragrance teas",
-        "text": "People often notice a smell of honey, sometimes with rose beside it in red teas, and a sweet, brisk, mellow cup where the same leaf unbitten tasted stronger and slightly bitter.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-E04D80FE5F131D368941AC40",
-          "EVIDENCE-2F438A3B225B9188A4582092"
         ]
       }
     ],

@@ -5,6 +5,252 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mengding-mountain-ya-an",
+    "slug": "mengding-mountain-ya-an",
+    "kind": "tea_area",
+    "label": "Mengding Mountain",
+    "visibility": "public",
+    "nativeName": "蒙顶山",
+    "parentId": "ya-an",
+    "leaf": "green",
+    "sourceIds": [
+      "lushan-altitude-2026",
+      "mengding-bud-yellow-taste-2026",
+      "wikipedia-mengding-ganlu-en",
+      "wikipedia-mengding-shan-zh"
+    ],
+    "sections": [
+      {
+        "key": "five-peaks",
+        "label": "Five peaks in Mingshan",
+        "sourceIds": [
+          "wikipedia-mengding-shan-zh"
+        ]
+      },
+      {
+        "key": "seven-bushes-history",
+        "label": "Seven bushes and a title",
+        "sourceIds": [
+          "wikipedia-mengding-ganlu-en"
+        ]
+      },
+      {
+        "key": "tribute-history",
+        "label": "Three hundred and sixty leaves",
+        "sourceIds": [
+          "mengding-bud-yellow-taste-2026",
+          "wikipedia-mengding-ganlu-en"
+        ]
+      },
+      {
+        "key": "many-teas",
+        "label": "One mountain, several teas",
+        "sourceIds": [
+          "mengding-bud-yellow-taste-2026",
+          "wikipedia-mengding-ganlu-en"
+        ]
+      },
+      {
+        "key": "cloud-why",
+        "label": "What cloud and height do",
+        "sourceIds": [
+          "lushan-altitude-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menghai-county",
+    "slug": "menghai-county",
+    "kind": "tea_area",
+    "label": "Menghai County",
+    "visibility": "public",
+    "nativeName": "勐海县",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "menghai-factory-zhwiki",
+      "menghai-factory-zhwiki-wetpile",
+      "sina-menghai-factory-history",
+      "sohu-four-factories-2016",
+      "teadb-menghai-county",
+      "wodui-menghai-enwiki"
+    ],
+    "sections": [
+      {
+        "key": "why-people-value-it",
+        "label": "Why people value Menghai",
+        "sourceIds": []
+      },
+      {
+        "key": "scope",
+        "label": "Western Xishuangbanna",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "common-character",
+        "label": "A forceful reputation",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Why the name is so well known",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "ox-factory-story",
+        "label": "The factory that ran on an ox",
+        "sourceIds": [
+          "sina-menghai-factory-history",
+          "sohu-four-factories-2016"
+        ]
+      },
+      {
+        "key": "mengsong-naka",
+        "label": "Mengsong and Naka",
+        "sourceIds": [
+          "teadb-menghai-county"
+        ]
+      },
+      {
+        "key": "ripe-origins",
+        "label": "Where ripe pu’er began",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-origins-history",
+        "label": "A factory before a name",
+        "sourceIds": [
+          "menghai-factory-zhwiki",
+          "menghai-factory-zhwiki-wetpile",
+          "wodui-menghai-enwiki"
+        ]
+      },
+      {
+        "key": "peoples",
+        "label": "Who tends the mountains",
+        "sourceIds": []
+      },
+      {
+        "key": "county-and-factory",
+        "label": "Menghai the place, Menghai Tea Factory the maker",
+        "sourceIds": []
+      },
+      {
+        "key": "old-gardens",
+        "label": "Old trees, left to grow",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "menghai-tea-factory",
+    "slug": "menghai-tea-factory",
+    "kind": "producer",
+    "label": "Menghai Tea Factory",
+    "visibility": "public",
+    "nativeName": "勐海茶厂",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2017-11-p19",
+      "global-tea-hut-2017-11-p23",
+      "global-tea-hut-2018-12-p43",
+      "jianshu-88-green",
+      "menghai-factory-zhwiki",
+      "netease-88-green-2024"
+    ],
+    "sections": [
+      {
+        "key": "maker-history",
+        "label": "From Fohai to Menghai",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2018-12-p43",
+          "menghai-factory-zhwiki"
+        ]
+      },
+      {
+        "key": "green-88-story",
+        "label": "The 88 Green, the cake that proved dry storage",
+        "sourceIds": [
+          "jianshu-88-green",
+          "netease-88-green-2024"
+        ]
+      },
+      {
+        "key": "ripe-pu-er",
+        "label": "Ripe pu'er at Menghai",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p23",
+          "menghai-factory-zhwiki"
+        ]
+      },
+      {
+        "key": "piling-why",
+        "label": "Why its pile behaved differently",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p19",
+          "global-tea-hut-2017-11-p23"
+        ]
+      },
+      {
+        "key": "state-era",
+        "label": "The Dayi name and private hands",
+        "sourceIds": [
+          "menghai-factory-zhwiki"
+        ]
+      },
+      {
+        "key": "reading-the-name",
+        "label": "Menghai the factory, Menghai the place",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menghai-tea-mountain-circuit",
+    "slug": "menghai-tea-mountain-circuit",
+    "kind": "reference_topic",
+    "label": "Menghai Tea Mountain Circuit",
+    "visibility": "draft",
+    "parentId": "menghai-county",
+    "sourceIds": [
+      "ctma-menghai-seven-mountains-2025"
+    ],
+    "sections": [
+      {
+        "key": "editorial-boundary",
+        "label": "An itinerary, not an origin",
+        "sourceIds": [
+          "ctma-menghai-seven-mountains-2025"
+        ]
+      },
+      {
+        "key": "seven-mountain-route",
+        "label": "Seven mountain stops",
+        "sourceIds": [
+          "ctma-menghai-seven-mountains-2025"
+        ]
+      },
+      {
+        "key": "reading-the-circuit",
+        "label": "Reading the circuit",
+        "sourceIds": [
+          "ctma-menghai-seven-mountains-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mengku-da-ye-zhong",
     "slug": "mengku-da-ye-zhong",
     "kind": "cultivar",
@@ -710,253 +956,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "why-valued",
         "label": "Why it is prized",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mushroom-tuo",
-    "slug": "mushroom-tuo",
-    "kind": "leaf_grade",
-    "label": "Mushroom tuo (jincha)",
-    "visibility": "public",
-    "nativeName": "紧茶",
-    "classOf": "puer",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2020-05-p5",
-      "wang-xin-panchen-2016",
-      "wikipedia-puer",
-      "wikipedia-zh-puer"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A tuo with a stem",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "wikipedia-puer",
-          "wikipedia-zh-puer"
-        ]
-      },
-      {
-        "key": "panchen-story",
-        "label": "The Panchen Lama's tea",
-        "sourceIds": [
-          "wang-xin-panchen-2016"
-        ]
-      },
-      {
-        "key": "tibet",
-        "label": "Made for Tibet",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2020-05-p5"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "muzha",
-    "slug": "muzha",
-    "kind": "tea_area",
-    "label": "Muzha",
-    "visibility": "public",
-    "nativeName": "木柵",
-    "parentId": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "wikipedia-zh-zhang-naimiao"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Muzha is",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Tieguanyin came to Muzha",
-        "sourceIds": []
-      },
-      {
-        "key": "grandson-story",
-        "label": "The grandfather and the grandson",
-        "sourceIds": [
-          "wikipedia-zh-zhang-naimiao"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "The tea Muzha is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "visiting",
-        "label": "Visiting the tea hills",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Muzha on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "muzha-tie-guan-yin",
-    "slug": "muzha-tie-guan-yin",
-    "kind": "tea_type",
-    "label": "Muzha Tie Guan Yin",
-    "visibility": "public",
-    "nativeName": "木柵鐵觀音",
-    "parentId": "oolong",
-    "madeIn": [
-      "muzha"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "ncmb-muzha-1997",
-      "ncmb-muzha-zhengcong",
-      "taiwan-tea-news-tieguanyin-2025",
-      "wikipedia-zh-taiwan-tieguanyin"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The dark one",
-        "sourceIds": [
-          "ncmb-muzha-1997",
-          "ncmb-muzha-zhengcong"
-        ]
-      },
-      {
-        "key": "twelve-bushes-story",
-        "label": "Twelve bushes in the rock",
-        "sourceIds": [
-          "ncmb-muzha-1997",
-          "taiwan-tea-news-tieguanyin-2025",
-          "wikipedia-zh-taiwan-tieguanyin"
-        ]
-      },
-      {
-        "key": "mayor-story",
-        "label": "The mayor opens the hills",
-        "sourceIds": [
-          "taiwan-tea-news-tieguanyin-2025"
-        ]
-      },
-      {
-        "key": "what-is-left",
-        "label": "What is in the packet",
-        "sourceIds": [
-          "ncmb-muzha-1997",
-          "wikipedia-zh-taiwan-tieguanyin"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "myanmar",
-    "slug": "myanmar",
-    "kind": "major_region",
-    "label": "Myanmar",
-    "visibility": "public",
-    "nativeName": "မြန်မာ",
-    "leaf": "green",
-    "sourceIds": [
-      "myanmar-tea-shops-2024",
-      "wikipedia-lahpet-2026"
-    ],
-    "sections": [
-      {
-        "key": "lahpet-story",
-        "label": "The country that eats its tea",
-        "sourceIds": [
-          "myanmar-tea-shops-2024",
-          "wikipedia-lahpet-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "naka",
-    "slug": "naka",
-    "kind": "tea_area",
-    "label": "Naka",
-    "visibility": "public",
-    "nativeName": "那卡",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15",
-      "global-tea-hut-2018-03-p45",
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A Lahu village on Mengsong",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04"
-        ]
-      },
-      {
-        "key": "mengsong-mountain",
-        "label": "Mengsong, and which Mengsong",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15",
-          "wang-xishuangbanna-metabolomics-2026"
-        ]
-      },
-      {
-        "key": "trees",
-        "label": "Small leaves on rocky ground",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Bamboo tubes and tribute",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "school-story",
-        "label": "Six hours to school, with tea to trade",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "against-neighbours",
-        "label": "The fragrant one",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p04",
-          "global-tea-hut-2018-03-p15",
-          "global-tea-hut-2018-03-p45"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why no two trees match",
-        "sourceIds": [
-          "assamica-ancient-trees-plant-diversity-2024",
-          "global-tea-hut-2018-03-p04"
-        ]
       }
     ]
   }

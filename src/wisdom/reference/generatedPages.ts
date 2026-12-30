@@ -1495,6 +1495,68 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "baiying-mountain",
+      "slug": "baiying-mountain",
+      "kind": "tea_area",
+      "label": "Baiying Mountain",
+      "nativeName": "白莺山",
+      "parentId": "lincang",
+      "leaf": "sheng",
+      "sourceIds": [
+        "sohu-baiying-character-2017",
+        "sohu-baiying-museum-2023",
+        "sohu-baiying-village-2022"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Baiying Mountain is",
+          "text": "Baiying Mountain is in Manwan, in Yunxian county, in the north of Lincang. It stands on the west side of the Lancang river, and across the water are the Wuliang mountains. The old tea grows between about 1,800 and 2,300 metres, around the houses and along the edges of the fields. Clouds sit on the mountain for half the year.",
+          "sourceIds": [
+            "sohu-baiying-museum-2023"
+          ]
+        },
+        {
+          "key": "bride-tree-story",
+          "label": "The tree he gave her",
+          "text": "Baiying tea is gentle. It smells of flowers and fruit, there is hardly any bitterness, and it isn’t rough at all.\n\nPeople here put tea into everything that matters. They scatter it on the ground before they build a house, lay it under the foundation and hang it from the roof beam when the frame goes up. When a man asks to marry someone, he sends tea.\n\nOne young man had nothing else to send. This was more than sixty years ago, they say, and his family was poor. But they had one big tea tree. So he gave her that. He promised that if she married him, every coin the tree’s leaves brought in would be hers, to spend however she wanted.\n\nSixty years later the tea from that one tree sold for 9,800 yuan.",
+          "sourceIds": [
+            "sohu-baiying-character-2017"
+          ]
+        },
+        {
+          "key": "eagle-name-legend",
+          "label": "The war with the eagles",
+          "text": "Baiying means white warbler. Most people will tell you it’s for the white birds and the white cloud.\n\nThere is a better story. It used to be White Eagle Mountain, because white eagles roosted here, so many that the trees looked as if they were in bloom. Then the eagles began taking the villagers’ chickens, and the villagers went to war with them.\n\nIn Chinese the eagle and the warbler are both called ying. So people changed the one character in the name for the other. Little by little the eagles disappeared.",
+          "sourceIds": [
+            "sohu-baiying-character-2017"
+          ]
+        },
+        {
+          "key": "twelve-kinds",
+          "label": "Twelve kinds of tea tree on one hill",
+          "text": "Most famous mountains have one kind of tea tree. This one has twelve, and the villagers have a name for each: black strip, white bud, vine, willow leaf and more. The oldest kind they call benshan, which means from this mountain. The story is that people went into the forest to pick wild tea and brought some of it home to plant, and all the rest grew out of that over time.\n\nAt a tea meeting in Lincang in 2006, experts called it the one place found so far where you can watch wild tea turn into garden tea, step by step, on the same hillside.",
+          "sourceIds": [
+            "sohu-baiying-museum-2023"
+          ]
+        },
+        {
+          "key": "ergazi-name",
+          "label": "The tree called neither this nor that",
+          "text": "The most famous kind is called er gazi. In the local talk that is a person who is a bit off, neither one thing nor the other. The tree seems to have got the name because it is not quite wild and not quite tame.\n\nThe biggest of them is over ten metres tall. People say it is 2,800 years old, a number nobody has proved. In spring 2020 a buyer from Korea paid 500,000 yuan for the right to pick it, and got 56.5 kilos of fresh leaf.",
+          "sourceIds": []
+        },
+        {
+          "key": "temple-tea",
+          "label": "Tea for the temples",
+          "text": "More than a thousand years ago, when Dali was the capital of its own Buddhist kingdom, there was a temple on this mountain called Dahe, on the road the mules took. The tradition here is that its monks planted tea between their prayers and sent it out to other temples.",
+          "sourceIds": [
+            "sohu-baiying-village-2022"
+          ]
+        }
+      ]
+    },
+    {
       "id": "bamboo-tube",
       "slug": "bamboo-tube",
       "kind": "leaf_grade",
@@ -1652,6 +1714,60 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Chloroplast DNA passes down from the seed parent alone. A 2022 comparison of oolong bushes placed Ban Tian Yao on a small branch with Bai Ji Guan, the pale leaved Wuyi bush, within the wider group around Tie Luo Han. A Phoenix Mountain bush called Hong Yin sat beside Ban Tian Yao. That points to shared mother lines and does not say who was bred from whom.",
           "sourceIds": [
             "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bangwai",
+      "slug": "bangwai",
+      "kind": "tea_area",
+      "label": "Bangwai",
+      "nativeName": "邦崴",
+      "parentId": "pu-er-city-yunnan",
+      "leaf": "sheng",
+      "sourceIds": [
+        "sina-bangwai-picking-2019",
+        "sina-old-tea-kings-2013",
+        "sina-tea-stamps-2022",
+        "sohu-bangwai-2016",
+        "sohu-tea-king-trees-2021"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Bangwai is",
+          "text": "Bangwai is a village in Fudong township, in the north of Lancang county, on the slopes above the Lancang river. Three counties meet here: Lancang, Shuangjiang and Jinggu. The people are mostly Han and Lahu. Tea grows between 1,900 and 2,300 metres, and the old trees stand around the hamlets, some in groves and some alone. The village counts about 110 hectares of old garden.",
+          "sourceIds": [
+            "sohu-bangwai-2016"
+          ]
+        },
+        {
+          "key": "chop-down-story",
+          "label": "The tree she was going to chop down",
+          "text": "Bangwai tea comes on strong. The scent is high and it lasts, the back of the tongue gets a little bitterness, and then the sweetness takes over.\n\nIn 1991 a tea man called He Shihua was at a trade meeting in Kunming when someone from the Lancang tea factory told him about a tree. It was so big, the man said, that you could land a helicopter on it.\n\nAs soon as he got home he went to look. The tree stood in the Wei family’s garden, nearly twelve metres tall. He measured it, picked up fallen flowers and seed pods, and asked the woman of the house, Zhao Yunhua, how old it was. She said it had been exactly this big when she was a little girl.\n\nIt was also in the way. It gave the family a little over five kilos of tea a year and spoiled everything they planted under it. “When spring tea is over we’re going to chop it down,” she told him. “We can’t get anything to eat.”\n\nHe Shihua was horrified. He told her what she had, and then went to the village head, the village’s Party leader and the township office, one after another, and begged them to make protecting it a village rule. That December the trade bureau in Simao bought the tree for 5,000 yuan.\n\nSix years later it was on a postage stamp. China printed more than thirty million of them.",
+          "sourceIds": [
+            "sina-tea-stamps-2022",
+            "sohu-bangwai-2016",
+            "sohu-tea-king-trees-2021"
+          ]
+        },
+        {
+          "key": "between-wild-and-garden",
+          "label": "Neither wild nor tame",
+          "text": "What excited people was that the tree didn’t fit. Its flowers, fruit and seeds look like those of a wild tea tree. Its buds and young shoots look like garden tea, and it is good to drink. In October 1992 experts met to discuss it and called it a tree on the way from one to the other.\n\nThey put its age at about 1,000 years. Sellers now often say 1,700. It is still picked. On 28 March 2019 the whole tree gave 29.4 kilos of fresh leaf.",
+          "sourceIds": [
+            "sina-bangwai-picking-2019",
+            "sina-old-tea-kings-2013",
+            "sohu-bangwai-2016"
+          ]
+        },
+        {
+          "key": "who-had-it",
+          "label": "Who had it before",
+          "text": "Wang Jiudi was 92 when she was asked about the tree. She remembered that it first belonged to a Lahu man called Tie Baba, who sold it to the Wei family. She had worked for the Weis when she was young, and she said the tea from it was very good.",
+          "sourceIds": [
+            "sohu-tea-king-trees-2021"
           ]
         }
       ]
@@ -3939,6 +4055,62 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "dehong",
+      "slug": "dehong",
+      "kind": "major_region",
+      "label": "Dehong",
+      "nativeName": "德宏",
+      "parentId": "yunnan",
+      "leaf": "sheng",
+      "sourceIds": [
+        "global-tea-hut-2017-08-p21",
+        "people-deang-and-tea-2018"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Dehong is",
+          "text": "Dehong is the far western corner of Yunnan, with Myanmar on the other side of a border 500 kilometres long. The name is Dai, and means the land below the Nu river. Dai, Jingpo, Achang, De’ang, Lisu, Wa and Han people live here. The tea is wild and old large leaf trees in the high mountains, and newer gardens lower down that grow mostly for red tea.",
+          "sourceIds": [
+            "global-tea-hut-2017-08-p21"
+          ]
+        },
+        {
+          "key": "tea-ancestors-legend",
+          "label": "The people who come from tea leaves",
+          "text": "The old tea trees of Dehong stand deep in the forest, one beside a cardamom, another right up against a banyan. They are so tall that pickers lean a plank against the first fork and run up it.\n\nThe De’ang, who planted many of them, say they come from a tree like that.\n\nBefore there were any people, there was an old tea tree in the sky, and it wanted to live on the earth. So the god of wisdom tested it. He sent a storm that broke its trunk and tore off 102 leaves. As they spun in the wind, the odd ones turned into 51 clever young men and the even ones into 51 beautiful young women. They became couples, and went through ten thousand and one hardships together.\n\nWhen it was over, fifty couples flew home to the sky. The youngest girl was ready to go too. But she wore a belt of flowers around her waist, and her husband had hold of it and wouldn’t let go. She couldn’t fly. So the two of them stayed, and they were the first De’ang.\n\nDe’ang women still wear hoops around their waists. And when a child needs protecting, an aunt sews a bracelet of red cloth, with seven tea leaves and seven grains of sticky rice inside.",
+          "sourceIds": [
+            "global-tea-hut-2017-08-p21",
+            "people-deang-and-tea-2018"
+          ]
+        },
+        {
+          "key": "tea-invitation",
+          "label": "An invitation made of tea",
+          "text": "When a De’ang village has a festival, it doesn’t send a letter. It sends a little tea, folded up in red paper into a three-cornered packet. Whoever gets it, the whole village comes.\n\nThere is a smaller one for growing up. One day the leader of the young people brings you a small packet of tea. That’s how you know you are an adult, and that you are allowed to go courting.",
+          "sourceIds": [
+            "people-deang-and-tea-2018"
+          ]
+        },
+        {
+          "key": "buried-sour-tea",
+          "label": "Tea you bury and then eat",
+          "text": "The De’ang also eat their tea. The young leaves are boiled and dried in the air, wrapped in palm leaves and put in a pit somewhere high and dry, with stones on top so the rain can’t get in. When it’s dug up it’s sour. You can eat it with salt, nuts, chilli and ginger, or chew it just as it is.",
+          "sourceIds": [
+            "global-tea-hut-2017-08-p21"
+          ]
+        },
+        {
+          "key": "roadside-tea",
+          "label": "Tea left out for strangers",
+          "text": "A tea writer travelling here a few years ago found tea waiting by the road for anyone who came past. At a bus stop on top of a mountain it was in an old clay pot. At a village crossroads somebody had put it in paint buckets.",
+          "sourceIds": [
+            "global-tea-hut-2017-08-p21"
+          ]
+        }
+      ]
+    },
+    {
       "id": "dian-hong",
       "slug": "dian-hong",
       "kind": "tea_type",
@@ -4150,6 +4322,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds. That DNA passes down from the seed parent, so it follows the mother line. Dong Fang Hong paired most closely with another bush, You Hua Xiang, and not with the sample called Song Zhong. That name covers several old trees that need not be close kin, and the result fits with that. The genomes were very alike across all 30, so the pairing is a hint and not a proof.",
           "sourceIds": [
             "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dongguo",
+      "slug": "dongguo",
+      "kind": "tea_area",
+      "label": "Dongguo",
+      "nativeName": "懂过",
+      "parentId": "mengku-township-lincang",
+      "leaf": "sheng",
+      "sourceIds": [
+        "sohu-dongguo-2022",
+        "sohu-dongguo-old-gardens-2019"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Dongguo is",
+          "text": "Dongguo is a village in the hills west of Mengku, in Lincang, at about 1,750 metres and 19 kilometres from the town. It is the largest village on that side of the valley. Its best known hamlet is Molie, which is hard to reach. The tea from there costs the most, and people call it Little Bingdao.",
+          "sourceIds": [
+            "sohu-dongguo-2022"
+          ]
+        },
+        {
+          "key": "liquor-story",
+          "label": "The gardens that went for liquor",
+          "text": "Dongguo starts out bitter, and it’s strong. Then the bitterness turns, and the sweetness stays for a long time. The leaf is small for this valley, and people call it the Mengku tea that is least like Mengku tea.\n\nMost of the old trees were planted by Lahu families. Until the early 1800s nobody else lived here.\n\nThe Lahu liked a strong drink, but they didn’t make it. The Han families who moved in did. So a Lahu farmer would trade a piece of his tea garden for liquor, and later another piece. The gardens changed hands that way until there was no land left. The families who had lost theirs moved away and started again somewhere else.\n\nThe name sounds like a love story. In Chinese, dong guo looks like “I understood, once.” The people who tell this story hear something else in it: understand the past. Don’t drink what your grandparents planted.\n\nIt’s tea people who tell it. The Lahu may tell it differently.",
+          "sourceIds": [
+            "sohu-dongguo-2022",
+            "sohu-dongguo-old-gardens-2019"
+          ]
+        },
+        {
+          "key": "who-stayed",
+          "label": "The families who stayed",
+          "text": "Not everyone left. About twenty Lahu families still live in Dongguo, and theirs were here hundreds of years before the others. In the inner hamlet everyone is Han now, but the big old tea grove there was planted by the Lahu.",
+          "sourceIds": [
+            "sohu-dongguo-old-gardens-2019"
           ]
         }
       ]
@@ -10144,6 +10356,60 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Li Shan on a label",
           "text": "Li Shan on a label is a trade place name, and its edges are not fixed. Neighbouring high ground, such as Fu Shou Shan farm and the gardens near Da Yu Ling, is sometimes sold as Li Shan and sometimes under its own name. Some sellers say a tea sold as Li Shan should come from above 2,000 metres, but this is not a common rule. A label that says Li Shan but gives no garden, height or harvest season does not say much beyond the general area.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "lianghe",
+      "slug": "lianghe",
+      "kind": "tea_area",
+      "label": "Lianghe",
+      "nativeName": "梁河",
+      "parentId": "dehong",
+      "leaf": "green",
+      "sourceIds": [
+        "global-tea-hut-2017-08-p21",
+        "sohu-huilong-2018",
+        "sohu-lianghe-travel-2023",
+        "thepaper-huilong-feast-2021",
+        "thepaper-puchuan-tea-2020",
+        "zhwiki-dachang-township-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Lianghe is",
+          "text": "Lianghe is a county in the north of Dehong, next to Tengchong in the far west of Yunnan. It is the only county in Dehong that doesn’t touch the border with Myanmar. Its best known tea is Huilong, a green tea from the hills of Dachang. There are old tea trees here too, many of them at heights between 1,500 and 2,200 metres.",
+          "sourceIds": [
+            "sohu-huilong-2018",
+            "sohu-lianghe-travel-2023"
+          ]
+        },
+        {
+          "key": "poppy-story",
+          "label": "Pull up the poppies, plant tea",
+          "text": "Huilong is a green tea dried in a hot pan. It smells of roast chestnuts, and it’s strong without being harsh.\n\nA hundred years ago the crop to grow around here was opium. Tea trees were chopped down all over Dehong to make room for poppies.\n\nIn 1941 a young farmer from Dachang called Sun Chaoqin went to a tea growing class over in Tengchong. He came home with one basket of tea seed and planted it at the hamlet of Huilong, on a piece of ground about a fifth the size of a football field.\n\nThree years later Lianghe got a new man in charge, Feng Weide. His father had been planting tea along the Longchuan river since 1912. Feng had more than thirty mule loads of tea seed brought in. He wrote a little book, Simple Talks on Growing Tea, printed 500 copies and gave them to the village heads. In August 1945 he put up a notice telling everyone to give up opium and plant tea. Then he bought a slope next to Huilong and planted one himself.\n\nIt took a while. The last of the poppies were only banned in 1954. By 2017 Lianghe had more than 3,500 hectares of tea.",
+          "sourceIds": [
+            "global-tea-hut-2017-08-p21",
+            "sohu-huilong-2018",
+            "thepaper-puchuan-tea-2020"
+          ]
+        },
+        {
+          "key": "huilong-name-story",
+          "label": "The tea that had no name",
+          "text": "In December 1956 people from both sides of the border came together for a big celebration. China’s premier, Zhou Enlai, was there, and he served the Burmese prime minister, Ba Swe, some of the local tea.\n\nAfterwards he asked what it was and where it came from. One of the province’s leaders told him it was the pan-dried tea from Huilong hamlet in Dachang. “Huilong village, Huilong tea,” said Zhou. “Good tea!”\n\nThe news got back to Dachang, and it has been called Huilong tea ever since.",
+          "sourceIds": [
+            "zhwiki-dachang-township-2026"
+          ]
+        },
+        {
+          "key": "tea-feast",
+          "label": "The feast made of tea",
+          "text": "In Huilong they also cook with it. A whole chicken is rubbed with young tea leaves for half an hour, then stuffed with them and wrapped in pepper leaves. Pork ribs are soaked in tea before they are fried. Quail eggs are boiled in it, and fresh leaves are fried in egg batter until they look like little fish.",
+          "sourceIds": [
+            "thepaper-huilong-feast-2021"
+          ]
         }
       ]
     },
@@ -20321,6 +20587,44 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "xiaohusai",
+      "slug": "xiaohusai",
+      "kind": "tea_area",
+      "label": "Xiaohusai",
+      "nativeName": "小户赛",
+      "parentId": "mengku-township-lincang",
+      "leaf": "sheng",
+      "sourceIds": [
+        "sohu-xiaohusai-2022"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Xiaohusai is",
+          "text": "Xiaohusai is part of Gongnong village in Mengku, in Lincang, high on the western side of the valley under Mengku’s big snow mountain. It is three hamlets in a row, two of them Lahu and one Han, with a little over 200 families. Bulang people lived here before any of them, and are thought to have planted the first tea.",
+          "sourceIds": [
+            "sohu-xiaohusai-2022"
+          ]
+        },
+        {
+          "key": "rivers-story",
+          "label": "The rivers that saved the trees",
+          "text": "Xiaohusai is soft and sweet. It smells of honey and is hardly bitter at all, and people who love Bingdao say this is the tea that comes closest to it.\n\nThe wild tea forest is only two kilometres behind the houses, but the cliffs are so steep that nobody goes up this way. Two streams come down from it. The villagers call them Tea Mountain Ditch and Tea Mountain River, and the names are so old that no one knows who gave them.\n\nEvery road into Xiaohusai has to cross water. From June to September the rivers rose, and neither people nor mules could get through. Even trucks couldn’t get in. It made life hard. It also meant that when the old gardens elsewhere were being cut back and replanted, it went much more slowly here.\n\nSo the old trees are still standing, in front of the houses and behind them. You can’t tell if the village was built inside the tea or the tea was planted inside the village. Walk for three hours and you still haven’t reached the end of it.",
+          "sourceIds": [
+            "sohu-xiaohusai-2022"
+          ]
+        },
+        {
+          "key": "han-arrive",
+          "label": "Rice and liquor for a hillside",
+          "text": "For a long time everyone here was Lahu. Then, somewhere between 1821 and 1850, a Han man called Chen Zhongde came over from the village across the river with his family and put up a bamboo hut about a kilometre away. Others followed.\n\nThey had no tea. They worked in the Lahu fields and helped build the Lahu houses, and the two got on well. When they wanted gardens of their own, they carried rice and liquor to the Lahu headmen, and were given the right to clear a slope. They burned it off and planted it.",
+          "sourceIds": [
+            "sohu-xiaohusai-2022"
+          ]
+        }
+      ]
+    },
+    {
       "id": "xigui",
       "slug": "xigui",
       "kind": "tea_area",
@@ -26611,6 +26915,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.thepaper.cn/newsDetail_forward_22773700"
     },
     {
+      "sourceId": "people-deang-and-tea-2018",
+      "publisher": "People’s Daily Overseas Edition",
+      "publisherRoleLabel": "Newspaper",
+      "title": "The De’ang and tea, by a De’ang writer",
+      "author": "",
+      "publishedDate": "2018-01-06",
+      "url": "https://paper.people.com.cn/rmrbhwb/html/2018-01/06/content_1828093.htm"
+    },
+    {
       "sourceId": "peoples-daily-an-cha-2019",
       "publisher": "People’s Daily Overseas Edition",
       "publisherRoleLabel": "History feature",
@@ -27124,6 +27437,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://blog.sina.com.cn/s/blog_1730c0e8c0102zgnv.html"
     },
     {
+      "sourceId": "sina-bangwai-picking-2019",
+      "publisher": "Sina News",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The Bangwai king tree is picked, 2019",
+      "author": "",
+      "publishedDate": "2019-03-28",
+      "url": "https://k.sina.cn/article_2653397301_9e27a13500100dz5x.html"
+    },
+    {
       "sourceId": "sina-bingdao-origins",
       "publisher": "Sina Blog",
       "publisherRoleLabel": "Tea writer",
@@ -27313,6 +27635,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vaih.html"
     },
     {
+      "sourceId": "sina-old-tea-kings-2013",
+      "publisher": "Spring City Evening News, on Sina Blog",
+      "publisherRoleLabel": "Newspaper",
+      "title": "The old tea kings of Yunnan",
+      "author": "",
+      "publishedDate": "2013-02-20",
+      "url": "https://blog.sina.com.cn/s/blog_48dbe8570102eb08.html"
+    },
+    {
       "sourceId": "sina-palace-puer",
       "publisher": "Sina Blog",
       "publisherRoleLabel": "Tea writer",
@@ -27347,6 +27678,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2013-05-29",
       "url": "https://blog.sina.com.cn/s/blog_6748e7fe0101dmym.html"
+    },
+    {
+      "sourceId": "sina-tea-stamps-2022",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Stamp collector",
+      "title": "The tea stamps of 8 April 1997",
+      "author": "",
+      "publishedDate": "2022-04-08",
+      "url": "https://blog.sina.com.cn/s/blog_c0ea7bf30102z55x.html"
     },
     {
       "sourceId": "sina-tiger-alley-2009",
@@ -27457,6 +27797,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.sohu.com/a/486753228_99926623"
     },
     {
+      "sourceId": "sohu-baiying-character-2017",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "What Baiying tea is like",
+      "author": "",
+      "publishedDate": "2017-11-03",
+      "url": "https://www.sohu.com/a/202159929_398249"
+    },
+    {
+      "sourceId": "sohu-baiying-museum-2023",
+      "publisher": "Lincang Today, on Sohu",
+      "publisherRoleLabel": "Local news",
+      "title": "Baiying Mountain, a museum of old tea",
+      "author": "",
+      "publishedDate": "2023-11-06",
+      "url": "https://www.sohu.com/a/734246937_121123807"
+    },
+    {
+      "sourceId": "sohu-baiying-village-2022",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Travel guide",
+      "title": "Baiying Mountain village",
+      "author": "",
+      "publishedDate": "2022-02-12",
+      "url": "https://www.sohu.com/a/522379754_121123807"
+    },
+    {
       "sourceId": "sohu-bamboo-tea-2016",
       "publisher": "Sohu",
       "publisherRoleLabel": "Tea writer",
@@ -27464,6 +27831,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2016-10-21",
       "url": "https://www.sohu.com/a/116795142_388929"
+    },
+    {
+      "sourceId": "sohu-bangwai-2016",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Bangwai, home of the tea king tree",
+      "author": "",
+      "publishedDate": "2016-12-30",
+      "url": "https://www.sohu.com/a/123045414_388929"
     },
     {
       "sourceId": "sohu-butter-tea-legend-2022",
@@ -27509,6 +27885,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021-03-12",
       "url": "https://www.sohu.com/a/455342935_100247524"
+    },
+    {
+      "sourceId": "sohu-dongguo-2022",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Dongguo, sweet after bitter",
+      "author": "",
+      "publishedDate": "2022-08-22",
+      "url": "https://www.sohu.com/a/578902662_120865726"
+    },
+    {
+      "sourceId": "sohu-dongguo-old-gardens-2019",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Mengku’s tea places: Dongguo",
+      "author": "",
+      "publishedDate": "2019-09-09",
+      "url": "https://www.sohu.com/a/339889011_822855"
     },
     {
       "sourceId": "sohu-farmhouse-liubao-2017",
@@ -27655,6 +28049,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.sohu.com/a/775856882_121894856"
     },
     {
+      "sourceId": "sohu-huilong-2018",
+      "publisher": "Yunnan television news, on Sohu",
+      "publisherRoleLabel": "Regional news",
+      "title": "Huilong tea of Lianghe",
+      "author": "",
+      "publishedDate": "2018-08-09",
+      "url": "https://www.sohu.com/a/246134606_248772"
+    },
+    {
       "sourceId": "sohu-human-puer-2019",
       "publisher": "Sohu",
       "publisherRoleLabel": "Book extract",
@@ -27779,6 +28182,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2022-08-03",
       "url": "https://www.sohu.com/a/570444880_120671058"
+    },
+    {
+      "sourceId": "sohu-lianghe-travel-2023",
+      "publisher": "Minzu Times, on Sohu",
+      "publisherRoleLabel": "Regional newspaper",
+      "title": "A visit to Lianghe",
+      "author": "",
+      "publishedDate": "2023-12-11",
+      "url": "https://www.sohu.com/a/743144233_100121976"
     },
     {
       "sourceId": "sohu-lingyun-2022",
@@ -27952,6 +28364,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://m.sohu.com/a/816323772_121276577/"
     },
     {
+      "sourceId": "sohu-tea-king-trees-2021",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "How Yunnan’s tea king trees were found",
+      "author": "",
+      "publishedDate": "2021-11-18",
+      "url": "https://m.sohu.com/a/501907918_121124792/"
+    },
+    {
       "sourceId": "sohu-tea-notes-bingdao-2023",
       "publisher": "Sohu",
       "publisherRoleLabel": "Tea writer",
@@ -28049,6 +28470,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2016-01-22",
       "url": "https://m.sohu.com/n/435524222/"
+    },
+    {
+      "sourceId": "sohu-xiaohusai-2022",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Why Xiaohusai is compared with Bingdao",
+      "author": "",
+      "publishedDate": "2022-12-08",
+      "url": "https://www.sohu.com/a/615044734_100297486"
     },
     {
       "sourceId": "sohu-xigui-tuancha-2017",
@@ -28447,6 +28877,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://m.thepaper.cn/newsDetail_forward_9943531"
     },
     {
+      "sourceId": "thepaper-huilong-feast-2021",
+      "publisher": "Dehong news, on The Paper",
+      "publisherRoleLabel": "Local news",
+      "title": "The Huilong tea feast",
+      "author": "",
+      "publishedDate": "2021-08-31",
+      "url": "https://www.thepaper.cn/newsDetail_forward_14291822"
+    },
+    {
       "sourceId": "thepaper-mao-letter-2019",
       "publisher": "Jiangxi Daily, on The Paper",
       "publisherRoleLabel": "Letter, with notes",
@@ -28454,6 +28893,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2019-10-12",
       "url": "https://www.thepaper.cn/newsDetail_forward_4662837"
+    },
+    {
+      "sourceId": "thepaper-puchuan-tea-2020",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Local government",
+      "title": "Tea in Puchuan, Tengchong",
+      "author": "",
+      "publishedDate": "2020-04-23",
+      "url": "https://www.thepaper.cn/newsDetail_forward_7130137"
     },
     {
       "sourceId": "thepaper-red-eight-zhong-2021",
@@ -31145,6 +31593,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E6%B8%85%E8%8E%B1%E5%BA%9C"
+    },
+    {
+      "sourceId": "zhwiki-dachang-township-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Dachang township",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-hans/%E5%A4%A7%E5%8E%82%E4%B9%A1"
     },
     {
       "sourceId": "zhwiki-dianhong",

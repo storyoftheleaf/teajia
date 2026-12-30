@@ -191,6 +191,169 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "baiying-mountain:bride-tree-story",
+    "pageId": "baiying-mountain",
+    "sectionKey": "bride-tree-story",
+    "label": "The tree he gave her",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baiying Mountain: The tree he gave her",
+    "text": "Baiying tea is gentle. It smells of flowers and fruit, there is hardly any bitterness, and it isn’t rough at all.\n\nPeople here put tea into everything that matters. They scatter it on the ground before they build a house, lay it under the foundation and hang it from the roof beam when the frame goes up. When a man asks to marry someone, he sends tea.\n\nOne young man had nothing else to send. This was more than sixty years ago, they say, and his family was poor. But they had one big tea tree. So he gave her that. He promised that if she married him, every coin the tree’s leaves brought in would be hers, to spend however she wanted.\n\nSixty years later the tea from that one tree sold for 9,800 yuan.",
+    "sourceIds": [
+      "sohu-baiying-character-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "baiying-mountain:eagle-name-legend",
+    "pageId": "baiying-mountain",
+    "sectionKey": "eagle-name-legend",
+    "label": "The war with the eagles",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白鹰",
+        "pinyin": "bái yīng",
+        "gloss": "white eagle"
+      },
+      {
+        "original": "白莺",
+        "pinyin": "bái yīng",
+        "gloss": "white warbler"
+      }
+    ],
+    "rev": 1,
+    "scope": "Baiying Mountain: The war with the eagles",
+    "text": "Baiying means white warbler. Most people will tell you it’s for the white birds and the white cloud.\n\nThere is a better story. It used to be White Eagle Mountain, because white eagles roosted here, so many that the trees looked as if they were in bloom. Then the eagles began taking the villagers’ chickens, and the villagers went to war with them.\n\nIn Chinese the eagle and the warbler are both called ying. So people changed the one character in the name for the other. Little by little the eagles disappeared.",
+    "sourceIds": [
+      "sohu-baiying-character-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "baiying-mountain:ergazi-name",
+    "pageId": "baiying-mountain",
+    "sectionKey": "ergazi-name",
+    "label": "The tree called neither this nor that",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [
+      {
+        "original": "二嘎子",
+        "pinyin": "èr gāzi",
+        "gloss": "neither one thing nor the other"
+      }
+    ],
+    "rev": 1,
+    "scope": "Baiying Mountain: The tree called neither this nor that",
+    "text": "The most famous kind is called er gazi. In the local talk that is a person who is a bit off, neither one thing nor the other. The tree seems to have got the name because it is not quite wild and not quite tame.\n\nThe biggest of them is over ten metres tall. People say it is 2,800 years old, a number nobody has proved. In spring 2020 a buyer from Korea paid 500,000 yuan for the right to pick it, and got 56.5 kilos of fresh leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "baiying-mountain:temple-tea",
+    "pageId": "baiying-mountain",
+    "sectionKey": "temple-tea",
+    "label": "Tea for the temples",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baiying Mountain: Tea for the temples",
+    "text": "More than a thousand years ago, when Dali was the capital of its own Buddhist kingdom, there was a temple on this mountain called Dahe, on the road the mules took. The tradition here is that its monks planted tea between their prayers and sent it out to other temples.",
+    "sourceIds": [
+      "sohu-baiying-village-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "baiying-mountain:twelve-kinds",
+    "pageId": "baiying-mountain",
+    "sectionKey": "twelve-kinds",
+    "label": "Twelve kinds of tea tree on one hill",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [
+      {
+        "original": "本山茶",
+        "pinyin": "běnshān chá",
+        "gloss": "tea from this mountain"
+      },
+      {
+        "original": "黑条子",
+        "pinyin": "hēi tiáozi",
+        "gloss": "black strip"
+      },
+      {
+        "original": "白芽子",
+        "pinyin": "bái yázi",
+        "gloss": "white bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Baiying Mountain: Twelve kinds of tea tree on one hill",
+    "text": "Most famous mountains have one kind of tea tree. This one has twelve, and the villagers have a name for each: black strip, white bud, vine, willow leaf and more. The oldest kind they call benshan, which means from this mountain. The story is that people went into the forest to pick wild tea and brought some of it home to plant, and all the rest grew out of that over time.\n\nAt a tea meeting in Lincang in 2006, experts called it the one place found so far where you can watch wild tea turn into garden tea, step by step, on the same hillside.",
+    "sourceIds": [
+      "sohu-baiying-museum-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "baiying-mountain:where-it-is",
+    "pageId": "baiying-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Baiying Mountain is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baiying Mountain: Where Baiying Mountain is",
+    "text": "Baiying Mountain is in Manwan, in Yunxian county, in the north of Lincang. It stands on the west side of the Lancang river, and across the water are the Wuliang mountains. The old tea grows between about 1,800 and 2,300 metres, around the houses and along the edges of the fields. Clouds sit on the mountain for half the year.",
+    "sourceIds": [
+      "sohu-baiying-museum-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bamboo-tube:aroma-why",
     "pageId": "bamboo-tube",
     "sectionKey": "aroma-why",
@@ -523,6 +686,124 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "bangwai:between-wild-and-garden",
+    "pageId": "bangwai",
+    "sectionKey": "between-wild-and-garden",
+    "label": "Neither wild nor tame",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bangwai",
+        "bangwei"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Bangwai: Neither wild nor tame",
+    "text": "What excited people was that the tree didn’t fit. Its flowers, fruit and seeds look like those of a wild tea tree. Its buds and young shoots look like garden tea, and it is good to drink. In October 1992 experts met to discuss it and called it a tree on the way from one to the other.\n\nThey put its age at about 1,000 years. Sellers now often say 1,700. It is still picked. On 28 March 2019 the whole tree gave 29.4 kilos of fresh leaf.",
+    "sourceIds": [
+      "sina-bangwai-picking-2019",
+      "sina-old-tea-kings-2013",
+      "sohu-bangwai-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bangwai:chop-down-story",
+    "pageId": "bangwai",
+    "sectionKey": "chop-down-story",
+    "label": "The tree she was going to chop down",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bangwai",
+        "bangwei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "何仕华",
+        "pinyin": "hé shìhuá",
+        "gloss": "He Shihua"
+      },
+      {
+        "original": "赵云花",
+        "pinyin": "zhào yúnhuā",
+        "gloss": "Zhao Yunhua"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bangwai: The tree she was going to chop down",
+    "text": "Bangwai tea comes on strong. The scent is high and it lasts, the back of the tongue gets a little bitterness, and then the sweetness takes over.\n\nIn 1991 a tea man called He Shihua was at a trade meeting in Kunming when someone from the Lancang tea factory told him about a tree. It was so big, the man said, that you could land a helicopter on it.\n\nAs soon as he got home he went to look. The tree stood in the Wei family’s garden, nearly twelve metres tall. He measured it, picked up fallen flowers and seed pods, and asked the woman of the house, Zhao Yunhua, how old it was. She said it had been exactly this big when she was a little girl.\n\nIt was also in the way. It gave the family a little over five kilos of tea a year and spoiled everything they planted under it. “When spring tea is over we’re going to chop it down,” she told him. “We can’t get anything to eat.”\n\nHe Shihua was horrified. He told her what she had, and then went to the village head, the village’s Party leader and the township office, one after another, and begged them to make protecting it a village rule. That December the trade bureau in Simao bought the tree for 5,000 yuan.\n\nSix years later it was on a postage stamp. China printed more than thirty million of them.",
+    "sourceIds": [
+      "sina-tea-stamps-2022",
+      "sohu-bangwai-2016",
+      "sohu-tea-king-trees-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bangwai:where-it-is",
+    "pageId": "bangwai",
+    "sectionKey": "where-it-is",
+    "label": "Where Bangwai is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bangwai",
+        "bangwei"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Bangwai: Where Bangwai is",
+    "text": "Bangwai is a village in Fudong township, in the north of Lancang county, on the slopes above the Lancang river. Three counties meet here: Lancang, Shuangjiang and Jinggu. The people are mostly Han and Lahu. Tea grows between 1,900 and 2,300 metres, and the old trees stand around the hamlets, some in groves and some alone. The village counts about 110 hectares of old garden.",
+    "sourceIds": [
+      "sohu-bangwai-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bangwai:who-had-it",
+    "pageId": "bangwai",
+    "sectionKey": "who-had-it",
+    "label": "Who had it before",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bangwai",
+        "bangwei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "王九娣",
+        "pinyin": "wáng jiǔdì",
+        "gloss": "Wang Jiudi"
+      },
+      {
+        "original": "铁巴巴",
+        "pinyin": "tiě bābā",
+        "gloss": "Tie Baba"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bangwai: Who had it before",
+    "text": "Wang Jiudi was 92 when she was asked about the tree. She remembered that it first belonged to a Lahu man called Tie Baba, who sold it to the Wei family. She had worked for the Weis when she was young, and she said the tea from it was very good.",
+    "sourceIds": [
+      "sohu-tea-king-trees-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "banzhang:history",
     "pageId": "banzhang",
     "sectionKey": "history",
@@ -672,268 +953,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "banzhang",
     "text": "Banzhang on a label is a market name, and it is not proof that the leaf came from the village. The village makes a small amount of tea, and its name sells at a high price, so fakes and blends are widely reported. Some cakes sold under a Banzhang name blend in leaf from other Bulang villages. Lao Banzhang, Xin Banzhang and the wider Banzhang name are three different claims, and a label rarely says which one is meant.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "banzhang:story",
-    "pageId": "banzhang",
-    "sectionKey": "story",
-    "label": "Land that was given",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "banzhang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老曼峨",
-        "pinyin": "lǎo màn é",
-        "gloss": "Lao Man’e"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "By the usual account, the Hani who tend the oldest trees at Lao Banzhang did not plant them. The village is said to be about five hundred years old, and some of its trees older than that.\n\nThey say that in 1476 a group of Hani came over from Gelanghe, looking for somewhere to live. The Bulang of a village called Lao Man’e were already here, with their tea. They gave the newcomers a piece of their land, trees and all. In return the Hani sent grain and other goods to Lao Man’e each year, a rent and a thank-you in one, and went on doing so until at least 1990.",
-    "sourceIds": [
-      "global-tea-hut-2019-03-p17"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "banzhang:where-it-is",
-    "pageId": "banzhang",
-    "sectionKey": "where-it-is",
-    "label": "Where Banzhang is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "banzhang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "班章",
-        "pinyin": "Bānzhāng",
-        "gloss": "Banzhang"
-      },
-      {
-        "original": "老班章",
-        "pinyin": "Lǎo Bānzhāng",
-        "gloss": "Old Banzhang"
-      },
-      {
-        "original": "新班章",
-        "pinyin": "Xīn Bānzhāng",
-        "gloss": "New Banzhang"
-      }
-    ],
-    "rev": 1,
-    "scope": "banzhang",
-    "text": "Banzhang is a group of tea villages inside Bulang Mountain, in the south of Menghai County in Xishuangbanna, Yunnan. The name covers more than one settlement. Lao Banzhang is the old village. Xin Banzhang is a separate village that grew out of it. Altitude is quoted differently from place to place, mostly between about 1,600 and 1,900 metres.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "basket-tea:basket-why",
-    "pageId": "basket-tea",
-    "sectionKey": "basket-why",
-    "label": "Why the weave matters",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "How a breathing package may affect ageing",
-    "text": "A basket is not a jar. Air and moisture can pass through the weave, so the tea follows the room it sits in, while a lining of bamboo leaf, standard in An tea, and a tight press slow the exchange. Containers do steer ageing. A 2026 study kept raw pu'er for three years in a pottery jar, an iron can, a carton, a wooden box and its own wrapping, and traced the differences in flavour mainly to the small climate inside each one. That trial had no basket in it, so the effect of the weave itself is still a reasonable guess and not a measurement.",
-    "sourceIds": [
-      "puerh-containers-2026",
-      "wikipedia-zh-an-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "basket-tea:definition",
-    "pageId": "basket-tea",
-    "sectionKey": "definition",
-    "label": "A package that is also the mould",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [
-      {
-        "original": "篓装",
-        "pinyin": "lou zhuang",
-        "gloss": "basket packed"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liu Bao",
-        "gloss": "dark tea of Guangxi"
-      },
-      {
-        "original": "六安茶",
-        "pinyin": "Liu An",
-        "gloss": "basket tea of Qimen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark teas sold and aged in their baskets",
-    "text": "Basket tea, lou zhuang, is dark tea pressed into a woven bamboo basket and kept in it. The basket shapes the tea, carries it and stays around it while it ages. Liu Bao from Guangxi and Liu An from Qimen are the two met most often, and Anhua in Hunan packs some of its dark tea this way too. The word names the package, so it says nothing about the age or quality of what is inside.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "basket-tea:history",
-    "pageId": "basket-tea",
-    "sectionKey": "history",
-    "label": "Packed for the boat",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu Bao's move to pressed baskets and river trade",
-    "text": "Loose leaf broke on the road and took up room. Liu Bao makers found that steaming the leaf and pressing it in fitted two and a half to five times as much into the same basket and saved it from crushing on the way to Guangdong, Hong Kong and Southeast Asia. The first stage was by raft along the river. Splashing water and hot sun kept the baskets damp and warm, and one Liu Bao writer credits that journey with starting the ageing.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p45",
-      "global-tea-hut-2017-12-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "basket-tea:making",
-    "pageId": "basket-tea",
-    "sectionKey": "making",
-    "label": "Steam, fill, press, rest",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Packing methods of Liu Bao and Liu An",
-    "text": "The leaf is steamed until soft, then tipped into the basket in layers, each pressed down before the next. For large Liu Bao baskets the aim is a firm outer wall and a slightly looser heart. The filled basket stands in a cool, airy place for about a week before it goes into storage. Liu An is pressed into small baskets lined with bamboo leaf, dried over hot coals, and tied together in blocks.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-12-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "basket-tea:notice",
-    "pageId": "basket-tea",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sensory and physical notes",
-    "text": "People often notice the scent of bamboo and lining leaf, leaf pressed in clumps that follow the weave, paper tickets tucked inside, and a mellow, woody character in old baskets that depends heavily on where they were stored.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "basket-tea:sizes",
-    "pageId": "basket-tea",
-    "sectionKey": "sizes",
-    "label": "From sixty kilograms to a few hundred grams",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Basket sizes and the difference from cased cakes",
-    "text": "Sizes run very wide. Old Liu Bao baskets could take 40 or 50 kilograms, and some reach 60; one kilogram baskets came later because the big ones were awkward to move. Liu An has always been small, traditionally about 500 grams and now often 250, tied in pairs and rows. Pu'er cakes are not basket tea in this sense, though a full case of them was often bound in a loose bamboo basket with a label.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-12-p41",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "batabata-cha:birudani-story",
-    "pageId": "batabata-cha",
-    "sectionKey": "birudani-story",
-    "label": "Come over, the tea is on",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "batabata"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蛭谷",
-        "pinyin": "birudani",
-        "gloss": "Birudani"
-      },
-      {
-        "original": "蓮如",
-        "pinyin": "rennyo",
-        "gloss": "Rennyo"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In Birudani, a hamlet of Asahi, you don’t whisk this tea alone. When there was a wedding, a birth or a day to remember someone who had died, the family put the pot on and called the neighbours in. Everyone brought their own bowl and whisk, and there were pickles and simmered vegetables to go with it.\n\nPeople say the monk Rennyo, who travelled here to preach in the 1400s, gathered villagers over the tea they were already drinking.\n\nFor a time nobody in the area made the leaf, and it had to come from outside. In 1989 people from the town learned to make it again. Many who live in Birudani now are old and on their own, and the tea still gets them round one table.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "batabata-cha:common-impressions",
-    "pageId": "batabata-cha",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "batabata"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice a soft foam, earth and wood, a little sweetness and almost no bitterness.",
     "sourceIds": [],
     "reviewState": "approved"
   }

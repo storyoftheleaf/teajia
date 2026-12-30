@@ -446,6 +446,256 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "baiying-mountain:bride-tree-story",
+    "pageId": "baiying-mountain",
+    "sectionKey": "bride-tree-story",
+    "label": "The tree he gave her",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baiying Mountain: The tree he gave her",
+    "text": "Baiying tea is gentle. It smells of flowers and fruit, there is hardly any bitterness, and it isn’t rough at all.\n\nPeople here put tea into everything that matters. They scatter it on the ground before they build a house, lay it under the foundation and hang it from the roof beam when the frame goes up. When a man asks to marry someone, he sends tea.\n\nOne young man had nothing else to send. This was more than sixty years ago, they say, and his family was poor. But they had one big tea tree. So he gave her that. He promised that if she married him, every coin the tree’s leaves brought in would be hers, to spend however she wanted.\n\nSixty years later the tea from that one tree sold for 9,800 yuan.",
+    "sourceIds": [
+      "sohu-baiying-character-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baiying Mountain: The tree he gave her",
+        "text": "Baiying tea is gentle. It smells of flowers and fruit, there is hardly any bitterness, and it isn’t rough at all.\n\nPeople here put tea into everything that matters. They scatter it on the ground before they build a house, lay it under the foundation and hang it from the roof beam when the frame goes up. When a man asks to marry someone, he sends tea.\n\nOne young man had nothing else to send. This was more than sixty years ago, they say, and his family was poor. But they had one big tea tree. So he gave her that. He promised that if she married him, every coin the tree’s leaves brought in would be hers, to spend however she wanted.\n\nSixty years later the tea from that one tree sold for 9,800 yuan.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": [
+          "EVIDENCE-DEF642C30D256C648D20AC3F",
+          "EVIDENCE-9098B4E78621E840E8378E08",
+          "EVIDENCE-FEB88BC647E4E9B1112F731A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "baiying-mountain:eagle-name-legend",
+    "pageId": "baiying-mountain",
+    "sectionKey": "eagle-name-legend",
+    "label": "The war with the eagles",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白鹰",
+        "pinyin": "bái yīng",
+        "gloss": "white eagle"
+      },
+      {
+        "original": "白莺",
+        "pinyin": "bái yīng",
+        "gloss": "white warbler"
+      }
+    ],
+    "rev": 1,
+    "scope": "Baiying Mountain: The war with the eagles",
+    "text": "Baiying means white warbler. Most people will tell you it’s for the white birds and the white cloud.\n\nThere is a better story. It used to be White Eagle Mountain, because white eagles roosted here, so many that the trees looked as if they were in bloom. Then the eagles began taking the villagers’ chickens, and the villagers went to war with them.\n\nIn Chinese the eagle and the warbler are both called ying. So people changed the one character in the name for the other. Little by little the eagles disappeared.",
+    "sourceIds": [
+      "sohu-baiying-character-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baiying Mountain: The war with the eagles",
+        "text": "Baiying means white warbler. Most people will tell you it’s for the white birds and the white cloud.\n\nThere is a better story. It used to be White Eagle Mountain, because white eagles roosted here, so many that the trees looked as if they were in bloom. Then the eagles began taking the villagers’ chickens, and the villagers went to war with them.\n\nIn Chinese the eagle and the warbler are both called ying. So people changed the one character in the name for the other. Little by little the eagles disappeared.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": [
+          "EVIDENCE-533DEBE2B6F2B88F3F9908FB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "baiying-mountain:ergazi-name",
+    "pageId": "baiying-mountain",
+    "sectionKey": "ergazi-name",
+    "label": "The tree called neither this nor that",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [
+      {
+        "original": "二嘎子",
+        "pinyin": "èr gāzi",
+        "gloss": "neither one thing nor the other"
+      }
+    ],
+    "rev": 1,
+    "scope": "Baiying Mountain: The tree called neither this nor that",
+    "text": "The most famous kind is called er gazi. In the local talk that is a person who is a bit off, neither one thing nor the other. The tree seems to have got the name because it is not quite wild and not quite tame.\n\nThe biggest of them is over ten metres tall. People say it is 2,800 years old, a number nobody has proved. In spring 2020 a buyer from Korea paid 500,000 yuan for the right to pick it, and got 56.5 kilos of fresh leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baiying Mountain: The tree called neither this nor that",
+        "text": "The most famous kind is called er gazi. In the local talk that is a person who is a bit off, neither one thing nor the other. The tree seems to have got the name because it is not quite wild and not quite tame.\n\nThe biggest of them is over ten metres tall. People say it is 2,800 years old, a number nobody has proved. In spring 2020 a buyer from Korea paid 500,000 yuan for the right to pick it, and got 56.5 kilos of fresh leaf.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "baiying-mountain:temple-tea",
+    "pageId": "baiying-mountain",
+    "sectionKey": "temple-tea",
+    "label": "Tea for the temples",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baiying Mountain: Tea for the temples",
+    "text": "More than a thousand years ago, when Dali was the capital of its own Buddhist kingdom, there was a temple on this mountain called Dahe, on the road the mules took. The tradition here is that its monks planted tea between their prayers and sent it out to other temples.",
+    "sourceIds": [
+      "sohu-baiying-village-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baiying Mountain: Tea for the temples",
+        "text": "More than a thousand years ago, when Dali was the capital of its own Buddhist kingdom, there was a temple on this mountain called Dahe, on the road the mules took. The tradition here is that its monks planted tea between their prayers and sent it out to other temples.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": [
+          "EVIDENCE-EA16A0A08486DC747D493EF5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "baiying-mountain:twelve-kinds",
+    "pageId": "baiying-mountain",
+    "sectionKey": "twelve-kinds",
+    "label": "Twelve kinds of tea tree on one hill",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [
+      {
+        "original": "本山茶",
+        "pinyin": "běnshān chá",
+        "gloss": "tea from this mountain"
+      },
+      {
+        "original": "黑条子",
+        "pinyin": "hēi tiáozi",
+        "gloss": "black strip"
+      },
+      {
+        "original": "白芽子",
+        "pinyin": "bái yázi",
+        "gloss": "white bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Baiying Mountain: Twelve kinds of tea tree on one hill",
+    "text": "Most famous mountains have one kind of tea tree. This one has twelve, and the villagers have a name for each: black strip, white bud, vine, willow leaf and more. The oldest kind they call benshan, which means from this mountain. The story is that people went into the forest to pick wild tea and brought some of it home to plant, and all the rest grew out of that over time.\n\nAt a tea meeting in Lincang in 2006, experts called it the one place found so far where you can watch wild tea turn into garden tea, step by step, on the same hillside.",
+    "sourceIds": [
+      "sohu-baiying-museum-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baiying Mountain: Twelve kinds of tea tree on one hill",
+        "text": "Most famous mountains have one kind of tea tree. This one has twelve, and the villagers have a name for each: black strip, white bud, vine, willow leaf and more. The oldest kind they call benshan, which means from this mountain. The story is that people went into the forest to pick wild tea and brought some of it home to plant, and all the rest grew out of that over time.\n\nAt a tea meeting in Lincang in 2006, experts called it the one place found so far where you can watch wild tea turn into garden tea, step by step, on the same hillside.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": [
+          "EVIDENCE-52675161B00D6ACD97B2C1F8",
+          "EVIDENCE-AB18BD76DF884E2736B789B9",
+          "EVIDENCE-87C53717D600DAFC00877CA4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "baiying-mountain:where-it-is",
+    "pageId": "baiying-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Baiying Mountain is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "baiying"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baiying Mountain: Where Baiying Mountain is",
+    "text": "Baiying Mountain is in Manwan, in Yunxian county, in the north of Lincang. It stands on the west side of the Lancang river, and across the water are the Wuliang mountains. The old tea grows between about 1,800 and 2,300 metres, around the houses and along the edges of the fields. Clouds sit on the mountain for half the year.",
+    "sourceIds": [
+      "sohu-baiying-museum-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baiying Mountain: Where Baiying Mountain is",
+        "text": "Baiying Mountain is in Manwan, in Yunxian county, in the north of Lincang. It stands on the west side of the Lancang river, and across the water are the Wuliang mountains. The old tea grows between about 1,800 and 2,300 metres, around the houses and along the edges of the fields. Clouds sit on the mountain for half the year.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": [
+          "EVIDENCE-E85AFDE20F3CDCB5CD517AC9",
+          "EVIDENCE-F1467ECE89B3962EF60FEA52"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bamboo-tube:aroma-why",
     "pageId": "bamboo-tube",
     "sectionKey": "aroma-why",
@@ -699,256 +949,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-komaen:leaf-story",
-    "pageId": "ban-komaen",
-    "sectionKey": "leaf-story",
-    "label": "Trees that may be older than the village",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 3,
-    "scope": "public Tea Wisdom page",
-    "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi women go up barefoot, or on bamboo ladders leaned into the branches, and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has measured them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nHistorians think the Phunoi came to Phongsali from the west only at the end of the 1700s. If the trees really are 400 years old, they were here first, and the people who pick them today found them waiting.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has measured them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      },
-      {
-        "rev": 3,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-komaen:phunoi-history",
-    "pageId": "ban-komaen",
-    "sectionKey": "phunoi-history",
-    "label": "The people who kept the border",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The kings of the lowlands wanted someone to watch the mountain passes, and the Phunoi took the work. Some scholars think that is what made them one people: guarding the same border, more than sharing the same forebears.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-komaen:tea-cigar",
-    "pageId": "ban-komaen",
-    "sectionKey": "tea-cigar",
-    "label": "Tea in the shape of a cigar",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Ban Komaen’s best known tea looks like something to smoke. The dried leaf is pushed tightly into a hollow stick of bamboo, and it comes out as a thin, dark, hard roll. Visitors call it a tea cigar.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-komaen:where-it-is",
-    "pageId": "ban-komaen",
-    "sectionKey": "where-it-is",
-    "label": "Where Ban Komaen is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-tian-yao:definition",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "definition",
-    "label": "What Ban Tian Yao is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [
-      {
-        "original": "半天腰",
-        "pinyin": "ban tian yao",
-        "gloss": "halfway to the sky"
-      },
-      {
-        "original": "三花峰",
-        "pinyin": "san hua feng",
-        "gloss": "Three Flower Peak"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, kind of plant and original site.",
-    "text": "Ban Tian Yao is one of the named bushes of the Wuyi Mountains, grown for rock oolong. The name means halfway up the sky and describes its home, partway up Sanhua Peak. You will also see it written with other characters that sound alike, and one of them turns the waist of the sky into a sky sprite. A legend has a bird dropping the first seed on the cliff.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, kind of plant and original site.",
-        "text": "Ban Tian Yao is one of the named bushes of the Wuyi Mountains, grown for rock oolong. The name means halfway up the sky and describes its home, partway up Sanhua Peak. You will also see it written with other characters that sound alike, and one of them turns the waist of the sky into a sky sprite. A legend has a bird dropping the first seed on the cliff.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p30 opened; spellings and legend in 3 places",
-        "evidenceIds": [
-          "EVIDENCE-E9EE0F2944E7A49A1EEE8D27"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-tian-yao:leaf-why",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "leaf-why",
-    "label": "A catechin that stands out",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fresh second leaf in one 2018 study; no claim about finished tea.",
-    "text": "Among fourteen Wuyi cultivars grown in the same area under the same care, Ban Tian Yao stood apart in one measure. A 2018 study found it richest in a methylated catechin called EGCG3″Me, at 12.05 mg per gram of leaf. Three others, Tie Luo Han, Bai Ji Guan and Jin Feng Huang, had 6 to 7 mg, and Bei Dou and Que She had next to none. A methylated catechin is the familiar green tea compound EGCG with one small carbon group added. Since the ground and the farming were shared, the authors put differences like this down mostly to the plant itself. They measured fresh leaf, before any making or roasting.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fresh second leaf in one 2018 study; no claim about finished tea.",
-        "text": "Among fourteen Wuyi cultivars grown in the same area under the same care, Ban Tian Yao stood apart in one measure. A 2018 study found it richest in a methylated catechin called EGCG3″Me, at 12.05 mg per gram of leaf. Three others, Tie Luo Han, Bai Ji Guan and Jin Feng Huang, had 6 to 7 mg, and Bei Dou and Que She had next to none. A methylated catechin is the familiar green tea compound EGCG with one small carbon group added. Since the ground and the farming were shared, the authors put differences like this down mostly to the plant itself. They measured fresh leaf, before any making or roasting.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chen 2018 text and Table 2 opened, all figures checked",
-        "evidenceIds": [
-          "EVIDENCE-0861A432ED0A551A8D7424F6",
-          "EVIDENCE-3926B2C53DDF76FE3BF24F5C",
-          "EVIDENCE-B4234306F041885C837C7B62"
-        ]
       }
     ],
     "pageVisibility": "public"

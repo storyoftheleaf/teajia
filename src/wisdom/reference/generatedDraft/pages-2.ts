@@ -421,6 +421,63 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "baiying-mountain",
+    "slug": "baiying-mountain",
+    "kind": "tea_area",
+    "label": "Baiying Mountain",
+    "visibility": "public",
+    "nativeName": "白莺山",
+    "parentId": "lincang",
+    "leaf": "sheng",
+    "sourceIds": [
+      "sohu-baiying-character-2017",
+      "sohu-baiying-museum-2023",
+      "sohu-baiying-village-2022"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Baiying Mountain is",
+        "sourceIds": [
+          "sohu-baiying-museum-2023"
+        ]
+      },
+      {
+        "key": "bride-tree-story",
+        "label": "The tree he gave her",
+        "sourceIds": [
+          "sohu-baiying-character-2017"
+        ]
+      },
+      {
+        "key": "eagle-name-legend",
+        "label": "The war with the eagles",
+        "sourceIds": [
+          "sohu-baiying-character-2017"
+        ]
+      },
+      {
+        "key": "twelve-kinds",
+        "label": "Twelve kinds of tea tree on one hill",
+        "sourceIds": [
+          "sohu-baiying-museum-2023"
+        ]
+      },
+      {
+        "key": "ergazi-name",
+        "label": "The tree called neither this nor that",
+        "sourceIds": []
+      },
+      {
+        "key": "temple-tea",
+        "label": "Tea for the temples",
+        "sourceIds": [
+          "sohu-baiying-village-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bamboo-tube",
     "slug": "bamboo-tube",
     "kind": "leaf_grade",
@@ -566,6 +623,57 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Its family on the mother side",
         "sourceIds": [
           "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bangwai",
+    "slug": "bangwai",
+    "kind": "tea_area",
+    "label": "Bangwai",
+    "visibility": "public",
+    "nativeName": "邦崴",
+    "parentId": "pu-er-city-yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "sina-bangwai-picking-2019",
+      "sina-old-tea-kings-2013",
+      "sina-tea-stamps-2022",
+      "sohu-bangwai-2016",
+      "sohu-tea-king-trees-2021"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Bangwai is",
+        "sourceIds": [
+          "sohu-bangwai-2016"
+        ]
+      },
+      {
+        "key": "chop-down-story",
+        "label": "The tree she was going to chop down",
+        "sourceIds": [
+          "sina-tea-stamps-2022",
+          "sohu-bangwai-2016",
+          "sohu-tea-king-trees-2021"
+        ]
+      },
+      {
+        "key": "between-wild-and-garden",
+        "label": "Neither wild nor tame",
+        "sourceIds": [
+          "sina-bangwai-picking-2019",
+          "sina-old-tea-kings-2013",
+          "sohu-bangwai-2016"
+        ]
+      },
+      {
+        "key": "who-had-it",
+        "label": "Who had it before",
+        "sourceIds": [
+          "sohu-tea-king-trees-2021"
         ]
       }
     ]
@@ -846,116 +954,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "in-hsinchu",
         "label": "Beipu and the rest of Hsinchu",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ben-shan",
-    "slug": "ben-shan",
-    "kind": "cultivar",
-    "label": "Ben Shan",
-    "visibility": "public",
-    "nativeName": "本山",
-    "growsIn": "anxi",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4",
-      "guo-tieguanyin-benshan-2019",
-      "hong-benshan-2023",
-      "hu-oolong-spectra-2022",
-      "wang-snp-pedigree-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Ben Shan, the close relative",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "guo-tieguanyin-benshan-2019",
-          "hu-oolong-spectra-2022"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "A child of Tie Guan Yin",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4",
-          "wang-snp-pedigree-2022"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "What 45 letters can and cannot say",
-        "sourceIds": [
-          "wang-snp-pedigree-2022"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "How to tell the two bushes apart",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4",
-          "guo-tieguanyin-benshan-2019"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "What it is made into",
-        "sourceIds": [
-          "guo-tieguanyin-benshan-2019",
-          "hong-benshan-2023"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "guo-tieguanyin-benshan-2019",
-          "hong-benshan-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "benifuki",
-    "slug": "benifuki",
-    "kind": "cultivar",
-    "label": "Benifuki",
-    "visibility": "public",
-    "nativeName": "べにふうき",
-    "growsIn": "kagoshima-prefecture",
-    "leaf": "red",
-    "sourceIds": [
-      "benifuki-catechins-2019",
-      "seimei-genome-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Benifuki is",
-        "sourceIds": [
-          "benifuki-catechins-2019"
-        ]
-      },
-      {
-        "key": "red-tea-history",
-        "label": "A red tea that began with a trip to India",
-        "sourceIds": []
-      },
-      {
-        "key": "catechins-why",
-        "label": "The methylated catechins",
-        "sourceIds": [
-          "benifuki-catechins-2019"
-        ]
-      },
-      {
-        "key": "family",
-        "label": "Where it sits among Japanese plants",
-        "sourceIds": [
-          "seimei-genome-2024"
-        ]
       }
     ]
   }

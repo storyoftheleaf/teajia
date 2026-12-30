@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-golden-needle-2013",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Where Golden Needle White Lotus came from",
+    "author": "",
+    "publishedDate": "2013-12-27",
+    "url": "https://blog.sina.com.cn/s/blog_49d2ecbc0101i0ul.html"
+  },
+  {
+    "sourceId": "sina-gu-hua-cha-2015",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "What grain flower tea is",
+    "author": "",
+    "publishedDate": "2015-10-18",
+    "url": "https://blog.sina.com.cn/s/blog_142b3c34a0102w2kr.html"
+  },
+  {
     "sourceId": "sina-huang-pian-2017",
     "publisher": "Sina News",
     "publisherRoleLabel": "Tea writer",
@@ -113,6 +131,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vaih.html"
   },
   {
+    "sourceId": "sina-old-tea-kings-2013",
+    "publisher": "Spring City Evening News, on Sina Blog",
+    "publisherRoleLabel": "Newspaper",
+    "title": "The old tea kings of Yunnan",
+    "author": "",
+    "publishedDate": "2013-02-20",
+    "url": "https://blog.sina.com.cn/s/blog_48dbe8570102eb08.html"
+  },
+  {
     "sourceId": "sina-palace-puer",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -147,6 +174,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2013-05-29",
     "url": "https://blog.sina.com.cn/s/blog_6748e7fe0101dmym.html"
+  },
+  {
+    "sourceId": "sina-tea-stamps-2022",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Stamp collector",
+    "title": "The tea stamps of 8 April 1997",
+    "author": "",
+    "publishedDate": "2022-04-08",
+    "url": "https://blog.sina.com.cn/s/blog_c0ea7bf30102z55x.html"
   },
   {
     "sourceId": "sina-tiger-alley-2009",
@@ -257,6 +293,33 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/486753228_99926623"
   },
   {
+    "sourceId": "sohu-baiying-character-2017",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "What Baiying tea is like",
+    "author": "",
+    "publishedDate": "2017-11-03",
+    "url": "https://www.sohu.com/a/202159929_398249"
+  },
+  {
+    "sourceId": "sohu-baiying-museum-2023",
+    "publisher": "Lincang Today, on Sohu",
+    "publisherRoleLabel": "Local news",
+    "title": "Baiying Mountain, a museum of old tea",
+    "author": "",
+    "publishedDate": "2023-11-06",
+    "url": "https://www.sohu.com/a/734246937_121123807"
+  },
+  {
+    "sourceId": "sohu-baiying-village-2022",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Travel guide",
+    "title": "Baiying Mountain village",
+    "author": "",
+    "publishedDate": "2022-02-12",
+    "url": "https://www.sohu.com/a/522379754_121123807"
+  },
+  {
     "sourceId": "sohu-bamboo-tea-2016",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -264,6 +327,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2016-10-21",
     "url": "https://www.sohu.com/a/116795142_388929"
+  },
+  {
+    "sourceId": "sohu-bangwai-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Bangwai, home of the tea king tree",
+    "author": "",
+    "publishedDate": "2016-12-30",
+    "url": "https://www.sohu.com/a/123045414_388929"
   },
   {
     "sourceId": "sohu-butter-tea-legend-2022",
@@ -309,6 +381,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2021-03-12",
     "url": "https://www.sohu.com/a/455342935_100247524"
+  },
+  {
+    "sourceId": "sohu-dongguo-2022",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Dongguo, sweet after bitter",
+    "author": "",
+    "publishedDate": "2022-08-22",
+    "url": "https://www.sohu.com/a/578902662_120865726"
+  },
+  {
+    "sourceId": "sohu-dongguo-old-gardens-2019",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Mengku’s tea places: Dongguo",
+    "author": "",
+    "publishedDate": "2019-09-09",
+    "url": "https://www.sohu.com/a/339889011_822855"
   },
   {
     "sourceId": "sohu-farmhouse-liubao-2017",
@@ -455,6 +545,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/775856882_121894856"
   },
   {
+    "sourceId": "sohu-huilong-2018",
+    "publisher": "Yunnan television news, on Sohu",
+    "publisherRoleLabel": "Regional news",
+    "title": "Huilong tea of Lianghe",
+    "author": "",
+    "publishedDate": "2018-08-09",
+    "url": "https://www.sohu.com/a/246134606_248772"
+  },
+  {
     "sourceId": "sohu-human-puer-2019",
     "publisher": "Sohu",
     "publisherRoleLabel": "Book extract",
@@ -579,6 +678,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-08-03",
     "url": "https://www.sohu.com/a/570444880_120671058"
+  },
+  {
+    "sourceId": "sohu-lianghe-travel-2023",
+    "publisher": "Minzu Times, on Sohu",
+    "publisherRoleLabel": "Regional newspaper",
+    "title": "A visit to Lianghe",
+    "author": "",
+    "publishedDate": "2023-12-11",
+    "url": "https://www.sohu.com/a/743144233_100121976"
   },
   {
     "sourceId": "sohu-lingyun-2022",
@@ -752,6 +860,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://m.sohu.com/a/816323772_121276577/"
   },
   {
+    "sourceId": "sohu-tea-king-trees-2021",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "How Yunnan’s tea king trees were found",
+    "author": "",
+    "publishedDate": "2021-11-18",
+    "url": "https://m.sohu.com/a/501907918_121124792/"
+  },
+  {
     "sourceId": "sohu-tea-notes-bingdao-2023",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -786,122 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017-07-19",
     "url": "https://www.sohu.com/a/158445345_259312"
-  },
-  {
-    "sourceId": "sohu-three-bricks-2020",
-    "publisher": "A tea writer on Sohu",
-    "publisherRoleLabel": "Tea guide",
-    "title": "Fu brick, hua brick and black brick: what is the difference?",
-    "author": "",
-    "publishedDate": "2020-10-18",
-    "url": "https://www.sohu.com/a/425496692_120064958"
-  },
-  {
-    "sourceId": "sohu-tiger-hill-growers-2019",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Local history essay",
-    "title": "The flower growers of Tiger Hill who disappeared",
-    "author": "Liang Guoxiao",
-    "publishedDate": "2019-04-19",
-    "url": "https://www.sohu.com/a/308986803_799644"
-  },
-  {
-    "sourceId": "sohu-tuo-caravan-2020",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Company history",
-    "title": "Tuo cha, a child of the mule trains",
-    "author": "",
-    "publishedDate": "2020-01-06",
-    "url": "https://www.sohu.com/a/364999732_482413"
-  },
-  {
-    "sourceId": "sohu-weishan-ningxiang-2016",
-    "publisher": "Cunyou Net, on Sohu",
-    "publisherRoleLabel": "Local guide",
-    "title": "Weishan of Hunan",
-    "author": "",
-    "publishedDate": "2016-01-11",
-    "url": "https://www.sohu.com/a/53898363_365298"
-  },
-  {
-    "sourceId": "sohu-wenshan-tea-customs-2020",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Tea customs of Wenshan",
-    "author": "",
-    "publishedDate": "2020-10-08",
-    "url": "https://www.sohu.com/a/423267250_680727"
-  },
-  {
-    "sourceId": "sohu-white-tea-cakes-2017",
-    "publisher": "A tea seller’s notes, on Sohu",
-    "publisherRoleLabel": "Tea seller’s memoir",
-    "title": "Old white tea cakes you may not know",
-    "author": "",
-    "publishedDate": "2017-03-13",
-    "url": "https://www.sohu.com/a/128684978_394552"
-  },
-  {
-    "sourceId": "sohu-wuliang-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Wuliang Mountain and its old tea trees",
-    "author": "",
-    "publishedDate": "2016-01-22",
-    "url": "https://m.sohu.com/n/435524222/"
-  },
-  {
-    "sourceId": "sohu-xigui-tuancha-2017",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea merchant",
-    "title": "Walking into Xigui, a tasting",
-    "author": "",
-    "publishedDate": "2017-11-12",
-    "url": "https://m.sohu.com/a/203964407_712541/"
-  },
-  {
-    "sourceId": "sohu-yellow-tea-family-2019",
-    "publisher": "Tea Travel World, on Sohu",
-    "publisherRoleLabel": "Tea guide",
-    "title": "The yellow tea family, close cousins of green tea",
-    "author": "",
-    "publishedDate": "2019-04-10",
-    "url": "https://www.sohu.com/a/307046269_369603"
-  },
-  {
-    "sourceId": "sohu-yichang-yuanan-2016",
-    "publisher": "Yichang Tourism, on Sohu",
-    "publisherRoleLabel": "Travel guide",
-    "title": "What to eat and drink in Yuan’an",
-    "author": "",
-    "publishedDate": "2016-08-15",
-    "url": "https://www.sohu.com/a/110497198_377134"
-  },
-  {
-    "sourceId": "sohu-yiwu-villages-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Seven villages and eight hamlets of Yiwu",
-    "author": "",
-    "publishedDate": "2016-09-02",
-    "url": "https://m.sohu.com/n/467373626/"
-  },
-  {
-    "sourceId": "sohu-yixing-red-2020",
-    "publisher": "Purple Sand Knowledge, on Sohu",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Red tea in a purple sand pot, what the people of Dingshan like",
-    "author": "",
-    "publishedDate": "2020-02-13",
-    "url": "https://www.sohu.com/a/372738478_120257036"
-  },
-  {
-    "sourceId": "sohu-yongchun-foshou-2017",
-    "publisher": "Fudi Yanhuang, on Sohu",
-    "publisherRoleLabel": "Travel essay",
-    "title": "Yongchun Fo Shou",
-    "author": "",
-    "publishedDate": "2017-10-21",
-    "url": "https://www.sohu.com/a/199275563_488807"
   }
 ];

@@ -8,7 +8,7 @@
     "contact": "hello@teajia.com",
     "counts": {
       "cultivars": 110,
-      "regions": 210,
+      "regions": 215,
       "teaVarieties": 316,
       "producers": 10,
       "styles": 10,
@@ -215,6 +215,15 @@
       "climate": null
     },
     {
+      "id": "baiying-mountain",
+      "name": "Baiying Mountain",
+      "country": "China",
+      "province": "Yunnan",
+      "altitude": "1,800 to 2,300 metres",
+      "climate": null,
+      "description": "A mountain in Yunxian, Lincang, where twelve kinds of old tea tree grow together."
+    },
+    {
       "id": "ban-komaen",
       "name": "Ban Komaen",
       "country": "Laos",
@@ -222,6 +231,15 @@
       "altitude": "About 1,400 metres",
       "climate": null,
       "description": "A Phunoi village in Phongsali known for tall old tea trees that are climbed to be picked."
+    },
+    {
+      "id": "bangwai",
+      "name": "Bangwai",
+      "country": "China",
+      "province": "Yunnan",
+      "altitude": "1,900 to 2,300 metres",
+      "climate": null,
+      "description": "A village in Lancang with the old tea tree that stands between wild and garden tea."
     },
     {
       "id": "banzhang",
@@ -427,9 +445,10 @@
       "id": "dehong",
       "name": "Dehong",
       "country": "China",
-      "province": null,
+      "province": "Yunnan",
       "altitude": null,
-      "climate": null
+      "climate": null,
+      "description": "The western corner of Yunnan, on the border with Myanmar, home of the De’ang, who say they come from tea leaves."
     },
     {
       "id": "dimbula",
@@ -462,6 +481,15 @@
       "province": null,
       "altitude": null,
       "climate": null
+    },
+    {
+      "id": "dongguo",
+      "name": "Dongguo",
+      "country": "China",
+      "province": "Yunnan",
+      "altitude": "About 1,750 metres",
+      "climate": null,
+      "description": "A village in the hills west of Mengku whose tea is bitter first and sweet after."
     },
     {
       "id": "dongting-east-mountain",
@@ -904,6 +932,15 @@
       "province": null,
       "altitude": null,
       "climate": null
+    },
+    {
+      "id": "lianghe",
+      "name": "Lianghe",
+      "country": "China",
+      "province": "Yunnan",
+      "altitude": null,
+      "climate": null,
+      "description": "A county of Dehong known for Huilong, a green tea dried in a hot pan."
     },
     {
       "id": "lincang",
@@ -1682,6 +1719,15 @@
       "province": null,
       "altitude": null,
       "climate": null
+    },
+    {
+      "id": "xiaohusai",
+      "name": "Xiaohusai",
+      "country": "China",
+      "province": "Yunnan",
+      "altitude": null,
+      "climate": null,
+      "description": "Three hamlets under the snow mountain of Mengku, with old tea trees around the houses."
     },
     {
       "id": "xiapu-county-fujian",
