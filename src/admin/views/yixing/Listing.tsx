@@ -14,7 +14,7 @@ export function Listing({ board, pot, auth }: { board: Board; pot: Pot; auth: Au
   const item: InventoryItem = {
     id: pot.id, name: pot.listing.name, variant: pot.listing.name, type: 'Teaware', category: 'ware',
     year: '', origin: '', form: pot.listing.form, description: pot.listing.description ?? '', stock_g: 0, cost_price: '',
-    image: urls[0] ?? '', additionalImages: urls.slice(1), tags: [], teawareDetails: { mark: pot.listing.mark },
+    image: urls[0] ?? '', additionalImages: urls.slice(1), tags: [], teawareDetails: { mark: pot.id === 'pots-04' ? undefined : pot.listing.mark },
   };
   const decision = board.decisions[pot.id] ?? EMPTY;
   const matches = KINDS.filter(kind => kind !== 'shape' || !decision.confirmedShape)
@@ -26,6 +26,7 @@ export function Listing({ board, pot, auth }: { board: Board; pot: Pot; auth: Au
     label: labels.shape, value: shapeEvidenceName(confirmed), to: shapeEvidencePath(pot.id, confirmed, true),
   });
   const facts = [...linkedFacts, ...teawareFacts(item).filter(f => !linkedFacts.some(link => link.label === f.label))];
+  if (pot.id === 'pots-04') facts.push({ label: 'Inscription', value: '長樂 (Chánglè), “lasting joy”' });
   const reading = teawareReading({ ...item, description: '' }, null);
   const [opening, ...more] = item.description.trim().split(/\n\s*\n/);
   if (opening) reading.introduction = opening;

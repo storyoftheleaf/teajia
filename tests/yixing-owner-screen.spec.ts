@@ -340,3 +340,19 @@ test('shape library compares protected references with the current pot and prese
   await page.getByRole('link', { name: /Back to Yixing Wisdom/ }).click();
   await expect(page.getByRole('link', { name: 'Shape Library', exact: true })).toBeVisible();
 });
+
+test('Pot 04 alone shows its inscription without a general care statement', async ({ page }) => {
+  const target = { ...pot, id: 'pots-04', listing: { ...pot.listing, mark: 'Earlier reading' } };
+  const other = { ...pot, listing: { ...pot.listing, mark: 'Other stamp' } };
+  const writes: string[] = [];
+  await mockOwnerBoard(page, { pots: [target, other], writes });
+  await page.goto(base + '/pots-04/listing');
+  const inscription = page.getByText('長樂 (Chánglè), “lasting joy”', { exact: true });
+  await expect(inscription).toBeVisible();
+  await expect(page.getByText(/Earlier reading|Previous use & care|Most of our teapots/)).toHaveCount(0);
+  await page.goto(base + '/' + other.id + '/listing');
+  await expect(page.getByText('Other stamp', { exact: true })).toBeVisible();
+  await expect(inscription).toHaveCount(0);
+  await expect(page.getByText(/Previous use & care|Most of our teapots/)).toHaveCount(0);
+  expect(writes).toEqual([]);
+});
