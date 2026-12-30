@@ -5,6 +5,601 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "banzhang:story",
+    "pageId": "banzhang",
+    "sectionKey": "story",
+    "label": "Land that was given",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老曼峨",
+        "pinyin": "lǎo màn é",
+        "gloss": "Lao Man’e"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "By the usual account, the Hani who tend the oldest trees at Lao Banzhang did not plant them. The village is said to be about five hundred years old, and some of its trees older than that.\n\nThey say that in 1476 a group of Hani came over from Gelanghe, looking for somewhere to live. The Bulang of a village called Lao Man’e were already here, with their tea. They gave the newcomers a piece of their land, trees and all. In return the Hani sent grain and other goods to Lao Man’e each year, a rent and a thank-you in one, and went on doing so until at least 1990.",
+    "sourceIds": [
+      "global-tea-hut-2019-03-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "By the usual account, the Hani who tend the oldest trees at Lao Banzhang did not plant them. The village is said to be about five hundred years old, and some of its trees older than that.\n\nThey say that in 1476 a group of Hani came over from Gelanghe, looking for somewhere to live. The Bulang of a village called Lao Man’e were already here, with their tea. They gave the newcomers a piece of their land, trees and all. In return the Hani sent grain and other goods to Lao Man’e each year, a rent and a thank-you in one, and went on doing so until at least 1990.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-FECA06249D223249EC624001"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "banzhang:where-it-is",
+    "pageId": "banzhang",
+    "sectionKey": "where-it-is",
+    "label": "Where Banzhang is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "banzhang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "班章",
+        "pinyin": "Bānzhāng",
+        "gloss": "Banzhang"
+      },
+      {
+        "original": "老班章",
+        "pinyin": "Lǎo Bānzhāng",
+        "gloss": "Old Banzhang"
+      },
+      {
+        "original": "新班章",
+        "pinyin": "Xīn Bānzhāng",
+        "gloss": "New Banzhang"
+      }
+    ],
+    "rev": 1,
+    "scope": "banzhang",
+    "text": "Banzhang is a group of tea villages inside Bulang Mountain, in the south of Menghai County in Xishuangbanna, Yunnan. The name covers more than one settlement. Lao Banzhang is the old village. Xin Banzhang is a separate village that grew out of it. Altitude is quoted differently from place to place, mostly between about 1,600 and 1,900 metres.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "banzhang",
+        "text": "Banzhang is a group of tea villages inside Bulang Mountain, in the south of Menghai County in Xishuangbanna, Yunnan. The name covers more than one settlement. Lao Banzhang is the old village. Xin Banzhang is a separate village that grew out of it. Altitude is quoted differently from place to place, mostly between about 1,600 and 1,900 metres.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "basket-tea:basket-why",
+    "pageId": "basket-tea",
+    "sectionKey": "basket-why",
+    "label": "Why the weave matters",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How a breathing package may affect ageing",
+    "text": "A basket is not a jar. Air and moisture can pass through the weave, so the tea follows the room it sits in, while a lining of bamboo leaf, standard in An tea, and a tight press slow the exchange. Containers do steer ageing. A 2026 study kept raw pu'er for three years in a pottery jar, an iron can, a carton, a wooden box and its own wrapping, and traced the differences in flavour mainly to the small climate inside each one. That trial had no basket in it, so the effect of the weave itself is still a reasonable guess and not a measurement.",
+    "sourceIds": [
+      "puerh-containers-2026",
+      "wikipedia-zh-an-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How a breathing package may affect ageing",
+        "text": "A basket is not a jar. Air and moisture can pass through the weave, so the tea follows the room it sits in, while a lining of bamboo leaf, standard in An tea, and a tight press slow the exchange. Containers do steer ageing. A 2026 study kept raw pu'er for three years in a pottery jar, an iron can, a carton, a wooden box and its own wrapping, and traced the differences in flavour mainly to the small climate inside each one. That trial had no basket in it, so the effect of the weave itself is still a reasonable guess and not a measurement.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-BE8E332C2E77AA5609478327",
+          "EVIDENCE-79B26FC6B92315B6C23D634C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "basket-tea:definition",
+    "pageId": "basket-tea",
+    "sectionKey": "definition",
+    "label": "A package that is also the mould",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [
+      {
+        "original": "篓装",
+        "pinyin": "lou zhuang",
+        "gloss": "basket packed"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liu Bao",
+        "gloss": "dark tea of Guangxi"
+      },
+      {
+        "original": "六安茶",
+        "pinyin": "Liu An",
+        "gloss": "basket tea of Qimen"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dark teas sold and aged in their baskets",
+    "text": "Basket tea, lou zhuang, is dark tea pressed into a woven bamboo basket and kept in it. The basket shapes the tea, carries it and stays around it while it ages. Liu Bao from Guangxi and Liu An from Qimen are the two met most often, and Anhua in Hunan packs some of its dark tea this way too. The word names the package, so it says nothing about the age or quality of what is inside.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dark teas sold and aged in their baskets",
+        "text": "Basket tea, lou zhuang, is dark tea pressed into a woven bamboo basket and kept in it. The basket shapes the tea, carries it and stays around it while it ages. Liu Bao from Guangxi and Liu An from Qimen are the two met most often, and Anhua in Hunan packs some of its dark tea this way too. The word names the package, so it says nothing about the age or quality of what is inside.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-241EE9980F87FFB5D4BA6E43"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "basket-tea:history",
+    "pageId": "basket-tea",
+    "sectionKey": "history",
+    "label": "Packed for the boat",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu Bao's move to pressed baskets and river trade",
+    "text": "Loose leaf broke on the road and took up room. Liu Bao makers found that steaming the leaf and pressing it in fitted two and a half to five times as much into the same basket and saved it from crushing on the way to Guangdong, Hong Kong and Southeast Asia. The first stage was by raft along the river. Splashing water and hot sun kept the baskets damp and warm, and one Liu Bao writer credits that journey with starting the ageing.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p45",
+      "global-tea-hut-2017-12-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao's move to pressed baskets and river trade",
+        "text": "Loose leaf broke on the road and took up room. Liu Bao makers found that steaming the leaf and pressing it in fitted two and a half to five times as much into the same basket and saved it from crushing on the way to Guangdong, Hong Kong and Southeast Asia. The first stage was by raft along the river. Splashing water and hot sun kept the baskets damp and warm, and one Liu Bao writer credits that journey with starting the ageing.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-F9DD21CBE619A67AA8682CBA",
+          "EVIDENCE-4DBBE0D42C1B4A1CC0085530"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "basket-tea:making",
+    "pageId": "basket-tea",
+    "sectionKey": "making",
+    "label": "Steam, fill, press, rest",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Packing methods of Liu Bao and Liu An",
+    "text": "The leaf is steamed until soft, then tipped into the basket in layers, each pressed down before the next. For large Liu Bao baskets the aim is a firm outer wall and a slightly looser heart. The filled basket stands in a cool, airy place for about a week before it goes into storage. Liu An is pressed into small baskets lined with bamboo leaf, dried over hot coals, and tied together in blocks.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-12-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Packing methods of Liu Bao and Liu An",
+        "text": "The leaf is steamed until soft, then tipped into the basket in layers, each pressed down before the next. For large Liu Bao baskets the aim is a firm outer wall and a slightly looser heart. The filled basket stands in a cool, airy place for about a week before it goes into storage. Liu An is pressed into small baskets lined with bamboo leaf, dried over hot coals, and tied together in blocks.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-241EE9980F87FFB5D4BA6E43",
+          "EVIDENCE-9D09B14389A3319726DA3AFF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "basket-tea:notice",
+    "pageId": "basket-tea",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sensory and physical notes",
+    "text": "People often notice the scent of bamboo and lining leaf, leaf pressed in clumps that follow the weave, paper tickets tucked inside, and a mellow, woody character in old baskets that depends heavily on where they were stored.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sensory and physical notes",
+        "text": "People often notice the scent of bamboo and lining leaf, leaf pressed in clumps that follow the weave, paper tickets tucked inside, and a mellow, woody character in old baskets that depends heavily on where they were stored.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "basket-tea:sizes",
+    "pageId": "basket-tea",
+    "sectionKey": "sizes",
+    "label": "From sixty kilograms to a few hundred grams",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "basket-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Basket sizes and the difference from cased cakes",
+    "text": "Sizes run very wide. Old Liu Bao baskets could take 40 or 50 kilograms, and some reach 60; one kilogram baskets came later because the big ones were awkward to move. Liu An has always been small, traditionally about 500 grams and now often 250, tied in pairs and rows. Pu'er cakes are not basket tea in this sense, though a full case of them was often bound in a loose bamboo basket with a label.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-12-p41",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Basket sizes and the difference from cased cakes",
+        "text": "Sizes run very wide. Old Liu Bao baskets could take 40 or 50 kilograms, and some reach 60; one kilogram baskets came later because the big ones were awkward to move. Liu An has always been small, traditionally about 500 grams and now often 250, tied in pairs and rows. Pu'er cakes are not basket tea in this sense, though a full case of them was often bound in a loose bamboo basket with a label.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-4914C66AA6FEA2D79B1CFF40",
+          "EVIDENCE-F6AB4666403DF4530220CB32",
+          "EVIDENCE-7AE65D6775C328D44BF10E14"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "batabata-cha:birudani-story",
+    "pageId": "batabata-cha",
+    "sectionKey": "birudani-story",
+    "label": "Come over, the tea is on",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "batabata"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蛭谷",
+        "pinyin": "birudani",
+        "gloss": "Birudani"
+      },
+      {
+        "original": "蓮如",
+        "pinyin": "rennyo",
+        "gloss": "Rennyo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In Birudani, a hamlet of Asahi, you don’t whisk this tea alone. When there was a wedding, a birth or a day to remember someone who had died, the family put the pot on and called the neighbours in. Everyone brought their own bowl and whisk, and there were pickles and simmered vegetables to go with it.\n\nPeople say the monk Rennyo, who travelled here to preach in the 1400s, gathered villagers over the tea they were already drinking.\n\nFor a time nobody in the area made the leaf, and it had to come from outside. In 1989 people from the town learned to make it again. Many who live in Birudani now are old and on their own, and the tea still gets them round one table.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In Birudani, a hamlet of Asahi, you don’t whisk this tea alone. When there was a wedding, a birth or a day to remember someone who had died, the family put the pot on and called the neighbours in. Everyone brought their own bowl and whisk, and there were pickles and simmered vegetables to go with it.\n\nPeople say the monk Rennyo, who travelled here to preach in the 1400s, gathered villagers over the tea they were already drinking.\n\nFor a time nobody in the area made the leaf, and it had to come from outside. In 1989 people from the town learned to make it again. Many who live in Birudani now are old and on their own, and the tea still gets them round one table.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "batabata-cha:common-impressions",
+    "pageId": "batabata-cha",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "batabata"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice a soft foam, earth and wood, a little sweetness and almost no bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People often notice a soft foam, earth and wood, a little sweetness and almost no bitterness.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "batabata-cha:definition",
+    "pageId": "batabata-cha",
+    "sectionKey": "definition",
+    "label": "The tea named after a busy hand",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "batabata"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "バタバタ茶",
+        "pinyin": "batabata cha",
+        "gloss": "batabata tea"
+      },
+      {
+        "original": "五郎八茶碗",
+        "pinyin": "gorohachi chawan",
+        "gloss": "the small bowl it is whisked in"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Batabata is what Japanese says of someone rushing about. Here it is most likely the busy to and fro of two bamboo whisks, tied side by side, in a small bowl.\n\nThe tea is a dark one from Asahi, in Toyama, on the Sea of Japan. The leaf is picked in high summer, steamed and heaped up warm for about a month, then dried in the sun. It is boiled in a big pot, ladled into the bowl and whisked until it foams. Some people add a pinch of salt. The cup is brown, soft and earthy.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Batabata is what Japanese says of someone rushing about. Here it is most likely the busy to and fro of two bamboo whisks, tied side by side, in a small bowl.\n\nThe tea is a dark one from Asahi, in Toyama, on the Sea of Japan. The leaf is picked in high summer, steamed and heaped up warm for about a month, then dried in the sun. It is boiled in a big pot, ladled into the bowl and whisked until it foams. Some people add a pinch of salt. The cup is brown, soft and earthy.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bei-dou:definition",
+    "pageId": "bei-dou",
+    "sectionKey": "definition",
+    "label": "What Bei Dou is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bei-dou"
+    },
+    "terms": [
+      {
+        "original": "北斗一號",
+        "pinyin": "bei dou yi hao",
+        "gloss": "Northern Dipper Number 1"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and link to Da Hong Pao.",
+    "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37",
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and link to Da Hong Pao.",
+        "text": "Bei Dou, the Northern Dipper, is a Wuyi bush for rock oolong, also written Bei Dou Yi Hao, Northern Dipper Number 1. The name is that of a place inside the Wuyi park where cuttings were planted. They are described as taken straight from the old Da Hong Pao mother bushes, which are no longer picked, which would make Bei Dou the nearest an ordinary drinker comes to them.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both Global Tea Hut articles opened; agrees with live Da Hong Pao page",
+        "evidenceIds": [
+          "EVIDENCE-EB03AB69FE671920DDAE5BE4",
+          "EVIDENCE-EF4F56F76EED33B1126ADCC8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bei-dou:leaf-why",
+    "pageId": "bei-dou",
+    "sectionKey": "leaf-why",
+    "label": "A lean leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bei-dou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fresh leaf in one study; nothing about finished tea.",
+    "text": "A 2018 study took fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. In thirteen of them theanine, the amino acid tied to sweetness and savour, was the leading amino acid. Bei Dou was the exception, with more glutamate, 1.2 mg per gram, than theanine, 0.8 mg. Its free amino acids came to 3.11 mg per gram in all, the lowest of the fourteen, while its EGCG, at about 116 mg, was the second highest. Da Hong Pao, measured beside it as a separate cultivar, had about three times the theanine. This is raw leaf, and withering, shaking and roasting change it a great deal.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh leaf in one study; nothing about finished tea.",
+        "text": "A 2018 study took fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. In thirteen of them theanine, the amino acid tied to sweetness and savour, was the leading amino acid. Bei Dou was the exception, with more glutamate, 1.2 mg per gram, than theanine, 0.8 mg. Its free amino acids came to 3.11 mg per gram in all, the lowest of the fourteen, while its EGCG, at about 116 mg, was the second highest. Da Hong Pao, measured beside it as a separate cultivar, had about three times the theanine. This is raw leaf, and withering, shaking and roasting change it a great deal.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chen 2018 text and Table 2 opened, figures checked against table",
+        "evidenceIds": [
+          "EVIDENCE-C166E8F542248CAFBD979C3F",
+          "EVIDENCE-DD1174AE7871D1B061E1C603"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bei-dou:origin",
+    "pageId": "bei-dou",
+    "sectionKey": "origin",
+    "label": "Who planted it, and when",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bei-dou"
+    },
+    "terms": [
+      {
+        "original": "姚月明",
+        "pinyin": "yao yue ming",
+        "gloss": "Wuyi tea researcher"
+      }
+    ],
+    "rev": 1,
+    "scope": "Disagreement over date, person and identity.",
+    "text": "The accounts do not agree on the date or the hand. One has a farmer planting the cuttings in the 1970s. Others credit the Wuyi tea researcher Yao Yueming and place his work anywhere from the 1950s to the 1980s. The larger question is open too: some treat the bush as Da Hong Pao under another name, and others as a variety of its own that only shares the history.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Disagreement over date, person and identity.",
+        "text": "The accounts do not agree on the date or the hand. One has a farmer planting the cuttings in the 1970s. Others credit the Wuyi tea researcher Yao Yueming and place his work anywhere from the 1950s to the 1980s. The larger question is open too: some treat the bush as Da Hong Pao under another name, and others as a variety of its own that only shares the history.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Told as a disagreement; farmer account opened, Yao account in 3 search places",
+        "evidenceIds": [
+          "EVIDENCE-EE72A3038B5B5DC644D28ECC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "beipu:in-hsinchu",
+    "pageId": "beipu",
+    "sectionKey": "in-hsinchu",
+    "label": "Beipu and the rest of Hsinchu",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How Beipu relates to other Oriental Beauty areas and what a Beipu label does and does not say.",
+    "text": "Beipu is one place among several that make Oriental Beauty. Emei and Zhudong in Hsinchu, the Toufen area in Miaoli and parts of Taoyuan and New Taipei all grow it. A label that says Beipu names a township. A label that says Oriental Beauty names a style, which is not limited to Beipu.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How Beipu relates to other Oriental Beauty areas and what a Beipu label does and does not say.",
+        "text": "Beipu is one place among several that make Oriental Beauty. Emei and Zhudong in Hsinchu, the Toufen area in Miaoli and parts of Taoyuan and New Taipei all grow it. A label that says Beipu names a township. A label that says Oriental Beauty names a style, which is not limited to Beipu.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "beipu:known-for",
     "pageId": "beipu",
     "sectionKey": "known-for",
@@ -359,590 +954,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-E0CD346146A6BAB58DE74333",
           "EVIDENCE-DBBA87A5C71BEC94348E304F",
           "EVIDENCE-63323EE014E8DA24343243CB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "benifuki:catechins-why",
-    "pageId": "benifuki",
-    "sectionKey": "catechins-why",
-    "label": "The methylated catechins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benifuki"
-    },
-    "terms": [
-      {
-        "original": "べにふうき",
-        "pinyin": "Benifuki",
-        "gloss": "cultivar name; beni means red"
-      }
-    ],
-    "rev": 1,
-    "scope": "Compounds measured in the infusion; loss on oxidation agreed from institute pages",
-    "text": "Catechins are the main polyphenols of the tea leaf. Benifuki carries a form of the commonest one, EGCG, with an extra methyl group, a small carbon tag that Yabukita does not have. Its short name is EGCG3 Me. A 2019 study measured it beside the ordinary catechins and found that its level in the infusion rose as the harvests went on through the year. It survives in leaf that is steamed as green tea, and is lost when the leaf is oxidised into black tea, which is why the same bush leads two different lives.",
-    "sourceIds": [
-      "benifuki-catechins-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Compounds measured in the infusion; loss on oxidation agreed from institute pages",
-        "text": "Catechins are the main polyphenols of the tea leaf. Benifuki carries a form of the commonest one, EGCG, with an extra methyl group, a small carbon tag that Yabukita does not have. Its short name is EGCG3 Me. A 2019 study measured it beside the ordinary catechins and found that its level in the infusion rose as the harvests went on through the year. It survives in leaf that is steamed as green tea, and is lost when the leaf is oxidised into black tea, which is why the same bush leads two different lives.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Harvest rise quoted; loss in black tea stated by two national institute pages and a review",
-        "evidenceIds": [
-          "EVIDENCE-863A25C156382B55CB0B6244"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "benifuki:definition",
-    "pageId": "benifuki",
-    "sectionKey": "definition",
-    "label": "What Benifuki is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benifuki"
-    },
-    "terms": [
-      {
-        "original": "べにふうき",
-        "pinyin": "Benifuki",
-        "gloss": "cultivar name; beni means red"
-      },
-      {
-        "original": "べにほまれ",
-        "pinyin": "Benihomare",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Breeding, parents and uses",
-    "text": "Benifuki is a Japanese tea cultivar bred at Makurazaki in Kagoshima for black and partly oxidised tea, and released in 1993. Its mother, Benihomare, is of the large leaf Assam type; its father, a line called Makura Cd86, came from Darjeeling. So it sits apart from the small leaf plants behind most Japanese green tea. It is also picked and steamed as green tea, for the sake of one group of compounds.",
-    "sourceIds": [
-      "benifuki-catechins-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Breeding, parents and uses",
-        "text": "Benifuki is a Japanese tea cultivar bred at Makurazaki in Kagoshima for black and partly oxidised tea, and released in 1993. Its mother, Benihomare, is of the large leaf Assam type; its father, a line called Makura Cd86, came from Darjeeling. So it sits apart from the small leaf plants behind most Japanese green tea. It is also picked and steamed as green tea, for the sake of one group of compounds.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both parents quoted from the 2019 study; 1993 from the national institute pages",
-        "evidenceIds": [
-          "EVIDENCE-339708A8291D95A708A521ED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "benifuki:family",
-    "pageId": "benifuki",
-    "sectionKey": "family",
-    "label": "Where it sits among Japanese plants",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benifuki"
-    },
-    "terms": [
-      {
-        "original": "べにかおり",
-        "pinyin": "Benikaori",
-        "gloss": "red fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic grouping",
-    "text": "A 2024 genome study compared 26 tea varieties across their whole DNA. The Japanese green tea cultivars gathered into one tight group. Benifuki fell outside it, with Benikaori and Indo, plants that mix the small leaf and Assam kinds and suit black tea.",
-    "sourceIds": [
-      "seimei-genome-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic grouping",
-        "text": "A 2024 genome study compared 26 tea varieties across their whole DNA. The Japanese green tea cultivars gathered into one tight group. Benifuki fell outside it, with Benikaori and Indo, plants that mix the small leaf and Assam kinds and suit black tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; grouping and the three names quoted",
-        "evidenceIds": [
-          "EVIDENCE-99963A454E86BCFFCBE3916C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "benifuki:red-tea-history",
-    "pageId": "benifuki",
-    "sectionKey": "red-tea-history",
-    "label": "A red tea that began with a trip to India",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benifuki"
-    },
-    "terms": [
-      {
-        "original": "紅富貴",
-        "pinyin": "Benifuki",
-        "gloss": "red, wealth and honour"
-      },
-      {
-        "original": "多田元吉",
-        "pinyin": "Tada Motokichi",
-        "gloss": "the grower sent to India"
-      },
-      {
-        "original": "丸子",
-        "pinyin": "Mariko",
-        "gloss": "district of Shizuoka"
-      },
-      {
-        "original": "べにほまれ",
-        "pinyin": "Benihomare",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Beni is red. One way of writing the rest of the name uses the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea, black tea to most of the West, was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, just outside the city of Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Beni is red. The name is also written with the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, outside Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Beni is red. One way of writing the rest of the name uses the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea, black tea to most of the West, was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, just outside the city of Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "benihikari:definition",
-    "pageId": "benihikari",
-    "sectionKey": "definition",
-    "label": "What Benihikari is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benihikari"
-    },
-    "terms": [
-      {
-        "original": "べにひかり",
-        "pinyin": "Benihikari",
-        "gloss": "red light"
-      },
-      {
-        "original": "紅茶",
-        "pinyin": "kocha",
-        "gloss": "red tea, the tea called black in English"
-      },
-      {
-        "original": "べにかおり",
-        "pinyin": "Benikaori",
-        "gloss": "red fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, breeding, parents and growth",
-    "text": "Benihikari, red light, is a Japanese black tea cultivar bred at Makurazaki in Kagoshima and registered in 1969. The word beni, red, at the front of a Japanese cultivar name marks a plant bred for kocha, red tea. It was crossed from Benikaori, a plant with Assam blood, and Cn1, a plant of the Chinese kind. It buds late, stands cold well and was bred for its aroma.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, breeding, parents and growth",
-        "text": "Benihikari, red light, is a Japanese black tea cultivar bred at Makurazaki in Kagoshima and registered in 1969. The word beni, red, at the front of a Japanese cultivar name marks a plant bred for kocha, red tea. It was crossed from Benikaori, a plant with Assam blood, and Cn1, a plant of the Chinese kind. It buds late, stands cold well and was bred for its aroma.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1970 breeding paper abstract, study table and cultivar pages agree on cross and 1969",
-        "evidenceIds": [
-          "EVIDENCE-B791756844E5FC58FAF1BCEE",
-          "EVIDENCE-A2512E344F7EAC1F03D4A7DF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "benihikari:history",
-    "pageId": "benihikari",
-    "sectionKey": "history",
-    "label": "A plant for Japanese black tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "benihikari"
-    },
-    "terms": [
-      {
-        "original": "紅茶",
-        "pinyin": "kocha",
-        "gloss": "red tea, the tea called black in English"
-      }
-    ],
-    "rev": 1,
-    "scope": "Decline and revival of Japanese black tea",
-    "text": "Japan made a good deal of black tea until cheaper African and Indian tea took over the market in the 1960s. Benihikari was therefore registered just as the reason for breeding it was fading, and much of the black tea planting was given up. In recent years small growers have taken Japanese black tea up again, and Benihikari with it.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Decline and revival of Japanese black tea",
-        "text": "Japan made a good deal of black tea until cheaper African and Indian tea took over the market in the 1960s. Benihikari was therefore registered just as the reason for breeding it was fading, and much of the black tea planting was given up. In recent years small growers have taken Japanese black tea up again, and Benihikari with it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Decline quoted from Global Tea Hut; revival in 3 specialist places",
-        "evidenceIds": [
-          "EVIDENCE-270E30D97BEF90E29251D32C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun-qunti:breeding",
-    "pageId": "bi-luo-chun-qunti",
-    "sectionKey": "breeding",
-    "label": "A store for breeders",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bi-luo-chun-qunti"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Value of the population as germplasm.",
-    "text": "That spread is why breeders care about old seed gardens. A single bush with an early bud, a good shape or an unusual chemistry can be picked out and multiplied by cuttings, which is how Longjing 43 came out of the gardens of Hangzhou. The authors of the 2023 study call for these seed grown bushes to be collected, protected and studied. Once a mixed garden is replaced by one clone, the combinations in it are gone.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Value of the population as germplasm.",
-        "text": "That spread is why breeders care about old seed gardens. A single bush with an early bud, a good shape or an unusual chemistry can be picked out and multiplied by cuttings, which is how Longjing 43 came out of the gardens of Hangzhou. The authors of the 2023 study call for these seed grown bushes to be collected, protected and studied. Once a mixed garden is replaced by one clone, the combinations in it are gone.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Lei 2023 discussion opened",
-        "evidenceIds": [
-          "EVIDENCE-6D9A0990607C443579454B6B",
-          "EVIDENCE-4AB48C309CA561FD7A4C4DC1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun-qunti:definition",
-    "pageId": "bi-luo-chun-qunti",
-    "sectionKey": "definition",
-    "label": "What the Qunti is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bi-luo-chun-qunti"
-    },
-    "terms": [
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      },
-      {
-        "original": "洞庭山",
-        "pinyin": "dong ting shan",
-        "gloss": "Dongting mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the population is and where.",
-    "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023",
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the population is and where.",
-        "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chinese Wikipedia and Lei 2023 opened",
-        "evidenceIds": [
-          "EVIDENCE-864766BF14E0CD80DE9DC766",
-          "EVIDENCE-CB7B46CA1666A776F4BA4988"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun-qunti:spread-why",
-    "pageId": "bi-luo-chun-qunti",
-    "sectionKey": "spread-why",
-    "label": "How far apart the bushes are",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bi-luo-chun-qunti"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "95 sampled plants in one study.",
-    "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "95 sampled plants in one study.",
-        "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Lei 2023 results opened, caffeine and leaf length figures checked",
-        "evidenceIds": [
-          "EVIDENCE-7BCE4313591D8A8C5C55EA95",
-          "EVIDENCE-6D9A0990607C443579454B6B",
-          "EVIDENCE-A107D3D9F97257773F77D813"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:bushes-why",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "bushes-why",
-    "label": "The bushes are a crowd",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "群体小叶种",
-        "pinyin": "qunti xiaoye zhong",
-        "gloss": "mixed small leaf population"
-      }
-    ],
-    "rev": 1,
-    "scope": "Resequencing of 95 Dongting plants",
-    "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Resequencing of 95 Dongting plants",
-        "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; plant count, groups and gene exchange confirmed",
-        "evidenceIds": [
-          "EVIDENCE-51B160F8100583D99E2979D2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:common-impressions",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dongting style",
-    "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dongting style",
-        "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:definition",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "definition",
-    "label": "What Bi Luo Chun is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "碧螺春",
-        "pinyin": "bi luo chun",
-        "gloss": "green snail spring"
-      },
-      {
-        "original": "洞庭山",
-        "pinyin": "Dongting shan",
-        "gloss": "the Dongting hills of Lake Tai"
-      }
-    ],
-    "rev": 1,
-    "scope": "The type and its home",
-    "text": "Bi Luo Chun is a green tea of fine young shoots rolled into tight little spirals thick with white down. Its home is the Dongting hills, an eastern peninsula and a western island in Lake Tai at Suzhou, Jiangsu, not to be confused with the Dongting Lake of Hunan where Junshan yellow tea grows. The name reads as green snail spring: the colour, the curl and the season. It also serves as the name of a shape and method, so tea called Bi Luo Chun is made far from Suzhou.",
-    "sourceIds": [
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The type and its home",
-        "text": "Bi Luo Chun is a green tea of fine young shoots rolled into tight little spirals thick with white down. Its home is the Dongting hills, an eastern peninsula and a western island in Lake Tai at Suzhou, Jiangsu, not to be confused with the Dongting Lake of Hunan where Junshan yellow tea grows. The name reads as green snail spring: the colour, the curl and the season. It also serves as the name of a shape and method, so tea called Bi Luo Chun is made far from Suzhou.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Narrow and broad senses both on the cited page",
-        "evidenceIds": [
-          "EVIDENCE-78F089A4F300FE7F9C023702",
-          "EVIDENCE-F19F313D365A8D5A1306F6A4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:down-why",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "down-why",
-    "label": "What is in the white down",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毫香",
-        "pinyin": "hao xiang",
-        "gloss": "down aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Trichomes of one study sample, not Dongting tea",
-    "text": "The down is what the eye goes to first, and it is often credited with the scent of downy teas. A 2020 study froze fresh shoots, shook the hairs off and analysed them apart from the leaf. Most catechins, caffeine, amino acids and aroma compounds were far lower in the hairs: 26 of 34 aroma compounds, linalool among them, were more plentiful in the leaf, and theanine stood at about a sixth of the leaf's level. The down marks a young shoot, but the flavour lives mostly underneath it. The study did not test Dongting leaf.",
-    "sourceIds": [
-      "cao-trichomes-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Trichomes of one study sample, not Dongting tea",
-        "text": "The down is what the eye goes to first, and it is often credited with the scent of downy teas. A 2020 study froze fresh shoots, shook the hairs off and analysed them apart from the leaf. Most catechins, caffeine, amino acids and aroma compounds were far lower in the hairs: 26 of 34 aroma compounds, linalool among them, were more plentiful in the leaf, and theanine stood at about a sixth of the leaf's level. The down marks a young shoot, but the flavour lives mostly underneath it. The study did not test Dongting leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Method corrected from brushed to frozen and shaken; numbers confirmed",
-        "evidenceIds": [
-          "EVIDENCE-27BC215BE20A647A0CC741DA",
-          "EVIDENCE-9DEC9D3E68EDE5A5592A61DD"
         ]
       }
     ],

@@ -3,6 +3,172 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "asahi:parentage-why",
+    "pageId": "asahi",
+    "sectionKey": "parentage-why",
+    "label": "What DNA showed about its child",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "asahi"
+    },
+    "terms": [
+      {
+        "original": "展茗",
+        "pinyin": "Tenmyo",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Asahi as the likely father of Tenmyo",
+    "text": "Asahi is itself a parent. Tenmyo, a Kyoto plant for gyokuro and tencha, was raised from seed taken off a Samidori bush, so its mother was known and its father was not. A 2021 study compared short repeated stretches of DNA, the markers used to trace family lines, across 79 cultivars grown in Japan. Asahi fitted as the missing father, and when the test was widened to 41 markers nothing contradicted it. The two bushes had been planted side by side during the breeding work, in the hope that their tencha qualities would meet in the offspring.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "asahi:relatives",
+    "pageId": "asahi",
+    "sectionKey": "relatives",
+    "label": "Its Uji generation",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "asahi"
+    },
+    "terms": [
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      },
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kyoto landrace selections and the lookalike name",
+    "text": "Asahi belongs to a small group of Uji plants chosen from the same kind of local seed-grown tea, among them Goko, Samidori and Ujihikari. They share a home and a purpose more than a known family tree, since the seed bushes they came from left no record of parents. Asahi is easy to confuse by name with Asatsuyu, morning dew, a separate selection from Uji seed that is grown mainly for sencha.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "asatsuyu:definition",
+    "pageId": "asatsuyu",
+    "sectionKey": "definition",
+    "label": "What Asatsuyu is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "asatsuyu"
+    },
+    "terms": [
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      },
+      {
+        "original": "天然玉露",
+        "pinyin": "tennen gyokuro",
+        "gloss": "natural gyokuro"
+      },
+      {
+        "original": "深蒸し",
+        "pinyin": "fukamushi",
+        "gloss": "deep steamed"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin, name, use and weakness",
+    "text": "Asatsuyu, morning dew, is a Japanese green tea cultivar selected from Uji seed tea and registered in 1953, the year Japan began to register its tea plants. People call it the natural gyokuro, because its tea has the sweet, savoury depth that growers otherwise coax out of the leaf by shading it. It is often made into fukamushi, deep steamed sencha. It is not planted more widely chiefly because frost damages it easily.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "asatsuyu:offspring-why",
+    "pageId": "asatsuyu",
+    "sectionKey": "offspring-why",
+    "label": "A parent of the southern cultivars",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "asatsuyu"
+    },
+    "terms": [
+      {
+        "original": "さえみどり",
+        "pinyin": "Saemidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "つゆひかり",
+        "pinyin": "Tsuyuhikari",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivars descended from Asatsuyu",
+    "text": "Much of Asatsuyu reaches the cup through its children. Yutakamidori was selected from an Asatsuyu seedling; it buds ahead of Yabukita and is grown in the south, above all in Kagoshima. Saemidori is a cross of Yabukita and Asatsuyu, registered in 1991, also early, and rich in amino acids, the compounds behind savoury sweetness. A 2026 review puts these two second and third by planted area in Japan, behind only Yabukita, so a plant that frost keeps out of many gardens stands behind roughly a tenth of the country’s tea ground. Asatsuyu is also the father of Tsuyuhikari, a Shizuoka cultivar.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "assam:africa",
+    "pageId": "assam",
+    "sectionKey": "africa",
+    "label": "The seed that went to Africa",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "African cultivars",
+    "text": "Most of the tea grown in Africa is Indian Assam, brought from India or by way of Sri Lanka. In a 2017 study of tea from eleven countries, that type made up 79 percent of the African samples, with China tea at 17 percent and Chinese Assam at 4. Breeding there has leaned heavily on a small pool of parents, and the researchers warn that plantations so alike are exposed to pests, disease and a changing climate.",
+    "sourceIds": [
+      "wambulwa-africa-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "assam:cambod-why",
     "pageId": "assam",
     "sectionKey": "cambod-why",
@@ -154,6 +320,120 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "hu-tea-germplasm-2014",
       "wikipedia-zh-assam"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "awa-bancha:common-impressions",
+    "pageId": "awa-bancha",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "awa",
+        "awabancha"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice a soft lemony sourness, dry grass and a clean, sweet finish.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "awa-bancha:definition",
+    "pageId": "awa-bancha",
+    "sectionKey": "definition",
+    "label": "A tea made the way you make pickles",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "awa",
+        "awabancha"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "阿波晩茶",
+        "pinyin": "awa bancha",
+        "gloss": "late tea of Awa"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Most tea is picked young. This one waits until the middle of July, when the leaves are big and thick. That is the ban in its name: late.\n\nIt comes from the hill towns of Tokushima, on Shikoku, above all Kamikatsu and Naka. Every leaf is stripped off the bush, some pickers winding wire round their gloves to do it. The leaves are boiled, rubbed to scratch their skins and packed into a tub under a heavy stone for two weeks or more. Then they dry in the sun. The cup is pale gold, light and gently sour, and low in caffeine.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "awa-bancha:history",
+    "pageId": "awa-bancha",
+    "sectionKey": "history",
+    "label": "Every house its own",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "awa",
+        "awabancha"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "弘法大師",
+        "pinyin": "kōbō daishi",
+        "gloss": "Kobo Daishi"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "One story says the great monk Kobo Daishi taught it to the villagers some twelve hundred years ago. Nobody can show that he did.\n\nDown along the Naka river it was made to sell, and went to other parts of Japan. Up in Kamikatsu it was mostly made for the house. Each family boils and rubs and weighs down its tea in the way its grandparents did, and no two houses taste quite the same.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "awa-bancha:house-why",
+    "pageId": "awa-bancha",
+    "sectionKey": "house-why",
+    "label": "The house is in the tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "awa",
+        "awabancha"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In a study printed in 2021, researchers collected tea from makers in three places and looked at the bacteria that had soured it. The commonest kind fell roughly into groups by place and by maker. The tea differed too: each maker’s had its own mix of acids, amino acids and catechins, the things that give it its taste.\n\nNo one adds the bacteria. They are on the leaf, and people think they live in the old tubs and the sheds as well.",
+    "sourceIds": [
+      "awa-bancha-bacteria-2021"
     ],
     "reviewState": "approved"
   },
@@ -648,314 +928,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2015-06-p3",
       "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-ji-guan:origin",
-    "pageId": "bai-ji-guan",
-    "sectionKey": "origin",
-    "label": "Which cliff it came from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-ji-guan"
-    },
-    "terms": [
-      {
-        "original": "蝙蝠洞",
-        "pinyin": "Biānfú Dòng",
-        "gloss": "bat cave"
-      },
-      {
-        "original": "隐屏峰",
-        "pinyin": "Yǐnpíng Fēng",
-        "gloss": "Yinping Peak"
-      },
-      {
-        "original": "外鬼洞",
-        "pinyin": "Wàiguǐ Dòng",
-        "gloss": "outer ghost cave"
-      },
-      {
-        "original": "白蛇洞",
-        "pinyin": "Báishé Dòng",
-        "gloss": "white snake cave"
-      },
-      {
-        "original": "慧苑坑",
-        "pinyin": "Huìyuàn Kēng",
-        "gloss": "Huiyuan ravine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional origin of the cultivar",
-    "text": "Accounts of the first bush do not agree. Global Tea Hut places it at the Bat Cave on Yinping Peak. Chinese accounts also name the Outer Ghost Cave in the Huiyuan valley and the White Snake Cave, and no record settles it. Today the bush is found mostly in the inner mountains of Wuyi, and it has been planted more widely since the 1980s.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-ji-guan:parentage",
-    "pageId": "bai-ji-guan",
-    "sectionKey": "parentage",
-    "label": "Its family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-ji-guan"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "半天腰",
-        "pinyin": "bàntiān yāo",
-        "gloss": "Ban Tian Yao, halfway up the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the cultivar",
-    "text": "No parents are recorded. Bai Ji Guan was selected from Wuyi Cai Cha, the mixed seed-grown tea of the mountains, as were Tie Luo Han, Shui Jin Gui and Ban Tian Yao. In its chloroplast DNA, which follows the mother's line only, its nearest match among the oolongs compared in a 2022 study was Ban Tian Yao, another named Wuyi bush.",
-    "sourceIds": [
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-ji-guan:yellow-leaf-why",
-    "pageId": "bai-ji-guan",
-    "sectionKey": "yellow-leaf-why",
-    "label": "Why the leaves turn yellow",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-ji-guan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf colour of the cultivar",
-    "text": "The yellow is not ill health or autumn. It is how this bush reacts to light. In strong light its new leaves make little chlorophyll, and their chloroplasts, the small bodies that do photosynthesis, do not form properly. For a study published in 2016, researchers covered half of a leaf with foil. Within 3 to 6 days the covered half had turned green, its chlorophyll reading had risen about sixfold and its chloroplasts looked normal, while the uncovered half stayed yellow. They proposed that bright light holds back a small protein that steadies photosystem II, the first stage of light capture. The trait passes to the next generation: grown side by side, some of the bush's seedlings come up yellow and others green.",
-    "sourceIds": [
-      "chen-2022-baijiguan-halfsibs",
-      "wu-2016-baijiguan-light"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-mu-dan:ageing-why",
-    "pageId": "bai-mu-dan",
-    "sectionKey": "ageing-why",
-    "label": "What twelve years do to it",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "peony",
-        "baimudan",
-        "mudan",
-        "mu"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One storage series of Zhenghe White Peony from a single maker",
-    "text": "A 2026 study lined up Zhenghe White Peony of six ages, from new to 12 years old, all from one maker. The new tea was savoury, floral and fruity. Between four and eight years the flowers grew milder and herbal, aged scents began to show. The liquor kept deepening toward reddish brown. Behind this, the aldehydes that smell green and grassy dropped sharply, while compounds with woody and roasted notes built up. Catechins and total polyphenols fell overall, which fits a softer, less gripping cup. One flavonoid, astilbin, was about 129 times as abundant at 12 years as in the new tea. Age here is a trade of one set of qualities for another.",
-    "sourceIds": [
-      "zhenghe-peony-storage-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-mu-dan:definition",
-    "pageId": "bai-mu-dan",
-    "sectionKey": "definition",
-    "label": "A bud with its leaves",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "peony",
-        "baimudan",
-        "mudan",
-        "mu"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白牡丹",
-        "pinyin": "bai mu dan",
-        "gloss": "white peony"
-      },
-      {
-        "original": "一芽二叶",
-        "pinyin": "yi ya er ye",
-        "gloss": "one bud, two leaves"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pick, name, bushes and place among white teas",
-    "text": "White Peony, bai mu dan, is white tea picked as a bud together with the one or two young leaves below it. Dried whole, the grey green leaves fold around a silvery bud, and that flower-like look is the usual reason given for the name; no peony goes into the tea. The classic bushes are Fuding Da Bai in the east of Fujian and Zhenghe Da Bai in the north, and each gives its own style. In the cup White Peony sits between Silver Needle and the leafier Shou Mei.",
-    "sourceIds": [
-      "wikipedia-en-baimudan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-mu-dan:leaf-why",
-    "pageId": "bai-mu-dan",
-    "sectionKey": "leaf-why",
-    "label": "What the leaves add to the bud",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "peony",
-        "baimudan",
-        "mudan",
-        "mu"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福安大白",
-        "pinyin": "Fu'an da bai",
-        "gloss": "the large white bush of Fu'an"
-      }
-    ],
-    "rev": 1,
-    "scope": "Grade and cultivar effects in one study of twelve samples; last sentence is a reading of it",
-    "text": "Every leaf below the bud changes the mix. In a 2026 study the same four Fujian bushes were picked three ways: as single buds, as a bud with one or two leaves, which is the White Peony pick, and as a bud with three or four. As the pick grew older, amino acids and catechins fell while flavonol glycosides and gallic acid rose, so tasters met more grip and less sweetness, and the scent moved from floral toward herbal. The bush mattered as well. The two Fuding bushes leaned floral and fruity, while Zhenghe Da Bai and Fu'an Da Bai leaned herbal and aged. White Peony is the middle of that slope, with some of the bud's sweetness and some of the leaf's grip.",
-    "sourceIds": [
-      "fujian-white-cultivars-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-mu-dan:making",
-    "pageId": "bai-mu-dan",
-    "sectionKey": "making",
-    "label": "A long wither and a light hand",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "peony",
-        "baimudan",
-        "mudan",
-        "mu"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "萎凋",
-        "pinyin": "wei diao",
-        "gloss": "withering"
-      }
-    ],
-    "rev": 1,
-    "scope": "Withering, optional piling, drying",
-    "text": "The shoots wither for one to three days, depending on the weather and the style the maker wants. Some makers then pile the softened leaf for half an hour to three hours, a step that the plainest accounts of white tea leave out, before baking it dry. The leaf is handled lightly from start to finish, because broken cells speed up oxidation and take the tea in another direction. The risk is the weather: a sudden rainstorm in the middle of a long wither can ruin a batch.",
-    "sourceIds": [
-      "wikipedia-en-baimudan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-mu-dan:notice",
-    "pageId": "bai-mu-dan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "peony",
-        "baimudan",
-        "mudan",
-        "mu"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the kind",
-    "text": "In White Peony people often notice a mild floral scent, a very pale green to golden liquor, a fruity taste, and more body than Silver Needle without the strength of Shou Mei.",
-    "sourceIds": [
-      "wikipedia-en-baimudan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-wen:definition",
-    "pageId": "bai-wen",
-    "sectionKey": "definition",
-    "label": "What Bai Lu is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-wen"
-    },
-    "terms": [
-      {
-        "original": "白鷺",
-        "pinyin": "bai lu",
-        "gloss": "white egret"
-      },
-      {
-        "original": "白露",
-        "pinyin": "bai lu",
-        "gloss": "White Dew, the autumn solar term"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar TTES 17",
-    "text": "Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. The name is the white egret of the paddy fields. The autumn term White Dew is also spelled Bai Lu in English, and it is a harvest date, not a plant.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
     ],
     "reviewState": "approved"
   }

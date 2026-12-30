@@ -5,6 +5,96 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "shoot-metabolism-2026",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "Spatial metabolic heterogeneity in tea shoots underpins tea flavor and sensory quality (review)",
+    "author": "Qiu F et al.",
+    "publishedDate": "2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42859013/"
+  },
+  {
+    "sourceId": "shoumei-microbes-2026",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "Microbial-enzymatic associations with a U-shaped sweet aroma trajectory and the progressive development of woody, herbal, and aged notes during long-term aging of Shoumei white tea",
+    "author": "Long X, Wen B, Liu X, et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/MED/42632730"
+  },
+  {
+    "sourceId": "shoumei-storage-2026",
+    "publisher": "Food Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Investigation of the effect of storage duration on aroma transformation in Shoumei white tea",
+    "author": "Lin Z, Yan H, Guo L, et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/MED/42561853"
+  },
+  {
+    "sourceId": "sina-jino-mountain",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Travel writer",
+    "title": "In a village on Jinuo Mountain",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
+  },
+  {
+    "sourceId": "sina-mansong-tears-2017",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Prince Mountain at Mansong, the sweetness of tears",
+    "author": "",
+    "publishedDate": "2017-06-28",
+    "url": "https://blog.sina.com.cn/s/blog_65bee3750102x76q.html"
+  },
+  {
+    "sourceId": "sina-mansong-village-2018",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Interview",
+    "title": "The head of Mansong village talks about its tea",
+    "author": "",
+    "publishedDate": "2018-03-21",
+    "url": "https://k.sina.cn/article_6442675747_180036e230010074rd.html"
+  },
+  {
+    "sourceId": "sina-menghai-factory-history",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The past of the Menghai Tea Factory",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_4bbf94590102edvb.html"
+  },
+  {
+    "sourceId": "sina-moonlight-white-2019",
+    "publisher": "Aqiu, on Sina",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "What is Moonlight White?",
+    "author": "",
+    "publishedDate": "2019-12-15",
+    "url": "https://k.sina.cn/article_6920531390_19c7eedbe00100lp59.html"
+  },
+  {
+    "sourceId": "sina-old-shoumei-2014",
+    "publisher": "Siyi Tea House, on Sina",
+    "publisherRoleLabel": "Collector’s account",
+    "title": "A 1990s Shou Mei from the Fujian tea company",
+    "author": "",
+    "publishedDate": "2014-12-11",
+    "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vaih.html"
+  },
+  {
+    "sourceId": "sina-palace-puer",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The palace’s pu’er, with Wang Yufeng’s account",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
+  },
+  {
     "sourceId": "sina-pasha-visit-2011",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -129,6 +219,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-08-03",
     "url": "https://www.sohu.com/a/570444880_120671058"
+  },
+  {
+    "sourceId": "sohu-moonlight-white-2016",
+    "publisher": "Qijian Tea, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Yunnan’s odd white teas: Moonlight White and dragon pearls",
+    "author": "Lao Yang",
+    "publishedDate": "2016-10-25",
+    "url": "https://www.sohu.com/a/117167897_388929"
   },
   {
     "sourceId": "sohu-pasha-2019",
@@ -653,6 +752,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.mdpi.com/2304-8158/15/14/2503"
   },
   {
+    "sourceId": "white-tea-storage-years-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Metabolomics investigation of the chemical variations in white teas with different producing areas and storage durations",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10825419/"
+  },
+  {
     "sourceId": "white2tea-ripe-puer",
     "publisher": "white2tea",
     "publisherRoleLabel": "Tea producer",
@@ -795,113 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wikipedia contributors",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Junshan_Island"
-  },
-  {
-    "sourceId": "wiki-junshan-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Junshan Yinzhen (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%90%9B%E5%B1%B1%E9%93%B6%E9%92%88"
-  },
-  {
-    "sourceId": "wiki-keemun-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Keemun",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Keemun"
-  },
-  {
-    "sourceId": "wiki-langxi-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Langxi County (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%83%8E%E6%BA%AA%E5%8E%BF"
-  },
-  {
-    "sourceId": "wiki-liubao-town-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Liubao town",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E9%95%87"
-  },
-  {
-    "sourceId": "wiki-longjing-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Longjing tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BE%99%E4%BA%95%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-maoxie-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Maoxie",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E8%9F%B9_%28%E8%8C%B6%29"
-  },
-  {
-    "sourceId": "wiki-mengding-huangya-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mengding Huangya (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%92%99%E9%A1%B6%E9%BB%84%E8%8A%BD"
-  },
-  {
-    "sourceId": "wiki-pinglin-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pinglin District",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%9D%AA%E6%9E%97%E5%8D%80"
-  },
-  {
-    "sourceId": "wiki-qihong-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Qimen red tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%A5%81%E9%97%A8%E7%BA%A2%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-shuixian-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Shui Xian tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E4%BB%99%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-slx-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Sun Link Sea Forest and Nature Resort",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%9D%89%E6%9E%97%E6%BA%AA"
-  },
-  {
-    "sourceId": "wiki-taiwan-tea-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiwanese tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Taiwanese_tea"
   }
 ];

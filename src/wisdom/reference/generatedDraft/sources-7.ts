@@ -5,6 +5,114 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-zh-assam",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Assam black tea",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E9%98%BF%E8%90%A8%E5%A7%86%E7%BA%A2%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-baozhong",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Baozhong tea",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8C%85%E7%A8%AE%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-chiayi",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Chiayi County",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%98%89%E7%BE%A9%E7%B8%A3"
+  },
+  {
+    "sourceId": "wikipedia-zh-chinatea-2026",
+    "publisher": "Wikipedia (Chinese)",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "China Tea Co., Ltd.",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8C%B6%E5%85%AC%E5%8F%B8"
+  },
+  {
+    "sourceId": "wikipedia-zh-dongding",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Dong Ding oolong tea",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%87%8D%E9%A0%82%E7%83%8F%E9%BE%8D%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-formosensis",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Taiwan mountain tea (Camellia formosensis)",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%81%A3%E5%B1%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-gaoshan",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Taiwan high mountain tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E9%AB%98%E5%B1%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-gongcha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tribute tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%B4%A1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-huacha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Scented and flower tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-hualien",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Hualien County",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E8%93%AE%E7%B8%A3"
+  },
+  {
+    "sourceId": "wikipedia-zh-jasmine-tea-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jasmine tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E8%8C%89%E8%8E%89%E8%8A%B1%E8%8C%B6"
+  },
+  {
+    "sourceId": "wikipedia-zh-jianyang-2026",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jianyang District",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E9%98%B3%E5%8C%BA"
+  },
+  {
     "sourceId": "wikipedia-zh-jinggu-2026",
     "publisher": "Chinese Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -527,6 +635,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222269/"
   },
   {
+    "sourceId": "xu-white-tea-storage-2019",
+    "publisher": "Food Science and Nutrition",
+    "publisherRoleLabel": "Original research",
+    "title": "Effect of storage time on antioxidant activity and inhibition on α-Amylase and α-Glucosidase of white tea",
+    "author": "Xu P and others",
+    "publishedDate": "2019",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493899/"
+  },
+  {
     "sourceId": "xu-xiake-diary-dian-12",
     "publisher": "Wikisource",
     "publisherRoleLabel": "Historical text",
@@ -786,122 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Zheng and others",
     "publishedDate": "2025-12",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12816659/"
-  },
-  {
-    "sourceId": "zheng-laocong-2025",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "The New Aristocrat of Wuyi Rock Tea: Chemical Basis of the Unique Aroma Quality of Laocong Shuixian",
-    "author": "Yucheng Zheng et al.",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12111090/"
-  },
-  {
-    "sourceId": "zhenghe-peony-storage-2026",
-    "publisher": "npj Science of Food",
-    "publisherRoleLabel": "Original research",
-    "title": "Volatile flavoromics and metabolomics reveal quality evolution mechanism of Zhenghe white peony tea during storage",
-    "author": "Li Wenlong et al.",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720022/"
-  },
-  {
-    "sourceId": "zhou-2023-shidacha",
-    "publisher": "Shipin Kexue (Food Science)",
-    "publisherRoleLabel": "Original research",
-    "title": "Identification of Volatile and Non-Volatile Components in Taiping Houkui Tea Made from Shidacha and Non-Shidacha Tea Varieties and Phylogenetic Analysis",
-    "author": "Zhou Hanchen et al.",
-    "publishedDate": "2023",
-    "url": "https://doaj.org/article/384e13744eab4b7a8bfaa7bc810693ea"
-  },
-  {
-    "sourceId": "zhou-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Quality evolution of pu-erh raw tea over 1 to 22 years of aging",
-    "author": "Zhou M",
-    "publishedDate": "2026-09",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663928/"
-  },
-  {
-    "sourceId": "zhu-roasted-green-tea-2021",
-    "publisher": "Food Chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Roasting process shaping the chemical profile of roasted green tea and the association with aroma features",
-    "author": "Zhu YM, Dong JJ, Jin J, et al.",
-    "publishedDate": "2021",
-    "url": "https://europepmc.org/article/MED/33714119"
-  },
-  {
-    "sourceId": "zhwiki-chiang-rai-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Chiang Rai Province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B8%85%E8%8E%B1%E5%BA%9C"
-  },
-  {
-    "sourceId": "zhwiki-dianhong",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Dian Hong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-cn/%E6%BB%87%E7%BA%A2"
-  },
-  {
-    "sourceId": "zhwiki-fengqing-county-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Fengqing County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%87%A4%E5%BA%86%E5%8E%BF"
-  },
-  {
-    "sourceId": "zhwiki-fengqing-large-leaf-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Fengqing large-leaf tea",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%87%A4%E5%BA%86%E5%A4%A7%E5%8F%B6%E8%8C%B6"
-  },
-  {
-    "sourceId": "zhwiki-jiangcheng-county-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jiangcheng Hani and Yi Autonomous County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B1%9F%E5%9F%8E%E5%93%88%E5%B0%BC%E6%97%8F%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF"
-  },
-  {
-    "sourceId": "zhwiki-jingmai-landscape-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Old Tea Forests of Jingmai Mountain in Pu'er",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E6%B4%B1%E6%99%AF%E8%BF%88%E5%B1%B1%E5%8F%A4%E8%8C%B6%E6%9E%97"
-  },
-  {
-    "sourceId": "zhwiki-protected-plants-2021",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "List of National Key Protected Wild Plants",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2021",
-    "url": "https://zh.wikipedia.org/wiki/%E5%9B%BD%E5%AE%B6%E9%87%8D%E7%82%B9%E4%BF%9D%E6%8A%A4%E9%87%8E%E7%94%9F%E6%A4%8D%E7%89%A9%E5%90%8D%E5%BD%95"
-  },
-  {
-    "sourceId": "zhwiki-puer-city-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er City",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E6%B4%B1%E5%B8%82"
   }
 ];

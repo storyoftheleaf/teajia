@@ -5,6 +5,60 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "lincang-resequencing-frontiers-2022",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Whole-genome resequencing reveals the origin of tea in Lincang",
+    "author": "Yahui Lei et al.",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9520660/"
+  },
+  {
+    "sourceId": "liu-2012-taliensis",
+    "publisher": "BMC Evolutionary Biology",
+    "publisherRoleLabel": "Original research",
+    "title": "Phylogeography of Camellia taliensis inferred from chloroplast and nuclear DNA",
+    "author": "Liu Yang et al.",
+    "publishedDate": "2012-06",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3495649/"
+  },
+  {
+    "sourceId": "liu-2019",
+    "publisher": "Biomolecules",
+    "publisherRoleLabel": "Original research",
+    "title": "Raw bowl tea (tuocha) polyphenol prevention of nonalcoholic fatty liver disease in mice",
+    "author": "Liu B",
+    "publishedDate": "2019-09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6770140/"
+  },
+  {
+    "sourceId": "liu-2022-oolong-chloroplast",
+    "publisher": "Heliyon",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparative phylogenetic analysis of oolong tea (Phoenix Dancong tea) using complete chloroplast genome sequences",
+    "author": "Yaqun Liu et al.",
+    "publishedDate": "2022-12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9834756/"
+  },
+  {
+    "sourceId": "liu-2022-wuyi-snp",
+    "publisher": "Horticulturae (MDPI)",
+    "publisherRoleLabel": "Original research",
+    "title": "Genetic diversity and population structure of tea germplasm from Wuyi Mountain and adjacent areas based on SNP markers",
+    "author": "Liu Caiguo and colleagues",
+    "publishedDate": "2022",
+    "url": "https://www.mdpi.com/2311-7524/8/10/932"
+  },
+  {
+    "sourceId": "liu-2026",
+    "publisher": "Comprehensive Reviews in Food Science and Food Safety",
+    "publisherRoleLabel": "Original research",
+    "title": "The Chemistry of Time: Flavor Evolution and Functional Health Benefits in Aged Tea",
+    "author": "Liu et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/MED/42563210"
+  },
+  {
     "sourceId": "liu-isotope-2025",
     "publisher": "Food Chemistry: X",
     "publisherRoleLabel": "Original research",
@@ -356,6 +410,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.163.com/dy/article/IQ8T350N055074ZM.html"
   },
   {
+    "sourceId": "netease-fuding-white-2022",
+    "publisher": "Guo’ang, on NetEase",
+    "publisherRoleLabel": "Tea company article",
+    "title": "Is Fuding white tea a medicine?",
+    "author": "",
+    "publishedDate": "2022-06-08",
+    "url": "https://c.m.163.com/news/a/H9AVNURU0538URPZ.html"
+  },
+  {
     "sourceId": "netease-keemun-origins",
     "publisher": "NetEase",
     "publisherRoleLabel": "Tea writer",
@@ -372,6 +435,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2021-09-24",
     "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
+  },
+  {
+    "sourceId": "netease-storage-cities-2024",
+    "publisher": "Shenzhou Tea, on NetEase",
+    "publisherRoleLabel": "Trade feature",
+    "title": "Guangdong, Kunming, Malaysia and Hong Kong as places to store tea",
+    "author": "",
+    "publishedDate": "2024-09-10",
+    "url": "https://www.163.com/dy/article/JBNBTC0K0518HKK2.html"
   },
   {
     "sourceId": "niu-three-black-teas-2022",
@@ -831,77 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Kawahara, Y. et al.",
     "publishedDate": "2024",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369818/"
-  },
-  {
-    "sourceId": "shoot-metabolism-2026",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "Spatial metabolic heterogeneity in tea shoots underpins tea flavor and sensory quality (review)",
-    "author": "Qiu F et al.",
-    "publishedDate": "2026",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42859013/"
-  },
-  {
-    "sourceId": "shoumei-microbes-2026",
-    "publisher": "Food Research International",
-    "publisherRoleLabel": "Original research",
-    "title": "Microbial-enzymatic associations with a U-shaped sweet aroma trajectory and the progressive development of woody, herbal, and aged notes during long-term aging of Shoumei white tea",
-    "author": "Long X, Wen B, Liu X, et al.",
-    "publishedDate": "2026",
-    "url": "https://europepmc.org/article/MED/42632730"
-  },
-  {
-    "sourceId": "shoumei-storage-2026",
-    "publisher": "Food Chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Investigation of the effect of storage duration on aroma transformation in Shoumei white tea",
-    "author": "Lin Z, Yan H, Guo L, et al.",
-    "publishedDate": "2026",
-    "url": "https://europepmc.org/article/MED/42561853"
-  },
-  {
-    "sourceId": "sina-jino-mountain",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Travel writer",
-    "title": "In a village on Jinuo Mountain",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
-  },
-  {
-    "sourceId": "sina-mansong-tears-2017",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Prince Mountain at Mansong, the sweetness of tears",
-    "author": "",
-    "publishedDate": "2017-06-28",
-    "url": "https://blog.sina.com.cn/s/blog_65bee3750102x76q.html"
-  },
-  {
-    "sourceId": "sina-mansong-village-2018",
-    "publisher": "Sina News",
-    "publisherRoleLabel": "Interview",
-    "title": "The head of Mansong village talks about its tea",
-    "author": "",
-    "publishedDate": "2018-03-21",
-    "url": "https://k.sina.cn/article_6442675747_180036e230010074rd.html"
-  },
-  {
-    "sourceId": "sina-menghai-factory-history",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The past of the Menghai Tea Factory",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_4bbf94590102edvb.html"
-  },
-  {
-    "sourceId": "sina-palace-puer",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The palace’s pu’er, with Wang Yufeng’s account",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
   }
 ];

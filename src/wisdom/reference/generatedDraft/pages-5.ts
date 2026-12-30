@@ -5,6 +5,236 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "fuding-da-hao",
+    "slug": "fuding-da-hao",
+    "kind": "cultivar",
+    "label": "Fuding Da Hao",
+    "visibility": "public",
+    "nativeName": "福鼎大毫茶",
+    "growsIn": "fuding",
+    "leaf": "white",
+    "sourceIds": [
+      "fddh-genome-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The bigger of Fuding’s two bushes",
+        "sourceIds": [
+          "fddh-genome-2026"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "Big, or downy",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "fujian",
+    "slug": "fujian",
+    "kind": "major_region",
+    "label": "Fujian",
+    "visibility": "public",
+    "nativeName": "福建",
+    "leaf": "oolong",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Fujian is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-diverse",
+        "label": "Why so many teas come from one province",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Fujian is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "areas",
+        "label": "The four areas, and how they differ",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "Where black tea and oolong began",
+        "sourceIds": []
+      },
+      {
+        "key": "word-tea",
+        "label": "The word tea",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Fujian on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "fujian-white",
+    "slug": "fujian-white",
+    "kind": "tea_type",
+    "label": "Fujian white",
+    "visibility": "public",
+    "nativeName": "福建白茶",
+    "parentId": "white",
+    "madeIn": [
+      "fuding",
+      "zhenghe"
+    ],
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Fujian white is",
+        "sourceIds": []
+      },
+      {
+        "key": "cultivars",
+        "label": "The bushes",
+        "sourceIds": []
+      },
+      {
+        "key": "fuding-and-zhenghe",
+        "label": "Fuding and Zhenghe",
+        "sourceIds": []
+      },
+      {
+        "key": "grades",
+        "label": "Grades",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Fujian white is made",
+        "sourceIds": []
+      },
+      {
+        "key": "cakes",
+        "label": "White tea cakes",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Fujian white began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Fujian white",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Fujian white",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Fujian white",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "fukuoka-prefecture",
+    "slug": "fukuoka-prefecture",
+    "kind": "tea_area",
+    "label": "Fukuoka",
+    "visibility": "public",
+    "nativeName": "福岡県",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29",
+      "japan-green-tea-compounds-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-en-yame-2026",
+      "wikipedia-gyokuro"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Yame is",
+        "sourceIds": [
+          "wikipedia-en-yame-2026"
+        ]
+      },
+      {
+        "key": "shaded-teas",
+        "label": "A home of shaded tea",
+        "sourceIds": [
+          "japan-green-tea-compounds-2026",
+          "wikipedia-en-tea-in-japan-2026",
+          "wikipedia-gyokuro"
+        ]
+      },
+      {
+        "key": "finishing",
+        "label": "A warmer finishing fire",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p29"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gaba",
+    "slug": "gaba",
+    "kind": "tea_type",
+    "label": "GABA oolong",
+    "visibility": "public",
+    "nativeName": "佳葉龍茶",
+    "parentId": "oolong",
+    "leaf": "oolong-rolled",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What GABA oolong is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How GABA oolong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How GABA tea began",
+        "sourceIds": []
+      },
+      {
+        "key": "threshold",
+        "label": "The 150 milligram line",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing GABA oolong",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "gedeng-and-mangzhi",
     "slug": "gedeng-and-mangzhi",
     "kind": "tea_area",
@@ -174,6 +404,34 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "sandasi-2016"
         ]
+      }
+    ]
+  },
+  {
+    "id": "goishi-cha",
+    "slug": "goishi-cha",
+    "kind": "tea_type",
+    "label": "Goishi cha",
+    "visibility": "public",
+    "nativeName": "碁石茶",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The black stones on the mat",
+        "sourceIds": []
+      },
+      {
+        "key": "salt-story",
+        "label": "The tea its own village didn’t drink",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
       }
     ]
   },
@@ -693,280 +951,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "storage",
         "label": "Hong Kong and Guangdong storage",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "guangxi",
-    "slug": "guangxi",
-    "kind": "major_region",
-    "label": "Guangxi",
-    "visibility": "public",
-    "nativeName": "广西",
-    "leaf": "dark",
-    "sourceIds": [
-      "hengzhou-zhwiki"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Guangxi is",
-        "sourceIds": []
-      },
-      {
-        "key": "wuzhou-and-cangwu",
-        "label": "How Wuzhou and Cangwu sit inside it",
-        "sourceIds": []
-      },
-      {
-        "key": "land-and-climate",
-        "label": "What the land gives the tea",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for-liu-bao",
-        "label": "What Guangxi is known for in dark tea",
-        "sourceIds": []
-      },
-      {
-        "key": "hengzhou-jasmine",
-        "label": "Hengzhou jasmine tea",
-        "sourceIds": []
-      },
-      {
-        "key": "hengzhou-jasmine-history",
-        "label": "China's jasmine capital",
-        "sourceIds": [
-          "hengzhou-zhwiki"
-        ]
-      },
-      {
-        "key": "on-a-label",
-        "label": "Guangxi on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gui-hua-xiang",
-    "slug": "gui-hua-xiang",
-    "kind": "cultivar",
-    "label": "Gui Hua Xiang",
-    "visibility": "public",
-    "nativeName": "桂花香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Gui Hua Xiang is",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "One name, more than one bush",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23",
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "dna-why",
-        "label": "Its nearest match in the chloroplast",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gunpowder",
-    "slug": "gunpowder",
-    "kind": "tea_type",
-    "label": "Gunpowder",
-    "visibility": "public",
-    "nativeName": "珠茶",
-    "parentId": "green",
-    "madeIn": [
-      "zhejiang"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-gunpowder-tea",
-      "wikipedia-maghrebi-mint-tea"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What gunpowder tea is",
-        "sourceIds": [
-          "wikipedia-gunpowder-tea"
-        ]
-      },
-      {
-        "key": "dyed-green",
-        "label": "The men with blue hands",
-        "sourceIds": []
-      },
-      {
-        "key": "morocco",
-        "label": "How it came to Morocco",
-        "sourceIds": [
-          "wikipedia-maghrebi-mint-tea"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gushu",
-    "slug": "gushu",
-    "kind": "leaf_grade",
-    "label": "Gushu",
-    "visibility": "public",
-    "nativeName": "古树",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "ancient-tea-plantations-2022",
-      "ma-zhefeng-tea-kings-2017",
-      "sohu-fengqing-tree-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Gushu means",
-        "sourceIds": []
-      },
-      {
-        "key": "tree-kings-story",
-        "label": "How old are the ancient trees, really?",
-        "sourceIds": [
-          "ma-zhefeng-tea-kings-2017",
-          "sohu-fengqing-tree-2016"
-        ]
-      },
-      {
-        "key": "age-and-plantation",
-        "label": "How old, and how it differs from plantation tea",
-        "sourceIds": []
-      },
-      {
-        "key": "age-and-plantation-why",
-        "label": "Why an old tree tastes different",
-        "sourceIds": [
-          "ancient-tea-plantations-2022"
-        ]
-      },
-      {
-        "key": "why-valued",
-        "label": "Why the trade values it",
-        "sourceIds": []
-      },
-      {
-        "key": "on-ripe-and-red",
-        "label": "On ripe pu’er and red tea",
-        "sourceIds": []
-      },
-      {
-        "key": "selling-word",
-        "label": "A word sellers use",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gyokuro",
-    "slug": "gyokuro",
-    "kind": "tea_type",
-    "label": "Gyokuro",
-    "visibility": "public",
-    "nativeName": "玉露",
-    "parentId": "green",
-    "madeIn": [
-      "uji",
-      "fukuoka-prefecture"
-    ],
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-green-tea-compounds-2026",
-      "wikipedia-gyokuro",
-      "wikipedia-matcha-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What gyokuro is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "wikipedia-gyokuro"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From frost cover to a named tea",
-        "sourceIds": [
-          "wikipedia-gyokuro",
-          "wikipedia-matcha-en"
-        ]
-      },
-      {
-        "key": "shade-why",
-        "label": "What the dark does",
-        "sourceIds": [
-          "japan-green-tea-compounds-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ha-gu-lao",
-    "slug": "ha-gu-lao",
-    "kind": "cultivar",
-    "label": "Ha Gu Lao",
-    "visibility": "public",
-    "nativeName": "蛤古捞",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The toad",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "hai-di-lao-zhen",
-    "slug": "hai-di-lao-zhen",
-    "kind": "cultivar",
-    "label": "Hai Di Lao Zhen",
-    "visibility": "public",
-    "nativeName": "海底捞针",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A needle from the sea",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
       }
     ]
   }

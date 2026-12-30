@@ -163,6 +163,74 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "aged-white-tea",
+    "slug": "aged-white-tea",
+    "kind": "leaf_grade",
+    "label": "Aged white tea",
+    "visibility": "public",
+    "nativeName": "老白茶",
+    "classOf": "white",
+    "leaf": "white",
+    "sourceIds": [
+      "aged-new-white-mice-2026",
+      "netease-fuding-white-2022",
+      "sina-old-shoumei-2014",
+      "white-tea-storage-years-2024",
+      "xu-white-tea-storage-2019"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What aged white tea is",
+        "sourceIds": [
+          "sina-old-shoumei-2014"
+        ]
+      },
+      {
+        "key": "tea-house-story",
+        "label": "The cheap tea in the back of the tea house",
+        "sourceIds": [
+          "sina-old-shoumei-2014"
+        ]
+      },
+      {
+        "key": "road-pavilions",
+        "label": "A vat for whoever was walking past",
+        "sourceIds": [
+          "sina-old-shoumei-2014"
+        ]
+      },
+      {
+        "key": "saying",
+        "label": "Is it really medicine at three years?",
+        "sourceIds": [
+          "aged-new-white-mice-2026",
+          "netease-fuding-white-2022",
+          "xu-white-tea-storage-2019"
+        ]
+      },
+      {
+        "key": "clock-why",
+        "label": "The clock inside the leaf",
+        "sourceIds": [
+          "white-tea-storage-years-2024"
+        ]
+      },
+      {
+        "key": "fakes",
+        "label": "How new tea is made to look old",
+        "sourceIds": [
+          "sina-old-shoumei-2014"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "ailao-mountain",
     "slug": "ailao-mountain",
     "kind": "tea_area",
@@ -708,6 +776,43 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "awa-bancha",
+    "slug": "awa-bancha",
+    "kind": "tea_type",
+    "label": "Awa bancha",
+    "visibility": "public",
+    "nativeName": "阿波晩茶",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "awa-bancha-bacteria-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A tea made the way you make pickles",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "Every house its own",
+        "sourceIds": []
+      },
+      {
+        "key": "house-why",
+        "label": "The house is in the tea",
+        "sourceIds": [
+          "awa-bancha-bacteria-2021"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "ba-xian",
     "slug": "ba-xian",
     "kind": "cultivar",
@@ -830,138 +935,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What people often notice",
         "sourceIds": [
           "wikipedia-en-baihao-yinzhen-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bai-ji-guan",
-    "slug": "bai-ji-guan",
-    "kind": "cultivar",
-    "label": "Bai Ji Guan",
-    "visibility": "public",
-    "nativeName": "白鸡冠",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites",
-      "chen-2022-baijiguan-halfsibs",
-      "global-tea-hut-2015-06-p3",
-      "global-tea-hut-2019-09-p45",
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast",
-      "wikipedia-bai-jiguan",
-      "wu-2016-baijiguan-light"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A pale bush among the four",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
-      },
-      {
-        "key": "yellow-leaf-why",
-        "label": "Why the leaves turn yellow",
-        "sourceIds": [
-          "chen-2022-baijiguan-halfsibs",
-          "wu-2016-baijiguan-light"
-        ]
-      },
-      {
-        "key": "cup-why",
-        "label": "A pale leaf, a different chemistry",
-        "sourceIds": [
-          "chen-2018-wuyi-metabolites",
-          "chen-2022-baijiguan-halfsibs"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "Which cliff it came from",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "Its family",
-        "sourceIds": [
-          "jiang-2024-fujian-snp",
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "legend-history",
-        "label": "The rooster",
-        "sourceIds": [
-          "global-tea-hut-2015-06-p3",
-          "wikipedia-bai-jiguan"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2015-06-p3",
-          "global-tea-hut-2019-09-p45"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bai-mu-dan",
-    "slug": "bai-mu-dan",
-    "kind": "tea_type",
-    "label": "White Peony",
-    "visibility": "public",
-    "nativeName": "白牡丹",
-    "parentId": "white",
-    "madeIn": [
-      "fuding",
-      "zhenghe"
-    ],
-    "leaf": "white",
-    "sourceIds": [
-      "fujian-white-cultivars-2026",
-      "wikipedia-en-baimudan-2026",
-      "zhenghe-peony-storage-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A bud with its leaves",
-        "sourceIds": [
-          "wikipedia-en-baimudan-2026"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "A long wither and a light hand",
-        "sourceIds": [
-          "wikipedia-en-baimudan-2026"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "What the leaves add to the bud",
-        "sourceIds": [
-          "fujian-white-cultivars-2026"
-        ]
-      },
-      {
-        "key": "ageing-why",
-        "label": "What twelve years do to it",
-        "sourceIds": [
-          "zhenghe-peony-storage-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wikipedia-en-baimudan-2026"
         ]
       }
     ]
